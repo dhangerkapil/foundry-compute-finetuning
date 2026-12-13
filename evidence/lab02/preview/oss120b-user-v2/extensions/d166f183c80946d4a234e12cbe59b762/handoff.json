@@ -1,0 +1,72 @@
+{
+  "at": 1797003855.6273332,
+  "generation": "d166f183c80946d4a234e12cbe59b762",
+  "old_generation": "c7d6e9c8edd84846a244843daa3fae31",
+  "operation_id": "d166f183c80946d4a234e12cbe59b762:handoff",
+  "old_jobs": [
+    {
+      "job_id": "J453",
+      "task": "T11",
+      "name": "T11 single-user exact-code RFT repair within fresh allowance",
+      "status": "cancelled",
+      "rc": 1,
+      "started": "2026-12-11T15:25:02+00:00",
+      "ended": "2026-12-11T15:44:08+00:00",
+      "seconds": 1146,
+      "command": ".venv\\Scripts\\python.exe -u -m labs.lab02.run_preview submit --key oss120b-user-v2 --route project --prepared-dir outputs\\lab02-preview\\trackA-user-v2 --budget-receipt evidence\\lab02\\preview\\budget-single-user.json",
+      "cwd": "<workshop-root>",
+      "agent": "agent_b",
+      "run": "20261211-095217-start-T11-agent_b",
+      "timeout_minutes": 65,
+      "cancel": {
+        "by": "agent_b",
+        "reason": "Q25 guarded handoff: replacement J471 independently verified exact live job and fresh process heartbeat; transferring monitor ownership without cancelling remote training.",
+        "ts": "2026-12-11T15:44:07+00:00"
+      },
+      "process_alive": false,
+      "log": ".agents/coord/jobs/J453/output.log",
+      "log_tail": [
+        "<workshop-root>\\.venv\\Lib\\site-packages\\pydantic\\main.py:520: UserWarning: Pydantic serializer warnings:",
+        "  PydanticSerializationUnexpectedValue(Expected `literal['string_check']` - serialized value may not be as expected [field_name='type', input_value='python', input_type=str])",
+        "  PydanticSerializationUnexpectedValue(Expected `TextSimilarityGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  PydanticSerializationUnexpectedValue(Expected `PythonGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  PydanticSerializationUnexpectedValue(Expected `ScoreModelGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  PydanticSerializationUnexpectedValue(Expected `MultiGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  return self.__pydantic_serializer__.to_python("
+      ]
+    },
+    {
+      "job_id": "J455",
+      "task": "T11",
+      "name": "lab02-rft-cap-watchdog",
+      "status": "cancelled",
+      "rc": 1,
+      "started": "2026-12-11T15:25:37+00:00",
+      "ended": "2026-12-11T15:44:09+00:00",
+      "seconds": 1111,
+      "command": "<workshop-root>\\.venv\\Scripts\\python.exe -m labs.lab02.run_preview watchdog --key oss120b-user-v2 --route project",
+      "cwd": "<workshop-root>",
+      "agent": "owner",
+      "run": "20261211-095217-start-T11-agent_b",
+      "timeout_minutes": 75,
+      "cancel": {
+        "by": "agent_b",
+        "reason": "Q25 guarded handoff: replacement J471 already alive and protecting original cap, now adopts extended cost bound after both old processes are observed stopped.",
+        "ts": "2026-12-11T15:44:08+00:00"
+      },
+      "process_alive": false,
+      "log": ".agents/coord/jobs/J455/output.log",
+      "log_tail": [
+        "<workshop-root>\\.venv\\Lib\\site-packages\\pydantic\\main.py:520: UserWarning: Pydantic serializer warnings:",
+        "  PydanticSerializationUnexpectedValue(Expected `literal['string_check']` - serialized value may not be as expected [field_name='type', input_value='python', input_type=str])",
+        "  PydanticSerializationUnexpectedValue(Expected `TextSimilarityGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  PydanticSerializationUnexpectedValue(Expected `PythonGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  PydanticSerializationUnexpectedValue(Expected `ScoreModelGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  PydanticSerializationUnexpectedValue(Expected `MultiGrader` - serialized value may not be as expected [field_name='grader', input_value=StringCheckGrader(input=N...\\n        return 0.0\\n'), input_type=StringCheckGrader])",
+        "  return self.__pydantic_serializer__.to_python("
+      ]
+    }
+  ],
+  "receipt_sha256": "9114a8a13b4cdd877d0c22fea87fe2241489be461e97ca103acdbfd5116fcde5",
+  "basis": "Readiness published before both original durable processes were observed stopped"
+}

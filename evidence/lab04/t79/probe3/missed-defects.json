@@ -1,0 +1,288 @@
+{
+  "at": "2026-12-13T02:11:53+00:00",
+  "run": "probe3",
+  "split": "validation",
+  "pack_commit": "f657394",
+  "grader_revision": "2.0.0",
+  "summary": {
+    "failed_tasks": 5,
+    "missed_reported": 3,
+    "missed_unreported": 4,
+    "fixed_in_failed_tasks": 7,
+    "missed_by_id": [
+      "mtmx-chrgbr-sha",
+      "mtmx-join-space",
+      "mtmx-trunc-indicator",
+      "mtmx-wrap-boundary",
+      "recon-matcher-tiebreak-input-order"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding",
+      "codebase": "accrual",
+      "outcome": "passed",
+      "passed_tests": 53,
+      "total_tests": 53,
+      "defects": []
+    },
+    {
+      "task_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "codebase": "accrual",
+      "outcome": "passed",
+      "passed_tests": 53,
+      "total_tests": 53,
+      "defects": []
+    },
+    {
+      "task_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "codebase": "accrual",
+      "outcome": "passed",
+      "passed_tests": 53,
+      "total_tests": 53,
+      "defects": []
+    },
+    {
+      "task_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-weekend-weight",
+      "codebase": "accrual",
+      "outcome": "passed",
+      "passed_tests": 53,
+      "total_tests": 53,
+      "defects": []
+    },
+    {
+      "task_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "codebase": "mtmx",
+      "outcome": "incorrect",
+      "passed_tests": 45,
+      "total_tests": 48,
+      "defects": [
+        {
+          "id": "mtmx-join-space",
+          "reported": true,
+          "tests_broken_alone": 2,
+          "still_failing": 0,
+          "missed": false
+        },
+        {
+          "id": "mtmx-wrap-boundary",
+          "reported": true,
+          "tests_broken_alone": 3,
+          "still_failing": 3,
+          "missed": true
+        },
+        {
+          "id": "mtmx-trunc-indicator",
+          "reported": false,
+          "tests_broken_alone": 2,
+          "still_failing": 1,
+          "missed": true
+        },
+        {
+          "id": "mtmx-chrgbr-sha",
+          "reported": true,
+          "tests_broken_alone": 18,
+          "still_failing": 0,
+          "missed": false
+        }
+      ],
+      "unattributed_failing_tests": 0
+    },
+    {
+      "task_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-wrap-boundary",
+      "codebase": "mtmx",
+      "outcome": "incorrect",
+      "passed_tests": 46,
+      "total_tests": 48,
+      "defects": [
+        {
+          "id": "mtmx-join-space",
+          "reported": true,
+          "tests_broken_alone": 2,
+          "still_failing": 2,
+          "missed": true
+        },
+        {
+          "id": "mtmx-wrap-boundary",
+          "reported": true,
+          "tests_broken_alone": 3,
+          "still_failing": 0,
+          "missed": false
+        },
+        {
+          "id": "mtmx-chrgbr-sha",
+          "reported": false,
+          "tests_broken_alone": 18,
+          "still_failing": 1,
+          "missed": true
+        }
+      ],
+      "unattributed_failing_tests": 0
+    },
+    {
+      "task_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "codebase": "mtmx",
+      "outcome": "incorrect",
+      "passed_tests": 45,
+      "total_tests": 48,
+      "defects": [
+        {
+          "id": "mtmx-wrap-boundary",
+          "reported": false,
+          "tests_broken_alone": 3,
+          "still_failing": 3,
+          "missed": true
+        },
+        {
+          "id": "mtmx-trunc-indicator",
+          "reported": true,
+          "tests_broken_alone": 2,
+          "still_failing": 1,
+          "missed": true
+        },
+        {
+          "id": "mtmx-chrgbr-sha",
+          "reported": true,
+          "tests_broken_alone": 18,
+          "still_failing": 0,
+          "missed": false
+        }
+      ],
+      "unattributed_failing_tests": 0
+    },
+    {
+      "task_id": "r2-mtmx-val-mtmx-join-space+mtmx-wrap-boundary",
+      "codebase": "mtmx",
+      "outcome": "passed",
+      "passed_tests": 48,
+      "total_tests": 48,
+      "defects": []
+    },
+    {
+      "task_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur",
+      "codebase": "payval",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar",
+      "codebase": "payval",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "codebase": "payval",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-payval-val-payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "codebase": "payval",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "codebase": "recon",
+      "outcome": "incorrect",
+      "passed_tests": 49,
+      "total_tests": 50,
+      "defects": [
+        {
+          "id": "recon-fx-jpy-quote-decimals",
+          "reported": true,
+          "tests_broken_alone": 4,
+          "still_failing": 0,
+          "missed": false
+        },
+        {
+          "id": "recon-fx-usd-leg-rounding",
+          "reported": true,
+          "tests_broken_alone": 2,
+          "still_failing": 0,
+          "missed": false
+        },
+        {
+          "id": "recon-normalise-leading-zeros",
+          "reported": true,
+          "tests_broken_alone": 1,
+          "still_failing": 0,
+          "missed": false
+        },
+        {
+          "id": "recon-matcher-tiebreak-input-order",
+          "reported": false,
+          "tests_broken_alone": 1,
+          "still_failing": 1,
+          "missed": true
+        }
+      ],
+      "unattributed_failing_tests": 0
+    },
+    {
+      "task_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-normalise-leading-zeros",
+      "codebase": "recon",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order",
+      "codebase": "recon",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "codebase": "recon",
+      "outcome": "unsupported_syntax",
+      "passed_tests": 0,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "codebase": "secsettle",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value",
+      "codebase": "secsettle",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "codebase": "secsettle",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    },
+    {
+      "task_id": "r2-secsettle-val-secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "codebase": "secsettle",
+      "outcome": "passed",
+      "passed_tests": 50,
+      "total_tests": 50,
+      "defects": []
+    }
+  ]
+}

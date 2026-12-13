@@ -1,0 +1,165 @@
+{
+ "pack": "a-extract",
+ "round": 3,
+ "generator_version": "1.7.6",
+ "seed": 20261210,
+ "sizes": {
+  "val": 300,
+  "train": 2400
+ },
+ "subtask_counts": {
+  "val": {
+   "descriptor": 45,
+   "dispute": 135,
+   "settlement": 120
+  },
+  "train": {
+   "descriptor": 360,
+   "dispute": 1080,
+   "settlement": 960
+  }
+ },
+ "digests": {
+  "val": "f2db3325df7777126dabb15839a8c0db417b726f5670a6433045d6fb6a6e4c12",
+  "train": "408da7468b89987ddb04420ff24defc7220be1a64b350718222d561485b2a423"
+ },
+ "sha256": {
+  "val.jsonl": "34bceee08d5324d59e24a18251f85bd7e4adc4513f6cdeb534db5c58f6bc06fd",
+  "val.meta.jsonl": "c97ce354656d39ef84059e895996b1a239318c18ed6db6698343bacf3d105430",
+  "train.jsonl": "a4ece6924fd8d8c1c7d434cf4756cc02d4b739420979931ad25963a9abebcff6",
+  "train.meta.jsonl": "9ecdbba036300b95fd17b162bd31a924efb701eb79196297b0dae0a2b78ee1e3"
+ },
+ "missing_subtasks": [],
+ "validation_problems": 0,
+ "composition": {
+  "val": {
+   "descriptor": {
+    "n": 45,
+    "documents_mean": 1.0,
+    "documents_max": 1,
+    "chars_median": 173,
+    "layouts": {
+     "form": 23,
+     "table": 22
+    },
+    "noise_ops": {
+     "auth_ref": 7,
+     "fx_line": 3,
+     "head_office": 6,
+     "missing_location": 2,
+     "mixed_order": 5,
+     "ocr": 7,
+     "statement_rows": 7,
+     "truncated": 5
+    }
+   },
+   "dispute": {
+    "n": 135,
+    "documents_mean": 4.33,
+    "documents_max": 6,
+    "chars_median": 5902,
+    "layouts": {
+     "contacts_first/post_trans_ref": 21,
+     "contacts_first/posted_only": 20,
+     "contacts_first/trans_post": 46,
+     "statement_first/post_trans_ref": 16,
+     "statement_first/posted_only": 12,
+     "statement_first/trans_post": 20
+    },
+    "noise_ops": {
+     "correction": 19,
+     "duplicate_attachment": 12,
+     "forwarded": 40,
+     "mixed_date_formats": 134,
+     "ocr": 4,
+     "superseded_document": 22,
+     "wrapped_table": 34
+    }
+   },
+   "settlement": {
+    "n": 120,
+    "documents_mean": 5.28,
+    "documents_max": 9,
+    "chars_median": 3740,
+    "layouts": {
+     "kv": 45,
+     "screen": 35,
+     "table": 40
+    },
+    "noise_ops": {
+     "cancel_resend": 24,
+     "correction": 25,
+     "duplicate_advice": 31,
+     "forwarded": 19,
+     "mixed_date_formats": 55,
+     "out_of_order": 54
+    }
+   }
+  },
+  "train": {
+   "descriptor": {
+    "n": 360,
+    "documents_mean": 1.0,
+    "documents_max": 1,
+    "chars_median": 173,
+    "layouts": {
+     "form": 182,
+     "table": 178
+    },
+    "noise_ops": {
+     "auth_ref": 54,
+     "fx_line": 74,
+     "head_office": 33,
+     "missing_location": 7,
+     "mixed_order": 89,
+     "ocr": 77,
+     "statement_rows": 68,
+     "truncated": 36
+    }
+   },
+   "dispute": {
+    "n": 1080,
+    "documents_mean": 4.42,
+    "documents_max": 6,
+    "chars_median": 5860,
+    "layouts": {
+     "contacts_first/post_trans_ref": 181,
+     "contacts_first/posted_only": 173,
+     "contacts_first/trans_post": 358,
+     "statement_first/post_trans_ref": 85,
+     "statement_first/posted_only": 90,
+     "statement_first/trans_post": 193
+    },
+    "noise_ops": {
+     "correction": 117,
+     "duplicate_attachment": 95,
+     "forwarded": 274,
+     "mixed_date_formats": 1076,
+     "ocr": 35,
+     "superseded_document": 167,
+     "wrapped_table": 322
+    }
+   },
+   "settlement": {
+    "n": 960,
+    "documents_mean": 5.39,
+    "documents_max": 11,
+    "chars_median": 3641,
+    "layouts": {
+     "kv": 319,
+     "screen": 324,
+     "table": 317
+    },
+    "noise_ops": {
+     "cancel_resend": 201,
+     "correction": 206,
+     "duplicate_advice": 255,
+     "forwarded": 195,
+     "mixed_date_formats": 475,
+     "out_of_order": 413
+    }
+   }
+  }
+ },
+ "paraphrase": "none: generator 1.0 packets are not paraphrased"
+}

@@ -1,0 +1,131 @@
+<#
+.SYNOPSIS
+Publish the customer export (with the docs site) to the private GitHub repository as a clean, history-free tree.
+.DESCRIPTION
+1. Runs the allowlist export (scripts/export-customer-copy.ps1) to a fresh folder under outputs/.
+2. Restores its lossless archive, so every notebook and script is a plain file the site and GitHub can link to.
+3. Drops the delivery-only archive files, adds a publish .gitignore, and relabels build-history names
+   (scripts/relabel_publish.mjs, recorded in PUBLISHED-COPY.json).
+4. Runs the fail-closed confidentiality scan (scripts/scan_publish.mjs). Private terms (tenant and account
+   names) are read from the git-ignored file outputs/publish-terms.txt, so the terms are never published.
+5. Mirrors the tree into a separate export working copy and commits it there. With -Push it pushes main.
+.EXAMPLE
+pwsh -File scripts/publish-site-repo.ps1 -Build -Push
+#>
+[CmdletBinding()]
+param(
+    [string] $ExportRepo = '',
+    [string] $Remote = 'https://github.com/dhangerkapil/foundry-compute-finetuning.git',
+    [string] $Stage = '',
+    [string] $Message = 'Publish the workshop and its docs site',
+    [switch] $Build,
+    [switch] $Push
+)
+$ErrorActionPreference = 'Stop'
+$sourceRoot = Split-Path -Parent $PSScriptRoot
+if (-not $ExportRepo) { $ExportRepo = Join-Path (Split-Path -Parent $sourceRoot) 'foundry-compute-finetuning-export' }
+$python = Join-Path $sourceRoot '.venv/Scripts/python.exe'
+if (-not (Test-Path $python)) { $python = 'python' }
+
+if (-not $Stage) {
+    $Stage = Join-Path $sourceRoot ("outputs/site-export-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    # One archive stage from the committed revision. The 40 MB cap is the zip delivery budget, not a
+    # repository limit, so a too_large export is accepted here and restored to plain files.
+    & $python (Join-Path $PSScriptRoot 'customer_copy.py') export --source $sourceRoot --destination $Stage --revision HEAD --archive-stage 0
+    $status = if (Test-Path (Join-Path $Stage 'CUSTOMER-COPY.json')) { (Get-Content (Join-Path $Stage 'CUSTOMER-COPY.json') -Raw | ConvertFrom-Json).status } else { '' }
+    if ($status -notin 'complete', 'too_large') { throw "Export failed (exit $LASTEXITCODE, status '$status')." }
+    & $python (Join-Path $Stage 'scripts/customer_copy.py') restore --root $Stage --allow-over-budget
+    if ($LASTEXITCODE -ne 0) { throw "Restore failed (exit $LASTEXITCODE)." }
+}
+
+# The GitHub tree holds plain files; the archive, its index and the restore preface are delivery-only.
+foreach ($name in 'customer-data.tar.xz', 'CONTENTS.md', 'CUSTOMER-COPY.json') {
+    $p = Join-Path $Stage $name
+    if (Test-Path $p) { Remove-Item -LiteralPath $p -Force }
+}
+$readme = Join-Path $Stage 'README.md'
+$text = Get-Content -LiteralPath $readme -Raw
+if ($text.StartsWith('# Restore the workshop before opening its labs')) {
+    $cut = $text.IndexOf("`n---`n")
+    if ($cut -gt 0) { Set-Content -LiteralPath $readme -Value $text.Substring($cut + 5).TrimStart() -NoNewline -Encoding utf8 }
+}
+@(
+    'node_modules/', 'site/build/', 'site/docs/', 'site/.docusaurus/', '.venv/', '.env', 'outputs/',
+    '__pycache__/', '*.pyc', '.ipynb_checkpoints/', 'customer-copy-provenance/'
+) | Set-Content -LiteralPath (Join-Path $Stage '.gitignore') -Encoding utf8
+# Evidence manifests and frozen evaluation plans hash raw bytes, and one frozen source is CRLF on purpose.
+# Store and check out every file byte for byte, whatever core.autocrlf says on the committing or cloning machine.
+@(
+    '# Evidence manifests and frozen evaluation plans hash files byte for byte.',
+    '# Keep every file exactly as committed on every platform.',
+    '* -text'
+) | Set-Content -LiteralPath (Join-Path $Stage '.gitattributes') -Encoding utf8
+$provenance = Join-Path $Stage 'customer-copy-provenance'
+if (Test-Path $provenance) { Remove-Item -LiteralPath $provenance -Recurse -Force }
+# Labelled originals ship only in the customer delivery archive. Say so instead of linking a missing file.
+foreach ($md in Get-ChildItem -LiteralPath $Stage -Recurse -File -Filter '*.md' | Where-Object { $_.FullName -notmatch '[\\/](node_modules|site)[\\/]' }) {
+    $body = [IO.File]::ReadAllText($md.FullName)
+    if ($body -notmatch 'customer-copy-provenance/') { continue }
+    $body = [regex]::Replace($body, '\[([^\]]+)\]\(\s*<?[^)\s>]*customer-copy-provenance/[^)\s>]*>?\s*\)', '$1 (kept in the customer delivery archive, not in this repository)')
+    [IO.File]::WriteAllText($md.FullName, $body, [Text.UTF8Encoding]::new($false))
+}
+foreach ($leftover in Get-ChildItem -LiteralPath $Stage -Recurse -Force -Directory -Filter '__pycache__') {
+    Remove-Item -LiteralPath $leftover.FullName -Recurse -Force
+}
+# Build-history names (the coordination tool, the review agents, the owner, unpublished note paths) get
+# neutral labels, recorded per file with source and published SHA-256 in PUBLISHED-COPY.json.
+& node (Join-Path $PSScriptRoot 'relabel_publish.mjs') $Stage
+if ($LASTEXITCODE -ne 0) { throw 'Relabel failed. Nothing was published.' }
+
+# Working-repo screenshots never ship (the exporter excludes them; this is the second gate).
+if (Test-Path (Join-Path $Stage 'evidence/site')) { throw 'evidence/site is in the stage. Nothing was published.' }
+& node (Join-Path $PSScriptRoot 'scan_publish.mjs') --self-test
+if ($LASTEXITCODE -ne 0) { throw 'Scanner self-test failed. Nothing was published.' }
+
+$terms = Join-Path $sourceRoot 'outputs/publish-terms.txt'
+$scanArgs = @((Join-Path $PSScriptRoot 'scan_publish.mjs'), $Stage)
+if (Test-Path $terms) { $scanArgs += @('--extra-terms', $terms) }
+& node @scanArgs
+if ($LASTEXITCODE -ne 0) { throw 'Confidentiality scan failed. Nothing was published.' }
+& node (Join-Path $PSScriptRoot 'check-repo-links.mjs') $Stage
+if ($LASTEXITCODE -ne 0) { throw 'Repository link check failed. Nothing was published.' }
+
+$big = Get-ChildItem -LiteralPath $Stage -Recurse -File | Where-Object Length -gt 50MB
+if ($big) { throw "Files over 50 MB cannot be pushed: $($big.FullName -join ', ')" }
+
+if (-not (Test-Path (Join-Path $ExportRepo '.git'))) {
+    New-Item -ItemType Directory -Force $ExportRepo | Out-Null
+    git -C $ExportRepo init -b main | Out-Null
+    git -C $ExportRepo remote add origin $Remote
+}
+git -C $ExportRepo config core.autocrlf false
+# Mirror the staged tree; the export working copy keeps only its own .git.
+robocopy $Stage $ExportRepo /MIR /XD (Join-Path $ExportRepo '.git') (Join-Path $Stage 'site/node_modules') /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)." }
+
+# A push always ships a built, link-checked and scanned site: the rendered pages are scanned, not only their sources.
+if ($Push) { $Build = $true }
+if ($Build) {
+    Push-Location (Join-Path $ExportRepo 'site')
+    try {
+        if (Test-Path 'package-lock.json') { npm ci --no-audit --no-fund } else { npm install --no-audit --no-fund }
+        if ($LASTEXITCODE -ne 0) { throw 'npm install failed.' }
+        npm run build
+        if ($LASTEXITCODE -ne 0) { throw 'Site build failed.' }
+        node scripts/check-built-links.mjs build
+        if ($LASTEXITCODE -ne 0) { throw 'Built-site link check failed.' }
+    } finally { Pop-Location }
+    & node (Join-Path $PSScriptRoot 'scan_publish.mjs') (Join-Path $ExportRepo 'site/build') @(if (Test-Path $terms) { '--extra-terms', $terms })
+    if ($LASTEXITCODE -ne 0) { throw 'Confidentiality scan of the built site failed. Nothing was published.' }
+    & node (Join-Path $PSScriptRoot 'check-repo-links.mjs') $ExportRepo (Join-Path $ExportRepo 'site/build')
+    if ($LASTEXITCODE -ne 0) { throw 'A GitHub link in the built site targets a file that is not in the export. Nothing was published.' }
+}
+
+git -C $ExportRepo add -A
+git -C $ExportRepo -c user.name='Kapil Dhanger' -c user.email='dhangerkapil@users.noreply.github.com' commit -q -m $Message
+if ($LASTEXITCODE -ne 0) { Write-Host 'Nothing new to commit.' }
+if ($Push) {
+    git -C $ExportRepo push -u origin main
+    if ($LASTEXITCODE -ne 0) { throw 'Push failed.' }
+}
+Write-Host "Export working copy: $ExportRepo"

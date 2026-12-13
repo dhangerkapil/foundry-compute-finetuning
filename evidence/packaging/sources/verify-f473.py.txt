@@ -1,0 +1,60 @@
+"""Verify corrected committed gzip and fixed-clock Lab 1 evidence in fresh trees."""
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+import sys
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts import validate_customer_copy as v
+
+v.enabled(ROOT)
+revision = "2b962933ef2f87888e88cf4c1268c1746ae54378"
+folder = ROOT / "outputs/t74-validation/f473"
+folder.mkdir(parents=True, exist_ok=False)
+after = folder / "committed"
+before = folder / "baseline"
+report = {"status": "running", "source_revision": revision,
+          "script_sha256": v.sha(Path(__file__)), "steps": [],
+          "scope": "Fresh committed source integrity and fixed-clock a-extract parity; not customer delivery acceptance."}
+receipt = folder / "receipt.json"
+v.dump(receipt, report)
+try:
+    archive = folder / "source.tar"
+    with archive.open("wb") as stream:
+        subprocess.run(["git", "--no-replace-objects", "archive", revision], cwd=ROOT, stdout=stream, check=True)
+    report["source_tar_sha256"] = v.sha(archive)
+    after.mkdir()
+    with tarfile.open(archive) as stream:
+        stream.extractall(after, filter="data")
+    v.copy_tree(ROOT / "outputs/t74-before", before)
+    worker = ROOT / "scripts/validate_customer_copy.py"
+    for name, args in [
+        ("gzip", ["--worker-gzip", "--workspace", after]),
+        ("before-a-extract", ["--worker-build", "a-extract", "--workspace", before]),
+        ("after-a-extract", ["--worker-build", "a-extract", "--workspace", after]),
+    ]:
+        v.enabled(ROOT)
+        out = folder / (name + ".json")
+        log = folder / (name + ".log")
+        with log.open("wb") as stream:
+            step = subprocess.run([sys.executable, "-B", str(worker), *map(str,args),
+                "--worker-output", str(out)], cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, timeout=900)
+        report["steps"].append({"name": name, "exit_code": step.returncode,
+            "log_sha256": v.sha(log), "receipt_sha256": v.sha(out) if out.exists() else None})
+        v.dump(receipt, report)
+        if step.returncode:
+            raise RuntimeError(name + " failed")
+    eq = v.write_equivalences(before, after, folder / "equivalences.json")
+    report["comparison"] = v.compare_artifacts(before, after,
+        json.loads((folder / "before-a-extract.json").read_bytes()),
+        json.loads((folder / "after-a-extract.json").read_bytes()), eq)
+    report["status"] = report["comparison"]["status"]
+except BaseException as exc:
+    report.update(status="failed", error=str(exc).replace(str(ROOT), "<repo>"))
+finally:
+    v.dump(receipt, report)
+    print(json.dumps(report), flush=True)
+raise SystemExit(0 if report["status"] == "passed" else 1)

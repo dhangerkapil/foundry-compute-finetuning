@@ -1,0 +1,54 @@
+Task: read a UK customer complaint file sent to a bank, payment firm or insurer and return the FCA complaints-reporting code (product and issue) for every distinct issue the customer raises, with the primary root cause first.
+
+Rules:
+- The user message is a packet of documents. Each document starts with a header line "=== Document k of n: <type>, <date>, <source> ===". Read the whole packet: an issue can first be raised in a follow-up message or a call note, not only in the first contact.
+- Code each distinct issue once. Text quoted from an earlier message (lines starting with ">") does not raise an issue again. The firm's replies and internal case notes do not raise issues.
+- Work out the product from how the customer describes the account or service, even when the product name is not used. One file can involve more than one product.
+- When two labels for the product both fit an issue, choose the more specific one; a label whose name starts with Other is only for problems no other label covers.
+- Put the primary root cause first: the issue the customer says is the main reason for the complaint, or, when the customer does not say, the first issue raised. List the other codes after it in the order first raised.
+- Return only one JSON object that matches the JSON schema at the end. No other text, no markdown.
+
+Allowed codes:
+FCA-ATM-01: ATM withdrawals > Charges, Fees and Commission
+FCA-BC-01: Buildings and Contents Insurance > Claim Outcome
+FCA-BC-02: Buildings and Contents Insurance > Mis-selling/ Non-Disclosure/ Misrepresentation
+FCA-BC-03: Buildings and Contents Insurance > Customer Service and Policy Administration
+FCA-CPI-01: Card Protection Insurance > Mis-selling/ Non-Disclosure/ Misrepresentation
+FCA-DCC-01: Debit cards/cash cards > Chargebacks
+FCA-DCC-02: Debit cards/cash cards > Disputed transactions - card payments
+FCA-DCC-03: Debit cards/cash cards > Fraud - unauthorised payments
+FCA-DCC-04: Debit cards/cash cards > Account Operation - Blocks and Suspensions
+FCA-DCC-05: Debit cards/cash cards > Digital wallets - card/ account takeover fraud
+FCA-DCC-06: Debit cards/cash cards > Continuous payment authorities - cancellation issues and disputed payments
+FCA-EM-01: E-money (issuing/ distributing/redeeming) > Account access - app functionality issues
+FCA-EM-02: E-money (issuing/ distributing/redeeming) > Account access - customer due diligence checks and/or application declined
+FCA-EM-03: E-money (issuing/ distributing/redeeming) > Account closures/ terminations
+FCA-FPS-01: Credit transfer - FPS > Fraud - authorised push payments (APP) - FPS
+FCA-FPS-02: Credit transfer - FPS > Payment delays - operational disruptions (including IT issues)
+FCA-FPS-03: Credit transfer - FPS > Payment delays - customer due diligence checks
+FCA-GAD-01: Gadget (including Mobile Phone) Insurance > Product Performance/ Features
+FCA-INTL-01: Credit transfer - International > Fraud - authorised push payments (APP) - international payments
+FCA-MOT-01: Motor Insurance > Claims Handling and Delays
+FCA-MOT-02: Motor Insurance > Claim Outcome
+FCA-MOT-03: Motor Insurance > Product Fair Value
+FCA-MR-01: Money remittance > Misleading/unclear pricing for FX remittance services
+FCA-MR-02: Money remittance > Services provided by agents and distributors
+FCA-OD-01: Overdrafts > Irresponsibility of Lending and/or Unaffordability of Product
+FCA-OD-02: Overdrafts > Price, Sums, Fees and Charges
+FCA-OD-03: Overdrafts > Financial Difficulties
+FCA-PCA-01: Personal Current Account > Access to Product (inc. temporary restrictions)
+FCA-PCA-02: Personal Current Account > Product Features or Performance
+FCA-PCA-03: Personal Current Account > Price, Sums, Fees and Charges
+FCA-PCA-04: Personal Current Account > Errors/Not Following Instructions
+FCA-PCA-05: Personal Current Account > Delays/Timescales
+FCA-PCA-06: Personal Current Account > General administration and customer support during product life
+FCA-PCA-07: Personal Current Account > Fraud
+FCA-PET-01: Pet Insurance > Claims Handling and Delays
+FCA-PET-02: Pet Insurance > Fees and Charges
+FCA-PKG-01: Packaged accounts > Mis-Sale
+FCA-PKG-02: Packaged accounts > Information Provision or Content
+FCA-TRV-01: Travel Insurance > Claim Outcome
+FCA-TRV-02: Travel Insurance > Product Information Disclosure
+
+JSON schema:
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"code":{"type":"array","minItems":1,"maxItems":6,"uniqueItems":true,"items":{"type":"string","enum":["FCA-ATM-01","FCA-BC-01","FCA-BC-02","FCA-BC-03","FCA-CPI-01","FCA-DCC-01","FCA-DCC-02","FCA-DCC-03","FCA-DCC-04","FCA-DCC-05","FCA-DCC-06","FCA-EM-01","FCA-EM-02","FCA-EM-03","FCA-FPS-01","FCA-FPS-02","FCA-FPS-03","FCA-GAD-01","FCA-INTL-01","FCA-MOT-01","FCA-MOT-02","FCA-MOT-03","FCA-MR-01","FCA-MR-02","FCA-OD-01","FCA-OD-02","FCA-OD-03","FCA-PCA-01","FCA-PCA-02","FCA-PCA-03","FCA-PCA-04","FCA-PCA-05","FCA-PCA-06","FCA-PCA-07","FCA-PET-01","FCA-PET-02","FCA-PKG-01","FCA-PKG-02","FCA-TRV-01","FCA-TRV-02"]}}},"required":["code"],"additionalProperties":false}

@@ -1,0 +1,877 @@
+{
+  "deployment": "fsi-lab04-tuned-t75-retry1a-globalstandard",
+  "model": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+  "version": null,
+  "dataset_sha256": "fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e",
+  "prompt_sha256": "8963b85e013f01c3181df86497ed71111a280586996b51eedcc86a09c75070f7",
+  "grader_sha256": "372152da5919cdcbadb5fc6dcffedc118bf71c878c73a0b7b283eb0fed94917a",
+  "options": {
+    "max_completion_tokens": 4096
+  },
+  "spec_sha256": "4d2913f6d6fff2f369296e3d638157aa33ca94a065ded869b05c3b6ce3cea77a",
+  "sample_count": 20,
+  "at": "2026-12-12T00:08:37+00:00",
+  "complete": true,
+  "rows": [
+    {
+      "id": "mai-day_count-06",
+      "topic": "day_count",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:04+00:00",
+      "request_sha256": "270b4d354168fd629c729145eacbc91dc666713dd7d1e6ed04a23fd3cdf09d33",
+      "response": {
+        "output": "from datetime import date\n\ndef actual_actual_isda(start, end):\n    cursor = date.fromisoformat(start)\n    finish = date.fromisoformat(end)\n    total = 0.0\n    while cursor < finish:\n        boundary = date(cursor.year + 1, 1, 1)\n        stop = min(boundary, finish)\n        leap = (cursor.year % 4 == 0 and (cursor.year % 100 != 0 or cursor.year % 400 == 0))\n        basis = 366 if leap else 365\n        total += (stop - cursor).days / basis\n        cursor = stop\n    return total",
+        "latency_seconds": 17.195822800000315,
+        "prompt_tokens": 295,
+        "completion_tokens": 1103,
+        "total_tokens": 1398,
+        "request_id": "53163edd-f2e8-4377-939d-64c219d5fb75",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 960,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.975,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.025,
+      "request_error": null
+    },
+    {
+      "id": "mai-day_count-07",
+      "topic": "day_count",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:21+00:00",
+      "request_sha256": "b2baf7ef34fd7fa56464e332c55473994734556634c8d7f61e0e335d2e5eb3c7",
+      "response": {
+        "output": "from datetime import date, timedelta\n\ndef portfolio_day_fractions(periods):\n    result = []\n    for start,end,basis in periods:\n        days = (date.fromisoformat(end)-date.fromisoformat(start)).days\n        result.append(days/basis)\n    return result",
+        "latency_seconds": 5.123478000001342,
+        "prompt_tokens": 266,
+        "completion_tokens": 641,
+        "total_tokens": 907,
+        "request_id": "db6fb0d8-fa58-9da2-ba12-8d94bbc3882f",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 576,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.99285714,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.007142857142857143,
+      "request_error": null
+    },
+    {
+      "id": "mai-accrued_interest-06",
+      "topic": "accrued_interest",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:27+00:00",
+      "request_sha256": "be2a1614c79333a29825c813e27b7587cb1f07d13ce53bf07d02cc02f2adea70",
+      "response": {
+        "output": "def ex_coupon_accrual(coupon, elapsed, period_days, ex_coupon):\n    return coupon * elapsed / period_days - (coupon if ex_coupon else 0)",
+        "latency_seconds": 2.079446800002188,
+        "prompt_tokens": 235,
+        "completion_tokens": 364,
+        "total_tokens": 599,
+        "request_id": "3c03b89e-7ef7-482b-9263-4e4ce9245de5",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 320,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-accrued_interest-07",
+      "topic": "accrued_interest",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:30+00:00",
+      "request_sha256": "a76dfe892d142540bd30eaa78f369c43166e5a16373da930bceefb644484b6ab",
+      "response": {
+        "output": "def amortizing_accrual(opening, annual_rate, segments):\n    balance = opening\n    total = 0.0\n    for days,repayment in segments:\n        total += balance*annual_rate*days/365\n        balance -= repayment\n    return total",
+        "latency_seconds": 2.986080000002403,
+        "prompt_tokens": 269,
+        "completion_tokens": 641,
+        "total_tokens": 910,
+        "request_id": "014ff394-0d42-423e-a9df-4032d61418a0",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 576,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-settlement-06",
+      "topic": "settlement",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:35+00:00",
+      "request_sha256": "86a9d716ac82c6ad14f4fb1b9a6e811356ec446abed2f35e21fb5b14e4de1a7f",
+      "response": {
+        "output": "from datetime import date, timedelta\n\ndef modified_following(value, holidays):\n    original = date.fromisoformat(value)\n    day = original\n    while day.weekday() >= 5 or day.isoformat() in holidays:\n        day += timedelta(days=1)\n    if day.month != original.month:\n        day = original\n        while day.weekday() >= 5 or day.isoformat() in holidays:\n            day -= timedelta(days=1)\n    return day.isoformat()",
+        "latency_seconds": 2.491198700001405,
+        "prompt_tokens": 296,
+        "completion_tokens": 555,
+        "total_tokens": 851,
+        "request_id": "e0e16044-eb8b-40c7-8a57-8e024973ffcb",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 448,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.99545455,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.004545454545454546,
+      "request_error": null
+    },
+    {
+      "id": "mai-settlement-07",
+      "topic": "settlement",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:38+00:00",
+      "request_sha256": "7eaf939d5fa73e8761eec261599d499072b201be3ce55899aa7c9b79826d50cc",
+      "response": {
+        "output": "from datetime import date, timedelta\n\ndef cutoff_settlement(trade_date, minute, cutoff, holidays):\n    day = date.fromisoformat(trade_date)\n    lag = 2 if minute >= cutoff else 1\n    while lag > 0:\n        day += timedelta(days=1)\n        if day.weekday() < 5 and day.isoformat() not in holidays:\n            lag -= 1\n    return day.isoformat()",
+        "latency_seconds": 8.201842200003739,
+        "prompt_tokens": 305,
+        "completion_tokens": 1891,
+        "total_tokens": 2196,
+        "request_id": "99809afe-f694-4d69-aab5-f790133301f3",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1792,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.99444444,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.005555555555555556,
+      "request_error": null
+    },
+    {
+      "id": "mai-check_digits-03",
+      "topic": "check_digits",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:47+00:00",
+      "request_sha256": "4d801d0b1b5edacb95475b4c0e3da6bb5459571da8546c07d560c825acc14ffc",
+      "response": {
+        "output": "def iban_remainder(iban):\n    moved = iban[4:] + iban[:4]\n    digits = ''\n    for char in moved:\n        digits += str(ord(char)-55) if char.isalpha() else char\n    return int(digits) % 97",
+        "latency_seconds": 2.650450000001001,
+        "prompt_tokens": 263,
+        "completion_tokens": 576,
+        "total_tokens": 839,
+        "request_id": "5b46dd06-77c9-4880-83a2-fbb50ee28bd1",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-check_digits-04",
+      "topic": "check_digits",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:50+00:00",
+      "request_sha256": "b6d63d63192e00fe26272e9dbb5107e0fdf40cb9561358bba241263c2d0a3817",
+      "response": {
+        "output": "def iban_valid(iban):\n    value = iban.replace(' ','').upper()\n    moved = value[4:] + value[:4]\n    digits = ''\n    for char in moved:\n        digits += str(ord(char)-55) if char.isalpha() else char\n    return int(digits) % 97 == 1",
+        "latency_seconds": 2.3504442000048584,
+        "prompt_tokens": 279,
+        "completion_tokens": 460,
+        "total_tokens": 739,
+        "request_id": "84663432-a476-4950-becd-549769b54fd3",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-check_digits-07",
+      "topic": "check_digits",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:07:52+00:00",
+      "request_sha256": "2bca3cdff42b665260d2d3f20fa6a2c1388372b22482e5033ea182f46457aa2a",
+      "response": {
+        "output": "def iban_check_digits(country, bban):\n    digits = ''\n    for char in bban + country + '00':\n        digits += str(ord(char) - 55) if char.isalpha() else char\n    value = 98 - int(digits) % 97\n    return ('0' if value < 10 else '') + str(value)",
+        "latency_seconds": 7.082774099995731,
+        "prompt_tokens": 275,
+        "completion_tokens": 1555,
+        "total_tokens": 1830,
+        "request_id": "898cdb3b-db58-4519-bc2d-ae52423808c7",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1472,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.975,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.025,
+      "request_error": null
+    },
+    {
+      "id": "mai-minor_rounding-06",
+      "topic": "minor_rounding",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:00+00:00",
+      "request_sha256": "1e53347277b10f2d3978da8dc20a61e4240c5914b4aabb971906b1d7f2c71e51",
+      "response": {
+        "output": "def allocate_minor(total, parts):\n    return [total//parts + (1 if index < total%parts else 0) for index in range(parts)]",
+        "latency_seconds": 2.3925885999997263,
+        "prompt_tokens": 237,
+        "completion_tokens": 425,
+        "total_tokens": 662,
+        "request_id": "d1822fb0-71cc-9c58-b89f-c39d675534c4",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-minor_rounding-07",
+      "topic": "minor_rounding",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:02+00:00",
+      "request_sha256": "a8af5215c0c00adbec376d743e77473a69b66d0f7103bfcce82dc1b1af8d575d",
+      "response": {
+        "output": "from decimal import Decimal, ROUND_HALF_UP\n\ndef currency_invoice_minor(lines):\n    exponents = {'JPY': 0, 'USD': 2, 'EUR': 2, 'KWD': 3}\n    totals = {}\n    for currency, amount in lines:\n        scale = Decimal(10) ** exponents[currency]\n        minor = int((Decimal(amount) * scale).quantize(Decimal('1'), rounding=ROUND_HALF_UP))\n        totals[currency] = totals.get(currency, 0) + minor\n    return totals",
+        "latency_seconds": 6.44258400000399,
+        "prompt_tokens": 323,
+        "completion_tokens": 1657,
+        "total_tokens": 1980,
+        "request_id": "c41e0f9f-39b1-4e3a-8e92-039199d7eac5",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1536,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.96666667,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.03333333333333333,
+      "request_error": null
+    },
+    {
+      "id": "mai-fx_rates-06",
+      "topic": "fx_rates",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:09+00:00",
+      "request_sha256": "8ff60647d48fa3a7893deb9433f19128176d0738c96ccf84e3445f5fbe03b3c9",
+      "response": {
+        "output": "def cross_bid_ask(base_bid, base_ask, quote_bid, quote_ask):\n    return [quote_bid/base_ask, quote_ask/base_bid]",
+        "latency_seconds": 2.5345667000001413,
+        "prompt_tokens": 241,
+        "completion_tokens": 555,
+        "total_tokens": 796,
+        "request_id": "3cb5089f-4da3-4cb9-82eb-350c66b09d62",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-fx_rates-07",
+      "topic": "fx_rates",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:12+00:00",
+      "request_sha256": "9096e9bf40d95c41d549bd74000709c5e632b6c3099a0ddfa6c9519a68dac021",
+      "response": {
+        "output": "def net_fx_settlement(cashflows, target, rates):\n    total = 0.0\n    for currency,amount in cashflows:\n        total += amount if currency == target else amount*rates[currency]\n    return total",
+        "latency_seconds": 2.3237968999965233,
+        "prompt_tokens": 259,
+        "completion_tokens": 441,
+        "total_tokens": 700,
+        "request_id": "0dff0a87-3b10-4b66-b026-891a0510a982",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-premium_proration-04",
+      "topic": "premium_proration",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:14+00:00",
+      "request_sha256": "3a1c05a6943c91283a5100afd5f8d700b05a5f768e6d7e142169dcaac0a9bdb5",
+      "response": {
+        "output": "from datetime import date, timedelta\ndef policy_overlap_days(policy_start, policy_end, window_start, window_end):\n    start = max(date.fromisoformat(policy_start),date.fromisoformat(window_start))\n    end = min(date.fromisoformat(policy_end),date.fromisoformat(window_end))\n    return max(0,(end-start).days)",
+        "latency_seconds": 3.413251099998888,
+        "prompt_tokens": 274,
+        "completion_tokens": 783,
+        "total_tokens": 1057,
+        "request_id": "909fdce7-d754-40fd-bfca-b199ce8456cc",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 704,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-premium_proration-07",
+      "topic": "premium_proration",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:18+00:00",
+      "request_sha256": "74344fa3b247c0c4e684497bb8359c02d1d3e0b10ab400e5d8830e1cd9eb429d",
+      "response": {
+        "output": "from datetime import date, timedelta\ndef dated_endorsements(policy_end, changes, year_days):\n    end = date.fromisoformat(policy_end)\n    total = 0.0\n    for effective,delta in changes:\n        days = max(0, (end-date.fromisoformat(effective)).days)\n        total += delta*days/year_days\n    return total",
+        "latency_seconds": 7.948975599996629,
+        "prompt_tokens": 283,
+        "completion_tokens": 1877,
+        "total_tokens": 2160,
+        "request_id": "b8565f55-91ff-4f9b-908b-831c97e18bf3",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1792,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-loss_ratio-04",
+      "topic": "loss_ratio",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:27+00:00",
+      "request_sha256": "63ffd07538974eb3a6e953f20354e98dcc346b4e2beafb81df83295fde022b99",
+      "response": {
+        "output": "def combined_ratio(losses, expenses, earned):\n    return (losses+expenses)/earned",
+        "latency_seconds": 1.1147359000024153,
+        "prompt_tokens": 209,
+        "completion_tokens": 156,
+        "total_tokens": 365,
+        "request_id": "e8d93ae5-e230-47d4-b7e3-6bea2741651d",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 128,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-loss_ratio-07",
+      "topic": "loss_ratio",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:28+00:00",
+      "request_sha256": "7193801becfad399ab3e5a05e44ffc253aa44a8af3cee82b1ff68bf0ce4da409",
+      "response": {
+        "output": "def calendar_incurred_ratio(rows):\n    if not rows:\n        return None\n    incurred = 0.0\n    earned = 0.0\n    for paid, opening, closing, premium in rows:\n        incurred += paid + closing - opening\n        earned += premium\n    return incurred / earned",
+        "latency_seconds": 1.6762388999995892,
+        "prompt_tokens": 276,
+        "completion_tokens": 329,
+        "total_tokens": 605,
+        "request_id": "b60ebd14-f2a9-4115-a6da-136c66da4fc2",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 256,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.98888889,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.011111111111111112,
+      "request_error": null
+    },
+    {
+      "id": "mai-fee_tiers-07",
+      "topic": "fee_tiers",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:30+00:00",
+      "request_sha256": "93582f7d2ea69bf5bf7b495bc855d8023c5b454ff553d25ca5be33164e6b49cd",
+      "response": {
+        "output": "def account_fee_schedule(balances, threshold, low_rate, high_rate, account_cap):\n    total = 0.0\n    for balance in balances:\n        fee = min(balance, threshold) * low_rate + max(0, balance - threshold) * high_rate\n        total += min(fee, account_cap)\n    return total",
+        "latency_seconds": 2.3704153999933624,
+        "prompt_tokens": 272,
+        "completion_tokens": 527,
+        "total_tokens": 799,
+        "request_id": "e58333d7-de87-4be9-92f9-57113e8ca4ce",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 448,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.99166667,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.008333333333333333,
+      "request_error": null
+    },
+    {
+      "id": "mai-iso_mapping-06",
+      "topic": "iso_mapping",
+      "cohort": "synthetic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:32+00:00",
+      "request_sha256": "233b8bb03e5151c8ea4cee6cd035a6992148fea6830e3e80beccd677e2819b39",
+      "response": {
+        "output": "def map_charges(code):\n    return {'DEBT':'debtor','CRED':'creditor','SHAR':'shared','SLEV':'service_level'}.get(code,'UNKNOWN')",
+        "latency_seconds": 1.2224133999989135,
+        "prompt_tokens": 246,
+        "completion_tokens": 175,
+        "total_tokens": 421,
+        "request_id": "3687ae7b-0f13-42fb-becb-c72784282a03",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 128,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 4,
+      "total": 4,
+      "pass_at_1": true,
+      "reward": 1.0,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.0,
+      "request_error": null
+    },
+    {
+      "id": "mai-iso_mapping-07",
+      "topic": "iso_mapping",
+      "cohort": "realistic",
+      "status": "returned",
+      "at": "2026-12-12T00:08:34+00:00",
+      "request_sha256": "574ed82bacea49116c2dfb10f2ce0871764bd153414dc9a42d1c6e8bd7322560",
+      "response": {
+        "output": "def reconcile_status_batch(transactions):\n    result = []\n    statuses = {'ACSC':'settled','RJCT':'rejected','PDNG':'pending'}\n    for transaction in transactions:\n        code = transaction.get('TxSts','UNKNOWN')\n        result.append({\n            'id': transaction.get('EndToEndId','UNKNOWN'),\n            'status': statuses.get(code,'UNKNOWN'),\n            'reason': transaction.get('StsRsn','UNKNOWN') if code == 'RJCT' else None\n        })\n    return result",
+        "latency_seconds": 3.0381572999976925,
+        "prompt_tokens": 323,
+        "completion_tokens": 692,
+        "total_tokens": 1015,
+        "request_id": "d6ba1fcd-d4c6-42ee-a59e-046340b26acc",
+        "response_diagnostics": {
+          "finish_reason": "stop",
+          "choice_index": 0,
+          "message": {
+            "refusal": null
+          },
+          "usage_details": {
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 576,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          }
+        }
+      },
+      "passed": 3,
+      "total": 3,
+      "pass_at_1": true,
+      "reward": 0.97142857,
+      "error": null,
+      "outcome": "passed",
+      "edit_penalty": 0.02857142857142857,
+      "request_error": null
+    }
+  ]
+}

@@ -1,0 +1,613 @@
+{
+ "name": "Securities settlement break reasons",
+ "version": "1.0",
+ "source": "Original list written for this workshop",
+ "source_url": "",
+ "licence": "Same licence as this repository",
+ "retrieved": "2026-12-10",
+ "notes": "Settlement break and fail reasons for a custody and settlement operations desk, grouped into eight families. Inspired by the kinds of status and reason information carried in settlement status messages, but written from scratch; no message standard code list text is reproduced. typical_desk names the team that would usually own the break. Some siblings are deliberately close (for example quantity mismatch and partial settlement; settlement amount and currency mismatch; missing SSI, wrong place of settlement and wrong safekeeping account).",
+ "labels": [
+  {
+   "code": "SBR-CAH-01",
+   "name": "Corporate action blocking period",
+   "parent": "Corporate actions and holds",
+   "definition": "The securities are blocked for a corporate event, such as an election period or a record date window, so they cannot be delivered.",
+   "cues": [
+    "shares blocked for the tender offer",
+    "position frozen during the election period",
+    "blocked until the record date passes",
+    "corporate action blocking in place",
+    "securities tied up in the voluntary event"
+   ],
+   "typical_desk": "Corporate actions"
+  },
+  {
+   "code": "SBR-CAH-02",
+   "name": "Security suspended or delisted",
+   "parent": "Corporate actions and holds",
+   "definition": "Trading or settlement in the security is suspended, or it has been delisted.",
+   "cues": [
+    "security suspended",
+    "the stock has been delisted",
+    "settlement halted for this ISIN",
+    "trading suspension in place",
+    "instrument no longer eligible"
+   ],
+   "typical_desk": "Corporate actions"
+  },
+  {
+   "code": "SBR-CAH-03",
+   "name": "Legal or regulatory hold",
+   "parent": "Corporate actions and holds",
+   "definition": "The securities or account are frozen by a court order, sanctions rule or regulator.",
+   "cues": [
+    "account frozen by court order",
+    "sanctions screening hold",
+    "regulatory freeze on the position",
+    "legal hold placed on the holding",
+    "blocked pending compliance review"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CAH-04",
+   "name": "Identifier changed by corporate event",
+   "parent": "Corporate actions and holds",
+   "definition": "A corporate event such as a merger or redenomination replaced the security's identifier, and the instruction still uses the old one.",
+   "cues": [
+    "ISIN changed after the merger, instruction uses the old one",
+    "old line no longer valid after the event",
+    "new identifier issued, need to re-instruct",
+    "security exchanged into a new line",
+    "post-event ISIN not updated"
+   ],
+   "typical_desk": "Corporate actions"
+  },
+  {
+   "code": "SBR-CAH-05",
+   "name": "Registration pending",
+   "parent": "Corporate actions and holds",
+   "definition": "Registered securities are waiting for the registrar or transfer agent to re-register them before they can be delivered.",
+   "cues": [
+    "waiting on the registrar",
+    "re-registration not complete",
+    "transfer agent delay",
+    "shares not yet in our name",
+    "registration pending for the delivery"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CPM-01",
+   "name": "Counterparty instruction not received",
+   "parent": "Counterparty and market",
+   "definition": "Our instruction is in the depository but there is no matching instruction from the counterparty.",
+   "cues": [
+    "unmatched, no counterparty instruction",
+    "nothing alleged from the other side",
+    "counterparty has not instructed yet",
+    "waiting for cpty to input",
+    "no match, chased the broker"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CPM-02",
+   "name": "Counterparty lacks securities",
+   "parent": "Counterparty and market",
+   "definition": "The trade is matched but the counterparty cannot deliver because it does not hold enough of the security.",
+   "cues": [
+    "counterparty short of stock",
+    "broker failing to deliver",
+    "they do not have the bonds",
+    "cpty lack of securities",
+    "selling broker fail"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CPM-03",
+   "name": "Counterparty lacks cash",
+   "parent": "Counterparty and market",
+   "definition": "The trade is matched but the counterparty does not have enough cash to pay.",
+   "cues": [
+    "counterparty lacks cash",
+    "buyer not funded",
+    "their side is short of money",
+    "cpty cash shortfall",
+    "waiting for the buyer's funds"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CPM-04",
+   "name": "Counterparty does not recognise the trade",
+   "parent": "Counterparty and market",
+   "definition": "The counterparty says it has no record of the trade or disputes its terms.",
+   "cues": [
+    "counterparty DK'd the trade",
+    "they say they do not know this trade",
+    "broker disputes the booking",
+    "trade rejected as unknown",
+    "no record of the deal on their side"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-CPM-05",
+   "name": "Market holiday or closure",
+   "parent": "Counterparty and market",
+   "definition": "The settlement date falls on a day when the market or the currency is closed.",
+   "cues": [
+    "market closed on settlement date",
+    "local holiday, will settle next business day",
+    "currency holiday for the cash leg",
+    "exchange closed",
+    "non-business day in the market"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CPM-06",
+   "name": "Market infrastructure outage",
+   "parent": "Counterparty and market",
+   "definition": "The depository, payment system or market link had an outage or delay, so settlement did not run as normal.",
+   "cues": [
+    "depository outage this morning",
+    "settlement batch delayed at the CSD",
+    "payment system down",
+    "market link failure",
+    "the cycle did not run on time"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-CSH-01",
+   "name": "Insufficient cash",
+   "parent": "Cash and funding",
+   "definition": "Our settlement account does not hold enough cash to pay for the purchase.",
+   "cues": [
+    "not enough cash in the settlement account",
+    "funding shortfall for this purchase",
+    "lack of cash on our side",
+    "account underfunded for the payment",
+    "need treasury to fund the account"
+   ],
+   "typical_desk": "Treasury"
+  },
+  {
+   "code": "SBR-CSH-02",
+   "name": "Credit line or cash cap exceeded",
+   "parent": "Cash and funding",
+   "definition": "The settlement agent's credit limit or cash cap for the account was reached, so the payment is held.",
+   "cues": [
+    "credit line exceeded at the agent",
+    "cash cap hit, settlement held",
+    "intraday limit breached",
+    "agent will not extend more credit today",
+    "over the overdraft limit at the custodian"
+   ],
+   "typical_desk": "Treasury"
+  },
+  {
+   "code": "SBR-CSH-03",
+   "name": "Currency not funded in time",
+   "parent": "Cash and funding",
+   "definition": "The payment currency was not available because the FX trade that should provide it had not settled. If the two instructions name different currencies, use settlement currency mismatch.",
+   "cues": [
+    "FX for the yen leg has not settled yet",
+    "currency not funded, waiting on the spot trade",
+    "the euro funding arrived late",
+    "FX settlement pending so no cash in currency",
+    "need the FX to land before we can pay"
+   ],
+   "typical_desk": "Treasury"
+  },
+  {
+   "code": "SBR-CSH-04",
+   "name": "Cash cut-off missed",
+   "parent": "Cash and funding",
+   "definition": "The payment for the cash leg was released after the payment system or agent cut-off for the day.",
+   "cues": [
+    "missed the cash cut-off",
+    "payment released after the deadline",
+    "funds sent too late for value today",
+    "past the payment system cut-off",
+    "late cash release"
+   ],
+   "typical_desk": "Treasury"
+  },
+  {
+   "code": "SBR-OPS-01",
+   "name": "Instruction sent late",
+   "parent": "Operational",
+   "definition": "Our instruction reached the depository after its deadline for the intended settlement date.",
+   "cues": [
+    "instruction sent after the deadline",
+    "missed the depository cut-off",
+    "late input of settlement instruction",
+    "instructed too late for today's cycle",
+    "sent post cut-off"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-OPS-02",
+   "name": "Instruction not released",
+   "parent": "Operational",
+   "definition": "The instruction was created but never reached the depository, for example stuck in a queue or repair.",
+   "cues": [
+    "instruction stuck in the repair queue",
+    "never released to the depository",
+    "message failed to go out",
+    "pending in our outbound queue",
+    "sitting unreleased in the system"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-OPS-03",
+   "name": "Duplicate instruction",
+   "parent": "Operational",
+   "definition": "The same settlement was instructed twice, so one instruction is unmatched or would settle twice.",
+   "cues": [
+    "duplicate instruction sent",
+    "trade instructed twice",
+    "two instructions for one trade",
+    "duplicate message to the depository",
+    "cancel the duplicate"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-OPS-04",
+   "name": "Instruction rejected for format",
+   "parent": "Operational",
+   "definition": "The depository or agent rejected the instruction because a field was missing or invalid.",
+   "cues": [
+    "instruction rejected, invalid field",
+    "message failed validation",
+    "depository rejected the format",
+    "mandatory field missing",
+    "rejected for syntax error"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-OPS-05",
+   "name": "Trade amended after instruction",
+   "parent": "Operational",
+   "definition": "The trade was amended or cancelled after the instruction went out and the instruction was not updated to match.",
+   "cues": [
+    "trade amended but instruction not updated",
+    "booking changed after we instructed",
+    "cancel and rebook not reflected",
+    "front office amended the price late",
+    "instruction out of date after the amendment"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-SEC-01",
+   "name": "Insufficient securities",
+   "parent": "Securities availability",
+   "definition": "Our side does not hold enough of the security to deliver, with no incoming delivery expected in time.",
+   "cues": [
+    "we are short the bonds",
+    "not enough position to deliver",
+    "lack of securities on our account",
+    "position insufficient for this sale",
+    "short stock, cannot deliver"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-SEC-02",
+   "name": "Pending receipt from another trade",
+   "parent": "Securities availability",
+   "definition": "We expect to receive the securities from another trade that has itself failed, so this delivery fails too.",
+   "cues": [
+    "waiting on an incoming delivery to cover this sale",
+    "chain fail, we have not received from the other broker",
+    "back-to-back trade, incoming leg not settled",
+    "receipt pending from a failing counterparty",
+    "will deliver once the purchase settles"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-SEC-03",
+   "name": "Securities on loan or recall pending",
+   "parent": "Securities availability",
+   "definition": "The securities are out on a stock loan and a recall has not come back in time to deliver.",
+   "cues": [
+    "stock is out on loan, recall issued",
+    "lent out, waiting for the borrower to return",
+    "recall not received in time",
+    "securities lending recall pending",
+    "position on loan, cannot deliver"
+   ],
+   "typical_desk": "Securities lending"
+  },
+  {
+   "code": "SBR-SEC-04",
+   "name": "Securities blocked or pledged",
+   "parent": "Securities availability",
+   "definition": "The securities are held but blocked as collateral or pledged, so they are not free to deliver.",
+   "cues": [
+    "position is pledged as collateral",
+    "securities blocked in the collateral account",
+    "held under pledge, not available",
+    "earmarked for margin",
+    "blocked position, need release from collateral desk"
+   ],
+   "typical_desk": "Treasury"
+  },
+  {
+   "code": "SBR-SEC-05",
+   "name": "Partial settlement",
+   "parent": "Securities availability",
+   "definition": "Only part of the quantity settled because only part was available, and the rest stays open. If the two instructions show different quantities, use quantity mismatch.",
+   "cues": [
+    "partially settled, 60 percent delivered",
+    "remaining quantity still pending",
+    "partial delivery made, balance to follow",
+    "settled in part, rest outstanding",
+    "only some of the shares went through"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-SEC-06",
+   "name": "Securities in transit between depositories",
+   "parent": "Securities availability",
+   "definition": "The securities are being moved between depositories or markets and have not arrived where the delivery is due.",
+   "cues": [
+    "position still in transit between depositories",
+    "cross-border realignment not complete",
+    "the bridge transfer has not arrived",
+    "securities being moved to the local market",
+    "realignment pending"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-SSI-01",
+   "name": "Counterparty SSI missing",
+   "parent": "Standing settlement instructions",
+   "definition": "No standing settlement instruction is held for the counterparty in that market or currency, so the instruction cannot be completed.",
+   "cues": [
+    "no SSI on file for the counterparty in this market",
+    "cpty SSI missing",
+    "we hold no settlement instructions for them in JPY",
+    "SSI request sent to counterparty, awaiting reply",
+    "trade stuck, nothing in the SSI database for this broker"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-SSI-02",
+   "name": "Counterparty SSI out of date",
+   "parent": "Standing settlement instructions",
+   "definition": "An SSI exists but is no longer valid because the counterparty changed its agent or account and the change was not loaded.",
+   "cues": [
+    "counterparty moved custodian, our SSI is stale",
+    "old agent details still in static",
+    "they changed settlement agent last month",
+    "SSI expired, needs updating",
+    "using an obsolete instruction for this broker"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-SSI-03",
+   "name": "Wrong place of settlement",
+   "parent": "Standing settlement instructions",
+   "definition": "The two sides named different depositories or settlement locations, so the instructions cannot match. If the depository is right but the account at it is wrong, use wrong safekeeping account.",
+   "cues": [
+    "place of settlement mismatch",
+    "they instructed the international depository, we went local",
+    "PSET differs between the two instructions",
+    "wrong CSD on our side",
+    "settlement location does not agree with counterparty"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-SSI-04",
+   "name": "Wrong safekeeping account",
+   "parent": "Standing settlement instructions",
+   "definition": "The depository is right but the securities account number named for one side is wrong.",
+   "cues": [
+    "safekeeping account number wrong on the instruction",
+    "counterparty's account at the depository does not match",
+    "delivering to the wrong sub-account",
+    "SAFE account mismatch",
+    "account at CSD is incorrect"
+   ],
+   "typical_desk": "Settlements"
+  },
+  {
+   "code": "SBR-SSI-05",
+   "name": "Wrong cash correspondent",
+   "parent": "Standing settlement instructions",
+   "definition": "The cash agent or account for the payment leg is wrong or missing, so the money side cannot settle.",
+   "cues": [
+    "cash correspondent incorrect for USD leg",
+    "wrong nostro on the instruction",
+    "counterparty's cash agent missing",
+    "payment details for the cash side are wrong",
+    "cash account at the agent does not match"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-STA-01",
+   "name": "Security not set up",
+   "parent": "Static data and reference",
+   "definition": "The security is not in the internal reference data, so the trade or instruction cannot be generated.",
+   "cues": [
+    "new issue not set up in the security master",
+    "instrument missing from static",
+    "ISIN not on our database",
+    "need the security created before we can instruct",
+    "security set-up outstanding"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-STA-02",
+   "name": "Counterparty or account not set up",
+   "parent": "Static data and reference",
+   "definition": "The counterparty, its legal identifier or our own account for it is missing from internal reference data.",
+   "cues": [
+    "new counterparty not set up",
+    "LEI missing on the client record",
+    "account not opened in static",
+    "counterparty record incomplete",
+    "client account set-up pending"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-STA-03",
+   "name": "Account not eligible in market",
+   "parent": "Static data and reference",
+   "definition": "Our account at the local agent or depository is not open or not enabled for this market or instrument type.",
+   "cues": [
+    "our account is not open in this market",
+    "sub-custodian account not enabled for this instrument type",
+    "market access not set up",
+    "no account at the local agent yet",
+    "account not eligible for this depository"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-STA-04",
+   "name": "Settlement calendar wrong in reference data",
+   "parent": "Static data and reference",
+   "definition": "The internal holiday calendar or settlement cycle for the market is wrong, so the system calculated the wrong settlement date.",
+   "cues": [
+    "holiday calendar wrong in static",
+    "system used T+2 for a T+1 market",
+    "settlement cycle set up incorrectly",
+    "calendar missing a local holiday",
+    "default settle date rule wrong"
+   ],
+   "typical_desk": "Static data"
+  },
+  {
+   "code": "SBR-TDM-01",
+   "name": "Quantity mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "The two instructions show different quantities or nominal amounts, so they do not match. If both agree but only part could be delivered, use partial settlement.",
+   "cues": [
+    "quantity differs from counterparty",
+    "we have 10,000 shares, they have 1,000",
+    "nominal mismatch on the bond",
+    "units do not agree",
+    "qty break"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-02",
+   "name": "Settlement amount mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "The cash amounts on the two instructions differ by more than the matching tolerance, in the same currency. If the currencies differ, use settlement currency mismatch.",
+   "cues": [
+    "settlement amount out of tolerance",
+    "cash amount does not match counterparty",
+    "difference of 1,250 on the consideration",
+    "money break on the trade",
+    "net amount disagrees"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-03",
+   "name": "Settlement currency mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "The two instructions name different settlement currencies.",
+   "cues": [
+    "they instructed in USD, we have EUR",
+    "currency mismatch on the cash leg",
+    "settlement currency differs",
+    "wrong currency on our instruction",
+    "CCY break"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-04",
+   "name": "Deal price mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "The two sides booked different prices, which usually also shows up as an amount difference. Code the price when the price is the root cause.",
+   "cues": [
+    "price booked differs from the broker's confirmation",
+    "we have 101.25, they have 101.52",
+    "price mismatch causing the amount break",
+    "wrong deal price booked",
+    "execution price disagrees"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-05",
+   "name": "Accrued interest mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "For a bond trade, the two sides calculated accrued interest differently, causing an amount difference.",
+   "cues": [
+    "accrued interest differs",
+    "day count convention mismatch on the bond",
+    "counterparty's accrued is two days higher",
+    "interest calculation break",
+    "accrued days do not agree"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-06",
+   "name": "Settlement date mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "The two instructions show different intended settlement dates.",
+   "cues": [
+    "settlement date mismatch",
+    "they have T+1, we booked T+2",
+    "value date differs",
+    "ISD does not match",
+    "wrong settle date on our side"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-07",
+   "name": "Security identifier mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "The two instructions name different securities or identifiers, for example a typo in the ISIN or a different share line.",
+   "cues": [
+    "ISIN differs from counterparty",
+    "wrong security code on the instruction",
+    "they booked the other share class",
+    "identifier mismatch",
+    "instrument does not match"
+   ],
+   "typical_desk": "Trade support"
+  },
+  {
+   "code": "SBR-TDM-08",
+   "name": "Settlement type mismatch",
+   "parent": "Trade details mismatch",
+   "definition": "One side instructed delivery against payment and the other free of payment, or another settlement type difference.",
+   "cues": [
+    "we sent DVP, they sent FOP",
+    "settlement type mismatch",
+    "free versus against payment",
+    "they instructed free of payment by mistake",
+    "transaction type does not match"
+   ],
+   "typical_desk": "Settlements"
+  }
+ ]
+}

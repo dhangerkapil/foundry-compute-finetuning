@@ -1,0 +1,87 @@
+{
+  "task": "T13",
+  "deployment": "fsi-lab00-oss120b-b77a",
+  "started_at": "2026-12-12T22:14:40.131518+00:00",
+  "operation": "read_only_identity_check",
+  "cloud_mutations": 0,
+  "inference_calls": 0,
+  "checks": {
+    "mapped_tenant": true,
+    "mapped_subscription": true,
+    "inherited_cli_profile": true,
+    "account_matches_local_configuration": true,
+    "resource_group_matches_local_configuration": true,
+    "cli_tenant": true,
+    "cli_subscription": true,
+    "cli_account": true,
+    "exact_name": true,
+    "exact_configured_account_path": true,
+    "workshop_tag": true,
+    "expected_model": true,
+    "exactly_one_registry_row": true
+  },
+  "observed": {
+    "name": "fsi-lab00-oss120b-b77a",
+    "workshop_tag": "fsi-ft",
+    "model": {
+      "name": "gpt-oss-120b",
+      "version": "1",
+      "format": "OpenAI-OSS"
+    },
+    "sku": {
+      "capacity": 1000,
+      "name": "GlobalStandard"
+    },
+    "provisioning_state": "Succeeded"
+  },
+  "registry_at_check": {
+    "name": "fsi-lab00-oss120b-b77a",
+    "type": "deployment",
+    "created": "2026-12-10T23:23:24+00:00",
+    "owner_task": "T3",
+    "delete_by": "2026-12-17T06:12:00+00:00",
+    "status": "active"
+  },
+  "status": "verified_present",
+  "completed_at": "2026-12-12T22:14:57.063715+00:00",
+  "job_id": "J829",
+  "run_id": "20261212-170106-resume-T13-agent_b",
+  "lifecycle_disposition": "Ownership handoff completed; deployment retained under T79 with the existing deadline. The live identity observation above is from J829, not a new cloud check.",
+  "prior_attempt": {
+    "job_id": "J823",
+    "status": "failed_before_cloud_access",
+    "reason": "MCP durable launcher did not inherit mapped Azure environment; unchanged audit passed through the mapped parent CLI launcher."
+  },
+  "handoff": {
+    "recorded_at": "2026-12-13T00:05:28.225102+00:00",
+    "run_id": "20261212-190325-resume-T13-agent_b",
+    "status": "ownership_transferred",
+    "from_owner_task": "T3",
+    "to_owner_task": "T79",
+    "delete_by": "2026-12-17T06:12:00Z",
+    "deadline_extended": false,
+    "lead_decision": {
+      "question_id": "Q49",
+      "answered_by": "copilot",
+      "answered_at": "2026-12-12T22:50:41+00:00",
+      "disposition": "Retain the exact deployment. T79 owns deletion after the last current consumer finishes, or an explicit handoff to T78 or T83 before the unchanged deadline, recorded on the bus and in the resource registry. Any later extension requires a lead decision."
+    },
+    "owner_acceptance": {
+      "question_id": "Q52",
+      "answered_by": "agent_a",
+      "answered_at": "2026-12-12T23:01:37+00:00",
+      "claim": "T79 accepts lifecycle ownership for further calibration use and will release its use when the last calibration consumer ends. No test-split calls are claimed."
+    },
+    "prior_claims": {
+      "T7": "Released its claim.",
+      "T11": "Approved with no active resources.",
+      "T9": "Earlier comparator claim through its comparison or the existing delete-by.",
+      "T79": "J813 calibration is the concrete consumer cited in Q49; Q52 accepts further calibration use."
+    },
+    "registry_path": "evidence/RESOURCES.md",
+    "cloud_mutations": 0,
+    "inference_calls": 0,
+    "new_paid_operations": 0,
+    "deletion_claimed": false
+  }
+}

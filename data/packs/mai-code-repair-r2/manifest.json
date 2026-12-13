@@ -1,0 +1,265 @@
+{
+  "generator_version": "1.3.0",
+  "grader_revision": "2.0.0",
+  "grader_sha256": "6fc0cd76a1f4b82f840321f0efa4cce09f263e2c3436244657c00df5f58e3c7d",
+  "mix": {
+    "train": [
+      null,
+      6,
+      4,
+      0
+    ],
+    "validation": [
+      0,
+      1,
+      2,
+      1
+    ],
+    "test": [
+      0,
+      2,
+      3,
+      3
+    ]
+  },
+  "system_prompt_sha256": "7ed95b6b21b8cdbaedf92972d5dbc92bb3c775e3014520f2582be52c106c4d43",
+  "splits": {
+    "train": {
+      "tasks": 83,
+      "by_bugs": {
+        "1": 33,
+        "2": 30,
+        "3": 20,
+        "4": 0
+      },
+      "multi_file": 52,
+      "by_codebase": {
+        "accrual": 16,
+        "mtmx": 16,
+        "payval": 17,
+        "recon": 17,
+        "secsettle": 17
+      }
+    },
+    "validation": {
+      "tasks": 20,
+      "by_bugs": {
+        "1": 0,
+        "2": 5,
+        "3": 10,
+        "4": 5
+      },
+      "multi_file": 19,
+      "by_codebase": {
+        "accrual": 4,
+        "mtmx": 4,
+        "payval": 4,
+        "recon": 4,
+        "secsettle": 4
+      }
+    },
+    "test": {
+      "tasks": 40,
+      "by_bugs": {
+        "1": 0,
+        "2": 10,
+        "3": 15,
+        "4": 15
+      },
+      "multi_file": 40,
+      "by_codebase": {
+        "accrual": 8,
+        "mtmx": 8,
+        "payval": 8,
+        "recon": 8,
+        "secsettle": 8
+      }
+    }
+  },
+  "site_assignment": {
+    "accrual": {
+      "test": [
+        "accrual-schedule-roll-drift",
+        "accrual-icma-stub-actual-period",
+        "accrual-rounding-jpy-half",
+        "accrual-joint-calendar-modfol",
+        "accrual-feb-eom-leap"
+      ],
+      "validation": [
+        "accrual-compounding-weekend-weight",
+        "accrual-actual-days-inclusive",
+        "accrual-30360-us-d2-rule",
+        "accrual-compounding-intermediate-rounding"
+      ],
+      "train": [
+        "accrual-gbp-calendar",
+        "accrual-isda-year-split",
+        "accrual-negative-rate-floor",
+        "accrual-30e360-isda-termination",
+        "accrual-eom-roll-lost",
+        "accrual-accrue-on-adjusted-dates"
+      ]
+    },
+    "mtmx": {
+      "test": [
+        "mtmx-feb29",
+        "mtmx-jpy-minor",
+        "mtmx-charset-address",
+        "mtmx-rate-36",
+        "mtmx-iban-detect"
+      ],
+      "validation": [
+        "mtmx-join-space",
+        "mtmx-wrap-boundary",
+        "mtmx-trunc-indicator",
+        "mtmx-chrgbr-sha"
+      ],
+      "train": [
+        "mtmx-charges-ccy",
+        "mtmx-amount-frac-pad",
+        "mtmx-instdamt-always",
+        "mtmx-71f-repeat",
+        "mtmx-rmtinf-empty",
+        "mtmx-safe-start-dash"
+      ]
+    },
+    "payval": {
+      "test": [
+        "payval-cutoff-ny-dst",
+        "payval-iban-length-sa",
+        "payval-sepa-reachability",
+        "payval-cal-month-end-roll",
+        "payval-ccy-minor-scale"
+      ],
+      "validation": [
+        "payval-joint-calendar",
+        "payval-gbp-copied-from-eur",
+        "payval-ccy-clp-minor",
+        "payval-tz-utc-slip"
+      ],
+      "train": [
+        "payval-bic-primary-office",
+        "payval-ccy-fraction-digits",
+        "payval-iban-reserved-check-digits",
+        "payval-iban-letter-value",
+        "payval-cutoff-equal-time",
+        "payval-cal-fedwire-observed",
+        "payval-cal-target2-easter-monday"
+      ]
+    },
+    "recon": {
+      "test": [
+        "recon-fx-nzd-priority",
+        "recon-krw-zero-decimal",
+        "recon-matcher-entry-reused",
+        "recon-tolerance-min-not-max",
+        "recon-value-window-compensating"
+      ],
+      "validation": [
+        "recon-fx-jpy-quote-decimals",
+        "recon-fx-usd-leg-rounding",
+        "recon-normalise-leading-zeros",
+        "recon-matcher-tiebreak-input-order"
+      ],
+      "train": [
+        "recon-tolerance-saturday-business-day",
+        "recon-matcher-partial-ids-unsorted",
+        "recon-tolerance-bps-wrong-amount",
+        "recon-rounding-mode-swap",
+        "recon-normalise-prefix-order",
+        "recon-e2e-precedence",
+        "recon-matcher-debit-credit-sign"
+      ]
+    },
+    "secsettle": {
+      "test": [
+        "secsettle-joint-calendar",
+        "secsettle-t1-cutover",
+        "secsettle-weekend-roll",
+        "secsettle-late-trade-cutoff",
+        "secsettle-target-easter-2026"
+      ],
+      "validation": [
+        "secsettle-fx-usd-intermediate",
+        "secsettle-business-day-count",
+        "secsettle-cusip-letter-value",
+        "secsettle-cad-onboarding"
+      ],
+      "train": [
+        "secsettle-fx-cross-usd",
+        "secsettle-corp-bond-cycle",
+        "secsettle-month-end-year",
+        "secsettle-sedol-vowel-position",
+        "secsettle-sedol-weights",
+        "secsettle-gb-close-key",
+        "secsettle-isin-luhn-direction"
+      ]
+    }
+  },
+  "files": {
+    "train.jsonl": "32fa6a5bb14656caf89af1f7b10f56d12497dc497d5de7e9452de35ba3cafb22",
+    "validation.jsonl": "2978d7166fbb3a4c580cf345a575532778b9c42901e5e08216d602552e60683b",
+    "test.jsonl": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4"
+  },
+  "codebase_files": {
+    "accrual/bugs.json": "e3cf60e95adc9d6f652a2fe170964710e1bd1b2ce6822f77bfa7ac8bffa8784a",
+    "accrual/NOTES.md": "f4219a0c0c2b60e692c3698542ac6da902274df864ecb5666ea0098864360ff9",
+    "accrual/repo/accrual/bdc.py": "df70a12bb4d21f10574e01f23c2d47f178dfb9593a853c6dc07a2225eea9ea78",
+    "accrual/repo/accrual/calendars.py": "a7a351c0b19cde597cd24a93b1ecf9170e77f253ef8c3734506db99b01652b3a",
+    "accrual/repo/accrual/conventions.py": "e40f7e4ce21db3435885ef56830234aa0a07e709225a6a3fba35a36a35c2fab5",
+    "accrual/repo/accrual/daycount.py": "9a5946f72f7f8f21a3961a13ec5f8f5c6f23c6eae3965ae2aebf8d205d94b93b",
+    "accrual/repo/accrual/engine.py": "9e42d24aa511d8acc791633a05c6aca9868c64096ba2f192c956e6b8eacd1631",
+    "accrual/repo/accrual/schedule.py": "190f713ff29712f4d7c27f7e6678a7064bc5877dedf10e7ec7776d14f3db43dc",
+    "accrual/repo/SPEC.md": "38de449c9dc04c56ec79e0e3e179a0885224feef1a6728483aadc5f9c7a37b5c",
+    "accrual/tests.json": "3545cd86725d8eebe66668bf8e8bf9379792dfafef2c825913b3abd8d5a7e123",
+    "mtmx/bugs.json": "48a25cb1c37faf6fc8abb64757da5cf29944be98b28780e4ffcba60bfbdd50eb",
+    "mtmx/NOTES.md": "2ff2e66b55e9108efb1a2c6195cbc6394ad5376c751b0f5382b21459c0bfc224",
+    "mtmx/repo/mtmx/amounts.py": "9fda244e2a99543bdec992d474377a6bedb75a03b38b43c51899dc3894f46a63",
+    "mtmx/repo/mtmx/charset.py": "b5ca78b2002b6a13da0325b9cd95a844bacedcac3a930969d70492bedcd6b80d",
+    "mtmx/repo/mtmx/fields.py": "f5d587f5cd68b2e9ea6891ae349b23f498b2cae8b3cecb0102df3b9e37d67f2e",
+    "mtmx/repo/mtmx/mapping.py": "7f90ecc977fbf2b99ce46ffd0e64927459ba60ed678cc0c010ba94cde6109987",
+    "mtmx/repo/mtmx/truncation.py": "f56895bbbf0db742beb9cbabf4eae8c3e92643f551d5bdb41ab154d93ecf040c",
+    "mtmx/repo/SPEC.md": "14d4f6f52b12c437b207196f594612601b80d240f1008de8fd30f2e78359af93",
+    "mtmx/tests.json": "76c0b6d2ea6c7a3c28f346dcef36f91abb79b7658d8b5ae4cddbc8128f2a550f",
+    "payval/bugs.json": "476877d58959eb79c1f08191e85c16ff644530d0a1a9c313ef887514afce0179",
+    "payval/NOTES.md": "85894ecf084be9503a8fc2567eb42d09ca4bc6c45264873609b38c146a0a0f2c",
+    "payval/repo/payval/bic.py": "a375342f23598ec4e305aa552bcdfb32973abdd6e19fb39fbf51177e235447fd",
+    "payval/repo/payval/calendars.py": "c17a579ffd6854de961c48a09e8d5b140c91540ce780bcd46d16e1f8494c95c6",
+    "payval/repo/payval/currency.py": "2c1655200192aaba02d6e4cc6d3f4476bbb0be520ad963999bc33eaf85e98db5",
+    "payval/repo/payval/cutoff.py": "9618006ce2c82462d9eb93db5958095937a500a07e25cd8a20e5df58b7d7f322",
+    "payval/repo/payval/iban.py": "78917118366798c7872d51d5440d443a0a76854c6b24523409de99338ee1a316",
+    "payval/repo/payval/validate.py": "4b0fa1f1d1634b81bf86642dc9c32117cc1afbaabc2e5445081c4e0d46f100c8",
+    "payval/repo/SPEC.md": "00ef2ab81aa7c94edfd84b42139f79a90b8359c1c7e5d6220254b4bc35a1c0f5",
+    "payval/tests.json": "c0b54093a122aac4b54a06dd230a36a6af2fa002079dceccdd4b0cb3994ead24",
+    "recon/bugs.json": "f48eae9609d0ef2961c6f25ce8c0c30aa5cc03a4e6f31256d85e69aa23e3c341",
+    "recon/NOTES.md": "acdc958e247fade658a897f0247f1c6a6d97add28299e8355fd2f2290f2b58d2",
+    "recon/repo/recon/currency.py": "0b6ff5969e761c834ddc6bb952d414017aefa797a7d9ffe77a1e2b63bf3c12c1",
+    "recon/repo/recon/fx.py": "bfb5e9f608c8c4e2c5790c07573e282a8f34eb894e399d7935347d070bfe5c67",
+    "recon/repo/recon/matcher.py": "7ea24cc517494501242f76694e3fc7b5058fbfe9760af8f03e12123624b87dee",
+    "recon/repo/recon/normalise.py": "2e166e6831a27175c4071922ab72c27b72f849f46662e511d9601180df0d189d",
+    "recon/repo/recon/tolerance.py": "6ede6a6694fb98cac0728201ed1268d405b42d810ccd4b0071b5bd4df7e3d528",
+    "recon/repo/SPEC.md": "996c7775f69573a0fbda853157f9db6bc4d4d903c95c67fd2b32a4428c4c7422",
+    "recon/tests.json": "d34855c5f2076ea9c36d55a0f2483beda7b00826f2498f01e18c67c358ac7d4b",
+    "secsettle/bugs.json": "99a413df1edcbbc9b6fb5ee193f5fc1953b0f39216dc376807eab2b7d763dd52",
+    "secsettle/NOTES.md": "07528f23834e91c95e787e0de56df813f991d799d095d7941e40a7d94f16b762",
+    "secsettle/repo/secsettle/booking.py": "c7ca93a54027b8035e4fc8973afddfd917f0a606a5f94c4326f20f822dda1ea1",
+    "secsettle/repo/secsettle/calendars.py": "128881ba0c9ce2ade8ec1ea461d6c69e1a6bee48fbdc454c30adfde294ddf661",
+    "secsettle/repo/secsettle/dates.py": "52facb59368d67fe0052363eebfff712a692e61c5964640d36b16b2bbaad53e3",
+    "secsettle/repo/secsettle/identifiers.py": "fee2d49cb7db69dc87f42031cf9778361486ad6d994c78b760682e97baae5e2b",
+    "secsettle/repo/secsettle/rules.py": "63e16ebe658ba6a887f29d077530df9d5815131af993c51da508b84cc3dffb08",
+    "secsettle/repo/SPEC.md": "9cbb880c4ca2e9d73aadb6f2b82cd0df6835f50d4f3a450e62c5bb30c2ed6fbc",
+    "secsettle/tests.json": "2c30512b8ec39a3a5b891f783ef6e2004c7d6f2770ba6b17ea2f780699b58925"
+  },
+  "note": "validation.jsonl is the calibration split; test.jsonl is frozen once hashed and becomes the RFT validation file.",
+  "frozen": {
+    "at": "2026-12-13T04:45:10+00:00",
+    "generator_version": "1.3.0",
+    "files": {
+      "train.jsonl": "32fa6a5bb14656caf89af1f7b10f56d12497dc497d5de7e9452de35ba3cafb22",
+      "validation.jsonl": "2978d7166fbb3a4c580cf345a575532778b9c42901e5e08216d602552e60683b",
+      "test.jsonl": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4"
+    },
+    "calibration_evidence": "evidence/lab04/t79/probe4/collect.json",
+    "rule": "No edit, rebuild or selection on test.jsonl after this point (O8)."
+  }
+}

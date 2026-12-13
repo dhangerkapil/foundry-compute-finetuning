@@ -1,0 +1,165 @@
+{
+  "evaluation": {
+    "realistic": {
+      "prompt_messages_sha256": "197d655420cff32bbcbc83d2e284fcfc384bd7bab4443564da61fc9fb46960e9",
+      "rows": 20,
+      "sha256": "1b80c0f7f0ecfa838a36df13388ba0b494d0d65c711b38ab2d4603f511b7d6c3",
+      "source": "data/packs/a-code/realistic.jsonl"
+    },
+    "test": {
+      "prompt_messages_sha256": "f797691ef81caf0053917f1c6694ae4a395f8d14be8db0b80c56005bbce08502",
+      "rows": 300,
+      "sha256": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5",
+      "source": "data/packs/a-code/test.jsonl"
+    }
+  },
+  "experiment": "all_label_feasibility_pilot",
+  "grader": {
+    "name": "fsi_exact_code",
+    "source_sha256": "55be6e79871c34e6177cb1185b2bc1b6f841e80371cd661ab8de4ef23173eadb",
+    "type": "python"
+  },
+  "limitations": [
+    "Offline preparation does not prove service support, access, quota or model quality.",
+    "Synthetic and realistic rows are agent-authored; neither is human gold.",
+    "No evaluation rows or model-generated labels are used for training.",
+    "Training instruction roles differ from the original frozen inference prompts; all text is retained, but behavior may differ. Service acceptance requires a live receipt.",
+    "This is a feasibility pilot, not a representative training sample or a completed quality comparison.",
+    "Label coverage sampling changes the original taxonomy mix and UNKNOWN frequency.",
+    "No observed service step time supports a runtime estimate for this subset.",
+    "Validation retains all original 100 rows; test and realistic retain the frozen 300 and 20 rows with original inference prompts."
+  ],
+  "model_intent": "gpt-oss-120b",
+  "original_output_sha256": {
+    "grader.json": "6a21cf5b6d3490a9c8c2ce1db39806389c7ddadec09a65ee24a9180b67701d4b",
+    "train.rft.jsonl": "d720abcb91b84f1b7611d771f76c51505a639d02d67804a6970a06f7a37c79f9",
+    "val.rft.jsonl": "1c7bdb023076e1e1136855db654e050e5141b55bf2e4dda442dd869db75dab94"
+  },
+  "original_preparation_manifest_sha256": "14d0e01434ed8ec45ff061767aea035adafe0fa4783f9894b113cc20f1f01aae",
+  "original_prepared_splits": {
+    "train": {
+      "prompt_messages_sha256": "e4ee00396f310345881b67459603281a32542dd2aa2f882b364e49d2ba0f8f05",
+      "rows": 1000,
+      "source_ids_sha256": "42d7691f6e84af2b79082a76ef4d6d78a6f197c17fee566960853070dff5d6cd",
+      "source_prompt_messages_sha256": "af3584eb43dc0ad3863f9a531a4b3ea998202a7ad2a955908821d6f542b3cf59"
+    },
+    "val": {
+      "prompt_messages_sha256": "1213fe5e0209355f368b61ee292ca610c2af87f95b48f4ecd59f742510d97a2e",
+      "rows": 100,
+      "source_ids_sha256": "538e0a53b01c4c1bff539fc5d47855328f1198fcdce4ff0a41184b472deb7ab1",
+      "source_prompt_messages_sha256": "5127bd5f4a43d4d51442dc7d0f0f3550b4a3e386dac03554708dc6ac10d9edc3"
+    }
+  },
+  "original_split_isolation": {
+    "overlaps": [],
+    "record_counts": {
+      "realistic": 20,
+      "test": 300,
+      "train": 1000,
+      "val": 100
+    }
+  },
+  "output_sha256": {
+    "grader.json": "6a21cf5b6d3490a9c8c2ce1db39806389c7ddadec09a65ee24a9180b67701d4b",
+    "label-counts.json": "40c6cfae4a7369fd67f70ac67601c698652a912ee033f6487c4e4f8b61010bae",
+    "selected-train-ids.json": "fcf92529a21d6d9ff7b8d274f3e7d12ff9d05677dbe4a4c296af93984e53cd61",
+    "train.rft.jsonl": "386b5e1d44951572ffc588e21ee3fee398a0aac95a4009f0826914d096f910c9",
+    "val.rft.jsonl": "1c7bdb023076e1e1136855db654e050e5141b55bf2e4dda442dd869db75dab94"
+  },
+  "pack": "a-code",
+  "prepared_splits": {
+    "train": {
+      "prompt_messages_sha256": "34e5b6a28c4182c71623cc1cccfa66e2a10669e96f931068a2922b85cd018dd8",
+      "rows": 364,
+      "source_ids_sha256": "07ce320647cbaa21f9eca64f89ab55592ff9496d0c886ed7862dfedc6867ef4f",
+      "source_prompt_messages_sha256": "8e095d05326cd47ee97d132f3abcb59140f5124e6336306427d90784585a73a5"
+    },
+    "val": {
+      "prompt_messages_sha256": "1213fe5e0209355f368b61ee292ca610c2af87f95b48f4ecd59f742510d97a2e",
+      "rows": 100,
+      "source_ids_sha256": "538e0a53b01c4c1bff539fc5d47855328f1198fcdce4ff0a41184b472deb7ab1",
+      "source_prompt_messages_sha256": "5127bd5f4a43d4d51442dc7d0f0f3550b4a3e386dac03554708dc6ac10d9edc3"
+    }
+  },
+  "reference": "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown",
+  "schema_version": 1,
+  "source_pack_manifest_sha256": "0ba8eef2264d23445297a96366361b9b80dc3bddbca561a619fc0447428bb366",
+  "source_sha256": {
+    "../../prompts/a-code.dispute.system.txt": "7e92fe7c4a71b1c57da0b678ec03e1c4ed41046a1621e7a7638fb7303944bd8c",
+    "../../prompts/a-code.mcc.system.txt": "90d2f93d7f63744bfad79638dc6ad435da6eeb75e7044d119dd88009e748858e",
+    "../../prompts/a-code.settlement_break.system.txt": "277f632d1695474977528f083fcfcf4db4f35d23ff51a4153bdf3a40a2e37b10",
+    "../../schemas/a-code.dispute.schema.json": "3305a8c5f0ba356395c212414086185df52192a31571a2cf96af2fb0aee3a787",
+    "../../schemas/a-code.mcc.schema.json": "9ec05f3f1ffa9bfe20864124227979509e6652edf46f4f5de79eff00b5423db1",
+    "../../schemas/a-code.settlement_break.schema.json": "0714390c7dfbbda860e7efceb3acaf5b071b2e6ce73c5039532a17f975ac8ada",
+    "realistic.jsonl": "1b80c0f7f0ecfa838a36df13388ba0b494d0d65c711b38ab2d4603f511b7d6c3",
+    "realistic.meta.jsonl": "dc7626493be8cf361866fc9028803be0869a2b7f8278f2cc3033ce81462cea62",
+    "test.jsonl": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5",
+    "test.meta.jsonl": "ecb2d0126fee53d05cea4807f3a8f9ae82c9e08e88220f479c7ab5412cfe9d44",
+    "train.jsonl": "3b14827e0ae0ee77bacf650ce2ad1bc72076af203d3981192bf949323f201dfa",
+    "train.meta.jsonl": "f702b59d1ad8668cfbc3a14d3102212ed4d0ed14cd1713cb3d93fbe0fce3fc26",
+    "val.jsonl": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c",
+    "val.meta.jsonl": "fabbb3056a5fffd704b546e45784c9dce441647458601e2addfe9e43fea01b38"
+  },
+  "split_isolation": {
+    "overlaps": [],
+    "record_counts": {
+      "realistic": 20,
+      "test": 300,
+      "train": 364,
+      "val": 100
+    }
+  },
+  "status": "offline_prepared_not_submitted",
+  "subset_selection": {
+    "algorithm": "Sorted (subtask,code); select minimum (SHA256(UTF8(seed|subtask|code|id)).hexdigest(),id) in each stratum.",
+    "all_schema_labels_covered": true,
+    "duplicated_source_rows": false,
+    "ids_digest_encoding": "UTF8(newline-joined IDs plus final newline)",
+    "ids_file": "selected-train-ids.json",
+    "per_label_counts_file": "label-counts.json",
+    "rows_per_stratum": 1,
+    "runtime_estimate": null,
+    "seed": 20261211,
+    "selected_ids_sha256": "0ecf8a8b72255b04da20c5c249f1c34fcabe79a5fb3660ff765a13e224fd1da8",
+    "selected_taxonomy_rows": {
+      "dispute": 37,
+      "mcc": 283,
+      "settlement_break": 44
+    },
+    "selected_training_rows": 364,
+    "selected_unknown_rows": 3,
+    "source_ids_sha256": "95f8d65c13a6ca822a316c61ddfe100d88adef9a5adaa4a27135026ab80bc5a4",
+    "source_taxonomy_rows": {
+      "dispute": 250,
+      "mcc": 500,
+      "settlement_break": 250
+    },
+    "source_training_rows": 1000,
+    "source_unknown_rows": 100,
+    "stratum": [
+      "subtask",
+      "target.code"
+    ]
+  },
+  "technique": "reinforcement",
+  "training_message_transform": {
+    "applies_to": [
+      "train",
+      "val"
+    ],
+    "content_rule": "system.content + separator + user.content",
+    "evaluation_messages_unchanged": true,
+    "input_roles": [
+      "system",
+      "user"
+    ],
+    "name": "single-user",
+    "output_roles": [
+      "user"
+    ],
+    "reason": "Native Managed RFT rejected system messages; pinned countdown uses one user message.",
+    "reference": "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown",
+    "separator": "\n\n",
+    "text_preserved": true
+  }
+}

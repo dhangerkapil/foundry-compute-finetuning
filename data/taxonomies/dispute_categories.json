@@ -1,0 +1,587 @@
+{
+ "name": "Card and account dispute categories",
+ "version": "1.0",
+ "source": "Original list written for this workshop",
+ "source_url": "",
+ "licence": "Same licence as this repository",
+ "retrieved": "2026-12-10",
+ "notes": "Network-neutral dispute categories for card and account dispute intake, grouped into six families. Each label records the US rule that most closely treats it as an error: regulation is Reg E (12 CFR 1005.11(a)(1)), Reg Z (12 CFR 1026.13(a), or 1026.12(c) for quality claims), both, or neither (bank policy). rail says whether the category arises on debit (deposit accounts and debit cards), credit (credit card accounts) or both; where a rule covers only one rail, the bank handles the other under its own policy. reg_ref values are teaching alignments, not legal advice, and some categories could be argued under a neighbouring paragraph. No card-network reason codes or rulebook text are used. Some siblings are deliberately close (for example card-not-present fraud, account takeover and family member use).",
+ "labels": [
+  {
+   "code": "DSP-AC-01",
+   "name": "Incorrect transaction amount",
+   "parent": "Amount and calculation",
+   "definition": "The amount posted differs from the amount the customer agreed or the receipt shows, for example an added tip or a wrong price.",
+   "cues": [
+    "receipt says 45 dollars but I was charged 54",
+    "the tip was changed after I signed",
+    "the amount on my statement is higher than what I agreed",
+    "charged the wrong amount",
+    "quoted 200, billed 260"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(ii); 12 CFR 1026.13(a)(2)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-AC-02",
+   "name": "ATM cash not dispensed",
+   "parent": "Amount and calculation",
+   "definition": "The ATM debited the account but gave no cash at all.",
+   "cues": [
+    "the ATM took the money from my account but gave me nothing",
+    "no cash came out",
+    "machine said transaction complete but no notes",
+    "withdrawal of 200, nothing dispensed",
+    "cash machine swallowed my withdrawal"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(v)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-AC-03",
+   "name": "ATM partial dispense",
+   "parent": "Amount and calculation",
+   "definition": "The ATM gave less cash than the amount debited.",
+   "cues": [
+    "I asked for 300 and only got 200",
+    "the machine short-changed me",
+    "ATM dispensed part of my withdrawal",
+    "debited 100, only 60 came out",
+    "got less cash than I asked for"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(v)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-AC-04",
+   "name": "ATM deposit credited wrongly",
+   "parent": "Amount and calculation",
+   "definition": "Money deposited at an ATM was credited for a different amount than was put in, or not credited at all.",
+   "cues": [
+    "I deposited 500 in cash at the ATM and only 300 was credited",
+    "my ATM deposit is missing",
+    "the machine counted my notes wrong",
+    "cheque deposited at the ATM shows the wrong amount",
+    "deposit credited short"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(ii)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-AC-05",
+   "name": "Interest or finance charge miscalculated",
+   "parent": "Amount and calculation",
+   "definition": "Interest or finance charges on the credit account were calculated wrongly, for example on the wrong balance or at the wrong rate.",
+   "cues": [
+    "you charged interest even though I paid in full",
+    "the interest rate used is not my rate",
+    "finance charge looks too high",
+    "interest charged on the promotional balance",
+    "APR applied incorrectly"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(5)",
+   "rail": "credit"
+  },
+  {
+   "code": "DSP-AC-06",
+   "name": "Fee or bookkeeping error",
+   "parent": "Amount and calculation",
+   "definition": "The bank made an arithmetic or posting mistake on the account, such as a fee charged in error or a balance that does not add up. Interest calculation errors on a credit account are a separate category.",
+   "cues": [
+    "overdraft fee charged when I had enough money",
+    "the running balance does not add up",
+    "you charged a fee twice",
+    "the bank posted the credit as a debit",
+    "monthly fee charged on a free account"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(iv); 12 CFR 1026.13(a)(5)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-AC-07",
+   "name": "Currency conversion dispute",
+   "parent": "Amount and calculation",
+   "definition": "The customer disputes the currency or conversion rate used, for example being charged in their home currency at the till abroad without agreeing to it.",
+   "cues": [
+    "the shop abroad charged me in dollars instead of euros without asking",
+    "I was not given a choice of currency",
+    "the exchange rate used is terrible",
+    "dynamic currency conversion I did not agree to",
+    "charged in the wrong currency"
+   ],
+   "regulation": "Neither (bank policy)",
+   "reg_ref": "Not a listed error type (bank policy)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-AP-01",
+   "name": "Duplicate charge",
+   "parent": "Authorization and processing",
+   "definition": "The same purchase was posted to the account two or more times for the same amount, when the customer made it once.",
+   "cues": [
+    "I was charged twice for the same meal",
+    "same amount taken two times from the same shop",
+    "duplicate transaction on my statement",
+    "the hotel billed me twice",
+    "double charged"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(ii); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-AP-02",
+   "name": "Paid by other means",
+   "parent": "Authorization and processing",
+   "definition": "The customer paid for the purchase another way, such as cash or another card, but the merchant also charged this card or account.",
+   "cues": [
+    "I paid cash but they still charged my card",
+    "paid with my other card and this one got charged as well",
+    "the bill was settled by bank transfer and then they took it from my card too",
+    "already paid by cheque, card charged anyway",
+    "paid at the counter in cash, still see the charge"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(ii); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-AP-03",
+   "name": "Transfer not made as instructed by the bank",
+   "parent": "Authorization and processing",
+   "definition": "The bank processed an electronic transfer differently from the customer's correct instruction, for example to the wrong account or on the wrong date. If the customer entered the wrong details, use payment sent to the wrong recipient by the customer.",
+   "cues": [
+    "I gave the right account number but the bank sent it somewhere else",
+    "my scheduled transfer went out a week early",
+    "the bill payment went to the wrong company even though I chose the right payee",
+    "transfer executed to an account I never entered",
+    "you sent my payment on the wrong date"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(ii)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-AP-04",
+   "name": "Payment sent to the wrong recipient by the customer",
+   "parent": "Authorization and processing",
+   "definition": "The customer sent a transfer to the wrong person or account because they typed or chose the wrong details, and the bank carried out the instruction correctly.",
+   "cues": [
+    "I typed the wrong account number",
+    "sent the money to the wrong John by mistake",
+    "I picked the wrong payee in the app",
+    "transferred to an old account of my landlord by accident",
+    "my mistake, wrong sort code, can you get it back"
+   ],
+   "regulation": "Neither (bank policy)",
+   "reg_ref": "Not a listed error type (bank policy)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-AP-05",
+   "name": "Debit after stop-payment order",
+   "parent": "Authorization and processing",
+   "definition": "A recurring electronic debit was taken after the customer told the bank to stop it or revoked the authority with the bank. If the customer only told the merchant, use cancelled recurring payment still billed.",
+   "cues": [
+    "I put a stop on this direct debit at the branch and it still came out",
+    "you were told to stop the gym payments and you let them through",
+    "payment went out after my stop-payment request",
+    "I revoked the authorisation with the bank last month",
+    "the bank should have blocked this debit"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-FR-01",
+   "name": "Card-not-present fraud",
+   "parent": "Fraud and unauthorized",
+   "definition": "Card details were used online, by phone or in an app by someone else while the cardholder still had the card. If the person also changed account details or logged into online banking, use account takeover.",
+   "cues": [
+    "I never made this online purchase and I still have my card",
+    "someone used my card number on a website",
+    "charges from a shop overseas, card's in my wallet",
+    "unauthorised internet transaction",
+    "didnt buy this, card never left me"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-FR-02",
+   "name": "Lost or stolen card used",
+   "parent": "Fraud and unauthorized",
+   "definition": "Someone used the physical card after the cardholder lost it or it was stolen, at a till, terminal or ATM.",
+   "cues": [
+    "my wallet was stolen and the card was used at a petrol station",
+    "lost my card yesterday, there are charges I did not make",
+    "card stolen, ATM withdrawals since",
+    "transactions after I reported the card missing",
+    "bag nicked, someone went shopping on my card"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-FR-03",
+   "name": "Counterfeit or skimmed card",
+   "parent": "Fraud and unauthorized",
+   "definition": "In-person transactions made with a copy of the card while the real card stayed with the cardholder, for example after skimming at a terminal.",
+   "cues": [
+    "card was cloned, I had it with me the whole time",
+    "in-store purchases in another city while I was at home",
+    "the ATM I used must have had a skimmer",
+    "counterfeit card used, original in my possession",
+    "chip transactions I could not have made, I was abroad"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-FR-04",
+   "name": "Account takeover",
+   "parent": "Fraud and unauthorized",
+   "definition": "Someone got into the customer's online banking or card account, changed details such as the phone number, address or payees, and moved money or made purchases.",
+   "cues": [
+    "someone changed my email and phone on the account then transferred money out",
+    "a new payee was added that I did not set up",
+    "I got a password reset I did not ask for and money left the account",
+    "my online banking was hacked",
+    "account details changed without me, funds gone"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-FR-05",
+   "name": "Family member or household use without permission",
+   "parent": "Fraud and unauthorized",
+   "definition": "A relative, partner or flatmate used the card or account without the customer's permission. The bank checks whether the customer had given that person the card or access before, which can make the use authorised.",
+   "cues": [
+    "my teenage son used my card without asking",
+    "my ex still had the card details and used them",
+    "flatmate took my card from the drawer",
+    "charges made by my partner that I did not agree to",
+    "my daughter bought game credits on my card"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i); 12 CFR 1026.13(a)(1)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-FR-06",
+   "name": "Unauthorized electronic debit from account",
+   "parent": "Fraud and unauthorized",
+   "definition": "A company took money from the customer's bank account by electronic debit without any authority, with no card involved.",
+   "cues": [
+    "a company I have never dealt with took a direct debit",
+    "unknown ACH withdrawal from my checking account",
+    "an electronic debit I never authorised",
+    "who is this biller, I never signed up",
+    "money pulled from my account by a firm I do not know"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(i)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-FR-07",
+   "name": "Authorized payment scam",
+   "parent": "Fraud and unauthorized",
+   "definition": "The customer made or approved the payment themselves after being deceived, for example by a romance, investment, purchase or bank-impersonation scam. The payment was not made by someone else.",
+   "cues": [
+    "I sent money to someone who said they were from the bank's fraud team",
+    "I transferred my savings to an investment that turned out to be fake",
+    "paid for a puppy online and the seller vanished",
+    "I was talked into moving money to a safe account",
+    "romance scam, I sent the payments myself"
+   ],
+   "regulation": "Neither (bank policy)",
+   "reg_ref": "Not a listed error type (bank policy)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-01",
+   "name": "Merchandise not received",
+   "parent": "Goods and services",
+   "definition": "The customer paid for goods that never arrived by the agreed date, or arrived at the wrong address.",
+   "cues": [
+    "my order never arrived",
+    "paid three weeks ago and still no parcel",
+    "tracking says delivered but nothing came",
+    "never got my stuff",
+    "the item was sent to the wrong address"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-02",
+   "name": "Services not provided",
+   "parent": "Goods and services",
+   "definition": "The customer paid for a service, event or booking that did not happen, such as a cancelled concert or a contractor who never turned up.",
+   "cues": [
+    "the concert was cancelled and no refund",
+    "the builder took the deposit and never started",
+    "flight cancelled by the airline",
+    "booked a course that never ran",
+    "paid for a service that was not provided"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-03",
+   "name": "Not as described",
+   "parent": "Goods and services",
+   "definition": "The goods or service arrived but are materially different from what was agreed, such as the wrong model, size or specification.",
+   "cues": [
+    "the sofa is a completely different colour and fabric from the listing",
+    "ordered a 64 GB phone, got a 16 GB one",
+    "the room was nothing like the photos",
+    "not what I ordered",
+    "item does not match the description"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-04",
+   "name": "Counterfeit goods",
+   "parent": "Goods and services",
+   "definition": "The goods received are fake copies of a branded product rather than the genuine item the customer paid for.",
+   "cues": [
+    "the designer handbag is a fake",
+    "the trainers are counterfeit",
+    "the perfume is not genuine",
+    "brand authentication says it is a replica",
+    "sold me a knock-off"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-05",
+   "name": "Damaged or defective on arrival",
+   "parent": "Goods and services",
+   "definition": "The goods arrived broken or not working and the customer refused or returned them.",
+   "cues": [
+    "the TV arrived with a cracked screen and I sent it back",
+    "the blender did not work out of the box",
+    "parcel arrived smashed",
+    "returned it as faulty on day one",
+    "defective item, refused delivery"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-06",
+   "name": "Cancelled recurring payment still billed",
+   "parent": "Goods and services",
+   "definition": "The customer cancelled a subscription or membership with the merchant, but the merchant kept charging. If the customer told the bank to stop the payments, use debit after stop-payment order.",
+   "cues": [
+    "I cancelled my gym membership in March and they keep charging",
+    "unsubscribed from the streaming service but still billed",
+    "cancelled the magazine subscription, charged again",
+    "they ignored my cancellation email",
+    "membership cancelled, payments continue"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-07",
+   "name": "Free trial converted to paid",
+   "parent": "Goods and services",
+   "definition": "A free or low-cost trial turned into a paid subscription that the customer says they did not knowingly agree to.",
+   "cues": [
+    "signed up for a free trial and got charged the full price",
+    "the trial was meant to be free, now monthly charges",
+    "I did not agree to a subscription after the trial",
+    "they billed me after the 7 day trial without warning",
+    "free trial trap"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-GS-08",
+   "name": "Quality dispute after acceptance",
+   "parent": "Goods and services",
+   "definition": "The customer accepted and used the goods or service but is unhappy with the quality. This is not a billing error, but on a credit card the customer may be able to raise the claim against the issuer.",
+   "cues": [
+    "the haircut was terrible",
+    "used the laptop for two months and it is slow",
+    "the meal was not very good",
+    "the repair did not last long",
+    "I kept the jacket but the stitching is poor"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.12(c)",
+   "rail": "credit"
+  },
+  {
+   "code": "DSP-RC-01",
+   "name": "Refund issued but not posted",
+   "parent": "Refunds and credits",
+   "definition": "The merchant confirmed it issued a refund, often with a reference, but the credit has not reached the account.",
+   "cues": [
+    "the shop says they refunded me two weeks ago but nothing has come through",
+    "I have a refund confirmation but no credit",
+    "merchant processed the refund, where is it",
+    "credit voucher not showing on my statement",
+    "refund pending forever"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(ii); 12 CFR 1026.13(a)(4)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-RC-02",
+   "name": "Returned goods, no credit",
+   "parent": "Refunds and credits",
+   "definition": "The customer sent goods back under the merchant's return policy but the merchant has not issued any refund.",
+   "cues": [
+    "I returned the shoes with tracking and they have not refunded me",
+    "sent the item back a month ago, no refund",
+    "the store has my return but won't credit me",
+    "return accepted, money not back",
+    "parcel returned, merchant ignoring me"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(3)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-RC-03",
+   "name": "Payment not credited",
+   "parent": "Refunds and credits",
+   "definition": "The customer paid the credit card bill but the payment does not appear on the card account.",
+   "cues": [
+    "I paid my credit card bill but it is not showing",
+    "the payment left my bank account and never reached the card",
+    "my card payment is missing",
+    "you have not applied my payment",
+    "bill paid on the 3rd, balance unchanged"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(4)",
+   "rail": "credit"
+  },
+  {
+   "code": "DSP-RC-04",
+   "name": "Payment posted late",
+   "parent": "Refunds and credits",
+   "definition": "The customer's card payment was applied after the date it was received, causing interest or a late fee.",
+   "cues": [
+    "I paid on time but you posted it late and charged a late fee",
+    "payment received on the 1st but dated the 5th",
+    "late fee even though I paid before the due date",
+    "you applied my payment after the cutoff",
+    "wrong posting date on my payment"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(4)",
+   "rail": "credit"
+  },
+  {
+   "code": "DSP-ST-01",
+   "name": "Transfer missing from statement",
+   "parent": "Statement and documentation",
+   "definition": "An electronic transfer the customer made or received does not appear on the periodic statement.",
+   "cues": [
+    "my transfer to savings is not on the statement",
+    "the direct deposit is missing from this month's statement",
+    "a payment I made last week does not appear",
+    "statement omits my ATM withdrawal",
+    "transaction missing from statement"
+   ],
+   "regulation": "Reg E",
+   "reg_ref": "12 CFR 1005.11(a)(1)(iii)",
+   "rail": "debit"
+  },
+  {
+   "code": "DSP-ST-02",
+   "name": "Transaction not properly identified",
+   "parent": "Statement and documentation",
+   "definition": "A transaction appears on the statement without the details needed to identify it, such as a missing or wrong merchant name, date or location.",
+   "cues": [
+    "the statement just says POS PURCHASE with no merchant name",
+    "the merchant name on the statement is not the shop I went to",
+    "the date shown is wrong",
+    "description is a string of letters and numbers",
+    "no location shown for this charge"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(vi); 12 CFR 1026.13(a)(2)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-ST-03",
+   "name": "Documentation or clarification request",
+   "parent": "Statement and documentation",
+   "definition": "The customer asks for a receipt, sales slip or other proof, or more information to work out whether a transaction is an error.",
+   "cues": [
+    "can you send me the receipt for this charge",
+    "please provide documentation for this transaction",
+    "what is this charge, I need more information before I dispute it",
+    "I want proof that I signed for this",
+    "send me the sales slip"
+   ],
+   "regulation": "Reg E and Reg Z",
+   "reg_ref": "12 CFR 1005.11(a)(1)(vii); 12 CFR 1026.13(a)(6)",
+   "rail": "both"
+  },
+  {
+   "code": "DSP-ST-04",
+   "name": "Periodic statement not received",
+   "parent": "Statement and documentation",
+   "definition": "The customer did not receive a periodic statement even though the bank had their current address in good time.",
+   "cues": [
+    "I never got my statement this month",
+    "statement not received at my new address, which I gave you in writing in January",
+    "no paper statement for two cycles",
+    "where is my statement",
+    "I updated my address months ago and still no statement"
+   ],
+   "regulation": "Reg Z",
+   "reg_ref": "12 CFR 1026.13(a)(7)",
+   "rail": "credit"
+  },
+  {
+   "code": "DSP-ST-05",
+   "name": "Statement copy for records",
+   "parent": "Statement and documentation",
+   "definition": "The customer asks for a copy of a statement or record for tax or bookkeeping, without suggesting anything is wrong.",
+   "cues": [
+    "I need copies of last year's statements for my tax return",
+    "please send a duplicate statement for my records",
+    "can I get a copy of March's statement for my accountant",
+    "need statements for a mortgage application",
+    "reprint of an old statement please"
+   ],
+   "regulation": "Neither (bank policy)",
+   "reg_ref": "Not a listed error type (bank policy)",
+   "rail": "both"
+  }
+ ]
+}

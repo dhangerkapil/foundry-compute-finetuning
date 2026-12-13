@@ -1,0 +1,155 @@
+{
+  "headline": {
+    "accuracy": {
+      "difference": 0.1366666666666666,
+      "ci_low": 0.08333333333333326,
+      "ci_high": 0.18999999999999995,
+      "delta": 0.1366666666666666,
+      "low": 0.08333333333333326,
+      "high": 0.18999999999999995,
+      "n": 300,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "improvement"
+    },
+    "macro_f1": {
+      "difference": 0.12950127810283196,
+      "ci_low": 0.06422138500912089,
+      "ci_high": 0.11462880885300417,
+      "delta": 0.12950127810283196,
+      "low": 0.06422138500912089,
+      "high": 0.11462880885300417,
+      "n": 300,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "improvement"
+    }
+  },
+  "excluding_generic_pair": {
+    "accuracy": {
+      "difference": 0.14046822742474918,
+      "ci_low": 0.08695652173913049,
+      "ci_high": 0.19397993311036787,
+      "delta": 0.14046822742474918,
+      "low": 0.08695652173913049,
+      "high": 0.19397993311036787,
+      "n": 299,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "improvement"
+    },
+    "macro_f1": {
+      "difference": 0.12992056531457197,
+      "ci_low": 0.06527391696937522,
+      "ci_high": 0.11434620389476102,
+      "delta": 0.12992056531457197,
+      "low": 0.06527391696937522,
+      "high": 0.11434620389476102,
+      "n": 299,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "improvement"
+    }
+  },
+  "excluded_case_id": "b-code-test-0149",
+  "excluded_request_sha256": "535f8a37afaf41b6fecaf8ecf4e05d67e5395578f06ac2fa2e896df6368d8413",
+  "headline_n": 300,
+  "sensitivity_n": 299,
+  "schema_version": 1,
+  "pack": "b-code",
+  "cause": "unknown",
+  "headline_unchanged": true,
+  "failure_counts": {
+    "base": {
+      "n": 1320,
+      "generic_service_500": 0,
+      "parser_signature": 0,
+      "other": 0
+    },
+    "tuned": {
+      "n": 1320,
+      "generic_service_500": 1,
+      "parser_signature": 0,
+      "other": 0
+    },
+    "oss120b": {
+      "n": 420,
+      "generic_service_500": 0,
+      "parser_signature": 0,
+      "other": 0
+    },
+    "frontier": {
+      "n": 420,
+      "generic_service_500": 0,
+      "parser_signature": 0,
+      "other": 0
+    }
+  },
+  "bootstrap": {
+    "confidence": 0.95,
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "document"
+  },
+  "scoring_code_sha256": "e27014736fafea3b8e529299d58f417ff6ea4cb578c5a5f2410b447014941ba0",
+  "pairing_caveat": "Untuned model: gpt-oss-20b, recorded version 10, serving managed. Tuned base lineage: gpt-oss-20b, recorded version 11, serving serverless. The recorded version identifiers differ. Weight identity, runtime and quantization equivalence are UNVERIFIED. The observed paired difference does not isolate the effect of fine-tuning.",
+  "cross_contract": true,
+  "recovery_receipt_sha256": "930a550ee0b992f9e790b84e0250d6a4d14edc1c74b872ba18f243f36c566c15",
+  "recovery_receipt_name": "serving-error-recovery.json",
+  "protected_sources_sha256": {
+    "manifest.json": "1a178866e680a59a9aaeda4ac0a9e43f973441143c4d06decde36c73d70641ad",
+    "runs/base.json": "445e0e3085f4fb5254e0d7f950162c11abe52756f91dca7bacfb77ec0dfacc65",
+    "runs/frontier.json": "2412b168a7d235749a19ceedffc728d67a5819ec1da629216420ef5157d54889",
+    "runs/oss120b.json": "f70349e5769dc6752f7a302281c0212252492ca1cb11df597f31aec52c8de7d2",
+    "runs/tuned.json": "d88c8457833de2bbd00427dd7d395f99413bc7e36049a2542063064ede19ba90",
+    "macro-f1-bootstrap-audit.json": "8ced3b0d71b627e57a5b04be11cd150eb04ed95b4f63155e55fda2bb47e60184",
+    "macro-f1-bootstrap-audit.md": "1a9b7bd3cb121d112ace6e2fe2661b6a2d2fd6a85fdcb9ee71b582b791cb0707"
+  },
+  "realistic_metrics": {
+    "base": {
+      "n": 20,
+      "accuracy": 0.9,
+      "macro_f1": 0.06666666666666667
+    },
+    "tuned": {
+      "n": 20,
+      "accuracy": 0.75,
+      "macro_f1": 0.05660377358490566
+    }
+  },
+  "confusion_label_files": [
+    "charts/confusion-base-complaint_uk.json",
+    "charts/confusion-base-complaint_us.json",
+    "charts/confusion-base-lob.json",
+    "charts/confusion-base-peril.json",
+    "charts/confusion-tuned-complaint_uk.json",
+    "charts/confusion-tuned-complaint_us.json",
+    "charts/confusion-tuned-lob.json",
+    "charts/confusion-tuned-peril.json"
+  ],
+  "scorecard_without_owned_blocks_normalized_sha256": "a7e8aa99e6ff5592a841806fbce262f60a5b8f5c339b9c8156f6ddd4ea93c2a2",
+  "pre_annotation_raw_sha256": {
+    "scorecard.md": "6801b6981f0ee8e483f716853b271523fd25395d9436b644a8a4f53c69119f83",
+    "scorecard.html": "096672223f7c7d3f3ed22ec716dc6b12a970e9f899f768486ad6b46a82925839"
+  },
+  "scorecard_md_sha256": "8b1bf5033dab5566e9a5696069e36c930ef77f892d290f01e8e83465102de740",
+  "scorecard_html_sha256": "932d641d7436885ef19af1ed1b85d90426e51f11bf45e9250c6f450719873d28",
+  "cloud_calls": 0,
+  "run_or_manifest_writes": 0
+}

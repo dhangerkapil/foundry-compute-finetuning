@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-11T15:57:08+00:00",
+  "archive": "evidence\\lab02\\preview\\oss120b-user-v2\\result-file-probe-1797004463.json",
+  "policy": "Delete only result files and validation eval explicitly returned by this exact terminal T11 job",
+  "operations": [
+    {
+      "type": "file",
+      "id": "file-a9b94dd6e9654e519432b360819791da",
+      "status": "deleted",
+      "before": {
+        "id": "file-a9b94dd6e9654e519432b360819791da",
+        "bytes": 15,
+        "created_at": 1797004122,
+        "filename": "results.csv",
+        "object": "file",
+        "purpose": "fine-tune-results",
+        "status": "processed",
+        "expires_at": null,
+        "status_details": null
+      },
+      "delete": {
+        "id": "file-a9b94dd6e9654e519432b360819791da",
+        "deleted": true,
+        "object": "file"
+      },
+      "after_get": 404
+    },
+    {
+      "type": "evaluation",
+      "id": "eval_28fcd15cec304d4eae183efcbb82eb28",
+      "status": "absence_unconfirmed",
+      "before": {
+        "id": "eval_28fcd15cec304d4eae183efcbb82eb28",
+        "created_at": 1797004232,
+        "data_source_config": {
+          "schema_": {
+            "item": {
+              "type": "object",
+              "properties": {
+                "reference_code": {
+                  "type": "string"
+                },
+                "_train_trajectory_id": {
+                  "type": "string"
+                },
+                "query": {
+                  "type": "string"
+                },
+                "sample": {
+                  "type": "object",
+                  "properties": {
+                    "output_text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "output_text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "reference_code",
+                "_train_trajectory_id",
+                "query",
+                "sample"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "type": "custom",
+          "item_schema": {},
+          "include_sample_schema": false
+        },
+        "metadata": {
+          "grader_name": "grader-08837678bfad",
+          "purpose": "validation"
+        },
+        "name": "ftjob-1263eb-validation-python",
+        "object": "eval",
+        "testing_criteria": [
+          {
+            "name": "grader-08837678bfad",
+            "source": "import json\n\n\ndef _unique_object(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON key\")\n        result[key] = value\n    return result\n\n\ndef _reject_constant(value):\n    raise ValueError(\"Non-finite JSON value\")\n\n\ndef grade_inner(sample, item):\n    try:\n        expected = item[\"reference_code\"]\n        if not isinstance(expected, str) or not expected:\n            return 0.0\n        text = sample.get(\"output_text\")\n        if not isinstance(text, str) or not 0 < len(text) <= 4096:\n            return 0.0\n        output = json.loads(text, object_pairs_hook=_unique_object,\n                            parse_constant=_reject_constant)\n        if not isinstance(output, dict) or set(output) != {\"code\"}:\n            return 0.0\n        return float(isinstance(output[\"code\"], str) and output[\"code\"] == expected)\n    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):\n        return 0.0\n\ndef grade(sample, item):\n    return grade_inner(item.get(\"sample\", {}), item)\n",
+            "type": "python",
+            "image_tag": "2025-05-08",
+            "pass_threshold": 0.0,
+            "id": "grader-08837678bfad_79ae8f09-b2e9-4e7b-9951-38bd91d81cf1"
+          }
+        ],
+        "modified_at": 1797004232,
+        "created_by": "System Administrator",
+        "properties": {
+          "evals_run_type": "azure_ai"
+        }
+      },
+      "delete": {
+        "deleted": false,
+        "eval_id": "eval_28fcd15cec304d4eae183efcbb82eb28",
+        "object": "eval.deleted",
+        "run_id": null,
+        "location": "https://[REDACTED]:443/api/projects/[REDACTED]/openai/v1/evals/eval_28fcd15cec304d4eae183efcbb82eb28"
+      },
+      "after": {
+        "id": "eval_28fcd15cec304d4eae183efcbb82eb28",
+        "created_at": 1797004232,
+        "data_source_config": {
+          "schema_": {
+            "item": {
+              "type": "object",
+              "properties": {
+                "reference_code": {
+                  "type": "string"
+                },
+                "_train_trajectory_id": {
+                  "type": "string"
+                },
+                "query": {
+                  "type": "string"
+                },
+                "sample": {
+                  "type": "object",
+                  "properties": {
+                    "output_text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "output_text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "reference_code",
+                "_train_trajectory_id",
+                "query",
+                "sample"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "type": "custom",
+          "item_schema": {},
+          "include_sample_schema": false
+        },
+        "metadata": {
+          "grader_name": "grader-08837678bfad",
+          "purpose": "validation"
+        },
+        "name": "ftjob-1263eb-validation-python",
+        "object": "eval",
+        "testing_criteria": [
+          {
+            "name": "grader-08837678bfad",
+            "source": "import json\n\n\ndef _unique_object(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON key\")\n        result[key] = value\n    return result\n\n\ndef _reject_constant(value):\n    raise ValueError(\"Non-finite JSON value\")\n\n\ndef grade_inner(sample, item):\n    try:\n        expected = item[\"reference_code\"]\n        if not isinstance(expected, str) or not expected:\n            return 0.0\n        text = sample.get(\"output_text\")\n        if not isinstance(text, str) or not 0 < len(text) <= 4096:\n            return 0.0\n        output = json.loads(text, object_pairs_hook=_unique_object,\n                            parse_constant=_reject_constant)\n        if not isinstance(output, dict) or set(output) != {\"code\"}:\n            return 0.0\n        return float(isinstance(output[\"code\"], str) and output[\"code\"] == expected)\n    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):\n        return 0.0\n\ndef grade(sample, item):\n    return grade_inner(item.get(\"sample\", {}), item)\n",
+            "type": "python",
+            "image_tag": "2025-05-08",
+            "pass_threshold": 0.0,
+            "id": "grader-08837678bfad_79ae8f09-b2e9-4e7b-9951-38bd91d81cf1"
+          }
+        ],
+        "modified_at": 1797004633,
+        "created_by": "System Administrator",
+        "properties": {
+          "evals_run_type": "azure_ai"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "identity": "exact job ID, creation time, model, input files and grader verified",
+    "unreported_hyperparameters": [
+      "compute_multiplier"
+    ],
+    "compute_multiplier": "UNREPORTED"
+  }
+}

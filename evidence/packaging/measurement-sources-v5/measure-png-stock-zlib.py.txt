@@ -1,0 +1,214 @@
+"""Bounded stock-zlib PNG feasibility audit. No customer format is changed."""
+from datetime import UTC, datetime
+import argparse
+import base64
+import hashlib
+import io
+import json
+import lzma
+import os
+from pathlib import Path
+import runpy
+import struct
+import sys
+import tarfile
+import time
+import zlib
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts import customer_copy as copy
+
+
+def main():
+    copy.check_stop_switch(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--max-seconds", type=int, default=300)
+    args = parser.parse_args()
+    if not 1 <= args.max_seconds <= 300:
+        raise ValueError("Use a bound of 1 to 300 seconds")
+    if zlib.ZLIB_RUNTIME_VERSION != "1.3.1":
+        raise ValueError("Run with the existing Python 3.12 stock zlib 1.3.1 interpreter")
+    began = time.monotonic()
+    deadline = began + args.max_seconds
+    helper_path = ROOT / "outputs/t74/measure-png-reconstruction.py"
+    helper_sha = hashlib.sha256(helper_path.read_bytes()).hexdigest()
+    h = runpy.run_path(str(helper_path), run_name="stock_png_audit_helper")
+    sha, write = h["sha"], h["write_json"]
+    source = ROOT / "outputs/t74-customer-prototype-v5"
+    manifest_raw = (source / "CUSTOMER-COPY.json").read_bytes()
+    manifest = json.loads(manifest_raw)
+    before = h["source_inventory"](source, manifest)
+    token = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    output = (args.output_dir or ROOT / "outputs/t74" / ("png-stock-" + token)).absolute()
+    h["no_links"](output, ROOT)
+    output = output.resolve()
+    if (not output.is_relative_to(ROOT / "outputs") or output.exists()
+            or output.is_relative_to(source) or source.is_relative_to(output)):
+        raise ValueError("Output must be a new project outputs folder outside the source")
+    output.mkdir(parents=True, exist_ok=False)
+    write(output / "source-before.json", before)
+    expected = {f["archive_path"]: (name, f) for name, f in manifest["files"].items()
+                if name.endswith(".png") and f["storage"] == "archive"}
+    rows, payloads, seen, aggregate = [], {}, set(), None
+    status, error = "passed", None
+
+    def check_time():
+        if time.monotonic() >= deadline:
+            raise TimeoutError("Five-minute feasibility bound reached")
+
+    def transformed(chunks, filtered, settings):
+        description = {"encoding": "stock-zlib-png-feasibility-only", "runtime": zlib.ZLIB_RUNTIME_VERSION,
+                       "settings": settings, "chunks": [
+            {"idat_length": len(data)} if kind == b"IDAT" else {"verbatim": base64.b64encode(raw).decode("ascii")}
+            for kind, data, raw in chunks]}
+        metadata = json.dumps(description, separators=(",", ":"), sort_keys=True).encode()
+        return b"PNG-AUDIT-1\n" + struct.pack(">Q", len(metadata)) + metadata + filtered
+
+    def decode(payload):
+        start = len(b"PNG-AUDIT-1\n")
+        size = struct.unpack_from(">Q", payload, start)[0]
+        metadata = json.loads(payload[start + 8:start + 8 + size])
+        filtered = payload[start + 8 + size:]
+        cfg = metadata["settings"]
+        compressor = zlib.compressobj(cfg["level"], zlib.DEFLATED, 15, cfg["memory"], cfg["strategy"])
+        compressed = compressor.compress(filtered) + compressor.flush()
+        result, offset = bytearray(h["SIGNATURE"]), 0
+        for chunk in metadata["chunks"]:
+            if "verbatim" in chunk:
+                result.extend(base64.b64decode(chunk["verbatim"], validate=True))
+            else:
+                size = chunk["idat_length"]
+                block = compressed[offset:offset + size]
+                if len(block) != size:
+                    raise ValueError("Prototype reconstruction length differs")
+                result.extend(struct.pack(">I", size) + b"IDAT" + block
+                              + struct.pack(">I", zlib.crc32(b"IDAT" + block) & 0xffffffff))
+                offset += size
+        if offset != len(compressed):
+            raise ValueError("Prototype reconstruction left trailing IDAT bytes")
+        return bytes(result)
+
+    def audit(name, item, raw):
+        check_time()
+        if name in seen or sha(raw) != item["sha256"] or len(raw) != item["bytes"]:
+            raise ValueError("Archived PNG differs from the source manifest")
+        seen.add(name)
+        chunks, original_stream, filtered = h["parse_png"](raw)
+        row = {"path": name, "original_bytes": len(raw), "original_sha256": sha(raw),
+               "filtered_bytes": len(filtered), "filtered_sha256": sha(filtered),
+               "status": "identity_fallback", "attempts": []}
+        selected = raw
+        for level in (6, 9):
+            if row["status"] == "exact_reconstruction":
+                break
+            for memory in (8, 9):
+                if row["status"] == "exact_reconstruction":
+                    break
+                for strategy in (0, 1, 2, 3, 4):
+                    check_time()
+                    settings = {"level": level, "memory": memory, "strategy": strategy}
+                    compressor = zlib.compressobj(level, zlib.DEFLATED, 15, memory, strategy)
+                    header = compressor.compress(b"")
+                    if len(header) >= 2 and header[:2] != original_stream[:2]:
+                        row["attempts"].append({**settings, "header_mismatch": True})
+                        continue
+                    encoded = header + compressor.compress(filtered) + compressor.flush()
+                    exact = encoded == original_stream
+                    row["attempts"].append({**settings, "exact_stream": exact})
+                    if exact:
+                        rebuilt = h["reconstruct"](chunks, encoded)
+                        if rebuilt != raw:
+                            raise ValueError("Reconstructed original PNG differs")
+                        candidate = transformed(chunks, filtered, settings)
+                        if decode(candidate) != raw:
+                            raise ValueError("Self-contained prototype decoder differs")
+                        check_time()
+                        old_size = len(lzma.compress(raw, preset=1))
+                        new_size = len(lzma.compress(candidate, preset=1))
+                        row.update(status="exact_reconstruction", settings=settings,
+                                   runtime=zlib.ZLIB_RUNTIME_VERSION, reconstructed_sha256=sha(rebuilt),
+                                   prototype_payload_bytes=len(candidate), prototype_payload_sha256=sha(candidate),
+                                   per_member_xz_preset=1, original_xz_bytes=old_size,
+                                   prototype_xz_bytes=new_size, per_member_saving_bytes=old_size-new_size)
+                        selected = candidate
+                        break
+        payloads[name] = selected
+        rows.append(row)
+        print(json.dumps({k: row[k] for k in ("path", "status", "original_bytes")}), flush=True)
+
+    try:
+        # Read the already-created TAR when available; verify every selected PNG
+        # against the immutable v5 manifest. No extraction or duplicate job.
+        existing_tar = ROOT / "outputs/t74-validation/ppmd-v5-measurement/original.tar"
+        path, mode = ((existing_tar, "r:") if existing_tar.is_file()
+                      else (source / manifest["archive"]["path"], "r|xz"))
+        with tarfile.open(path, mode=mode) as archive:
+            for member in archive:
+                check_time()
+                if member.name not in expected:
+                    continue
+                name, item = expected[member.name]
+                if not member.isfile() or item.get("archive_encoding") != "identity":
+                    raise ValueError("Unexpected PNG archive encoding or member type")
+                audit(name, item, archive.extractfile(member).read())
+        if seen != {name for name, _ in expected.values()}:
+            raise ValueError("Archive did not supply every expected PNG")
+        # This optional aggregate is a PNG-only feasibility measurement. It is
+        # not a delivery archive. Leave time for verification and source checks.
+        if any(row["status"] == "exact_reconstruction" for row in rows) and deadline-time.monotonic() >= 90:
+            copy.check_stop_switch(ROOT)
+            candidate_path = output / "png-only-prototype.tar.xz"
+            with candidate_path.open("xb") as sink, lzma.LZMAFile(sink, "w", preset=1) as packed:
+                with tarfile.open(fileobj=packed, mode="w|", format=tarfile.PAX_FORMAT) as archive:
+                    for name, payload in sorted(payloads.items()):
+                        check_time()
+                        member = tarfile.TarInfo(name + ".audit-payload")
+                        member.size, member.mode = len(payload), 0o644
+                        member.mtime = member.uid = member.gid = 0
+                        member.uname = member.gname = ""
+                        archive.addfile(member, io.BytesIO(payload))
+            checked = set()
+            with tarfile.open(candidate_path, "r|xz") as archive:
+                for member in archive:
+                    check_time()
+                    name = member.name.removesuffix(".audit-payload")
+                    raw = archive.extractfile(member).read()
+                    if name in checked or raw != payloads[name]:
+                        raise ValueError("Aggregate prototype payload differs")
+                    checked.add(name)
+            if checked != set(payloads):
+                raise ValueError("Aggregate prototype omitted a PNG payload")
+            aggregate = {"bytes": candidate_path.stat().st_size, "sha256": h["file_sha"](candidate_path),
+                         "xz_preset": 1, "all_members_payload_byte_exact": True,
+                         "scope": "Archived PNGs only; unchanged fallback or exact reconstructed encoding. No whole-delivery size claim."}
+    except BaseException as exc:
+        status = "partial" if isinstance(exc, TimeoutError) else "failed"
+        error = f"{type(exc).__name__}: {exc}".replace(str(ROOT), "<repo>")
+    finally:
+        after = h["source_inventory"](source, manifest)
+        write(output / "source-after.json", after)
+        unchanged = before == after and sha((source/"CUSTOMER-COPY.json").read_bytes()) == sha(manifest_raw)
+        if not unchanged or sha(helper_path.read_bytes()) != helper_sha:
+            status, error = "failed", "Source or helper changed during audit"
+        write(output / "png-results.json", rows)
+        receipt = {"status": status, "error": error, "feasibility_only": True,
+                   "delivery_transformation_approved": False, "png_files_written": 0,
+                   "source_unchanged": unchanged, "source_manifest_sha256": sha(manifest_raw),
+                   "script_sha256": h["file_sha"](Path(__file__)), "helper_sha256": helper_sha,
+                   "python": sys.version, "stock_zlib_runtime": zlib.ZLIB_RUNTIME_VERSION,
+                   "pngs_expected": len(expected), "pngs_audited": len(rows),
+                   "exact_reconstructable_files": sum(r["status"]=="exact_reconstruction" for r in rows),
+                   "per_member_xz_saving_bytes": sum(r.get("per_member_saving_bytes",0) for r in rows),
+                   "per_member_xz_preset": 1, "aggregate": aggregate,
+                   "seconds": round(time.monotonic()-began,2), "bound_seconds": args.max_seconds,
+                   "inventories": {n:h["file_sha"](output/n) for n in
+                                   ("source-before.json","source-after.json","png-results.json")}}
+        write(output/"receipt.json",receipt)
+        print(json.dumps(receipt),flush=True)
+    return 0 if status=="passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

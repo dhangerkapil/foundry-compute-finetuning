@@ -1,0 +1,218 @@
+{
+  "manifest": {
+    "lab": "lab03b",
+    "run": "base-mc6c",
+    "status": "measured",
+    "date": "2026-12-11",
+    "extract_deployment": "fsi-lab01-base-mc6c",
+    "code_deployment": "fsi-lab01-base-mc6c",
+    "requests_sha256": "02359265dce408df33c38bb6394912c4069dda49704eb8052b0ec0cf4ca88cfc",
+    "model_note": "untuned gpt-oss-20b v10, Managed Compute, T6 mc6c window; repeat of base, not the T8 before. Hosting = this lab's busy GPU time on the shared A100 (union of call start to call end) x USD 3.95 per GPU-hour, a marginal share; the full deployment lifetime is in evidence/SPEND.md (T6).",
+    "splits": [
+      "test",
+      "realistic"
+    ],
+    "price_routes": {
+      "extract": "managed-compute",
+      "code": "managed-compute"
+    },
+    "hosting_usd": 0.179,
+    "case_source": "data/packs/a-extract (settlement items)",
+    "hashes": {
+      "a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+      "a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+      "a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+      "a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a"
+    },
+    "prompts": {
+      "prompts/a-extract.settlement.system.txt": "8a593e5d69cc2bd01a9696301c9214f9f05ed54d032f546d17a5f9d357e1795e",
+      "schemas/a-extract.settlement.schema.json": "1959a9ab82a346a6b89da2b59c12c541d2e6a384c78c29ad90dbf6960572c774",
+      "prompts/a-code.settlement_break.system.txt": "277f632d1695474977528f083fcfcf4db4f35d23ff51a4153bdf3a40a2e37b10",
+      "schemas/a-code.settlement_break.schema.json": "0714390c7dfbbda860e7efceb3acaf5b071b2e6ce73c5039532a17f975ac8ada"
+    },
+    "scoring_code": {
+      "labs/lab03b_settlement/rules.py": "6a2029caeaa2d31fcf517aef2da3c7bb0f78a700d83aa5710db8a80ffc915102",
+      "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+      "data/taxonomies/settlement_break_reasons.json": "da16369ad03f7d9029b61b9c00b1b501b9117d3f46a864c1b328b5da3739d577"
+    },
+    "chat_options": {
+      "max_completion_tokens": 2048
+    },
+    "minutes_assumptions": {
+      "manual": 10.0,
+      "review": 7.0,
+      "stp_check": 2.0
+    },
+    "assumptions": {
+      "target_precision": 0.95,
+      "min_gate_cases": 30,
+      "labour_usd_per_minute": 1.0
+    },
+    "guardrails": "No money movement, no trade or instruction change; tickets propose work for a person.",
+    "cases_sha256": "63450cee79c0af143a247bb2c23e2a4d08c3876c87fdad6decc24af886610f2f"
+  },
+  "summary": {
+    "realistic": {
+      "n": 7,
+      "extract_json_valid": 0.8571428571428571,
+      "extract_all_fields_exact": 0.5714285714285714,
+      "extract_critical_fields_exact": 0.7142857142857143,
+      "extract_field_accuracy": {
+        "message_type": 0.8571428571428571,
+        "sender_reference": 0.8571428571428571,
+        "related_reference": 0.8571428571428571,
+        "isin": 0.8571428571428571,
+        "quantity": 0.8571428571428571,
+        "settlement_date": 0.7142857142857143,
+        "trade_date": 0.8571428571428571,
+        "counterparty_bic": 0.8571428571428571,
+        "place_of_settlement": 0.8571428571428571,
+        "status": 0.8571428571428571,
+        "reason_text": 0.7142857142857143,
+        "settlement_amount": 0.8571428571428571,
+        "currency": 0.8571428571428571
+      },
+      "code_accuracy": 0.7142857142857143,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.14285714285714285,
+      "ticket_correct": 0.42857142857142855,
+      "queue_correct": 0.5714285714285714,
+      "gate_rate": 0.5714285714285714,
+      "gate_precision": 0.5,
+      "target_precision": 0.95,
+      "gate_judged": false,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": null,
+      "flag_recall": null,
+      "gold_flags": 0,
+      "flags_missed": 0,
+      "review_minutes_total": 49.0,
+      "manual_minutes_total": 70.0,
+      "review_minutes_per_case": 7.0,
+      "escaped_errors": 0,
+      "review_corrections": 4,
+      "accepted_cases": 7,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 4.423605800000587,
+      "latency_p95_seconds": 10.011553899999853,
+      "prompt_tokens": 14802,
+      "completion_tokens": 8886,
+      "cost": {
+        "token_usd": 0.0,
+        "hosting_usd": 0.011820754716981132,
+        "model_usd": 0.011820754716981132,
+        "labour_usd": 49.0,
+        "total_usd": 49.01182075471698,
+        "per_accepted_case_usd": 7.001688679245283,
+        "manual_only_per_case_usd": 10.0,
+        "model_usd_per_1000_cases": 1.6886792452830188,
+        "unavailable_reason": null,
+        "routes": {
+          "extract": {
+            "route": "managed-compute",
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "hosting_per_hour": 3.95,
+            "source": "evidence/CHECKS.md#portal-checks (E7 portal estimate); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "as_of": "2026-12-10",
+            "status": "Global A100 rate per GPU-hour shown by the E7 portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          },
+          "code": {
+            "route": "managed-compute",
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "hosting_per_hour": 3.95,
+            "source": "evidence/CHECKS.md#portal-checks (E7 portal estimate); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "as_of": "2026-12-10",
+            "status": "Global A100 rate per GPU-hour shown by the E7 portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          }
+        },
+        "labour_usd_per_minute": 1.0,
+        "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape"
+      }
+    },
+    "test": {
+      "n": 99,
+      "extract_json_valid": 0.98989898989899,
+      "extract_all_fields_exact": 0.7474747474747475,
+      "extract_critical_fields_exact": 0.7777777777777778,
+      "extract_field_accuracy": {
+        "message_type": 0.98989898989899,
+        "sender_reference": 0.8282828282828283,
+        "related_reference": 0.8181818181818182,
+        "isin": 0.98989898989899,
+        "quantity": 0.98989898989899,
+        "settlement_date": 0.9797979797979798,
+        "trade_date": 0.9797979797979798,
+        "counterparty_bic": 0.9595959595959596,
+        "place_of_settlement": 0.9393939393939394,
+        "status": 0.98989898989899,
+        "reason_text": 0.9797979797979798,
+        "settlement_amount": 0.98989898989899,
+        "currency": 0.98989898989899
+      },
+      "code_accuracy": 0.797979797979798,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.020202020202020204,
+      "ticket_correct": 0.6161616161616161,
+      "queue_correct": 0.8080808080808081,
+      "gate_rate": 0.8383838383838383,
+      "gate_precision": 0.6746987951807228,
+      "target_precision": 0.95,
+      "gate_judged": true,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": 0.0,
+      "flag_recall": 1.0,
+      "gold_flags": 5,
+      "flags_missed": 0,
+      "review_minutes_total": 693.0,
+      "manual_minutes_total": 990.0,
+      "review_minutes_per_case": 7.0,
+      "escaped_errors": 0,
+      "review_corrections": 38,
+      "accepted_cases": 99,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 5.454294999999547,
+      "latency_p95_seconds": 15.290989099999933,
+      "prompt_tokens": 222390,
+      "completion_tokens": 121932,
+      "cost": {
+        "token_usd": 0.0,
+        "hosting_usd": 0.16717924528301886,
+        "model_usd": 0.16717924528301886,
+        "labour_usd": 693.0,
+        "total_usd": 693.167179245283,
+        "per_accepted_case_usd": 7.001688679245283,
+        "manual_only_per_case_usd": 10.0,
+        "model_usd_per_1000_cases": 1.6886792452830188,
+        "unavailable_reason": null,
+        "routes": {
+          "extract": {
+            "route": "managed-compute",
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "hosting_per_hour": 3.95,
+            "source": "evidence/CHECKS.md#portal-checks (E7 portal estimate); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "as_of": "2026-12-10",
+            "status": "Global A100 rate per GPU-hour shown by the E7 portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          },
+          "code": {
+            "route": "managed-compute",
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "hosting_per_hour": 3.95,
+            "source": "evidence/CHECKS.md#portal-checks (E7 portal estimate); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "as_of": "2026-12-10",
+            "status": "Global A100 rate per GPU-hour shown by the E7 portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          }
+        },
+        "labour_usd_per_minute": 1.0,
+        "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape"
+      }
+    }
+  }
+}

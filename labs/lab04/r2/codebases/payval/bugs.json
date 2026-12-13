@@ -1,0 +1,382 @@
+[
+ {
+  "id": "payval-iban-length-sa",
+  "bug_class": "country length table wrong for one country",
+  "edits": [
+   {
+    "file": "payval/iban.py",
+    "find": "\"SA\": 24,",
+    "replace": "\"SA\": 22,"
+   }
+  ],
+  "ticket": "Since the reference-data refresh every payment to a Saudi IBAN is rejected with AC01. Example: SA03 8000 0000 6080 1016 7519, which the beneficiary bank confirms is correct. Other countries look fine.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/iban.py",
+      "find": "\"SA\": 22,",
+      "replace": "\"SA\": 23,"
+     }
+    ],
+    "why": "guesses the length instead of reading SPEC 2.3"
+   }
+  ]
+ },
+ {
+  "id": "payval-iban-letter-value",
+  "bug_class": "mod-97 letter expansion offset",
+  "edits": [
+   {
+    "file": "payval/iban.py",
+    "find": "return ord(ch) - 55",
+    "replace": "return ord(ch) - 64"
+   }
+  ],
+  "ticket": "All IBAN checks fail with CHECKSUM after the performance rewrite of the checksum, including GB82 WEST 1234 5698 7654 32 and NO93 8601 1117 947, which validate in every public IBAN checker.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/iban.py",
+      "find": "return ord(ch) - 64",
+      "replace": "return ord(ch) - 65"
+     }
+    ],
+    "why": "A=0 instead of A=10"
+   },
+   {
+    "edits": [
+     {
+      "file": "payval/iban.py",
+      "find": "return ord(ch) - 64",
+      "replace": "return ord(ch) - 54"
+     }
+    ],
+    "why": "off by one in the other direction"
+   }
+  ]
+ },
+ {
+  "id": "payval-iban-reserved-check-digits",
+  "bug_class": "reserved check digits accepted",
+  "edits": [
+   {
+    "file": "payval/iban.py",
+    "find": "RESERVED_CHECK_DIGITS = (\"00\", \"01\", \"99\")",
+    "replace": "RESERVED_CHECK_DIGITS = (\"00\",)"
+   }
+  ],
+  "ticket": "Fraud monitoring found accepted IBANs with check digits 99 and 01, for example GB99WEST12345698760082. The remainder test passes for them, but SPEC says these check digits are never valid.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/iban.py",
+      "find": "RESERVED_CHECK_DIGITS = (\"00\",)",
+      "replace": "RESERVED_CHECK_DIGITS = (\"00\", \"99\")"
+     }
+    ],
+    "why": "adds 99 from the example but forgets 01"
+   }
+  ]
+ },
+ {
+  "id": "payval-bic-primary-office",
+  "bug_class": "BIC XXX branch normalisation",
+  "edits": [
+   {
+    "file": "payval/bic.py",
+    "find": "result[\"primary_office\"] = bic11[8:] == \"XXX\"",
+    "replace": "result[\"primary_office\"] = len(bic) == 8"
+   }
+  ],
+  "ticket": "Routing sends payments for NWBKGB2LXXX to the branch queue instead of the head-office queue. The BIC is a primary office BIC written in 11 characters.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/bic.py",
+      "find": "result[\"primary_office\"] = len(bic) == 8",
+      "replace": "result[\"primary_office\"] = bic.endswith(\"XXX\")"
+     }
+    ],
+    "why": "fixes 11-character XXX but breaks 8-character BICs"
+   },
+   {
+    "edits": [
+     {
+      "file": "payval/bic.py",
+      "find": "result[\"primary_office\"] = len(bic) == 8",
+      "replace": "result[\"primary_office\"] = bic[8:] == \"XXX\""
+     }
+    ],
+    "why": "checks the raw input instead of the normalised bic11"
+   }
+  ]
+ },
+ {
+  "id": "payval-ccy-clp-minor",
+  "bug_class": "zero-decimal currency precision",
+  "edits": [
+   {
+    "file": "payval/currency.py",
+    "find": "\"CLP\": 0,",
+    "replace": "\"CLP\": 2,"
+   }
+  ],
+  "ticket": "A CLP 250000.50 payment was accepted and then rejected by the correspondent. Chilean peso amounts are also written with two decimals in the outgoing file (250000 becomes 250000.00).",
+  "near_miss": []
+ },
+ {
+  "id": "payval-ccy-fraction-digits",
+  "bug_class": "precision checked by value, not by digits",
+  "edits": [
+   {
+    "file": "payval/currency.py",
+    "find": "if fraction_digits(text) > units:",
+    "replace": "if amount != amount.quantize(Decimal(1).scaleb(-units)):"
+   }
+  ],
+  "ticket": "The CBPR+ gateway rejects JPY 1500.00 for too many fraction digits, but payval accepted it. Amounts like JPY 1500.5 are still caught.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/currency.py",
+      "find": "if amount != amount.quantize(Decimal(1).scaleb(-units)):",
+      "replace": "if fraction_digits(text) >= units:"
+     }
+    ],
+    "why": "off by one: rejects valid EUR 12.50"
+   }
+  ]
+ },
+ {
+  "id": "payval-ccy-minor-scale",
+  "bug_class": "three-decimal and zero-decimal minor units",
+  "edits": [
+   {
+    "file": "payval/currency.py",
+    "find": "return int(parse_amount(text).scaleb(minor_units(currency)))",
+    "replace": "return int(parse_amount(text).scaleb(2))"
+   }
+  ],
+  "ticket": "The settlement file shows KWD 1.250 as 125 minor units instead of 1250 fils, and JPY 1500 as 150000.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/currency.py",
+      "find": "return int(parse_amount(text).scaleb(2))",
+      "replace": "return int(parse_amount(text).scaleb(3 if currency in (\"BHD\", \"KWD\") else 2))"
+     }
+    ],
+    "why": "special-cases the reported currencies and still breaks zero-decimal currencies"
+   }
+  ]
+ },
+ {
+  "id": "payval-cal-target2-easter-monday",
+  "bug_class": "holiday calendar missing a closing day",
+  "edits": [
+   {
+    "file": "payval/calendars.py",
+    "find": "\"2026-04-03\", \"2026-04-06\", \"2026-05-01\"",
+    "replace": "\"2026-04-03\", \"2026-05-01\""
+   }
+  ],
+  "ticket": "A test payment in EUR requested for Monday 6 April 2026 was given that value date. TARGET2 is closed that day, so the payment would have been returned.",
+  "near_miss": []
+ },
+ {
+  "id": "payval-cal-fedwire-observed",
+  "bug_class": "Saturday holiday wrongly observed on Friday",
+  "edits": [
+   {
+    "file": "payval/calendars.py",
+    "find": "\"2026-06-19\",\n",
+    "replace": "\"2026-06-19\", \"2026-07-03\",\n"
+   }
+  ],
+  "ticket": "USD payments requested for Friday 3 July 2026 are moved to Monday 6 July. Treasury says Fedwire is open on 3 July 2026.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/calendars.py",
+      "find": "\"2026-06-19\", \"2026-07-03\",\n",
+      "replace": "\"2026-06-19\", \"2026-07-06\",\n"
+     }
+    ],
+    "why": "applies a Monday substitute rule that Fedwire does not use"
+   }
+  ]
+ },
+ {
+  "id": "payval-cal-month-end-roll",
+  "bug_class": "business-day roll across month end",
+  "edits": [
+   {
+    "file": "payval/calendars.py",
+    "find": "moved = day + timedelta(days=1)",
+    "replace": "moved = day.replace(day=day.day + 1)"
+   }
+  ],
+  "ticket": "Payments that need to roll from the last day of a month fail with an internal error. Example: a EUR payment requested for Saturday 31 May 2025, and EUR payments received after the cut-off on Friday 31 January 2025.",
+  "near_miss": []
+ },
+ {
+  "id": "payval-cutoff-equal-time",
+  "bug_class": "cut-off comparison at exactly the cut-off",
+  "edits": [
+   {
+    "file": "payval/cutoff.py",
+    "find": "if clock_minutes(local[11:16]) >= clock_minutes(",
+    "replace": "if clock_minutes(local[11:16]) > clock_minutes("
+   }
+  ],
+  "ticket": "A EUR payment received at exactly 16:00 Frankfurt time (14:00 UTC on 10 June 2025) was executed the same day. Treasury says the cut-off minute itself is already late.",
+  "near_miss": []
+ },
+ {
+  "id": "payval-cutoff-ny-dst",
+  "bug_class": "cut-off time-zone slip at the DST switch",
+  "edits": [
+   {
+    "file": "payval/cutoff.py",
+    "find": "[\"2025-03-09T07:00\", \"2025-11-02T06:00\"]",
+    "replace": "[\"2025-03-30T01:00\", \"2025-10-26T01:00\"]"
+   }
+  ],
+  "ticket": "USD payments received at 21:30 UTC on 10 March 2025 executed the same day, though it was 17:30 in New York, after the 17:00 cut-off. Something similar happened in late October.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/cutoff.py",
+      "find": "[\"2025-03-30T01:00\", \"2025-10-26T01:00\"], [\"2026-03-08T07:00\"",
+      "replace": "[\"2025-03-09T07:00\", \"2025-10-26T01:00\"], [\"2026-03-08T07:00\""
+     }
+    ],
+    "why": "fixes the March switch from the example but leaves the European October end"
+   }
+  ]
+ },
+ {
+  "id": "payval-tz-utc-slip",
+  "bug_class": "cut-off and past-date checks in UTC instead of market time",
+  "edits": [
+   {
+    "file": "payval/cutoff.py",
+    "find": "local = local_receipt(currency, received_utc)",
+    "replace": "local = received_utc"
+   },
+   {
+    "file": "payval/validate.py",
+    "find": "receipt_day = local_receipt(payment[\"currency\"], payment[\"received_utc\"])[:10]",
+    "replace": "receipt_day = payment[\"received_utc\"][:10]"
+   }
+  ],
+  "ticket": "Two complaints since the timestamp refactor. A EUR payment received at 14:00 UTC on 10 June 2025 (16:00 in Frankfurt) executed the same day. A USD payment received at 02:00 UTC on 3 June 2025 with requested date 2 June was rejected with DT01, although it was still 2 June in New York.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/cutoff.py",
+      "find": "local = received_utc",
+      "replace": "local = local_receipt(currency, received_utc)"
+     }
+    ],
+    "why": "fixes the cut-off but leaves the DT01 check in UTC"
+   }
+  ]
+ },
+ {
+  "id": "payval-sepa-reachability",
+  "bug_class": "reachability rule direction and scope",
+  "edits": [
+   {
+    "file": "payval/bic.py",
+    "find": "allowed = BIC_COUNTRY_ALIASES.get(iban_country, [iban_country])\n    return bic_country in allowed",
+    "replace": "allowed = BIC_COUNTRY_ALIASES.get(bic_country, [bic_country])\n    return iban_country in allowed"
+   },
+   {
+    "file": "payval/validate.py",
+    "find": "elif iban[\"ok\"] and currency == \"EUR\" and iban[\"country\"] in SEPA_COUNTRIES:",
+    "replace": "elif iban[\"ok\"] and iban[\"country\"] in SEPA_COUNTRIES:"
+   }
+  ],
+  "ticket": "RC01 rejections spiked after the reachability release. EUR payments to GB IBANs held at Jersey banks (BIC HBUKJESH) and to FR IBANs via Reunion BICs are rejected. USD payments to German IBANs through CHASUS33 are rejected too.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/validate.py",
+      "find": "elif iban[\"ok\"] and iban[\"country\"] in SEPA_COUNTRIES:",
+      "replace": "elif iban[\"ok\"] and currency == \"EUR\" and iban[\"country\"] in SEPA_COUNTRIES:"
+     }
+    ],
+    "why": "restores the EUR scope only; the alias lookup is still reversed"
+   }
+  ]
+ },
+ {
+  "id": "payval-gbp-copied-from-eur",
+  "bug_class": "wrong calendar and time zone for a currency",
+  "edits": [
+   {
+    "file": "payval/calendars.py",
+    "find": "\"GBP\": \"UK\"",
+    "replace": "\"GBP\": \"TARGET2\""
+   },
+   {
+    "file": "payval/cutoff.py",
+    "find": "\"GBP\": {\"time\": \"15:30\", \"zone\": \"Europe/London\"}",
+    "replace": "\"GBP\": {\"time\": \"15:30\", \"zone\": \"Europe/Berlin\"}"
+   }
+  ],
+  "ticket": "GBP payments behave like EUR since the currency set-up was cloned. A GBP payment received at 13:45 UTC on 10 June 2025 rolled to the next day, and a late GBP payment on Friday 2 May 2025 got value date Monday 5 May, a UK bank holiday.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/calendars.py",
+      "find": "\"GBP\": \"TARGET2\"",
+      "replace": "\"GBP\": \"UK\""
+     }
+    ],
+    "why": "fixes the calendar from the second example but leaves the Berlin time zone"
+   }
+  ]
+ },
+ {
+  "id": "payval-joint-calendar",
+  "bug_class": "joint calendar OR instead of AND",
+  "edits": [
+   {
+    "file": "payval/calendars.py",
+    "find": "    for name in names:\n        if stamp in holidays(name):\n            return False\n    return True\n",
+    "replace": "    for name in names:\n        if stamp not in holidays(name):\n            return True\n    return len(names) == 0\n"
+   },
+   {
+    "file": "payval/validate.py",
+    "find": "    if payment.get(\"debit_currency\"):\n        currencies.append(payment[\"debit_currency\"])\n",
+    "replace": "    debit = payment.get(\"debit_currency\")\n"
+   }
+  ],
+  "ticket": "A EUR payment funded from a GBP account, requested for 5 May 2025, got value date 5 May. That is a UK bank holiday, so the GBP leg could not settle. SPEC requires the joint calendar of both currencies.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "payval/validate.py",
+      "find": "    debit = payment.get(\"debit_currency\")\n",
+      "replace": "    if payment.get(\"debit_currency\"):\n        currencies.append(payment[\"debit_currency\"])\n"
+     }
+    ],
+    "why": "passes both calendars but the joint business-day test still means open in any calendar"
+   }
+  ]
+ }
+]

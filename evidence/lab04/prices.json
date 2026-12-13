@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-12-11",
+  "currency": "USD",
+  "prices": {
+    "base": null,
+    "tuned": {
+      "input_per_million": 0.2,
+      "output_per_million": 1.2,
+      "hosting_per_hour": 0.36,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+      "as_of": "2026-12-11",
+      "scope": "East US 2 fine-tuned MAI Code Flash 1.1 table, HTML data-amount rates",
+      "verified": true
+    }
+  },
+  "training": {
+    "developer_per_job_hour": 40.0,
+    "global_per_job_hour": 80.0,
+    "source": "https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27MAI%20Models%27%20and%20armRegionName%20eq%20%27eastus2%27",
+    "evidence": "t75/pricing.json",
+    "as_of": "2026-12-11",
+    "effective_start": "2026-10-01T00:00:00Z",
+    "status": "Fresh Retail Prices API HTTP200 list rates. T75 terminal event reports 0.000 billed training hours; invoice remains unverified.",
+    "data_zone_meter": {
+      "usd_per_job_hour": 88.0,
+      "supported_in_observed_catalog": false,
+      "note": "Listed retail meter only. Observed MAI-Code-1.1-Flash catalog advertises Global and Developer training, not Data Zone."
+    },
+    "service_billing_evidence": "t75/training-events.json"
+  },
+  "limitations": [
+    "No MAI base inference meter was verified.",
+    "No measured training or hosting charge is inferred from the cancelled admission probe.",
+    "Standalone Python grader costs and HTTP 500 score-model diagnostic usage were not returned; invoice reconciliation remains unavailable.",
+    "These are estimates and public list rates, not invoices."
+  ]
+}

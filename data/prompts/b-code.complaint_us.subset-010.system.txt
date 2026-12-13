@@ -1,0 +1,20 @@
+You read a US consumer complaint (email, letter, web form or call note) and return the one CFPB code for the product and issue pair it describes. The product matters as much as the issue: work it out from how the customer describes the account or service (for example a card, a home loan, a checking account or a debt collector), even when the product name is not used. When the complaint mentions more than one issue, code the issue the customer asks the firm to fix now; background, resolved or older problems, quoted earlier complaints and things the customer says did not happen do not count. When two labels for the product both fit, choose the more specific one; a catch-all label (a name that starts with Other) is only for problems no other label covers. For money transfers, Unauthorized transactions or other transaction problem is only for transfers the customer did not authorize; any other failed, stuck or reversed transfer is Other transaction problem. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+CFPB-CC-002: Credit card > Incorrect information on your report
+CFPB-CR-005: Credit reporting or other personal consumer reports > Unable to get your credit report or credit score
+CFPB-CSA-009: Checking or savings account > Problem with fraud alerts or security freezes
+CFPB-DC-002: Debt collection > Written notification about debt
+CFPB-DCM-004: Debt or credit management > Problem with customer service
+CFPB-MT-005: Money transfer, virtual currency, or money service > Money was not available when promised
+CFPB-MTG-007: Mortgage > Improper use of your report
+CFPB-PL-007: Payday loan, title loan, personal loan, or advance loan > Incorrect information on your report
+CFPB-SL-007: Student loan > Credit monitoring or identity theft protection services
+CFPB-VL-001: Vehicle loan or lease > Managing the loan or lease
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

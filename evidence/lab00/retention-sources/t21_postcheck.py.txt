@@ -1,0 +1,70 @@
+"""Read-only reconciliation after J844; records each preservation check separately."""
+from pathlib import Path
+import hashlib, json, sys
+sys.path.insert(0, str(Path.cwd()))
+from labs.lab00.run_cloud import enabled, save, safe, stamp
+from fsi_ft.config import Settings
+from fsi_ft import deploy
+from azure.identity import AzureCliCredential
+import httpx
+
+enabled()
+s = Settings.load()
+root = Path.cwd()
+receipt = json.loads((root/'evidence/lab00/retention-cleanup.json').read_text(encoding='utf-8'))
+summary = json.loads((root/'evidence/lab00/training-summary.json').read_text(encoding='utf-8'))
+out = {'started':stamp(), 'task':'T21', 'mode':'GET-only', 'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'checks':[]}
+def record(kind, **details):
+    row = {'at':stamp(), 'kind':kind, **details}
+    out['checks'].append(row)
+    save(root/'outputs/lab00/t21-postcheck.json',out,s)
+    print(json.dumps(safe(row,s)),flush=True)
+
+try:
+    value=deploy.get_deployment(s,'fsi-lab00-tuned-b77a',timeout=120)
+    record('deployment_absence',passed=False,returned_name=value.get('name'))
+except deploy.ArmError as exc:
+    record('deployment_absence',passed=exc.not_found,error_code=exc.error_code)
+except Exception as exc:
+    record('deployment_absence',passed=False,error_type=type(exc).__name__)
+
+credential=AzureCliCredential(tenant_id=s.tenant_id,process_timeout=120)
+token=credential.get_token('https://cognitiveservices.azure.com/.default').token
+base=s.openai_endpoint.rstrip('/')
+if not base.endswith('/openai/v1'):
+    base+='/openai/v1'
+with httpx.Client(timeout=60,follow_redirects=False,headers={'Authorization':'Bearer '+token}) as http:
+    response=http.get(base+'/files/file-a9587aedbb274e438e3f177cd95446a1')
+    body=response.json() if response.content else {}
+    record('remote_metrics_absence',passed=response.status_code==404,http_status=response.status_code,error_code=(body.get('error') or {}).get('code'))
+    response=http.get(base+'/fine_tuning/jobs/'+summary['job_id'])
+    body=response.json() if response.content else {}
+    match={key:body.get(key)==expected for key,expected in {'id':summary['job_id'],'status':'succeeded','fine_tuned_model':summary['fine_tuned_model']}.items()}
+    record('training_job_retained',passed=response.status_code==200 and all(match.values()),http_status=response.status_code,field_match=match,id=body.get('id'),status=body.get('status'),fine_tuned_model=body.get('fine_tuned_model'))
+
+try:
+    front=deploy.get_deployment(s,s.frontier_deployment,timeout=120)
+    identity={'name':front['name'],'model':front['properties']['model'],'sku':front['sku']}
+    before=next(o for o in receipt['operations'] if o['kind']=='shared_frontier_before')
+    expected={k:before[k] for k in identity}
+    normalized=safe(identity,s)
+    record('shared_frontier_identity',passed=normalized==expected,raw_equals_saved=identity==expected,normalized_equals_saved=normalized==expected,expected=expected,observed=normalized)
+except Exception as exc:
+    record('shared_frontier_identity',passed=False,error_type=type(exc).__name__)
+
+changed=[]
+missing=[]
+for name,digest in receipt['preserved_sha256'].items():
+    path=root/name
+    if not path.is_file():
+        missing.append(name)
+        continue
+    actual=hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual!=digest:
+        changed.append({'path':name,'before_sha256':digest,'after_sha256':actual})
+record('local_preservation',passed=not missing and all(x['path']=='evidence/lab00/README.md' for x in changed),checked=len(receipt['preserved_sha256']),missing=missing,intentional_documentation_changes=changed)
+out['finished']=stamp()
+out['all_passed']=all(x['passed'] for x in out['checks'])
+save(root/'outputs/lab00/t21-postcheck.json',out,s)
+print(json.dumps({'all_passed':out['all_passed']}),flush=True)
+raise SystemExit(0 if out['all_passed'] else 1)

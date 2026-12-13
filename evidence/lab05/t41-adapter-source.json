@@ -1,0 +1,299 @@
+{
+  "checked_at": "2026-12-11T19:10:07+00:00",
+  "base_model": "gpt-oss-120b",
+  "requests": [
+    "GET fine_tuning/jobs on each route",
+    "GET {project}/models?api-version=v1, all pages",
+    "GET registry azure-huggingface discovery, then each template at labels/latest"
+  ],
+  "mutations": 0,
+  "paid_operations": 0,
+  "errors": {},
+  "jobs_by_route": {
+    "project": [
+      {
+        "id": "ftjob-8967646cbe604643b98b1453c00b1326",
+        "model": "gpt-oss-120b",
+        "method": "reinforcement",
+        "status": "failed",
+        "fine_tuned_model": null,
+        "created_at": 1797002347,
+        "finished_at": 1797002547,
+        "managed_compute_base": [],
+        "managed_compute_source": []
+      },
+      {
+        "id": "ftjob-1263eb36c4ea4ae59b48a17804801bc7",
+        "model": "gpt-oss-120b",
+        "method": "reinforcement",
+        "status": "cancelled",
+        "fine_tuned_model": null,
+        "created_at": 1797002747,
+        "finished_at": 1797004634,
+        "managed_compute_base": [
+          "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7"
+        ],
+        "managed_compute_source": [
+          "azureai://accounts/[REDACTED]/projects/[REDACTED]/models/model_a8bb0d4b_chkpt_final/versions/1"
+        ]
+      },
+      {
+        "id": "ftjob-9b660d08df914e2493dfcf646fbbfdac",
+        "model": "gpt-oss-120b",
+        "method": "reinforcement",
+        "status": "cancelled",
+        "fine_tuned_model": null,
+        "created_at": 1797005315,
+        "finished_at": 1797010096,
+        "managed_compute_base": [
+          "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7"
+        ],
+        "managed_compute_source": [
+          "azureai://accounts/[REDACTED]/projects/[REDACTED]/models/model_381d4bf8-10/versions/1"
+        ]
+      }
+    ],
+    "openai": [
+      {
+        "id": "ftjob-8967646cbe604643b98b1453c00b1326",
+        "model": "gpt-oss-120b",
+        "method": "reinforcement",
+        "status": "failed",
+        "fine_tuned_model": null,
+        "created_at": 1797002347,
+        "finished_at": 1797002547,
+        "managed_compute_base": [],
+        "managed_compute_source": []
+      },
+      {
+        "id": "ftjob-1263eb36c4ea4ae59b48a17804801bc7",
+        "model": "gpt-oss-120b",
+        "method": "reinforcement",
+        "status": "cancelled",
+        "fine_tuned_model": null,
+        "created_at": 1797002747,
+        "finished_at": 1797004634,
+        "managed_compute_base": [
+          "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7"
+        ],
+        "managed_compute_source": [
+          "azureai://accounts/[REDACTED]/projects/[REDACTED]/models/model_a8bb0d4b_chkpt_final/versions/1"
+        ]
+      },
+      {
+        "id": "ftjob-9b660d08df914e2493dfcf646fbbfdac",
+        "model": "gpt-oss-120b",
+        "method": "reinforcement",
+        "status": "cancelled",
+        "fine_tuned_model": null,
+        "created_at": 1797005315,
+        "finished_at": 1797010096,
+        "managed_compute_base": [
+          "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7"
+        ],
+        "managed_compute_source": [
+          "azureai://accounts/[REDACTED]/projects/[REDACTED]/models/model_381d4bf8-10/versions/1"
+        ]
+      }
+    ]
+  },
+  "registered_lora_models": [
+    {
+      "name": "model_aaca72ba-fsi-native-step-0",
+      "version": "1",
+      "description": "Service-managed LoRA model created from Loom evaluation checkpoint",
+      "system_managed": true,
+      "managed_by": "FineTuning",
+      "session": "session_aaca72ba",
+      "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "lora": {
+        "rank": 32,
+        "alpha": 32,
+        "targetModules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": null
+      },
+      "created_at": "2026-12-11T15:40:09.9181894+00:00"
+    },
+    {
+      "name": "model_aaca72ba-fsi-native-step-1",
+      "version": "1",
+      "description": "Service-managed LoRA model created from Loom evaluation checkpoint",
+      "system_managed": true,
+      "managed_by": "FineTuning",
+      "session": "session_aaca72ba",
+      "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "lora": {
+        "rank": 32,
+        "alpha": 32,
+        "targetModules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": null
+      },
+      "created_at": "2026-12-11T15:41:20.8867286+00:00"
+    },
+    {
+      "name": "model_aaca72ba-fsi-native-step-2",
+      "version": "1",
+      "description": "Service-managed LoRA model created from Loom evaluation checkpoint",
+      "system_managed": true,
+      "managed_by": "FineTuning",
+      "session": "session_aaca72ba",
+      "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "lora": {
+        "rank": 32,
+        "alpha": 32,
+        "targetModules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": null
+      },
+      "created_at": "2026-12-11T15:42:17.1380493+00:00"
+    },
+    {
+      "name": "model_381d4bf8-5",
+      "version": "1",
+      "description": "Service-managed LoRA model created from Loom evaluation checkpoint",
+      "system_managed": true,
+      "managed_by": "FineTuning",
+      "session": "session_381d4bf8",
+      "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "lora": {
+        "rank": 32,
+        "alpha": 32,
+        "targetModules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": null
+      },
+      "created_at": "2026-12-11T16:39:51.0641409+00:00"
+    },
+    {
+      "name": "model_381d4bf8-10",
+      "version": "1",
+      "description": "Service-managed LoRA model created from Loom evaluation checkpoint",
+      "system_managed": true,
+      "managed_by": "FineTuning",
+      "session": "session_381d4bf8",
+      "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "lora": {
+        "rank": 32,
+        "alpha": 32,
+        "targetModules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": null
+      },
+      "created_at": "2026-12-11T17:11:02.0057066+00:00"
+    }
+  ],
+  "templates": [
+    {
+      "name": "openai--gpt-oss-120b--128k-nvidia-2xa100",
+      "label": "labels/latest",
+      "version": "15",
+      "accelerators": [
+        {
+          "acceleratorType": "A100_80GB",
+          "numberOfAcceleratorsPerModelInstance": 2
+        }
+      ],
+      "lora": {
+        "enabled": false
+      },
+      "lora_enabled": false
+    },
+    {
+      "name": "openai--gpt-oss-120b--128k-nvidia-2xh100",
+      "label": "labels/latest",
+      "version": "15",
+      "accelerators": [
+        {
+          "acceleratorType": "H100_80GB",
+          "numberOfAcceleratorsPerModelInstance": 2
+        }
+      ],
+      "lora": {
+        "enabled": false
+      },
+      "lora_enabled": false
+    },
+    {
+      "name": "openai--gpt-oss-120b--128k-nvidia-h200",
+      "label": "labels/latest",
+      "version": "1",
+      "accelerators": [
+        {
+          "acceleratorType": "H200_141GB",
+          "numberOfAcceleratorsPerModelInstance": 1
+        }
+      ],
+      "lora": {
+        "enabled": false
+      },
+      "lora_enabled": false
+    },
+    {
+      "name": "openai--gpt-oss-120b--128k-amd-mi300x",
+      "label": "labels/latest",
+      "version": "13",
+      "accelerators": [
+        {
+          "acceleratorType": "MI300_192GB",
+          "numberOfAcceleratorsPerModelInstance": 1
+        }
+      ],
+      "lora": {
+        "enabled": false
+      },
+      "lora_enabled": false
+    },
+    {
+      "name": "openai--gpt-oss-120b--lora-64k-nvidia-2xh100",
+      "label": "labels/latest",
+      "version": "5",
+      "accelerators": [
+        {
+          "acceleratorType": "H100_80GB",
+          "numberOfAcceleratorsPerModelInstance": 2
+        }
+      ],
+      "lora": {
+        "enabled": true
+      },
+      "lora_enabled": true
+    }
+  ],
+  "verdict": {
+    "completed_fine_tuned_models": [],
+    "registered_lora_adapters": [
+      "model_aaca72ba-fsi-native-step-0",
+      "model_aaca72ba-fsi-native-step-1",
+      "model_aaca72ba-fsi-native-step-2",
+      "model_381d4bf8-5",
+      "model_381d4bf8-10"
+    ],
+    "lora_enabled_templates": [
+      "openai--gpt-oss-120b--lora-64k-nvidia-2xh100"
+    ],
+    "templates_with_unknown_lora_flag": [],
+    "adapter_deployment_possible": true
+  }
+}

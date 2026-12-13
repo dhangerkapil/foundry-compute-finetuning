@@ -1,0 +1,33 @@
+{
+  "task": "T78",
+  "candidate_id": "a-extract-e3-lr03",
+  "job_id": "ftjob-f3fc7ad4360b4e7b8a25c8ca9ba41fc9",
+  "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "training_file": "file-1a74e91345ad4a3bad82e13e9d2c492c",
+  "validation_file": "file-8d316c1e0c8242d29ef0106dea252466",
+  "service_created_at": 1797035000,
+  "policy": {
+    "version": "size-based-v1",
+    "queue_allowance_hours": 24,
+    "estimated_tokens_per_epoch": 4459426,
+    "epochs": 3,
+    "estimated_total_tokens": 13378278,
+    "tokens_per_training_hour": 1000000,
+    "training_allowance_hours": 14,
+    "maximum_lifetime_hours": 48,
+    "lifetime_seconds": 136800,
+    "maximum_applied": false
+  },
+  "cancel_at_epoch": 1797171800,
+  "file_delete_after_epoch": 1797175400,
+  "recorded_at": "2026-12-12T00:59:55.896532+00:00",
+  "origin": "recorded_admission_recovery",
+  "previous_implementation_cancel_at_epoch": 1797063800,
+  "preserved_admission_sha256": {
+    "evidence/round2/training/a-extract-e3-lr03/intent.json": "a7cb61791081109fcbd59bcd919389c36cafb949550f897ad8e2ac62ccf8c4d0",
+    "evidence/round2/training/a-extract-e3-lr03/submit.json": "8e35982d404e9e903e37b63c9b68392716d6e0da6757860d2fea077e6ee8fa15",
+    "outputs/round2/training/a-extract-e3-lr03/job.json": "2a8e4323c84661ba12721057f18f06a3303e40ae3a4b898fb532994ed1909550"
+  },
+  "note": "Queue and training share a fixed creation-bound window. No rolling extension, new POST, recipe or token-budget change."
+}

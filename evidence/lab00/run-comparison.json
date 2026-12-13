@@ -1,0 +1,258 @@
+{
+  "run1": {
+    "n": 300,
+    "base_correct": 249,
+    "tuned_correct": 214,
+    "base_invalid": 0,
+    "tuned_invalid": 44,
+    "paired_accuracy": {
+      "difference": -0.11666666666666659,
+      "ci_low": -0.16666666666666663,
+      "ci_high": -0.06333333333333335,
+      "delta": -0.11666666666666659,
+      "low": -0.16666666666666663,
+      "high": -0.06333333333333335,
+      "n": 300,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "regression"
+    }
+  },
+  "run2": {
+    "n": 300,
+    "base_correct": 249,
+    "tuned_correct": 251,
+    "base_invalid": 0,
+    "tuned_invalid": 0,
+    "paired_accuracy": {
+      "difference": 0.00666666666666671,
+      "ci_low": -0.026666666666666727,
+      "ci_high": 0.040000000000000036,
+      "delta": 0.00666666666666671,
+      "low": -0.026666666666666727,
+      "high": 0.040000000000000036,
+      "n": 300,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    }
+  },
+  "first_attempt": {
+    "n": 300,
+    "base_correct": 248,
+    "tuned_correct": 204,
+    "base_invalid": 1,
+    "tuned_invalid": 52,
+    "paired_accuracy": {
+      "difference": -0.1466666666666666,
+      "ci_low": -0.19666666666666666,
+      "ci_high": -0.09333333333333338,
+      "delta": -0.1466666666666666,
+      "low": -0.19666666666666666,
+      "high": -0.09333333333333338,
+      "n": 300,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "regression"
+    },
+    "note": "Fresh one-shot replication from the first response on every item, including invalid answers. It separates stochastic run variation from the output-validation retry effect."
+  },
+  "superseded_preliminary_tuned": {
+    "n": 300,
+    "correct": 249,
+    "invalid": 1,
+    "completed_model_calls": 382,
+    "source": "run2/pre-sdk-audit/tuned.json",
+    "source_sha256": "4c7807f54ddf7b17ec8fc4cd2d8d3ac610fa62532db6c0dced93673e0da8c918",
+    "reason_replaced": "Superseded to make transport attempts auditable, before any base scoring. Replacement was not selected for accuracy.",
+    "call_count_limit": "Counts captured completed responses only. SDK transport retries were not individually logged, so hidden resampling cannot be ruled out."
+  },
+  "retry_audit": {
+    "base": {
+      "attempts_histogram": {
+        "1": 299,
+        "2": 1
+      },
+      "calls": 301,
+      "initial_invalid": 1,
+      "first_correct": 248,
+      "residual_invalid": 0,
+      "response_mechanisms": {
+        "first_attempt": {
+          "model_attempts": 300,
+          "completed_responses": 300,
+          "service_output_parser_errors": 0,
+          "reasoning_final_cross_tab": {
+            "reasoning=True;final=valid": 299,
+            "reasoning=True;final=invalid_text_or_label": 1
+          },
+          "finish_reasons": {
+            "stop": 300
+          },
+          "median_completion_tokens_by_final_state": {
+            "valid": 108,
+            "invalid_text_or_label": 154
+          },
+          "no_content_no_reasoning": {
+            "count": 0,
+            "cause": "UNVERIFIED separate loss path",
+            "responses": []
+          }
+        },
+        "all_completed_attempts": {
+          "model_attempts": 301,
+          "completed_responses": 301,
+          "service_output_parser_errors": 0,
+          "reasoning_final_cross_tab": {
+            "reasoning=True;final=valid": 300,
+            "reasoning=True;final=invalid_text_or_label": 1
+          },
+          "finish_reasons": {
+            "stop": 301
+          },
+          "median_completion_tokens_by_final_state": {
+            "valid": 108.0,
+            "invalid_text_or_label": 154
+          },
+          "no_content_no_reasoning": {
+            "count": 0,
+            "cause": "UNVERIFIED separate loss path",
+            "responses": []
+          }
+        }
+      },
+      "transport_summary": {
+        "total_model_attempts": 301,
+        "completed_responses": 301,
+        "parser_error_attempts": 0,
+        "rejected_429_requests": 0,
+        "total_http_requests": 301,
+        "returned_usage_totals": {
+          "prompt_tokens": 155397,
+          "completion_tokens": 46067,
+          "total_tokens": 201464
+        },
+        "unknown_usage_model_attempts": 0,
+        "latency_basis": "All journalled request durations, pacing and completed 429 backoffs; excludes job downtime and any interrupted backoff duration."
+      }
+    },
+    "tuned": {
+      "attempts_histogram": {
+        "1": 248,
+        "3": 11,
+        "2": 37,
+        "4": 3,
+        "5": 1
+      },
+      "calls": 372,
+      "initial_invalid": 52,
+      "first_correct": 204,
+      "residual_invalid": 0,
+      "response_mechanisms": {
+        "first_attempt": {
+          "model_attempts": 300,
+          "completed_responses": 300,
+          "service_output_parser_errors": 0,
+          "reasoning_final_cross_tab": {
+            "reasoning=True;final=valid": 248,
+            "reasoning=True;final=empty": 47,
+            "reasoning=False;final=invalid_text_or_label": 2,
+            "reasoning=True;final=invalid_text_or_label": 2,
+            "reasoning=False;final=empty": 1
+          },
+          "finish_reasons": {
+            "stop": 299,
+            "length": 1
+          },
+          "median_completion_tokens_by_final_state": {
+            "valid": 72.5,
+            "empty": 41.0,
+            "invalid_text_or_label": 204.5
+          },
+          "no_content_no_reasoning": {
+            "count": 1,
+            "cause": "UNVERIFIED separate loss path",
+            "responses": [
+              {
+                "response_id": "chatcmpl-58675e1a-fbe5-4bf1-9377-f7f561b0294f",
+                "finish_reason": "stop",
+                "completion_tokens": 41,
+                "refusal": null
+              }
+            ]
+          }
+        },
+        "all_completed_attempts": {
+          "model_attempts": 372,
+          "completed_responses": 372,
+          "service_output_parser_errors": 0,
+          "reasoning_final_cross_tab": {
+            "reasoning=True;final=valid": 300,
+            "reasoning=True;final=empty": 62,
+            "reasoning=False;final=invalid_text_or_label": 3,
+            "reasoning=True;final=invalid_text_or_label": 6,
+            "reasoning=False;final=empty": 1
+          },
+          "finish_reasons": {
+            "stop": 368,
+            "length": 4
+          },
+          "median_completion_tokens_by_final_state": {
+            "valid": 69.0,
+            "empty": 41,
+            "invalid_text_or_label": 165
+          },
+          "no_content_no_reasoning": {
+            "count": 1,
+            "cause": "UNVERIFIED separate loss path",
+            "responses": [
+              {
+                "response_id": "chatcmpl-58675e1a-fbe5-4bf1-9377-f7f561b0294f",
+                "finish_reason": "stop",
+                "completion_tokens": 41,
+                "refusal": null
+              }
+            ]
+          }
+        }
+      },
+      "transport_summary": {
+        "total_model_attempts": 372,
+        "completed_responses": 372,
+        "parser_error_attempts": 0,
+        "rejected_429_requests": 0,
+        "total_http_requests": 372,
+        "returned_usage_totals": {
+          "prompt_tokens": 191890,
+          "completion_tokens": 60833,
+          "total_tokens": 252723
+        },
+        "unknown_usage_model_attempts": 0,
+        "latency_basis": "All journalled request durations, pacing and completed 429 backoffs; excludes job downtime and any interrupted backoff duration."
+      }
+    }
+  },
+  "policy_sha256": "961d82832d6a2279082fea8fae5fc86e07fd4b0c0230e84de948adfcc449a23b",
+  "transport_policy_sha256": "006c9351150674457fff5340d7c9b18e0fe4884f32b30023c321a7d3d9573ca1",
+  "source_sha256": {
+    "run2/base.json": "91778a860a47bf538d33cb4b1e1e30bd9c8f1f3ac30a6665e0d3dee91784a2c5",
+    "run2/base-responses.json": "7e80b787d84096c85a15e430498d517686ebac62ef02fc71ae2f51d7de5accca",
+    "run2/tuned.json": "e125f6a3180726c6fb90454b370b40b174dfb5251188af15dd1ecfdc79cc2fcd",
+    "run2/tuned-responses.json": "1cd40b7c2cd119b69ca9f942d0683fcc21d3780831ed5897aeae7240e2e93a67",
+    "run2/pre-sdk-audit/tuned.json": "4c7807f54ddf7b17ec8fc4cd2d8d3ac610fa62532db6c0dced93673e0da8c918"
+  },
+  "run1_files_unchanged": 23,
+  "scope": "Observed cross-serving comparison. Weight identity is UNVERIFIED; runtime and quantization may differ. Run 2 measures a changed output-validation policy, not a newly trained model."
+}

@@ -1,0 +1,1386 @@
+# Workshop spend ledger
+
+## T6 Labs 1 and 2 pre-operation allowances, 11 December 2026 UTC
+
+These are conservative planning bounds, not invoices. All paid operations use
+the frozen packs and receipts under `evidence/lab01` and `evidence/lab02`.
+One epoch per full pack is fixed before evaluation. Rates come from the dated
+[Lab 0 rate card](lab00/prices.json); invoice and tier mapping remain unverified.
+
+| Operation | Owner | USD allowance | State |
+|---|---|---:|---|
+| Fresh untuned 20B Managed Compute lifecycle, at most 8 A100 GPUs for 2 hours; expected one GPU, stop if allocation exceeds bound | T6 | 63.20 | Three one-GPU attempts deleted; combined lifetime estimate USD 13.248088, reconciled below |
+| Global SFT a-extract, one epoch | T6 | 40.00 | Succeeded; [terminal billing telemetry](lab01/trackA/training-summary.json) estimates USD 3.9720456; invoice unverified |
+| Global SFT a-code, one epoch | T6 | 40.00 | Succeeded; [terminal billing telemetry](lab02/trackA/training-summary.json) estimates USD 7.6539744; invoice unverified |
+| Global SFT b-extract, one epoch | T6 | 40.00 | Succeeded; [terminal billing telemetry](lab01/trackB/training-summary.json) estimates USD 3.4014780; invoice unverified |
+| Global SFT b-code, one epoch | T6 | 40.00 | Succeeded; [terminal billing telemetry](lab02/trackB/training-summary.json) estimates USD 7.0794576; invoice unverified |
+| Existing frontier comparator, four packs, val/test/realistic only | T6 | 100.00 | Evaluation only; USD25 per-pack guard, raised before significant inference because each response permits 4096 output tokens |
+| Existing OSS120B comparator, four packs, val/test/realistic only | T6 | 10.00 | Completed; evaluation-only usage and uncertain attempts reconciled below |
+| Four tuned evaluations including coding sweeps | T6 | 10.00 | Completed; USD 0.81936011 known estimate plus retained ceilings, reconciled below |
+| Four tuned deployments, initial 24-hour handoff plus bounded T78 retention, at USD 0.30/hour each ([dated rate](lab00/prices.json)) | T35 (T78 consumer) | 57.60 | Replaces the initial USD 28.80 allowance; full 48-hour estimate. Current deadlines 13 December 13:11 to 13:25 UTC; see T35 correction below |
+| Cancelled pre-guard comparator attempts J212/J214 with no returned usage | T6 | 12.25 | Conservative uncertainty allowance: USD12 frontier and USD0.25 OSS120B; cached successes are counted by resumed ledgers, not twice |
+
+Historical totals before T35's additional USD 28.80 retention correction:
+T6 allowance: USD **384.25**. Added to the earlier conservative T1/T3/T5
+envelope of USD 186.20 and T8's USD 0.25 gives USD **570.70**, below the
+USD 600 soft cap. No single operation is estimated above USD 150. Allowances
+must not be added again as actual charges. Reconcile usage and release unused
+allowances after completion. GPU hosting is lifetime billing, not token billing
+([Managed Compute price source](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/),
+[cost guidance](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+The pre-guard comparator jobs were stopped before their first20-row progress
+message. Unreturned requests cannot be priced from cached responses. The
+uncertainty allowance covers up to8 concurrent requests and the old client's
+initial request plus3 SDK retries. It is not measured usage. Guarded resumes
+disable implicit retries and persist each reservation before sending a request;
+an unresolved attempt keeps its conservative token ceiling reserved.
+
+The first T6 baseline incarnation was confirmed deleted at 08:09:40 UTC. Its
+observed 0.5501838294-hour lifetime at one A100 gives a retail estimate of
+**USD 2.1732261263**, including provisioning and cleanup time. The replacement
+is capped at one A100 and requests cleanup after two hours, planned at
+**USD 7.90**, with fixed expiry 10:14:17 UTC. These two planned lifecycle
+windows had a request-time estimate of USD 10.0732261263 and remain inside the original USD 63.20
+baseline allowance; they are not new allowances. Actual invoice charges remain
+unverified. Reconcile any deletion delay from the final absence receipt
+([interruption and cost receipt](lab01/interrupted-baseline.json),
+[replacement receipt](lab01/managed-base-v2-deployment.json),
+[dated GPU rate](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)).
+
+### T6 comparator reconciliation, 11 December 2026 at 08:35 UTC
+
+All eight comparator runs completed with 420 frozen rows each. J235 independently
+matched the saved request/response caches, deployment inventory, token usage and
+reservation ledgers. It made no model calls
+([reconciliation receipt](lab01/comparator-progress.json),
+[dated rate card](lab00/prices.json)).
+
+| Comparator | Saved calls | Input tokens | Output tokens | Successful-use estimate USD | Unresolved guarded reserve USD |
+|---|---:|---:|---:|---:|---:|
+| Frontier | 1,680 | 2,204,765 | 105,880 | 27.34165000 | 0 |
+| OSS120B | 1,680 | 2,312,285 | 563,157 | 0.68473695 | 0.00650100 |
+| Total | 3,360 | 4,517,050 | 669,037 | **28.02638695** | **0.00650100** |
+
+The successful-use estimate uses the dated uncached-input rates. Cache-write
+charges, service tier mapping and invoiced charges remain unverified. The two
+unresolved guarded attempts retain their full ceilings; their charge is not
+asserted to be zero ([rate limitations and attempt counts](lab01/comparator-progress.json),
+[pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)).
+
+Replace the original USD 110 comparator allowance with USD 28.03288795 of
+successful-use estimates and retained reservations. Release USD 81.96711205 of
+unused allowance. The separate USD 12.25 pre-guard uncertainty allowance stays
+in force and is excluded from these measured-use totals. With every other
+allowance unchanged, the current conservative project envelope is
+**USD 488.74**, rounded up from USD 488.73288795. This replaces USD 570.70 above;
+it is neither an invoice total nor an additional charge. Baseline hosting,
+training and tuned serving remain separately reserved.
+
+### T6 third baseline creation reservation, 11 December 2026 at 10:17 UTC
+
+The second baseline was confirmed deleted at 10:16:58 UTC. Its observed lifetime
+estimate is **USD 8.076591**, including deletion confirmation after the original
+deadline. Together, mc6a and mc6b cost an estimated **USD 10.249817**. The earlier
+USD 7.90 figure was a planned window, not the final observed lifetime.
+
+Following lead answer Q16, the recovery may create `fsi-lab01-base-mc6c` with
+one A100 and a fixed 7,200-second (two-hour) maximum, replacing the proposed
+65-minute reservation. Delete early when the complete gate permits it.
+The deadline estimate is **USD 7.90**, using the existing USD 3.95/hour
+[dated GPU rate](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/).
+Retain USD 0.658334 for up to ten minutes of deletion confirmation, giving a
+rounded **USD 8.56** operation estimate. Record actual observed lifetime after
+cleanup; these figures are not invoice totals.
+
+This reservation uses the original USD 63.20 T6 baseline allowance. It does not
+increase the project envelope or any training allowance. The first creation
+cost estimate was USD 2.173226; the second creation's final lifetime is reconciled
+below by the pipeline. No new deployment starts until that second creation is
+confirmed absent. Preserve its response caches and repeat all required baselines
+under the new creation (recovery plan (internal build note omitted)).
+
+## T5 Lab 4 allowances and reconciliation, 11 December 2026 UTC
+
+The pre-operation allowance was USD 155.08. The table retains that history and
+records the final disposition. The [dated rate card](lab04/prices.json) verifies
+tuned token rates of USD 0.20 input / 1.20 output per million and hosting at
+USD 0.36/hour. Developer USD 40 and Global USD 80 per job-hour are dated T4
+planning rates; the T5 Retail API refresh returned HTTP 429, so refreshed
+training rates remain **UNVERIFIED**
+([pricing research](lab04/research.md), [Microsoft pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/)).
+
+| Operation | Owner | Original USD allowance | Final state and accounting | Receipt |
+|---|---|---:|---|---|
+| V3 Developer admission, grader validation/runs and score-model diagnostics | T5 | 10.00 | Includes J143 current-source revalidation; conservative allowance retained pending invoice reconciliation, actual charge unknown | [V3](lab04/v3-developer-tier-wire.json), [historical Python](lab04/python-runtime-final-grader-check.json), [current Python](lab04/python-runtime-revision-1-2-0-grader-check.json), [score diagnostic](lab04/score-runtime-grader-check.json) |
+| Full MAI Developer RFT, at most three job-hours | T5 | 120.00 | Not submitted; serving blocker; allowance released | [Blocker](lab04/blocker.json) |
+| Score-model tokens for full RFT fallback | T5 | 15.00 | Not used; Python admitted; allowance released | [Admission](lab04/v3-developer-tier-wire.json) |
+| Untuned MAI heldout and validation inference | T5 | 3.00 | No inference; both deployment requests rejected; allowance released | [GlobalStandard](lab04/base-arm-error.json), [DeveloperTier](lab04/base-developer-arm-error.json) |
+| Existing frontier reference, heldout inference only | T5 | 3.00 | Not run; allowance released | [Evidence status](lab04/README.md) |
+| Tuned MAI heldout inference | T5 | 3.00 | No tuned model; allowance released | [Blocker](lab04/blocker.json) |
+| Tuned hosting, at most three hours | T5 | 1.08 | No deployment created; allowance released | [Resources](RESOURCES.md) |
+
+The single accepted ten-row probe was cancelled on the first request. The first
+response reports one second between service creation and finish; the later GET
+reports three seconds. `trained_tokens` remains null. Those timestamps are not
+billable job-hours, and a null token count is not proof of a zero charge
+([creation/cancellation](lab04/v3-developer-tier-wire.json),
+[final GET and deletion](lab04/inputs-final-cleanup-files.json)). Earlier job
+requests were rejected before admission. Standalone Python grader calls and
+the two HTTP 500 score-model runs did not return billable usage. Their unknown
+charge is covered by the conservative USD 10 diagnostic allowance, not asserted
+to be zero. J143 repeated only source validation and two one-task Python runtime
+calls for revision 1.2.0 on 11 December 2026 UTC. Its incremental planning
+estimate is USD 0.10, included within the existing USD 10 diagnostic
+allowance, with actual billed usage unavailable. No training job, uploaded file
+or deployment was created by those calls. J144 read only the feature inventory;
+its estimate is USD 0.00. All 12 earlier uploaded files are deleted; no T5 hosting
+resource was created.
+
+USD 145.08 of the original T5 allowance is unused and released. The remaining
+USD 10 is an accounting allowance, not measured spend. The historical combined
+T1/T3/T5 planning envelope was USD 331.28; after releasing unused T5 allowances
+it is USD 186.20 using the earlier conservative T1/T3 allowances. These planning
+figures do not add to measured-use estimates below as a second charge. No
+operation was estimated above USD 150 and no full-run spending is authorized by this
+reconciliation. Recheck rates and reserve funds before resuming paid work.
+
+Amounts below are estimates, not invoices. T1 creates no paid resource. Its only
+paid operation was five short inference requests against the existing
+comparison deployment. The allowance below is deliberately a planning estimate:
+the public [Azure OpenAI price page](https://azure.microsoft.com/pricing/details/azure-openai/)
+returned unpopulated token prices when checked on 10 December 2026. Actual rates
+and the invoice total remain UNVERIFIED. The live receipt records exact usage.
+
+| Operation | Owner | USD estimate | State | Receipt |
+|---|---|---:|---|---|
+| T1 chat request 1, existing deployment | T1 | 0.20 | Completed; 14 input + 4 output tokens | [Request 1](t1-smoke.json) |
+| T1 chat request 2, existing deployment | T1 | 0.20 | Completed; 14 input + 4 output tokens | [Request 2](t1-smoke.json) |
+| T1 chat request 3, existing deployment | T1 | 0.20 | Completed; 14 input + 4 output tokens | [Request 3](t1-smoke.json) |
+| T1 chat request 4, existing deployment | T1 | 0.20 | Completed; 14 input + 4 output tokens | [Request 4](t1-smoke.json) |
+| T1 chat request 5, existing deployment | T1 | 0.20 | Completed; 14 input + 4 output tokens | [Request 5](t1-smoke.json) |
+
+The USD 1.00 allowance is divided evenly above for accounting. It is not a quoted
+token rate or a measured invoice charge. The [live receipt](t1-smoke.json) records
+70 prompt tokens and 20 completion tokens. The earlier J8 attempt failed during
+local client construction before any HTTP request; it incurred no inference call.
+
+Sources: [Azure OpenAI pricing](https://azure.microsoft.com/pricing/details/azure-openai/),
+workshop spend rules (internal build note omitted).
+
+## T3 Lab 0 preflight allowances
+
+Recorded before paid work on 10 December 2026. These are conservative USD planning
+allowances, not quoted rates or invoices. The dated [rate card](lab00/prices.json)
+and [source research](lab00/research.md) now support the measured-use estimates
+below. Keep the historical allowances separate from those estimates. Training
+and hosting still require their own receipts
+([fine-tuning cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+| Operation | Owner | USD estimate | State | Receipt |
+|---|---|---:|---|---|
+| Base gpt-oss-20b, original serverless route | T3 | 3.00 | Rejected before creation; unused allowance, replaced by Managed Compute below | [ARM response](lab00/base-arm-error.json) |
+| Global SFT, 1,001 train and 200 validation rows, service defaults | T3 | 40.00 | Succeeded. 1,047,824 trained tokens; service event reports 1,261,820 billed training tokens. Retail estimate USD 4.542552 | [Submission](lab00/sft-submit.json), [reconciliation](lab00/training-summary.json) |
+| Tuned gpt-oss-20b, same 300 frozen test items | T3 | 3.00 | Completed; 300 calls, token estimate USD 0.02526122 | [Receipt](lab00/tuned.json) |
+| gpt-oss-120b comparator, 300 items | T3 | 5.00 | Completed; measured-use estimate below | [Full evaluation](lab00/oss120b.json) |
+| Existing frontier comparator, 300 items | T3 | 35.00 | Completed; allowance was raised before calls after rate verification | [Full evaluation](lab00/frontier.json) |
+| MAI-Thinking-1 comparator, 300 items | T3 | 8.00 | Completed after rate-limit recovery; measured-use estimate below | [Full evaluation](lab00/mai.json) |
+| Microsoft-Decision-1.1 comparator, 300 items | T3 | 5.00 | Completed; 302 successful calls including two parse-failed smoke calls | [Full evaluation](lab00/decision.json), [all API receipts](lab00/decision-api-receipts.json.gz) |
+| Ten-row gpt-4.1-mini V2 job, cancel immediately on acceptance | T3 | 1.00 | Accepted and cancelled on first request; uploaded file deleted; trained tokens null, invoice unverified | [Exact responses](lab00/v2-v2.json), [cleanup](lab00/v2-cleanup.json) |
+| Completed Lab 0 tuned hosting through confirmed deletion | T3 / T21 | 12.90753802 | Replaces the initial USD 12 allowance; lifetime estimate, final invoice unverified | [cleanup receipt](lab00/retention-cleanup.json) |
+| Untuned 20B Managed Compute baseline, one instance, at most eight A100 GPUs for two hours | T3 | 63.20 | Full 300-row baseline saved; one GPU; confirmed absent at 00:11:47 UTC, 11 December. Final lifetime retail estimate USD 1.966388851 | [Deployment receipt](lab00/managed-base-deployment.json), [cost receipt](lab00/managed-base-cost.json) |
+
+T3 historical planned allowances total USD 175.20, including the unused USD 3.00
+serverless allowance. Including the T1 allowance, this conservative planning
+total is USD 176.20, below the USD 600 soft cap (internal build note omitted).
+Every single planned operation is below USD 150. Unused allowances are not actual spend.
+
+Managed Compute uses the verified Global A100 rate of USD 3.95 per GPU-hour
+([rate source](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)).
+The initial eight-GPU bound reserved 8 × 2 × 3.95 = USD 63.20. The actual
+[allocation receipt](lab00/managed-base-deployment.json) reports one A100 80 GB,
+so the observed allocation is USD 3.95/hour, or USD 7.90 for two hours at that
+unchanged count. Provisioning and idle time must be included when reconciling
+the lifecycle. Deletion was requested at 00:02:50 UTC and confirmed absent at
+00:11:47 UTC on 11 December, before its 01:41:29 delete-by. The observed window
+from creation request to confirmed absence is 0.4978199622 hours, estimated at
+USD 1.9663888508. Billing granularity, invoiced duration and actual billed cost
+remain unverified ([final lifetime calculation](lab00/managed-base-cost.json)).
+Allocating that entire lifetime to these 300 items gives USD 6.554629503 per
+1,000 items for this experiment only. It is not a steady-state serving rate or
+a token-price comparison.
+
+## T3 completed comparator usage, 10 December 2026
+
+These estimates multiply measured token counts by the dated rates. They are not
+invoice charges. All four score files contain 300 rows and 300 usage observations.
+Each successful two-row smoke result was reused from cache in its full evaluation,
+so it is included once in the scored totals. See the [timing record](TIMINGS.md)
+for retries and resumed runs.
+
+| Operation | Successful calls accounted | Input tokens | Output tokens | USD estimate | Dated rate and receipt |
+|---|---:|---:|---:|---:|---|
+| gpt-oss-120b, version 1 | 300 | 154,886 | 27,473 | 0.039716700 | USD 0.15 input / 0.60 output per million; [rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), [usage](lab00/oss120b.json) |
+| gpt-6-astra, version 2026-09-03 | 300 | 135,686 | 6,591 | 1.686410000 | USD 10 input / 50 output per million; [rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/), [usage](lab00/frontier.json) |
+| MAI-Thinking-1, version 2026-06-01 | 300 | 135,686 | 157,770 | 1.533532000 | USD 2 input / 8 output per million; [rate](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/), [usage](lab00/mai.json) |
+| Microsoft-Decision-1.1, version 1, scored calls | 300 | 462,498 | 300 | 0.019437516 | USD 0.042 per million reported tokens; [rate](https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27Microsoft%20Decision%20Models%27%20and%20armRegionName%20eq%20%27eastus2%27), [usage](lab00/decision.json) |
+| Microsoft-Decision-1.1, successful responses before smoke parsing failed | 2 | 3,075 | 2 | 0.000129234 | Same Decision rate; [raw API receipts](lab00/decision-api-receipts.json.gz), first two HTTP 200 responses |
+| Completed comparator subtotal | 1,202 | 891,831 | 192,136 | **3.279225450** | Recorded successful usage only |
+
+Decision's append-only request history contains 322 attempts: 302 HTTP 200
+responses and 20 HTTP 429 responses. Every successful response reports usage.
+The first two successes occurred at 23:35:05 and 23:35:06 UTC in J53; the local
+parser failed after the service had answered. They consumed 3,077 total tokens
+and are charged to the estimate above even though they are not scored twice.
+All 302 successes total 465,573 input and 302 output tokens, estimated at
+USD 0.019566750. The sanitized [API receipt copy](lab00/decision-api-receipts.json.gz)
+preserves the raw bodies; the local source is `outputs/lab00/decision-requests.jsonl`.
+The 429 responses report no usage. Their unreported billing is not asserted to be zero.
+
+MAI's failed full run retained its successful responses. J57 reused those responses
+and completed the remaining rows after the deployment was scaled; no subset score
+or selected-output retry is reported. Its one invalid output remains in the
+300-row denominator. SDK retries are included in recorded request latency, but
+unsuccessful attempts without returned usage cannot be priced from these files.
+For MAI and the frontier model, all input is priced at the uncached rate; cache
+discounts and any separate cache-write meters are not reconciled
+([rate-card limitations](lab00/prices.json)).
+
+Completed comparator estimates plus the unchanged T1 USD 1.00 planning allowance
+give a **cumulative recorded estimate of USD 4.279225450**. This combines measured
+comparator usage with a T1 allowance; it is not an invoice total. It excludes the
+then-pending Managed Compute lifecycle, V2 charge with null trained tokens,
+and SFT, tuned inference and hosting. This historical subtotal is superseded below. Their allowances remain above and must
+not be added a second time as completed spend. V2's job remains `cancelled` and
+its uploaded file is confirmed `deleted` in the [cleanup receipt](lab00/v2-cleanup.json).
+
+Sources: [dated rate card](lab00/prices.json), [pricing research](lab00/research.md),
+[comparator timings](TIMINGS.md), [resource ledger](RESOURCES.md).
+
+Adding the finalized GPU lifetime estimate gives USD **5.245614301** for completed
+T3 comparator and baseline operations, or USD **6.245614301** including the
+unchanged T1 allowance. This historical subtotal excludes V2's unknown charge,
+SFT, tuned inference and hosting; the completed totals appear below and their planning allowances are not
+completed spend. The GPU lease was released after J83 and J62 confirmed absence.
+
+## T3 completed Global SFT, 11 December 2026
+
+The [terminal status](lab00/training-status.json) reports 1,047,824 trained tokens.
+The [final event](lab00/training-events.json) separately says
+`Training tokens billed: 1261820`. The estimate uses that explicit billed count:
+1,261,820 / 1,000,000 × USD 3.60 = **USD 4.542552**, within the original USD 40
+allowance. The difference between the two service counts is retained, not
+explained by an assumption. Actual invoice charges and the rate's service-tier
+mapping remain unverified ([dated rate](lab00/prices.json),
+[pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/),
+[reconciliation](lab00/training-summary.json)).
+
+Completed T3 baseline, comparators and training now total an estimated
+**USD 9.788166301**. Including the unchanged T1 allowance gives USD 10.788166301.
+This intermediate subtotal precedes tuned inference. V2's unknown charge and
+tuned hosting remain separate. The planned first 24 hours of tuned hosting
+are USD 7.20 at the dated USD 0.30/hour
+rate, within the original USD 12 allowance. Allocating all 24 hours to the 300
+evaluation items is an explicit conservative scenario, not observed billing or
+a steady-state throughput assumption ([cost guidance](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+For the optional Microsoft Foundry comparison, reserve USD 1.00 before creation
+for two deterministic exact-match evaluation runs over saved predictions. No
+model inference or model grader was requested. The allowance covers any
+unreported service charge; it is not a claim that the service is free
+([saved-response evaluation](https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-datasets),
+[String Checker](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders)).
+
+## T3 final inference reconciliation, 11 December 2026
+
+The [tuned run](lab00/tuned.json) contains 300 requests, 154,886 input tokens
+and 48,064 output tokens. The dated USD 0.07 input / 0.30 output per million
+rates produce **USD 0.02526122** of estimated token cost
+([dated rate card](lab00/prices.json), [pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)).
+Completed T3 baseline, comparators, SFT and tuned inference therefore total
+**USD 9.813427521**. Including the unchanged T1 USD 1.00 allowance gives
+USD 10.813427521. These are estimates, not invoice totals.
+
+The planned tuned hosting window remains separate: 24 hours × USD 0.30 =
+**USD 7.20**. Allocating all of it to this 300-item experiment gives a scenario
+total of USD 7.22526122 for tuned inference plus hosting, or USD 24.08420407
+per 1,000 items. This is neither elapsed billed duration nor a steady-state
+serving rate. T21 reconciles the completed lifecycle below; this scenario is unchanged
+([cost report](lab00/cost_latency.md), [resources](RESOURCES.md),
+[cost guidance](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+T21 confirmed deployment absence at 2026-12-12T22:21:43Z. Its service creation
+was 2026-12-11T03:20:12.5437752Z: 43.0251267292 hours at USD 0.30/hour gives
+**USD 12.90753802**, replacing the hosting allowance in the table above.
+That is **USD 5.70753802 above the USD 7.20 scenario** and **USD 0.90753802 above
+the original USD 12 allowance**. The initial delete-by was missed by 19.0233 hours;
+no retrospective extension is claimed. This is elapsed-lifetime arithmetic,
+not a final invoice ([cleanup receipt](lab00/retention-cleanup.json),
+[dated rate](lab00/prices.json), [pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)).
+
+Both optional deterministic cloud evaluations completed with no model usage
+reported. Keep their prior USD 1.00 allowance pending invoice reconciliation;
+zero model usage does not establish zero service cost
+([receipts](lab00/foundry-evaluation.json)). V2's unknown charge and T5's
+separate diagnostic allowance remain outside T3's completed measured-use estimate.
+
+Sources: [dated rate card](lab00/prices.json), [retail pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/),
+[cost guidance](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management),
+and the inline service receipts above.
+
+## T8 Lab 3A and 3B provisional workflow runs, 11 December 2026 UTC
+
+| Operation | Owner | USD estimate | Accounting | Receipt |
+|---|---|---:|---|---|
+| Provisional end-to-end runs, 3A (109 cases) and 3B (106 cases), extract and code steps on the existing gpt-oss-120b Global Standard deployment `fsi-lab00-oss120b-b77a` (created by T3; no new resource) | T8 | 0.17 | 468,529 input and 171,760 output tokens measured over 431 calls (one HTTP 429 failure retried) at USD 0.15 and USD 0.60 per million (dated retail estimate in [prices.json](lab00/prices.json)); round up to a USD 0.25 allowance pending invoice reconciliation | [3A summary](lab03a/provisional-oss120b/summary.json), [3B summary](lab03b/provisional-oss120b/summary.json) |
+
+T8 created no deployment, file or job, and needs `fsi-lab00-oss120b-b77a` no
+longer. The base-versus-tuned runs used the T6 Track A deployments; T8
+finished calling them at 14:57 UTC on 11 December and needs no further call.
+
+| Operation | Owner | USD estimate | Accounting | Receipt |
+|---|---|---:|---|---|
+| Untuned base runs, 3A (218 calls) and 3B (212 calls), on the T6 Managed Compute deployment `fsi-lab01-base-mc6b` (one A100; no new resource) | T6 (charged), T8 (share) | 0.00 added | Billed by the GPU hour inside the T6 replacement lifetime above, so not added again. Busy-time share for the T8 cost-per-case evidence: 3A 169 s (USD 0.185) and 3B 190 s (USD 0.208) at USD 3.95 per GPU-hour, 0 call errors | [handoff receipt](lab01/workflow-baseline-handoff.json), [3A summary](lab03a/base/summary.json), [3B summary](lab03b/base/summary.json) |
+| Repeat check `base-mc6c`, 3A (218 calls, job J279) and 3B (212 calls, job J280), on the T6 Managed Compute deployment `fsi-lab01-base-mc6c` (one A100; no new resource) | T6 (charged), T8 (share) | 0.00 added | Billed by the GPU hour inside the mc6c lifetime (USD 3.00, T6 entry below), so not added again. Busy-time share for the T8 repeat evidence: 3A 129 s (USD 0.142) and 3B 163 s (USD 0.179) at USD 3.95 per GPU-hour; the labs ran together for 129 s, counted in both; 0 call errors | [handoff receipt](lab01/workflow-baseline-handoff-mc6c.json), [3A summary](lab03a/base-mc6c/summary.json), [3B summary](lab03b/base-mc6c/summary.json) |
+| Tuned runs `tuned`, 3A (218 calls, job J405) and 3B (212 calls, job J406), on the T6 Global Standard deployments `fsi-lab01-a-extract-6a01` and `fsi-lab02-a-code-6a01` (no new resource). The mixed runs `tuned-extract-only` and `tuned-code-only` reuse these answers and the `base` answers, with no extra call | T8 (tokens), T6 (hosting) | 0.10 | 468,529 input and 216,039 output tokens over 430 calls at USD 0.07 and USD 0.30 per million (dated retail estimate in [prices.json](lab00/prices.json)): USD 0.098; round up to a USD 0.15 allowance pending invoice reconciliation. Hosting at USD 0.30 per hour per deployment is billed inside the T6 deployment lifetimes, so not added again. Busy-time share for the T8 evidence: 3A 320 s (USD 0.027), 3B 359 s (USD 0.030); 0 call errors | [3A summary](lab03a/tuned/summary.json), [3B summary](lab03b/tuned/summary.json) |
+
+## T7 Lab 5 serving checks, 11 December 2026 UTC
+
+| Operation | Owner | USD estimate | Accounting | Receipt |
+|---|---|---:|---|---|
+| Three short calls to the existing untuned gpt-oss-120b Global Standard deployment `fsi-lab00-oss120b-b77a` (created by T3; no new resource) | T7 | 0.00025 | 355 input and 328 output tokens at USD 0.15 and USD 0.60 per million (dated retail estimate in [prices.json](lab00/prices.json)); round up to a USD 0.01 allowance pending invoice reconciliation | [call receipt](lab05/base-call.json) |
+| Check V4: read-only ARM GETs for Managed Compute quota, capacity, deployments and catalog | T7 | 0.00 | Read operations are not billed; zero mutations | [V4 receipt](lab05/v4-managed-compute.json) |
+
+T7 created no deployment, file, job or other resource, and holds no lease on any
+GPU. The `gpt-oss-120b` Managed Compute demo was not run; its portal deployment
+form was inspected and cancelled. A future run of that demo would add at most
+USD 15.80 (2 x A100 at USD 3.95 per GPU-hour for at most 2 hours), to be logged here
+before it starts ([portal estimate](../docs/images/lab05/03-managed-compute-120b-wizard.png)).
+
+
+<!-- pipeline-cleanup:e672e84403ad5265684c4fe4c99c7c22f2d98713f25a88f9ce1649ac409ec748 -->
+Pipeline cleanup for `fsi-lab01-base-mc6b`: deleted at 2026-12-11T10:16:58.704456+00:00. Estimated hosting through confirmed absence: USD 8.076591 (2.044707 hours at USD 3.950000/hour). This is a time-based estimate, not an invoice total. This reconciles its existing allowance and adds no new operation allowance. [Lifecycle receipt](lab01/managed-base-v2-deployment.json); [admission or failure receipt](lab01/sft-admission-gate.json).
+
+
+<!-- t6-workflow-repeat-mc6c -->
+## T6 workflow repeat on mc6c, 11 December 2026
+
+Plan 218 Lab 3A and 212 Lab 3B calls on the existing one-A100 baseline.
+There is USD 0.00 of additional allowance: these calls use the same bounded
+GPU lifetime already reserved above. T6 records the full hosting estimate;
+T8 will record a workload share for its separate repeat evidence. Preserve
+the original mc6b comparison baseline. No new deployment is created
+([current lifecycle](lab01/managed-base-v3-deployment.json)).
+
+
+<!-- pipeline-cleanup:24583841b2381098fff76ba989bb9b52e737b0870cb6adfa098192d9481b5a64 -->
+Pipeline cleanup for `fsi-lab01-base-mc6c`: deleted at 2026-12-11T11:08:42.646721+00:00. Estimated hosting through confirmed absence: USD 2.998271 (0.759056 hours at USD 3.950000/hour). This is a time-based estimate, not an invoice total. This reconciles its existing allowance and adds no new operation allowance. [Lifecycle receipt](lab01/managed-base-v3-deployment.json); [admission or failure receipt](lab01/sft-admission-gate.json).
+
+
+## T9 Track B workflow allowance, 11 December 2026 UTC
+
+One new untuned gpt-oss-20b baseline `fsi-lab03-base-mc9a`, at most one A100
+for two hours, has a USD 7.90 lifetime estimate plus USD 0.66 for up to ten
+minutes of deletion confirmation, rounded to **USD 8.56**. Delete as soon as
+3C and 3D finish. The existing untuned OSS120B deployment supplies the fixed
+prompted appetite step and optional prompted comparator, with a separate
+**USD 3.00** inference allowance including retries. No training is submitted.
+Rates are estimates from the [E7 GPU check](CHECKS.md#portal-checks) and
+[dated token rate card](lab00/prices.json), not invoices.
+
+These USD 11.56 of new allowances raise the last conservative USD 488.74
+project envelope to **USD 500.30**, before releasing unused prior hosting
+allowances. It remains below the USD 600 soft cap. Neither operation exceeds
+USD 150. T9 owns the baseline lifecycle and records its resource and cleanup
+receipt in `lab03c/managed-base-deployment.json`. Undo: delete only this owned
+deployment with the same lifecycle receipt. No existing deployment is deleted.
+
+
+<!-- t9-saved-response-evaluation -->
+## T9 saved-response evaluation allowance, 11 December 2026 UTC
+
+Reserve **USD 1.00** for deterministic saved-response evaluations of the 3C
+and 3D base and base-repeat snapshots in Microsoft Foundry. These use
+`string_check` equality on canonical workflow projections, with no new model
+inference. The earlier Lab 0 route reported no model usage, which does not
+establish zero service cost ([Lab 0 receipt](lab00/foundry-evaluation.json),
+[cloud evaluation API](https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-datasets),
+[string-check grader](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders)).
+
+This increases the conservative project allowance envelope from USD 500.30
+to **USD 501.30**, before releasing unused prior allowances. T9 owns the
+receipt-journalled evaluation definitions and runs. No deployment is created.
+Undo: delete only the evaluation IDs recorded by the T9 adapter. Actual invoice
+charges remain UNVERIFIED; keep this allowance until reconciled.
+
+
+<!-- t9-mc9a-reconciled -->
+## T9 completed base and repeat runs, 11 December 2026 UTC
+
+The four original phases made **1,184 calls** across **512 case evaluations**,
+with zero call errors. Deletion was requested immediately after the last phase
+and confirmed at **2026-12-11T12:14:50.331192+00:00**. The one-A100 baseline existed for
+**2483.345339 seconds**, measured conservatively from the local
+creation receipt through confirmed absence. At the dated USD 3.95/hour estimate,
+its full hosting estimate is **USD 2.724781691**
+([lifecycle](lab03c/managed-base-deployment.json),
+[allocation receipt](lab03c/cost-allocation.json),
+[rate evidence](CHECKS.md#portal-checks)).
+
+The two 3D samples include 160 prompted appetite calls on the existing untuned
+OSS120B deployment. Recorded input/output tokens cost an estimated
+**USD 0.085948800** using the
+[dated rate card](lab00/prices.json). The combined observed-use estimate is
+**USD 2.810730491**, replacing the T9 USD 11.56 hosting and
+inference allowance. It is not an invoice or a measured billing total.
+The separate USD 1.00 saved-response evaluation allowance remains reserved.
+
+Full hosting, including provisioning, idle time and deletion, is allocated
+across the four sequential phases in proportion to their observed wall seconds.
+This is a workshop costing scenario, not per-step GPU occupancy. Each lab's
+report then allocates its share by case and hourly-call count. Offline rescoring
+made no Azure calls and preserved every original call-cache byte. Those shares
+are not added to this ledger again ([phase times](lab03c/live-phases.json),
+[allocation and cache hashes](lab03c/cost-allocation.json)).
+
+
+<!-- t9-evaluation-completed -->
+Both deterministic saved-response comparisons completed in Microsoft Foundry:
+eight runs scored all 512 saved rows, with exact local metric parity, zero
+errors/skips and no model usage reported. The USD 1.00 service allowance remains
+reserved because empty model usage is not an invoice. Four evaluation
+definitions and eight runs are recorded under T9 for the W5 comparison, with
+fixed expiry 2026-12-17T06:12:00Z; no new deployment was created
+([3C receipt](lab03c/foundry-evaluation.json),
+[3D receipt](lab03d/foundry-evaluation.json), [resource registry](RESOURCES.md)).
+
+<!-- t6-saved-response-evaluation -->
+## T6 saved-response comparison allowance, 11 December 2026 UTC
+
+Reserve **USD 8.00** before service creation for deterministic saved-response
+comparisons of the four pattern packs. Each pack has test and realistic splits,
+with base and tuned runs, giving at most 16 runs. The allowance is USD 1.00 per
+paired split and is a conservative planning estimate, not a quoted service fee.
+No model inference or model grader is requested. Prior workshop runs reported
+no model usage, which does not establish zero service cost
+([prior comparison receipts](lab03c/foundry-evaluation.json),
+[cloud evaluation API](https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-datasets),
+[string-check grader](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders)).
+
+Adding this allowance to the last conservative USD 501.30 envelope gives
+**USD 509.30** before releasing unused prior allowances. It stays below the
+USD 600 soft cap and no operation exceeds USD 150. T63 owns journalled creation
+and sanitized receipts; T6 owns acceptance. Resource expiry is 17 December 2026.
+Undo: delete only the evaluation definitions and runs recorded by this adapter.
+Saved-response comparisons do not change or repeat the original model calls.
+
+<!-- t6-training-terminal -->
+## T6 completed training reconciliation, 11 December 2026 UTC
+
+All four original one-epoch Global jobs succeeded. Their service events report
+6,140,821 billed training tokens in total, distinct from the trained-token
+counts. At the dated USD 3.60 per million estimate this is **USD 22.1069556**:
+A extraction USD 3.9720456, A coding USD 7.6539744, B extraction USD 3.4014780
+and B coding USD 7.0794576. The summaries retain both service counts and the
+rate qualification ([A extraction](lab01/trackA/training-summary.json),
+[A coding](lab02/trackA/training-summary.json),
+[B extraction](lab01/trackB/training-summary.json),
+[B coding](lab02/trackB/training-summary.json),
+[dated rate](lab00/prices.json),
+[pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)).
+
+Replace the four original USD 40 training allowances with this retail estimate,
+releasing **USD 137.8930444**. The conservative project envelope becomes
+**USD 371.41**, rounded up from USD 371.4069556, before releasing unused baseline,
+inference or other prior allowances. This replaces USD 509.30 above; it is not
+an extra charge or an invoice total. Actual billed dollars and rate-to-tier
+mapping remain unverified. No replacement training was submitted.
+
+Three reconstructed generated-output errors retain USD 0.00149473,
+USD 0.00162899 and USD 0.00157376 inside the existing tuned-inference allowance. Later directly
+captured errors retain their own ceilings too. These reservations are not
+measured token charges; unknown usage is not zero
+([first error](lab01/trackA/serving-error-recovery.json),
+[second error](lab01/trackA/serving-header-error-recovery.json),
+[third error](lab01/trackA/serving-header-variant-recovery.json)).
+
+The coding deployment rate-capacity adjustment from 100 to 350 units each
+uses the existing regional quota and preserves their original creations,
+model artifacts and retention windows ([quota check](lab01/tuned-capacity-check.json),
+[change receipt](lab01/coding-capacity-350.json)). No extra inference allowance
+was opened: each pack retains its USD 2.50 guard. The planned hosting allowance
+is unchanged; actual invoice effects remain unverified. Unknown 429 and
+interrupted-request ceilings remain inside those guards until reconciliation.
+
+
+<!-- t6-tuned-terminal -->
+## T6 completed tuned inference reconciliation, 11 December 2026 UTC
+
+All 3,380 frozen tuned requests are saved, including four reconstructed failures.
+The [reconciliation receipt](lab01/tuned-reconciliation.json) and independent
+direct-cache check distinguish known usage from unknown charges. Costs below
+use the [dated retail card](lab00/prices.json); they are not invoices.
+
+| Pack | Known token estimate, USD | Saved-error ceiling, USD | Unresolved-attempt ceiling, USD | Total held, USD |
+|---|---:|---:|---:|---:|
+| a-extract | 0.12829582 | 0.00469748 | 0.00000000 | 0.13299330 |
+| b-extract | 0.09479528 | 0.00000000 | 0.00000000 | 0.09479528 |
+| a-code | 0.16689896 | 0.00000000 | 0.22626737 | 0.39316633 |
+| b-code | 0.19485056 | 0.00140030 | 0.00215434 | 0.19840520 |
+
+Known responses total **USD 0.58484062**, four saved failures retain
+**USD 0.00609778**, and 127 unsettled attempts retain **USD 0.22842171**.
+The latter cannot be separated into rejected 429s and interrupted requests
+from this ledger alone. The combined **USD 0.81936011** replaces the original
+USD 10.00 tuned-evaluation allowance, releasing USD 9.18063989.
+Readiness smoke calls add the separately measured retail estimate
+**USD 0.00006578**; they are not already in the evaluation ledgers.
+
+This changes the last conservative USD 371.4069556 envelope to
+**USD 362.23**, rounded up from USD 362.22638149. Other unused baseline and
+earlier allowances have not been released by this calculation. The existing
+USD 28.80 initial hosting window and USD 8.00 saved-response service allowance
+remain reserved. The four 24-hour hosting scenarios in the reports are not
+added again as observed spending. Training remains the separate USD 22.1069556
+estimate above ([accounting scope](lab01/runtime-accounting-notes.md)).
+
+Both coding deployments returned from capacity 350 to 100 after collection,
+at 14:09:39 and 14:09:41 UTC. Original creation identities and retention
+deadlines were preserved, and the temporary lease was released
+([restoration receipt](lab01/coding-capacity-100.json)). No replacement training,
+model retry for a saved failure, or retention extension was performed.
+
+The saved-response Microsoft Foundry mirror ended with 15 completed runs and
+one service-system failure, across eight definitions and sixteen submitted
+runs. The failure graded no rows. No replacement resource or model inference
+was created during recovery. The full **USD 8.00 allowance remains reserved**;
+empty model-usage arrays do not prove zero service cost. The conservative
+project envelope therefore remains **USD 362.23**, subject to the unknown
+charges and retained allowances above
+([terminal reconciliation](lab01/foundry-evaluation-summary.json),
+[resource registry](RESOURCES.md)).
+
+## Sources for final T6 reconciliation
+
+- [Dated retail card](lab00/prices.json)
+- [Pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
+- [Tuned usage and retained ceilings](lab01/tuned-reconciliation.json)
+- [Runtime and hosting assumptions](lab01/runtime-accounting-notes.md)
+- [Capacity restoration](lab01/coding-capacity-100.json)
+- [Saved-response service reconciliation](lab01/foundry-evaluation-summary.json)
+- [Resource registry](RESOURCES.md)
+
+<!-- t11-preview-reservation-20261211 -->
+## T11 optional preview allowance, 11 December 2026 UTC
+
+Reserved before paid dispatch. The last reconciled conservative project estimate
+is USD 362.23. This reservation adds USD 96.80, making the conservative envelope
+**USD 459.03**. It is not an invoice or evidence that these operations ran.
+
+| Planned operation | USD allowance | Bound and basis |
+|---|---:|---|
+| One gpt-oss-120b Managed RFT job, deterministic grader | 80.00 | USD 80/job-hour; cancel at 55 minutes from job creation, with a 5-minute cancellation allowance; independent durable watchdog and no model judge |
+| T11 adapter target and frozen-set scoring | 15.80 | At most two A100 GPUs for two hours at USD 3.95/GPU-hour; verify template size first, durable deletion, share evidence with T41 |
+| Programmed Training FSI extraction smoke | 1.00 | At most two updates, eight training rollouts, four held-out cases scored before and after (eight rollouts), two turns each, 512 generated tokens/turn; reserve up to 100,000 tokens independently in each billable category |
+
+The [pinned reference rate table](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing)
+lists gpt-oss-120b Programmed Training per-million-token rates of USD 0.74 train,
+0.84 sampling, 0.33 prefill and 0.07 cached prefill. Four separate 100,000-token
+ceilings give USD 0.198; the USD 1.00 reservation leaves headroom. These are
+Programmed Training rates, not Managed RFT job-hour rates. Counts and actual
+charges remain unverified until a live receipt is collected. The serving rate
+comes from the [dated Managed Compute rate check](lab00/research.md#same-model-base-alternative-managed-compute).
+
+No single planned operation exceeds USD 150 and the reserved cumulative total
+stays below USD 600. A new estimate or extension must re-check both gates.
+The [budget receipt](lab02/preview/budget.json) binds the RFT dispatch allowance.
+Read-only capability probes and local dependency installation created no Azure
+training, inference or hosting charges.
+
+### Sources for T11 allowance
+
+- [Pinned reference prices](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing)
+- [Cost categories](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
+- [Recorded Managed Compute rates](lab00/research.md#same-model-base-alternative-managed-compute)
+
+<!-- t11-preview-rft-project-reservation-20261211 -->
+T11 transfers the same USD 80 RFT allowance to the documented project endpoint after the account endpoint definitively rejected creation with HTTP 400 and returned no job ID. This adds no second USD 80 allowance; the conservative total remains USD 459.03. Original inputs are being deleted after the rejected attempt. The exact grader passed on the project route before submission ([original rejection](lab02/preview/oss120b-v1/training-submit-error.json), [project grader check](lab02/preview/oss120b-project-v1/grader-check.json), [transferred reservation](lab02/preview/budget-project.json)).
+
+
+<!-- t11-preview-rft-single-user-reservation-20261211 -->
+## T11 explicit single-user RFT repair allowance, 11 December 2026 UTC
+
+The first admitted job failed during preprocessing after 103 seconds because
+system messages are unsupported. It reported no trained tokens or adapter.
+This does not prove a zero invoice, so its USD 80 allowance remains held.
+A fresh attempt adds USD 80; the conservative envelope at this reservation is
+**USD 539.03** (USD 459.03 plus USD 80). The historical build authorization raised the project soft cap
+to USD 1,500 and the single-operation ask threshold to USD 300. Existing T11
+serving and Programmed Training reservations are unchanged.
+
+The repair follows the pinned countdown's single-user training format: unchanged
+instructions, two newlines, then unchanged source text. Frozen evaluation prompts
+and labels remain unchanged. It uses one epoch and batch size 4, the batch size
+shown in the [pinned countdown notebook](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown/notebooks/demo.ipynb).
+The same USD 80/job-hour estimate, cancellation at 55 minutes and five-minute
+buffer apply. This is a new submission with a fresh independent watchdog,
+not a retry of an ambiguous request. Both failed-attempt inputs were deleted
+([terminal event](lab02/preview/oss120b-project-v1/training-events.json),
+[cleanup receipt](lab02/preview/oss120b-project-v1/inputs-cleanup.json)).
+
+
+<!-- t11-preview-rft-extension-reservation-20261211 -->
+## T11 same-job RFT extension reserve, 11 December 2026, 15:41 UTC
+
+BuildCoordinator Q25 selects continued full-pack training for the already-admitted job
+`ftjob-1263eb36c4ea4ae59b48a17804801bc7`. Its allowance rises from USD 80 to
+**USD 280 total**, adding **USD 200**, not another USD 280 reservation. The
+conservative project envelope at this decision becomes **USD 739.03**. This
+is below the historical build's USD 300 single-operation threshold and USD 1,500 project soft cap.
+The first failed attempt's separate USD 80 remains held; no zero invoice is claimed.
+
+At the [pinned USD 80/job-hour rate](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing),
+3.5 hours is USD 280. The absolute bound is 18:55:47 UTC, from the job's
+15:25:47 creation timestamp. The replacement watchdog triggers cancellation
+at **18:40:47 UTC** (3h15m), leaving 15 minutes inside the allowance for stop
+confirmation and billing uncertainty. The extension takes effect only after
+the new watcher verifies the live job, publishes fresh readiness, and both
+original durable processes are observed stopped. The handoff receipt records
+that transition. No new job, upload, resume or adapter is created by this extension.
+
+The service estimate is about 31.2 hours from creation; its accuracy is unknown.
+There is no measured step throughput yet. This reservation is a bound, not a
+completion forecast. Once timestamped step and total-step metrics are available,
+the watcher estimates completion. A forecast beyond the training window causes
+early cancellation and a separately documented stratified-subset fallback,
+which still requires the full 300 test and 20 realistic evaluation rows. A job
+cancelled without an adapter does not complete the RFT comparison.
+
+The pending checkpoint-list request returned HTTP 400: checkpoints can only be
+obtained in terminal state. Pause support is UNVERIFIED for this model/method;
+no deployable paused checkpoint is presumed
+([capability receipt](lab02/preview/oss120b-user-v2/lifecycle-capabilities.json),
+[RFT lifecycle](https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning)).
+[Cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
+uses training time for RFT billing and excludes preprocessing in its example.
+The watchdog conservatively uses creation-based wall time. These figures remain
+estimates, not an invoice or an Azure spending guarantee.
+
+<!-- t11-programmed-native-result-20261211 -->
+## T11 completed Programmed Training accounting, 11 December 2026, 15:47 UTC
+
+The native smoke completed two updates and 32 sampling calls. Service response
+usage counted 20,162 prompt and 5,676 completion tokens. Local planning
+reservations were 20,162 prefill, 20,162 cached prefill, 16,384 sampling and
+12,972 training tokens. At the [pinned rates](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing),
+those reservations calculate to **USD 0.03142664**. This is not metered billing.
+Prefill and cached reservations deliberately cover the same inputs; they do not
+claim simultaneous actual billing. Sampling reserves maximum output lengths,
+not just the observed generated tokens
+([summary](preview/programmed/native-smoke-1/summary.json),
+[token reservations](preview/programmed/native-smoke-1/token-budget.json)).
+
+The service's two forward/backward metrics report 6,674 and 6,314 training
+tokens, or 12,988 in total. This is 16 above the local input-token reservation
+of 12,972. The cause of the counting difference is UNVERIFIED. The per-category
+reservation counters are not verified upper bounds on service metering. Both
+counts remain well below the 100,000-token planning ceiling, and the full USD 1
+allowance is retained
+([update metrics](preview/programmed/native-smoke-1/metrics.json)).
+
+The existing **USD 1 allowance remains held**, including admission probes.
+This result adds no new allowance and does not reduce the USD 739.03 conservative
+project envelope. Both owned sessions were unloaded, then deleted after
+checkpoint metadata was archived. Subsequent reads confirmed absence for the
+sessions and checkpoint scopes. Actual billing reconciliation remains open
+([smoke deletion](preview/programmed/native-smoke-1-deletion.json),
+[admission deletion](preview/programmed/native-global-deletion.json),
+[resource registry](RESOURCES.md),
+[cost categories](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+<!-- t11-rft-cancelled-reservation-reconciliation-20261211 -->
+## T11 RFT cancellation and reservation reconciliation, 11 December 2026, 15:56 UTC
+
+J471 cancelled its exact owned job after a status-read timeout. Service creation
+was 15:25:47 UTC and terminal cancellation was 15:52:05 UTC, or 26 minutes
+18 seconds. The independent confirmation followed at about 15:52:10 UTC.
+At the pinned USD 80/job-hour planning rate, creation through confirmation is
+about USD 35.19. Retain **USD 36** as a rounded conservative wall-time estimate
+and release **USD 244** of the unused USD 280 planning reservation. The current
+project planning envelope becomes **USD 495.03** (USD 739.03 minus USD 244).
+This does not claim the invoice amount: training began only at 15:48:42 UTC,
+preprocessing and queue accounting differ, and metered billing remains unverified
+([terminal probe](lab02/preview/oss120b-user-v2/result-file-probe-1797004463.json),
+[confirmation](lab02/preview/oss120b-user-v2/extensions/d166f183c80946d4a234e12cbe59b762/cancel.json),
+[pinned rate](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing),
+[cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+No adapter or checkpoint resulted. No further training allowance is reserved
+by this reconciliation; a new experiment must receive a new budget receipt.
+The failed preprocessing attempt's USD 80 and Programmed Training's USD 1 remain
+in the planning envelope. The historical extension receipt is preserved and
+must not be reused as a new dispatch allowance.
+
+<!-- t11-rft-q28-pilot-reservation-20261211 -->
+## T11 Q28 fresh label-coverage feasibility pilot, 11 December 2026, 16:05 UTC
+
+Copilot selected option A in Q28: a new 364-row experiment, one seeded example
+per taxonomy/code label, with the same 100 validation, 300 test and 20 realistic
+rows. This is NOT sized from observed throughput. It explicitly replaces Q25's
+measured-sizing prerequisite. Reserve **USD 280** for this new attempt, separate
+from every earlier journal. The reconciled project envelope becomes
+**USD 775.03** (USD 495.03 plus USD 280), below the historical build's USD 1,500 soft cap and
+USD 300 single-operation ask threshold. Q28's older USD 1,019.03 arithmetic
+preceded the USD 244 unused-reservation release; it is not an additional charge.
+
+At the [pinned USD 80/job-hour rate](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing),
+the guard triggers cancellation at creation plus 195 minutes, with a 15-minute
+confirmation buffer inside the absolute 210-minute bound. It must be a live,
+fresh independent durable process before the single training POST. Two transient
+status GET failures can recover; a third fails closed. No create or cancel POST
+is replayed. Measured step forecasts spanning at least 60 seconds cause early
+cancellation if completion falls outside the training window. Missing telemetry
+never becomes an invented estimate
+([pilot preparation](lab02/preview/oss120b-pilot-v3/preparation/manifest.json),
+[runner](../labs/lab02/run_pilot.py),
+[budget receipt](lab02/preview/budget-pilot-v3.json)).
+
+A pilot adapter still needs the T11-owned verified 120b LoRA lifecycle and the
+complete frozen evaluation with a paired 95% interval before any quality claim.
+An adapterless cancellation leaves T11 incomplete. The allowance is a planning
+bound, not a service-enforced billing cap or measured invoice
+(evidence standard (internal build note omitted),
+[cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+<!-- t11-rft-q28-pilot-rescue-reconciliation-20261211 -->
+## T11 pilot safety cancellation, 11 December 2026, 17:24 UTC
+
+The independent guard did not survive the earlier owner session. J504 sent one
+cancellation for the exact recorded pilot and confirmed terminal cancellation
+at 17:24:31 UTC. The service reported no trained model and an empty checkpoint
+list. No replacement training was submitted
+([guard loss and rescue](lab02/preview/oss120b-pilot-v3/guard-loss-rescue.json),
+[cancellation](lab02/preview/oss120b-pilot-v3/cancel.json),
+[terminal result](lab02/preview/oss120b-pilot-v3/result.json)).
+
+Creation at 16:08:35 UTC through confirmation at about 17:24:32 UTC is
+75 minutes 57 seconds. At the [pinned USD 80/job-hour planning rate](https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing),
+this is about USD 101.27. Retain **USD 102** as the rounded wall-time estimate
+and release **USD 178** of the unused USD 280 planning reservation. The project
+planning envelope becomes **USD 597.03** (USD 775.03 minus USD 178). Earlier
+attempt estimates remain included. This is not a billing reconciliation:
+training began at 16:20:10 UTC, and actual metered charges remain **UNVERIFIED**
+([service events](lab02/preview/oss120b-pilot-v3/events-99999.json),
+[cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+The service's finish estimate was 07:18:35 UTC on 12 December, or 15 hours
+10 minutes after creation and 4.67 times the 195-minute cancellation window.
+Queue time counts against that client window. This was a service estimate,
+not measured step throughput. The original budget receipt and reservation
+marker remain historical and cannot fund another submission
+([original bound](lab02/preview/oss120b-pilot-v3/active-bound.json),
+[service receipt](lab02/preview/oss120b-pilot-v3/training-submit.json)).
+
+Pilot cleanup added no training, inference or serving operation. Both inputs,
+the result file and both evaluation scopes were deleted after archival.
+Independent read-only checks confirmed absence, including the collections
+holding 54 automatic evaluation runs. The retained USD 102 estimate and
+USD 597.03 project envelope above are unchanged; actual billing is unverified.
+[Cleanup](lab02/preview/oss120b-pilot-v3/generated-artifacts-cleanup.json) ·
+[Independent absence](lab02/preview/oss120b-pilot-v3/independent-absence.json) ·
+[Resource ledger](RESOURCES.md).
+
+### T72 Lab 0 diagnostic and corrected evaluation, 11 December 2026
+
+Authorized by the T72 task: re-query 44 invalid tuned items with full response capture (USD 0.10 allowance); if request settings change, re-score all 300 base and tuned items (USD 0.50 serverless inference allowance). The frozen prompt and test set stay unchanged. A bounded one-A100 Managed Compute baseline redeployment is approved for at most two hours, estimated USD 7.90 at USD 3.95/GPU-hour ([existing rate evidence](lab00/research.md)). Record actual measured lifetime after deletion. No new training. These are allowances, not billed totals.
+
+Measured reconciliation after cleanup ([reproducible receipt](lab00/run2/cost-reconciliation.json)):
+
+| Paid operation | Returned responses | Input / output tokens | Known retail estimate, USD |
+|---|---:|---:|---:|
+| Original-settings diagnostic | 44 | 22,698 / 6,309 | 0.00348156 |
+| Low-effort diagnostic | 44 | 22,698 / 1,449 | 0.00202356 |
+| Strict-schema diagnostic | 44 | 22,698 / 6,558 | 0.00355626 |
+| Superseded preliminary tuned capture | 382 | 197,190 / 55,628 | 0.03049170 |
+| Final audited tuned run | 372 | 191,890 / 60,833 | 0.03168220 |
+| Known returned inference subtotal | 886 | 457,174 / 130,777 | 0.07123528 |
+| One A100, observed 0.48948532 hours | 301 base responses | 155,397 / 46,067; no token charge added | 1.93346701 |
+| Known inference plus GPU lifetime estimate | | | **2.00470229** |
+
+Inference rates are USD 0.07/M input and USD 0.30/M output from the
+[dated rate card](lab00/prices.json) and [retail pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+The GPU estimate uses USD 3.95/hour from [recorded rate evidence](lab00/managed-base-cost.json),
+from create request at 18:07:32.204280 UTC to confirmed deletion at
+18:36:54.351431 UTC on 11 December. It includes provisioning and idle time.
+J534 deleted the deployment early and J519 closed its lifecycle
+([deletion receipt](lab00/run2/managed-base-deployment.json)).
+
+The unsupported `reasoning_effort=none` request returned HTTP 400 without
+usage; the preliminary evaluation encountered HTTP 429 and unlogged SDK retries.
+Their request counts and any token charges are unknown additions, not zero.
+The three diagnostic captures also used unlogged SDK retries. Therefore
+USD 2.00470229 is a known subtotal and wall-time estimate, not a complete bill
+([unknown usage](lab00/run2/cost-reconciliation.json)). The audited pair had no
+transport errors or missing usage. No new training or hosting extension was
+submitted. T21 subsequently ended tuned hosting ([cleanup receipt](lab00/retention-cleanup.json));
+the scorecard's planned
+24-hour USD 7.20 hosting allocation is a comparison scenario, not another T72
+charge ([cost report](lab00/run2/cost_latency.md), [resources](RESOURCES.md)).
+
+## T41 Lab 5 LoRA demonstration allowance, 11 December 2026 UTC
+
+| Operation | Owner | USD estimate | Accounting | Receipt |
+|---|---|---:|---|---|
+| Superseded plan: one LoRA-enabled `gpt-oss-120b` target on 2 x A100 for at most 2 hours (lead Q31, option A) | T41 | 0.00 | Never started on A100: no A100 template is LoRA-enabled. The run used 2 x H100 instead, logged in the next entry. Original allowance: 2 GPUs x 2 hours x USD 3.95 per GPU-hour ([rate research](lab00/research.md)) | [T41 check](CHECKS.md#t41-lab-5-gpt-oss-120b-lora-adapter-route-11-december-2026-utc) |
+| Read-only GETs: fine-tuning jobs, project models, registry templates, V4 recheck | T41 | 0.00 | Read operations are not billed; zero mutations | [adapter-source receipt](lab05/t41-adapter-source.json), [V4 recheck](lab05/t41-v4-recheck.json) |
+
+The read-only checks add nothing to the project total. The five service-registered LoRA models in
+[RESOURCES.md](RESOURCES.md) are registrations, not deployments, and have no
+hourly GPU charge
+([adapter billing](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview#billing-quota-and-limits)).
+
+### T41 correction and live demo allowance, logged 2026-12-11T19:04:13+00:00 before creation
+
+The entry above is superseded. The portal adapter flow offers a LoRA template that
+the registry check did not cover, `openai--gpt-oss-120b--lora-64k-nvidia-2xh100`, so
+the demo is not blocked. Lead Q31 option A applies.
+
+| Operation | Owner | USD estimate | Accounting | Receipt |
+|---|---|---:|---|---|
+| LoRA target `fsi-lab05-lora-41a1` (2 x H100_80GB, one instance) plus adapter deployment `fsi-lab05-rftckpt-41a1`, one base call and one adapter call | T41 | at most 15.82 | 2 GPUs x 1 hour cap x USD 7.91 per GPU-hour ([Foundry Models pricing](https://azure.microsoft.com/pricing/details/ai-foundry-models/aoai/), dated 2026-12-10 in [rate research](lab00/research.md)). Delete-by is creation + 1 hour, enforced by a durable guard job. Adapter deployments have no separate price. Two short calls are billed only as GPU time | to follow in `lab05/lora-demo/` |
+
+**Actual, reconciled 2026-12-11T14:35:45-05:00:** the target ran 0.4625 deployment-hours from creation (2026-12-11T19:06:35+00:00) to confirmed absence (2026-12-11T19:34:20+00:00). With 2 x H100 that is 0.925 GPU-hours, so about **USD 7.32** at USD 7.91 per GPU-hour (USD 15.82 per deployment-hour). This is a time-based estimate, not an invoice. Receipts: [guard](lab05/lora-demo/guard.json), [lifecycle](lab05/lora-demo/lifecycle.json). A post-run `check_v4.py` at 2026-12-11T21:12:09+00:00 listed no Managed Compute deployment ([post-run V4](lab05/t41-v4-postrun.json)).
+
+## T75 authorized MAI RFT allowance, 11 December 2026
+
+Logged before upload or training submission. T75 and decision C1 authorize one
+Developer RFT on 40 training tasks and 10 validation tasks. Reserve **USD 120**
+for at most 3 job-hours at USD 40/job-hour, with cancellation requested at
+170 minutes of creation-based wall time to leave a 10-minute confirmation
+margin. This conservative client bound includes queue time; it is not a
+service-enforced billing cap or an invoice
+([fresh prices](lab04/t75/pricing.json),
+[cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+Also reserve **USD 1** for one tuned deployment kept for at most one hour
+(USD 0.36/hour list hosting) and **USD 5** for the 20 frozen tuned calls and
+20 frontier reference calls. Total new allowance: **USD 126**. No deployed
+base score is funded or implied. All operations belong to T75. The training
+request, actual IDs, returned tokens, observed times and missing billing fields
+will be reconciled in `lab04/t75/`; allowances are not measured charges
+([rate card](lab04/prices.json), execution plan (internal build note omitted)).
+
+
+### T75 first-attempt reconciliation, 11 December 2026
+
+The accepted job `ftjob-01027c3d0dd14a3eadbc219497c7cf3a` failed with a Python-grader pass-threshold configuration error. The failure and billed-hours events are dated 19:43:09 UTC; the current status subsequently records `finished_at` as 19:46:50 UTC. The service explicitly reports **0.000 training hours billed**, so the training charge estimate is **USD 0.00** at USD 40/job-hour. This is service usage evidence, not an invoice. No model, validation rewards, checkpoints or trained-token count were returned. There were no first-attempt deployment PUTs or inference calls. The USD 126 allowance was not a charge. Current creation-to-finish is **2,053 seconds (34 minutes 13 seconds)**; the distinct Training-start-to-finish proxy is **516 seconds (8 minutes 36 seconds)**. Neither elapsed interval is substituted for billing ([terminal events](lab04/t75/training-events.json), [current job status](lab04/t75/training-status.json), [reconciled accounting](lab04/t75/accounting-summary.json), [serving outcome](lab04/t75/serving-outcome.json)).
+
+The immutable pre-deletion snapshot retains the earlier `finished_at` of 19:43:09 UTC, equivalent to 1,832 elapsed seconds and a 295-second training-event interval. Those historical figures are superseded only for current elapsed-time reporting. The original archived bytes and SHA-256 remain unchanged; the reconciled summary lists both snapshots and uses the current status hash ([archived status](lab04/t75/artifact-archive/training-status.json), [archive manifest](lab04/t75/artifact-archive.json), [source hashes](lab04/t75/accounting-summary.json)).
+
+Both input uploads were archived and deleted, with GET and complete-list absence confirmation at 19:46:44 and 19:46:49 UTC. Source data remains local. No paid serving resource was created ([cleanup receipt](lab04/t75/artifact-cleanup.json)). The failed run does not establish the cost to complete training or a per-task training price. The separate Q34-authorized retry allowance follows below.
+
+
+### T75 corrective retry allowance, Q34, 11 December 2026
+
+Lead Q34 authorizes one corrected attempt in `t75-retry1`, adding only `grader.pass_threshold = 0.5`. Reserve USD 120 for training, USD 1 hosting and USD 5 inference before any upload or job POST. The first attempt reported USD 0 training; these are the same bounded training/serving allowances, not a measured charge. Developer training, grader source, 40/10/20 data and all hyperparameters stay unchanged. Fresh upload IDs and suffix isolate the operation. Both guards must be bound before POST; cancellation is requested at creation + 170 minutes with an absolute 180-minute bound. No further retry is authorized after another rejection or failure ([authorization](lab04/t75-retry1/retry-authorization.json), [first result](lab04/t75/training-events.json), [prices](lab04/t75-retry1/pricing.json)).
+
+The corrected job `ftjob-e2c79e98a86149efbf52a1795260b782` was accepted at
+20:08:47 UTC, initially pending. Actual billed hours, tokens and charges are
+not yet reported. J598 and M2 request cancellation at 22:58:47 UTC, within the
+absolute 23:08:47 UTC bound. No deployment or inference is recorded at this
+admission checkpoint ([accepted response](lab04/t75-retry1/training-submit.json),
+[payload difference](lab04/t75-retry1/retry-payload-diff.json)).
+
+## T77 round-2 paraphrase pass, 11 December 2026 UTC
+
+| Operation | Owner | USD estimate | Accounting | Receipt |
+|---|---|---:|---|---|
+| Paraphrase of round-2 train and validation candidates on the existing gpt-oss-120b Global Standard deployment `fsi-lab00-oss120b-b77a` (created by T3; no new resource): job J608 (2,019 outputs, 56 connection errors not retried in J608) and top-up job J615 (572 outputs, 0 errors). O1 rule 6 allows gpt-oss-120b for paraphrasing. | T77 | 0.52 | 1,351,649 input and 528,216 output tokens measured over 2,591 successful calls, at USD 0.15 and USD 0.60 per million (dated retail estimate in [prices.json](lab00/prices.json)); the planned allowance was USD 3.00 for about 2.1 million input and 1.3 million output tokens. Failed calls returned no usage. Invoice not reconciled | Per-call token usage in `data/packs/<pack>/round2/paraphrase-cache.jsonl`; job logs J608 and J615 |
+| Generator 0.6.0 paraphrase pass (F381 to F385 fixes): J628 (3,095 outputs, 23 connection errors), top-ups J629 (473), J630 (713, 32 connection errors), J631 (32 retries), J632 (646, 11 connection errors) and J633 (11 retries), plus one 86-token probe call, on the same deployment `fsi-lab00-oss120b-b77a`. Before any call each job read the deployment's model from Azure Resource Manager (gpt-oss-120b, version 1, format OpenAI-OSS). No new resource. | T77 | 1.15 | 2,873,473 input and 1,191,041 output tokens measured over 4,971 successful calls, at USD 0.15 and USD 0.60 per million (dated retail estimate in [prices.json](lab00/prices.json)). Failed calls returned no usage. Invoice not reconciled | Per-call token usage in `data/packs/<pack>/round2/paraphrase-cache.jsonl`; job logs J628 to J633 |
+| Option C of lead decision Q35 (about half of the prose items paraphrased, train and validation only): J638 (1,782 outputs: new picks and second attempts, 0 errors) and J639 (167 second attempts, 0 errors), on the same deployment `fsi-lab00-oss120b-b77a`. Each job checked the endpoint binding and the deployment's model in Azure Resource Manager (gpt-oss-120b, version 1, format OpenAI-OSS) before any call. No new resource. | T77 | 0.42 | 1,084,917 input and 435,813 output tokens measured over 1,949 successful calls, at USD 0.15 and USD 0.60 per million (dated retail estimate in [prices.json](lab00/prices.json)); the lead's allowance was USD 1 to 2. Invoice not reconciled | Per-call token usage in `data/packs/<pack>/round2-c/paraphrase-cache.jsonl`; job logs J638 and J639 |
+
+T77 created no deployment, file upload or job in Microsoft Foundry.
+
+## T73 paired Track B workflows allowance, 11 December 2026
+
+Reserve **USD 3.00** for 512 new tuned calls: extract and code on 96 Lab 3C
+cases and 160 Lab 3D cases. Reuse the existing round-1 deployments. Each call
+keeps the frozen 2,048 completion-token limit. At the dated USD 0.07/input and
+USD 0.30/output per million estimates, 2 million input plus the maximum
+1,048,576 output tokens would cost about USD 0.455, before any missing-usage
+allowance ([rate card](lab00/prices.json)). No training or deployment creation
+is authorized or needed by this operation. The 80 saved appetite calls and
+all mixed-variant replays add zero new paid calls. Existing tuned hosting
+remains owned by T35; workflow report hosting allocations are serving scenarios,
+not additional ledger charges ([resources](RESOURCES.md),
+T73 plan (internal build note omitted)). Actual usage will be reconciled from
+all recorded attempts, including errors; this allowance is not an invoice.
+
+### T73 actual token usage, reconciled 11 December 2026
+
+| Operation | Calls | Input tokens | Output tokens | Token estimate USD | Receipt |
+|---|---:|---:|---:|---:|---|
+| Lab 3C tuned extract/code, J618 | 192 | 335,341 | 94,888 | 0.05194027 | [execution](lab03c/tuned/execution.json) |
+| Lab 3D tuned extract/code, J619 | 320 | 310,144 | 108,687 | 0.05431618 | [execution](lab03d/tuned/execution.json) |
+| Total new inference | 512 | 645,485 | 203,575 | **0.10625645** | [rate card](lab00/prices.json) |
+
+All 512 logical calls returned usage with zero recorded API errors. This is
+returned-usage pricing, not an invoice; the SDK does not expose separate usage
+for transport retries. Earlier jobs J616/J617 failed on read-only deployment
+GETs before inference and incurred no recorded token usage. Replayed base
+steps and 80 frozen appetite calls were not billed again. No resource was
+created or deleted. Existing tuned hosting remains with T35 until T73 approval.
+The USD 3 allowance is replaced by the measured estimate above, not added to it.
+The reports preserve historical allocations as diagnostics and price decisions
+on a separate common scenario: 10,000 cases/day, 24-hour retention, charging
+each distinct required deployment once ([3C costs](lab03c/cost_latency.md),
+[3D costs](lab03d/cost_latency.md)). Scenario charges are not ledger spend.
+
+## T78 round-2 initial experiment reserve, 12 December 2026 UTC
+
+Recorded before any T78 paid operation. Six pilot SFT jobs use a-extract and
+b-code, epochs 1, 2 and 3, learning-rate multiplier 0.3. Two later jobs use
+the validation-selected recipe on the other pack in each track. No final
+admission or held-out scoring is permitted before the validation gate.
+
+| Operation | Owner | USD reserve | Basis |
+|---|---|---:|---|
+| Six pilots and at most 3 epochs on each remaining pack | T78 | 400.00 | Prior service-billed tokens scaled by actual training-file byte ratio give nominal USD 249.34; 50% margin gives USD 374.01. Largest single job estimate is USD 82.94. [Frozen recipe](round2/recipe.json), [preparation estimate](round2/preparation-estimate.json) |
+| Validation-only diagnosis, pilot validation and five-model held-out inference | T78 | 40.00 | Existing dated rates, per-run durable reservations include unknown usage. Initial request diagnosis reserves USD 6 of this amount. [Rate card](lab00/prices.json) |
+| Temporary pilot/final serverless hosting and one bounded Managed Compute baseline window | T78 | 35.00 | Serverless list estimate USD 0.30/hour; one A100 USD 3.95/GPU-hour. Create baseline only once selection is frozen. Timed ownership and deletion required. [Rate card](lab00/prices.json), [GPU rate research](lab00/research.md) |
+| **Total reserve, not a charge** | T78 | **475.00** | The task's expected USD 250 to 300 remains plausible without contingency use. Actual usage must replace the reserve, not be added to it. |
+
+The latest prior project envelope is USD 597.03. Retaining the full T75
+USD 126 reserve and USD 30 for later smaller operations gives an envelope
+of **USD 1,228.03** including T78, below the historical build's USD 1,500 soft cap. Every
+initial operation is below the historical build's USD 300 single-operation threshold.
+An optional second learning-rate grid requires a separately costed update
+against remaining allowance before admission. No service-enforced dollar
+cap or invoice is implied ([cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+
+
+## T75 corrected run: measured costs, reconciled 12 December 2026 UTC
+
+The corrected 40-training-task run succeeded. The service explicitly reports
+**1.250 billed training hours**, giving **USD 50.00** at the dated Developer
+rate of USD 40 per job-hour. The 6,350-second elapsed time and 21,308 trained
+tokens are separate observations, not the pricing multiplier. These are
+list-price estimates from service usage, not invoice-confirmed charges
+([accounting](lab04/t75-retry1/accounting-summary.json),
+[service events](lab04/t75-retry1/training-events.json),
+[rate](lab04/t75-retry1/pricing.json)).
+
+| Operation | Measured usage or elapsed lifetime | USD estimate |
+|---|---|---:|
+| Developer RFT | 1.250 service-reported billed job-hours | 50.00000000 |
+| Final tuned model, 20 first-response tests | 5,426 input and 15,403 output tokens | 0.01956880 |
+| Frontier reference, 20 first-response tests | 5,426 input and 1,356 output tokens | 0.12206000 |
+| One owned tuned deployment | 350.673670 seconds from intent to confirmed absence, including provisioning | 0.03506737 |
+| Corrected-run total | Training plus serving estimates | **50.17669617** |
+
+All 40 inference calls returned usage and no request errors. The hosting
+estimate includes provisioning and deletion time; it is not a billed hosting
+duration. The exact deployed resource was deleted at 00:09:31 UTC and no T75
+paid hosting remains. The measured estimates replace the USD 126 allowance;
+they are not added to it. The first failed attempt remains separately recorded
+at USD 0 training. The stale-lock recovery and offline reporting made no
+additional training or inference calls
+([serving accounting](lab04/t75-retry1/serving-accounting.json),
+[serving and deletion](lab04/t75-retry1/serving-outcome.json),
+[recovery audit](lab04/t75-retry1/recovery-audit.json)).
+
+
+<!-- T78 evaluation reserve revision 2026-12-12 -->
+## T78 full evaluation reserve correction, 12 December 2026 UTC
+
+Replace the initial USD 40 inference reserve with **USD 200**. Training remains
+USD 400 and temporary hosting USD 35, so the T78 reserve is now **USD 635**,
+replacing USD 475. These are allowances, not charges. The original allowance
+is [preserved](round2/preparation/allowance-v2-before-evaluation-forecast.json).
+The frozen training and sampling recipe is unchanged.
+
+The [full forecast](round2/evaluation-forecast.md) covers 27,600 requests,
+including pilot validation and diagnostics. Historical usage projects USD
+85.58 in token charges and USD 293.62 to 359.11 for the task including training
+and hosting. Longer completions can cost more. The owner notified the lead
+before expected cumulative T78 spending exceeded USD 300. Admission still
+reserves each actual request and retains unknown-usage ceilings; the maximum
+completion scenario would exceed the project cap and is not admitted as a
+pre-funded workload ([calculation](round2/evaluation-forecast.json),
+[dated prices](lab00/prices.json)).
+
+Conservatively retaining the previous USD 597.03 project envelope, USD 126
+T75 reserve and USD 30 for later smaller work yields **USD 1,388.03**, leaving
+USD 111.97 below the historical build's USD 1,500 cap. This calculation deliberately retains the
+larger T75 reserve even though its measured estimate is lower; do not add the
+measured T75 estimate again. A future round-1 retention extension is separate:
+24 more hours on all four deployments would reserve USD 28.80 and raise the
+envelope to USD 1,416.83. No extension is performed by this entry. T35 rechecks
+the existing ownership deadlines before expiry ([resources](RESOURCES.md)).
+
+The new [allowance](round2/allowance.json) binds the unchanged recipe and the
+forecast hash. No final evaluation call or new serving resource is created by
+this reserve correction. A revised forecast is required if observed validation
+usage, another training grid or additional retention no longer fits.
+
+## T78 completed reference validation, 12 December 2026 UTC
+
+The two retained round-1 deployments each received 200 first-attempt
+validation requests. A's saved usage plus two full error-response reserves
+is USD 0.06310090. B's 200 responses report complete usage estimated at
+USD 0.03778743. Combined charged-or-reserved token estimate is
+**USD 0.10088833**, within the existing T78 inference allowance, not an
+additional allowance. These dated-rate estimates are not invoices
+([A capture and budget](round2/a-extract/validation/r1-medium-4096.json),
+[B capture and budget](round2/b-code/validation/r1-medium-4096.json)).
+
+B's local ledger has 201 reservation records because one proven pre-dispatch
+pacing failure was reconciled as `not_sent` with zero charge. It does not
+represent an extra inference request. All 11 prior returned responses were
+preserved unchanged before continuation
+([reconciliation](round2/reconciliation/J664-b-code-r1-medium-4096/source-amendment.json)).
+Existing round-1 hosting remains owned and accounted for by its retention
+tasks. No new deployment was created for these reference calls.
+
+## T78 first completed pilot, 12 December 2026 UTC
+
+The A extractor at two epochs completed at 01:15:43 UTC. Its exact service
+status reports 5,165,114 trained tokens. At the dated USD 3.60 per million
+training-token estimate, that is **USD 18.59441040**, within this candidate's
+USD 32.11 conservative reservation. This is a service-usage estimate, not an
+invoice; it is part of the existing training allowance
+([status](round2/training/a-extract-e2-lr03/status.json),
+[dated rate](lab00/prices.json)).
+
+Its temporary validation deployment, `fsi-r2-a-extract-e2-78a1`, was requested
+at 01:18:51 UTC with a fixed delete-by of 03:18:51 UTC. Two hours at USD 0.30
+per hour reserves **USD 0.60** within the existing hosting allowance. The two
+predeclared 200-request configurations each have a USD 1 inference ceiling
+inside the shared allowance. Cleanup will record the observed serving
+lifetime separately. These reservations do not add to the USD 635 reserve
+([intent](round2/serving/a-extract-e2-lr03/intent.json),
+[hosting reservation](round2/serving/reservations.json),
+[validation state](round2/serving/a-extract-e2-lr03/validation.json)).
+
+## T78 worker-loss hosting interval, 12 December 2026 UTC
+
+A2 had no live validation worker from BuildCoordinator's loss observation at
+01:27:10 UTC until replacement J708 started at 02:00:16 UTC. That interval
+is 1,986 seconds. At the dated USD 0.30/hour hosting estimate, the interval
+accounts for **USD 0.165500** of the existing USD 0.60 two-hour reservation.
+It is not an additional charge or reserve. Provisioning was still reported
+as `creating`, so this is an upper-bound hosting proxy, not an invoice.
+The independent recurring safety monitor remained active. The original
+03:18:51 UTC expiry was not extended
+([intent](round2/serving/a-extract-e2-lr03/intent.json),
+[state](round2/serving/a-extract-e2-lr03/state.json),
+[dated rate](lab00/prices.json)). Final cleanup accounting covers the entire
+observed lifetime and includes this interval; do not add it again.
+
+The one-epoch A extractor also completed with 2,582,557 service-reported
+training tokens, estimated at **USD 9.29720520** using USD 3.60 per million.
+This replaces its conservative USD 16.05 training reservation within the
+existing allowance; it is not additional to that reserve
+([status](round2/training/a-extract-e1-lr03/status.json),
+[dated rate](lab00/prices.json)). No training job was submitted again during
+worker recovery.
+
+## T78 three-epoch A pilot completed, 12 December 2026 UTC
+
+The A extractor at three epochs succeeded at 02:37:20 UTC with 7,747,671
+service-reported training tokens. At the dated USD 3.60 per million-token
+estimate, this is **USD 27.89161560**, within its USD 48.16 conservative
+reservation. It replaces that candidate's estimate within the existing
+training allowance; it is not added to the allowance. All three A pilot
+training jobs have now succeeded, with estimated usage costs totalling
+**USD 55.78323120**. Validation and selection remain separate and incomplete
+([A3 status](round2/training/a-extract-e3-lr03/status.json),
+[A1 status](round2/training/a-extract-e1-lr03/status.json),
+[A2 status](round2/training/a-extract-e2-lr03/status.json),
+[dated rate](lab00/prices.json)). No training job was resubmitted.
+
+## T78 A2 validation and deletion, 12 December 2026 UTC
+
+The two completed first-attempt validation configurations retain inference
+estimates of USD 0.07390726 (medium) and USD 0.13268502 (high), totalling
+**USD 0.20659228** within the existing inference allowance. This includes
+the full reservations for six medium and five high error responses whose
+usage is unverified. No retry replaces an error
+([medium](round2/a-extract/validation/a-extract-e2-lr03-medium-8192.json),
+[high](round2/a-extract/validation/a-extract-e2-lr03-high-8192.json)).
+
+Exact deployment absence was confirmed at 02:57:37 UTC. The recorded
+5,919.298996-second lifetime, from ARM creation to confirmed absence,
+estimates **USD 0.49327492** hosting at the dated USD 0.30/hour rate.
+It remains inside the original USD 0.60 hosting reservation. The earlier
+USD 0.165500 worker-loss interval is already included; do not add it again.
+No deadline was renewed. These are usage estimates, not invoices
+([cleanup receipt](round2/serving/a-extract-e2-lr03/state.json),
+[dated rate](lab00/prices.json)).
+
+
+<!-- T78 temporary serving a-extract-e2-lr03 -->
+Temporary pilot `fsi-r2-a-extract-e2-78a1` was confirmed absent at 2026-12-12T02:57:37+00:00. Observed lifetime estimate: 1.644250 hours at USD 0.30/hour, **USD 0.493275**. Basis: ARM createdAt to confirmed absence; not an invoice. Owner T78. [Receipt](round2/serving/a-extract-e2-lr03/state.json), [dated pricing](lab00/prices.json).
+
+
+## T78 one-epoch B pilot completed, 12 December 2026 UTC
+
+The B classifier at one epoch succeeded at 03:11:45 UTC with 4,163,862
+service-reported training tokens. At the dated USD 3.60 per million-token
+rate, this estimates **USD 14.98990320**, within its USD 25.58 conservative
+reservation. The four completed pilots now total **USD 70.77313440** in
+estimated training usage. This replaces the candidate reservation within
+the current allowance; it is not added to that allowance or represented
+as an invoice. B epochs 2 and 3 remain running, and validation is separate
+([B1 status](round2/training/b-code-e1-lr03/status.json),
+[dated rate](lab00/prices.json)). No job was submitted again.
+
+
+## T78 A1 temporary validation window, 12 December 2026 UTC
+
+The queue recorded the original A1 serving intent at 2026-12-12T03:21:25.974193+00:00
+for `fsi-r2-a-extract-e1-78a1`, with fixed delete-by 2026-12-12T05:21:25.974193+00:00.
+Its two-hour USD 0.60 hosting ceiling is inside the existing USD 35 hosting
+allowance. Each predeclared 200-row first-attempt configuration has a USD 1
+inference ceiling inside the existing inference allowance. These are
+reservations, not completed measurements or additional task allowances.
+Exact state, observed usage and confirmed deletion must be reconciled later
+([intent](round2/serving/a-extract-e1-lr03/intent.json),
+[state](round2/serving/a-extract-e1-lr03/state.json),
+[validation](round2/serving/a-extract-e1-lr03/validation.json),
+[dated rate](lab00/prices.json)).
+
+
+## T78 pilot accounting correction, 12 December 2026 UTC
+
+Explicit service billing events report 45,370,332 billed training tokens
+across all six pilots. At the dated USD 3.60 per million-token estimate,
+this is **USD 163.33319520**. This supersedes the earlier spending estimates
+based on `status.trained_tokens`. The earlier four-pilot total of
+USD 70.77313440 becomes **USD 79.42439520 for those same four jobs**.
+B2 adds USD 33.56352000 and B3 USD 50.34528000 within the existing
+training reserve. These replace earlier estimates; do not add them twice
+([accounting and source hashes](round2/pilot-accounting-20261212.json),
+[rate card](lab00/prices.json),
+[Azure pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)).
+
+The twelve completed inference captures total **USD 0.78922522**:
+USD 0.73290886 from reported usage and USD 0.05631636 retained for
+unknown usage. This includes 21 saved error reservations and no pending
+dispatch reservation. Previously unreported completed totals are A1
+USD 0.20701878, B1 USD 0.09260826, B2 USD 0.09324876 and B3
+USD 0.08886881. Existing reference and A2 costs remain counted once.
+
+Five confirmed-deleted deployments total **USD 1.78974343** in observed
+hosting estimates. Their cleanup rows already exist. The A2 worker-loss
+interval is included in its full lifetime, not an additional charge.
+Combined training, hosting and inference estimates, including retained
+unknown usage, are **USD 165.91216385**, not an invoice.
+
+The T78 reserve remains USD 635. These usage corrections are inside it.
+The recorded project reserve calculation remains USD 1,388.03; later
+T79/T82 operations and retention still need mapping to existing commitments
+before asserting current whole-project headroom.
+
+If the predeclared validation trigger permits the A learning-rate 0.1 grid,
+its frozen estimates are USD 64.21573440 nominal or USD 96.32360160
+conservative. Keeping USD 124.18446960 for both remaining final models
+leaves USD 16.15873360 within the USD 400 training allowance after that
+fallback. This requires audited settlement of completed-pilot reservations
+against billing receipts first: the live ledger still retains its original
+USD 249.82199280. This report releases no reservation and admits no training
+([accounting note](round2/pilot-accounting-20261212.md)).
+
+
+
+<!-- T78 temporary serving a-extract-e1-lr03 -->
+Temporary pilot `fsi-r2-a-extract-e1-78a1` was confirmed absent at 2026-12-12T04:21:21+00:00. Observed lifetime estimate: 0.990800 hours at USD 0.30/hour, **USD 0.297240**. Basis: ARM createdAt to confirmed absence; not an invoice. Owner T78. [Receipt](round2/serving/a-extract-e1-lr03/state.json), [dated pricing](lab00/prices.json).
+
+
+<!-- T78 temporary serving b-code-e1-lr03 -->
+Temporary pilot `fsi-r2-b-code-e1-78a1` was confirmed absent at 2026-12-12T05:49:41+00:00. Observed lifetime estimate: 1.131684 hours at USD 0.30/hour, **USD 0.339505**. Basis: ARM createdAt to confirmed absence; not an invoice. Owner T78. [Receipt](round2/serving/b-code-e1-lr03/state.json), [dated pricing](lab00/prices.json).
+
+<!-- T82 round-3 base on validation -->
+T82 untuned gpt-oss-20b on the round-3 **validation** split only (realism check, ROUND3-SPEC acceptance check 5), on one bounded Managed Compute deployment `fsi-lab01-r3base-82a` (one A100, at most 2 hours, deleted by its lifecycle job J788; scoring job J789). **Estimate USD 7.90** at USD 3.95/GPU-hour ([recorded rate evidence](lab00/managed-base-cost.json)). Time-based estimate, not an invoice; the actual lifetime is reconciled after deletion. Owner T82. Reconciled: the deployment lived from 06:55:13 to 09:03:02 UTC (2.13 GPU-hours, deletion was requested at 08:54:54 and completed 8 minutes later), so the time-based estimate is **USD 8.42**; invoice unverified ([deployment receipt](round3/base/managed-base-deployment.json)).
+
+<!-- T82 round-3 base on validation, generator 1.7.6 -->
+T82 untuned gpt-oss-20b on the final round-3 **validation** split (generator 1.7.6, commit 7916a53) only, as the realism check of ROUND3-SPEC acceptance check 5, on a second bounded Managed Compute deployment `fsi-lab01-r3base-82b` (one A100, at most 2 hours, deleted by its own lifecycle job). The first deployment (82a) scored the generator 1.0.0 split, which the realism reviews later replaced. **Estimate USD 7.90** at USD 3.95/GPU-hour ([recorded rate evidence](lab00/managed-base-cost.json)). Time-based estimate, not an invoice; reconciled after deletion. Owner T82.
+
+
+<!-- T78 temporary serving b-code-e2-lr03 -->
+Temporary pilot `fsi-r2-b-code-e2-78a1` was confirmed absent at 2026-12-12T06:59:44+00:00. Observed lifetime estimate: 1.105949 hours at USD 0.30/hour, **USD 0.331785**. Basis: ARM createdAt to confirmed absence; not an invoice. Owner T78. [Receipt](round2/serving/b-code-e2-lr03/state.json), [dated pricing](lab00/prices.json).
+
+
+<!-- T78 temporary serving b-code-e3-lr03 -->
+Temporary pilot `fsi-r2-b-code-e3-78a1` was confirmed absent at 2026-12-12T08:07:31+00:00. Observed lifetime estimate: 1.093129 hours at USD 0.30/hour, **USD 0.327939**. Basis: ARM createdAt to confirmed absence; not an invoice. Owner T78. [Receipt](round2/serving/b-code-e3-lr03/state.json), [dated pricing](lab00/prices.json).
+
+
+
+<!-- T78 A3 first serving and validation estimate -->
+T78 A3 first serving and first-attempt validation, 12 December 2026.
+The prior two local preflight failures made no deployment or inference call;
+[the fresh audit](round2/reconciliation/J803-a3-no-dispatch/audit.json) retains
+their evidence. The following estimates are within the existing funded task,
+not additional top-level allowances. No resource deadline is renewed.
+
+| Operation | USD estimate or bound | Basis |
+|---|---:|---|
+| Temporary A3 serverless hosting | 0.60 | At most 2 hours at USD 0.30/hour |
+| A3 medium-effort validation | 1.00 | Existing 200-first-attempt request ceiling |
+| A3 high-effort validation | 1.00 | Existing 200-first-attempt request ceiling |
+
+Total pre-dispatch bound: **USD 2.60**. Reconcile request usage and the exact
+created-to-deleted lifetime after completion; these are estimates, not an
+invoice. [Frozen request recipe](round2/recipe.json),
+[dated rates](lab00/prices.json). Cleanup: exact owned incarnation under J736.
+
+<!-- T79 preliminary difficulty probe -->
+T79 preliminary difficulty probe on the interim calibration split (16 tasks, 4 codebases), on the existing deployments `gpt-6-astra` and `fsi-lab00-oss120b-b77a` (no new resource): **USD 2.333519**. gpt-6-astra used 98,860 input and 26,166 output tokens at USD 10 and USD 50 per million (USD 2.296900). gpt-oss-120b used 99,884 input and 36,056 output tokens at USD 0.15 and USD 0.60 per million (USD 0.036619). Dated retail rates are in [prices.json](lab00/prices.json). Grader validate and run checks report no separate charge ([frontier](lab04/t79/calibration-frontier-probe.json), [oss120b](lab04/t79/calibration-oss120b-probe.json)).
+
+<!-- T79 probe RFT job probe1 -->
+T79 probe RFT job `probe1` (MAI-Code-1.1-Flash, Developer tier, 67 interim training tasks, the 16-task interim calibration split as the validation file), cancelled by a durable BuildCoordinator watcher right after the Step 0 validation evaluation: **settled estimate USD 24.50** (0.613 h from 'Job started' to cancel at USD 40 per Developer job-hour, as in [T75 pricing](lab04/t75-retry1/pricing.json); 0.441 h of training, USD 17.66). The cancelled job emitted no billed-hours event, so the billing basis is UNVERIFIED ([receipts](lab04/t79/probe1/), [spend record](lab04/t79/spend.json)).
+
+<!-- T79 probe RFT job probe2 -->
+T79 probe RFT job `probe2` (generator 1.1.0, 83 training tasks, the 20-task calibration split as the validation file), cancelled right after Step 0 (`ftjob-2f47b3214d1e41bca8c442e539b08f67`): **settled estimate USD 30.46** (0.761 h from 'Job started' to cancel at USD 40 per Developer job-hour; 0.593 h of training, USD 23.72). No billed-hours event; billing basis UNVERIFIED ([receipts](lab04/t79/probe2/)).
+
+<!-- T79 calibration signals generator 1.1.0 -->
+T79 difficulty signals on the generator 1.1.0 calibration split (20 tasks) on the existing deployments `fsi-lab00-oss120b-b77a` and `gpt-6-astra` (no new resource): **USD 3.348717**. gpt-oss-120b used 123,592 input and 72,430 output tokens (USD 0.061997); gpt-6-astra used 122,312 input and 41,272 output tokens (USD 3.286720), at the rates of the preliminary probe ([oss120b](lab04/t79/calibration-oss120b-g110.json), [frontier](lab04/t79/calibration-frontier-g110.json)).
+
+<!-- T79 probe RFT job probe3 -->
+T79 probe RFT job `probe3` (generator 1.2.0, 83 training tasks, the 20-task calibration split as the validation file, `ftjob-c78e2a27dc984cc8be20a302752ae446`), cancelled by BuildCoordinator job J857 right after Step 0: **settled estimate USD 34.06** (0.851 h from 'Job started' at 23:21:03 to cancel at 00:12:08 UTC, at USD 40 per Developer job-hour; 0.638 h of training, USD 25.51). No billed-hours event; billing basis UNVERIFIED ([receipts](lab04/t79/probe3/)). Uploads deleted by BuildCoordinator job J890 ([receipt](lab04/t79/probe3/cleanup-files.json)).
+
+<!-- T79 calibration signals generator 1.2.0 -->
+T79 difficulty signals on the generator 1.2.0 calibration split (20 tasks), BuildCoordinator job J859, on the existing deployments `fsi-lab00-oss120b-b77a` and `gpt-6-astra` (no new resource): **USD 5.144804**. gpt-oss-120b used 123,298 input and 60,299 output tokens (USD 0.054674); gpt-6-astra used 122,018 input and 77,399 output tokens (USD 5.090130), at the rates of the preliminary probe ([oss120b](lab04/t79/calibration-oss120b-g120.json), [frontier](lab04/t79/calibration-frontier-g120.json)).
+
+<!-- T79 MAI-Thinking-1 difficulty signal -->
+T79 MAI-Thinking-1 difficulty signal on the generator 1.2.0 calibration split (20 tasks), BuildCoordinator job J864, on the short-lived Global Standard deployment `fsi-lab04-maithink-79c` (created and deleted by the job; pay per token, no hourly hosting meter in the [dated rate card](lab00/prices.json)): **settled USD 1.319596** at USD 2 input and USD 8 output per million tokens, as in Lab 0: 122,018 input (USD 0.244036) and 134,445 output tokens (USD 1.075560) in [the receipt](lab04/t79/calibration-maithinking-g120.json). Deployment deleted at 00:08:56 UTC ([receipt](lab04/t79/signals/fsi-lab04-maithink-79c-delete.json)).
+
+<!-- T79 probe RFT job probe4 -->
+T79 probe RFT job `probe4` (generator 1.3.0, 83 training tasks, the 20-task calibration split as the validation file, `ftjob-64fcfa94040f4820a414a0506ac2a3c5`), cancelled by BuildCoordinator job J891 right after Step 0: **settled estimate USD 50.96** (1.274 h from 'Job started' at 02:13:05 to cancel at 03:29:31 UTC, at USD 40 per Developer job-hour; 1.075 h of training, USD 43.00). No billed-hours event; billing basis UNVERIFIED ([receipts](lab04/t79/probe4/)). BuildCoordinator job J896 failed before its cleanup steps, so the job was marked cancelled and both uploads were deleted by hand at 04:40:29 UTC ([receipt](lab04/t79/probe4/cleanup-files.json)).
+
+<!-- T79 calibration signals generator 1.3.0 -->
+T79 difficulty signals on the generator 1.3.0 calibration split (20 tasks): gpt-oss-120b and gpt-6-astra on the existing deployments, BuildCoordinator job J892, **settled USD 5.154328**: gpt-oss-120b used 122,028 input and 62,656 output tokens (USD 0.055898), gpt-6-astra 120,748 input and 77,819 output tokens (USD 5.098430), at the rates of the preliminary probe ([oss120b](lab04/t79/calibration-oss120b-g130.json), [frontier](lab04/t79/calibration-frontier-g130.json)); MAI-Thinking-1 on the short-lived deployment `fsi-lab04-maithink-79d`, created and deleted (02:47:49 UTC) by BuildCoordinator job J893, **settled USD 1.444280**: 120,748 input (USD 0.241496) and 150,348 output tokens (USD 1.202784) at USD 2 and USD 8 per million ([receipt](lab04/t79/calibration-maithinking-g130.json), [deletion](lab04/t79/signals/fsi-lab04-maithink-79d-delete.json)).
+
+<!-- T79 main RFT run main1 -->
+T79 main RFT run `main1` (MAI-Code-1.1-Flash, Developer tier, 1 epoch, 83 training tasks, the frozen 40-task test split as the validation file, `ftjob-1418667cd2984c53b972db75bb7d26c3`, submitted 04:51:08 UTC on 13 December 2026): **estimate USD 760** (19.0 job-hours, the service's own estimated finish for this job, at USD 40 per Developer job-hour as in [T75 pricing](lab04/t75-retry1/pricing.json)); the 26 job-hour cost guard bounds it at about USD 1,040 (lead decisions Q55 and Q56, [pre-registration](lab04/t79/main1-preregistration.md)). Settled from the service's billed-hours event, or 'Job started' to end, when the job ends.
+
+<!-- T79 frontier reference on the frozen test split -->
+T79 frontier reference `gpt-6-astra` on the frozen 40-task test split (pre-registered reference, scored while main1 trains; no decision depends on it), on the existing shared deployment (no new resource), BuildCoordinator job J1014 started 13 December 2026: **settled USD 10.284180** (estimate was USD 10.40): 241,508 input and 157,382 output tokens at USD 10 and USD 50 per million as in the preliminary probe, 40 answers and no request errors ([receipt](lab04/t79/test-frontier.json)).
+
+<!-- T79 main1 tuned deployment and test scoring -->
+T79 `main1` tuned model: one Global Standard deployment `fsi-lab04-tuned-79m1` (owner T79, delete-by 8 hours after creation, deleted right after scoring), created, scored on the frozen 40-task test split and deleted by BuildCoordinator job J1016, which starts when J951 ends: **estimate USD 3.00** (about 3 hours of hosting at the T75 rate of about USD 0.36 per hour, plus about 245,000 input and 320,000 output tokens, at most about USD 1.00 at the T75 tuned-model rates; [T75 serving accounting](lab04/t75-retry1/serving-accounting.json)). Settled from the deletion receipt and the scoring receipt's token counts.
+
+<!-- T78 completed pilot hosting settlement -->
+O18 settlement, 12 December 2026: replaced the five completed pilot hosting
+bounds of USD 0.60 each in the existing reservation file with their exact
+deletion-receipt estimates, totaling **USD 1.7897434254**. Released unused
+headroom: **USD 1.2102565746**. These costs were already recorded in the
+individual cleanup entries above; this is no additional charge. Any A3
+allocation is preserved. Training and inference amounts are unchanged.
+[Existing state](round2/serving/reservations.json); [receipt audit](round2/pilot-accounting-20261212.md).
+
+
+## T35 round-1 retention correction, 12 December 2026
+
+The existing four-deployment operation above now carries a **USD 57.60**
+48-hour hosting estimate: original allowance USD 28.80 plus **USD 28.80**
+for the interval from each original deadline to its new deadline, 13 December
+13:11 to 13:25 UTC. This is funded under the existing T78 consumer claim and
+O19; T78 still requires the round-1 comparators (internal build note omitted).
+It is a forward correction recorded after missed deadlines, not a claim that
+the earlier overrun had a prelogged bounded extension.
+
+Exact GET observations at 22:13 to 22:14 UTC give a cumulative lifetime
+estimate of **USD 39.534657**, including **USD 10.734657** beyond the original
+24-hour windows. That accrued amount is already inside the added USD 28.80;
+the remaining estimate after those observations is **USD 18.065343**. Do not
+add the accrued figure or the initial allowance to USD 57.60 again. No amount
+has been released while the four deployments remain present. Settle against
+confirmed absence and release unused hosting after deletion
+([per-deployment timestamps and arithmetic](lab01/t35/inventory-20261212.json)).
+
+These estimates assume continuous retention from each original ARM creation
+and use the dated **USD 0.30 per deployment-hour** rate; they are not invoice
+charges ([rate receipt](lab00/prices.json),
+[pricing source](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)).
+This hosting is separate from T78's temporary pilot/final hosting allowance.
+No inference, new deployment or training operation was performed. Q48 was
+unanswered when the correction was recorded; no new lead approval is claimed.
+T35 rechecks at 13 December 12:30 UTC and may clean up earlier upon release
+([current resources](RESOURCES.md#t35-round-1-retention-correction-12-december-2026)).
+
+
+<!-- T78 O20 hosting fsi-lab00-r2-base-o20a -->
+O20 bounded hosting `fsi-lab00-r2-base-o20a`: estimate up to USD 7.90, owner T78, delete by 2026-12-13T06:13:10.430705+00:00. This is an estimate, not an invoice. [Dated pricing](lab00/prices.json).
+
+
+<!-- T78 O20 hosting fsi-r2-b-code-o20a -->
+O20 bounded hosting `fsi-r2-b-code-o20a`: initial estimate USD 0.60, owner T78, original delete-by 2026-12-13T06:13:19.830307+00:00. Deleted and confirmed absent at 05:01:04 UTC, 13 December. The 0.79319027-hour service-created-to-absence interval gives a settled hosting estimate of **USD 0.23795708**, releasing **USD 0.36204292** of unused hosting headroom. This replaces the initial estimate; it is not an additional charge or an invoice. [Deletion receipt](round2/scoped-hosting/b-code/state.json), [dated pricing](lab00/prices.json).
+
+<!-- T78 O20 B first-response inference -->
+O20 selected B-code sealed-v2 (100) and realistic (20) first responses:
+initially **estimated USD 0.50** for tuned serverless inference, at USD 0.07 input and
+USD 0.30 output per million tokens. Saved usage for 119 of 120 requests is
+223,549 input and 53,437 output tokens, an estimated **USD 0.03167953**.
+One sealed request ended with `APIConnectionError`; its usage is unknown,
+so this is the recorded-usage subtotal, not the total invoice or a zero
+charge for that request. This excludes the already logged hosting.
+Untuned Managed Compute inference is included in its GPU hosting estimate,
+so no serverless token charge is added for it. No retries or additional
+samples are planned. [Dated pricing](lab00/prices.json),
+capture contract (internal build note omitted).
+
+<!-- T78 O20 A first-response inference -->
+O20 selected A-extract sealed-v2 (100) and realistic (20) first responses,
+after validation-only selection: initial estimate USD 0.50 for tuned
+serverless inference. All 120 requests have saved usage: 117,866 input and
+117,443 output tokens. At USD 0.07 input and USD 0.30 output per million,
+the settled inference estimate is **USD 0.04348352**; unused inference
+headroom is **USD 0.45651648**. This replaces the initial estimate, excludes
+hosting and is not an invoice. Managed Compute inference remains included
+in its existing GPU hosting estimate. Each item has one first response.
+[Sealed usage](round2/scoped/t78-o20-20261213-a/a-extract/round2/sealed-v2/result.json),
+[realistic usage](round2/scoped/t78-o20-20261213-a/a-extract/round2/realistic/result.json),
+[dated pricing](lab00/prices.json), capture contract (internal build note omitted).
+
+
+<!-- T78 temporary serving a-extract-e3-lr03 -->
+Temporary pilot `fsi-r2-a-extract-e3-78a1` was confirmed absent at 2026-12-13T05:06:09+00:00. Observed lifetime estimate: 0.940139 hours at USD 0.30/hour, **USD 0.282042**. Basis: ARM createdAt to confirmed absence; not an invoice. Owner T78. [Receipt](round2/serving/a-extract-e3-lr03/state.json), [dated pricing](lab00/prices.json).
+
+
+<!-- T78 O20 hosting fsi-r2-a-extract-o20a -->
+O20 bounded hosting `fsi-r2-a-extract-o20a`: initial estimate USD 0.60, owner T78, original delete-by 2026-12-13T07:08:58.086636+00:00. Confirmed absent at 05:27:38.555136 UTC on 13 December. From service creation at 05:09:03.9544192 UTC, the 0.3096113103-hour interval gives a settled hosting estimate of **USD 0.09288339**, releasing **USD 0.50711661** of unused hosting headroom. This replaces the initial estimate; it is not an additional charge or an invoice. [Deletion receipt](round2/scoped-hosting/a-extract/state.json), [dated pricing](lab00/prices.json).
+
+
+<!-- T78 A3 completed validation reconciliation 20261213 -->
+## T78 A3 validation reconciliation, 13 December 2026 UTC
+
+This reconciles the original **USD 2.60** pre-dispatch bound (USD 0.60 hosting
+and USD 1.00 for each of two validation captures). A3 was confirmed absent at
+05:06:09 UTC. Its exact lifetime hosting estimate is **USD 0.2820416628321012**,
+already recorded above as USD 0.282042; this is not another hosting charge.
+The existing [serving reservation](round2/serving/reservations.json) now uses
+that deletion-receipt estimate and releases only the unused hosting headroom,
+**USD 0.3179583371678988**.
+[Deletion receipt](round2/serving/a-extract-e3-lr03/state.json).
+
+| First-attempt validation | Requests with recorded token usage | Missing usage | Recorded input tokens | Recorded output tokens | Known token-cost subtotal, USD |
+|---|---:|---:|---:|---:|---:|
+| Medium effort | 191/200 | 9/200 | 191,441 | 111,901 | 0.04697117 |
+| High effort | 195/200 | 5/200 | 195,694 | 228,018 | 0.08210398 |
+| Total | 386/400 | 14/400 | 387,135 | 339,919 | 0.12907515 |
+
+The recorded-usage subtotal uses USD 0.07 per million input tokens and
+USD 0.30 per million output tokens from the [dated rate card](lab00/prices.json).
+[Medium receipt](round2/a-extract/validation/a-extract-e3-lr03-medium-8192.json),
+[high receipt](round2/a-extract/validation/a-extract-e3-lr03-high-8192.json).
+Hosting plus recorded token usage is **USD 0.4111168128321012**, a known
+subtotal, not an invoice or a complete A3 cost. Usage for 14 requests is
+**unknown**, so the full inference and operation totals remain unavailable.
+Missing usage is never priced as zero, and no unused inference headroom is
+released by this entry. The earlier bound remains historical; known amounts
+here replace its estimates rather than adding another operation charge.
+
+
+<!-- T78 O20 base settlement -->
+The shared O20 Managed Compute base `fsi-lab00-r2-base-o20a` was confirmed absent at 2026-12-13T05:21:10.740711+00:00. The service-created-to-absence interval from 2026-12-13T04:21:39.5365321Z is 0.9920011608 hours at USD 3.95/hour, a settled hosting estimate of **USD 3.91840459**. This replaces its initial USD 7.90 bound and releases **USD 3.98159541** of unused hosting headroom; it is not an additional charge or an invoice. Both packs completed 100 sealed-v2 and 20 realistic first responses on this shared host. [Cleanup receipt](round2/scoped-hosting/base/managed.json), [dated pricing](lab00/prices.json).

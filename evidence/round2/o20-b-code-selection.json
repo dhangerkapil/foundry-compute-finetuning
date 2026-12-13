@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "task": "T78",
+  "scope": "O20 independent pilot-pack measurement",
+  "packs": [
+    "b-code"
+  ],
+  "status": "selected_for_measurement",
+  "selection_split": "val",
+  "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+  "quality_gate": "observed first-attempt invalid rate strictly below 1% (0 or 1 of 200)",
+  "approval": null,
+  "a3_disposition": null,
+  "reports": {
+    "b-code": {
+      "status": "selected",
+      "selected_candidate_id": "b-code-e1-lr03-high-8192",
+      "point_best_candidate_id": "b-code-e1-lr03-high-8192",
+      "within_best_validation_ci": [
+        "b-code-e1-lr03-high-8192"
+      ],
+      "selection_split": "val",
+      "validation_n": 200,
+      "validation_ids_sha256": "355f6249c3b82a4edb8bf405c46b10230f1fbe905e87383aab3b6d005abdd6b9",
+      "runs": [
+        {
+          "candidate_id": "b-code-e1-lr03-medium-8192",
+          "pack": "b-code",
+          "epochs": 1,
+          "learning_rate_multiplier": 0.3,
+          "status": "complete",
+          "job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+          "request_options": {
+            "reasoning_effort": "medium",
+            "max_completion_tokens": 8192,
+            "temperature": 1
+          },
+          "data_variant": "round2",
+          "eligible": false,
+          "validation_n": 200,
+          "invalid_n": 3,
+          "invalid_rate": 0.015,
+          "exact_match": 0.92,
+          "primary_metric": "accuracy",
+          "primary_value": 0.92,
+          "validation_sha256": "d8b6ee6eefb4dc9c639e463bb28ee4d8a69749093f0d3954f7f9e36701377314",
+          "reason": "first-attempt invalid rate is not below 1%",
+          "training_status": "succeeded",
+          "model": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+          "training_job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+          "training_status_sha256": "5e2dee6409a8e57f1f84518e3e3558cd9a38364beecfd7bbe4319788714f473f",
+          "training_admission_sha256": "e58d154743d52098141be97b1935ec95793efb960459f1252b84084c71f722ab",
+          "empty_n": 2,
+          "request_error_n": 0,
+          "validation_path": "evidence/round2/b-code/validation/b-code-e1-lr03-medium-8192.json",
+          "validation_file_sha256": "548828a40c300e704886fe5b2ab9a60873b0e9a8cf8ff7cb7c15162d80fc8af0",
+          "contract_sha256": "707b2947f00142c78f5c104956c0ea5f3ef83c3beaf92f5d44aa850dc280b10d",
+          "rows_sha256": "d8b6ee6eefb4dc9c639e463bb28ee4d8a69749093f0d3954f7f9e36701377314",
+          "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+          "identity": {
+            "deployment": "fsi-r2-b-code-e1-78a1",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-12T04:41:47.2884771Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          },
+          "chosen_for_measurement": false
+        },
+        {
+          "candidate_id": "b-code-e1-lr03-high-8192",
+          "pack": "b-code",
+          "epochs": 1,
+          "learning_rate_multiplier": 0.3,
+          "status": "complete",
+          "job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+          "request_options": {
+            "reasoning_effort": "high",
+            "max_completion_tokens": 8192,
+            "temperature": 1
+          },
+          "data_variant": "round2",
+          "eligible": true,
+          "validation_n": 200,
+          "invalid_n": 0,
+          "invalid_rate": 0.0,
+          "exact_match": 0.925,
+          "primary_metric": "accuracy",
+          "primary_value": 0.925,
+          "validation_sha256": "fce6aeb929e765f4c9ed1c268130fdde1dba66cfdffff7f7582b006b35dbd67d",
+          "reason": "eligible",
+          "paired_primary_delta_to_best": {
+            "difference": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "delta": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 200,
+            "confidence": 0.95,
+            "n_resamples": 2000,
+            "seed": 42,
+            "method": "paired percentile bootstrap",
+            "significant": false,
+            "higher_is_better": true,
+            "conclusion": "no significant difference"
+          },
+          "within_best_validation_ci": true,
+          "comparison_scope": "Exploratory validation selection; intervals are not adjusted for candidate search",
+          "training_status": "succeeded",
+          "model": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+          "training_job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+          "training_status_sha256": "5e2dee6409a8e57f1f84518e3e3558cd9a38364beecfd7bbe4319788714f473f",
+          "training_admission_sha256": "e58d154743d52098141be97b1935ec95793efb960459f1252b84084c71f722ab",
+          "empty_n": 0,
+          "request_error_n": 0,
+          "validation_path": "evidence/round2/b-code/validation/b-code-e1-lr03-high-8192.json",
+          "validation_file_sha256": "923d9c3810b27c34f80451162310bd8a3deea86bcccfbf2c120161f9b223a39a",
+          "contract_sha256": "1abc5ef7b27a2e1b06735b4c677e6e8bf925162bf7ba4cb7341b707bb7657340",
+          "rows_sha256": "fce6aeb929e765f4c9ed1c268130fdde1dba66cfdffff7f7582b006b35dbd67d",
+          "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+          "identity": {
+            "deployment": "fsi-r2-b-code-e1-78a1",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-12T04:41:47.2884771Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          },
+          "chosen_for_measurement": true
+        },
+        {
+          "candidate_id": "b-code-e2-lr03-medium-8192",
+          "pack": "b-code",
+          "epochs": 2,
+          "learning_rate_multiplier": 0.3,
+          "status": "complete",
+          "job_id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+          "request_options": {
+            "reasoning_effort": "medium",
+            "max_completion_tokens": 8192,
+            "temperature": 1
+          },
+          "data_variant": "round2",
+          "eligible": false,
+          "validation_n": 200,
+          "invalid_n": 7,
+          "invalid_rate": 0.035,
+          "exact_match": 0.92,
+          "primary_metric": "accuracy",
+          "primary_value": 0.92,
+          "validation_sha256": "93c7dbe3039bb559b7b52d0fe8b87481d817cb5ac906079bd1bd7053ec5c0c74",
+          "reason": "first-attempt invalid rate is not below 1%",
+          "training_status": "succeeded",
+          "model": "gpt-oss-20b-11.ft-a0a5ea2c53df484788f06950d6d5a005-fsi-r2-b-code-e2-lr03-78a1",
+          "training_job_id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+          "training_status_sha256": "b60e17979d368046fc5d6fd3d52cd70c1a95074e3459546827364961cc750cc4",
+          "training_admission_sha256": "627daf2bc13544a2cf0cf747f56970f345f7ea4b61f259923d1a3605e110ba1c",
+          "empty_n": 7,
+          "request_error_n": 0,
+          "validation_path": "evidence/round2/b-code/validation/b-code-e2-lr03-medium-8192.json",
+          "validation_file_sha256": "df37b99c0e1fcc60cefc6649d786a812829f74219e7cb1457167997798b3f043",
+          "contract_sha256": "3a2262af5e494b8841bfcd6365e9d6eb3cafe02cde5f47d5441e9cc004772ce3",
+          "rows_sha256": "93c7dbe3039bb559b7b52d0fe8b87481d817cb5ac906079bd1bd7053ec5c0c74",
+          "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+          "identity": {
+            "deployment": "fsi-r2-b-code-e2-78a1",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-a0a5ea2c53df484788f06950d6d5a005-fsi-r2-b-code-e2-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-12T05:53:22.9527155Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          },
+          "chosen_for_measurement": false
+        },
+        {
+          "candidate_id": "b-code-e2-lr03-high-8192",
+          "pack": "b-code",
+          "epochs": 2,
+          "learning_rate_multiplier": 0.3,
+          "status": "complete",
+          "job_id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+          "request_options": {
+            "reasoning_effort": "high",
+            "max_completion_tokens": 8192,
+            "temperature": 1
+          },
+          "data_variant": "round2",
+          "eligible": false,
+          "validation_n": 200,
+          "invalid_n": 3,
+          "invalid_rate": 0.015,
+          "exact_match": 0.91,
+          "primary_metric": "accuracy",
+          "primary_value": 0.91,
+          "validation_sha256": "d9aaf6d024568ba13bfe70da117fd722078c7249161f49b89c10d7de5ba477b8",
+          "reason": "first-attempt invalid rate is not below 1%",
+          "training_status": "succeeded",
+          "model": "gpt-oss-20b-11.ft-a0a5ea2c53df484788f06950d6d5a005-fsi-r2-b-code-e2-lr03-78a1",
+          "training_job_id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+          "training_status_sha256": "b60e17979d368046fc5d6fd3d52cd70c1a95074e3459546827364961cc750cc4",
+          "training_admission_sha256": "627daf2bc13544a2cf0cf747f56970f345f7ea4b61f259923d1a3605e110ba1c",
+          "empty_n": 3,
+          "request_error_n": 0,
+          "validation_path": "evidence/round2/b-code/validation/b-code-e2-lr03-high-8192.json",
+          "validation_file_sha256": "29c0c61a0c466d068f2fe4a46655710173fdbc36eb538c68dbd177abb06b3649",
+          "contract_sha256": "5196a64c0931fd3c4018831c73acec2e0594722fae45d13fe2f675d4b4401802",
+          "rows_sha256": "d9aaf6d024568ba13bfe70da117fd722078c7249161f49b89c10d7de5ba477b8",
+          "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+          "identity": {
+            "deployment": "fsi-r2-b-code-e2-78a1",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-a0a5ea2c53df484788f06950d6d5a005-fsi-r2-b-code-e2-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-12T05:53:22.9527155Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          },
+          "chosen_for_measurement": false
+        },
+        {
+          "candidate_id": "b-code-e3-lr03-medium-8192",
+          "pack": "b-code",
+          "epochs": 3,
+          "learning_rate_multiplier": 0.3,
+          "status": "complete",
+          "job_id": "ftjob-1d4a320648e4448cb208370d0aa8312f",
+          "request_options": {
+            "reasoning_effort": "medium",
+            "max_completion_tokens": 8192,
+            "temperature": 1
+          },
+          "data_variant": "round2",
+          "eligible": false,
+          "validation_n": 200,
+          "invalid_n": 20,
+          "invalid_rate": 0.1,
+          "exact_match": 0.85,
+          "primary_metric": "accuracy",
+          "primary_value": 0.85,
+          "validation_sha256": "4b0edc7c00611e747b9395b9fb605c98d629d14f94d5796f33720429136e7a3e",
+          "reason": "first-attempt invalid rate is not below 1%",
+          "training_status": "succeeded",
+          "model": "gpt-oss-20b-11.ft-1d4a320648e4448cb208370d0aa8312f-fsi-r2-b-code-e3-lr03-78a1",
+          "training_job_id": "ftjob-1d4a320648e4448cb208370d0aa8312f",
+          "training_status_sha256": "d37fd5cf035578de047f37cc14f779758900360b49921b155b89da134a03c6d6",
+          "training_admission_sha256": "78cbc6d84cf4f3b10083a45296f9d5a11295e93a3e946a5a7b448311b1d949d3",
+          "empty_n": 18,
+          "request_error_n": 1,
+          "validation_path": "evidence/round2/b-code/validation/b-code-e3-lr03-medium-8192.json",
+          "validation_file_sha256": "b053bc27ca618233ab328ed84c0f9d9b78f3edd84f144c87f7f050ac14321fe4",
+          "contract_sha256": "b468b44b731ae20b270badc6ee99febcf316e5b4dc34badb065d9d10c04fcf23",
+          "rows_sha256": "4b0edc7c00611e747b9395b9fb605c98d629d14f94d5796f33720429136e7a3e",
+          "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+          "identity": {
+            "deployment": "fsi-r2-b-code-e3-78a1",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-1d4a320648e4448cb208370d0aa8312f-fsi-r2-b-code-e3-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-12T07:01:56.2219075Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          },
+          "chosen_for_measurement": false
+        },
+        {
+          "candidate_id": "b-code-e3-lr03-high-8192",
+          "pack": "b-code",
+          "epochs": 3,
+          "learning_rate_multiplier": 0.3,
+          "status": "complete",
+          "job_id": "ftjob-1d4a320648e4448cb208370d0aa8312f",
+          "request_options": {
+            "reasoning_effort": "high",
+            "max_completion_tokens": 8192,
+            "temperature": 1
+          },
+          "data_variant": "round2",
+          "eligible": false,
+          "validation_n": 200,
+          "invalid_n": 5,
+          "invalid_rate": 0.025,
+          "exact_match": 0.925,
+          "primary_metric": "accuracy",
+          "primary_value": 0.925,
+          "validation_sha256": "aa0cc80ae8ac319e516df9c80e6cd0540b7299c21f02a6f5c45e272cf2aac146",
+          "reason": "first-attempt invalid rate is not below 1%",
+          "training_status": "succeeded",
+          "model": "gpt-oss-20b-11.ft-1d4a320648e4448cb208370d0aa8312f-fsi-r2-b-code-e3-lr03-78a1",
+          "training_job_id": "ftjob-1d4a320648e4448cb208370d0aa8312f",
+          "training_status_sha256": "d37fd5cf035578de047f37cc14f779758900360b49921b155b89da134a03c6d6",
+          "training_admission_sha256": "78cbc6d84cf4f3b10083a45296f9d5a11295e93a3e946a5a7b448311b1d949d3",
+          "empty_n": 4,
+          "request_error_n": 1,
+          "validation_path": "evidence/round2/b-code/validation/b-code-e3-lr03-high-8192.json",
+          "validation_file_sha256": "28e9c4f9b16d10d1239719b466931d326bc29319000d32ab9d61fec881080db6",
+          "contract_sha256": "d10722644dd2065019c8e6162a9c0b0f6384e0ebcee03a5cf0df41f84782e16e",
+          "rows_sha256": "aa0cc80ae8ac319e516df9c80e6cd0540b7299c21f02a6f5c45e272cf2aac146",
+          "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+          "identity": {
+            "deployment": "fsi-r2-b-code-e3-78a1",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-1d4a320648e4448cb208370d0aa8312f-fsi-r2-b-code-e3-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-12T07:01:56.2219075Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          },
+          "chosen_for_measurement": false
+        }
+      ],
+      "primary_metric": "accuracy",
+      "required_epochs": [
+        1,
+        2,
+        3
+      ],
+      "rule": "invalid rate <1%; find best validation field F1 (extraction) or accuracy (coding); prefer fewest epochs among candidates whose paired 95% primary delta to best includes zero, then primary score, exact match, smaller LR, medium before high effort, then ID",
+      "selection_inference_note": "Exploratory validation selection with no multiplicity adjustment. Only frozen held-out comparisons can support a reported improvement.",
+      "exploratory_ranking": null,
+      "selected_for_measurement": "b-code-e1-lr03-high-8192"
+    }
+  },
+  "tracks": {
+    "b": {
+      "candidate_id": "b-code-e1-lr03-high-8192",
+      "pack": "b-code",
+      "epochs": 1,
+      "learning_rate_multiplier": 0.3,
+      "status": "selected_for_measurement",
+      "job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+      "request_options": {
+        "reasoning_effort": "high",
+        "max_completion_tokens": 8192,
+        "temperature": 1
+      },
+      "data_variant": "round2",
+      "eligible": true,
+      "validation_n": 200,
+      "invalid_n": 0,
+      "invalid_rate": 0.0,
+      "exact_match": 0.925,
+      "primary_metric": "accuracy",
+      "primary_value": 0.925,
+      "validation_sha256": "fce6aeb929e765f4c9ed1c268130fdde1dba66cfdffff7f7582b006b35dbd67d",
+      "reason": "eligible",
+      "paired_primary_delta_to_best": {
+        "difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "delta": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 200,
+        "confidence": 0.95,
+        "n_resamples": 2000,
+        "seed": 42,
+        "method": "paired percentile bootstrap",
+        "significant": false,
+        "higher_is_better": true,
+        "conclusion": "no significant difference"
+      },
+      "within_best_validation_ci": true,
+      "comparison_scope": "Exploratory validation selection; intervals are not adjusted for candidate search",
+      "training_status": "succeeded",
+      "model": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+      "training_job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+      "training_status_sha256": "5e2dee6409a8e57f1f84518e3e3558cd9a38364beecfd7bbe4319788714f473f",
+      "training_admission_sha256": "e58d154743d52098141be97b1935ec95793efb960459f1252b84084c71f722ab",
+      "empty_n": 0,
+      "request_error_n": 0,
+      "validation_path": "evidence/round2/b-code/validation/b-code-e1-lr03-high-8192.json",
+      "validation_file_sha256": "923d9c3810b27c34f80451162310bd8a3deea86bcccfbf2c120161f9b223a39a",
+      "contract_sha256": "1abc5ef7b27a2e1b06735b4c677e6e8bf925162bf7ba4cb7341b707bb7657340",
+      "rows_sha256": "fce6aeb929e765f4c9ed1c268130fdde1dba66cfdffff7f7582b006b35dbd67d",
+      "source_sha256": "afcd31162dd7d8ed79e66d462c3d4be15709c91312bda587f1a833927c986021",
+      "identity": {
+        "deployment": "fsi-r2-b-code-e1-78a1",
+        "model": {
+          "name": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+          "format": "OpenAI-OSS"
+        },
+        "created_at": "2026-12-12T04:41:47.2884771Z",
+        "sku": {
+          "name": "GlobalStandard",
+          "capacity": 100
+        },
+        "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+        "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+        "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+        "rate_limits": [
+          {
+            "key": "request",
+            "renewalPeriod": 60,
+            "count": 100
+          },
+          {
+            "key": "token",
+            "renewalPeriod": 60,
+            "count": 100000
+          }
+        ]
+      },
+      "chosen_for_measurement": true,
+      "gate_status": "passed",
+      "exploratory": false
+    }
+  },
+  "validation_inputs": {
+    "evidence/round2/b-code/validation/b-code-e1-lr03-medium-8192.json": "548828a40c300e704886fe5b2ab9a60873b0e9a8cf8ff7cb7c15162d80fc8af0",
+    "evidence/round2/b-code/validation/b-code-e1-lr03-high-8192.json": "923d9c3810b27c34f80451162310bd8a3deea86bcccfbf2c120161f9b223a39a",
+    "evidence/round2/b-code/validation/b-code-e2-lr03-medium-8192.json": "df37b99c0e1fcc60cefc6649d786a812829f74219e7cb1457167997798b3f043",
+    "evidence/round2/b-code/validation/b-code-e2-lr03-high-8192.json": "29c0c61a0c466d068f2fe4a46655710173fdbc36eb538c68dbd177abb06b3649",
+    "evidence/round2/b-code/validation/b-code-e3-lr03-medium-8192.json": "b053bc27ca618233ab328ed84c0f9d9b78f3edd84f144c87f7f050ac14321fe4",
+    "evidence/round2/b-code/validation/b-code-e3-lr03-high-8192.json": "28e9c4f9b16d10d1239719b466931d326bc29319000d32ab9d61fec881080db6"
+  },
+  "resamples": 2000,
+  "implementation_sha256": {
+    "scoped_select": "435f35cbe50d12f2c902888b8a4a7fb9a5b12a01d665128988ccd98da65ecb15",
+    "select": "42bf945aaa3bfefbf25a7ccdbf56d7e6fe415f49de4e834eed571d7929c249cd",
+    "evaluate": "4e9cdf1c437347e698aa82ddd7c4143cbbb3e42c0f0997996ebbb84ad9df04ba"
+  },
+  "canonical_selection_changed": false,
+  "scope_note": "Validation ranking is exploratory; no held-out gain or quality-gate success is implied.",
+  "selection_sha256": "775be427671d0ef476302d60ce7a6518f821f7e04a5aca57b2505d232a4aaddd"
+}

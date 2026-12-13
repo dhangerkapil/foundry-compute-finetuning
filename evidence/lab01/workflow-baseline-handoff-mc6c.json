@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-11T11:02:41+00:00",
+  "deployment": "fsi-lab01-base-mc6c",
+  "incarnation": {
+    "name": "fsi-lab01-base-mc6c",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "created_at": "2026-12-11T10:23:10.045092+00:00",
+    "create_requested_at": "2026-12-11T10:23:14.408776+00:00",
+    "accepted_at": "2026-12-11T10:23:24.899215+00:00",
+    "request": {
+      "properties": {
+        "acceleratorType": "A100_80GB",
+        "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+        "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+        "versionUpgradeOption": "NoAutoUpgrade"
+      },
+      "sku": {
+        "capacity": 1,
+        "name": "GlobalManagedCompute"
+      }
+    }
+  },
+  "delete_by": "2026-12-11T12:23:10.045092+00:00",
+  "workflow_run": "base-mc6c",
+  "comparison_role": "Repeat check only; T8 preserves its preregistered mc6b base comparison",
+  "original_handoff": "evidence/lab01/workflow-baseline-handoff-mc6b.json",
+  "source_jobs": {
+    "3a": "J279",
+    "3b": "J280"
+  },
+  "workflows": {
+    "3a": {
+      "successful_unique_calls": 218,
+      "call_errors": 0,
+      "requests_sha256": "0a5090b3919d7eb638aa8521bd97f6b3e00e8bae180fe109c777c7cf0ec07cf0",
+      "cases_sha256": "60f787341e311541ab579d46cf8c54aa09d8880d4a186fd0ad0567d6cd2cbc4c",
+      "first_call_started_at": "2026-12-11T10:59:21.947186+00:00",
+      "last_call_started_at": "2026-12-11T11:01:24.586431+00:00",
+      "timestamp_basis": "Cache ts records request start, not response completion; exact completion timestamps were not captured",
+      "summary": "evidence/lab03a/base-mc6c/summary.json"
+    },
+    "3b": {
+      "successful_unique_calls": 212,
+      "call_errors": 0,
+      "requests_sha256": "02359265dce408df33c38bb6394912c4069dda49704eb8052b0ec0cf4ca88cfc",
+      "cases_sha256": "63450cee79c0af143a247bb2c23e2a4d08c3876c87fdad6decc24af886610f2f",
+      "first_call_started_at": "2026-12-11T10:59:22.117315+00:00",
+      "last_call_started_at": "2026-12-11T11:01:57.712915+00:00",
+      "timestamp_basis": "Cache ts records request start, not response completion; exact completion timestamps were not captured",
+      "summary": "evidence/lab03b/base-mc6c/summary.json"
+    }
+  },
+  "timing_note": "Call timestamps are request starts; response completion timestamps were not recorded.",
+  "next_owner": "T8: independent verification, hosting allocation and repeat evidence commit; original base stays unchanged."
+}

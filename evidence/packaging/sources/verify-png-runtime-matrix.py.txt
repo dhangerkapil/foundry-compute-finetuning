@@ -1,0 +1,460 @@
+"""Four Windows runtimes: exact bounded-PNG encode/restore proof, no compression."""
+from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import ssl
+import struct
+import subprocess
+import sys
+import sysconfig
+import time
+import types
+import urllib.request
+from urllib.parse import urlsplit, unquote
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+BASE = HERE / 'bounded-matrix-v1'
+SOURCE = HERE / 'pinned-pngs'
+BASELINE = HERE / 'hardened-candidate-v1/receipt.json'
+CANDIDATE = ROOT / 'outputs/t74/png-codec-candidate.py'
+CANDIDATE_SHA = '4499435584abc5045793b0e280f975135f4725be4d4241ea1673f084e570d3e5'
+BASELINE_SHA = 'c97cc7cb1d4701765d7707e0b91f5b2ac1a932d04db12157c011e06ac28ffe61'
+ENCODER = {'pillow':'13.0.0','zlib':'1.3.1.zlib-ng','zlib_ng':'2.3.3'}
+RUNTIMES = ('windows-arm64-py312','windows-x64-py312','windows-arm64-py314','windows-x64-py314')
+ENCODING = 'png-pillow-pixels-v1'
+
+def enabled():
+    cli = Path(os.environ['LOCALAPPDATA']) / 'BuildCoordinator/bin/coordinator.cmd'
+    result = subprocess.run([str(cli), 'is-enabled', str(ROOT)], capture_output=True, timeout=30)
+    if result.returncode:
+        raise RuntimeError('BuildCoordinator disabled; no next step started')
+
+def stamp():
+    return datetime.now(UTC).isoformat()
+
+
+def sha(path):
+    digest=hashlib.sha256()
+    with path.open('rb') as stream:
+        while chunk:=stream.read(1024*1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def clean_text(text):
+    text=re.sub(r'(https?://)[^\s/@]+(?::[^\s/@]*)?@',r'\1<redacted-credentials>@',text)
+    for value,label in ((str(ROOT),'<repo>'),(str(Path.home()),'<user-profile>')):
+        for spelling in (value,value.replace('\\','/')):
+            text=text.replace(spelling,label)
+    return text
+
+
+def save(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    raw=json.dumps(value,indent=2)+'\n'
+    path.write_text(clean_text(raw),encoding='utf-8')
+
+
+def clean_environment():
+    excluded=('AZURE_','ARM_','OPENAI_','FOUNDRY_','MSI_','IDENTITY_','AGENTBUS_',
+              'AWS_','GOOGLE_','ANTHROPIC_','PIP_','UV_')
+    result={k:v for k,v in os.environ.items() if not k.startswith(excluded)
+            and k not in {'PYTHONPATH','PYTHONHOME','VIRTUAL_ENV'}
+            and not re.search(r'(TOKEN|SECRET|PASSWORD)',k,re.I)}
+    result.update(PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',PIP_CONFIG_FILE=os.devnull)
+    return result
+
+
+def allowed_url(value,host=None):
+    parts=urlsplit(value)
+    if (parts.scheme!='https' or parts.hostname not in {'pypi.org','files.pythonhosted.org'}
+            or parts.username is not None or parts.password is not None
+            or parts.port not in {None,443} or parts.fragment or parts.query
+            or (host is not None and parts.hostname!=host)):
+        raise ValueError('Download URL must use an exact approved HTTPS host without credentials')
+    return value
+
+
+class ApprovedRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,request,fp,code,message,headers,newurl):
+        allowed_url(newurl)
+        return super().redirect_request(request,fp,code,message,headers,newurl)
+
+
+def pip_download_environment():
+    # Preserve pip's existing configured index/auth route without logging it.
+    # Do not set PIP_CONFIG_FILE or --isolated on this download process.
+    excluded=('AZURE_','ARM_','OPENAI_','FOUNDRY_','MSI_','IDENTITY_','AGENTBUS_',
+              'AWS_','GOOGLE_','ANTHROPIC_')
+    result={k:v for k,v in os.environ.items() if not k.startswith(excluded)
+            and k not in {'PYTHONPATH','PYTHONHOME','VIRTUAL_ENV'}}
+    result.update(PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1')
+    return result
+
+
+def summarize_pip_log(text,exit_code):
+    # Index hosts, credentials and arbitrary pip output never reach a log.
+    # Retain only fixed diagnostic markers and a digest of the captured output.
+    markers=('SSLV3_ALERT_HANDSHAKE_FAILURE','CERTIFICATE_VERIFY_FAILED',
+        'SSLError','ProxyError','ConnectionError','401 Unauthorized','403 Forbidden',
+        'No matching distribution found','Could not find a version that satisfies',
+        'Successfully downloaded','Saved','Retrying')
+    return {'download_route':'Existing configured pip index or its cache; location omitted',
+        'exit_code':exit_code,'captured_output_sha256':hashlib.sha256(text.encode()).hexdigest(),
+        'captured_output_characters':len(text),
+        'diagnostic_markers':{marker:text.count(marker) for marker in markers if marker in text},
+        'raw_output_retained':False,'index_locations_and_credentials_logged':False}
+
+
+def download_wheels():
+    enabled()
+    if sys.version_info[:2]!=(3,14):
+        raise RuntimeError('Run the downloader with the modern Python3.14 environment')
+    folder=BASE/'wheels'
+    folder.mkdir(exist_ok=False)
+    report={'status':'running','started_at':stamp(),'downloader_python':sys.version,
+        'openssl':ssl.OPENSSL_VERSION,
+        'metadata_tls_verification':'Default trusted certificates and hostname verification; no bypass',
+        'wheel_download_route':'Existing default pip configuration, unchanged; location omitted',
+        'metadata_url':'https://pypi.org/pypi/Pillow/13.0.0/json','wheels':{}}
+    output=folder/'receipt.json'
+    save(output,report)
+    try:
+        context=ssl.create_default_context()
+        if context.verify_mode!=ssl.CERT_REQUIRED or not context.check_hostname:
+            raise RuntimeError('TLS verification must remain enabled')
+        opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=context),ApprovedRedirect())
+        request=urllib.request.Request(allowed_url(report['metadata_url'],'pypi.org'),
+            headers={'Accept':'application/json','User-Agent':'workshop-pinned-wheel-verification'})
+        with opener.open(request,timeout=30) as response:
+            allowed_url(response.geturl(),'pypi.org')
+            metadata_raw=response.read(8*1024*1024+1)
+        if len(metadata_raw)>8*1024*1024:
+            raise RuntimeError('Unexpectedly large PyPI metadata')
+        metadata=json.loads(metadata_raw)
+        if metadata['info']['name'].lower()!='pillow' or metadata['info']['version']!='13.0.0':
+            raise RuntimeError('Official package/version differs from pin')
+        (folder/'pypi-pillow-13.0.0.json').write_bytes(metadata_raw)
+        report['metadata_sha256']=hashlib.sha256(metadata_raw).hexdigest()
+        for architecture,tag in (('arm64','win_arm64'),('x64','win_amd64')):
+            enabled()
+            expected_name='pillow-13.0.0-cp314-cp314-'+tag+'.whl'
+            rows=[row for row in metadata['urls'] if row['filename'].lower()==expected_name
+                  and row.get('packagetype')=='bdist_wheel']
+            if len(rows)!=1:
+                raise RuntimeError('Expected exactly one official cp314 wheel for '+architecture)
+            row=rows[0]
+            filename=row['filename']
+            url=allowed_url(row['url'],'files.pythonhosted.org')
+            if Path(filename).name!=filename or unquote(urlsplit(url).path.rsplit('/',1)[-1])!=filename:
+                raise RuntimeError('Official wheel filename differs from metadata URL')
+            expected_size=row['size']
+            expected_hash=row['digests']['sha256']
+            if (type(expected_size) is not int or not 0<expected_size<50_000_000
+                    or not re.fullmatch('[0-9a-f]{64}',expected_hash)):
+                raise RuntimeError('Invalid official wheel size or SHA256')
+            download_folder=folder/('download-'+architecture)
+            download_folder.mkdir(exist_ok=False)
+            command=[sys.executable,'-m','pip','download','--disable-pip-version-check',
+                '--progress-bar','off','--use-deprecated=legacy-resolver','--no-deps',
+                '--only-binary=:all:','--platform',tag,'--python-version','3.14',
+                '--implementation','cp','--abi','cp314','--dest',str(download_folder),
+                'Pillow==13.0.0']
+            started=time.monotonic()
+            try:
+                result=subprocess.run(command,cwd=ROOT,env=pip_download_environment(),
+                    capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
+                combined=result.stdout+result.stderr
+            except subprocess.TimeoutExpired as exc:
+                def decoded(value):
+                    return value.decode('utf-8',errors='replace') if isinstance(value,bytes) else value or ''
+                diagnostic=summarize_pip_log(decoded(exc.stdout)+decoded(exc.stderr),124)
+                save(folder/(architecture+'-download-log.json'),diagnostic)
+                raise RuntimeError('Configured pip download exceeded3 minutes') from None
+            diagnostic=summarize_pip_log(combined,result.returncode)
+            diagnostic['seconds']=round(time.monotonic()-started,2)
+            log=folder/(architecture+'-download-log.json')
+            save(log,diagnostic)
+            if result.returncode:
+                raise RuntimeError('Configured pip download failed; see sanitized diagnostic markers')
+            downloaded=list(download_folder.iterdir())
+            if len(downloaded)!=1 or not downloaded[0].is_file() or downloaded[0].name.lower()!=expected_name:
+                raise RuntimeError('Configured pip did not produce exactly the pinned wheel')
+            downloaded=downloaded[0]
+            if downloaded.stat().st_size!=expected_size or sha(downloaded)!=expected_hash:
+                raise RuntimeError('Downloaded wheel differs from official SHA256/size')
+            target=folder/filename
+            if target.exists() or not downloaded.resolve().is_relative_to(BASE) or not target.resolve().is_relative_to(BASE):
+                raise RuntimeError('Wheel target is not a new path inside the retry workspace')
+            downloaded.rename(target)
+            report['wheels'][architecture]={'filename':filename,'bytes':expected_size,'sha256':expected_hash,
+                'official_metadata_sha256':report['metadata_sha256'],
+                'download_log_sha256':sha(log),'verified_against_official_metadata':True}
+            save(output,report)
+        report['status']='passed'
+        return report['wheels']
+    except BaseException as exc:
+        report.update(status='failed',error=f'{type(exc).__name__}: {exc}')
+        raise
+    finally:
+        report['completed_at']=stamp()
+        save(output,report)
+
+
+def load_pinned():
+    if sha(CANDIDATE) != CANDIDATE_SHA or sha(BASELINE) != BASELINE_SHA:
+        raise ValueError('Candidate or baseline differs from pin')
+    baseline = json.loads(BASELINE.read_bytes())
+    if (baseline['status'] != 'passed' or baseline['candidate_sha256'] != CANDIDATE_SHA
+            or baseline['encoder'] != ENCODER or len(baseline['rows']) != 166
+            or baseline['transformed_pngs'] != 117 or baseline['identity_fallback_pngs'] != 49):
+        raise ValueError('Unexpected baseline proof')
+    names = [row['path'] for row in baseline['rows']]
+    if len(set(names)) != 166 or names != sorted(names):
+        raise ValueError('Baseline inventory differs')
+    module = types.ModuleType('bounded_png_matrix_candidate')
+    module.__file__ = str(CANDIDATE)
+    exec(compile(CANDIDATE.read_bytes(), str(CANDIDATE), 'exec'), module.__dict__)
+    return baseline, module
+
+
+def source_path(relative):
+    if (type(relative) is not str or not relative.endswith('.png') or '\\' in relative
+            or ':' in relative or relative.startswith('/')
+            or any(part in {'', '.', '..'} for part in relative.split('/'))):
+        raise ValueError('Unsafe PNG path')
+    path = SOURCE / relative
+    if not path.resolve().is_relative_to(SOURCE.resolve()):
+        raise ValueError('PNG path escaped')
+    for part in (path, *path.parents):
+        if part == ROOT.parent:
+            break
+        if part.is_symlink() or getattr(part.lstat(), 'st_file_attributes', 0) & 0x400:
+            raise ValueError('Linked PNG source')
+    return path
+
+
+def verify(runtime_id, report_path, runner_sha, max_seconds):
+    enabled()
+    if report_path.exists() or sha(Path(__file__)) != runner_sha:
+        raise ValueError('Existing receipt or changed runner')
+    began = time.monotonic()
+    expected_minor = 12 if runtime_id.endswith('312') else 14
+    architecture = 'arm64' if '-arm64-' in runtime_id else 'x64'
+    expected_platform = 'win-arm64' if architecture == 'arm64' else 'win-amd64'
+    report = {'schema_version':1, 'status':'running', 'runtime_id':runtime_id,
+        'started_at':stamp(), 'encoding':ENCODING,
+        'proof_kind':'whole-original-png-byte-exact', 'feasibility_only':True,
+        'package_acceptance':False, 'helper_sha256':CANDIDATE_SHA,
+        'runner_sha256':runner_sha, 'baseline_receipt_sha256':BASELINE_SHA,
+        'rows':[], 'new_model_calls':0}
+    save(report_path, report)
+    def boundary():
+        enabled()
+        if time.monotonic() - began > max_seconds:
+            raise TimeoutError('Bounded matrix worker expired')
+        if sha(Path(__file__)) != runner_sha:
+            raise ValueError('Runner changed during proof')
+    try:
+        if sys.version_info[:2] != (3,expected_minor) or sysconfig.get_platform() != expected_platform:
+            raise RuntimeError('Python runtime differs from requested branch')
+        exe = Path(sys.executable).read_bytes()
+        offset = struct.unpack_from('<I',exe,60)[0]
+        machine = struct.unpack_from('<H',exe,offset+4)[0]
+        if machine != (0xaa64 if architecture == 'arm64' else 0x8664):
+            raise RuntimeError('Executable PE architecture differs')
+        baseline, helper = load_pinned()
+        identity = helper.encoder_identity()
+        if identity != ENCODER:
+            raise RuntimeError('Embedded candidate encoder identity differs')
+        report['encoder'] = identity
+        report['runtime'] = {'python':sys.version, 'python_version':platform.python_version(),
+            'sysconfig_platform':sysconfig.get_platform(), 'host_machine':platform.machine(),
+            'executable_pe_machine':hex(machine), 'executable_sha256':hashlib.sha256(exe).hexdigest(),
+            'base_executable_sha256':sha(Path(sys._base_executable))}
+        for index,row in enumerate(baseline['rows']):
+            if index % 20 == 0:
+                boundary()
+            raw = source_path(row['path']).read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            blob = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+            if (digest != row['original_sha256'] or len(raw) != row['original_bytes']
+                    or blob != row['source_git_blob']):
+                raise ValueError('Pinned original changed: '+row['path'])
+            payload,encoding = helper.encode_png(raw)
+            payload_sha = hashlib.sha256(payload).hexdigest()
+            if (encoding != row['encoding'] or len(payload) != row['payload_bytes']
+                    or payload_sha != row['payload_sha256']):
+                raise ValueError('Encoded payload differs from J881 baseline: '+row['path'])
+            restored = helper.restore_png(payload,encoding)
+            if restored != raw or hashlib.sha256(restored).hexdigest() != digest:
+                raise ValueError('Whole original reconstruction differs: '+row['path'])
+            report['rows'].append({'path':row['path'],'original_sha256':digest,
+                'original_bytes':len(raw),'encoding':encoding,'payload_bytes':len(payload),
+                'payload_sha256':payload_sha,'baseline_payload_sha256':row['payload_sha256'],
+                'payload_matches_baseline':True,'restored_sha256':digest,'whole_png_byte_exact':True})
+            if (index+1) % 20 == 0:
+                save(report_path,report)
+                print(json.dumps({'runtime_id':runtime_id,'verified_pngs':index+1}),flush=True)
+        for index,row in enumerate(report['rows']):
+            if index % 20 == 0:
+                boundary()
+            if sha(source_path(row['path'])) != row['original_sha256']:
+                raise ValueError('Original changed before final check')
+        if sha(CANDIDATE) != CANDIDATE_SHA or sha(BASELINE) != BASELINE_SHA:
+            raise ValueError('Pinned helper or baseline changed during proof')
+        encoded = [r for r in report['rows'] if r['encoding'] == ENCODING]
+        if len(report['rows']) != 166 or len(encoded) != 117:
+            raise ValueError('Complete expected encoded inventory was not recovered')
+        report.update(status='passed',files_checked=166,encoded_pngs=117,identity_fallback_pngs=49,
+            originals_unchanged=True, all_payloads_match_baseline=True,
+            verified_encoded_paths=sorted(r['path'] for r in encoded),
+            verified_original_sha256=sorted({r['original_sha256'] for r in encoded}))
+    except BaseException as exc:
+        report.update(status='failed',error=f'{type(exc).__name__}: {exc}')
+    finally:
+        report.update(completed_at=stamp(),seconds=round(time.monotonic()-began,2))
+        save(report_path,report)
+        print(json.dumps({k:report.get(k) for k in ('runtime_id','status','files_checked','error')}),flush=True)
+    return 0 if report['status']=='passed' else 1
+
+
+def branch(runtime_id,wheels,runner_sha,deadline):
+    folder = BASE/runtime_id
+    folder.mkdir(exist_ok=False)
+    architecture = 'arm64' if '-arm64-' in runtime_id else 'x64'
+    py314 = runtime_id.endswith('314')
+    if py314:
+        interpreter = Path(os.environ['LOCALAPPDATA'])/('Python/pythoncore-3.14-'+('arm64' if architecture=='arm64' else '64')+'/python.exe')
+        python = folder/'.venv/Scripts/python.exe'
+        wheel = BASE/'wheels'/wheels[architecture]['filename']
+        if sha(wheel) != wheels[architecture]['sha256']:
+            raise ValueError('Verified wheel changed')
+        commands = [('create-venv',[interpreter,'-m','venv',folder/'.venv']),
+            ('install-pillow',[python,'-m','pip','--isolated','install','--no-index','--no-deps',
+                '--disable-pip-version-check','--progress-bar','off',wheel])]
+    else:
+        python = HERE/'python312-default-index'/architecture/'.venv/Scripts/python.exe'
+        commands = []
+    commands.append(('verify',[python,'-B',Path(__file__),'--worker',runtime_id,
+        '--report',folder/'verification.json','--runner-sha',runner_sha,'--max-seconds','900']))
+    receipt = {'status':'running','runtime_id':runtime_id,'started_at':stamp(),'steps':[],
+        'venv_policy':'new isolated Python3.14 venv' if py314 else 'reuse clean J880 Python3.12 venv without installation',
+        'official_wheel':wheels[architecture] if py314 else None}
+    try:
+        for name,command in commands:
+            enabled()
+            remaining = int(deadline-time.monotonic())
+            if remaining < 10:
+                raise TimeoutError('Overall matrix bound exhausted')
+            start = time.monotonic()
+            result = subprocess.run([str(x) for x in command],cwd=ROOT,env=clean_environment(),
+                capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=min(remaining,950))
+            log = folder/(name+'.log')
+            log.write_text(clean_text(result.stdout+result.stderr),encoding='utf-8')
+            receipt['steps'].append({'name':name,'exit_code':result.returncode,
+                'seconds':round(time.monotonic()-start,2),'log_sha256':sha(log)})
+            save(folder/'receipt.json',receipt)
+            if result.returncode:
+                raise RuntimeError(name+' failed; see sanitized log')
+        proof = json.loads((folder/'verification.json').read_bytes())
+        if proof['status'] != 'passed':
+            raise RuntimeError('Worker did not pass')
+        receipt.update(status='passed',verification_receipt_sha256=sha(folder/'verification.json'))
+    except BaseException as exc:
+        receipt.update(status='failed',error=f'{type(exc).__name__}: {exc}')
+    finally:
+        receipt['completed_at']=stamp()
+        save(folder/'receipt.json',receipt)
+    return receipt
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--worker',choices=RUNTIMES)
+    parser.add_argument('--report',type=Path)
+    parser.add_argument('--runner-sha')
+    parser.add_argument('--max-seconds',type=int,default=900)
+    args=parser.parse_args()
+    if args.worker:
+        return verify(args.worker,args.report,args.runner_sha,args.max_seconds)
+    enabled()
+    if BASE.exists():
+        raise FileExistsError('Matrix destination exists; preserve prior attempt')
+    BASE.mkdir(exist_ok=False)
+    deadline=time.monotonic()+1190
+    runner_sha=sha(Path(__file__))
+    prior_paths=[HERE/'python312-default-index/receipt.json',
+        *[HERE/'python312-default-index'/a/'verification.json' for a in ('arm64','x64')]]
+    prior_hashes={str(p.relative_to(HERE)):sha(p) for p in prior_paths}
+    receipt={'status':'running','started_at':stamp(),'runner_sha256':runner_sha,
+        'helper_sha256':CANDIDATE_SHA,'baseline_receipt_sha256':BASELINE_SHA,
+        'supported_runtimes':list(RUNTIMES),'branches':{},'max_seconds':1190,
+        'previous_j880_receipts_sha256':prior_hashes,'feasibility_only':True,'package_acceptance':False}
+    save(BASE/'receipt.json',receipt)
+    try:
+        wheels=download_wheels()
+        receipt['wheel_download_receipt_sha256']=sha(BASE/'wheels/receipt.json')
+        (BASE/'candidate.py.txt').write_bytes(CANDIDATE.read_bytes())
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            futures={executor.submit(branch,r,wheels,runner_sha,deadline):r for r in RUNTIMES}
+            for future in as_completed(futures):
+                runtime_id=futures[future]
+                receipt['branches'][runtime_id]=future.result()
+                save(BASE/'receipt.json',receipt)
+        if any(v['status']!='passed' for v in receipt['branches'].values()) or set(receipt['branches'])!=set(RUNTIMES):
+            raise RuntimeError('At least one runtime did not pass')
+        matrix={'schema_version':1,'status':'passed','encoding':ENCODING,
+            'proof_kind':'whole-original-png-byte-exact','helper_sha256':CANDIDATE_SHA,
+            'supported_runtimes':list(RUNTIMES),'runtimes':{},'untested_platforms':['Linux','macOS'],
+            'feasibility_only':True,'package_acceptance':False,'baseline_receipt_sha256':BASELINE_SHA}
+        sets=[]
+        for runtime_id in RUNTIMES:
+            path=BASE/runtime_id/'verification.json'
+            result=json.loads(path.read_bytes())
+            hashes=set(result['verified_original_sha256'])
+            if result['status']!='passed' or result['helper_sha256']!=CANDIDATE_SHA or result['encoder']!=ENCODER:
+                raise ValueError('Terminal runtime proof identity differs')
+            sets.append(hashes)
+            matrix['runtimes'][runtime_id]={'status':'passed','receipt_sha256':sha(path),
+                'helper_sha256':CANDIDATE_SHA,'encoder':result['encoder'],'runtime':result['runtime'],
+                'verified_original_sha256':sorted(hashes),'verified_files':166,'encoded_pngs':117,
+                'verified_encoded_paths':result['verified_encoded_paths'],
+                'identity_fallback_pngs':49,'all_payloads_match_baseline':True}
+        common=set.intersection(*sets)
+        expected={r['original_sha256'] for r in json.loads(BASELINE.read_bytes())['rows'] if r['encoding']==ENCODING}
+        expected_paths={r['path'] for r in json.loads(BASELINE.read_bytes())['rows'] if r['encoding']==ENCODING}
+        common_paths=set.intersection(*[set(row['verified_encoded_paths']) for row in matrix['runtimes'].values()])
+        if common!=expected or len(common)!=115 or common_paths!=expected_paths or len(common_paths)!=117:
+            raise ValueError('Common set differs from117 encoded paths and115 unique original hashes')
+        if any(sha(HERE/name)!=digest for name,digest in prior_hashes.items()):
+            raise ValueError('Previous J880 receipt changed')
+        matrix['common_original_sha256']=sorted(common)
+        matrix['common_encoded_paths']=sorted(common_paths)
+        matrix['common_encoded_png_paths']=len(common_paths)
+        matrix['common_unique_original_hashes']=len(common)
+        matrix['duplicate_original_hashes_note']='The117 encoded PNG paths contain115 unique original SHA256 values. Identity fallback files are excluded.'
+        matrix['completed_at']=stamp()
+        save(BASE/'matrix.json',matrix)
+        receipt.update(status='passed',matrix_sha256=sha(BASE/'matrix.json'),
+            common_encoded_originals=len(common),common_encoded_png_paths=len(common_paths),prior_j880_receipts_unchanged=True)
+    except BaseException as exc:
+        receipt.update(status='failed',error=f'{type(exc).__name__}: {exc}')
+    finally:
+        receipt['completed_at']=stamp()
+        save(BASE/'receipt.json',receipt)
+        print(json.dumps({k:receipt.get(k) for k in ('status','common_encoded_originals','error')}),flush=True)
+    return 0 if receipt['status']=='passed' else 1
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-11T19:25:17+00:00",
+  "source": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/fine-tuning-deploy#cross-tenant-deployment",
+  "status_code": 200,
+  "response_sha256": "7f99429d38e6bacc95be7323531fbed931983f08878bce3768e7572d7a9c65a1",
+  "scope": "Azure OpenAI classic documentation; MAI applicability UNVERIFIED",
+  "documented_route": {
+    "operation": "Destination ARM deployment PUT with sourceAccount reference; no separate model copy operation in this example",
+    "authorization": "Destination tenant bearer token plus source tenant bearer token in x-ms-authorization-auxiliary",
+    "access_requirement": "The token-generating identity has Cognitive Services OpenAI Contributor on source and destination Azure OpenAI resources",
+    "request_model_fields": [
+      "format",
+      "name",
+      "version",
+      "sourceAccount"
+    ],
+    "example_format": "OpenAI",
+    "example_version": "1",
+    "example_sku": "standard",
+    "example_api_version": "2024-10-01",
+    "cross_region_requirement": "Destination region supports fine-tuning; cross-subscription identity has access to both subscriptions"
+  },
+  "mai_disposition": "The examples do not establish support for Microsoft-format MAI fine-tuned models or the mapped secondary account. The candidate route is documented, but MAI admission must be tested separately if primary tuned serving fails.",
+  "azure_mutations": 0,
+  "copy_attempted": false,
+  "deployment_attempted": false,
+  "sources": [
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/fine-tuning-deploy#cross-tenant-deployment",
+    "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/fine-tuning-deploy#cross-region-deployment"
+  ]
+}

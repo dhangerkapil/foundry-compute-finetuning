@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-11T15:25:45+00:00",
+  "schema_version": 1,
+  "model": "gpt-oss-120b",
+  "route": "project",
+  "suffix": "fsi-lab02-rft-oss120b-user-v2",
+  "endpoint_sha256": "8f2e2c95f6a66aff810356452a1cbf749668f4c6e9a423bee4767446954380d4",
+  "prepared_manifest_sha256": "14d0e01434ed8ec45ff061767aea035adafe0fa4783f9894b113cc20f1f01aae",
+  "training_sha256": "d720abcb91b84f1b7611d771f76c51505a639d02d67804a6970a06f7a37c79f9",
+  "validation_sha256": "1c7bdb023076e1e1136855db654e050e5141b55bf2e4dda442dd869db75dab94",
+  "grader_sha256": "796c42699d03f690352dcde6bf8c0f239194ceb1d594e9170610e733cd470d81",
+  "hyperparameters": {
+    "n_epochs": 1,
+    "batch_size": 4,
+    "eval_samples": 1,
+    "compute_multiplier": 1
+  },
+  "budget_sha256": "ebbd1ab15029304511f40d015a66ca3abf9654ade6b90f77e2519ab1ef72e86a",
+  "spend_entry": "t11-preview-rft-single-user-reservation-20261211",
+  "training_rows": 1000,
+  "validation_rows": 100,
+  "training_file": "file-868a6c0690164643a199c4df4926e739",
+  "validation_file": "file-c0024ad664ab42d68effb80f4dcfac8c",
+  "training_type": "GlobalStandard",
+  "grader": {
+    "name": "fsi_exact_code",
+    "type": "python",
+    "source": "import json\n\n\ndef _unique_object(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON key\")\n        result[key] = value\n    return result\n\n\ndef _reject_constant(value):\n    raise ValueError(\"Non-finite JSON value\")\n\n\ndef grade(sample, item):\n    try:\n        expected = item[\"reference_code\"]\n        if not isinstance(expected, str) or not expected:\n            return 0.0\n        text = sample.get(\"output_text\")\n        if not isinstance(text, str) or not 0 < len(text) <= 4096:\n            return 0.0\n        output = json.loads(text, object_pairs_hook=_unique_object,\n                            parse_constant=_reject_constant)\n        if not isinstance(output, dict) or set(output) != {\"code\"}:\n            return 0.0\n        return float(isinstance(output[\"code\"], str) and output[\"code\"] == expected)\n    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):\n        return 0.0\n"
+  },
+  "cancel_after_minutes": 55,
+  "cancellation_buffer_minutes": 5,
+  "estimate_usd": 80,
+  "watchdog": {
+    "generation": "c7d6e9c8edd84846a244843daa3fae31",
+    "state": "watching",
+    "heartbeat": 1797002742.3698146,
+    "deadline": 1797006036.8944888
+  }
+}

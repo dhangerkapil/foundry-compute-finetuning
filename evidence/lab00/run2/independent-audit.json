@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "audited_at": "2026-12-11T18:40:40.357922+00:00",
+  "method": "Independent stdlib-only reconstruction; no scoring-runner or summary-helper imports",
+  "policy_sha256": "961d82832d6a2279082fea8fae5fc86e07fd4b0c0230e84de948adfcc449a23b",
+  "prompt_sha256": "00aeb7e514deaf9aea4d6200a79fbc72f05a4af8709a3cc836607b85b89b13b6",
+  "test_set_sha256": "d96cf5920ec4d873d8f1652f41738756dfd996a49c5b5da7c151c6bfa6fa9049",
+  "transport_policy_sha256": "006c9351150674457fff5340d7c9b18e0fe4884f32b30023c321a7d3d9573ca1",
+  "results": {
+    "base": {
+      "items": 300,
+      "correct": 249,
+      "invalid": 0,
+      "first_attempt_correct": 248,
+      "first_attempt_invalid": 1,
+      "attempt_histogram": {
+        "1": 299,
+        "2": 1
+      },
+      "model_attempts": 301,
+      "completed_responses": 301,
+      "transport_states": {
+        "complete": 301
+      },
+      "rejected_429_requests": 0,
+      "unknown_usage_rows": 0,
+      "unknown_usage_model_attempts": 0,
+      "returned_usage_totals": {
+        "prompt_tokens": 155397,
+        "completion_tokens": 46067,
+        "total_tokens": 201464
+      },
+      "finish_reasons": {
+        "stop": 301
+      },
+      "valid_wrong_labels_accepted_after_retry": 0
+    },
+    "tuned": {
+      "items": 300,
+      "correct": 251,
+      "invalid": 0,
+      "first_attempt_correct": 204,
+      "first_attempt_invalid": 52,
+      "attempt_histogram": {
+        "1": 248,
+        "2": 37,
+        "3": 11,
+        "4": 3,
+        "5": 1
+      },
+      "model_attempts": 372,
+      "completed_responses": 372,
+      "transport_states": {
+        "complete": 372
+      },
+      "rejected_429_requests": 0,
+      "unknown_usage_rows": 0,
+      "unknown_usage_model_attempts": 0,
+      "returned_usage_totals": {
+        "prompt_tokens": 191890,
+        "completion_tokens": 60833,
+        "total_tokens": 252723
+      },
+      "finish_reasons": {
+        "stop": 368,
+        "length": 4
+      },
+      "valid_wrong_labels_accepted_after_retry": 5
+    }
+  },
+  "material_findings": [],
+  "scope": "Final audited capture-to-score pairing, first-valid stopping, exact requests, usage and latency. Does not establish weight identity or independent holdout performance after diagnosis.",
+  "source_sha256": {
+    "labs/lab00/audit_run2.py": "a2f924c24e2a9838c7e9fa2680e5e61e74511394a5ea946b1beaf8931a199c91",
+    "labs/lab00/evaluate_run2.py": "9a3f6350844f97d2a23377ee94ed296db3e1f58c80e43c2611e9df41a6bd2a7b",
+    "evidence/lab00/run2/policy.json": "7ef7a955664fa1745a2caf51d9e759b56d8d7b0a3740502aed08edf4b9b5d275",
+    "data/lab00/prompt.txt": "3dda1ad7f80f7ff67efb10a9d55794a7be3c2934a2b6da7ab1b687b8db5ce872",
+    "data/lab00/test.jsonl": "b773d6e31c06adf89105fb72012af8e9229c7c0adc71124730192100e67a0503",
+    "data/lab00/labels.json": "137e1cf01fee078b8a7f7bcc0ec13610e252540ce9f78c729c03e66f53c1e250",
+    "evidence/lab00/run2/base.json": "91778a860a47bf538d33cb4b1e1e30bd9c8f1f3ac30a6665e0d3dee91784a2c5",
+    "evidence/lab00/run2/base-responses.json": "7e80b787d84096c85a15e430498d517686ebac62ef02fc71ae2f51d7de5accca",
+    "evidence/lab00/run2/tuned.json": "e125f6a3180726c6fb90454b370b40b174dfb5251188af15dd1ecfdc79cc2fcd",
+    "evidence/lab00/run2/tuned-responses.json": "1cd40b7c2cd119b69ca9f942d0683fcc21d3780831ed5897aeae7240e2e93a67"
+  }
+}

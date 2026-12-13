@@ -1,0 +1,46 @@
+You read a cardholder or customer message about a payment: an email, a letter, a call note or a chat, sometimes with the transaction line. Assign the dispute category that matches the customer's main complaint, meaning what they are asking the bank to fix now. Background events, issues the customer says were already resolved, things they explicitly say are not the problem (for example "I am not saying this is fraud") and text quoted from older or closed complaints do not decide the code. The transaction line only identifies the payment; the narrative decides the category. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+DSP-AC-01: Incorrect transaction amount
+DSP-AC-02: ATM cash not dispensed
+DSP-AC-03: ATM partial dispense
+DSP-AC-04: ATM deposit credited wrongly
+DSP-AC-05: Interest or finance charge miscalculated
+DSP-AC-06: Fee or bookkeeping error
+DSP-AC-07: Currency conversion dispute
+DSP-AP-01: Duplicate charge
+DSP-AP-02: Paid by other means
+DSP-AP-03: Transfer not made as instructed by the bank
+DSP-AP-04: Payment sent to the wrong recipient by the customer
+DSP-AP-05: Debit after stop-payment order
+DSP-FR-01: Card-not-present fraud
+DSP-FR-02: Lost or stolen card used
+DSP-FR-03: Counterfeit or skimmed card
+DSP-FR-04: Account takeover
+DSP-FR-05: Family member or household use without permission
+DSP-FR-06: Unauthorized electronic debit from account
+DSP-FR-07: Authorized payment scam
+DSP-GS-01: Merchandise not received
+DSP-GS-02: Services not provided
+DSP-GS-03: Not as described
+DSP-GS-04: Counterfeit goods
+DSP-GS-05: Damaged or defective on arrival
+DSP-GS-06: Cancelled recurring payment still billed
+DSP-GS-07: Free trial converted to paid
+DSP-GS-08: Quality dispute after acceptance
+DSP-RC-01: Refund issued but not posted
+DSP-RC-02: Returned goods, no credit
+DSP-RC-03: Payment not credited
+DSP-RC-04: Payment posted late
+DSP-ST-01: Transfer missing from statement
+DSP-ST-02: Transaction not properly identified
+DSP-ST-03: Documentation or clarification request
+DSP-ST-04: Periodic statement not received
+DSP-ST-05: Statement copy for records
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

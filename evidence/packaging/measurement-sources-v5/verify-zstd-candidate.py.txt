@@ -1,0 +1,42 @@
+"""Verify the completed candidate with an explicit bounded decoder window."""
+from compression import zstd
+from datetime import UTC, datetime
+import hashlib
+import json
+import lzma
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts import customer_copy as copy
+copy.check_stop_switch(ROOT)
+folder = ROOT / "outputs/t74-validation/zstd-v5-measurement-v2"
+source = ROOT / "outputs/t74-customer-prototype-v5/customer-data.tar.xz"
+candidate = folder / "original-tar.zst"
+previous = json.loads((folder / "receipt.json").read_text())
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+assert sha(source) == previous["source_archive_sha256"]
+with lzma.open(source, "rb") as stream:
+    original_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+with zstd.ZstdFile(candidate, "rb", options={zstd.DecompressionParameter.window_log_max: 30}) as stream:
+    reconstructed_digest = hashlib.file_digest(stream, "sha256").hexdigest()
+assert original_digest == reconstructed_digest
+assert sha(source) == previous["source_archive_sha256"]
+result = {"status": "passed", "measurement_only": True, "accepted_delivery": False,
+    "scope": "Independent verification of the completed Zstandard candidate after its original decode hit the default window limit; original failed receipt retained.",
+    "verified_at": datetime.now(UTC).isoformat(), "decoder_window_log_max": 30,
+    "tar_bytes": previous["input_bytes"], "tar_sha256": original_digest,
+    "roundtrip_byte_exact": True, "source_unchanged": True,
+    "source_archive_sha256": previous["source_archive_sha256"],
+    "candidate_sha256": sha(candidate), "candidate_bytes": candidate.stat().st_size,
+    "original_archive_bytes": source.stat().st_size,
+    "archive_saving_bytes": source.stat().st_size - candidate.stat().st_size,
+    "original_failed_receipt_sha256": sha(folder / "receipt.json"),
+    "script_sha256": sha(Path(__file__))}
+raw = (json.dumps(result, indent=2) + "\n").encode()
+with (folder / "bounded-decoder-verification.json").open("xb") as stream:
+    stream.write(raw)
+print(json.dumps(result), flush=True)

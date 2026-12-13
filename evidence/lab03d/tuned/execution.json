@@ -1,0 +1,51 @@
+{
+  "task": "T73",
+  "lab": "3d",
+  "started_at": "2026-12-11T20:51:34.768558+00:00",
+  "completed_at": "2026-12-11T20:58:35.626524+00:00",
+  "args": [
+    "score",
+    "--lab",
+    "3d",
+    "--run",
+    "tuned",
+    "--extract-deployment",
+    "fsi-lab01-b-extract-6a01",
+    "--code-deployment",
+    "fsi-lab02-b-code-6a01",
+    "--extract-price",
+    "tuned",
+    "--code-price",
+    "tuned",
+    "--status",
+    "measured",
+    "--concurrency",
+    "2",
+    "--appetite-deployment",
+    "fsi-lab00-oss120b-b77a",
+    "--appetite-price",
+    "oss120b",
+    "--appetite-source-run",
+    "base"
+  ],
+  "logical_call_receipts": 320,
+  "error_receipts": 0,
+  "known_usage_receipts": 320,
+  "missing_usage_receipts": 0,
+  "prompt_tokens": 310144,
+  "completion_tokens": 108687,
+  "known_usage_estimate_usd": 0.05431618,
+  "usage_complete": true,
+  "accounting_note": "SDK transport retries do not expose separate usage; known usage is an estimate, not an invoice. Missing usage is not zero. No new hosting resource, training or appetite inference.",
+  "hosting_scenario": {
+    "method": "Both existing tuned deployments at their recorded hourly rates for this run's elapsed wall time",
+    "elapsed_seconds": 420.8261644000013,
+    "combined_hourly_usd": 0.6,
+    "status": "busy-window serving scenario; excludes idle retention; already owned/accounted by T35, not incremental T73 spend"
+  },
+  "cases_sha256": "41aaf683085148ac5e77e3805af753c75384b6da016f7459ab34d2e02d0ec580",
+  "cache_sha256": {
+    "outputs/lab03d/tuned/fnol-peril/calls.jsonl": "a2731b5e22955b7b559ad28cf50d692025cab2e115d69a81681ec90c32176b3f",
+    "outputs/lab03d/tuned/submission-lob/calls.jsonl": "e624b499c1227de2009def1533ca01b4306088d4d141c5264f617d628ed36d56"
+  }
+}

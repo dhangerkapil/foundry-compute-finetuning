@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-11T17:31:20Z",
+  "monitor_id": "M1",
+  "name": "t11-pilot-guard-liveness",
+  "registered_with": "BuildCoordinator monitor add",
+  "every_minutes": 5,
+  "always": true,
+  "command": ".venv\\Scripts\\python.exe -m labs.lab02.run_pilot check-guard --key oss120b-pilot-v3",
+  "heartbeat_stale_seconds": 60,
+  "registration_result": "Monitor runs every 5 min while this repo is enabled",
+  "one_minute_attempt": "Rejected: monitors run at most every 5 minutes",
+  "first_watcher_execution": {
+    "finished_at": "2026-12-11T17:31:47Z",
+    "duration_seconds": 24,
+    "status": "terminal",
+    "healthy": true,
+    "mutations": 0
+  },
+  "manual_check": {
+    "status": "terminal",
+    "job_id": "ftjob-9b660d08df914e2493dfcf646fbbfdac",
+    "healthy": true,
+    "mutations": 0
+  },
+  "limitation": "Detection can take up to five minutes. A read-only terminal check proves no live guard or owner-exit survival. No new paid work is started by this monitor.",
+  "undo": "Remove M1 through BuildCoordinator monitor removal when this task's follow-up verification ends."
+}

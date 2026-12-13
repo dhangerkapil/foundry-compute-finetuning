@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "identity": {
+      "name": "fsi-lab01-base-mc6c",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "created_at": "2026-12-11T10:23:10.045092+00:00",
+      "create_requested_at": "2026-12-11T10:23:14.408776+00:00",
+      "accepted_at": "2026-12-11T10:23:24.899215+00:00",
+      "request": {
+        "properties": {
+          "acceleratorType": "A100_80GB",
+          "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "versionUpgradeOption": "NoAutoUpgrade"
+        },
+        "sku": {
+          "capacity": 1,
+          "name": "GlobalManagedCompute"
+        }
+      }
+    },
+    "delete_by": "2026-12-11T12:23:10.045092+00:00",
+    "owner_task": "T6",
+    "workflow_task": "T8",
+    "baseline_receipt": "outputs/lab01/managed-base-v3.json",
+    "public_receipt": "evidence/lab01/managed-base-v3-deployment.json",
+    "workflow_run": "base-mc6c"
+  },
+  "gate": {
+    "at": "2026-12-11T11:02:26+00:00",
+    "identity": {
+      "name": "fsi-lab01-base-mc6c",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "created_at": "2026-12-11T10:23:10.045092+00:00",
+      "create_requested_at": "2026-12-11T10:23:14.408776+00:00",
+      "accepted_at": "2026-12-11T10:23:24.899215+00:00",
+      "request": {
+        "properties": {
+          "acceleratorType": "A100_80GB",
+          "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "versionUpgradeOption": "NoAutoUpgrade"
+        },
+        "sku": {
+          "capacity": 1,
+          "name": "GlobalManagedCompute"
+        }
+      }
+    },
+    "delete_by": "2026-12-11T12:23:10.045092+00:00",
+    "patterns": {
+      "a-extract": {
+        "rows": 420,
+        "data_sha256": "0306265d0a4ddfc0064f43dd0a9e863a821ac264c25d58d966195368b875aaa9",
+        "contract_sha256": "d5cdcff16fdc21abd34fe9a984104e46a82328967a57639b17283535c4fb26fc"
+      },
+      "a-code": {
+        "rows": 1220,
+        "data_sha256": "dd67ac9ef44aaebf7c2e4c829d0a44b67b183170358d8b815317a1232806ccf8",
+        "contract_sha256": "5fa0e8e735e43aa8a2b5f7a328ca34ea1d1f950be62be06a61de68b00fa99e6c"
+      },
+      "b-extract": {
+        "rows": 420,
+        "data_sha256": "23372a008a2917aa3ec2e3332bffa7498bbb16869ac5cf210205718ed1fd47bb",
+        "contract_sha256": "e4c89ddd116d3fbe20012f9cbc74b75a020270b71c6b06514780ffb4a8596283"
+      },
+      "b-code": {
+        "rows": 1320,
+        "data_sha256": "33432593181c4b5ed7cfd4658c0a7db8d30a9f395392e21d699e7816ae5e2e15",
+        "contract_sha256": "a03005dc49d9dfc1c1ce4a85ea03540a83517ad8afa710ec57f9a7fd86ca06d9"
+      }
+    },
+    "workflows": {
+      "3a": {
+        "successful_unique_calls": 218,
+        "call_errors": 0,
+        "requests_sha256": "0a5090b3919d7eb638aa8521bd97f6b3e00e8bae180fe109c777c7cf0ec07cf0",
+        "cases_sha256": "60f787341e311541ab579d46cf8c54aa09d8880d4a186fd0ad0567d6cd2cbc4c",
+        "first_call_started_at": "2026-12-11T10:59:21.947186+00:00",
+        "last_call_started_at": "2026-12-11T11:01:24.586431+00:00",
+        "timestamp_basis": "Cache ts records request start, not response completion; exact completion timestamps were not captured",
+        "summary": "evidence/lab03a/base-mc6c/summary.json"
+      },
+      "3b": {
+        "successful_unique_calls": 212,
+        "call_errors": 0,
+        "requests_sha256": "02359265dce408df33c38bb6394912c4069dda49704eb8052b0ec0cf4ca88cfc",
+        "cases_sha256": "63450cee79c0af143a247bb2c23e2a4d08c3876c87fdad6decc24af886610f2f",
+        "first_call_started_at": "2026-12-11T10:59:22.117315+00:00",
+        "last_call_started_at": "2026-12-11T11:01:57.712915+00:00",
+        "timestamp_basis": "Cache ts records request start, not response completion; exact completion timestamps were not captured",
+        "summary": "evidence/lab03b/base-mc6c/summary.json"
+      }
+    },
+    "workflow_run": "base-mc6c"
+  },
+  "notices": {
+    "T6": "recorded",
+    "T8": "recorded"
+  },
+  "cleanup": {
+    "status": "deleted",
+    "deleted_at": "2026-12-11T11:08:42.646721+00:00",
+    "confirmed_at": "2026-12-11T11:08:42+00:00"
+  },
+  "admitted": {
+    "a-extract": "ftjob-4d63dc794f604600bcf5871f126ac20a",
+    "a-code": "ftjob-19daead453bb447cb7eb132a94034f49",
+    "b-extract": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+    "b-code": "ftjob-dd72bef27ddf4418b98e129bc281833a"
+  },
+  "phase": "rendered_review_required",
+  "events": [
+    {
+      "event": "gate_validated",
+      "at": "2026-12-11T11:02:26+00:00"
+    },
+    {
+      "event": "gate_notices_recorded",
+      "at": "2026-12-11T11:02:26+00:00"
+    },
+    {
+      "event": "cleanup_confirmed",
+      "at": "2026-12-11T11:08:42+00:00"
+    },
+    {
+      "event": "training_admitted:a-extract",
+      "at": "2026-12-11T11:09:06+00:00"
+    },
+    {
+      "event": "training_admitted:a-code",
+      "at": "2026-12-11T11:09:29+00:00"
+    },
+    {
+      "event": "training_admitted:b-extract",
+      "at": "2026-12-11T11:09:47+00:00"
+    },
+    {
+      "event": "training_admitted:b-code",
+      "at": "2026-12-11T11:10:07+00:00"
+    }
+  ]
+}

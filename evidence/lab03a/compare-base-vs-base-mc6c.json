@@ -1,0 +1,150 @@
+{
+  "test": {
+    "split": "test",
+    "n": 102,
+    "extract_all_fields_exact": {
+      "difference": -0.039215686274509776,
+      "ci_low": -0.12745098039215685,
+      "ci_high": 0.04901960784313725,
+      "delta": -0.039215686274509776,
+      "low": -0.12745098039215685,
+      "high": 0.04901960784313725,
+      "n": 102,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    },
+    "extract_critical_fields_exact": {
+      "difference": -0.07843137254901966,
+      "ci_low": -0.1470588235294118,
+      "ci_high": -0.009803921568627416,
+      "delta": -0.07843137254901966,
+      "low": -0.1470588235294118,
+      "high": -0.009803921568627416,
+      "n": 102,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": true,
+      "higher_is_better": true,
+      "conclusion": "regression"
+    },
+    "code_correct": {
+      "difference": 0.0,
+      "ci_low": -0.07843137254901955,
+      "ci_high": 0.06862745098039214,
+      "delta": 0.0,
+      "low": -0.07843137254901955,
+      "high": 0.06862745098039214,
+      "n": 102,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    },
+    "ticket_correct": {
+      "difference": -0.019607843137254832,
+      "ci_low": -0.10784313725490191,
+      "ci_high": 0.05882352941176472,
+      "delta": -0.019607843137254832,
+      "low": -0.10784313725490191,
+      "high": 0.05882352941176472,
+      "n": 102,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    }
+  },
+  "realistic": {
+    "split": "realistic",
+    "n": 7,
+    "extract_all_fields_exact": {
+      "difference": 0.14285714285714285,
+      "ci_low": -0.2857142857142857,
+      "ci_high": 0.5714285714285714,
+      "delta": 0.14285714285714285,
+      "low": -0.2857142857142857,
+      "high": 0.5714285714285714,
+      "n": 7,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    },
+    "extract_critical_fields_exact": {
+      "difference": 0.1428571428571429,
+      "ci_low": 0.0,
+      "ci_high": 0.4285714285714286,
+      "delta": 0.1428571428571429,
+      "low": 0.0,
+      "high": 0.4285714285714286,
+      "n": 7,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    },
+    "code_correct": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 7,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    },
+    "ticket_correct": {
+      "difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "delta": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 7,
+      "confidence": 0.95,
+      "n_resamples": 2000,
+      "seed": 42,
+      "method": "paired percentile bootstrap",
+      "significant": false,
+      "higher_is_better": true,
+      "conclusion": "no significant difference"
+    }
+  },
+  "runs": {
+    "before": {
+      "run": "base",
+      "extract_deployment": "fsi-lab01-base-mc6b",
+      "code_deployment": "fsi-lab01-base-mc6b"
+    },
+    "after": {
+      "run": "base-mc6c",
+      "extract_deployment": "fsi-lab01-base-mc6c",
+      "code_deployment": "fsi-lab01-base-mc6c"
+    }
+  }
+}

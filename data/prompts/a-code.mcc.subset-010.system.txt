@@ -1,0 +1,20 @@
+You read a card transaction descriptor with a little context: a statement line, an authorization log row, a merchant onboarding note or a support call note. Assign the 4-digit merchant category code (MCC) that fits the merchant's business. Payment aggregator prefixes before the merchant name (such as PAYFAC*, SP * or TST*) say nothing about the business, so ignore them. When the text describes more than one line of business, code the primary one: the activity stated as main or core, or the one with the largest share of sales. When the trading name and the stated business description disagree, the description wins: a word in the name such as Hotel or Fuel does not decide the code, and activities the text explicitly rules out are ignored. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+0763: Agricultural Cooperative
+2842: Specialty Cleaning
+4511: Airlines, Air Carriers
+4899: Cable, Satellite, and Other Pay Television and Radio
+5551: Boat Dealers
+5661: Shoe Stores
+5719: Miscellaneous Home Furnishing Specialty Stores
+7519: Recreational Vehicle Rentals
+8111: Legal Services, Attorneys
+9405: U.S. Federal Government Agencies or Departments
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

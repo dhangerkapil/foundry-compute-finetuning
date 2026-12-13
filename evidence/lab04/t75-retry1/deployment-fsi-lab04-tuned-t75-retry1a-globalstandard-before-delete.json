@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-12T00:09:17+00:00",
+  "method": "GET",
+  "path": "/deployments/fsi-lab04-tuned-t75-retry1a-globalstandard",
+  "status_code": 200,
+  "request": null,
+  "response": {
+    "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab04-tuned-t75-retry1a-globalstandard",
+    "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+    "name": "fsi-lab04-tuned-t75-retry1a-globalstandard",
+    "sku": {
+      "name": "GlobalStandard",
+      "capacity": 10
+    },
+    "properties": {
+      "model": {
+        "format": "Microsoft",
+        "name": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1"
+      },
+      "versionUpgradeOption": "NoAutoUpgrade",
+      "currentCapacity": 10,
+      "capabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true"
+      },
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "provisioningState": "Succeeded",
+      "rateLimits": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 10
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 10000
+        }
+      ],
+      "headerOverrides": {
+        "azureml-maas-model": "azureml://registries/rgstr-usc-devault-dv3/models/rp-c8c76b0eab19070c12bbc5406eaa3985/versions/1",
+        "x-ms-model-mesh-model-name": "MAI-Code-1.1-Flash"
+      }
+    },
+    "systemData": {
+      "createdBy": "[REDACTED EMAIL]",
+      "createdByType": "User",
+      "createdAt": "2026-12-12T00:03:39.9832322Z",
+      "lastModifiedBy": "[REDACTED EMAIL]",
+      "lastModifiedByType": "User",
+      "lastModifiedAt": "2026-12-12T00:03:39.9832322Z"
+    },
+    "etag": "\"3158ac04-5686-4ffe-9da4-5a0ef2f967ab\"",
+    "tags": {
+      "workshop": "fsi-ft",
+      "owner_task": "T75"
+    }
+  }
+}

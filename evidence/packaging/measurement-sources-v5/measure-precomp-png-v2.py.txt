@@ -1,0 +1,100 @@
+"""Bounded experimental PNG precompression; never a customer delivery."""
+from datetime import UTC, datetime
+import hashlib
+import io
+import json
+import lzma
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts import customer_copy as copy
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+def main():
+    copy.check_stop_switch(ROOT)
+    source = ROOT / "outputs/t74-customer-prototype-v5"
+    manifest = json.loads((source / copy.REPORT).read_bytes())
+    original = ROOT / "outputs/t74-validation/ppmd-v5-measurement/original.tar"
+    assert sha(original) == "c6f59abeb7aab7a744f37fcd1035bd3511b8830f35d97f94c9a7614ea2fa6414"
+    tool = ROOT / "outputs/t74/tools/precomp-0.4.7/precomp.exe"
+    assert sha(tool) == "aabca1ee4eebc1e6ddcee5cb0b654c1c82c26daa1dbcb63f6e5279852826515d"
+    folder = ROOT / "outputs/t74-validation/precomp-png-v5-v2"
+    folder.mkdir(parents=True, exist_ok=False)
+    report = {"status": "running", "measurement_only": True, "accepted_delivery": False,
+        "started_at": datetime.now(UTC).isoformat(), "source_revision": manifest["source_revision"],
+        "source_manifest_sha256": sha(source / copy.REPORT), "source_archive_sha256": sha(source / copy.ARCHIVE),
+        "script_sha256": sha(Path(__file__)), "tool_sha256": sha(tool),
+        "tool": "Precomp0.4.7 Windows x64 under emulation, experimental use only",
+        "distribution_limitation": "Released binary announces alpha/noncommercial terms; do not distribute it. Current source README is Apache2, but a release dependency requires a separate pinned-source/licensing/portability review.",
+        "scope": "Archived PNG identity members only; readable files and original PNGs are unchanged. Exact original TAR reconstruction is required."}
+    def save():
+        (folder / "receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    save()
+    started = time.monotonic()
+    try:
+        wanted = {v["archive_path"]: v for n,v in manifest["files"].items()
+            if n.endswith(".png") and v["storage"] == "archive"}
+        inventory = {}
+        png_tar = folder / "pngs.tar"
+        with tarfile.open(original, "r:") as incoming, tarfile.open(png_tar, "w", format=tarfile.PAX_FORMAT) as outgoing:
+            for member in incoming:
+                if member.name not in wanted:
+                    continue
+                assert member.isfile() and wanted[member.name]["archive_encoding"] == "identity"
+                raw = incoming.extractfile(member).read()
+                assert hashlib.sha256(raw).hexdigest() == wanted[member.name]["sha256"]
+                outgoing.addfile(member, io.BytesIO(raw))
+                inventory[member.name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        assert set(inventory) == set(wanted)
+        report.update(png_files=len(inventory), original_png_bytes=sum(v["bytes"] for v in inventory.values()),
+            original_png_tar_bytes=png_tar.stat().st_size, original_png_tar_sha256=sha(png_tar))
+        (folder / "inventory.json").write_text(json.dumps(inventory,indent=2) + "\n",encoding="utf-8")
+        save()
+        def run(name, args, timeout):
+            copy.check_stop_switch(ROOT)
+            print(json.dumps({"phase": name}), flush=True)
+            with (folder / (name + ".log")).open("wb") as log:
+                result = subprocess.run([str(tool), *args], cwd=folder, stdin=subprocess.DEVNULL,
+                    stdout=log, stderr=subprocess.STDOUT, timeout=timeout)
+            report[name + "_exit_code"] = result.returncode
+            save()
+            assert result.returncode == 0, name
+        run("precompress", ["-cn", "-t+n", "-d0", "-pfverify+", "-opngs.pcf", "pngs.tar"], 480)
+        run("restore", ["-r", "-opngs-restored.tar", "pngs.pcf"], 240)
+        assert sha(folder / "pngs-restored.tar") == report["original_png_tar_sha256"]
+        report["roundtrip_byte_exact"] = True
+        save()
+        for name in ("pngs.tar", "pngs.pcf"):
+            copy.check_stop_switch(ROOT)
+            print(json.dumps({"phase": "xz", "input": name}), flush=True)
+            target = folder / (name + ".xz")
+            with (folder / name).open("rb") as incoming, lzma.open(target, "wb", preset=9) as outgoing:
+                while block := incoming.read(4 * 1024 * 1024):
+                    outgoing.write(block)
+            with lzma.open(target, "rb") as check:
+                assert hashlib.file_digest(check,"sha256").hexdigest() == sha(folder / name)
+            report[name + "_xz_bytes"] = target.stat().st_size
+            report[name + "_xz_sha256"] = sha(target)
+            save()
+        assert sha(source / copy.ARCHIVE) == report["source_archive_sha256"]
+        assert sha(source / copy.REPORT) == report["source_manifest_sha256"]
+        report.update(status="passed", source_unchanged=True,
+            isolated_png_saving_bytes=report["pngs.tar_xz_bytes"]-report["pngs.pcf_xz_bytes"],
+            limitation="Isolated PNG comparison only. Whole-package compression, customer bootstrap, licensing, portability and full clean-copy validation remain untested.")
+    except BaseException as exc:
+        report.update(status="failed", error=f"{type(exc).__name__}: {exc}".replace(str(ROOT),"<repo>"))
+    report.update(completed_at=datetime.now(UTC).isoformat(), seconds=round(time.monotonic()-started,2))
+    save()
+    print(json.dumps(report), flush=True)
+    return 0 if report["status"] == "passed" else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

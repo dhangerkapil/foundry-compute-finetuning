@@ -1,0 +1,65 @@
+{
+  "currency": "USD",
+  "notes": "Dated retail planning estimates, not an invoice. See research.md for exact meter names, effective dates and caveats. Usage must be measured; missing usage cannot be priced as zero.",
+  "prices": {
+    "base": {
+      "input_per_million": 0.07,
+      "output_per_million": 0.30,
+      "hosting_per_hour": 0.30,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "planning estimate only: conservative tuned20b rates pending a supported untuned20b route",
+      "notes": "Untuned20b GlobalStandard is not supported by the primary base-model catalog; this is not a verified base-serving price. Do not apply to Managed Compute."
+    },
+    "tuned": {
+      "input_per_million": 0.07,
+      "output_per_million": 0.30,
+      "hosting_per_hour": 0.30,
+      "training_per_million": 3.60,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "retail estimate; service tier labels require billing reconciliation",
+      "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher."
+    },
+    "oss120b": {
+      "input_per_million": 0.15,
+      "output_per_million": 0.60,
+      "hosting_per_hour": 0.0,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "GlobalStandard base-model retail estimate",
+      "notes": "Token-metered base deployment; no tuned-model hosting meter. EastUS2 gpt-oss-120B Inp glbl and Outp glbl meters."
+    },
+    "mai": {
+      "input_per_million": 2.0,
+      "cached_input_per_million": 0.20,
+      "output_per_million": 8.0,
+      "hosting_per_hour": 0.0,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+      "as_of": "2026-12-10",
+      "status": "GlobalStandard base-model retail estimate",
+      "notes": "Harness prices all input at uncached rate conservatively; output includes reasoning tokens."
+    },
+    "decision": {
+      "input_per_million": 0.042,
+      "output_per_million": 0.042,
+      "hosting_per_hour": 0.0,
+      "source": "https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27Microsoft%20Decision%20Models%27%20and%20armRegionName%20eq%20%27eastus2%27",
+      "as_of": "2026-12-10",
+      "status": "GlobalStandard decision-token retail estimate; requires service usage",
+      "notes": "Decision1.1 Gl has one token meter, not separate input/output rates. Equal rates permit summing explicitly reported token counts only. Missing usage makes cost unavailable."
+    },
+    "frontier": {
+      "input_per_million": 10.0,
+      "cached_input_per_million": 1.0,
+      "output_per_million": 50.0,
+      "hosting_per_hour": 0.0,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "GPT-6 Astra short-context GlobalStandard retail estimate",
+      "model_id": "gpt-6-astra",
+      "model_version": "2026-09-03",
+      "notes": "Live ARM deployment is GlobalStandard. Uses synchronous standard rates, not batch. Harness prices all input at uncached rate; explicit cache-write charges are outside this estimate. Recheck rates for long-context or caching options."
+    }
+  }
+}

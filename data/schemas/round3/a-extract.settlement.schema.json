@@ -1,0 +1,455 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "instruction_reference": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "safekeeping_account": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "isin": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:[A-Z]{2}[A-Z0-9]{9}\\d|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "settlement_type": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "DVP",
+      "RVP",
+      "DFP",
+      "RFP",
+      "UNKNOWN"
+     ]
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "quantity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "settlement_amount": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+\\.\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "currency": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:[A-Z]{3}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "trade_date": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d{4}-\\d{2}-\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "intended_settlement_date": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d{4}-\\d{2}-\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "counterparty_bic": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "place_of_settlement": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "status_timeline": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "acknowledged",
+       "matched",
+       "unmatched",
+       "pending",
+       "failed",
+       "partially_settled",
+       "settled",
+       "cancelled"
+      ]
+     },
+     "reason_codes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Z]{4}$"
+      },
+      "maxItems": 3
+     },
+     "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+     },
+     "source_document": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "required": [
+     "status",
+     "reason_codes",
+     "timestamp",
+     "source_document"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "latest_status": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "acknowledged",
+      "matched",
+      "unmatched",
+      "pending",
+      "failed",
+      "partially_settled",
+      "settled",
+      "cancelled",
+      "UNKNOWN"
+     ]
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "settled_quantity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "remaining_quantity": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "settled_amount": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+\\.\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "remaining_amount": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+\\.\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "consistency": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string"
+     },
+     "documents": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "minItems": 2
+     },
+     "authoritative_document": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "rule": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "field",
+     "documents",
+     "authoritative_document",
+     "rule"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "instruction_reference",
+  "safekeeping_account",
+  "isin",
+  "settlement_type",
+  "quantity",
+  "settlement_amount",
+  "currency",
+  "trade_date",
+  "intended_settlement_date",
+  "counterparty_bic",
+  "place_of_settlement",
+  "status_timeline",
+  "latest_status",
+  "settled_quantity",
+  "remaining_quantity",
+  "settled_amount",
+  "remaining_amount",
+  "consistency"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-11T17:25:34Z",
+  "job_id": "ftjob-9b660d08df914e2493dfcf646fbbfdac",
+  "guard_jobs": [
+    {
+      "job_id": "J493",
+      "status": "failed",
+      "started": "2026-12-11T16:08:32+00:00",
+      "ended": "2026-12-11T16:08:39+00:00",
+      "process_alive": false
+    },
+    {
+      "job_id": "J494",
+      "status": "cancelled",
+      "started": "2026-12-11T16:09:36+00:00",
+      "ended": "2026-12-11T16:10:52+00:00",
+      "process_alive": false
+    },
+    {
+      "job_id": "J496",
+      "status": "lost",
+      "started": "2026-12-11T16:10:30+00:00",
+      "ended": "2026-12-11T16:17:38+00:00",
+      "process_alive": false
+    }
+  ],
+  "last_guard_heartbeat": 1797005852.6622312,
+  "first_guard_failure_utc": "2026-12-11T16:08:39Z",
+  "temporary_guard_started_utc": "2026-12-11T16:09:36Z",
+  "first_gap_seconds": 57,
+  "second_gap_start_utc": "2026-12-11T16:17:32.662Z",
+  "terminal_cancel_utc": "2026-12-11T17:24:31Z",
+  "rescue_job": "J504",
+  "cancel_count": 1,
+  "terminal_receipt": "cancel.json",
+  "result_receipt": "result.json",
+  "undo": "Cancellation cannot be reversed. A new job requires a fresh reviewed budget and independently verified guard; no replacement submitted.",
+  "infrastructure_issue": "ABI-x-11",
+  "limitation": "J496 ran before owner exit, but did not survive that exit. It was not protecting the pilot during the second gap."
+}

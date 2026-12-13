@@ -1,0 +1,767 @@
+{
+  "at": "2026-12-11T13:43:28.402656+00:00",
+  "task": "T65",
+  "status": "passed_with_operational_limits",
+  "read_only": true,
+  "cloud_calls": 0,
+  "inference_calls": 0,
+  "cache_or_budget_writes": 0,
+  "source_snapshot_note": "Source hashes bind current working tree, including parent-owned batch.py amendment and ignored operational wrapper; this audit commits no implementation files. Active cache counts are bounded observations, not final totals.",
+  "sources": {
+    "labs/lab01/batch.py": "6355d34056e808324c7e5ec17ce813f9ead432a7fce8ecc4cf620fa6584ff89f",
+    "labs/lab01/evaluate.py": "53784ee65c26c5b50ece3c7e12017e88df1633acda243ab927bfee170afb4d3b",
+    "labs/lab01/finalize.py": "029a50c27592bd133f19e9f5b3d9ac99ac5fcde0fe71a1830927d3c2ec060dc5",
+    "labs/lab01/live.py": "82706fa7c102512c8b64fd542c747ad26cd21ecf4745d1af97ff9015d4c5da55",
+    "labs/lab00/run_cloud.py": "512de732b3dfcfd4d59d08383096c8c049a8b465e89b154c6d5da128bd74aceb",
+    "outputs/lab01/finish_one.py": "f6fbf9e9b50b0996acdb01b0d4345582b495739a1c9ce13a705c071ef82a9c8d",
+    "evidence/lab01/coding-capacity-350.json": "32d3614d97d36862f82c3de877232326294808cfb2154b1b7fc8653c08ffd8c9",
+    "evidence/lab01/tuned-capacity-check.json": "10d0ae1e313c7ad3c3e7b2bf794bc33809797187760c99c1c0c0c946b90f8c9e",
+    "evidence/lab01/trackB/deployment.json": "6097feef3e06613a0bb28312f0fdfc76e211815d96469db4a346880e1ec07e7c"
+  },
+  "dispatch_checks": [
+    {
+      "environment_value": null,
+      "expected_concurrency": 8,
+      "result": "passed",
+      "dispatch_calls": 1
+    },
+    {
+      "environment_value": "1",
+      "expected_concurrency": 1,
+      "result": "passed",
+      "dispatch_calls": 1
+    },
+    {
+      "environment_value": "2",
+      "expected_concurrency": 2,
+      "result": "passed",
+      "dispatch_calls": 1
+    },
+    {
+      "environment_value": "8",
+      "expected_concurrency": 8,
+      "result": "passed",
+      "dispatch_calls": 1
+    },
+    {
+      "environment_value": "0",
+      "expected_concurrency": null,
+      "result": "passed",
+      "dispatch_calls": 0
+    },
+    {
+      "environment_value": "9",
+      "expected_concurrency": null,
+      "result": "passed",
+      "dispatch_calls": 0
+    },
+    {
+      "environment_value": "bad",
+      "expected_concurrency": null,
+      "result": "passed",
+      "dispatch_calls": 0
+    }
+  ],
+  "pack_checks": [
+    {
+      "pack": "a-code",
+      "records": 1220,
+      "unique_requests": 1220,
+      "captured_response_count": 340,
+      "contract_matches_original_finalizer": true,
+      "contract_sha256": "14e78096bce4f7510ea1820934c333517f9861bdd45cc38e0b38912248313b66",
+      "saved_receipts_match_job_and_creation": true,
+      "cache_directory": "outputs/pattern-evaluation/a-code/tuned",
+      "evidence_run": "evidence/lab02/trackA/runs/tuned.json",
+      "pending_reservations_at_snapshot": 127,
+      "pending_usd_at_snapshot": 0.22778442999999998,
+      "pending_cause": "May include active calls and historical unobserved attempts; no request is imputed free"
+    },
+    {
+      "pack": "b-code",
+      "records": 1320,
+      "unique_requests": 1320,
+      "captured_response_count": 17,
+      "contract_matches_original_finalizer": true,
+      "contract_sha256": "793029b0610cd45dc6050fa80d845204486096f5e67df7bd6d8d4c3691833a4f",
+      "saved_receipts_match_job_and_creation": true,
+      "cache_directory": "outputs/pattern-evaluation/b-code/tuned",
+      "evidence_run": "evidence/lab02/trackB/runs/tuned.json",
+      "pending_reservations_at_snapshot": 1,
+      "pending_usd_at_snapshot": 0.00157789,
+      "pending_cause": "May include active calls and historical unobserved attempts; no request is imputed free"
+    },
+    {
+      "pack": "b-extract",
+      "records": 420,
+      "unique_requests": 420,
+      "captured_response_count": 30,
+      "contract_matches_original_finalizer": true,
+      "contract_sha256": "83f767b73544ea8fc99aa86b3ad6b0aab6f24a5bd3b35cd212dd61cdf42164b9",
+      "saved_receipts_match_job_and_creation": true,
+      "cache_directory": "outputs/pattern-evaluation/b-extract/tuned",
+      "evidence_run": "evidence/lab01/trackB/runs/tuned.json",
+      "pending_reservations_at_snapshot": 2,
+      "pending_usd_at_snapshot": 0.00307787,
+      "pending_cause": "May include active calls and historical unobserved attempts; no request is imputed free"
+    }
+  ],
+  "recent_single_worker": {
+    "window": "J354 single-worker collection; 13:40:04 inclusive to 13:42:03 exclusive UTC",
+    "count": 123,
+    "first_capture": "2026-12-11T13:40:14+00:00",
+    "last_capture": "2026-12-11T13:42:02+00:00",
+    "latency_seconds": {
+      "n": 123,
+      "mean": 0.8910167902438666,
+      "p50": 0.6813697000034153,
+      "p95": 2.353732499999751
+    },
+    "prompt_tokens": {
+      "n": 123,
+      "mean": 1874.9512195121952,
+      "p50": 1004,
+      "p95": 2973
+    },
+    "completion_tokens": {
+      "n": 123,
+      "mean": 151.3252032520325,
+      "p50": 98,
+      "p95": 500
+    },
+    "reproduction_index": "t65-pacing-indices.json#/samples/j354_single_worker"
+  },
+  "retry_log_checks": [
+    {
+      "job": "J344",
+      "rate_limit_wait_lines": 69,
+      "logged_delays_seconds": {
+        "n": 69,
+        "mean": 4.57468115942029,
+        "p50": 4.76,
+        "p95": 5.9590000000000005
+      },
+      "exhausted_429": true,
+      "source_log_sha256": "8c7e3d7b0ea8ae297ed697c2e2cc5810b374cba7aef997369ccec2612949cfba",
+      "source_log_path": ".agents/coord/jobs/J344/output.log",
+      "raw_prefix_byte_length": 16433,
+      "raw_prefix_sha256": "38ee199c2b57fc96b60413108e2825f62763022bff7da800421cdb0cedc86918",
+      "prefix_basis": "Entire completed job log; exact immutable prefix remains reproducible if later bytes append",
+      "source_log_sha256_method": "Historical SHA-256 of UTF-8 text after universal-newline normalization: CRLF and CR become LF"
+    },
+    {
+      "job": "J351",
+      "rate_limit_wait_lines": 54,
+      "logged_delays_seconds": {
+        "n": 54,
+        "mean": 4.6012407407407405,
+        "p50": 4.6355,
+        "p95": 5.9430000000000005
+      },
+      "exhausted_429": true,
+      "source_log_sha256": "8363c2f02742f7752ce066973f156af274286d70c8d5034bf950334c8891ea7e",
+      "source_log_path": ".agents/coord/jobs/J351/output.log",
+      "raw_prefix_byte_length": 13674,
+      "raw_prefix_sha256": "3c99adfc495d99a1d3877aeac4968692ef0f41ae2eb727e5fa38e191ce68ff1b",
+      "prefix_basis": "Entire completed job log; exact immutable prefix remains reproducible if later bytes append",
+      "source_log_sha256_method": "Historical SHA-256 of UTF-8 text after universal-newline normalization: CRLF and CR become LF"
+    },
+    {
+      "job": "J354",
+      "rate_limit_wait_lines": 0,
+      "logged_delays_seconds": null,
+      "exhausted_429": false,
+      "source_log_sha256": "b3fc239c2ce958ed854b2c6c6f83612f7fedf91032c63cd8bba1ccdb1ff81d08",
+      "source_log_path": ".agents/coord/jobs/J354/output.log",
+      "raw_prefix_byte_length": 2439,
+      "raw_prefix_sha256": "c0c0f6937a1418b6a6f25cfe2ef7d30bd7cbe0df2c338e42227c3b1116043e62",
+      "prefix_basis": "Entire completed job log; exact immutable prefix remains reproducible if later bytes append",
+      "source_log_sha256_method": "Historical SHA-256 of UTF-8 text after universal-newline normalization: CRLF and CR become LF"
+    }
+  ],
+  "job_order_observation": {
+    "J354_ended": "2026-12-11T13:42:03+00:00",
+    "J354_process_alive": false,
+    "J355_started": "2026-12-11T13:42:17+00:00",
+    "J356_started": "2026-12-11T13:42:18+00:00",
+    "J357_started": "2026-12-11T13:42:19+00:00",
+    "source": "BuildCoordinator job_status, observed 2026-12-11T13:42 UTC"
+  },
+  "recommendation": {
+    "a-code": 1,
+    "b-code": 2,
+    "b-extract": 2,
+    "parallelism": "Separate pack jobs may run concurrently; parent resumes only after each succeeds and all complete tuned runs pass the full frozen/sweep gate. Failed or merely stopped jobs keep the gate closed.",
+    "guarantee": false,
+    "quota_estimator": "Actual admission token estimator was not observed; prompt plus max_completion_tokens is only a conservative scenario, not proven service behavior",
+    "basis_update": "At13:44:15 UTC, B coding42 response sample averaged2.400443 seconds without logged429. A two-worker projection is approximately50RPM and109k actual TPM. The independent input+4096 sensitivity is303k TPM; corresponding A coding sensitivity spans150k (J355) to402k (faster J354), and B extraction sensitivity is196k. These sensitivity exceedances disclose admission uncertainty, not a rule applied selectively.",
+    "observed_workers_before_adjustment": {
+      "a-code": 1,
+      "b-code": 1,
+      "b-extract": 2
+    },
+    "decision_rule": "Use fresh same-worker cadence, observed token usage, rate events, current workload mix and the actual critical path. Do not increase an already faster noncritical pack solely because an older sample slowed. Input+4096 remains uniform sensitivity only, not a service formula.",
+    "workload_caveat": "Cadence samples cover specific workload mixes and times. A coding now moves from its420 main cases to800 sweep cases with different taxonomy lengths. Historical latency and token means must not be extrapolated as a steady-state guarantee.",
+    "current_status": "Superseded historical42-case B forecast with13:56:29 conditional per-pack and overall ranges; no runtime change. B generic500 recovery, not A coding pacing, is now critical."
+  },
+  "limitations": [
+    "Saved latency starts before bounded429 retry loop and includes its waits, request time, budget reserve writes and final request; excludes threadpool queue, cache lookup and response persistence after return. It is client elapsed latency, not isolated model serving latency.",
+    "Per-deployment concurrency alone is not a token bucket or pacing guarantee; input/output length, transient service behavior and shared consumers can change accepted throughput.",
+    "Successful cached responses are reused. Historic unresolved429/cancellation attempts retain their full reservations; they are neither zero-cost nor evidence of model output.",
+    "This audit does not execute the wrapper or make current ARM/serving calls. The parent worker performs original current-deployment identity checks."
+  ],
+  "parallel_job_cadence": [
+    {
+      "observed_at": "2026-12-11T13:44:15+00:00",
+      "pack": "b-code",
+      "job": "J356",
+      "worker_count": 1,
+      "count": 42,
+      "first_capture": "2026-12-11T13:42:36+00:00",
+      "last_capture": "2026-12-11T13:44:14+00:00",
+      "latency_seconds": {
+        "n": 42,
+        "mean": 2.4004430119045232,
+        "p50": 1.888190499999837,
+        "p95": 6.535070700003416,
+        "max": 8.90561389999857
+      },
+      "prompt_tokens": {
+        "n": 42,
+        "mean": 1960.5,
+        "p50": 2122.0,
+        "p95": 3005,
+        "max": 3011
+      },
+      "completion_tokens": {
+        "n": 42,
+        "mean": 216.52380952380952,
+        "p50": 163.5,
+        "p95": 458,
+        "max": 1135
+      },
+      "total_tokens": {
+        "n": 42,
+        "mean": 2177.0238095238096,
+        "p50": 2307.5,
+        "p95": 3442,
+        "max": 4118
+      },
+      "source_envelopes_sha256": "c8d34301d4e3ac37805c8c4db0887ec4dc2e3640b1f2da783b1ee64cfd7d1514",
+      "logged_429_at_observation": 0,
+      "reproduction_index": "t65-pacing-indices.json#/samples/parallel_134415_b-code",
+      "log_evidence": {
+        "path": ".agents/coord/jobs/J356/output.log",
+        "raw_prefix_byte_length": 202,
+        "raw_prefix_sha256": "05da8969816590d1c1cfe04603ffa4970a5042aab4e203dd383594379e9ada47",
+        "through_completed_counter": 40,
+        "rate_limit_wait_lines": 0,
+        "basis": "Reconstructed immutable prefix through the cited progress counter; this corroborates no prior logged429 but is not claimed to be an exact timestamped log snapshot at13:44:15"
+      }
+    },
+    {
+      "observed_at": "2026-12-11T13:44:15+00:00",
+      "pack": "b-extract",
+      "job": "J357",
+      "worker_count": 2,
+      "count": 63,
+      "first_capture": "2026-12-11T13:42:46+00:00",
+      "last_capture": "2026-12-11T13:44:14+00:00",
+      "latency_seconds": {
+        "n": 63,
+        "mean": 3.0177205428573495,
+        "p50": 2.7105253000008815,
+        "p95": 5.089153599998099,
+        "max": 7.532499100001587
+      },
+      "prompt_tokens": {
+        "n": 63,
+        "mean": 845.1428571428571,
+        "p50": 766,
+        "p95": 1130,
+        "max": 1178
+      },
+      "completion_tokens": {
+        "n": 63,
+        "mean": 564.2380952380952,
+        "p50": 546,
+        "p95": 934,
+        "max": 1077
+      },
+      "total_tokens": {
+        "n": 63,
+        "mean": 1409.3809523809523,
+        "p50": 1342,
+        "p95": 1795,
+        "max": 2252
+      },
+      "source_envelopes_sha256": "960e3f6b25e8d456b1bf4f1b9d50c660dc4a5e2d73b26f55c350560304e1ce66",
+      "logged_429_at_observation": 0,
+      "reproduction_index": "t65-pacing-indices.json#/samples/parallel_134415_b-extract",
+      "log_evidence": {
+        "path": ".agents/coord/jobs/J357/output.log",
+        "raw_prefix_byte_length": 279,
+        "raw_prefix_sha256": "d925b803c345232206fef6977037fb475405ddbd1b882b29c63f89f5d7e255fd",
+        "through_completed_counter": 60,
+        "rate_limit_wait_lines": 0,
+        "basis": "Reconstructed immutable prefix through the cited progress counter; this corroborates no prior logged429 but is not claimed to be an exact timestamped log snapshot at13:44:15"
+      }
+    },
+    {
+      "observed_at": "2026-12-11T13:44:15+00:00",
+      "pack": "a-code",
+      "job": "J355",
+      "worker_count": 1,
+      "count": 40,
+      "first_capture": "2026-12-11T13:42:37+00:00",
+      "last_capture": "2026-12-11T13:44:14+00:00",
+      "latency_seconds": {
+        "n": 40,
+        "mean": 2.4859135650002826,
+        "p50": 2.3835789500008104,
+        "p95": 5.494386100002885,
+        "max": 7.534065899999405
+      },
+      "prompt_tokens": {
+        "n": 40,
+        "mean": 2132.825,
+        "p50": 2930.5,
+        "p95": 2971,
+        "max": 2975
+      },
+      "completion_tokens": {
+        "n": 40,
+        "mean": 120.45,
+        "p50": 98.0,
+        "p95": 236,
+        "max": 564
+      },
+      "total_tokens": {
+        "n": 40,
+        "mean": 2253.275,
+        "p50": 3007.0,
+        "p95": 3094,
+        "max": 3533
+      },
+      "source_envelopes_sha256": "82b89d37bc111dc681f7d142b45a6af664a8e3ec96c3721730041088f1e6fca4",
+      "logged_429_at_observation": 0,
+      "reproduction_index": "t65-pacing-indices.json#/samples/parallel_134415_a-code",
+      "log_evidence": {
+        "path": ".agents/coord/jobs/J355/output.log",
+        "raw_prefix_byte_length": 1304,
+        "raw_prefix_sha256": "eea004652d163282d6faee85b5e437450d4d401ae171d44e8580cb43e917966c",
+        "through_completed_counter": 360,
+        "rate_limit_wait_lines": 0,
+        "basis": "Reconstructed immutable prefix through the cited progress counter; this corroborates no prior logged429 but is not claimed to be an exact timestamped log snapshot at13:44:15"
+      }
+    }
+  ],
+  "consistent_rate_sensitivity": {
+    "formula_rpm": "workers * 60 / mean client latency seconds",
+    "formula_actual_usage_tpm": "projected RPM * (mean observed input + mean observed output tokens)",
+    "formula_input_plus_cap_tpm": "projected RPM * (mean observed input tokens + fixed4096 completion cap)",
+    "purpose": "Same sensitivity calculation for every pack and both retained A coding samples. Neither calculation establishes the service admission estimator or guarantees future throughput.",
+    "rows": [
+      {
+        "pack": "a-code",
+        "sample_ref": "recent_single_worker",
+        "sample_label": "J354, 13:40:14-13:42:02 UTC",
+        "projected_workers": 1,
+        "mean_latency_seconds": 0.8910167902438666,
+        "mean_input_tokens": 1874.9512195121952,
+        "mean_output_tokens": 151.3252032520325,
+        "projected_rpm": 67.33879838962217,
+        "actual_usage_projected_tpm": 136447.01951416515,
+        "input_plus_4096_projected_tpm": 402076.6803650003,
+        "recorded_limit_tpm": 350000,
+        "actual_projection_exceeds_limit": false,
+        "input_plus_4096_sensitivity_exceeds_limit": true
+      },
+      {
+        "pack": "b-code",
+        "sample_ref": "parallel_job_cadence/b-code",
+        "sample_label": "J356, observed 13:44:15 UTC",
+        "projected_workers": 2,
+        "mean_latency_seconds": 2.4004430119045232,
+        "mean_input_tokens": 1960.5,
+        "mean_output_tokens": 216.52380952380952,
+        "projected_rpm": 49.99077228864992,
+        "actual_usage_projected_tpm": 108831.10152887394,
+        "input_plus_4096_projected_tpm": 302769.1123662082,
+        "recorded_limit_tpm": 350000,
+        "actual_projection_exceeds_limit": false,
+        "input_plus_4096_sensitivity_exceeds_limit": false
+      },
+      {
+        "pack": "b-extract",
+        "sample_ref": "parallel_job_cadence/b-extract",
+        "sample_label": "J357, observed 13:44:15 UTC",
+        "projected_workers": 2,
+        "mean_latency_seconds": 3.0177205428573495,
+        "mean_input_tokens": 845.1428571428571,
+        "mean_output_tokens": 564.2380952380952,
+        "projected_rpm": 39.76511353379898,
+        "actual_usage_projected_tpm": 56044.193583802306,
+        "input_plus_4096_projected_tpm": 196485.1067010056,
+        "recorded_limit_tpm": 100000,
+        "actual_projection_exceeds_limit": false,
+        "input_plus_4096_sensitivity_exceeds_limit": true
+      },
+      {
+        "pack": "a-code",
+        "sample_ref": "parallel_job_cadence/a-code",
+        "sample_label": "J355, observed 13:44:15 UTC",
+        "projected_workers": 1,
+        "mean_latency_seconds": 2.4859135650002826,
+        "mean_input_tokens": 2132.825,
+        "mean_output_tokens": 120.45,
+        "projected_rpm": 24.135996055837598,
+        "actual_usage_projected_tpm": 54385.03651271745,
+        "input_plus_4096_projected_tpm": 150338.89563250262,
+        "recorded_limit_tpm": 350000,
+        "actual_projection_exceeds_limit": false,
+        "input_plus_4096_sensitivity_exceeds_limit": false
+      }
+    ]
+  },
+  "workload_transition_observation": {
+    "at": "2026-12-11T13:48:37.819828+00:00",
+    "pack": "a-code",
+    "expected_by_split": {
+      "realistic": 20,
+      "sweep/dispute/010": 100,
+      "sweep/dispute/full": 100,
+      "sweep/mcc/010": 100,
+      "sweep/mcc/050": 100,
+      "sweep/mcc/150": 100,
+      "sweep/mcc/full": 100,
+      "sweep/settlement_break/010": 100,
+      "sweep/settlement_break/full": 100,
+      "test": 300,
+      "val": 100
+    },
+    "saved_by_split": {
+      "realistic": 20,
+      "sweep/dispute/010": 27,
+      "test": 300,
+      "val": 100
+    },
+    "main_saved": 420,
+    "main_complete": true,
+    "sweeps_saved": 27,
+    "source_envelopes_sha256": "c1592ec322946d9f79b2872abc66bebcccea3bd53328881969b37e9b166fcb5c",
+    "meaning": "Historical read-only moving snapshot: main420 complete, then27 sweeps saved. Current estimates use later phases and explicitly cover uncertainty for both coding packs.",
+    "reproduction_index": "t65-pacing-indices.json#/samples/workload_134837"
+  },
+  "updated_at": "2026-12-11T13:58:33.108705+00:00",
+  "review_amendment": {
+    "finding": "F267",
+    "change": "Uniform actual-usage and input-plus-cap projections for every pack; decision rule and workload-mix limitation explicit",
+    "cloud_calls": 0,
+    "cache_or_budget_writes": 0,
+    "implementation_changes": 0
+  },
+  "remaining_time_update": {
+    "at": "2026-12-11T13:58:33.093611+00:00",
+    "snapshot_cutoff": "2026-12-11T13:56:29+00:00",
+    "jobs_as_observed": "J355 active; J360 failed rc1 at13:50:57 with generic500; J357 done rc0 at13:52:51. Parent reported Q20 recovery pending in13:54 handoff.",
+    "method": "For each coding pack, take same-worker observed active-phase capture rates. Planning high rate is their maximum; planning low is75% of their minimum, an explicit25% slowdown margin for unobserved mix. Divide remaining count by those rates. These are scenario endpoints, not statistical confidence bounds or guarantees.",
+    "sweep_uncertainty": "Both coding ranges include unobserved taxonomy/sweep mix. The25% margin may be insufficient; completion can lie outside these intervals. B coding has150 main and900 sweep requests left, and its sweep cadence is unobserved.",
+    "snapshot": {
+      "a-code": {
+        "expected": 1220,
+        "saved": 843,
+        "remaining": 377,
+        "saved_by_split": {
+          "realistic": 20,
+          "sweep/dispute/010": 100,
+          "sweep/dispute/full": 100,
+          "sweep/mcc/010": 100,
+          "sweep/mcc/050": 100,
+          "sweep/mcc/150": 23,
+          "test": 300,
+          "val": 100
+        },
+        "reproduction_index": "t65-pacing-indices.json#/samples/snapshot_135629_a-code",
+        "full_run_validation": {
+          "status": "missing",
+          "path": "evidence/lab02/trackA/runs/tuned.json"
+        }
+      },
+      "b-code": {
+        "expected": 1320,
+        "saved": 270,
+        "remaining": 1050,
+        "saved_by_split": {
+          "test": 170,
+          "val": 100
+        },
+        "reproduction_index": "t65-pacing-indices.json#/samples/snapshot_135629_b-code",
+        "full_run_validation": {
+          "status": "missing",
+          "path": "evidence/lab02/trackB/runs/tuned.json"
+        }
+      },
+      "b-extract": {
+        "expected": 420,
+        "saved": 420,
+        "remaining": 0,
+        "saved_by_split": {
+          "realistic": 20,
+          "test": 300,
+          "val": 100
+        },
+        "reproduction_index": "t65-pacing-indices.json#/samples/snapshot_135629_b-extract",
+        "full_run_validation": {
+          "status": "passed",
+          "rows": 420,
+          "path": "evidence/lab01/trackB/runs/tuned.json",
+          "raw_sha256": "f204cc0922803eeff7027aa6c2838cacf2f1d62a230447019c43218ba86fb9b9",
+          "validation": "validate_frozen_run plus exact full expected ID set including all coding sweeps"
+        }
+      }
+    },
+    "phase_samples": {
+      "a-code": [
+        {
+          "sample_id": "forecast_a_main",
+          "count": 98,
+          "workers": 1,
+          "first_capture": "2026-12-11T13:42:37+00:00",
+          "last_capture": "2026-12-11T13:47:01+00:00",
+          "capture_rpm": 22.045454545454547,
+          "mean_client_latency_seconds": 2.7135515867347357,
+          "mean_prompt_tokens": 1955.1020408163265,
+          "mean_completion_tokens": 119.25510204081633,
+          "reproduction_index": "t65-pacing-indices.json#/samples/forecast_a_main"
+        },
+        {
+          "sample_id": "forecast_a_sweeps",
+          "count": 423,
+          "workers": 1,
+          "first_capture": "2026-12-11T13:47:04+00:00",
+          "last_capture": "2026-12-11T13:56:29+00:00",
+          "capture_rpm": 44.8141592920354,
+          "mean_client_latency_seconds": 1.3341878163120424,
+          "mean_prompt_tokens": 719.2198581560284,
+          "mean_completion_tokens": 112.24349881796691,
+          "reproduction_index": "t65-pacing-indices.json#/samples/forecast_a_sweeps"
+        },
+        {
+          "sample_id": "forecast_a_latest_minute",
+          "count": 91,
+          "workers": 1,
+          "first_capture": "2026-12-11T13:55:29+00:00",
+          "last_capture": "2026-12-11T13:56:29+00:00",
+          "capture_rpm": 90.0,
+          "mean_client_latency_seconds": 0.6590898835164518,
+          "mean_prompt_tokens": 1073.8461538461538,
+          "mean_completion_tokens": 97.73626373626374,
+          "reproduction_index": "t65-pacing-indices.json#/samples/forecast_a_latest_minute"
+        }
+      ],
+      "b-code": [
+        {
+          "sample_id": "forecast_b_two_worker",
+          "count": 218,
+          "workers": 2,
+          "first_capture": "2026-12-11T13:45:08+00:00",
+          "last_capture": "2026-12-11T13:50:56+00:00",
+          "capture_rpm": 37.41379310344828,
+          "mean_client_latency_seconds": 2.963898459174159,
+          "mean_prompt_tokens": 1711.8532110091744,
+          "mean_completion_tokens": 200.95871559633028,
+          "reproduction_index": "t65-pacing-indices.json#/samples/forecast_b_two_worker"
+        },
+        {
+          "sample_id": "forecast_b_last_minute",
+          "count": 21,
+          "workers": 2,
+          "first_capture": "2026-12-11T13:49:56+00:00",
+          "last_capture": "2026-12-11T13:50:56+00:00",
+          "capture_rpm": 20.0,
+          "mean_client_latency_seconds": 2.921996519047839,
+          "mean_prompt_tokens": 1754.2857142857142,
+          "mean_completion_tokens": 202.04761904761904,
+          "reproduction_index": "t65-pacing-indices.json#/samples/forecast_b_last_minute"
+        }
+      ],
+      "b-extract": [
+        {
+          "sample_id": "forecast_b_extract_complete",
+          "count": 420,
+          "workers": 2,
+          "first_capture": "2026-12-11T13:42:46+00:00",
+          "last_capture": "2026-12-11T13:52:47+00:00",
+          "capture_rpm": 41.83028286189684,
+          "mean_client_latency_seconds": 2.886640236666599,
+          "mean_prompt_tokens": 829.3190476190476,
+          "mean_completion_tokens": 558.8357142857143,
+          "reproduction_index": "t65-pacing-indices.json#/samples/forecast_b_extract_complete"
+        }
+      ]
+    },
+    "estimates": {
+      "a-code": {
+        "remaining": 377,
+        "planning_rpm_low": 16.53409090909091,
+        "planning_rpm_high": 90.0,
+        "collection_minutes_low": 4.188888888888889,
+        "collection_minutes_high": 22.801374570446733,
+        "condition": "Continued successful collection at unchanged worker setting"
+      },
+      "b-code": {
+        "remaining": 1050,
+        "planning_rpm_low": 15.0,
+        "planning_rpm_high": 37.41379310344828,
+        "collection_minutes_low": 28.064516129032256,
+        "collection_minutes_high": 70.0,
+        "condition": "B coding requires resolution of generic500 and successful restart at unchanged2 workers"
+      },
+      "b-extract": {
+        "remaining": 0,
+        "planning_rpm_low": 31.37271214642263,
+        "planning_rpm_high": 41.83028286189684,
+        "collection_minutes_low": 0,
+        "collection_minutes_high": 0,
+        "condition": "Collection complete; J357 rc0 and full frozen run validated"
+      }
+    },
+    "overall": {
+      "conditional_collection_minutes": [
+        28.064516129032256,
+        70.0
+      ],
+      "assumed_finalization_allowance_minutes": [
+        10,
+        20
+      ],
+      "conditional_finish_minutes": [
+        38.064516129032256,
+        90.0
+      ],
+      "unbounded_additional_wait": "Q20/generic500 recovery, further service failures or required revalidation; no finite unconditional upper bound",
+      "critical_path": "B coding recovery and remaining1050 requests",
+      "basis": "Independent collections overlap, so collection estimate is maximum of per-pack estimates.10-20 minutes for remaining render/account/service review steps is a planning allowance, not a measured duration."
+    },
+    "observed_log_prefixes": [
+      {
+        "job": "J355",
+        "path": ".agents/coord/jobs/J355/output.log",
+        "observed_at": "2026-12-11T13:58:33.093202+00:00",
+        "raw_prefix_byte_length": 3374,
+        "raw_prefix_sha256": "c1ba9fdb200cc262410a22e985bf6d6670754cda47e5926d34114fe27fbe92ce",
+        "rate_limit_wait_lines": 0,
+        "generic_500_present": false,
+        "basis": "Exact read-only raw byte prefix; later append does not change this recorded prefix"
+      },
+      {
+        "job": "J356",
+        "path": ".agents/coord/jobs/J356/output.log",
+        "observed_at": "2026-12-11T13:58:33.093365+00:00",
+        "raw_prefix_byte_length": 202,
+        "raw_prefix_sha256": "05da8969816590d1c1cfe04603ffa4970a5042aab4e203dd383594379e9ada47",
+        "rate_limit_wait_lines": 0,
+        "generic_500_present": false,
+        "basis": "Exact read-only raw byte prefix; later append does not change this recorded prefix"
+      },
+      {
+        "job": "J357",
+        "path": ".agents/coord/jobs/J357/output.log",
+        "observed_at": "2026-12-11T13:58:33.093472+00:00",
+        "raw_prefix_byte_length": 1765,
+        "raw_prefix_sha256": "70c6a7aecc78681089bc0e7104d6bfc17776e3fa164ce092eef29faf9f40649b",
+        "rate_limit_wait_lines": 0,
+        "generic_500_present": false,
+        "basis": "Exact read-only raw byte prefix; later append does not change this recorded prefix"
+      },
+      {
+        "job": "J360",
+        "path": ".agents/coord/jobs/J360/output.log",
+        "observed_at": "2026-12-11T13:58:33.093575+00:00",
+        "raw_prefix_byte_length": 7075,
+        "raw_prefix_sha256": "433070e4fbbe645c1cd8a7082645ad4a3682ce4d011580bc1c782feb345c4036",
+        "rate_limit_wait_lines": 0,
+        "generic_500_present": true,
+        "basis": "Exact read-only raw byte prefix; later append does not change this recorded prefix"
+      }
+    ],
+    "operational_recommendation": "Keep A coding1: its sweeps have accelerated and it is no longer critical path. Preserve B coding2 when owner resolves generic500; no audit-directed restart or concurrency change. B extraction completed.",
+    "latency_shift": "A coding mean latency rose from0.891s in J354 to2.714s for98 fresh main cases after parallel jobs began, then fell to1.334s over423 sweep cases and0.659s in latest91 captures. Timing association does not establish contention or causation."
+  },
+  "completion_gate": {
+    "parent_resume_allowed_at_snapshot": false,
+    "requirements": [
+      "Each independent current or recovery pack job exits successfully with no remaining child writer. A stopped, cancelled or failed job is not success.",
+      "Each required evidence runs/tuned.json exists with complete=true, key=tuned, and passes validate_frozen_run.",
+      "Explicitly compare full expected ID set and row count from load_records(pack,sweep=True) for each coding pack:1220 A and1320 B; extraction requires420. Merely having no sweep rows can pass the generic validator for a main-only run, so this extra check is mandatory.",
+      "Verify saved job, deployment creation, endpoint, model and unchanged request contract match original readiness and frozen receipts.",
+      "Only after every pack passes may parent pipeline reuse/rescore/render. Keep FSI_PATTERN_EVAL_CONCURRENCY explicit as defense in depth; never rely on default8 to finish missing work."
+    ],
+    "failure_route": "If any job fails, hold the parent pipeline, investigate and record an evidence-preserving disposition, retain unknown reservations, then owner reruns only that pack at explicit bounded concurrency. Root Q20 permits one uniquely bound unknown-cause generic500 sentinel with no retry/catcher. Any new generic500 must still stop; a second requires deployment health check and bus notice before another resume."
+  },
+  "reproduction": {
+    "index_path": "evidence/lab01/t65-pacing-indices.json",
+    "hash_definition": "entries = sorted([{'name': Path(path).name, 'sha256': index['envelopes'][path]} for path in sample['paths']], key=lambda x: x['name']); digest = hashlib.sha256(json.dumps(entries, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')).hexdigest()",
+    "raw_log_prefix_verification": "sha256(Path(path).read_bytes()[:raw_prefix_byte_length]).hexdigest() must equal raw_prefix_sha256",
+    "scope": "Indices preserve request filenames and exact response-file hashes only, with no prompt/output content. Historical sample membership matches the original set digest. Historical log progress prefixes are explicitly reconstructed, while newer byte prefixes are timestamped reads.",
+    "index_raw_sha256": "72d1af6b3f42c056da07a261327f7ae8982dc1248fbe1c8d733b934dd5afc74e",
+    "verification": {
+      "at": "2026-12-11T13:59:59.418783+00:00",
+      "raw_envelope_hashes_passed": 1533,
+      "sample_set_digests_passed": 14,
+      "raw_log_prefixes_passed": 10,
+      "cloud_calls": 0,
+      "cache_writes": 0
+    }
+  },
+  "review_batch": {
+    "findings": [
+      "F270",
+      "F271",
+      "F272"
+    ],
+    "cloud_calls": 0,
+    "cache_or_budget_writes": 0,
+    "runtime_changes": 0
+  },
+  "post_snapshot_update": {
+    "at": "2026-12-11T14:04:22.828082+00:00",
+    "finding": "F277",
+    "job": "J366",
+    "status": "resumed at two workers after parent one-off evidence-preserving reconstruction; generic500 cause remains unknown",
+    "disposition": "Q20 confirmed by Copilot at13:58:21 UTC; parent read conditions after provisional continuation began, disclosed in serving-error-recovery.json. Root targeted actual-cache check is dated14:02:46, not backdated.",
+    "forecast_clock": "The old28-70minute interval is superseded and must not be re-anchored to J366. Its main-set upper rate was already below observed sweep cadence. The updated14:04:22 remaining scenario and actual14:08:47 successful completion are recorded below.",
+    "new_failure_rule": "No generic500 catcher. Any new generic500 stops; a second requires deployment health check and bus notice before another resume.",
+    "source": "evidence/lab02/trackB/serving-error-recovery.json",
+    "superseding_cadence": {
+      "finding": "F278",
+      "sample_cutoff": "2026-12-11T14:04:22+00:00",
+      "job_started": "2026-12-11T13:58:39+00:00",
+      "elapsed_seconds": 343,
+      "fresh_unreconstructed_responses": 523,
+      "generic_reconstructed_envelopes_excluded": 1,
+      "job_window_rpm": 91.4868804664723,
+      "total_saved_at_cutoff": 794,
+      "remaining_at_cutoff": 526,
+      "planning_rpm_range": [
+        68.61516034985422,
+        91.4868804664723
+      ],
+      "conditional_remaining_minutes": [
+        5.749458253664755,
+        7.665944338219673
+      ],
+      "rate_limit_wait_lines": 0,
+      "reproduction_index": "t65-pacing-indices.json#/samples/j366_140422",
+      "log_path": ".agents/coord/jobs/J366/output.log",
+      "log_raw_byte_length": 4837,
+      "log_raw_sha256": "a43105cd5527e90b4aa109e5d150b9b394cb469d0d1cc676217e02a79c26ffd6",
+      "actual_terminal_status": "done",
+      "actual_exit_code": 0,
+      "actual_completed_at": "2026-12-11T14:08:47+00:00",
+      "actual_total_collection_minutes": 10.116666666666667,
+      "lesson": "For sweep planning use observed sweep cadence; a main-set-only range does not bound shorter sweeps."
+    }
+  }
+}

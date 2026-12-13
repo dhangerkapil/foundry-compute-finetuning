@@ -1,0 +1,101 @@
+{
+ "pack": "a-extract",
+ "kind": "extract",
+ "generator_version": "0.4.1",
+ "seed": 20261210,
+ "format": "chat JSONL, one {\"messages\": [system, user, assistant]} per line; metadata in <split>.meta.jsonl, same line order",
+ "subtasks": {
+  "descriptor": 0.33,
+  "dispute": 0.34,
+  "settlement": 0.33
+ },
+ "workflow": {
+  "descriptor": "3A",
+  "dispute": "3A",
+  "settlement": "3B"
+ },
+ "difficulty_mix": {
+  "clean": 0.4,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.1,
+  "adversarial": 0.1
+ },
+ "counts": {
+  "train": {
+   "total": 900,
+   "by_subtask": {
+    "descriptor": 297,
+    "dispute": 306,
+    "settlement": 297
+   },
+   "by_difficulty": {
+    "adversarial": 91,
+    "ambiguous": 134,
+    "clean": 360,
+    "missing": 91,
+    "noisy": 224
+   }
+  },
+  "val": {
+   "total": 100,
+   "by_subtask": {
+    "descriptor": 33,
+    "dispute": 34,
+    "settlement": 33
+   },
+   "by_difficulty": {
+    "adversarial": 11,
+    "ambiguous": 15,
+    "clean": 40,
+    "missing": 9,
+    "noisy": 25
+   }
+  },
+  "test": {
+   "total": 300,
+   "by_subtask": {
+    "descriptor": 99,
+    "dispute": 102,
+    "settlement": 99
+   },
+   "by_difficulty": {
+    "adversarial": 30,
+    "ambiguous": 45,
+    "clean": 119,
+    "missing": 30,
+    "noisy": 76
+   }
+  },
+  "realistic": {
+   "total": 20,
+   "by_subtask": {
+    "descriptor": 6,
+    "dispute": 7,
+    "settlement": 7
+   },
+   "by_difficulty": {
+    "realistic": 20
+   }
+  }
+ },
+ "label_sweep": {},
+ "train_label_coverage": {},
+ "taxonomies": {},
+ "sha256": {
+  "realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+  "realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a",
+  "test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+  "test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+  "train.jsonl": "dc77f358f5de8377fef7fbbf711a6ad4cc597efe988b7c73373f532cbddd36ce",
+  "train.meta.jsonl": "323608d5a95d0e4b43a0a0745b810b71e8e54d85d15e9ba12bef15e0e4f614dc",
+  "val.jsonl": "0d2b9ad03ea81540dbe62a27e14d0a5d050c30cbbc320afc1ae8f7ea41c280db",
+  "val.meta.jsonl": "13b74df66e1ea847a69c7584cf3ff120e7a0e657313a675bbbe751bdbdec5c6b",
+  "../../prompts/a-extract.descriptor.system.txt": "1bad1c3b86d1895447322d9374a547b8d9ad633a2acbab744ca493fd530b9044",
+  "../../schemas/a-extract.descriptor.schema.json": "dc177c8c18b47787bcadd3999e8edd72a20e20d51efbeccc5e2cf89ac3f0a971",
+  "../../prompts/a-extract.dispute.system.txt": "9bfc552d04e100b46308034ffc86a6fc0cb7f5b5f33d60dab5fe012df813096f",
+  "../../schemas/a-extract.dispute.schema.json": "deb39efa6a7a69f3cc1f56733938feda9edc748c0df180c79c53936e5f35ecc3",
+  "../../prompts/a-extract.settlement.system.txt": "8a593e5d69cc2bd01a9696301c9214f9f05ed54d032f546d17a5f9d357e1795e",
+  "../../schemas/a-extract.settlement.schema.json": "1959a9ab82a346a6b89da2b59c12c541d2e6a384c78c29ad90dbf6960572c774"
+ }
+}

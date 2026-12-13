@@ -1,0 +1,136 @@
+{
+  "at": "2026-12-11T13:35:16.692029+00:00",
+  "task": "T62",
+  "commit": "ba9aa6b",
+  "status": "passed",
+  "paid_operations": false,
+  "checks": [
+    {
+      "job": "J345",
+      "result": "73 passed in 26.28s",
+      "command": ".venv\\Scripts\\python.exe -m pytest harness/tests/test_pattern_output_errors.py harness/tests/test_evaluate.py -q",
+      "scope": "Both recognized parser-error families, frozen failed-row and paired denominators, no redispatch, request-bound reservations, privacy, historical recovery fixtures, retained hosting and rate-card metadata when token usage is missing, visible hosting assumptions and unavailable-cost reason, and shared telemetry regressions"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "sources": {
+    "labs/lab01/evaluate.py": {
+      "sha256": "53784ee65c26c5b50ece3c7e12017e88df1633acda243ab927bfee170afb4d3b",
+      "newline_normalized_sha256": "53784ee65c26c5b50ece3c7e12017e88df1633acda243ab927bfee170afb4d3b"
+    },
+    "labs/lab01/EVALUATION.md": {
+      "sha256": "6af3958178cc3d2d6285305e14d155f1df0cd4d2b6c8a87806d302de5648fac6",
+      "newline_normalized_sha256": "6af3958178cc3d2d6285305e14d155f1df0cd4d2b6c8a87806d302de5648fac6"
+    },
+    "harness/tests/test_pattern_output_errors.py": {
+      "sha256": "550c703186dffd0f358df0a531ff943591dd777b9e0ae6911ed1ac17df78ff88",
+      "newline_normalized_sha256": "550c703186dffd0f358df0a531ff943591dd777b9e0ae6911ed1ac17df78ff88"
+    },
+    "harness/tests/test_pattern_rate_limits.py": {
+      "sha256": "d9d805f08ae99cc54cc6225f3635c5fdb17d32e6d8fd3b78e3cf78585fccd7e7",
+      "newline_normalized_sha256": "d9d805f08ae99cc54cc6225f3635c5fdb17d32e6d8fd3b78e3cf78585fccd7e7"
+    },
+    "harness/tests/test_pattern_evaluation.py": {
+      "sha256": "4bd30a2221b17df42a1d5d0f188d423bebe65bd49511d01eb6e38c025bfa0152",
+      "newline_normalized_sha256": "4bd30a2221b17df42a1d5d0f188d423bebe65bd49511d01eb6e38c025bfa0152"
+    },
+    "labs/lab01/tests/test_finalize.py": {
+      "sha256": "31d7531b556fc8077eaad0bb69f4a539b497a787ceca4516089b37992b403a07",
+      "newline_normalized_sha256": "31d7531b556fc8077eaad0bb69f4a539b497a787ceca4516089b37992b403a07"
+    },
+    "harness/fsi_ft/evaluate.py": {
+      "sha256": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+      "newline_normalized_sha256": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a"
+    },
+    "harness/fsi_ft/stats.py": {
+      "sha256": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+      "newline_normalized_sha256": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545"
+    },
+    "harness/tests/test_evaluate.py": {
+      "sha256": "c46499e79ce67f61c578a67472c794bf0ca8b6f681474ca5bbd35f9b5ba989e4",
+      "newline_normalized_sha256": "c46499e79ce67f61c578a67472c794bf0ca8b6f681474ca5bbd35f9b5ba989e4"
+    }
+  },
+  "limitations": [
+    "Mocked error and service responses; no new service call or live-cache edit",
+    "Parent T6 independently owns the historical error reconstruction and final paired evidence acceptance"
+  ],
+  "previous_validation": {
+    "at": "2026-12-11T13:31:04.591754+00:00",
+    "commit": "74cd920",
+    "status": "passed",
+    "checks": [
+      {
+        "job": "J340",
+        "result": "40 passed",
+        "scope": "Both observed parser families with lower-case partial-JSON and upper-case JSON|analysis payloads, nonconstrain/malformed near matches, privacy, all three historical pending-ledger recoveries, request-bound budget, denominators, no redispatch, visible missing telemetry and exact HTTP429 policy"
+      }
+    ],
+    "sources": {
+      "labs/lab01/evaluate.py": {
+        "sha256": "1003ec03515979ec8c3eeac1f5b60f73584444b11a42e566e0f9ea604fc5863a",
+        "newline_normalized_sha256": "1003ec03515979ec8c3eeac1f5b60f73584444b11a42e566e0f9ea604fc5863a"
+      },
+      "labs/lab01/EVALUATION.md": {
+        "sha256": "b2dd61141033bbc178d529272e2ddf66400b721b372f633257fc7d4f9e1d248a",
+        "newline_normalized_sha256": "b2dd61141033bbc178d529272e2ddf66400b721b372f633257fc7d4f9e1d248a"
+      },
+      "harness/tests/test_pattern_output_errors.py": {
+        "sha256": "bb43ace275e5e39c61c050793b11c54d9fcb936655faa6370274abb91ea95c83",
+        "newline_normalized_sha256": "bb43ace275e5e39c61c050793b11c54d9fcb936655faa6370274abb91ea95c83"
+      },
+      "harness/tests/test_pattern_rate_limits.py": {
+        "sha256": "d9d805f08ae99cc54cc6225f3635c5fdb17d32e6d8fd3b78e3cf78585fccd7e7",
+        "newline_normalized_sha256": "d9d805f08ae99cc54cc6225f3635c5fdb17d32e6d8fd3b78e3cf78585fccd7e7"
+      },
+      "harness/tests/test_pattern_evaluation.py": {
+        "sha256": "4bd30a2221b17df42a1d5d0f188d423bebe65bd49511d01eb6e38c025bfa0152",
+        "newline_normalized_sha256": "4bd30a2221b17df42a1d5d0f188d423bebe65bd49511d01eb6e38c025bfa0152"
+      },
+      "labs/lab01/tests/test_finalize.py": {
+        "sha256": "31d7531b556fc8077eaad0bb69f4a539b497a787ceca4516089b37992b403a07",
+        "newline_normalized_sha256": "31d7531b556fc8077eaad0bb69f4a539b497a787ceca4516089b37992b403a07"
+      },
+      "harness/fsi_ft/evaluate.py": {
+        "sha256": "a125c2da6f5a97f7a54898f08f3584c8bd4d82ecabca2468e251226095f37cfc",
+        "newline_normalized_sha256": "a125c2da6f5a97f7a54898f08f3584c8bd4d82ecabca2468e251226095f37cfc"
+      },
+      "harness/fsi_ft/stats.py": {
+        "sha256": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+        "newline_normalized_sha256": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545"
+      }
+    },
+    "scoring_code_sha256": "e4f1a8a808501647b0416180aff4af514ffcdf49c04873bb580757f91ee5e30f",
+    "previous_validation": {
+      "commit": "51d1ce7",
+      "checks": [
+        {
+          "job": "J334",
+          "result": "76 passed",
+          "scope": "Two observed nested parser error families, payload redaction, malformed near matches, immediate fail-fast errors, HTTP429 policy, failed-row persistence, request-bound budget settlement, both historical pending-reservation recoveries, exact paired denominator, continued/resumed dispatch, visible missing usage and break-even reason, prior pattern evaluator/finalizer regressions"
+        }
+      ]
+    }
+  },
+  "scoring_code_sha256": "e27014736fafea3b8e529299d58f417ff6ea4cb578c5a5f2410b447014941ba0",
+  "observed_message_classifier_checks": [
+    {
+      "source": "evidence/lab01/trackA/serving-header-error-recovery.json",
+      "code": "unexpected_message_header_tokens",
+      "message_sha256": "4ec7e6ca17c6bd0654d8985b8fba0382f25e50a030c7e6d8a9293a65030b1211",
+      "raw_payload_retained": false,
+      "paid_operations": false
+    },
+    {
+      "source_job": "J338",
+      "code": "unexpected_message_header_tokens",
+      "message_sha256": "c2be428d70931eab03651a2d6f08ee04ade46dcd4d88603f729e92e01c220012",
+      "raw_payload_retained": false,
+      "paid_operations": false
+    }
+  ],
+  "source_coverage_note": "J345 executed only the two files in its command. The other test source hashes bind historical regression scope; their earlier test executions are retained under previous_validation."
+}

@@ -1,0 +1,44 @@
+{
+  "task": "T78",
+  "operation": "J803-A3-no-dispatch-direct-resume-audit",
+  "at": "2026-12-12T20:59:37+00:00",
+  "failure_sha256": "75c3b9eacb70edf76031cc9d89ea091109951d3c36a830b6d0ac52ba1e4c9dc1",
+  "queue_sha256": "adf81f2933e4076be1fc77657bd370dcdbf7653058fd838c57ca7b15d66f7c9c",
+  "source_sha256": {
+    "evidence/round2/recipe.json": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+    "labs/round2/serving.py": "a4f325c386a1b74362a65198323f76cae164b396c3dfb61bef1a4323c9d0e56a",
+    "labs/round2/pilot_validation.py": "ee9d9455fd51d6946951de6deb98436eba5925197260da4922cbcd049c7aa885",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "labs/round2/evaluate.py": "4e9cdf1c437347e698aa82ddd7c4143cbbb3e42c0f0997996ebbb84ad9df04ba",
+    "labs/round2/reconcile_j677.py": "5e18b54e8fdb11fb9e69249abb83670df1f1b4d281050e25ec7b559fc9686516"
+  },
+  "absence": {
+    "task": "T78",
+    "candidate_id": "a-extract-e3-lr03",
+    "name": "fsi-r2-a-extract-e3-78a1",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "method": "GET",
+    "http_status": 404,
+    "error_code": "NotFound",
+    "observed_at": "2026-12-12T20:59:33+00:00",
+    "cloud_mutations": 0
+  },
+  "guard": {
+    "at": "2026-12-12T20:59:19+00:00",
+    "status": "running",
+    "ready_for_admission": true,
+    "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "source_sha256": "a4f325c386a1b74362a65198323f76cae164b396c3dfb61bef1a4323c9d0e56a",
+    "deadline_epoch": 1797127523.668842,
+    "errors": []
+  },
+  "cloud_mutations": 0,
+  "queue_mutations": 0,
+  "captured_response_changes": 0,
+  "prior_intent": false,
+  "prior_inference": false,
+  "deadline_changes": 0,
+  "root_cause": "UNVERIFIED: ValueError message was not saved",
+  "resume_route": "Existing serving.validate_candidate, exact source; failed receipt retained; first serving attempt only"
+}

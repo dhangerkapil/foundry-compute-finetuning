@@ -1,0 +1,327 @@
+[
+ {
+  "id": "mtmx-chrgbr-sha",
+  "bug_class": "wrong charge-bearer mapping",
+  "edits": [
+   {
+    "file": "mtmx/mapping.py",
+    "find": "\"SHA\": \"SHAR\"}",
+    "replace": "\"SHA\": \"DEBT\"}"
+   }
+  ],
+  "ticket": "Correspondents report that shared-charge payments (71A SHA) arrive on the MX side as if the debtor pays all charges. Example: FX-REF-0001 with 71A SHA went out with ChrgBr DEBT, so the intermediary did not deduct its fee.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/mapping.py",
+      "find": "\"SHA\": \"DEBT\"}",
+      "replace": "\"SHA\": \"SHA\"}"
+     }
+    ],
+    "why": "copies the MT code instead of the ISO code SHAR"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-amount-frac-pad",
+  "bug_class": "comma-decimal amount padded on the wrong side",
+  "edits": [
+   {
+    "file": "mtmx/amounts.py",
+    "find": "frac.ljust(units, \"0\")",
+    "replace": "frac.zfill(units)"
+   }
+  ],
+  "ticket": "Settlement amounts with a single decimal digit are wrong in the cents. Example: 32A 250314EUR12500,5 produced IntrBkSttlmAmt 12500.05 instead of 12500.50. Amounts like 1000,25 are fine.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/amounts.py",
+      "find": "frac.zfill(units)",
+      "replace": "frac.rjust(units, \"0\")"
+     }
+    ],
+    "why": "rjust with zeros is the same left padding"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-jpy-minor",
+  "bug_class": "zero-decimal currency minor units",
+  "edits": [
+   {
+    "file": "mtmx/amounts.py",
+    "find": "\"JPY\": 0,",
+    "replace": "\"JPY\": 2,"
+   }
+  ],
+  "ticket": "Yen payments go out with two decimals and the MX network rejects them. Example: 32A 250314JPY1500000, became IntrBkSttlmAmt 1500000.00, but JPY has no minor unit. A yen amount with decimals such as 1500,50 is also accepted when it should be rejected.",
+  "near_miss": []
+ },
+ {
+  "id": "mtmx-instdamt-always",
+  "bug_class": "optional element emitted when its source field is absent",
+  "edits": [
+   {
+    "file": "mtmx/mapping.py",
+    "find": "instructed_text = f.get(\"33B\")",
+    "replace": "instructed_text = f.get(\"33B\", settlement[6:])"
+   }
+  ],
+  "ticket": "Every pacs.008 now carries InstdAmt, even when the MT103 has no 33B. Example: FX-REF-0001 (no 33B) shows InstdAmt EUR 12500.50 copied from 32A; downstream treats it as a customer-instructed amount and flags a mismatch.",
+  "near_miss": []
+ },
+ {
+  "id": "mtmx-rmtinf-empty",
+  "bug_class": "empty optional element emitted",
+  "edits": [
+   {
+    "file": "mtmx/mapping.py",
+    "find": "    if ustrd:\n",
+    "replace": "    if \"70\" in f:\n"
+   }
+  ],
+  "ticket": "Messages whose field 70 holds only the /ROC/ reference are rejected by the MX schema check because RmtInf/Ustrd is empty. Example: 70 = /ROC/ONLY-E2E-REF produced RmtInf with an empty Ustrd.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/mapping.py",
+      "find": "    if \"70\" in f:\n",
+      "replace": "    if f.get(\"70\"):\n"
+     }
+    ],
+    "why": "still emits an empty Ustrd when 70 has only the ROC line"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-join-space",
+  "bug_class": "line join adds a space inside a wrapped word",
+  "edits": [
+   {
+    "file": "mtmx/truncation.py",
+    "find": "len(line) < LINE:",
+    "replace": "len(line) <= LINE:"
+   }
+  ],
+  "ticket": "Remittance text that was wrapped mid-word in field 70 comes out split on the MX side. Example: line 1 ends 'TO 2' and line 2 starts '025-0004', and Ustrd reads 'TO 2 025-0004' instead of 'TO 2025-0004'.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/truncation.py",
+      "find": "len(line) <= LINE:",
+      "replace": "False:"
+     }
+    ],
+    "why": "never adds a space, so short lines run together"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-wrap-boundary",
+  "bug_class": "35-character line off-by-one",
+  "edits": [
+   {
+    "file": "mtmx/truncation.py",
+    "find": "window = rest[:LINE + 1]",
+    "replace": "window = rest[:LINE]"
+   }
+  ],
+  "ticket": "MX to MT conversion wraps lines one word early when a word ends exactly at character 35. Example: 'PAYMENT OF INVOICES NUMBER 12345678 AND 7654321 FOR Q1' gives a first line 'PAYMENT OF INVOICES NUMBER', although 'PAYMENT OF INVOICES NUMBER 12345678' is exactly 35 characters.",
+  "near_miss": []
+ },
+ {
+  "id": "mtmx-trunc-indicator",
+  "bug_class": "truncation indicator makes the line too long",
+  "edits": [
+   {
+    "file": "mtmx/truncation.py",
+    "find": "last[:LINE - 1] + \"+\" if len(last) >= LINE else last + \"+\"",
+    "replace": "last + \"+\""
+   }
+  ],
+  "ticket": "MT103s built from long remittance text fail network validation with a 36-character line in field 70. Example: 150 characters of text gave a fourth line of 35 characters plus '+'.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/truncation.py",
+      "find": "kept[-1] = last + \"+\"",
+      "replace": "kept[-1] = last[:-1] + \"+\""
+     }
+    ],
+    "why": "always overwrites the last character, even on short lines"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-safe-start-dash",
+  "bug_class": "line-start character rule incomplete",
+  "edits": [
+   {
+    "file": "mtmx/truncation.py",
+    "find": "line.startswith(\":\") or line.startswith(\"-\")",
+    "replace": "line.startswith(\":\")"
+   }
+  ],
+  "ticket": "The network rejects MT103s whose beneficiary address line starts with a hyphen. Example: address '-BLOCK C, UNIT 4' was written as is; lines starting with a colon are already handled.",
+  "near_miss": []
+ },
+ {
+  "id": "mtmx-feb29",
+  "bug_class": "leap-year date validation",
+  "edits": [
+   {
+    "file": "mtmx/fields.py",
+    "find": "return 29 if leap else 28",
+    "replace": "return 29"
+   }
+  ],
+  "ticket": "A test message with value date 250229 (29 February 2025, not a leap year) was translated with IntrBkSttlmDt 2025-02-29 instead of being rejected as an invalid date.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/fields.py",
+      "find": "        return 29\n",
+      "replace": "        return 29 if year % 4 == 0 and year > 2000 else 28\n"
+     }
+    ],
+    "why": "fixes 2025 but breaks 2000, a leap year by the 400 rule"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-iban-detect",
+  "bug_class": "IBAN against proprietary account detection",
+  "edits": [
+   {
+    "file": "mtmx/mapping.py",
+    "find": "and account[2:4].isdigit() ",
+    "replace": ""
+   }
+  ],
+  "ticket": "A US beneficiary account ACCT1234567890123 was sent as CdtrAcct IBAN and the creditor agent rejected it as an invalid IBAN. It is a proprietary account number and should go in Othr.",
+  "near_miss": []
+ },
+ {
+  "id": "mtmx-71f-repeat",
+  "bug_class": "repeating field collapsed to its last occurrence",
+  "edits": [
+   {
+    "file": "mtmx/fields.py",
+    "find": "REPEATABLE = (\"71F\",)",
+    "replace": "REPEATABLE = ()"
+   },
+   {
+    "file": "mtmx/mapping.py",
+    "find": "    for value in fields.get(\"71F\", []):\n",
+    "replace": "    found = fields.get(\"71F\", [])\n    for value in ([found] if isinstance(found, str) else found):\n"
+   }
+  ],
+  "ticket": "Payments with more than one sender's charge (several 71F fields) lose charges. Example: 71A BEN with 71F EUR10, and 71F USD7,5 shows only the USD 7.50 charge in ChrgsInf.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/fields.py",
+      "find": "REPEATABLE = ()",
+      "replace": "REPEATABLE = (\"71G\",)"
+     }
+    ],
+    "why": "marks the wrong tag as repeatable"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-charset-address",
+  "bug_class": "character-set conversion missing",
+  "edits": [
+   {
+    "file": "mtmx/charset.py",
+    "find": "\"ü\": \"ue\", \"ß\": \"ss\",",
+    "replace": "\"ü\": \"ue\","
+   },
+   {
+    "file": "mtmx/truncation.py",
+    "find": "lines.extend(wrap(to_x(line)))",
+    "replace": "lines.extend(wrap(line))"
+   }
+  ],
+  "ticket": "MT103s generated for German beneficiaries are rejected for invalid characters. Example: address 'Straße des 17. Juni 135' was written unchanged into the MT party lines, and a name containing ß gets a full stop instead of 'ss'.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/truncation.py",
+      "find": "lines.extend(wrap(line))",
+      "replace": "lines.extend(wrap(to_x(line)))"
+     }
+    ],
+    "why": "fixes the address path but leaves the missing transliteration"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-charges-ccy",
+  "bug_class": "charge amount in the wrong currency and minor units",
+  "edits": [
+   {
+    "file": "mtmx/amounts.py",
+    "find": "\"KWD\": 3,",
+    "replace": "\"KWD\": 2,"
+   },
+   {
+    "file": "mtmx/mapping.py",
+    "find": "        amount = amount_element(value)\n",
+    "replace": "        amount = amount_element(fields[\"32A\"][6:9] + value[3:])\n"
+   }
+  ],
+  "ticket": "Kuwaiti dinar payments fail and their charges are wrong. Example: 32A 250314KWD1500,125 is rejected as an invalid amount, and a 71F USD15, charge on the same payment is shown in KWD.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/amounts.py",
+      "find": "\"KWD\": 2,",
+      "replace": "\"KWD\": 3,"
+     }
+    ],
+    "why": "fixes minor units but charges still take the settlement currency"
+   }
+  ]
+ },
+ {
+  "id": "mtmx-rate-36",
+  "bug_class": "exchange-rate formatting and presence rule",
+  "edits": [
+   {
+    "file": "mtmx/amounts.py",
+    "find": "    frac = frac.rstrip(\"0\")\n    if frac == \"\":",
+    "replace": "    if frac == \"\":"
+   },
+   {
+    "file": "mtmx/mapping.py",
+    "find": "if \"36\" in f and not needs_rate:",
+    "replace": "if \"36\" in f and instructed_text is None:"
+   }
+  ],
+  "ticket": "Two FX problems since the last release: XchgRate keeps trailing zeros (36 0,912300 shows 0.912300), and a same-currency 33B with a 36 rate is translated instead of being rejected.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "mtmx/mapping.py",
+      "find": "if \"36\" in f and instructed_text is None:",
+      "replace": "if \"36\" in f and not needs_rate:"
+     }
+    ],
+    "why": "fixes the presence rule but not the trailing zeros"
+   }
+  ]
+ }
+]

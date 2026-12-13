@@ -1,0 +1,181 @@
+"""Finish only the frozen A realistic capture, request cleanup, then report."""
+from datetime import datetime, UTC
+from contextlib import redirect_stdout
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from labs.lab00.run_cloud import enabled
+
+# The project stop switch precedes every operation and every bounded wait.
+enabled()
+from fsi_ft.evaluate import canonical_hash
+from labs.round2 import scoped_eval, scoped_host
+
+PLAN = ROOT / "evidence/round2/scoped/t78-o20-20261213-a/plan.json"
+PLAN_FILE_SHA = "48bad9447263dd808996e73ddf20c741e9d52ff3582df505f38c28359cb059e8"
+DEADLINE = datetime(2026, 12, 13, 5, 45, tzinfo=UTC).timestamp()
+PUBLIC = PLAN.parent / "a-extract"
+
+
+def emit(event, **fields):
+    print(json.dumps({"event": event, "at": datetime.now(UTC).isoformat(), **fields}), flush=True)
+
+
+def pause(until):
+    enabled()
+    remaining = until - time.time()
+    if remaining <= 0:
+        raise TimeoutError("Bounded completion wait expired")
+    time.sleep(min(10, remaining))
+    enabled()
+
+
+def checked_plan():
+    if hashlib.sha256(PLAN.read_bytes()).hexdigest() != PLAN_FILE_SHA:
+        raise ValueError("Exact A plan file changed")
+    plan = scoped_eval.read(PLAN)
+    digest = scoped_eval.validate_plan(plan, ROOT, check_files=False, rebuild_selection=False)
+    if plan["id"] != "t78-o20-20261213-a" or set(plan["packs"]) != {"a-extract"}:
+        raise ValueError("Unexpected A capture plan")
+    return plan, digest
+
+
+def complete(role, split, plan_sha, expected_n):
+    path = PUBLIC / role / split / "result.json"
+    if not path.exists():
+        return False
+    try:
+        value = scoped_eval.read(path)
+        raw = scoped_eval.read(path.with_name("raw.json"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        # Immutable publication writes these files directly. Polling may see
+        # a just-created file before its JSON body is finished; never dispatch
+        # another request to repair it. The same absolute wait deadline applies.
+        return False
+    if (value.get("task") != "T78" or value.get("pack") != "a-extract"
+            or value.get("role") != role or value.get("split") != split
+            or value.get("complete") is not True or value.get("plan_sha256") != plan_sha
+            or len(value.get("rows", [])) != expected_n or len(raw) != expected_n
+            or value.get("rows_sha256") != canonical_hash(value["rows"])
+            or value.get("raw_sha256") != canonical_hash(raw)):
+        raise ValueError("Saved A capture identity, shape or content hash changed")
+    return True
+
+
+def stopped_serverless(pack, plan):
+    _, public = scoped_host.paths(pack)
+    path = public / "state.json"
+    if not path.exists():
+        return False
+    state, intent = scoped_eval.read(path), scoped_eval.read(public / "intent.json")
+    model = plan["packs"][pack]["models"]["round2"]
+    if (state.get("intent_sha256") != canonical_hash(intent)
+            or intent.get("name") != model["deployment"] or intent.get("model") != model["model"]
+            or intent.get("selection_sha256") != plan["selection_ref"]["sha256"]
+            or state.get("name") != model["deployment"]
+            or state.get("created_at") != model["identity"]["created_at"]):
+        raise ValueError("Cleanup receipt belongs to another serverless incarnation")
+    return state.get("status") in {"deleted", "already_absent"} and bool(state.get("absent_at"))
+
+
+def stopped_base(plan):
+    path = ROOT / "evidence/round2/scoped-hosting/base/managed.json"
+    if not path.exists():
+        return False
+    value = scoped_eval.read(path)
+    model = plan["packs"]["a-extract"]["models"]["base"]
+    identity = model["identity"]
+    if (value.get("name") != model["deployment"]
+            or any(value.get(key) != identity[key] for key in
+                   ("account_sha256", "created_at", "create_requested_at", "accepted_at", "request"))
+            or value.get("deployment", {}).get("systemData", {}).get("createdAt") != identity["service_created_at"]):
+        raise ValueError("Managed cleanup receipt belongs to another incarnation")
+    return value.get("status") in {"deleted", "already_absent"} and bool(value.get("deleted_at"))
+
+
+def admitted():
+    enabled()
+    if time.time() >= DEADLINE:
+        raise TimeoutError("A completion capture deadline expired")
+
+
+def main():
+    phase, plan, plan_sha, failure = "wait_for_plan", None, None, None
+    stop_failed = False
+    try:
+        while not PLAN.is_file():
+            pause(DEADLINE)
+        admitted()
+        plan, plan_sha = checked_plan()
+        phase = "wait_for_round2_sealed"
+        emit(phase, deadline="2026-12-13T05:45:00Z")
+        while not complete("round2", "sealed-v2", plan_sha, 100):
+            pause(DEADLINE)
+        checked_plan()
+        emit("round2_sealed_complete", n=100)
+        phase = "round2_realistic_capture"
+        admitted()
+        # Preserve the registered capture, including its no-replay admission.
+        # Per-item diagnostics stay in the existing saved capture archives.
+        with redirect_stdout(io.StringIO()):
+            scoped_eval.capture(plan, "a-extract", "round2", "realistic",
+                                concurrency=4, enabled_check=admitted)
+        if not complete("round2", "realistic", plan_sha, 20):
+            raise ValueError("Realistic capture did not publish complete evidence")
+        emit("round2_realistic_complete", n=20)
+    except BaseException as error:
+        failure = type(error).__name__
+        emit("completion_failed", phase=phase, error_type=failure)
+    finally:
+        try:
+            result = subprocess.run([sys.executable, "-m", "labs.round2.scoped_host", "request-stop",
+                                     "--pack", "a-extract"], cwd=ROOT, capture_output=True, timeout=60)
+            if result.returncode:
+                raise RuntimeError("Selected A stop request did not succeed")
+            emit("a_stop_requested")
+        except BaseException as error:
+            emit("a_stop_request_failed", error_type=type(error).__name__)
+            stop_failed = True
+    if stop_failed:
+        return 1
+    try:
+        if plan is None:
+            plan, plan_sha = checked_plan()
+        phase = "wait_for_cleanup"
+        until = time.time() + 300
+        b_plan = scoped_eval.read(ROOT / "evidence/round2/scoped/t78-o20-20261213-b/plan.json")
+        while not (stopped_serverless("a-extract", plan) and stopped_base(plan)
+                   and stopped_serverless("b-code", b_plan)):
+            pause(until)
+        emit("all_measurement_cleanup_confirmed")
+        if failure:
+            return 1
+        phase = "final_report_admission"
+        checked_plan()
+        if not all(complete(role, "sealed-v2", plan_sha, 100) for role in ("base", "round2")):
+            raise ValueError("Both complete A sealed captures are required")
+        # Avoid freezing a partial realistic presentation while root completes its cell.
+        if not all(complete(role, "realistic", plan_sha, 20) for role in ("base", "round2")):
+            raise ValueError("Both planned A realistic captures are required")
+        enabled()
+        phase = "final_report"
+        result = subprocess.run([sys.executable, str(ROOT / "outputs/round2/final_o20_report.py")],
+                                cwd=ROOT, capture_output=True, timeout=180)
+        if result.returncode:
+            raise RuntimeError("Final reporting helper failed")
+        emit("final_report_complete", scorecard="evidence/round2/scorecard.md")
+        return 0
+    except BaseException as error:
+        emit("completion_failed", phase=phase, error_type=type(error).__name__)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

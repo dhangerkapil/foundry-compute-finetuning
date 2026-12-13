@@ -1,0 +1,384 @@
+{
+  "task": "T63",
+  "observed_at": "2026-12-11T14:29:56.673474+00:00",
+  "status": "partially_completed_with_service_failure",
+  "scope": "Read-only cross-check of terminal service journals, public receipts, frozen sources and registry ownership. Saved-response deterministic exact match only; paired intervals and other local metrics are outside this service projection.",
+  "definitions": 8,
+  "submitted_runs": 16,
+  "verified_completed_runs": 15,
+  "failed_runs": 1,
+  "submitted_rows": 2560,
+  "graded_rows": 2260,
+  "unscored_service_rows": 300,
+  "registered_resources": 24,
+  "recorded_posts": 24,
+  "verified_paired_splits": 7,
+  "unverified_service_pair": "a-code test",
+  "limitation": "A coding base test evaluation failed with a service-system error and zero output items. Its service test pair is unverified. All 300 submitted IDs were unique. The complete local frozen paired comparison remains valid and unchanged. No replacement run was created.",
+  "failures": [
+    {
+      "pack": "a-code",
+      "run": "test-base",
+      "run_id": "evalrun_2034060289984819945773ec0ad7c365",
+      "error": {
+        "code": "SystemError",
+        "message": "Evaluation system error: cannot reindex on an axis with duplicate labels",
+        "correlation_id": "",
+        "inner_error": {
+          "code": "InternalServerError"
+        }
+      },
+      "submitted_items": 300,
+      "unique_item_ids": 300,
+      "interpretation": "Service system failure, not a scored result; do not claim this service pair or treat all rows as model errors.",
+      "output_items_returned": 0,
+      "output_items_http_status": 200,
+      "output_items_probe_at": "2026-12-11T14:26:30.600357+00:00",
+      "probe_sha256": "96508a17d27c2d5a1c5830d1e3cfa04232d990446727eacb6f69d2a2ac52ea2a"
+    }
+  ],
+  "new_inference_calls": 0,
+  "replacement_runs": 0,
+  "additional_resources_during_recovery": 0,
+  "model_usage_present": false,
+  "service_cost_usd": null,
+  "retained_service_allowance_usd": 8,
+  "cost_note": "No model usage does not prove zero service cost. Parent retains the prelogged allowance until billing reconciliation.",
+  "delete_by": "2026-12-17T06:12:00Z",
+  "packs": [
+    {
+      "pack": "a-extract",
+      "receipt": "evidence/lab01/trackA/foundry-evaluation.json",
+      "receipt_sha256": "0c8375441e58028af571dcae2e974854229a046969bdff9abd6ede5bba819793",
+      "series_id": "550ec8a345352f2196fe6f47ac1215a5c93d4b6902788be60b05c61f4d5bee35",
+      "definitions": {
+        "test": "eval_6e2d94176b5c491bb46be60b36618908",
+        "realistic": "eval_213c7462846d4870b466aeb48d6a4d24"
+      },
+      "runs": {
+        "test-base": {
+          "run_id": "evalrun_ad55f2943ffb4918ae37ce1ef74418f9",
+          "result_counts": {
+            "total": 300,
+            "passed": 152,
+            "failed": 148,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "test-tuned": {
+          "run_id": "evalrun_9bd6a6a53383465aba19f68ba788e39a",
+          "result_counts": {
+            "total": 300,
+            "passed": 235,
+            "failed": 65,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 3,
+          "reconstructed_response_count": 3,
+          "reconstruction_basis_sha256": "d0825489feb009bd094ffefb2a119e6b9321aad8a68195c89d9bf648677b6cb8"
+        },
+        "realistic-base": {
+          "run_id": "evalrun_9af149e441eb4071842e0f48a904ff92",
+          "result_counts": {
+            "total": 20,
+            "passed": 9,
+            "failed": 11,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "realistic-tuned": {
+          "run_id": "evalrun_f260dd1dd68a42b8ae416d4abb9226e7",
+          "result_counts": {
+            "total": 20,
+            "passed": 13,
+            "failed": 7,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        }
+      },
+      "service_status": "completed",
+      "test_pair_verified": true,
+      "realistic_pair_verified": true,
+      "source_files_reverified": 859,
+      "private_configuration_absent": true
+    },
+    {
+      "pack": "a-code",
+      "receipt": "evidence/lab02/trackA/foundry-evaluation.json",
+      "receipt_sha256": "2c3f18f5127a00c796a285ac9b31465972445edd854a0683ff3ac1645aec81b5",
+      "series_id": "7464becd7f9418bd67d317f0e07a41db52b17285b9d3266f3c7ec6138120bdcf",
+      "definitions": {
+        "test": "eval_a418429a76974bec92ffcc3ae57eda16",
+        "realistic": "eval_f58ade587d45483d8b3cfc36c60926de"
+      },
+      "runs": {
+        "test-base": {
+          "run_id": "evalrun_2034060289984819945773ec0ad7c365",
+          "result_counts": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0
+          },
+          "verified": false,
+          "status": "failed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "test-tuned": {
+          "run_id": "evalrun_736688daac0a44aeb9c3ad99cc59d64f",
+          "result_counts": {
+            "total": 300,
+            "passed": 276,
+            "failed": 24,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "realistic-base": {
+          "run_id": "evalrun_3fbdafe4d0154beaac101ba45cab0ce2",
+          "result_counts": {
+            "total": 20,
+            "passed": 19,
+            "failed": 1,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "realistic-tuned": {
+          "run_id": "evalrun_92641f63e79c45e5847c6d9b10c8c246",
+          "result_counts": {
+            "total": 20,
+            "passed": 20,
+            "failed": 0,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        }
+      },
+      "service_status": "incomplete",
+      "test_pair_verified": false,
+      "realistic_pair_verified": true,
+      "source_files_reverified": 2486,
+      "private_configuration_absent": true
+    },
+    {
+      "pack": "b-extract",
+      "receipt": "evidence/lab01/trackB/foundry-evaluation.json",
+      "receipt_sha256": "d542c8bcb674fe1f102a075a0d361eedc1239f6f787e030f73b7b5f2919afe6e",
+      "series_id": "68f53e932da217aa6a0767beda2bb035b6da4b19be49318621ad9c65b54dee1e",
+      "definitions": {
+        "test": "eval_3032a849ea764f959a3e340bf4015ecf",
+        "realistic": "eval_03511f6bfcca4322bab103a08dd99886"
+      },
+      "runs": {
+        "test-base": {
+          "run_id": "evalrun_dfa9d2582e2d4d18a47a08b2a7b87d82",
+          "result_counts": {
+            "total": 300,
+            "passed": 138,
+            "failed": 162,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "test-tuned": {
+          "run_id": "evalrun_79bba65e5fc6428c85ea8bfbc1246107",
+          "result_counts": {
+            "total": 300,
+            "passed": 276,
+            "failed": 24,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "realistic-base": {
+          "run_id": "evalrun_8977ce2721fc4a6cbefb944993639ee9",
+          "result_counts": {
+            "total": 20,
+            "passed": 7,
+            "failed": 13,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "realistic-tuned": {
+          "run_id": "evalrun_83db546052c14322bb3cf9f7284c3c14",
+          "result_counts": {
+            "total": 20,
+            "passed": 7,
+            "failed": 13,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        }
+      },
+      "service_status": "completed",
+      "test_pair_verified": true,
+      "realistic_pair_verified": true,
+      "source_files_reverified": 861,
+      "private_configuration_absent": true
+    },
+    {
+      "pack": "b-code",
+      "receipt": "evidence/lab02/trackB/foundry-evaluation.json",
+      "receipt_sha256": "810d6f73095c5990afb568f535a5ad8bf32dbbeda3616fac12e7a835830632fd",
+      "series_id": "3509ce3c47cfdc44e5ec8438d84c0bafa1f7915d3188296d06fbb4f8810b4094",
+      "definitions": {
+        "test": "eval_bc0b759c6188490fb72cd5dc9563d0e5",
+        "realistic": "eval_251ea092e6084f8aaeacfdfafc0c2f6a"
+      },
+      "runs": {
+        "test-base": {
+          "run_id": "evalrun_1bf85ece10be48cf8e4f2357488f0a7f",
+          "result_counts": {
+            "total": 300,
+            "passed": 217,
+            "failed": 83,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "test-tuned": {
+          "run_id": "evalrun_d90512b00b134648a9eae0986c890a95",
+          "result_counts": {
+            "total": 300,
+            "passed": 258,
+            "failed": 42,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 1,
+          "reconstructed_response_count": 1,
+          "reconstruction_basis_sha256": "fa4c64e02f759670d131f7fdb5c2b217fdfa9804d197bbf683f9a1b831b86ace"
+        },
+        "realistic-base": {
+          "run_id": "evalrun_4c9eb4a17b6742c4a050714e320925ae",
+          "result_counts": {
+            "total": 20,
+            "passed": 18,
+            "failed": 2,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        },
+        "realistic-tuned": {
+          "run_id": "evalrun_d724068e82b54c248747d07660a0cc00",
+          "result_counts": {
+            "total": 20,
+            "passed": 15,
+            "failed": 5,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verified": true,
+          "status": "completed",
+          "model_usage_present": false,
+          "model_request_failures": 0,
+          "reconstructed_response_count": 0,
+          "reconstruction_basis_sha256": null
+        }
+      },
+      "service_status": "completed",
+      "test_pair_verified": true,
+      "realistic_pair_verified": true,
+      "source_files_reverified": 2692,
+      "private_configuration_absent": true
+    }
+  ],
+  "validation_job": "J399",
+  "validation_return_code": 0,
+  "service_jobs": {
+    "a-extract": "J375",
+    "a-code_initial": "J378",
+    "a-code_resume": "J393",
+    "b-extract": "J379",
+    "b-code": "J380"
+  },
+  "read_only_reconciliation_job": "J397",
+  "output_items_probe_job": "J394",
+  "public_receipt_format": "LF line endings; JSON semantic equality checked after normalization. Original private journals remain unchanged."
+}

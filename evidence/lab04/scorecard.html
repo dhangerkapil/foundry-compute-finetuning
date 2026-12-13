@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 4 observed MAI results</title><style>
+body{font:17px/1.6 system-ui,sans-serif;color:#14273d;background:#f4f7fb;margin:0}
+main{max-width:1100px;margin:30px auto;padding:36px 44px;background:white;border-radius:14px}
+h1{font-size:34px;line-height:1.2}h2{margin-top:2em;border-bottom:2px solid #e1e9f3;padding-bottom:6px}h3{font-size:21px}
+a{color:#075cab}table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}th,td{padding:10px 12px;border:1px solid #d9e2ed;text-align:left}
+th{background:#eaf1fa}img{max-width:100%;height:auto}code{overflow-wrap:anywhere}p,li{max-width:1000px}
+@media(max-width:700px){main{padding:20px;margin:0}table{font-size:13px}th,td{padding:6px}}
+</style><main><h1>Lab 4: observed MAI results</h1>
+<p>Snapshot: 2026-12-12T00:10:56+00:00. Training status: <strong>succeeded</strong>. Serving: <strong>scored</strong>.
+<a href="t75-retry1/training-submit.json">Accepted job</a> · <a href="t75-retry1/report-status.json">status snapshot</a> · <a href="t75-retry1/serving-outcome.json">serving receipt</a>.</p>
+<h2>Attempts kept separately</h2>
+<table>
+<thead>
+<tr>
+  <th>Attempt</th>
+  <th>Job</th>
+  <th>Status</th>
+  <th style="text-align:right">Service-reported billed hours</th>
+  <th>Final model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="t75/training-status.json">First attempt</a></td>
+  <td><code>ftjob-01027c3d0dd14a3eadbc219497c7cf3a</code></td>
+  <td>failed</td>
+  <td style="text-align:right">0.000</td>
+  <td>No final model</td>
+</tr>
+<tr>
+  <td><a href="t75-retry1/report-status.json">Q34 corrected retry</a></td>
+  <td><code>ftjob-e2c79e98a86149efbf52a1795260b782</code></td>
+  <td>succeeded</td>
+  <td style="text-align:right">1.250</td>
+  <td>Returned</td>
+</tr>
+</tbody>
+</table>
+<p>Reported hours are service usage evidence, not invoices. A failed attempt cannot establish completion cost.</p>
+<p>Q34 authorizes this one corrected retry with <code>pass_threshold = 0.5</code>. The executable revision 1.2.0 grader source is unchanged; the request hashes confirm that (<a href="t75/training-request.json">first request</a>, <a href="t75-retry1/training-request.json">retry request</a>). Training settings and frozen datasets remain fixed. This is a configuration correction, not selection on frozen-test results (<a href="t75-retry1/retry-payload-diff.json">exact payload difference</a>).</p>
+<p>The base has <strong>no deployed score</strong>. Earlier serving attempts were rejected
+(<a href="base-arm-error.json">Global Standard response</a>, <a href="base-developer-arm-error.json">Developer response</a>).
+Only the two authorized T75 MAI1 attempts use first and final service validation telemetry in place of a deployed-base comparison.
+It does not supply a paired base-versus-tuned test or a fine-tuning improvement claim.</p>
+<h2>Service validation telemetry</h2>
+<p>Mean grader reward on <strong>10 validation tasks</strong>, including the edit penalty,
+<strong>not pass@1</strong>. These tasks are separate from the 20 frozen deployed-model tests.
+<a href="../../labs/lab04/grader.py">Grader</a> · <a href="t75-retry1/telemetry.json">saved telemetry</a>.</p>
+<table>
+<thead>
+<tr>
+  <th>Observation</th>
+  <th>Reported value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>First validation reward</td>
+  <td>0.896071, step 0</td>
+</tr>
+<tr>
+  <td>Final validation reward</td>
+  <td>0.798571, step 5</td>
+</tr>
+<tr>
+  <td>Validation at service step 0</td>
+  <td>reported</td>
+</tr>
+<tr>
+  <td>Paired 95% interval</td>
+  <td>Unavailable from aggregate rewards</td>
+</tr>
+<tr>
+  <td>Significance</td>
+  <td>No significance test possible from these aggregates</td>
+</tr>
+</tbody>
+</table>
+<p>The final job model is chosen without selecting on validation or frozen test scores.
+No deployed untuned score is inferred even if a service step 0 is reported.</p>
+<p><img src="t75-retry1/training.png" alt="Observed service reward points" /></p>
+<h2>Frozen deployed-model results</h2>
+<p>The frontier is a different model used as a reference. Each result uses one
+first response per case, the same frozen prompt and the hidden tests. Request
+errors remain failed cases. Individual Wilson intervals describe each model's
+pass rate; they are not paired fine-tuning-effect intervals.</p>
+<h3>All 20 frozen tasks</h3>
+<table>
+<thead>
+<tr>
+  <th>Deployment result</th>
+  <th style="text-align:right">n</th>
+  <th style="text-align:right">Pass@1</th>
+  <th>Wilson 95% interval</th>
+  <th style="text-align:right">Request errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Final tuned model (after)</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">20/20 (100.0%)</td>
+  <td>83.9% to 100.0%</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>Frontier reference (different model)</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">20/20 (100.0%)</td>
+  <td>83.9% to 100.0%</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<h3>10 ordinary synthetic tasks</h3>
+<table>
+<thead>
+<tr>
+  <th>Deployment result</th>
+  <th style="text-align:right">n</th>
+  <th style="text-align:right">Pass@1</th>
+  <th>Wilson 95% interval</th>
+  <th style="text-align:right">Request errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Final tuned model (after)</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">10/10 (100.0%)</td>
+  <td>72.2% to 100.0%</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>Frontier reference (different model)</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">10/10 (100.0%)</td>
+  <td>72.2% to 100.0%</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<h3>10 realistic-style synthetic tasks</h3>
+<table>
+<thead>
+<tr>
+  <th>Deployment result</th>
+  <th style="text-align:right">n</th>
+  <th style="text-align:right">Pass@1</th>
+  <th>Wilson 95% interval</th>
+  <th style="text-align:right">Request errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Final tuned model (after)</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">10/10 (100.0%)</td>
+  <td>72.2% to 100.0%</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>Frontier reference (different model)</td>
+  <td style="text-align:right">10</td>
+  <td style="text-align:right">10/10 (100.0%)</td>
+  <td>72.2% to 100.0%</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>All cases, including the realistic-style subset, are synthetic and not human
+gold (<a href="../../data/packs/mai-code-repair/README.md">data provenance</a>). This small
+workshop set does not establish an MVP quality bar.</p>
+<p>Frozen test SHA-256: <code>fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e</code>.</p>
+<h2>Training cost and elapsed time</h2>
+<table>
+<thead>
+<tr>
+  <th>Quantity for this 40-task run</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Training / validation / frozen test tasks</td>
+  <td>40 / 10 / 20</td>
+</tr>
+<tr>
+  <td>Service-reported trained tokens</td>
+  <td>21308</td>
+</tr>
+<tr>
+  <td>Billed job-hours</td>
+  <td>1.2500</td>
+</tr>
+<tr>
+  <td>Training charge estimate from service-reported hours</td>
+  <td>50.0000 USD</td>
+</tr>
+<tr>
+  <td>Observed training-event interval, after explicit paired pauses</td>
+  <td>1.4339 hours</td>
+</tr>
+<tr>
+  <td>Timeline-based estimate, not billing</td>
+  <td>Not used: service-reported billed hours are available</td>
+</tr>
+<tr>
+  <td>Actual invoice cost</td>
+  <td>UNVERIFIED</td>
+</tr>
+<tr>
+  <td>Authorized training allowance</td>
+  <td>USD 120; not a charge</td>
+</tr>
+<tr>
+  <td>Tuned hosting and test inference estimate</td>
+  <td>0.1767 USD</td>
+</tr>
+</tbody>
+</table>
+<p>RFT uses job-hours, not training tokens. Developer is USD 40/job-hour and Global
+USD 80/job-hour in the <a href="t75-retry1/pricing.json">fresh retail receipt</a>. Queue and
+preprocessing are separate from billed training; see the
+<a href="https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management">billing guidance</a>.
+The <a href="t75-retry1/accounting-summary.json">accounting summary</a> retains actual event bounds,
+missing billing fields and uncertainty. Use the <a href="../../docs/labs/lab04-cost-model.md">customer cost method</a>
+for larger datasets, including the added work from interval-1 validation.
+The <a href="t75-retry1/serving-accounting.json">serving accounting</a> distinguishes zero attempted operations from missing token or hosting measurements. This run's uploaded files are archived and deleted (<a href="t75-retry1/artifact-cleanup.json">cleanup</a>).</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning">RFT guide</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management">Cost management</a></li>
+<li><a href="t75-retry1/training-request.json">Immutable request</a></li>
+<li><a href="t75-retry1/telemetry.json">Telemetry and source hashes</a></li>
+<li><a href="t75-retry1/accounting-summary.json">Accounting and source hashes</a></li>
+<li><a href="t75/mai-code-2-probe.json">Current MAI2 access check</a></li>
+</ul>
+</main></html>

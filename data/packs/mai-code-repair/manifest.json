@@ -1,0 +1,47 @@
+{
+  "generator": "labs/lab04/prepare_data.py",
+  "version": "1.2.0",
+  "seed": 0,
+  "randomness": "none",
+  "counts": {
+    "train": 40,
+    "validation": 10,
+    "test": 20
+  },
+  "derived_views": {
+    "realistic": 10,
+    "probe_train": 10
+  },
+  "unique_functions": 70,
+  "topic_counts": {
+    "day_count": 7,
+    "accrued_interest": 7,
+    "settlement": 7,
+    "check_digits": 7,
+    "minor_rounding": 7,
+    "fx_rates": 7,
+    "premium_proration": 7,
+    "loss_ratio": 7,
+    "fee_tiers": 7,
+    "iso_mapping": 7
+  },
+  "sha256": {
+    "train.jsonl": "82655205438d2e7f8a6592af4e880c8b4febb60b444a8aa5a94d60b545188827",
+    "validation.jsonl": "60cb0e1895059284fd6266addd6797e7913ae1be31621db0524c2320ce82742e",
+    "test.jsonl": "fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e",
+    "realistic.jsonl": "d58002e77b900dc0ec19234a27f0654d35ff5e53473c98cebfd08c67e316b365",
+    "probe_train.jsonl": "2d4c4550db32179dc0843f4162b463a747b1784b69ee601eada3d0f1d3765a94"
+  },
+  "test_cohorts": {
+    "synthetic": 10,
+    "realistic": 10
+  },
+  "split_policy": "Reviewed algorithm-family isolation. Explicit membership and closest-pair dispositions are in split-audit.json. Realistic file is a view of test, not 10 additional functions.",
+  "provenance": "Original code and deterministic formula labels. No third-party code or proprietary-model responses used as labels.",
+  "known_limits": [
+    "All cases are synthetic, including realistic scenarios; none is human gold.",
+    "Same topics occur across splits. Distinct functions are not a test of unseen financial domains.",
+    "Finance contracts are simplified and bounded, not comprehensive standards implementations.",
+    "Grader supports a bounded Python subset; unsupported syntax counts unsuccessful and is reported separately."
+  ]
+}

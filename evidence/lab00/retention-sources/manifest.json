@@ -1,0 +1,65 @@
+{
+  "purpose": "Historical operation source snapshots; not participant entry points",
+  "sources": [
+    {
+      "path": "evidence/lab00/retention-sources/t21_cleanup.py.txt",
+      "sha256": "7c20fba6ab1a4e0019c97a4d789e5829620251cbfc9fc757f61c2e5a6b69b3f2",
+      "job": "J833",
+      "basis": "SHA-256 matches the original runtime receipt"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_reconcile.py.txt",
+      "sha256": "87dabe702d5f0ffa99ea3370f27ed448bfce45c84ab550c861148ae50c47d0f3",
+      "job": "J834",
+      "basis": "Read-only source captured after execution"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_reconcile_actions.py.txt",
+      "sha256": "dc928672a31de0bc6e03fc6563d70c7f9913b8600b2b9f677018b780b34efb37",
+      "job": "J835",
+      "basis": "Source captured after execution; original job did not record a runtime hash"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_finish.py.txt",
+      "sha256": "6e0f67e260e0c9d8ed6e248560f3f0b1d50418bb341084469f8bd0daba520c32",
+      "job": "J838",
+      "basis": "Reviewed source; execution stopped before mutation on a platform-default JSON decoding mismatch"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_finish_v2.py.txt",
+      "sha256": "b3bcfc6351acc31170cf6bf3977c301cfe0fa87274e70049bf23a1df3e185f20",
+      "job": "J844",
+      "basis": "Explicit UTF-8 revision, independently reviewed and frozen before execution"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_postcheck.py.txt",
+      "sha256": "740000a1ceb26aa9ba850eb6d356c3d32b31bc8bae9d35ddbb5b12c9320c99da",
+      "job": "J849",
+      "basis": "GET-only per-check preservation verification; archived source matches recorded runtime SHA-256"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_close_receipt.py.txt",
+      "sha256": "bd79951de0d3ec53c7e836cd4b525f6d054f5193980bc9891a247cd1f1c98e0b",
+      "job": null,
+      "basis": "Offline receipt closure in owner session after successful J849; source SHA-256 recorded in receipt"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_finalize.py.txt",
+      "sha256": "feb4c4dcc543d10f08a78c49ed615ce7bb5258143a8502950f34ae319b291467",
+      "job": null,
+      "basis": "Offline T21-only ledger settlement and index patch preparation in owner session"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_docs_close.py.txt",
+      "sha256": "9d13428ef9b2d6784c9852f56e53b93ee7becbb2d19b5124adf84c5f7505319d",
+      "job": null,
+      "basis": "Offline implementation-plan and CHECKS wording update in owner session"
+    },
+    {
+      "path": "evidence/lab00/retention-sources/t21_verify_final.py.txt",
+      "sha256": "5e937dc54956ce4c20995e9740151de708356b9ee12a5ac047b24ae57b64a206",
+      "job": null,
+      "basis": "Offline final evidence validation in owner session; source SHA-256 recorded in validation output"
+    }
+  ]
+}

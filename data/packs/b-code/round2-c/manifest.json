@@ -1,0 +1,149 @@
+{
+ "pack": "b-code",
+ "kind": "code",
+ "generator_version": "0.6.0",
+ "seed": 20261210,
+ "round": 2,
+ "task": "T77",
+ "variant": "c: option C of lead decision Q35, about half of the prose items paraphrased, same base items as round2/",
+ "format": "chat JSONL, same system prompts as round 1 (data/prompts); metadata in <split>.meta.jsonl",
+ "difficulty_mix": {
+  "clean": 0.3,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.15,
+  "adversarial": 0.15
+ },
+ "counts": {
+  "train": {
+   "total": 2400,
+   "by_subtask": {
+    "complaint_uk": 240,
+    "complaint_us": 960,
+    "lob": 480,
+    "peril": 720
+   },
+   "by_difficulty": {
+    "adversarial": 360,
+    "ambiguous": 360,
+    "clean": 720,
+    "missing": 360,
+    "noisy": 600
+   },
+   "by_renderer": {
+    "call_note": 745,
+    "email": 305,
+    "form": 1039,
+    "letter": 271,
+    "ocr": 40
+   },
+   "unknown_gold_items": 360,
+   "style_ops": {
+    "bullets": 176,
+    "email_footer": 58,
+    "export_wrapper": 413,
+    "external_banner": 20,
+    "forwarded": 55,
+    "kv_separator": 413,
+    "letter_stamp": 121,
+    "none:check_item": 24,
+    "note_tail": 310,
+    "ocr_light": 208,
+    "quoted_thread": 41,
+    "rewrap": 175,
+    "whitespace": 368
+   }
+  },
+  "val": {
+   "total": 200,
+   "by_subtask": {
+    "complaint_uk": 20,
+    "complaint_us": 80,
+    "lob": 40,
+    "peril": 60
+   },
+   "by_difficulty": {
+    "adversarial": 30,
+    "ambiguous": 30,
+    "clean": 60,
+    "missing": 30,
+    "noisy": 50
+   },
+   "by_renderer": {
+    "call_note": 63,
+    "email": 23,
+    "form": 92,
+    "letter": 18,
+    "ocr": 4
+   },
+   "unknown_gold_items": 30,
+   "style_ops": {
+    "bullets": 14,
+    "email_footer": 5,
+    "export_wrapper": 38,
+    "external_banner": 2,
+    "kv_separator": 37,
+    "letter_stamp": 4,
+    "none:check_item": 3,
+    "note_tail": 24,
+    "ocr_light": 16,
+    "quoted_thread": 3,
+    "rewrap": 10,
+    "whitespace": 32
+   }
+  }
+ },
+ "paraphrase": {
+  "model": "gpt-oss-120b",
+  "share_of_prose_items_picked": 0.58,
+  "attempts_per_item": 2,
+  "renderers": [
+   "email",
+   "letter",
+   "call_note",
+   "chat"
+  ],
+  "caches": {
+   "round2/paraphrase-cache.jsonl": "502d22adfd67a3a881e43b475bfd8171376109f66cab0dcae3af0ff84350fac3",
+   "round2-c/paraphrase-cache.jsonl": "cc32befe7b3c2d4afe153a86211395ce3cbd444bf0390e09532806f95601c57f"
+  },
+  "cache_entries": 1869,
+  "share_of_prose_paraphrased": {
+   "train": 0.493,
+   "val": 0.365
+  },
+  "by_split": {
+   "val": {
+    "picked": 51,
+    "cached": 51,
+    "accepted": 38,
+    "rejected": {
+     "dropped or changed": 3,
+     "lost numbers": 2
+    },
+    "accepted_on_a_later_attempt": 0,
+    "balanced_out": 8
+   },
+   "train": {
+    "picked": 754,
+    "cached": 754,
+    "accepted": 651,
+    "rejected": {
+     "dropped or changed": 50,
+     "duplicate": 28,
+     "lost numbers": 19,
+     "new numbers": 5
+    },
+    "accepted_on_a_later_attempt": 29,
+    "balanced_out": 1
+   }
+  }
+ },
+ "round1_files_unchanged": "round-1 train, val, frozen test, realistic and sweep files are read, never written",
+ "sha256": {
+  "train.jsonl": "3379a7307eb00443f821ff0ff8d4c55bf9c15cea505d2ebcd8feacdf445e9170",
+  "train.meta.jsonl": "21df6dc6cd72f5d37c59344dd7d8604adef819dcb24655863810588207ef2113",
+  "val.jsonl": "74339261b35141adcbf91191dc21d402732f9efa6c5410a6f9c5fdb081483143",
+  "val.meta.jsonl": "4e15722fd90b5e4f56b5425007374a87d1f3295ce7529a0be06b0ee3fddc8f36"
+ }
+}

@@ -1,0 +1,86 @@
+{
+  "source": "BuildCoordinator job_status receipts captured during T72",
+  "operations": [
+    {
+      "job_id": "J518",
+      "name": "Lab 0 full response diagnosis on 44 original invalid rows",
+      "status": "done",
+      "exit_code": 0,
+      "started": "2026-12-11T18:05:23+00:00",
+      "ended": "2026-12-11T18:06:57+00:00",
+      "seconds": 94,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.diagnose_outputs"
+    },
+    {
+      "job_id": "J519",
+      "name": "Lab 0 run 2 one-A100 baseline lifecycle",
+      "status": "running",
+      "exit_code": null,
+      "started": "2026-12-11T18:07:18+00:00",
+      "ended": null,
+      "seconds": null,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.managed_base run --name fsi-lab00-base-mc72 --owner-task T72 --max-accelerators 1 --receipt outputs/lab00/run2/managed-base.json --public-receipt evidence/lab00/run2/managed-base-deployment.json --lifetime-seconds 7200"
+    },
+    {
+      "job_id": "J520",
+      "name": "Lab 0 low-reasoning format-only diagnostic",
+      "status": "done",
+      "exit_code": 0,
+      "started": "2026-12-11T18:07:33+00:00",
+      "ended": "2026-12-11T18:08:12+00:00",
+      "seconds": 38,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.diagnose_outputs --settings low"
+    },
+    {
+      "job_id": "J521",
+      "name": "Lab 0 strict label schema format diagnostic",
+      "status": "done",
+      "exit_code": 0,
+      "started": "2026-12-11T18:08:52+00:00",
+      "ended": "2026-12-11T18:09:24+00:00",
+      "seconds": 31,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.diagnose_outputs --settings schema"
+    },
+    {
+      "job_id": "J522",
+      "name": "Lab 0 non-reasoning request support diagnostic",
+      "status": "failed",
+      "exit_code": 1,
+      "started": "2026-12-11T18:10:14+00:00",
+      "ended": "2026-12-11T18:10:49+00:00",
+      "seconds": 35,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.diagnose_outputs --settings none"
+    },
+    {
+      "job_id": "J524",
+      "name": "Lab 0 all-300 tuned run 2 with frozen validity retry policy",
+      "status": "failed",
+      "exit_code": 1,
+      "started": "2026-12-11T18:12:07+00:00",
+      "ended": "2026-12-11T18:13:30+00:00",
+      "seconds": 82,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.evaluate_run2 tuned"
+    },
+    {
+      "job_id": "J526",
+      "name": "Resume Lab 0 tuned run 2 from exact attempt cache after rate limit",
+      "status": "done",
+      "exit_code": 0,
+      "started": "2026-12-11T18:14:00+00:00",
+      "ended": "2026-12-11T18:15:39+00:00",
+      "seconds": 98,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.evaluate_run2 tuned"
+    },
+    {
+      "job_id": "J528",
+      "name": "Verify retained Lab 0 tuned deployment artifact",
+      "status": "done",
+      "exit_code": 0,
+      "started": "2026-12-11T18:18:09+00:00",
+      "ended": "2026-12-11T18:18:34+00:00",
+      "seconds": 24,
+      "command": ".venv\\Scripts\\python.exe -m labs.lab00.evaluate_run2 verify-tuned"
+    }
+  ],
+  "latency_limit": "Completed-response latency sums include SDK retries within successful calls. The interrupted HTTP429 request in J524 and downtime until J526 are outside per-item latency; operational wall-clock dates above expose the interruption. Rejected requests returned no token usage. No complete score was published until all300 items were scored."
+}

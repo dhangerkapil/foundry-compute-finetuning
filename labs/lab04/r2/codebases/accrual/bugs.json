@@ -1,0 +1,412 @@
+[
+ {
+  "id": "accrual-actual-days-inclusive",
+  "bug_class": "day-count off-by-one (inclusive day count)",
+  "edits": [
+   {
+    "file": "accrual/daycount.py",
+    "find": "    return (end - start).days\n",
+    "replace": "    return (end - start).days + 1\n"
+   }
+  ],
+  "ticket": "Money market desk: every ACT/360 and ACT/365F deposit is accruing one extra day. A 1 January to 1 February 2025 ACT/360 trade shows 32/360 in the blotter; SPEC 6.3 says actual days are end minus start (31). Same-day fractions are no longer zero either.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/daycount.py",
+      "find": "    return Decimal(days_between(start, end)) / Decimal(360)\n",
+      "replace": "    return Decimal(days_between(start, end) - 1) / Decimal(360)\n"
+     }
+    ],
+    "why": "patches only ACT/360; ACT/365F, ACT/ACT and ICMA still count one extra day"
+   }
+  ]
+ },
+ {
+  "id": "accrual-30360-us-d2-rule",
+  "bug_class": "30/360 US treated as 30E/360 for D2",
+  "edits": [
+   {
+    "file": "accrual/daycount.py",
+    "find": "    if d2 == 31 and d1 >= 30:\n",
+    "replace": "    if d2 == 31:\n"
+   }
+  ],
+  "ticket": "US corporate bond accruals disagree with the dealer's numbers. A 30/360 trade from 15 January to 31 March 2025 shows 75/360; the dealer and SPEC 6.5 say 76/360, because D2 stays 31 when D1 is below 30.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/daycount.py",
+      "find": "    if d2 == 31:\n",
+      "replace": "    if d2 == 31 and d1 == 31:\n"
+     }
+    ],
+    "why": "keeps D2 at 31 unless D1 is exactly 31, so a D1 of 30 (or a February start moved to 30) is wrong"
+   }
+  ]
+ },
+ {
+  "id": "accrual-feb-eom-leap",
+  "bug_class": "February end-of-month rule ignores leap years",
+  "edits": [
+   {
+    "file": "accrual/daycount.py",
+    "find": "    return day.month == 2 and day.day == days_in_month(day.year, 2)\n",
+    "replace": "    return day.month == 2 and day.day == 28\n"
+   }
+  ],
+  "ticket": "Leap-year coupons on end-of-month 30/360 US bonds are off. Accrual from 29 February 2024 to 31 August 2024 (eom set) shows 182/360 instead of 180/360 per SPEC 6.5, and 28 February 2024 is being treated as month end.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/daycount.py",
+      "find": "    return day.month == 2 and day.day == 28\n",
+      "replace": "    return day.month == 2 and day.day >= 28\n"
+     }
+    ],
+    "why": "accepts 29 February but still treats 28 February 2024 as the last day of February"
+   }
+  ]
+ },
+ {
+  "id": "accrual-isda-year-split",
+  "bug_class": "ACT/ACT ISDA year split off by one day",
+  "edits": [
+   {
+    "file": "accrual/daycount.py",
+    "find": "    total = Decimal(days_between(start, date(start.year + 1, 1, 1))) / Decimal(days_in_year(start.year))\n",
+    "replace": "    total = Decimal(days_between(start, date(start.year, 12, 31))) / Decimal(days_in_year(start.year))\n"
+   }
+  ],
+  "ticket": "ACT/ACT ISDA swaps that cross a year end accrue one day short. 15 December 2024 to 15 January 2025 should be 17/366 + 14/365 (SPEC 6.4 worked example) but the engine gives a smaller fraction. Periods inside one year are fine.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/daycount.py",
+      "find": "    total += Decimal(days_between(date(end.year, 1, 1), end)) / Decimal(days_in_year(end.year))\n",
+      "replace": "    total += Decimal(days_between(date(end.year - 1, 12, 31), end)) / Decimal(days_in_year(end.year))\n"
+     }
+    ],
+    "why": "restores the day count total but puts 31 December in the wrong year's denominator"
+   }
+  ]
+ },
+ {
+  "id": "accrual-icma-stub-actual-period",
+  "bug_class": "ICMA stub measured against the actual instead of the notional period",
+  "edits": [
+   {
+    "file": "accrual/daycount.py",
+    "find": "(Decimal(frequency) * Decimal(days_between(notional_start, notional_end)))",
+    "replace": "(Decimal(frequency) * Decimal(days_between(max(notional_start, period_start), notional_end)))"
+   }
+  ],
+  "ticket": "Accrued interest on new issues with an odd first coupon is too high. For a semi-annual ACT/ACT ICMA bond issued 10 May 2025 with first coupon 30 September 2025, accrual to 1 July shows more than 52/366. SPEC 6.8 says stubs are measured against the notional regular period.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/daycount.py",
+      "find": "(Decimal(frequency) * Decimal(days_between(max(notional_start, period_start), notional_end)))",
+      "replace": "(Decimal(frequency) * Decimal(days_between(period_start, period_end)))"
+     }
+    ],
+    "why": "uses the whole coupon period length, still the actual not the notional period, and wrong for long stubs"
+   }
+  ]
+ },
+ {
+  "id": "accrual-30e360-isda-termination",
+  "bug_class": "30E/360 ISDA termination-date exception missing",
+  "edits": [
+   {
+    "file": "accrual/daycount.py",
+    "find": "    if d2 == days_in_month(end.year, end.month) and not (end == termination and end.month == 2):\n",
+    "replace": "    if d2 == days_in_month(end.year, end.month):\n"
+   }
+  ],
+  "ticket": "Final-period accrual on 30E/360 ISDA swaps maturing at the end of February is two days long. Accrual 31 August 2025 to the 28 February 2026 termination date shows 180/360; SPEC 6.7 says a February termination date keeps its day number (178/360).",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/daycount.py",
+      "find": "    if d2 == days_in_month(end.year, end.month):\n",
+      "replace": "    if d2 == days_in_month(end.year, end.month) and end != termination:\n"
+     }
+    ],
+    "why": "applies the exception to every termination month, not only February"
+   }
+  ]
+ },
+ {
+  "id": "accrual-schedule-roll-drift",
+  "bug_class": "schedule rolls from the previous date (day drift)",
+  "edits": [
+   {
+    "file": "accrual/schedule.py",
+    "find": "        candidate = add_months(maturity, -step * count, eom)\n",
+    "replace": "        candidate = add_months(dates[0], -step, eom)\n"
+   }
+  ],
+  "ticket": "Coupon dates drift after February. A bond maturing 30 August 2026 now has a 28 August 2025 coupon and an odd first period, where SPEC 5.2 gives 30 August 2025 and a regular schedule from the 30 August 2024 issue date.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/schedule.py",
+      "find": "        candidate = add_months(dates[0], -step, eom)\n",
+      "replace": "        candidate = add_months(dates[0], -step, True)\n"
+     }
+    ],
+    "why": "forces month-end rolling, which turns 28 February into 31 August for a bond that is not end-of-month"
+   }
+  ]
+ },
+ {
+  "id": "accrual-accrue-on-adjusted-dates",
+  "bug_class": "accrual on adjusted instead of unadjusted dates",
+  "edits": [
+   {
+    "file": "accrual/schedule.py",
+    "find": "        start = dates[index]\n        end = dates[index + 1]\n",
+    "replace": "        start = adjusted[index]\n        end = adjusted[index + 1]\n"
+   }
+  ],
+  "ticket": "Bond accrued interest is two days short after a weekend coupon. For the USD 4.25% 30/360 bond paying 15 March and 15 September, settlement 10 June 2025 shows 83 days instead of 85; 15 March 2025 was a Saturday. SPEC 5.5: accrual uses unadjusted dates.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/schedule.py",
+      "find": "        end = adjusted[index + 1]\n",
+      "replace": "        end = dates[index + 1]\n"
+     }
+    ],
+    "why": "restores only the period end; the period start is still the adjusted payment date"
+   }
+  ]
+ },
+ {
+  "id": "accrual-compounding-intermediate-rounding",
+  "bug_class": "rounding before the end of the calculation",
+  "edits": [
+   {
+    "file": "accrual/engine.py",
+    "find": "        factor = factor * (Decimal(1) + rate * Decimal(weight) / basis)\n",
+    "replace": "        factor = (factor * (Decimal(1) + rate * Decimal(weight) / basis)).quantize(Decimal(\"0.000001\"))\n"
+   }
+  ],
+  "ticket": "Compounded ESTR interest on large loans differs from the agent bank's calculator. On EUR 100m from 16 to 23 April 2025 the engine is about EUR 20 away from the agent's figure. SPEC 2.2: never round an intermediate factor.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/engine.py",
+      "find": "        factor = (factor * (Decimal(1) + rate * Decimal(weight) / basis)).quantize(Decimal(\"0.000001\"))\n",
+      "replace": "        factor = (factor * (Decimal(1) + rate * Decimal(weight) / basis)).quantize(Decimal(\"0.00001\"))\n"
+     }
+    ],
+    "why": "changes the precision of the intermediate rounding instead of removing it"
+   }
+  ]
+ },
+ {
+  "id": "accrual-negative-rate-floor",
+  "bug_class": "negative rate sign handling (unwanted zero floor)",
+  "edits": [
+   {
+    "file": "accrual/engine.py",
+    "find": "    rate = Decimal(annual_rate) / Decimal(100)\n",
+    "replace": "    rate = max(Decimal(annual_rate), Decimal(0)) / Decimal(100)\n"
+   }
+  ],
+  "ticket": "Client deposits at -0.50% show zero interest. EUR 1,000,000 from 1 January to 1 April 2025, ACT/360, should charge EUR -1,250.00 (SPEC 7.2: no zero floor).",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/engine.py",
+      "find": "    rate = max(Decimal(annual_rate), Decimal(0)) / Decimal(100)\n",
+      "replace": "    rate = abs(Decimal(annual_rate)) / Decimal(100)\n"
+     }
+    ],
+    "why": "removes the floor but loses the sign, paying the client instead of charging"
+   }
+  ]
+ },
+ {
+  "id": "accrual-compounding-weekend-weight",
+  "bug_class": "overnight fixing weight ignores non-business days",
+  "edits": [
+   {
+    "file": "accrual/engine.py",
+    "find": "        weight = days_between(day, following)\n",
+    "replace": "        weight = 1\n"
+   }
+  ],
+  "ticket": "ESTR compounded interest is too low over weekends and holidays. Over Easter 2025 the 17 April fixing should carry five days (SPEC 7.3) but the statement shows one day per fixing.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/engine.py",
+      "find": "        weight = 1\n",
+      "replace": "        weight = days_between(day, following) if following.weekday() == 0 else 1\n"
+     }
+    ],
+    "why": "handles normal weekends but not holiday closures such as Easter Monday or a UK bank holiday"
+   }
+  ]
+ },
+ {
+  "id": "accrual-gbp-calendar",
+  "bug_class": "wrong holiday calendar for the currency",
+  "edits": [
+   {
+    "file": "accrual/conventions.py",
+    "find": "    \"GBP\": [\"GBLO\"],\n",
+    "replace": "    \"GBP\": [\"TARGET2\"],\n"
+   },
+   {
+    "file": "accrual/calendars.py",
+    "find": "        \"2026-12-25\", \"2026-12-28\",\n",
+    "replace": "        \"2026-12-25\",\n"
+   }
+  ],
+  "ticket": "Sterling coupons are scheduled on UK bank holidays. The 5 May 2025 coupon on a GBP note stayed on 5 May (early May bank holiday) and the 28 December 2026 coupon is also unadjusted. SPEC 3.2 and 3.5 say GBP settles on the London calendar, closed on both dates.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/conventions.py",
+      "find": "    \"GBP\": [\"TARGET2\"],\n",
+      "replace": "    \"GBP\": [\"GBLO\"],\n"
+     }
+    ],
+    "why": "fixes the currency mapping but not the missing 2026 Boxing Day substitute holiday"
+   }
+  ]
+ },
+ {
+  "id": "accrual-eom-roll-lost",
+  "bug_class": "schedule end-of-month roll lost",
+  "edits": [
+   {
+    "file": "accrual/schedule.py",
+    "find": "    if eom and is_month_end(day):\n",
+    "replace": "    if eom and day.day == 31:\n"
+   },
+   {
+    "file": "accrual/engine.py",
+    "find": "calendars_for(currency), eom)\n",
+    "replace": "calendars_for(currency), False)\n"
+   }
+  ],
+  "ticket": "End-of-month bonds maturing on 28 February pay on 28 August instead of 31 August, and accrued interest on them is wrong. Example: USD 5% 30/360 eom bond, 28 Feb 2025 to 28 Feb 2026, settlement 14 November 2025 should accrue 74 days from 31 August (SPEC 5.2, 7.1).",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/schedule.py",
+      "find": "    if eom and day.day == 31:\n",
+      "replace": "    if eom and is_month_end(day):\n"
+     }
+    ],
+    "why": "fixes the month-end test in the schedule but accrued interest still builds its schedule without the eom flag"
+   },
+   {
+    "edits": [
+     {
+      "file": "accrual/engine.py",
+      "find": "calendars_for(currency), False)\n",
+      "replace": "calendars_for(currency), eom)\n"
+     }
+    ],
+    "why": "passes the flag again but month end is still detected only on the 31st"
+   }
+  ]
+ },
+ {
+  "id": "accrual-rounding-jpy-half",
+  "bug_class": "minor units and rounding mode",
+  "edits": [
+   {
+    "file": "accrual/conventions.py",
+    "find": "\"JPY\": 0}",
+    "replace": "\"JPY\": 2}"
+   },
+   {
+    "file": "accrual/engine.py",
+    "find": "from decimal import Decimal, ROUND_HALF_UP\n",
+    "replace": "from decimal import Decimal, ROUND_HALF_EVEN\n"
+   },
+   {
+    "file": "accrual/engine.py",
+    "find": "rounding=ROUND_HALF_UP)",
+    "replace": "rounding=ROUND_HALF_EVEN)"
+   }
+  ],
+  "ticket": "After the rounding refactor, yen interest shows two decimals (JPY 100m at 0.125% for Q1 2025 shows 30821.92, not 30822) and exact half-cent amounts round down: EUR 1,002.00 at 1% for 90 days ACT/360 shows 2.50, SPEC 2.2 says 2.51.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/conventions.py",
+      "find": "\"JPY\": 2}",
+      "replace": "\"JPY\": 0}"
+     }
+    ],
+    "why": "fixes yen minor units but keeps banker's rounding on exact halves"
+   }
+  ]
+ },
+ {
+  "id": "accrual-joint-calendar-modfol",
+  "bug_class": "modified following and joint calendar regression",
+  "edits": [
+   {
+    "file": "accrual/bdc.py",
+    "find": "    if convention == \"MODIFIED_FOLLOWING\":\n        rolled = roll_forward(day, calendar_names)\n        if rolled.month != day.month:\n",
+    "replace": "    if convention == \"MODIFIED_FOLLOWING\":\n        rolled = roll_forward(day, calendar_names)\n        if rolled.year != day.year:\n"
+   },
+   {
+    "file": "accrual/calendars.py",
+    "find": "    for name in calendar_names:\n",
+    "replace": "    for name in calendar_names[:1]:\n"
+   }
+  ],
+  "ticket": "Payment date adjustment regressed after the calendar refactor. A EUR coupon on Saturday 31 May 2025 (modified following) moved to 2 June instead of 30 May, and a TARGET2 plus New York trade paid on 26 May 2025, which is Memorial Day (SPEC 3.3, 4.3).",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "accrual/bdc.py",
+      "find": "        if rolled.year != day.year:\n",
+      "replace": "        if rolled.month != day.month and rolled.year == day.year:\n"
+     },
+     {
+      "file": "accrual/calendars.py",
+      "find": "    for name in calendar_names[:1]:\n",
+      "replace": "    for name in calendar_names:\n"
+     }
+    ],
+    "why": "restores the joint calendar and month check, but not across a year end (31 December 2022)"
+   },
+   {
+    "edits": [
+     {
+      "file": "accrual/bdc.py",
+      "find": "        if rolled.year != day.year:\n",
+      "replace": "        if rolled.month != day.month:\n"
+     }
+    ],
+    "why": "fixes modified following but the joint calendar still checks only the first calendar"
+   }
+  ]
+ }
+]

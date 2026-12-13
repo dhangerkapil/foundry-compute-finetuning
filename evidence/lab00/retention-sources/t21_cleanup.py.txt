@@ -1,0 +1,202 @@
+"""One-time T21 cleanup. Exact targets only; receipts contain no connection values."""
+from __future__ import annotations
+import argparse
+from datetime import UTC, datetime
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'harness'))
+import httpx
+from azure.identity import AzureCliCredential
+from fsi_ft.config import Settings
+from fsi_ft import deploy
+from labs.lab00.run_cloud import enabled, save, stamp
+
+PUB = ROOT / 'evidence/lab00'
+OUT = ROOT / 'outputs/lab00'
+DEPLOYMENT = 'fsi-lab00-tuned-b77a'
+SERVICE_CREATED = '2026-12-11T03:20:12.5437752Z'
+JOB = 'ftjob-95c693a9b1ce4e969a2004f371869fa8'
+FILE = 'file-a9587aedbb274e438e3f177cd95446a1'
+EVAL = 'eval_e332502779364e87bcf33df744fc0721'
+RUNS = ('evalrun_d0edf672fac242d398b9daac580caa98', 'evalrun_3eda2bde5bc74dabad6dc5b249af372e')
+RECEIPT = PUB / 'retention-cleanup.json'
+failure_callback = None
+
+def read(name):
+    return json.loads((PUB / name).read_text(encoding='utf-8-sig'))
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def require(ok, what):
+    if not ok:
+        raise RuntimeError('Identity/preservation check failed: ' + what)
+
+def inventory_hashes():
+    return {str(p.relative_to(ROOT)).replace('\\', '/'): sha(p.read_bytes())
+            for p in PUB.rglob('*') if p.is_file() and p != RECEIPT}
+
+def main():
+    global failure_callback
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--execute', action='store_true')
+    args = ap.parse_args()
+    if args.execute and RECEIPT.exists():
+        raise RuntimeError('Execution receipt already exists. Reconcile its exact operations; do not overwrite it.')
+    enabled(ROOT)
+    settings = Settings.load(ROOT / '.env')
+    require(settings.azure_config_dir == __import__('os').environ.get('AZURE_CONFIG_DIR'), 'inherited CLI profile')
+    source_hash = sha(Path(__file__).read_bytes())
+    state = {'task': 'T21', 'run': '20261212-170106-resume-T21-agent_b',
+             'started': stamp(), 'mode': 'execute' if args.execute else 'preflight',
+             'source_sha256': source_hash, 'operations': [], 'status': 'checking'}
+    gate = json.loads((OUT / 't21-task-gate.json').read_text(encoding='utf-8'))
+    require({x['id'] for x in gate['required_tasks']} == {'T7', 'T72', 'T73'} and all(x['status'] == 'approved' for x in gate['required_tasks']), 'retention approval gate')
+    require((datetime.now(UTC) - datetime.fromisoformat(gate['checked_at'].replace('Z', '+00:00'))).total_seconds() < 3600, 'recent retention gate check')
+    state['retention_gate'] = gate
+    output = RECEIPT if args.execute else OUT / 't21-preflight.json'
+    def persist():
+        save(output, state, settings)
+    def record(kind, value):
+        state['operations'].append({'at': stamp(), 'kind': kind, **value})
+        persist()
+    def failed(error):
+        state.update({'status': 'needs_reconciliation', 'failed_at': stamp(), 'error_type': type(error).__name__})
+        persist()
+    failure_callback = failed
+    original = inventory_hashes()
+    state['preserved_sha256'] = original
+    lineage = read('tuned-lineage.json')
+    training = read('training-summary.json')
+    eval_saved = read('foundry-evaluation.json')
+    file_saved = read('training-result-file.json')['file']
+    require(lineage['job_id'] == JOB and lineage['deployment'] == DEPLOYMENT, 'local lineage')
+    require(training['job_id'] == JOB and training['fine_tuned_model'] == lineage['artifact_id'], 'local training')
+    csv = (ROOT / training['result_csv']).read_bytes()
+    require(sha(csv) == training['result_csv_sha256'] and len(csv) == file_saved['bytes'], 'local result CSV')
+    require(eval_saved['definition']['id'] == EVAL and tuple(x['id'] for x in eval_saved['runs'].values()) == RUNS, 'local eval IDs')
+    credential = AzureCliCredential(tenant_id=settings.tenant_id, process_timeout=120)
+    data_token = credential.get_token('https://cognitiveservices.azure.com/.default').token
+    project_token = credential.get_token('https://ai.azure.com/.default').token
+    data_url = settings.openai_endpoint.rstrip('/')
+    if not data_url.endswith('/openai/v1'):
+        data_url += '/openai/v1'
+    project_url = settings.project_endpoint.rstrip('/') + '/openai/v1'
+    with httpx.Client(timeout=90, follow_redirects=False) as http:
+        def request(method, route, *, project=False, missing=False, binary=False):
+            token = project_token if project else data_token
+            response = http.request(method, (project_url if project else data_url) + route,
+                                    headers={'Authorization': 'Bearer ' + token})
+            if missing and response.status_code == 404:
+                return None
+            if response.status_code not in {200, 201, 202, 204}:
+                try:
+                    code = response.json().get('error', {}).get('code')
+                except Exception:
+                    code = None
+                record('request_error', {'method': method, 'route': route, 'http_status': response.status_code, 'error_code': code})
+                raise RuntimeError(f'{method} {route}: HTTP {response.status_code}')
+            if binary:
+                return response.content
+            return response.json() if response.content else {}
+
+        def checked_deployment():
+            item = deploy.get_deployment(settings, DEPLOYMENT, timeout=120)
+            expected = read('tuned-deploy.json')['response']
+            require(item['name'] == DEPLOYMENT, 'deployment name')
+            require(item.get('tags', {}).get('workshop') == 'fsi-ft', 'workshop tag')
+            require(item['sku']['name'] == expected['sku']['name'] and item['sku']['capacity'] == expected['sku']['capacity'], 'SKU')
+            require(item['properties']['model']['name'] == lineage['artifact_id'] and item['properties']['model']['format'] == 'OpenAI-OSS', 'model')
+            require(item.get('systemData', {}).get('createdAt') == SERVICE_CREATED, 'pinned service creation time')
+            creation_receipt = read('tuned-deploy.json')
+            created = datetime.fromisoformat(SERVICE_CREATED.replace('Z', '+00:00'))
+            require(datetime.fromisoformat(creation_receipt['started']) <= created <= datetime.fromisoformat(creation_receipt['finished']), 'service creation within original request window')
+            return {'name': item['name'], 'sku': item['sku'], 'tags': item.get('tags'),
+                    'model': item['properties']['model'], 'created_at': item.get('systemData', {}).get('createdAt'),
+                    'state': item['properties'].get('provisioningState')}
+
+        job = request('GET', '/fine_tuning/jobs/' + JOB)
+        require(job['id'] == JOB and job['status'] == 'succeeded' and job['fine_tuned_model'] == lineage['artifact_id'] and FILE in job['result_files'], 'live training lineage')
+        record('training_lineage_verified', {'job_id': JOB, 'status': job['status'], 'artifact_id': job['fine_tuned_model'], 'result_files': job['result_files']})
+        dep = checked_deployment()
+        record('deployment_verified', dep)
+        frontier = deploy.get_deployment(settings, settings.frontier_deployment, timeout=120)
+        frontier_identity = {'name': frontier['name'], 'model': frontier['properties']['model'], 'sku': frontier['sku']}
+        record('shared_frontier_before', frontier_identity)
+        definition = request('GET', '/evals/' + EVAL, project=True)
+        for key in ('id', 'name', 'metadata', 'created_at'):
+            require(definition.get(key) == eval_saved['definition'].get(key), 'evaluation ' + key)
+        live_runs = request('GET', '/evals/' + EVAL + '/runs', project=True)
+        require(not live_runs.get('has_more') and {x['id'] for x in live_runs['data']} == set(RUNS), 'no unowned evaluation runs')
+        record('evaluation_verified', {k: definition[k] for k in ('id', 'name', 'metadata', 'created_at')})
+        for saved in eval_saved['runs'].values():
+            run = request('GET', '/evals/' + EVAL + '/runs/' + saved['id'], project=True)
+            for key in ('id', 'eval_id', 'name', 'metadata', 'status', 'created_at', 'result_counts', 'data_source'):
+                require(run.get(key) == saved.get(key), 'evaluation run ' + key)
+            record('evaluation_run_verified', {k: run[k] for k in ('id', 'eval_id', 'name', 'metadata', 'status', 'result_counts')})
+        remote_file = request('GET', '/files/' + FILE)
+        for key in ('id', 'bytes', 'filename', 'purpose', 'created_at'):
+            require(remote_file.get(key) == file_saved.get(key), 'result file ' + key)
+        remote_csv = request('GET', '/files/' + FILE + '/content', binary=True)
+        require(sha(remote_csv) == sha(csv), 'remote/local CSV hash')
+        record('result_file_verified', {**{k: remote_file[k] for k in ('id', 'bytes', 'filename', 'purpose', 'created_at')}, 'sha256': sha(csv)})
+        state['status'] = 'preflight_passed'
+        persist()
+        if not args.execute:
+            print(json.dumps({'status': state['status'], 'preserved_files': len(original)}))
+            return
+        enabled(ROOT)
+        checked_deployment()
+        record('deployment_delete_intent', {'name': DEPLOYMENT})
+        deleted = deploy.delete_deployment(settings, DEPLOYMENT, wait=True, timeout=600, poll_interval=10)
+        record('deployment_delete_confirmed', deleted)
+        absence_time = stamp()
+        state['hosting'] = {'created_at': SERVICE_CREATED, 'registered_at': '2026-12-11T03:20:19+00:00', 'initial_delete_by': '2026-12-12T03:20:19+00:00', 'confirmed_absent_at': absence_time,
+            'hourly_rate_usd': 0.30, 'rate_source': 'evidence/lab00/prices.json', 'billing_status': 'elapsed-lifetime retail estimate; final invoice unverified'}
+        elapsed = (datetime.fromisoformat(absence_time) - datetime.fromisoformat(state['hosting']['created_at'])).total_seconds() / 3600
+        overdue = (datetime.fromisoformat(absence_time) - datetime.fromisoformat(state['hosting']['initial_delete_by'])).total_seconds() / 3600
+        state['hosting'].update({'lifetime_hours': elapsed, 'estimate_usd': round(elapsed * .30, 8), 'overdue_hours': overdue})
+        persist()
+        for run_id in RUNS:
+            route = '/evals/' + EVAL + '/runs/' + run_id
+            enabled(ROOT)
+            record('evaluation_run_delete_intent', {'id': run_id})
+            result = request('DELETE', route, project=True)
+            require(request('GET', route, project=True, missing=True) is None, 'run absent after DELETE')
+            record('evaluation_run_delete_confirmed', {'id': run_id, 'response': result, 'followup_get_http_status': 404})
+        left = request('GET', '/evals/' + EVAL + '/runs', project=True)
+        require(not left.get('has_more') and left.get('data') == [], 'evaluation has no remaining runs')
+        enabled(ROOT)
+        record('evaluation_delete_intent', {'id': EVAL})
+        result = request('DELETE', '/evals/' + EVAL, project=True)
+        require(request('GET', '/evals/' + EVAL, project=True, missing=True) is None, 'definition absent after DELETE')
+        record('evaluation_delete_confirmed', {'id': EVAL, 'response': result, 'followup_get_http_status': 404})
+        enabled(ROOT)
+        record('result_file_delete_intent', {'id': FILE})
+        result = request('DELETE', '/files/' + FILE)
+        require(request('GET', '/files/' + FILE, missing=True) is None, 'file absent after DELETE')
+        record('result_file_delete_confirmed', {'id': FILE, 'response': result, 'followup_get_http_status': 404})
+        final_job = request('GET', '/fine_tuning/jobs/' + JOB)
+        require(final_job['status'] == 'succeeded' and final_job['fine_tuned_model'] == lineage['artifact_id'], 'training job/artifact retained')
+        frontier_after = deploy.get_deployment(settings, settings.frontier_deployment, timeout=120)
+        require(frontier_identity == {'name': frontier_after['name'], 'model': frontier_after['properties']['model'], 'sku': frontier_after['sku']}, 'shared frontier unchanged')
+        record('shared_frontier_after', frontier_identity)
+        require(original == inventory_hashes(), 'all original local evidence unchanged')
+        state.update({'status': 'completed', 'finished': stamp(), 'preserved_file_count': len(original), 'training_job_and_artifact_retained': True})
+        persist()
+        print(json.dumps({'status': 'completed', 'hosting': state['hosting'], 'preserved_files': len(original)}))
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as error:
+        if failure_callback:
+            failure_callback(error)
+        print(json.dumps({'status': 'needs_reconciliation', 'error_type': type(error).__name__, 'error': str(error) if isinstance(error, RuntimeError) else 'See saved receipt and inspect exact targets before retrying.'}))
+        sys.exit(1)

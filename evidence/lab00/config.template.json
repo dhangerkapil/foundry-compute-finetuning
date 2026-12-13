@@ -1,0 +1,55 @@
+{
+  "lab": "lab00",
+  "fixture": false,
+  "base": "base.json",
+  "tuned": "tuned.json",
+  "comparators": [
+    "oss120b.json",
+    "frontier.json",
+    "mai.json"
+  ],
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "job_ids": [
+    "ftjob-95c693a9b1ce4e969a2004f371869fa8"
+  ],
+  "hyperparameters": {
+    "requested": {},
+    "resolved": {
+      "batch_size": 32,
+      "learning_rate_multiplier": 1.0,
+      "n_epochs": 2
+    },
+    "service_seed": 1655973026
+  },
+  "training": [],
+  "training_cost_usd": null,
+  "data_hashes": {
+    "labels.json": "137e1cf01fee078b8a7f7bcc0ec13610e252540ce9f78c729c03e66f53c1e250",
+    "prompt.txt": "3dda1ad7f80f7ff67efb10a9d55794a7be3c2934a2b6da7ab1b687b8db5ce872",
+    "split-membership.jsonl": "f7d8da10eddeb0ceed3bfedcf34b6fdfeaed5b46c2324329bc2d6bb77d4a1822",
+    "test.jsonl": "b773d6e31c06adf89105fb72012af8e9229c7c0adc71124730192100e67a0503",
+    "train.jsonl": "a9d11637d22c00bdd7016f25ab54b5538e96fd1af125f26b23688beec31f020f",
+    "v2_probe.jsonl": "8feab1b10973a58c69c9385d5c9aea385d872cecd6cbd8ebd3ebee3961471f48",
+    "validation.json": "106f8560bb503f5d4700e3dc4a40cbca883ad19925a0fc1a5885214773364e1f",
+    "validation.jsonl": "f26d2c5f7d9e96be7e365ae2975bba5e58e4d9a0b5f61e8bc26bd3ba1c81881f"
+  },
+  "pairing_caveat": {
+    "allow_distinct_version_systems": true,
+    "weight_identity": "UNVERIFIED",
+    "reason": "Untuned 20B Global Standard was rejected. The lead accepted Managed Compute baseline and serverless tuned hosting. Different serving runtimes and possible quantization differences prevent isolating the effect of training.",
+    "source": "https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+    "base": {
+      "model_id": "gpt-oss-20b",
+      "version": "10",
+      "version_system": "AzureML registry asset",
+      "serving": "Managed Compute"
+    },
+    "tuned_base": {
+      "model_id": "gpt-oss-20b",
+      "version": "11",
+      "version_system": "Managed Training ARM catalog",
+      "serving": "Global Standard serverless"
+    }
+  }
+}

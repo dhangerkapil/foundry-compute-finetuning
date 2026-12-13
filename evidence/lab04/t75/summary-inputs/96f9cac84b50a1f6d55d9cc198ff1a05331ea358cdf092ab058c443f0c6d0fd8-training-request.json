@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-11T19:12:36+00:00",
+  "task": "T75",
+  "model": {
+    "model_id": "MAI-Code-1.1-Flash",
+    "version": "2026-09-15",
+    "technique": "rft",
+    "training_tier": "Developer",
+    "format": "Microsoft",
+    "technique_evidence": "evidence/lab04/v3-developer-tier-wire.json",
+    "training_model": "MAI-Code-1.1-Flash-2026-09-15",
+    "method_type": "reinforcement",
+    "training_type_wire": "developerTier"
+  },
+  "training_model": "MAI-Code-1.1-Flash-2026-09-15",
+  "technique": "rft",
+  "context_sha256": "7e5da1e56692e441b72c7cf7b7882548c747e5b08ecb59d98fd443c272b7abe9",
+  "data_sha256": {
+    "train.jsonl": "82655205438d2e7f8a6592af4e880c8b4febb60b444a8aa5a94d60b545188827",
+    "validation.jsonl": "60cb0e1895059284fd6266addd6797e7913ae1be31621db0524c2320ce82742e",
+    "test.jsonl": "fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e",
+    "realistic.jsonl": "d58002e77b900dc0ec19234a27f0654d35ff5e53473c98cebfd08c67e316b365",
+    "probe_train.jsonl": "2d4c4550db32179dc0843f4162b463a747b1784b69ee601eada3d0f1d3765a94"
+  },
+  "counts": {
+    "train": 40,
+    "validation": 10,
+    "test": 20
+  },
+  "prepared_sha256": {
+    "train.jsonl": "a030500b380902e4d7981cf8b190e7b0507c6182a5cd788d019d4c651db42f32",
+    "validation.jsonl": "2e173509d5e338b0a9d12cd4493d32708ff8e9cc53f04a547708a7e39fd62848"
+  },
+  "training_transform": "system role becomes developer in training and validation only; content and grader metadata unchanged",
+  "transform_source": "https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/03-rft-code-repair/data/preserved/code-repair-rft-training.jsonl",
+  "grader_sha256": "352104f2c98bdf6dcde818b74366e9a09c77398c1b3506645e3a4568bb68ea19",
+  "grader_source_sha256": "372152da5919cdcbadb5fc6dcffedc118bf71c878c73a0b7b283eb0fed94917a",
+  "hyperparameters": {
+    "batch_size": 4,
+    "n_epochs": 1,
+    "learning_rate_multiplier": 1.0,
+    "compute_multiplier": 1.0,
+    "eval_interval": 1,
+    "eval_samples": 1
+  },
+  "cancel_after_seconds": 10200,
+  "absolute_cap_seconds": 10800,
+  "training_allowance_usd": 120,
+  "developer_usd_per_job_hour": 40,
+  "baseline": "No deployed base score. Compare first/final service validation telemetry only.",
+  "training_file": "file-70590caf86b2422da1d93557efe6fe5e",
+  "validation_file": "file-e3b10075d145416fa52f179afda80f6d"
+}

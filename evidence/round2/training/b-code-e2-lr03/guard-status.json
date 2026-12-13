@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-12T03:07:48+00:00",
+  "identity": {
+    "candidate_id": "b-code-e2-lr03",
+    "id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+    "training_file": "file-153cb32e2c5a45e1b9eb7dfe86c6b34b",
+    "validation_file": "file-faaa2299e7b243e3b7c7ae19b68576f4",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+    "created_at": 1797035276,
+    "cancel_at_epoch": 1797175676,
+    "lifecycle": {
+      "task": "T78",
+      "candidate_id": "b-code-e2-lr03",
+      "job_id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+      "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "training_file": "file-153cb32e2c5a45e1b9eb7dfe86c6b34b",
+      "validation_file": "file-faaa2299e7b243e3b7c7ae19b68576f4",
+      "service_created_at": 1797035276,
+      "policy": {
+        "version": "size-based-v1",
+        "queue_allowance_hours": 24,
+        "estimated_tokens_per_epoch": 7106407,
+        "epochs": 2,
+        "estimated_total_tokens": 14212814,
+        "tokens_per_training_hour": 1000000,
+        "training_allowance_hours": 15,
+        "maximum_lifetime_hours": 48,
+        "lifetime_seconds": 140400,
+        "maximum_applied": false
+      },
+      "cancel_at_epoch": 1797175676,
+      "file_delete_after_epoch": 1797179276,
+      "recorded_at": "2026-12-12T00:59:55.902925+00:00",
+      "origin": "recorded_admission_recovery",
+      "previous_implementation_cancel_at_epoch": 1797064076,
+      "preserved_admission_sha256": {
+        "evidence/round2/training/b-code-e2-lr03/intent.json": "f49c6cfa75c57519f5da28d5fe154c95dc3ed73c6def15a97e306343bb4899f5",
+        "evidence/round2/training/b-code-e2-lr03/submit.json": "627daf2bc13544a2cf0cf747f56970f345f7ea4b61f259923d1a3605e110ba1c",
+        "outputs/round2/training/b-code-e2-lr03/job.json": "5e41b60348dd39f5d6381f7c6b52a00ae9483b6afa64b578ce78f6f6ee12317d"
+      },
+      "note": "Queue and training share a fixed creation-bound window. No rolling extension, new POST, recipe or token-budget change."
+    }
+  },
+  "response": {
+    "id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+    "created_at": 1797035276,
+    "error": null,
+    "fine_tuned_model": null,
+    "finished_at": null,
+    "hyperparameters": {
+      "batch_size": 32,
+      "learning_rate_multiplier": 0.3,
+      "n_epochs": 2
+    },
+    "model": "gpt-oss-20b-11",
+    "object": "fine_tuning.job",
+    "organization_id": null,
+    "result_files": null,
+    "seed": 1558042549,
+    "status": "pending",
+    "trained_tokens": null,
+    "training_file": "file-153cb32e2c5a45e1b9eb7dfe86c6b34b",
+    "validation_file": "file-faaa2299e7b243e3b7c7ae19b68576f4",
+    "estimated_finish": 1798718164,
+    "integrations": null,
+    "metadata": {
+      "base_model": "gpt-oss-20b",
+      "model_version": "11"
+    },
+    "method": {
+      "type": "supervised",
+      "dpo": null,
+      "reinforcement": null,
+      "supervised": {
+        "hyperparameters": {
+          "batch_size": 32,
+          "learning_rate_multiplier": 0.3,
+          "n_epochs": 2
+        }
+      }
+    },
+    "suffix": "fsi-r2-b-code-e2-lr03-78a1",
+    "trainingType": "globalStandard"
+  }
+}

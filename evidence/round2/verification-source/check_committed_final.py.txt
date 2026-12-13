@@ -1,0 +1,41 @@
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import subprocess
+import sys
+from datetime import datetime, UTC
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
+from labs.lab00.run_cloud import enabled
+enabled()
+COMMIT='5258922411d974a214281252b29ac5740f1ccb18'
+def blob(name):return subprocess.check_output(['git','show',f'{COMMIT}:{name}'],cwd=ROOT)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+spec=importlib.util.spec_from_file_location('t78_frozen_blob_audit',ROOT/'labs/round2/tests/audit_frozen_git_bytes.py')
+module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+plans=[module.audit(COMMIT,f'evidence/round2/scoped/t78-o20-20261213-{pack}/plan.json') for pack in ('a','b')]
+assert all(p['status']=='passed' for p in plans)
+verification=json.loads(blob('evidence/round2/final-verification.json'))
+artifacts=[]
+for name,expected in verification['artifact_sha256'].items():
+    assert sha(blob(name))==expected,name
+    artifacts.append(name)
+guides=[]
+for name,expected in verification['guide_normalized_markdown_sha256'].items():
+    assert sha(blob(name).replace(b'\r\n',b'\n'))==expected,name
+    guides.append(name)
+visual=json.loads(blob('evidence/round2/visual-review.json'))
+for doc in visual['documents']:
+    assert sha(blob(doc['source']).replace(b'\r\n',b'\n'))==doc['normalized_markdown_sha256'],doc['source']
+    assert sha(blob(doc['screenshot']))==doc['screenshot_sha256'],doc['screenshot']
+result={'task':'T78','status':'passed','at':datetime.now(UTC).isoformat(),'commit':COMMIT,
+        'frozen_plans':plans,'evidence_artifacts_verified':artifacts,
+        'guide_texts_verified':guides,'rendered_documents_and_screenshots_verified':4,
+        'model_calls':0,'held_out_dataset_files_opened':0}
+path=ROOT/'evidence/round2/committed-verification.json'
+assert not path.exists()
+path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
+print(json.dumps({'status':'passed','commit':COMMIT,'plans':2,'unique_frozen_sources':11,
+                  'evidence_artifacts':len(artifacts),'guide_texts':len(guides),'visual_documents':4}))

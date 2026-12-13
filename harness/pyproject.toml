@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fsi-ft"
+version = "0.1.0"
+description = "Reproducible Microsoft Foundry fine-tuning workshop harness"
+requires-python = ">=3.12"
+dependencies = ["azure-identity>=1.25,<2", "openai>=2,<3", "python-dotenv>=1.2,<2", "httpx>=0.28,<1", "numpy>=2.3,<3", "matplotlib>=3.10,<4", "jsonschema>=4.25,<5"]
+
+[project.scripts]
+fsi_ft = "fsi_ft.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fsi_ft*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

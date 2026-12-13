@@ -1,0 +1,393 @@
+{
+  "manifest": {
+    "contract": {
+      "lab": "3c",
+      "splits": [
+        "test",
+        "realistic"
+      ],
+      "hashes": {
+        "data/packs/b-code/manifest.json": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+        "data/packs/b-extract/manifest.json": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+        "data/packs/b-extract/realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+        "data/packs/b-extract/realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+        "data/packs/b-extract/test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+        "data/packs/b-extract/test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+        "data/prompts/b-code.complaint_uk.system.txt": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+        "data/prompts/b-code.complaint_us.system.txt": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+        "data/prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+        "data/schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041",
+        "data/schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+        "data/schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+        "data/taxonomies/cfpb_product_issue.json": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69",
+        "data/taxonomies/fca_ps25_19_slice.json": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f",
+        "data/taxonomies/lines_of_business.json": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519",
+        "data/taxonomies/perils.json": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9",
+        "data/workflow/complaint-ingress.json": "d6d9f2e4191837625baeff231bb4058dc3ad39106e8d6565d545652378fa4bd7"
+      },
+      "scoring_code": {
+        "labs/lab03_trackb/run.py": "f346600cefd240a2d5bc6f676bc5108fcb695773d34c7745c10f594b14232d22",
+        "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+        "labs/lab03c_complaints/rules.py": "5888dbc23380918ca6784b5cbbfc130b6f39dc3517408d32eec3567f5c96af79",
+        "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+        "labs/lab03_trackb/ingress.py": "30645d692a9d30ffd008ecb25e5687b751b101fd0ab6dbb2d904fd4b0544895a"
+      },
+      "chat_options": {
+        "max_completion_tokens": 2048
+      },
+      "minutes_assumptions": {
+        "manual": 12.0,
+        "review": 8.0,
+        "stp_check": 2.0
+      },
+      "assumptions": {
+        "target_precision": 0.95,
+        "min_gate_cases": 30,
+        "labour_usd_per_minute": 1.0
+      },
+      "ingress": "known jurisdiction; frozen fictional mailroom receipt generated from ID, never letter date or gold flags",
+      "prompts": {
+        "complaint:complaint_uk": {
+          "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "code": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7"
+        },
+        "complaint:complaint_us": {
+          "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "code": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad"
+        }
+      },
+      "appetite_deployment": null
+    },
+    "lab": "lab03c",
+    "run": "oracle",
+    "status": "offline oracle, not model evidence",
+    "variant": "oracle",
+    "date": "2026-12-11T12:11:02.188484+00:00",
+    "oracle": true,
+    "model_provenance": {},
+    "cache_only_rescore": false,
+    "appetite_calls_sha256": null,
+    "appetite_source": null,
+    "training": {},
+    "deployments": {
+      "extract": [
+        "oracle-extract"
+      ],
+      "code": [
+        "oracle-code"
+      ],
+      "appetite": []
+    },
+    "cases_sha256": "53198c71b7cac7aa5d45572c198e45b467628bfe0a79872346757c48461b794d",
+    "model_note": "Gold answers supplied by a deterministic oracle. No model was called; these are rule checks, not model evidence.",
+    "requests_sha256": "142dc126d6c8b1129f7eee9a8f6f41b6bc673bf9403500de49ac83d45cad9620",
+    "lineage": {
+      "base": "gpt-oss-20b catalog version 10 on Managed Compute",
+      "tuned": "W5 gpt-oss-20b version 11 on managed training; pending unless explicitly scored",
+      "qualification": "Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain."
+    },
+    "price_routes": {},
+    "hosting_usd": null,
+    "guardrails": "Simulated human queues only. No reply, coverage, liability, payment or credit decision."
+  },
+  "summary": {
+    "realistic": {
+      "n": 6,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "account_last4": 1.0,
+        "amount_disputed": 1.0,
+        "customer_name": 1.0,
+        "date_of_complaint": 1.0,
+        "desired_outcome": 1.0,
+        "issues": 1.0,
+        "product": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.0,
+      "gate_precision": null,
+      "target_precision": 0.95,
+      "gate_judged": false,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": null,
+      "flag_recall": 1.0,
+      "gold_flags": 7,
+      "flags_missed": 0,
+      "review_minutes_total": 48.0,
+      "manual_minutes_total": 72.0,
+      "review_minutes_per_case": 8.0,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 6,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "step_latency": {
+        "code": {
+          "n": 6,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "extract": {
+          "n": 6,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      },
+      "field_denominators": {
+        "account_last4": 6,
+        "amount_disputed": 6,
+        "customer_name": 6,
+        "date_of_complaint": 6,
+        "desired_outcome": 6,
+        "issues": 6,
+        "product": 6
+      },
+      "by_subtask": {
+        "complaint": {
+          "n": 6,
+          "all_fields_exact": 1.0,
+          "code_accuracy": 1.0,
+          "ticket_correct": 1.0
+        }
+      },
+      "flag_precision": 0.6363636363636364,
+      "flags_extra": 4,
+      "per_flag_recall": {
+        "reg_e_error_notice": {
+          "gold": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 3,
+          "extra": 2
+        },
+        "reg_z_billing_error_notice": {
+          "gold": 2,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 2,
+          "extra": 0
+        },
+        "reg_x_notice_of_error": {
+          "gold": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 3,
+          "extra": 2
+        },
+        "vulnerability": {
+          "gold": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 1,
+          "extra": 0
+        },
+        "regulator_mentioned": {
+          "gold": 2,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 2,
+          "extra": 0
+        }
+      },
+      "appetite": {
+        "n": 0,
+        "correct": null,
+        "valid": null,
+        "recommendation_accuracy": null,
+        "per_recommendation_recall": {
+          "request_information": {
+            "n": 0,
+            "recall": null
+          },
+          "refer": {
+            "n": 0,
+            "recall": null
+          },
+          "manual_review": {
+            "n": 0,
+            "recall": null
+          }
+        },
+        "prompted_only": true
+      },
+      "grounding": {
+        "complaint_quotes_grounded": 1.0,
+        "fnol_page_ref_exact": null,
+        "submission_page_ref": "No such target in W5 schema. Literal source spans are supplementary, not trained or scored as gold pages."
+      },
+      "cost": {
+        "steps": {},
+        "hosting_usd": 0.0,
+        "model_usd": null,
+        "labour_usd": 48.0,
+        "unpriced_steps": [
+          "code",
+          "extract"
+        ],
+        "per_accepted_case_usd": null,
+        "model_usd_per_1000_cases": null,
+        "note": "Review minutes and perfect human correction are planning assumptions. Missing cost is unavailable, never zero."
+      }
+    },
+    "test": {
+      "n": 90,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "account_last4": 1.0,
+        "amount_disputed": 1.0,
+        "customer_name": 1.0,
+        "date_of_complaint": 1.0,
+        "desired_outcome": 1.0,
+        "issues": 1.0,
+        "product": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.2,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": false,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": null,
+      "flag_recall": 1.0,
+      "gold_flags": 86,
+      "flags_missed": 0,
+      "review_minutes_total": 720.0,
+      "manual_minutes_total": 1080.0,
+      "review_minutes_per_case": 8.0,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 90,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "step_latency": {
+        "code": {
+          "n": 90,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "extract": {
+          "n": 90,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      },
+      "field_denominators": {
+        "account_last4": 90,
+        "amount_disputed": 90,
+        "customer_name": 90,
+        "date_of_complaint": 90,
+        "desired_outcome": 90,
+        "issues": 90,
+        "product": 90
+      },
+      "by_subtask": {
+        "complaint": {
+          "n": 90,
+          "all_fields_exact": 1.0,
+          "code_accuracy": 1.0,
+          "ticket_correct": 1.0
+        }
+      },
+      "flag_precision": 0.9052631578947369,
+      "flags_extra": 9,
+      "per_flag_recall": {
+        "reg_e_error_notice": {
+          "gold": 14,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 16,
+          "extra": 2
+        },
+        "reg_z_billing_error_notice": {
+          "gold": 9,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 11,
+          "extra": 2
+        },
+        "reg_x_notice_of_error": {
+          "gold": 16,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 21,
+          "extra": 5
+        },
+        "vulnerability": {
+          "gold": 22,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 22,
+          "extra": 0
+        },
+        "regulator_mentioned": {
+          "gold": 25,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 25,
+          "extra": 0
+        }
+      },
+      "appetite": {
+        "n": 0,
+        "correct": null,
+        "valid": null,
+        "recommendation_accuracy": null,
+        "per_recommendation_recall": {
+          "request_information": {
+            "n": 0,
+            "recall": null
+          },
+          "refer": {
+            "n": 0,
+            "recall": null
+          },
+          "manual_review": {
+            "n": 0,
+            "recall": null
+          }
+        },
+        "prompted_only": true
+      },
+      "grounding": {
+        "complaint_quotes_grounded": 1.0,
+        "fnol_page_ref_exact": null,
+        "submission_page_ref": "No such target in W5 schema. Literal source spans are supplementary, not trained or scored as gold pages."
+      },
+      "cost": {
+        "steps": {},
+        "hosting_usd": 0.0,
+        "model_usd": null,
+        "labour_usd": 720.0,
+        "unpriced_steps": [
+          "code",
+          "extract"
+        ],
+        "per_accepted_case_usd": null,
+        "model_usd_per_1000_cases": null,
+        "note": "Review minutes and perfect human correction are planning assumptions. Missing cost is unavailable, never zero."
+      }
+    }
+  }
+}

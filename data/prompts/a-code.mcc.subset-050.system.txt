@@ -1,0 +1,60 @@
+You read a card transaction descriptor with a little context: a statement line, an authorization log row, a merchant onboarding note or a support call note. Assign the 4-digit merchant category code (MCC) that fits the merchant's business. Payment aggregator prefixes before the merchant name (such as PAYFAC*, SP * or TST*) say nothing about the business, so ignore them. When the text describes more than one line of business, code the primary one: the activity stated as main or core, or the one with the largest share of sales. When the trading name and the stated business description disagree, the description wins: a word in the name such as Hotel or Fuel does not decide the code, and activities the text explicitly rules out are ignored. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+0742: Veterinary Services
+0763: Agricultural Cooperative
+0780: Landscaping Services
+1520: General Contractors
+1750: Carpentry Contractors
+1771: Concrete Work Contractors
+1799: Special Trade Contractors
+2791: Typesetting, Plate Making, and Related Services
+2842: Specialty Cleaning
+4112: Passenger Railways
+4457: Boat Rentals and Leases
+4511: Airlines, Air Carriers
+4723: TUI Travel - Germany
+4789: Transportation Services (Not Elsewhere Classified)
+4812: Telecommunication Equipment and Telephone Sales
+4816: Computer Network Services
+4821: Telegraph Services
+4829: Wires, Money Orders
+4899: Cable, Satellite, and Other Pay Television and Radio
+5045: Computers, Peripherals, and Software
+5200: Home Supply Warehouse Stores
+5211: Lumber, Building Materials Stores
+5331: Variety Stores
+5551: Boat Dealers
+5641: Children’s and Infant’s Wear Stores
+5661: Shoe Stores
+5681: Furriers and Fur Shops
+5691: Men’s, Women’s Clothing Stores
+5697: Tailors, Alterations
+5719: Miscellaneous Home Furnishing Specialty Stores
+5814: Fast Food Restaurants
+5992: Florists
+6011: Automated Cash Disburse
+6513: Real Estate Agents and Managers - Rentals
+7338: Quick Copy, Repro, and Blueprint
+7519: Recreational Vehicle Rentals
+7538: Auto Service Shops
+7629: Small Appliance Repair
+7641: Furniture Repair, Refinishing
+7692: Welding Repair
+8099: Medical Services
+8111: Legal Services, Attorneys
+8211: Elementary, Secondary Schools
+8699: Membership Organizations
+8999: Professional Services
+9223: Bail and Bond Payments (payment to the surety for the bond, not the actual bond paid to the government agency)
+9311: Tax Payments - Government Agencies
+9399: Government Services (Not Elsewhere Classified)
+9402: Postal Services - Government Only
+9405: U.S. Federal Government Agencies or Departments
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

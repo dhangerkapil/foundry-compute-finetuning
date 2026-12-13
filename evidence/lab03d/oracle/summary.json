@@ -1,0 +1,448 @@
+{
+  "manifest": {
+    "contract": {
+      "lab": "3d",
+      "splits": [
+        "test",
+        "realistic"
+      ],
+      "hashes": {
+        "data/packs/b-code/manifest.json": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+        "data/packs/b-extract/manifest.json": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+        "data/packs/b-extract/realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+        "data/packs/b-extract/realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+        "data/packs/b-extract/test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+        "data/packs/b-extract/test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+        "data/prompts/b-code.lob.system.txt": "8489a7f014556d2542f6814328c68b8e2f1396da5660af9bd295889461da95a4",
+        "data/prompts/b-code.peril.system.txt": "dd45f6ab091bc11a3ab58c20075156dd0a6ae650e6402e93c9f710321459b0f0",
+        "data/prompts/b-extract.fnol.system.txt": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+        "data/prompts/b-extract.submission.system.txt": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+        "data/schemas/b-code.lob.schema.json": "46ab85eb7b90cf1ff8043eb3b32c25db0228113a5b33f1e21ee3e10ff31ac2f0",
+        "data/schemas/b-code.peril.schema.json": "d28f94ed2429502c6498f68adaadbd028f74dba1dc11d383718233606d0f121c",
+        "data/schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+        "data/schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933",
+        "data/taxonomies/cfpb_product_issue.json": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69",
+        "data/taxonomies/fca_ps25_19_slice.json": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f",
+        "data/taxonomies/lines_of_business.json": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519",
+        "data/taxonomies/perils.json": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9",
+        "labs/lab03d_claims/appetite-guideline.md": "4eb16ab58dc1009c2866160703cd48179c6e4fecf5e1005a2244f7dcbbd1ad0f"
+      },
+      "scoring_code": {
+        "labs/lab03_trackb/run.py": "f346600cefd240a2d5bc6f676bc5108fcb695773d34c7745c10f594b14232d22",
+        "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+        "labs/lab03d_claims/rules.py": "d834f6f427ea7d351dbc04768f1cf7197bd76bcf89c8e5846ae60923ff0650c0",
+        "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+        "labs/lab03d_claims/appetite.py": "bd196871c19051503c98998cae871bd5fe733d98d12aba0254c7146de279c2c2"
+      },
+      "chat_options": {
+        "max_completion_tokens": 2048
+      },
+      "minutes_assumptions": {
+        "manual": 15.0,
+        "review": 10.0,
+        "stp_check": 3.0
+      },
+      "assumptions": {
+        "target_precision": 0.95,
+        "min_gate_cases": 30,
+        "labour_usd_per_minute": 1.0
+      },
+      "ingress": "known document type and original source text; no simulated mailroom receipt envelope",
+      "prompts": {
+        "fnol:peril": {
+          "extract": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+          "code": "dd45f6ab091bc11a3ab58c20075156dd0a6ae650e6402e93c9f710321459b0f0"
+        },
+        "submission:lob": {
+          "extract": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+          "code": "8489a7f014556d2542f6814328c68b8e2f1396da5660af9bd295889461da95a4",
+          "appetite": "a78349e86890320b5bd1bddf72be55a8b9a59f75e6d5c19715d1bc8e2d9505aa"
+        }
+      },
+      "appetite_deployment": "oracle-appetite"
+    },
+    "lab": "lab03d",
+    "run": "oracle",
+    "status": "offline oracle, not model evidence",
+    "variant": "oracle",
+    "date": "2026-12-11T12:11:02.444886+00:00",
+    "oracle": true,
+    "model_provenance": {},
+    "cache_only_rescore": false,
+    "appetite_calls_sha256": "55694ec38214e9046ce67c7a4693caa062ce111afd0c9ce6a3cfab13e4ab7944",
+    "appetite_source": null,
+    "training": {},
+    "deployments": {
+      "extract": [
+        "oracle-extract"
+      ],
+      "code": [
+        "oracle-code"
+      ],
+      "appetite": [
+        "oracle-appetite"
+      ]
+    },
+    "cases_sha256": "116e025b74e72087f6229c1488a32b24285c55507e09f3bd76c96fa8cabe85a0",
+    "model_note": "Gold answers supplied by a deterministic oracle. No model was called; these are rule checks, not model evidence.",
+    "requests_sha256": "1c84a01ef7053760455932c26efd68296b89cf64d7468b33ef4b250476fa4a64",
+    "lineage": {
+      "base": "gpt-oss-20b catalog version 10 on Managed Compute",
+      "tuned": "W5 gpt-oss-20b version 11 on managed training; pending unless explicitly scored",
+      "qualification": "Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain."
+    },
+    "price_routes": {},
+    "hosting_usd": null,
+    "guardrails": "Simulated human queues only. No reply, coverage, liability, payment or credit decision."
+  },
+  "summary": {
+    "realistic": {
+      "n": 10,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "broker_name": 1.0,
+        "contact_phone": 1.0,
+        "date_of_loss": 1.0,
+        "effective_date": 1.0,
+        "estimated_amount": 1.0,
+        "injuries": 1.0,
+        "insured_name": 1.0,
+        "largest_single_loss": 1.0,
+        "line_of_business": 1.0,
+        "loss_description": 1.0,
+        "loss_location": 1.0,
+        "loss_years_reported": 1.0,
+        "number_of_locations": 1.0,
+        "page_ref": 1.0,
+        "police_report_number": 1.0,
+        "policy_number": 1.0,
+        "requested_limit": 1.0,
+        "time_of_loss": 1.0,
+        "total_insured_value": 1.0,
+        "total_paid_losses": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.2,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": false,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": null,
+      "flag_recall": 1.0,
+      "gold_flags": 5,
+      "flags_missed": 0,
+      "review_minutes_total": 100.0,
+      "manual_minutes_total": 150.0,
+      "review_minutes_per_case": 10.0,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 10,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "step_latency": {
+        "appetite": {
+          "n": 5,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "code": {
+          "n": 10,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "extract": {
+          "n": 10,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      },
+      "field_denominators": {
+        "broker_name": 5,
+        "contact_phone": 5,
+        "date_of_loss": 5,
+        "effective_date": 5,
+        "estimated_amount": 5,
+        "injuries": 5,
+        "insured_name": 10,
+        "largest_single_loss": 5,
+        "line_of_business": 5,
+        "loss_description": 5,
+        "loss_location": 5,
+        "loss_years_reported": 5,
+        "number_of_locations": 5,
+        "page_ref": 5,
+        "police_report_number": 5,
+        "policy_number": 5,
+        "requested_limit": 5,
+        "time_of_loss": 5,
+        "total_insured_value": 5,
+        "total_paid_losses": 5
+      },
+      "by_subtask": {
+        "fnol": {
+          "n": 5,
+          "all_fields_exact": 1.0,
+          "code_accuracy": 1.0,
+          "ticket_correct": 1.0
+        },
+        "submission": {
+          "n": 5,
+          "all_fields_exact": 1.0,
+          "code_accuracy": 1.0,
+          "ticket_correct": 1.0
+        }
+      },
+      "flag_precision": 1.0,
+      "flags_extra": 0,
+      "per_flag_recall": {
+        "CODE_FACT_CONFLICT": {
+          "gold": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 1,
+          "extra": 0
+        },
+        "COMPLETENESS_REVIEW": {
+          "gold": 2,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 2,
+          "extra": 0
+        },
+        "INJURY_REVIEW": {
+          "gold": 2,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 2,
+          "extra": 0
+        }
+      },
+      "appetite": {
+        "n": 5,
+        "correct": 1.0,
+        "valid": 1.0,
+        "recommendation_accuracy": 1.0,
+        "per_recommendation_recall": {
+          "request_information": {
+            "n": 1,
+            "recall": 1.0
+          },
+          "refer": {
+            "n": 1,
+            "recall": 1.0
+          },
+          "manual_review": {
+            "n": 3,
+            "recall": 1.0
+          }
+        },
+        "prompted_only": true,
+        "inference_origin": "independent_sample"
+      },
+      "grounding": {
+        "complaint_quotes_grounded": null,
+        "fnol_page_ref_exact": 1.0,
+        "submission_page_ref": "No such target in W5 schema. Literal source spans are supplementary, not trained or scored as gold pages."
+      },
+      "cost": {
+        "steps": {},
+        "hosting_usd": 0.0,
+        "model_usd": null,
+        "labour_usd": 100.0,
+        "unpriced_steps": [
+          "appetite",
+          "code",
+          "extract"
+        ],
+        "per_accepted_case_usd": null,
+        "model_usd_per_1000_cases": null,
+        "note": "Review minutes and perfect human correction are planning assumptions. Missing cost is unavailable, never zero."
+      }
+    },
+    "test": {
+      "n": 150,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "broker_name": 1.0,
+        "contact_phone": 1.0,
+        "date_of_loss": 1.0,
+        "effective_date": 1.0,
+        "estimated_amount": 1.0,
+        "injuries": 1.0,
+        "insured_name": 1.0,
+        "largest_single_loss": 1.0,
+        "line_of_business": 1.0,
+        "loss_description": 1.0,
+        "loss_location": 1.0,
+        "loss_years_reported": 1.0,
+        "number_of_locations": 1.0,
+        "page_ref": 1.0,
+        "police_report_number": 1.0,
+        "policy_number": 1.0,
+        "requested_limit": 1.0,
+        "time_of_loss": 1.0,
+        "total_insured_value": 1.0,
+        "total_paid_losses": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.47333333333333333,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": true,
+      "min_gate_cases": 30,
+      "gate_meets_target": true,
+      "stp_rate_at_target": 0.47333333333333333,
+      "flag_recall": 1.0,
+      "gold_flags": 13,
+      "flags_missed": 0,
+      "review_minutes_total": 1003.0,
+      "manual_minutes_total": 2250.0,
+      "review_minutes_per_case": 6.6866666666666665,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 150,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "step_latency": {
+        "appetite": {
+          "n": 75,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "code": {
+          "n": 150,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "extract": {
+          "n": 150,
+          "p50": 0.0,
+          "p95": 0.0
+        }
+      },
+      "field_denominators": {
+        "broker_name": 75,
+        "contact_phone": 75,
+        "date_of_loss": 75,
+        "effective_date": 75,
+        "estimated_amount": 75,
+        "injuries": 75,
+        "insured_name": 150,
+        "largest_single_loss": 75,
+        "line_of_business": 75,
+        "loss_description": 75,
+        "loss_location": 75,
+        "loss_years_reported": 75,
+        "number_of_locations": 75,
+        "page_ref": 75,
+        "police_report_number": 75,
+        "policy_number": 75,
+        "requested_limit": 75,
+        "time_of_loss": 75,
+        "total_insured_value": 75,
+        "total_paid_losses": 75
+      },
+      "by_subtask": {
+        "fnol": {
+          "n": 75,
+          "all_fields_exact": 1.0,
+          "code_accuracy": 1.0,
+          "ticket_correct": 1.0
+        },
+        "submission": {
+          "n": 75,
+          "all_fields_exact": 1.0,
+          "code_accuracy": 1.0,
+          "ticket_correct": 1.0
+        }
+      },
+      "flag_precision": 1.0,
+      "flags_extra": 0,
+      "per_flag_recall": {
+        "COMPLETENESS_REVIEW": {
+          "gold": 10,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 10,
+          "extra": 0
+        },
+        "INJURY_REVIEW": {
+          "gold": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 1,
+          "extra": 0
+        },
+        "INJURY_STATUS_UNKNOWN": {
+          "gold": 2,
+          "missed": 0,
+          "recall": 1.0,
+          "predicted": 2,
+          "extra": 0
+        }
+      },
+      "appetite": {
+        "n": 75,
+        "correct": 1.0,
+        "valid": 1.0,
+        "recommendation_accuracy": 1.0,
+        "per_recommendation_recall": {
+          "request_information": {
+            "n": 7,
+            "recall": 1.0
+          },
+          "refer": {
+            "n": 42,
+            "recall": 1.0
+          },
+          "manual_review": {
+            "n": 26,
+            "recall": 1.0
+          }
+        },
+        "prompted_only": true,
+        "inference_origin": "independent_sample"
+      },
+      "grounding": {
+        "complaint_quotes_grounded": null,
+        "fnol_page_ref_exact": 1.0,
+        "submission_page_ref": "No such target in W5 schema. Literal source spans are supplementary, not trained or scored as gold pages."
+      },
+      "cost": {
+        "steps": {},
+        "hosting_usd": 0.0,
+        "model_usd": null,
+        "labour_usd": 1003.0,
+        "unpriced_steps": [
+          "appetite",
+          "code",
+          "extract"
+        ],
+        "per_accepted_case_usd": null,
+        "model_usd_per_1000_cases": null,
+        "note": "Review minutes and perfect human correction are planning assumptions. Missing cost is unavailable, never zero."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task": "T78",
+  "recorded_at": "2026-12-12T01:17:45.688770+00:00",
+  "scope": "Offline lifecycle, validation, freeze and future budget preparation. No held-out run or gain established.",
+  "validation": {
+    "job": "J697",
+    "command": ".venv\\Scripts\\python.exe -m pytest labs/round2/tests -q",
+    "exit_code": 0,
+    "passed": 400,
+    "duration_seconds": 184.1
+  },
+  "prior_failed_checks": [
+    {
+      "job": "J693",
+      "passed": 390,
+      "failed": 2,
+      "disposition": "Windows budget lock fixed; stale/future fixture time now evaluated during test execution."
+    },
+    {
+      "job": "J695",
+      "passed": 26,
+      "failed": 1,
+      "disposition": "Shared budget lock now acquires byte zero before initialization and is tested across threads and processes."
+    }
+  ],
+  "independent_review": "Three budget findings repaired: directory binding, shared settlement write-ahead intent, refusal of lost ledgers. All are covered by final regression.",
+  "source_sha256_normalized_utf8": {
+    "labs/round2/guard.py": "dd9c17db13e052770616039250b5b3cd36fcd075617bd58dffad76bc4b05273f",
+    "labs/round2/training_deadline.py": "8879490e1cbf598baf5bfbe0d779f70b14befd2676a4653d472696e9cbe4bb4d",
+    "labs/round2/run.py": "57d8ab970c550e9860ee093ee76ff5406a8982dbc733d71061d5086688f7d3ff",
+    "labs/round2/model_identity.py": "1cc81a30c42c72bef869803096aa40c1b1f9ca3a4c4fa00c4b01bacd47868598",
+    "labs/round2/serving.py": "9e9d8451f5569a927525a5edcf31d0a2c264159b5ca867723a43bb0cd7e68925",
+    "labs/round2/pilot_validation.py": "ee9d9455fd51d6946951de6deb98436eba5925197260da4922cbcd049c7aa885",
+    "labs/round2/reconcile_j677.py": "5e18b54e8fdb11fb9e69249abb83670df1f1b4d281050e25ec7b559fc9686516",
+    "labs/round2/scheduled_safety.py": "e9d6ac9bab168b15341716cfbb67f938183c21dddba1c36da8d38fc6546c6739",
+    "labs/round2/select.py": "42bf945aaa3bfefbf25a7ccdbf56d7e6fe415f49de4e834eed571d7929c249cd",
+    "labs/round2/freeze_eval.py": "1c0c7ae47fecd6e23d1eae329622339b92506849064a85e32b4034630224ec3a",
+    "labs/round2/evaluation_budget.py": "bf4b7df024aa5d89e661bc6c4e5f725010522b247305db302ecb3845192815b1",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "labs/round2/evaluate.py": "4e9cdf1c437347e698aa82ddd7c4143cbbb3e42c0f0997996ebbb84ad9df04ba"
+  },
+  "limitations": [
+    "Evaluation budget adapter is not integrated into live runners. Existing infer.py does not inspect the new shared stop.",
+    "No real evaluation freeze exists. Held-out recipe unlock remains false.",
+    "Current freeze binds one Managed Compute incarnation; multiple windows need explicit implementation and review.",
+    "New final training admission still requires proven full lifetime coverage beyond one 24-hour durable process."
+  ],
+  "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1"
+}

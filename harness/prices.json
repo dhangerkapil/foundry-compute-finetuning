@@ -1,0 +1,30 @@
+{
+  "currency": "USD",
+  "notes": "Populate live rates from the linked pricing source for the selected model, region, deployment type, and contract. Null means UNVERIFIED and is never treated as zero. Fixture rates are invented arithmetic inputs, not Microsoft prices.",
+  "prices": {
+    "gpt-oss-20b": {
+      "input_per_million": null,
+      "output_per_million": null,
+      "hosting_per_hour": null,
+      "source": "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management",
+      "as_of": "2026-12-10",
+      "status": "UNVERIFIED: copy the applicable current rate card before costing a live run"
+    },
+    "fixture-base": {
+      "input_per_million": 1.0,
+      "output_per_million": 2.0,
+      "hosting_per_hour": 0.0,
+      "source": "harness/tests/fixtures/evidence/README.md",
+      "as_of": "2026-12-10",
+      "status": "illustrative fixture, not a live price"
+    },
+    "fixture-tuned": {
+      "input_per_million": 1.0,
+      "output_per_million": 2.0,
+      "hosting_per_hour": 0.01,
+      "source": "harness/tests/fixtures/evidence/README.md",
+      "as_of": "2026-12-10",
+      "status": "illustrative fixture, not a live price"
+    }
+  }
+}

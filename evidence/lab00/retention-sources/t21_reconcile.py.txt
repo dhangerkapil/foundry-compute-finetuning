@@ -1,0 +1,28 @@
+"""Read-only reconciliation of T21's interrupted exact cleanup."""
+from pathlib import Path
+import json
+import sys
+sys.path.insert(0, str(Path.cwd()))
+from labs.lab00.run_cloud import enabled, save, stamp
+from fsi_ft.config import Settings
+from azure.identity import AzureCliCredential
+import httpx
+
+enabled()
+s = Settings.load()
+credential = AzureCliCredential(tenant_id=s.tenant_id, process_timeout=120)
+token = credential.get_token('https://ai.azure.com/.default').token
+base = s.project_endpoint.rstrip('/') + '/openai/v1'
+eid = 'eval_e332502779364e87bcf33df744fc0721'
+first = 'evalrun_d0edf672fac242d398b9daac580caa98'
+second = 'evalrun_3eda2bde5bc74dabad6dc5b249af372e'
+result = {'observed_at': stamp(), 'objects': []}
+with httpx.Client(timeout=90, headers={'Authorization': 'Bearer ' + token}) as http:
+    for route in ('/evals/' + eid + '/runs/' + first, '/evals/' + eid + '/runs/' + second, '/evals/' + eid + '/runs', '/evals/' + eid):
+        response = http.get(base + route)
+        value = response.json() if response.content else {}
+        result['objects'].append({'route': route, 'http_status': response.status_code, 'response': value})
+save(Path('outputs/lab00/t21-reconciliation-read.json'), result, s)
+for obj in result['objects']:
+    value = obj['response']
+    print(json.dumps({'route': obj['route'], 'http_status': obj['http_status'], 'keys': list(value), 'id': value.get('id'), 'status': value.get('status'), 'properties': value.get('properties'), 'metadata': value.get('metadata'), 'listed_ids': [v.get('id') for v in value.get('data', [])], 'has_more': value.get('has_more')}))

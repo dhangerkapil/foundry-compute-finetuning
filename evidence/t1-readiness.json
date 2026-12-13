@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-10T21:14:42.269524+00:00",
+  "api_version": "2025-06-01",
+  "model": "gpt-oss-20b",
+  "checks": [
+    {
+      "check": "authentication",
+      "ok": true
+    },
+    {
+      "check": "project",
+      "ok": true
+    },
+    {
+      "check": "configured_project_endpoint",
+      "ok": true
+    },
+    {
+      "check": "deployments",
+      "ok": true
+    },
+    {
+      "check": "configured_frontier_deployment",
+      "ok": true
+    },
+    {
+      "check": "model_catalog",
+      "ok": true
+    },
+    {
+      "check": "base_model_in_catalog",
+      "ok": true
+    },
+    {
+      "check": "quota_inventory",
+      "ok": true
+    }
+  ],
+  "deployments": [
+    {
+      "name": "gpt-6-astra",
+      "model": {
+        "format": "OpenAI",
+        "name": "gpt-6-astra",
+        "version": "2026-09-03"
+      },
+      "state": "Succeeded"
+    }
+  ],
+  "base_model_versions": [
+    "11"
+  ],
+  "model_quota": [
+    {
+      "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+      "used": 0,
+      "limit": 1000,
+      "unit": "Count"
+    },
+    {
+      "name": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune",
+      "used": 0,
+      "limit": 1000,
+      "unit": "Count"
+    }
+  ],
+  "quota_note": "Inventory checked. Training admission and capacity remain UNVERIFIED until submission.",
+  "ok": true,
+  "training_submission_verified": false
+}

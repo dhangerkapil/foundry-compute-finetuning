@@ -1,0 +1,240 @@
+{
+  "kind": "local-service-revalidation",
+  "lab": "3d",
+  "at": "2026-12-11T12:52:12.333614+00:00",
+  "status": "passed locally against historical completed service results",
+  "qualification": "Local-only revalidation of unchanged saved datasets against historical completed service results. No authentication, service request, model call or new evaluation occurred. Historical service source fields and IDs are preserved. Current manifest, summary and contract hashes describe the local rescore, not a newly submitted service run. Service availability and current portal state were not checked.",
+  "historical_receipt": {
+    "path": "evidence/lab03d/foundry-evaluation.json",
+    "sha256": "c20ac1f2b819be6646bc506b916361f31f20bb1f0c4ed257856d6458106186f4",
+    "series_id": "22d621e76747fda66ada86d89e5986f664e03ec7856184ee3445dea85d351502",
+    "contract_sha256": "e44d8ff8ca57a2ec8fb6d194afb23cec3580f007289878b1acd274108fef4704",
+    "observed_at": "2026-12-11T12:18:52+00:00"
+  },
+  "current": {
+    "series_id": "93c518d68765b9bfdcecf425909597de1e821882386df01a365cf1919456002d",
+    "contract_sha256": "62534d1393f1618edaae33a76f3dfbd95814b0519fbc0b6b8b2a706bbc6854c6",
+    "projector_sha256": "61ae4835345a16c196d1aa4ccb39d82225053d9bffee5e3d7a10d3f9560ad555"
+  },
+  "runs": {
+    "test-base": {
+      "historical_source": {
+        "run": "base",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "cd5e81a98380ab365338b9dd2eb375f60533e61f3d7670fc4421e06f7dd9c913",
+        "source_files": {
+          "evidence/lab03d/base/manifest.json": "4b170af4065512f9d63e504c1f193275508c65a8daaad0017c40efc9641af779",
+          "evidence/lab03d/base/cases.jsonl": "adebe54e6e95ae46d0ca51b6a5632e0a6141716b21c26e0d993a6d1b41739b25",
+          "evidence/lab03d/base/summary.json": "ba28076dcc3f3f8baa4a92ab6db074f2fe6e0e356f3312974c0d0f691fa2da52"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base/fnol-peril/calls.jsonl": "113e87063adc6258a9c369b3182f37d0b9c7228e0c9299f94f891a7888689087",
+          "outputs/lab03d/base/submission-lob/calls.jsonl": "780ff58f16f479f93a84f5236359533f7e89380f94705f8c17e34e89ce418312"
+        }
+      },
+      "current_source": {
+        "run": "base",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "cd5e81a98380ab365338b9dd2eb375f60533e61f3d7670fc4421e06f7dd9c913",
+        "source_files": {
+          "evidence/lab03d/base/manifest.json": "fe915724587c18a4d8e218bb6fe9b92839a68e72a93abcceecdc84d5a1ba1850",
+          "evidence/lab03d/base/cases.jsonl": "adebe54e6e95ae46d0ca51b6a5632e0a6141716b21c26e0d993a6d1b41739b25",
+          "evidence/lab03d/base/summary.json": "3cfb5231ba10b914284cb91a989c43e4429792461619057cd629cada864ba998"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base/fnol-peril/calls.jsonl": "113e87063adc6258a9c369b3182f37d0b9c7228e0c9299f94f891a7888689087",
+          "outputs/lab03d/base/submission-lob/calls.jsonl": "780ff58f16f479f93a84f5236359533f7e89380f94705f8c17e34e89ce418312"
+        }
+      },
+      "dataset_sha256": "a1bd13c07729ff16ede7cc22f55e64500f55ace8b189610bd35e2b324d7241db",
+      "expected_counts": {
+        "total": 150,
+        "passed": 73,
+        "failed": 77,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_counts": {
+        "total": 150,
+        "passed": 73,
+        "failed": 77,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_id": "evalrun_d6e0617f0579481fb1818fd32782835b",
+      "definition_id": "eval_8a03c62bdd1a458687cc4ba88b4f73a5",
+      "verified_locally": true
+    },
+    "realistic-base": {
+      "historical_source": {
+        "run": "base",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "cd5e81a98380ab365338b9dd2eb375f60533e61f3d7670fc4421e06f7dd9c913",
+        "source_files": {
+          "evidence/lab03d/base/manifest.json": "4b170af4065512f9d63e504c1f193275508c65a8daaad0017c40efc9641af779",
+          "evidence/lab03d/base/cases.jsonl": "adebe54e6e95ae46d0ca51b6a5632e0a6141716b21c26e0d993a6d1b41739b25",
+          "evidence/lab03d/base/summary.json": "ba28076dcc3f3f8baa4a92ab6db074f2fe6e0e356f3312974c0d0f691fa2da52"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base/fnol-peril/calls.jsonl": "113e87063adc6258a9c369b3182f37d0b9c7228e0c9299f94f891a7888689087",
+          "outputs/lab03d/base/submission-lob/calls.jsonl": "780ff58f16f479f93a84f5236359533f7e89380f94705f8c17e34e89ce418312"
+        }
+      },
+      "current_source": {
+        "run": "base",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "cd5e81a98380ab365338b9dd2eb375f60533e61f3d7670fc4421e06f7dd9c913",
+        "source_files": {
+          "evidence/lab03d/base/manifest.json": "fe915724587c18a4d8e218bb6fe9b92839a68e72a93abcceecdc84d5a1ba1850",
+          "evidence/lab03d/base/cases.jsonl": "adebe54e6e95ae46d0ca51b6a5632e0a6141716b21c26e0d993a6d1b41739b25",
+          "evidence/lab03d/base/summary.json": "3cfb5231ba10b914284cb91a989c43e4429792461619057cd629cada864ba998"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base/fnol-peril/calls.jsonl": "113e87063adc6258a9c369b3182f37d0b9c7228e0c9299f94f891a7888689087",
+          "outputs/lab03d/base/submission-lob/calls.jsonl": "780ff58f16f479f93a84f5236359533f7e89380f94705f8c17e34e89ce418312"
+        }
+      },
+      "dataset_sha256": "59803aa392ecb45b60ca5c70abee191193c30673ccc37f5a4348d41f33028875",
+      "expected_counts": {
+        "total": 10,
+        "passed": 5,
+        "failed": 5,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_counts": {
+        "total": 10,
+        "passed": 5,
+        "failed": 5,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_id": "evalrun_422e75ef0cf14f4e99de5a973909f150",
+      "definition_id": "eval_0416d4927ca04f3a8a6b26fb3d8f9ab9",
+      "verified_locally": true
+    },
+    "test-base-repeat": {
+      "historical_source": {
+        "run": "base-repeat",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "ca28bd41dd6d8213040340b53df0e2661622a8806035a791b3f313d74e9fde1d",
+        "source_files": {
+          "evidence/lab03d/base-repeat/manifest.json": "41964b90a4a33a5d1defcb8bf7c79f9f7dea244e89ff24f4c90b78801384deea",
+          "evidence/lab03d/base-repeat/cases.jsonl": "ca0979f7696430fd9015412b0c174c7284b6b08f0563de5f5a271552961ef521",
+          "evidence/lab03d/base-repeat/summary.json": "a8e0ebef4a5c7f6062276dc0989aa09b44ad52d0152a12e974207ec29907d274"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base-repeat/fnol-peril/calls.jsonl": "2b715166919a453c85ce8705c6a1eae6a29eeaaae2e8ba6f7984bfe9ac5a0181",
+          "outputs/lab03d/base-repeat/submission-lob/calls.jsonl": "19c31ef33867fe476a7cfa4468a775ff5710bdc5f43ed61b7119806df8222979"
+        }
+      },
+      "current_source": {
+        "run": "base-repeat",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "ca28bd41dd6d8213040340b53df0e2661622a8806035a791b3f313d74e9fde1d",
+        "source_files": {
+          "evidence/lab03d/base-repeat/manifest.json": "13ffe7fe756724aafb270382fc60cb04f882b6928c5b63ed80dc1df258bede52",
+          "evidence/lab03d/base-repeat/cases.jsonl": "ca0979f7696430fd9015412b0c174c7284b6b08f0563de5f5a271552961ef521",
+          "evidence/lab03d/base-repeat/summary.json": "0da8d9d50776433c88a1d416bb8d44d458e352bb0544da4efacdaf02de825551"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base-repeat/fnol-peril/calls.jsonl": "2b715166919a453c85ce8705c6a1eae6a29eeaaae2e8ba6f7984bfe9ac5a0181",
+          "outputs/lab03d/base-repeat/submission-lob/calls.jsonl": "19c31ef33867fe476a7cfa4468a775ff5710bdc5f43ed61b7119806df8222979"
+        }
+      },
+      "dataset_sha256": "c87041e314d8cdeb761f0806762b25418718a3ac27b04d40a75f78c6d96eb991",
+      "expected_counts": {
+        "total": 150,
+        "passed": 77,
+        "failed": 73,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_counts": {
+        "total": 150,
+        "passed": 77,
+        "failed": 73,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_id": "evalrun_4240d4a30bba4331a922c470baaf7568",
+      "definition_id": "eval_8a03c62bdd1a458687cc4ba88b4f73a5",
+      "verified_locally": true
+    },
+    "realistic-base-repeat": {
+      "historical_source": {
+        "run": "base-repeat",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "ca28bd41dd6d8213040340b53df0e2661622a8806035a791b3f313d74e9fde1d",
+        "source_files": {
+          "evidence/lab03d/base-repeat/manifest.json": "41964b90a4a33a5d1defcb8bf7c79f9f7dea244e89ff24f4c90b78801384deea",
+          "evidence/lab03d/base-repeat/cases.jsonl": "ca0979f7696430fd9015412b0c174c7284b6b08f0563de5f5a271552961ef521",
+          "evidence/lab03d/base-repeat/summary.json": "a8e0ebef4a5c7f6062276dc0989aa09b44ad52d0152a12e974207ec29907d274"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base-repeat/fnol-peril/calls.jsonl": "2b715166919a453c85ce8705c6a1eae6a29eeaaae2e8ba6f7984bfe9ac5a0181",
+          "outputs/lab03d/base-repeat/submission-lob/calls.jsonl": "19c31ef33867fe476a7cfa4468a775ff5710bdc5f43ed61b7119806df8222979"
+        }
+      },
+      "current_source": {
+        "run": "base-repeat",
+        "variant": "base",
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "requests_sha256": "dc7a673496480fcbfcd7383ac4109cd1b825485604467fb997049b5dbc3b71c1",
+        "appetite_calls_sha256": "ca28bd41dd6d8213040340b53df0e2661622a8806035a791b3f313d74e9fde1d",
+        "source_files": {
+          "evidence/lab03d/base-repeat/manifest.json": "13ffe7fe756724aafb270382fc60cb04f882b6928c5b63ed80dc1df258bede52",
+          "evidence/lab03d/base-repeat/cases.jsonl": "ca0979f7696430fd9015412b0c174c7284b6b08f0563de5f5a271552961ef521",
+          "evidence/lab03d/base-repeat/summary.json": "0da8d9d50776433c88a1d416bb8d44d458e352bb0544da4efacdaf02de825551"
+        },
+        "call_cache_sha256": {
+          "outputs/lab03d/base-repeat/fnol-peril/calls.jsonl": "2b715166919a453c85ce8705c6a1eae6a29eeaaae2e8ba6f7984bfe9ac5a0181",
+          "outputs/lab03d/base-repeat/submission-lob/calls.jsonl": "19c31ef33867fe476a7cfa4468a775ff5710bdc5f43ed61b7119806df8222979"
+        }
+      },
+      "dataset_sha256": "1de2943dde63eb26c17c90b0529107eb1fc806214ebea2fc42293d6bbabc23fe",
+      "expected_counts": {
+        "total": 10,
+        "passed": 3,
+        "failed": 7,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_counts": {
+        "total": 10,
+        "passed": 3,
+        "failed": 7,
+        "errored": 0,
+        "skipped": 0
+      },
+      "service_id": "evalrun_abcbb5772db046f4a1a22e9bf18c8d8f",
+      "definition_id": "eval_0416d4927ca04f3a8a6b26fb3d8f9ab9",
+      "verified_locally": true
+    }
+  },
+  "service_runs_checked": 4,
+  "saved_rows_checked": 320,
+  "additional_cloud_calls": 0,
+  "additional_model_calls": 0,
+  "authentication_calls": 0,
+  "historical_receipt_unchanged": true,
+  "revalidator": {
+    "path": "labs/lab03_trackb/revalidate_service.py",
+    "sha256": "f99b5440b5286e4f83528866bc01e061edfbab52c6799ba0cd72742d11624f91",
+    "hash_basis": "UTF-8 text with normalized newlines"
+  }
+}

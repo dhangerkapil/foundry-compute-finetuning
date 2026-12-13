@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-11T18:40:40.858802+00:00",
+  "currency": "USD",
+  "scope": "T72 diagnostic calls, both preliminary and final tuned captures, and the new baseline GPU lifetime. Retail estimates, not invoice charges.",
+  "inference_rate_card": {
+    "input_per_million": 0.07,
+    "output_per_million": 0.3,
+    "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "as_of": "2026-12-10",
+    "status": "retail estimate; service tier labels require billing reconciliation"
+  },
+  "inference_operations": {
+    "diagnostic_original": {
+      "captured_model_attempts": 44,
+      "completed_responses": 44,
+      "returned_usage_totals": {
+        "prompt_tokens": 22698,
+        "completion_tokens": 6309,
+        "total_tokens": 29007
+      },
+      "unknown_usage_attempts": 0,
+      "missing_usage_fields": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "known_returned_inference_usd": 0.00348156,
+      "sdk_max_retries": 2,
+      "unlogged_sdk_retries_possible": true,
+      "total_inference_usd": null,
+      "limitation": "Only returned completions were captured; hidden SDK resampling and unreported usage cannot be ruled out."
+    },
+    "diagnostic_low": {
+      "captured_model_attempts": 44,
+      "completed_responses": 44,
+      "returned_usage_totals": {
+        "prompt_tokens": 22698,
+        "completion_tokens": 1449,
+        "total_tokens": 24147
+      },
+      "unknown_usage_attempts": 0,
+      "missing_usage_fields": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "known_returned_inference_usd": 0.00202356,
+      "sdk_max_retries": 2,
+      "unlogged_sdk_retries_possible": true,
+      "total_inference_usd": null,
+      "limitation": "Only returned completions were captured; hidden SDK resampling and unreported usage cannot be ruled out."
+    },
+    "diagnostic_schema": {
+      "captured_model_attempts": 44,
+      "completed_responses": 44,
+      "returned_usage_totals": {
+        "prompt_tokens": 22698,
+        "completion_tokens": 6558,
+        "total_tokens": 29256
+      },
+      "unknown_usage_attempts": 0,
+      "missing_usage_fields": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "known_returned_inference_usd": 0.00355626,
+      "sdk_max_retries": 2,
+      "unlogged_sdk_retries_possible": true,
+      "total_inference_usd": null,
+      "limitation": "Only returned completions were captured; hidden SDK resampling and unreported usage cannot be ruled out."
+    },
+    "superseded_preliminary_tuned": {
+      "captured_model_attempts": 382,
+      "completed_responses": 382,
+      "returned_usage_totals": {
+        "prompt_tokens": 197190,
+        "completion_tokens": 55628,
+        "total_tokens": 252818
+      },
+      "unknown_usage_attempts": 0,
+      "missing_usage_fields": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "known_returned_inference_usd": 0.0304917,
+      "sdk_max_retries": [
+        2,
+        5
+      ],
+      "unlogged_sdk_retries_possible": true,
+      "captured_transport_rejections": 0,
+      "rejected_request_usage_status": "not fully captured; see unknown_additions",
+      "rejected_request_usage": null,
+      "returned_usage_coverage": "partial or unverified",
+      "total_inference_usd": null
+    },
+    "final_audited_tuned": {
+      "captured_model_attempts": 372,
+      "completed_responses": 372,
+      "returned_usage_totals": {
+        "prompt_tokens": 191890,
+        "completion_tokens": 60833,
+        "total_tokens": 252723
+      },
+      "unknown_usage_attempts": 0,
+      "missing_usage_fields": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "known_returned_inference_usd": 0.0316822,
+      "sdk_max_retries": 0,
+      "unlogged_sdk_retries_possible": false,
+      "captured_transport_rejections": 0,
+      "rejected_request_usage_status": "none recorded",
+      "rejected_request_usage": "not applicable",
+      "returned_usage_coverage": "all journalled attempts",
+      "total_inference_usd": 0.0316822
+    }
+  },
+  "known_returned_inference_subtotal_usd": 0.07123528,
+  "unknown_additions": [
+    {
+      "operation": "reasoning_effort=none diagnostic",
+      "status_code": 400,
+      "source": "evidence/lab00/diagnosis/none-settings-error.json",
+      "exact_request_count": null,
+      "token_usage": null,
+      "estimated_usd": null,
+      "reason": "Rejected request returned no usage; the error receipt is not a complete HTTP attempt journal."
+    },
+    {
+      "operation": "preliminary tuned J524 interruption",
+      "status_code": 429,
+      "source": "evidence/lab00/run2/pre-sdk-audit/operation-events.json",
+      "exact_request_count": null,
+      "token_usage": null,
+      "estimated_usd": null,
+      "reason": "Rejected requests returned no usage; SDK retries within preliminary calls were not individually logged."
+    },
+    {
+      "operation": "original/low/schema diagnostics and preliminary tuned SDK retries",
+      "exact_request_count": null,
+      "token_usage": null,
+      "estimated_usd": null,
+      "reason": "Hidden resampling cannot be excluded. Known returned usage is a subtotal, not a complete inference bill."
+    }
+  ],
+  "complete_inference_total_usd": null,
+  "gpu_lifetime": {
+    "deployment": "fsi-lab00-base-mc72",
+    "deletion_status": "deleted",
+    "window_start": "2026-12-11T18:07:32.204280+00:00",
+    "window_end": "2026-12-11T18:36:54.351431+00:00",
+    "gpu_count": 1,
+    "gpu_family": "A100_80GB",
+    "duration_hours": 0.4894853197222222,
+    "usd_per_gpu_hour": 3.95,
+    "estimated_usd": 1.9334670129027778,
+    "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/",
+    "rate_as_of": "2026-12-10",
+    "base_captured_model_attempts": 301,
+    "base_captured_transport_rejections": 0,
+    "token_pricing": "not applicable; dedicated GPU lifetime is priced once, including provisioning, inference and idle time",
+    "actual_billed_usd": null,
+    "limitation": "Wall-clock lifetime estimate; invoiced duration, billing granularity and charge remain unverified."
+  },
+  "known_inference_plus_gpu_estimate_usd": 2.0047022929027776,
+  "complete_t72_total_usd": null,
+  "excluded": {
+    "original_training": "Historical run 1 charge; no new training in T72.",
+    "existing_tuned_hosting": "Existing T21-owned hosting is tracked separately, not charged again here.",
+    "report_planned_24h_allocation": "The report's USD 7.20 planned 24-hour hosting allocation is a comparison scenario, not a new T72 charge."
+  },
+  "source_sha256": {
+    "evidence/lab00/run2/managed-base-deployment.json": "f1c19b0cb88562456ac0125b727ec764f42da55a57540e660f3f4b21a68c1cb4",
+    "evidence/lab00/prices.json": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca",
+    "evidence/lab00/managed-base-cost.json": "b0e1d0ee9817e76ce9aa1d01bb1adde6cff0081d9e472a348451c6f2aeaf8cbc",
+    "evidence/lab00/diagnosis/original-settings-responses.json": "f9d0196cc2ef7f3a4f429775a916f6b2a56b225210271a88f4692050048ab9c4",
+    "evidence/lab00/diagnosis/low-settings-responses.json": "1327f60611fb7dca5ff07400dc991e61f51f0b504418d5d52ff880e7125a648b",
+    "evidence/lab00/diagnosis/schema-settings-responses.json": "b39cdf15f7a0c38e4137d34cb20cbc09879d4f18e1e017b50cdc2f8e93b3068d",
+    "evidence/lab00/run2/pre-sdk-audit/tuned-responses.json": "a9251f9b90812929843f2e2c0b19afe6ffae865368b39945c8b349fa2abe1760",
+    "evidence/lab00/run2/tuned-responses.json": "1cd40b7c2cd119b69ca9f942d0683fcc21d3780831ed5897aeae7240e2e93a67",
+    "evidence/lab00/diagnosis/none-settings-error.json": "359f725663444c9dbe26d9721a449867ec1240a7e2db39fdf137f490814e2429",
+    "evidence/lab00/run2/pre-sdk-audit/operation-events.json": "55054b1851674a1b8605b80190e1129aab38a467eafe5c8c994cb6990f11fd1c",
+    "evidence/lab00/run2/base-responses.json": "7e80b787d84096c85a15e430498d517686ebac62ef02fc71ae2f51d7de5accca"
+  },
+  "generator": "labs/lab00/reconcile_run2_cost.py",
+  "generator_sha256": "b77d7fef26b71b767760fff49e0f56bb57b8ae4e9414bf263663ca13d8dc843a",
+  "reproduce": ".venv\\Scripts\\python.exe -m labs.lab00.reconcile_run2_cost"
+}

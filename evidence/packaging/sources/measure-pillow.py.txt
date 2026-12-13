@@ -1,0 +1,263 @@
+"""Isolated original-PNG versus exact Pillow-pixel representation measurement.
+
+No delivery-format adoption and no original PNG writes. Run through a durable job.
+The two PNG-only TAR streams use identical member ordering and fixed metadata.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+from datetime import UTC, datetime
+import hashlib
+import io
+import json
+import lzma
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tarfile
+import time
+
+from PIL import Image, features
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT))
+from scripts.customer_copy import check_stop_switch
+
+SIGNATURE = b'\x89PNG\r\n\x1a\n'
+FILTERS = [{'id':lzma.FILTER_LZMA2,'preset':9,'dict_size':256*1024*1024}]
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def save(path,value):
+    path.write_text(json.dumps(value,indent=2)+'\n',encoding='utf-8')
+
+
+def parse(png):
+    if not png.startswith(SIGNATURE):
+        raise ValueError('Invalid PNG signature')
+    pos,chunks,idat = 8,[],bytearray()
+    ended=False
+    while pos < len(png):
+        if len(png)-pos < 12:
+            raise ValueError('Truncated PNG')
+        size, = struct.unpack_from('>I',png,pos)
+        chunk=png[pos:pos+size+12]
+        if len(chunk)!=size+12:
+            raise ValueError('Truncated chunk')
+        if chunk[4:8]==b'IDAT':
+            chunks.append({'idat_bytes':size,'crc':chunk[-4:].hex()})
+            idat.extend(chunk[8:-4])
+        else:
+            chunks.append({'verbatim':base64.b64encode(chunk).decode()})
+        pos+=size+12
+        if chunk[4:8]==b'IEND':
+            ended=True
+            break
+    if not ended or pos!=len(png) or not idat:
+        raise ValueError('Incomplete PNG or trailing data')
+    return chunks,bytes(idat)
+
+
+def rebuild(chunks,stream):
+    result,offset=bytearray(SIGNATURE),0
+    for chunk in chunks:
+        if 'verbatim' in chunk:
+            result.extend(base64.b64decode(chunk['verbatim'],validate=True))
+        else:
+            size=chunk['idat_bytes']
+            piece=stream[offset:offset+size]
+            if len(piece)!=size:
+                raise ValueError('IDAT boundary differs')
+            result.extend(struct.pack('>I',size)+b'IDAT'+piece+bytes.fromhex(chunk['crc']))
+            offset+=size
+    if offset!=len(stream):
+        raise ValueError('Extra reconstructed IDAT data')
+    return bytes(result)
+
+
+def identity():
+    return {'pillow':Image.__version__,'zlib':features.version('zlib'),
+            'zlib_ng':features.version('zlib_ng')}
+
+
+def encode(png):
+    chunks,original_stream=parse(png)
+    with Image.open(io.BytesIO(png)) as original:
+        original.load()
+        mode,size=original.mode,original.size
+        if mode not in {'RGB','RGBA'}:
+            return png,{'encoding':'identity','reason':'Unsupported experimental pixel mode','mode':mode}
+        pixels=original.tobytes()
+    image=Image.frombytes(mode,size,pixels)
+    attempts=[]
+    for level in (6,9):
+        sink=io.BytesIO()
+        image.save(sink,format='PNG',compress_level=level,optimize=False)
+        _,stream=parse(sink.getvalue())
+        exact=stream==original_stream
+        attempts.append({'compress_level':level,'idat_exact':exact,'idat_bytes':len(stream)})
+        if not exact:
+            continue
+        metadata={'encoding':'pillow-pixels-experimental-v1','encoder':identity(),'mode':mode,
+            'size':list(size),'compress_level':level,'optimize':False,'chunks':chunks,
+            'pixel_bytes':len(pixels),'pixel_sha256':sha(pixels),'png_bytes':len(png),'png_sha256':sha(png)}
+        meta=json.dumps(metadata,separators=(',',':'),sort_keys=True).encode()
+        payload=b'PI01'+struct.pack('>I',len(meta))+meta+pixels
+        if decode(payload)!=png:
+            raise ValueError('Self-contained representation does not reconstruct original PNG')
+        return payload,{'encoding':metadata['encoding'],'mode':mode,'size':list(size),
+            'compress_level':level,'attempts':attempts,'pixel_bytes':len(pixels),
+            'pixel_sha256':sha(pixels),'metadata_bytes':len(meta),'idat_bytes':len(original_stream)}
+    return png,{'encoding':'identity','mode':mode,'attempts':attempts,'reason':'Pillow stream differs'}
+
+
+def decode(payload):
+    if payload.startswith(SIGNATURE):
+        return payload
+    if payload[:4]!=b'PI01':
+        raise ValueError('Unknown experimental payload')
+    size,=struct.unpack_from('>I',payload,4)
+    metadata=json.loads(payload[8:8+size])
+    if metadata['encoder']!=identity():
+        raise ValueError('Experimental encoder runtime differs')
+    pixels=payload[8+size:]
+    if len(pixels)!=metadata['pixel_bytes'] or sha(pixels)!=metadata['pixel_sha256']:
+        raise ValueError('Pixel bytes differ')
+    image=Image.frombytes(metadata['mode'],tuple(metadata['size']),pixels)
+    sink=io.BytesIO()
+    image.save(sink,format='PNG',compress_level=metadata['compress_level'],optimize=False)
+    _,stream=parse(sink.getvalue())
+    png=rebuild(metadata['chunks'],stream)
+    if len(png)!=metadata['png_bytes'] or sha(png)!=metadata['png_sha256']:
+        raise ValueError('Original complete PNG hash differs')
+    return png
+
+
+def tar_item(archive,name,raw):
+    member=tarfile.TarInfo(name)
+    member.size,member.mode=len(raw),0o644
+    member.mtime=member.uid=member.gid=0
+    member.uname=member.gname=''
+    archive.addfile(member,io.BytesIO(raw))
+
+
+def main():
+    check_stop_switch(ROOT)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source',type=Path,required=True)
+    parser.add_argument('--revision',required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--max-seconds',type=int,default=1200)
+    parser.add_argument('--limit',type=int,default=0,help='Optional sorted small-sample bound')
+    args=parser.parse_args()
+    source,output=args.source.resolve(),args.output.resolve()
+    if not source.is_relative_to(ROOT/'outputs') or not output.is_relative_to(ROOT/'outputs/t74/exact-png-probe'):
+        raise ValueError('Only this project ignored source and probe output are permitted')
+    if output.exists() or output==source or source.is_relative_to(output) or output.is_relative_to(source):
+        raise ValueError('Output must be a new independent folder')
+    if Image.__version__!='13.0.0':
+        raise ValueError('Use the existing pinned Pillow13.0.0 environment')
+    resolved=subprocess.check_output(['git','--no-replace-objects','rev-parse',args.revision+'^{commit}'],cwd=ROOT,text=True).strip()
+    if resolved!=args.revision:
+        raise ValueError('Supply a full immutable commit SHA')
+    tree=subprocess.check_output(['git','--no-replace-objects','ls-tree','-rz',resolved],cwd=ROOT)
+    entries={}
+    for entry in tree.split(b'\0'):
+        if not entry:
+            continue
+        fields,name=entry.split(b'\t',1)
+        mode,kind,blob=fields.decode().split()
+        name=name.decode()
+        if name.lower().endswith('.png'):
+            if mode!='100644' or kind!='blob':
+                raise ValueError('Non-regular PNG object')
+            entries[name]=blob
+    expected=dict(sorted(entries.items()))
+    if args.limit:
+        expected=dict(list(expected.items())[:args.limit])
+    output.mkdir(parents=True)
+    began=time.monotonic()
+    report={'status':'running','feasibility_only':True,'delivery_transformation_approved':False,
+        'source_revision':resolved,'source_pngs_expected':len(expected),'encoder':identity(),
+        'helper_sha256':sha(Path(__file__).read_bytes()),'started_at':datetime.now(UTC).isoformat(),
+        'scope':'PNG-only comparison; exact original recovery. No whole-delivery projection or acceptance.',
+        'xz':{'preset':9,'dictionary_bytes':256*1024*1024},'rows':[]}
+    receipt=output/'receipt.json'
+    save(receipt,report)
+    def boundary():
+        check_stop_switch(ROOT)
+        if time.monotonic()-began>args.max_seconds:
+            raise TimeoutError('Bounded measurement expired')
+    try:
+        with tarfile.open(output/'original.tar','w',format=tarfile.PAX_FORMAT) as before, tarfile.open(output/'candidate.tar','w',format=tarfile.PAX_FORMAT) as after:
+            for name,blob in expected.items():
+                boundary()
+                path=source/name
+                if not path.resolve().is_relative_to(source) or path.is_symlink():
+                    raise ValueError('Unsafe source path')
+                raw=path.read_bytes()
+                actual_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+                if actual_blob!=blob:
+                    raise ValueError('Source PNG differs from pinned Git blob: '+name)
+                payload,detail=encode(raw)
+                if decode(payload)!=raw:
+                    raise ValueError('Round trip differs')
+                tar_item(before,name,raw)
+                tar_item(after,name,payload)
+                row={'path':name,'original_bytes':len(raw),'original_sha256':sha(raw),
+                    'git_blob':blob,'payload_bytes':len(payload),'payload_sha256':sha(payload),
+                    'roundtrip_exact':True,**detail}
+                report['rows'].append(row)
+                print(json.dumps({k:row[k] for k in ('path','encoding','original_bytes','payload_bytes')}),flush=True)
+        report['matched_pngs']=sum(r['encoding']!='identity' for r in report['rows'])
+        report['matched_original_bytes']=sum(r['original_bytes'] for r in report['rows'] if r['encoding']!='identity')
+        report['identity_fallback_pngs']=len(report['rows'])-report['matched_pngs']
+        save(receipt,report)
+        for variant in ('original','candidate'):
+            boundary()
+            path=output/(variant+'.tar')
+            with path.open('rb') as source_stream,lzma.open(output/(variant+'.tar.xz'),'wb',filters=FILTERS) as sink:
+                while chunk:=source_stream.read(1024*1024):
+                    if time.monotonic()-began>args.max_seconds:
+                        raise TimeoutError('Bounded compression expired')
+                    sink.write(chunk)
+            compressed=output/(variant+'.tar.xz')
+            report[variant]={'tar_bytes':path.stat().st_size,'tar_sha256':sha(path.read_bytes()),
+                'xz_bytes':compressed.stat().st_size,'xz_sha256':sha(compressed.read_bytes())}
+            # Verify archive stream and every complete recovered PNG after XZ.
+            rows={r['path']:r for r in report['rows']}
+            seen=set()
+            with tarfile.open(compressed,'r|xz') as archive:
+                for member in archive:
+                    if not member.isfile() or member.name not in rows or member.name in seen:
+                        raise ValueError('Unexpected compressed TAR member')
+                    payload=archive.extractfile(member).read()
+                    restored=decode(payload) if variant=='candidate' else payload
+                    if sha(restored)!=rows[member.name]['original_sha256']:
+                        raise ValueError('Compressed archive roundtrip differs')
+                    seen.add(member.name)
+            if seen!=set(expected):
+                raise ValueError('Compressed archive omitted PNG')
+            report[variant]['recovered_pngs']=len(seen)
+            save(receipt,report)
+        for row in report['rows']:
+            if sha((source/row['path']).read_bytes())!=row['original_sha256']:
+                raise ValueError('Source PNG changed during measurement')
+        report.update(status='passed',source_unchanged=True,
+            saving_bytes=report['original']['xz_bytes']-report['candidate']['xz_bytes'])
+    except BaseException as exc:
+        report.update(status='failed',error=f'{type(exc).__name__}: {exc}'.replace(str(ROOT),'<repo>'))
+    finally:
+        report.update(completed_at=datetime.now(UTC).isoformat(),seconds=round(time.monotonic()-began,2))
+        save(receipt,report)
+        print(json.dumps({k:report.get(k) for k in ('status','matched_pngs','identity_fallback_pngs','saving_bytes','seconds','error')}),flush=True)
+    return 0 if report['status']=='passed' else 1
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

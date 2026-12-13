@@ -1,0 +1,707 @@
+{
+  "source": {
+    "candidate_id": "a-extract-e3-lr03",
+    "pack": "a-extract",
+    "epochs": 3,
+    "name": "fsi-r2-a-extract-e3-78a1",
+    "model": "gpt-oss-20b-11.ft-f3fc7ad4360b4e7b8a25c8ca9ba41fc9-fsi-r2-a-extract-e3-lr03-78a1",
+    "job_id": "ftjob-f3fc7ad4360b4e7b8a25c8ca9ba41fc9",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "recipe_sha256": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+    "submit_sha256": "8e35982d404e9e903e37b63c9b68392716d6e0da6757860d2fea077e6ee8fa15",
+    "status_sha256": "a2c970288156684031e24573f1dbe20626fdf42e1327e348941f289a3b9c33c1"
+  },
+  "status": "complete",
+  "started_at": "2026-12-12T20:53:47+00:00",
+  "configurations": {
+    "medium": {
+      "path": "evidence/round2/a-extract/validation/a-extract-e3-lr03-medium-8192.json",
+      "sha256": "6a9c959ebb0d522b6446cd17015aa8fb52ff1758f49bf0f903af1a2644e79bbc",
+      "contract_sha256": "bf43419f4c8fb1b5dc09df3e9afe7a45350ef96ceb81c76da827cbcba9a26565",
+      "rows_sha256": "7a14d138188ba3e406f4df20a81e7566bf98b3c72260fb1613c1026d7b25e653",
+      "summary": {
+        "n": 200,
+        "field_f1": 0.9645136584120501,
+        "field_precision": 0.990041928721174,
+        "field_recall": 0.9402687904430065,
+        "json_validity": 0.95,
+        "schema_validity": 0.95,
+        "record_exact_match": 0.87,
+        "invented_field_rate": 0.0,
+        "abstention_precision": 0.9935897435897436,
+        "predicted_unknown_fields": 312,
+        "per_field": {
+          "descriptor.aggregator": {
+            "precision": 1.0,
+            "recall": 0.9545454545454546,
+            "f1": 0.9767441860465116,
+            "exact_match": 0.9545454545454546,
+            "support": 66
+          },
+          "descriptor.channel": {
+            "precision": 1.0,
+            "recall": 0.9310344827586207,
+            "f1": 0.9642857142857143,
+            "exact_match": 0.9393939393939394,
+            "support": 58
+          },
+          "descriptor.city": {
+            "precision": 1.0,
+            "recall": 0.9347826086956522,
+            "f1": 0.9662921348314607,
+            "exact_match": 0.9545454545454546,
+            "support": 46
+          },
+          "descriptor.country": {
+            "precision": 1.0,
+            "recall": 0.9347826086956522,
+            "f1": 0.9662921348314607,
+            "exact_match": 0.9545454545454546,
+            "support": 46
+          },
+          "descriptor.descriptor_type": {
+            "precision": 1.0,
+            "recall": 0.9545454545454546,
+            "f1": 0.9767441860465116,
+            "exact_match": 0.9545454545454546,
+            "support": 66
+          },
+          "descriptor.merchant_name": {
+            "precision": 0.8888888888888888,
+            "recall": 0.8484848484848485,
+            "f1": 0.8682170542635659,
+            "exact_match": 0.8484848484848485,
+            "support": 66
+          },
+          "descriptor.phone": {
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "f1": 0.9285714285714286,
+            "exact_match": 0.9545454545454546,
+            "support": 15
+          },
+          "descriptor.state": {
+            "precision": 1.0,
+            "recall": 0.9347826086956522,
+            "f1": 0.9662921348314607,
+            "exact_match": 0.9545454545454546,
+            "support": 46
+          },
+          "descriptor.store_number": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 0.9545454545454546,
+            "support": 12
+          },
+          "descriptor.url": {
+            "precision": 1.0,
+            "recall": 0.8461538461538461,
+            "f1": 0.9166666666666666,
+            "exact_match": 0.9393939393939394,
+            "support": 13
+          },
+          "dispute.amount": {
+            "precision": 1.0,
+            "recall": 0.8970588235294118,
+            "f1": 0.9457364341085271,
+            "exact_match": 0.8970588235294118,
+            "support": 68
+          },
+          "dispute.card_last4": {
+            "precision": 1.0,
+            "recall": 0.8939393939393939,
+            "f1": 0.944,
+            "exact_match": 0.8970588235294118,
+            "support": 66
+          },
+          "dispute.card_rail": {
+            "precision": 1.0,
+            "recall": 0.8970588235294118,
+            "f1": 0.9457364341085271,
+            "exact_match": 0.8970588235294118,
+            "support": 68
+          },
+          "dispute.cardholder_name": {
+            "precision": 1.0,
+            "recall": 0.8970588235294118,
+            "f1": 0.9457364341085271,
+            "exact_match": 0.8970588235294118,
+            "support": 68
+          },
+          "dispute.claimed_issue": {
+            "precision": 0.9508196721311475,
+            "recall": 0.8529411764705882,
+            "f1": 0.8992248062015504,
+            "exact_match": 0.8529411764705882,
+            "support": 68
+          },
+          "dispute.currency": {
+            "precision": 1.0,
+            "recall": 0.8970588235294118,
+            "f1": 0.9457364341085271,
+            "exact_match": 0.8970588235294118,
+            "support": 68
+          },
+          "dispute.merchant_name": {
+            "precision": 0.9836065573770492,
+            "recall": 0.8823529411764706,
+            "f1": 0.9302325581395349,
+            "exact_match": 0.8823529411764706,
+            "support": 68
+          },
+          "dispute.merchant_response": {
+            "precision": 1.0,
+            "recall": 0.8809523809523809,
+            "f1": 0.9367088607594937,
+            "exact_match": 0.8970588235294118,
+            "support": 42
+          },
+          "dispute.notice_date": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1": 0.9565217391304348,
+            "exact_match": 0.8970588235294118,
+            "support": 60
+          },
+          "dispute.posting_date": {
+            "precision": 1.0,
+            "recall": 0.8970588235294118,
+            "f1": 0.9457364341085271,
+            "exact_match": 0.8970588235294118,
+            "support": 68
+          },
+          "dispute.refund_amount": {
+            "precision": 1.0,
+            "recall": 0.8823529411764706,
+            "f1": 0.9375,
+            "exact_match": 0.8970588235294118,
+            "support": 17
+          },
+          "dispute.transaction_date": {
+            "precision": 1.0,
+            "recall": 0.8970588235294118,
+            "f1": 0.9457364341085271,
+            "exact_match": 0.8970588235294118,
+            "support": 68
+          },
+          "settlement.counterparty_bic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.currency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 64
+          },
+          "settlement.isin": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.message_type": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.place_of_settlement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.quantity": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.reason_text": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 63
+          },
+          "settlement.related_reference": {
+            "precision": 0.9384615384615385,
+            "recall": 0.9384615384615385,
+            "f1": 0.9384615384615385,
+            "exact_match": 0.9393939393939394,
+            "support": 65
+          },
+          "settlement.sender_reference": {
+            "precision": 0.9393939393939394,
+            "recall": 0.9393939393939394,
+            "f1": 0.9393939393939394,
+            "exact_match": 0.9393939393939394,
+            "support": 66
+          },
+          "settlement.settlement_amount": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 64
+          },
+          "settlement.settlement_date": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.status": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 66
+          },
+          "settlement.trade_date": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 1.0,
+            "support": 62
+          }
+        },
+        "counts": {
+          "tp": 1889,
+          "fp": 19,
+          "fn": 120,
+          "invented": 0,
+          "asserted": 1908,
+          "valid": 190,
+          "exact": 174
+        },
+        "finish_reasons": {
+          "stop": 191,
+          "None": 9
+        },
+        "request_failures": 9,
+        "first_attempt_n": 200,
+        "empty_n": 1,
+        "empty_rate": 0.005,
+        "request_error_n": 9,
+        "invalid_n": 10,
+        "invalid_rate": 0.05,
+        "empty_or_invalid_n": 10,
+        "schema_valid_rate": 0.95,
+        "empty_rate_ci95": {
+          "low": 0.0008831687156009814,
+          "high": 0.02777370439789293,
+          "confidence": 0.95,
+          "method": "Wilson score",
+          "n": 200
+        },
+        "invalid_rate_ci95": {
+          "low": 0.02738264560076393,
+          "high": 0.08957814813877599,
+          "confidence": 0.95,
+          "method": "Wilson score",
+          "n": 200
+        },
+        "invalid_below_one_percent": false,
+        "invalid_threshold_scope": "observed first-attempt rate, not a population guarantee",
+        "agreement_available_n": 0,
+        "agreement_eligible_n": 0,
+        "quality_sample": "first final answer only; no output retry or reasoning fallback",
+        "sample_count": 200,
+        "sample_error_n": 9,
+        "sample_empty_n": 1,
+        "telemetry": {
+          "prompt_tokens": 191441,
+          "completion_tokens": 111901,
+          "total_tokens": 303342,
+          "token_observations": 191,
+          "latency_p50_seconds": 2.9747188499895856,
+          "latency_p95_seconds": 5.729044885022453,
+          "latency_observations": 200,
+          "cost": {
+            "status": "unavailable",
+            "token_usd": null,
+            "hosting_usd": 0.0,
+            "total_usd": null,
+            "per_1000_items_usd": null,
+            "hosting_amortization_items": 200,
+            "hosting_hours": 0,
+            "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+            "as_of": "2026-12-10",
+            "rate_card": {
+              "input_per_million": 0.07,
+              "output_per_million": 0.3,
+              "hosting_per_hour": 0.3,
+              "training_per_million": 3.6,
+              "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+              "as_of": "2026-12-10",
+              "status": "retail estimate; service tier labels require billing reconciliation",
+              "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher."
+            },
+            "reason": "Token usage is missing for some rows"
+          }
+        },
+        "telemetry_unit": "independent requests; two-sample runs use two requests per item"
+      }
+    },
+    "high": {
+      "path": "evidence/round2/a-extract/validation/a-extract-e3-lr03-high-8192.json",
+      "sha256": "f2c15868cf8d8e61cc4a7e06c716926ab3a745ea9bffa443f287e08d2576b97b",
+      "contract_sha256": "55be1080f767c0849a37ebabf9a4779f13cc329b813c916655fda40c4bcc0e5e",
+      "rows_sha256": "cc4a6ded69706d8d2f87226c6f6c1d5b3ffcd65aa89cb70619c02b1a2c1daa9f",
+      "summary": {
+        "n": 200,
+        "field_f1": 0.9579487179487179,
+        "field_precision": 0.98783712321523,
+        "field_recall": 0.9298158287705326,
+        "json_validity": 0.945,
+        "schema_validity": 0.94,
+        "record_exact_match": 0.83,
+        "invented_field_rate": 0.0010576414595452142,
+        "abstention_precision": 0.9807073954983923,
+        "predicted_unknown_fields": 311,
+        "per_field": {
+          "descriptor.aggregator": {
+            "precision": 0.9841269841269841,
+            "recall": 0.9393939393939394,
+            "f1": 0.9612403100775194,
+            "exact_match": 0.9393939393939394,
+            "support": 66
+          },
+          "descriptor.channel": {
+            "precision": 1.0,
+            "recall": 0.9482758620689655,
+            "f1": 0.9734513274336283,
+            "exact_match": 0.9393939393939394,
+            "support": 58
+          },
+          "descriptor.city": {
+            "precision": 0.9777777777777777,
+            "recall": 0.9565217391304348,
+            "f1": 0.967032967032967,
+            "exact_match": 0.9393939393939394,
+            "support": 46
+          },
+          "descriptor.country": {
+            "precision": 1.0,
+            "recall": 0.9782608695652174,
+            "f1": 0.989010989010989,
+            "exact_match": 0.9545454545454546,
+            "support": 46
+          },
+          "descriptor.descriptor_type": {
+            "precision": 1.0,
+            "recall": 0.9545454545454546,
+            "f1": 0.9767441860465116,
+            "exact_match": 0.9545454545454546,
+            "support": 66
+          },
+          "descriptor.merchant_name": {
+            "precision": 0.9047619047619048,
+            "recall": 0.8636363636363636,
+            "f1": 0.8837209302325582,
+            "exact_match": 0.8636363636363636,
+            "support": 66
+          },
+          "descriptor.phone": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 0.9545454545454546,
+            "support": 15
+          },
+          "descriptor.state": {
+            "precision": 1.0,
+            "recall": 0.9782608695652174,
+            "f1": 0.989010989010989,
+            "exact_match": 0.9545454545454546,
+            "support": 46
+          },
+          "descriptor.store_number": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 0.9545454545454546,
+            "support": 12
+          },
+          "descriptor.url": {
+            "precision": 1.0,
+            "recall": 0.8461538461538461,
+            "f1": 0.9166666666666666,
+            "exact_match": 0.9393939393939394,
+            "support": 13
+          },
+          "dispute.amount": {
+            "precision": 1.0,
+            "recall": 0.9705882352941176,
+            "f1": 0.9850746268656716,
+            "exact_match": 0.9705882352941176,
+            "support": 68
+          },
+          "dispute.card_last4": {
+            "precision": 1.0,
+            "recall": 0.9696969696969697,
+            "f1": 0.9846153846153847,
+            "exact_match": 0.9705882352941176,
+            "support": 66
+          },
+          "dispute.card_rail": {
+            "precision": 1.0,
+            "recall": 0.9705882352941176,
+            "f1": 0.9850746268656716,
+            "exact_match": 0.9705882352941176,
+            "support": 68
+          },
+          "dispute.cardholder_name": {
+            "precision": 1.0,
+            "recall": 0.9705882352941176,
+            "f1": 0.9850746268656716,
+            "exact_match": 0.9705882352941176,
+            "support": 68
+          },
+          "dispute.claimed_issue": {
+            "precision": 0.9545454545454546,
+            "recall": 0.9264705882352942,
+            "f1": 0.9402985074626866,
+            "exact_match": 0.9264705882352942,
+            "support": 68
+          },
+          "dispute.currency": {
+            "precision": 1.0,
+            "recall": 0.9705882352941176,
+            "f1": 0.9850746268656716,
+            "exact_match": 0.9705882352941176,
+            "support": 68
+          },
+          "dispute.merchant_name": {
+            "precision": 0.9848484848484849,
+            "recall": 0.9558823529411765,
+            "f1": 0.9701492537313433,
+            "exact_match": 0.9558823529411765,
+            "support": 68
+          },
+          "dispute.merchant_response": {
+            "precision": 0.9761904761904762,
+            "recall": 0.9761904761904762,
+            "f1": 0.9761904761904762,
+            "exact_match": 0.9558823529411765,
+            "support": 42
+          },
+          "dispute.notice_date": {
+            "precision": 1.0,
+            "recall": 0.9666666666666667,
+            "f1": 0.9830508474576272,
+            "exact_match": 0.9705882352941176,
+            "support": 60
+          },
+          "dispute.posting_date": {
+            "precision": 1.0,
+            "recall": 0.9705882352941176,
+            "f1": 0.9850746268656716,
+            "exact_match": 0.9705882352941176,
+            "support": 68
+          },
+          "dispute.refund_amount": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "exact_match": 0.9705882352941176,
+            "support": 17
+          },
+          "dispute.transaction_date": {
+            "precision": 1.0,
+            "recall": 0.9705882352941176,
+            "f1": 0.9850746268656716,
+            "exact_match": 0.9705882352941176,
+            "support": 68
+          },
+          "settlement.counterparty_bic": {
+            "precision": 0.9833333333333333,
+            "recall": 0.8939393939393939,
+            "f1": 0.9365079365079365,
+            "exact_match": 0.8939393939393939,
+            "support": 66
+          },
+          "settlement.currency": {
+            "precision": 1.0,
+            "recall": 0.90625,
+            "f1": 0.9508196721311475,
+            "exact_match": 0.9090909090909091,
+            "support": 64
+          },
+          "settlement.isin": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "exact_match": 0.9090909090909091,
+            "support": 66
+          },
+          "settlement.message_type": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "exact_match": 0.9090909090909091,
+            "support": 66
+          },
+          "settlement.place_of_settlement": {
+            "precision": 1.0,
+            "recall": 0.8939393939393939,
+            "f1": 0.944,
+            "exact_match": 0.8939393939393939,
+            "support": 66
+          },
+          "settlement.quantity": {
+            "precision": 1.0,
+            "recall": 0.8939393939393939,
+            "f1": 0.944,
+            "exact_match": 0.8939393939393939,
+            "support": 66
+          },
+          "settlement.reason_text": {
+            "precision": 1.0,
+            "recall": 0.9047619047619048,
+            "f1": 0.95,
+            "exact_match": 0.9090909090909091,
+            "support": 63
+          },
+          "settlement.related_reference": {
+            "precision": 0.9827586206896551,
+            "recall": 0.8769230769230769,
+            "f1": 0.926829268292683,
+            "exact_match": 0.8787878787878788,
+            "support": 65
+          },
+          "settlement.sender_reference": {
+            "precision": 0.9666666666666667,
+            "recall": 0.8787878787878788,
+            "f1": 0.9206349206349206,
+            "exact_match": 0.8787878787878788,
+            "support": 66
+          },
+          "settlement.settlement_amount": {
+            "precision": 0.9830508474576272,
+            "recall": 0.90625,
+            "f1": 0.943089430894309,
+            "exact_match": 0.8939393939393939,
+            "support": 64
+          },
+          "settlement.settlement_date": {
+            "precision": 0.95,
+            "recall": 0.8636363636363636,
+            "f1": 0.9047619047619048,
+            "exact_match": 0.8636363636363636,
+            "support": 66
+          },
+          "settlement.status": {
+            "precision": 1.0,
+            "recall": 0.8939393939393939,
+            "f1": 0.944,
+            "exact_match": 0.8939393939393939,
+            "support": 66
+          },
+          "settlement.trade_date": {
+            "precision": 0.9642857142857143,
+            "recall": 0.8709677419354839,
+            "f1": 0.9152542372881356,
+            "exact_match": 0.8787878787878788,
+            "support": 62
+          }
+        },
+        "counts": {
+          "tp": 1868,
+          "fp": 23,
+          "fn": 141,
+          "invented": 2,
+          "asserted": 1891,
+          "valid": 189,
+          "exact": 166
+        },
+        "finish_reasons": {
+          "stop": 195,
+          "None": 5
+        },
+        "request_failures": 5,
+        "first_attempt_n": 200,
+        "empty_n": 0,
+        "empty_rate": 0.0,
+        "request_error_n": 5,
+        "invalid_n": 12,
+        "invalid_rate": 0.06,
+        "empty_or_invalid_n": 12,
+        "schema_valid_rate": 0.94,
+        "empty_rate_ci95": {
+          "low": 1.734723475976807e-18,
+          "high": 0.018845326377266575,
+          "confidence": 0.95,
+          "method": "Wilson score",
+          "n": 200
+        },
+        "invalid_rate_ci95": {
+          "low": 0.03465219425433187,
+          "high": 0.1019316929576627,
+          "confidence": 0.95,
+          "method": "Wilson score",
+          "n": 200
+        },
+        "invalid_below_one_percent": false,
+        "invalid_threshold_scope": "observed first-attempt rate, not a population guarantee",
+        "agreement_available_n": 0,
+        "agreement_eligible_n": 0,
+        "quality_sample": "first final answer only; no output retry or reasoning fallback",
+        "sample_count": 200,
+        "sample_error_n": 5,
+        "sample_empty_n": 0,
+        "telemetry": {
+          "prompt_tokens": 195694,
+          "completion_tokens": 228018,
+          "total_tokens": 423712,
+          "token_observations": 195,
+          "latency_p50_seconds": 4.864986950007733,
+          "latency_p95_seconds": 10.176145204999196,
+          "latency_observations": 200,
+          "cost": {
+            "status": "unavailable",
+            "token_usd": null,
+            "hosting_usd": 0.0,
+            "total_usd": null,
+            "per_1000_items_usd": null,
+            "hosting_amortization_items": 200,
+            "hosting_hours": 0,
+            "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+            "as_of": "2026-12-10",
+            "rate_card": {
+              "input_per_million": 0.07,
+              "output_per_million": 0.3,
+              "hosting_per_hour": 0.3,
+              "training_per_million": 3.6,
+              "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+              "as_of": "2026-12-10",
+              "status": "retail estimate; service tier labels require billing reconciliation",
+              "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher."
+            },
+            "reason": "Token usage is missing for some rows"
+          }
+        },
+        "telemetry_unit": "independent requests; two-sample runs use two requests per item"
+      }
+    }
+  },
+  "error": {
+    "type": "ValueError",
+    "error_code": null
+  },
+  "stopped_at": "2026-12-12T21:12:05+00:00",
+  "cleanup_status": "deleted",
+  "completed_at": "2026-12-13T05:05:08+00:00"
+}

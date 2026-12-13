@@ -1,0 +1,249 @@
+// Fail-closed confidentiality scan for a publishable tree (the customer export or the site build).
+// Usage: node scripts/scan_publish.mjs <root> [--extra-terms <file>]
+//        node scripts/scan_publish.mjs --self-test
+// Exit 1 on any finding. Optional private terms (tenant names, account names) can be supplied
+// in a git-ignored file, one per line, so the terms themselves are never published.
+// Diagnostics never print a matched secret, ID or private term: only its rule, place and a short fingerprint.
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import crypto from 'node:crypto';
+
+const SKIP_DIRS = new Set(['.git', 'node_modules', '.docusaurus', '.venv']);
+const BINARY = /\.(png|jpe?g|gif|ico|woff2?|ttf|eot|pdf|parquet|pkl|bin)$/i;
+// Archives the scanner cannot open are refused rather than skipped.
+const UNSCANNABLE_ARCHIVE = /\.(xz|zip|tar|7z|bz2|tgz)$/i;
+const MAX_GUNZIP_BYTES = 256 * 1024 * 1024;
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Credential key names; the key may be quoted (JSON, YAML, Python dicts) and the value may sit
+// behind an escaped quote (JSON embedded in a notebook or a JSON string).
+const SECRET_KEYS = 'SharedAccessKey|client_secret|clientSecret|api[_-]?key|apiKey|access[_-]?key|secret[_-]?key|access_token|refresh_token|password|passwd';
+const Q = `(?:\\\\{0,3}["'])?`;
+
+function buildRules(extraTerms) {
+  return [
+    { id: 'guid', re: /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi },
+    { id: 'tenant-domain', re: /[a-z0-9-]+\.onmicrosoft\.com/gi },
+    { id: 'email', re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
+    { id: 'private-key', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
+    // A key body after the header is never a fixture, however it is wrapped: PEM lines, escaped
+    // newlines, or base64 split across quoted string rows (see keyBodyAfter).
+    { id: 'private-key-body', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
+    { id: 'github-token', re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}\b/g },
+    { id: 'azure-storage-key', re: /AccountKey=[A-Za-z0-9+/=]{40,}/g },
+    { id: 'connection-secret', re: new RegExp(`\\b(?:${SECRET_KEYS})${Q}\\s*[:=]\\s*${Q}[A-Za-z0-9+/_\\-.~]{24,}`, 'gi') },
+    { id: 'jwt', re: /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g },
+    { id: 'openai-style-key', re: /\bsk-[A-Za-z0-9]{32,}\b/g },
+    { id: 'foundry-endpoint', re: /https:\/\/[a-z0-9-]+\.(?:openai\.azure\.com|cognitiveservices\.azure\.com|services\.ai\.azure\.com)/gi },
+    { id: 'internal-name', re: /\b(?:AgentBus|agentbus|CLAUDE\.md|AGENTS\.md|\.mcp\.json|Codex|codex|Claude|Kapil|kapil)\b/g },
+    { id: 'internal-file', re: /\bdocs\/(?:PLAN|ROUND3-SPEC|WORKFLOW_AUTH_PLAN)\.md\b|\bdocs\/T\d+[-_][A-Za-z0-9-]+\.md\b|FRESH-EYES\.md/g },
+    ...extraTerms.map((t) => ({ id: 'private-term', re: new RegExp(`\\b${escape(t)}\\b`, 'gi') })),
+  ];
+}
+
+// Rules whose matched text is safe to print (names of internal files and tools, never values).
+const PRINTABLE = new Set(['internal-name', 'internal-file', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
+
+// Placeholders and public addresses that are safe in docs.
+const ALLOWED = [
+  /^00000000-0000-0000-0000-000000000000$/,
+  /@users\.noreply\.github\.com$/i,
+  /^git@github\.com$/i,
+  /@(?:[a-z0-9-]+\.)*example(?:\.(?:com|org|net|co\.uk))?$/i,
+  /@(?:[a-z0-9-]+\.)*(?:test|invalid)$/i,
+  /^noreply@/i,
+];
+
+// Unit-test fixtures (files under a tests/ folder) may use reserved placeholder values only:
+// placeholder Foundry hosts, user:pass@ URL fixtures on placeholder or public hosts, a one-letter
+// test mailbox and a repeating-digit GUID. No private-key header is ever allowed: key-detection
+// tests assemble the header at runtime, so any literal header is flagged wherever it sits.
+const TEST_PATH = /(^|\/)tests\//;
+const PLACEHOLDER_HOST = '(?:example|sample|test|test-account|second|account-a|account-b)';
+const TEST_FIXTURES = {
+  'foundry-endpoint': new RegExp(`^https://${PLACEHOLDER_HOST}\\.`, 'i'),
+  email: new RegExp(`^(?::?pass@(?:${PLACEHOLDER_HOST}\\.|management\\.azure\\.com$)|[a-z]@gmail\\.com$|admin@private\\.onmicrosoft\\.com$)`, 'i'),
+  'tenant-domain': /^private\.onmicrosoft\.com$/i,
+  guid: new RegExp(`^${['11111111', '2222', '3333', '4444', '555555555555'].join('-')}$`),
+};
+// Free text in service error messages and eval-group names that labels a per-call or per-job ID.
+const ID_LABEL = /(?:request ID|validation runs for)\s*$/i;
+
+// The settled copyright line (O24) may name its holder in LICENSE only.
+const LINE_EXCEPTIONS = [
+  { rel: /^LICENSE$/, id: 'internal-name', line: /^Copyright \(c\) 2026 Kapil Dhanger$/ },
+];
+
+function redact(id, value) {
+  if (PRINTABLE.has(id)) return value.length > 80 ? `${value.slice(0, 77)}...` : value;
+  return `[redacted ${value.length} chars, sha256:${crypto.createHash('sha256').update(value).digest('hex').slice(0, 10)}]`;
+}
+
+// GUID-shaped values are allowed only as the value of a request or response correlation key, or of a
+// per-call operation key. They are per-call service IDs, not tenant or subscription IDs, and the evidence
+// hashes bind them. meterId and offeringId are public Azure Retail Prices and model-catalog identifiers.
+const CORRELATION_KEY = /(?:request_id|response_id|requestId|responseId|x-request-id|apim-request-id|x-ms-request-id|operation_id|operationId|activityId|etag|meterId|offeringId)\\{0,3}["']?\s*[:=]\s*(?:\\{0,3}["'])*(?:chatcmpl-)?$/i;
+// Service object IDs that embed a GUID after a fixed type prefix (chat completions, Foundry graders).
+const SERVICE_OBJECT_PREFIX = /(?:\bchatcmpl-|\bgrader-[0-9a-f]+-)$/i;
+
+// Rules that must see across line breaks (a pretty-printed key and value on separate lines).
+const WHOLE_TEXT = new Set(['connection-secret', 'private-key-body']);
+
+// Joins what follows a private-key header with string and line wrapping removed (quotes, commas,
+// plus signs, brackets, whitespace, escaped newlines) and reports whether 40 or more base64 characters
+// follow. Comment lines and trailing comments (#, //, --, ;) between rows are dropped first.
+const KEY_WRAPPING = /\\[rn]|[\s"'`+,()[\]]/g;
+const KEY_COMMENTS = /(?:^|[ \t])(?:#|\/\/|--(?!---)|;).*$/gm;
+export function keyBodyAfter(text, end) {
+  let tail = text.slice(end, end + 8192);
+  const stop = tail.indexOf('-----END');
+  if (stop >= 0) tail = tail.slice(0, stop);
+  tail = tail.replace(/\\n/g, '\n').replace(KEY_COMMENTS, '');
+  return /^[A-Za-z0-9+/]{40,}/.test(tail.replace(KEY_WRAPPING, ''));
+}
+
+export function scanText(rel, text, rules, findings) {
+  for (const rule of rules) {
+    if (!WHOLE_TEXT.has(rule.id)) continue;
+    for (const m of text.matchAll(rule.re)) {
+      if (rule.id === 'private-key-body' && !keyBodyAfter(text, m.index + m[0].length)) continue;
+      const line = text.slice(0, m.index).split('\n').length;
+      findings.push({ rel, line, id: rule.id, match: redact(rule.id, m[0]) });
+    }
+  }
+  text.split(/\r?\n/).forEach((line, i) => {
+    for (const rule of rules) {
+      if (WHOLE_TEXT.has(rule.id)) continue;
+      if (rule.id === 'internal-name' && /^scripts\/(scan_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|publish-site-repo\.ps1|tests\/test_(customer_copy|validate_customer_copy)\.py)$/.test(rel)) continue;
+      if (rule.id === 'internal-file' && /^(scripts\/(scan_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|tests\/test_(customer_copy|validate_customer_copy)\.py)|site\/scripts\/prepare-docs\.mjs)$/.test(rel)) continue;
+      if (LINE_EXCEPTIONS.some((x) => x.id === rule.id && x.rel.test(rel) && x.line.test(line.trim()))) continue;
+      for (const m of line.matchAll(rule.re)) {
+        if (ALLOWED.some((a) => a.test(m[0]))) continue;
+        if (TEST_PATH.test(rel) && TEST_FIXTURES[rule.id]?.test(m[0])) continue;
+        if (rule.id === 'guid' && ID_LABEL.test(line.slice(0, m.index))) continue;
+        if (rule.id === 'guid' && (CORRELATION_KEY.test(line.slice(0, m.index)) || SERVICE_OBJECT_PREFIX.test(line.slice(0, m.index)))) continue;
+        findings.push({ rel, line: i + 1, id: rule.id, match: redact(rule.id, m[0]) });
+      }
+    }
+  });
+}
+
+export function scanFile(rel, buf, rules, findings) {
+  const name = rel.split('/').pop();
+  if (/^(\.agents|\.claude|\.codex|\.vscode)(\/|$)/.test(rel) || ['AGENTS.md', 'CLAUDE.md', '.mcp.json', '.env'].includes(rel)) {
+    findings.push({ rel, line: 0, id: 'forbidden-file', match: rel });
+    return;
+  }
+  if (/\.gz$/i.test(name)) {
+    let inner;
+    try { inner = zlib.gunzipSync(buf, { maxOutputLength: MAX_GUNZIP_BYTES }); } catch (e) {
+      findings.push({ rel, line: 0, id: 'unreadable-archive', match: String(e.code || e.message).slice(0, 60) });
+      return;
+    }
+    scanFile(rel.replace(/\.gz$/i, ''), inner, rules, findings.__wrap ? findings : wrapFor(rel, findings));
+    return;
+  }
+  if (UNSCANNABLE_ARCHIVE.test(name)) { findings.push({ rel, line: 0, id: 'unscannable-archive', match: name }); return; }
+  if (BINARY.test(name)) return;
+  scanText(rel, buf.toString('utf8'), rules, findings);
+}
+
+// Findings inside a .gz are reported against the archive path.
+function wrapFor(archiveRel, findings) {
+  const proxy = [];
+  proxy.__wrap = true;
+  proxy.push = (f) => findings.push({ ...f, rel: `${archiveRel}!${f.rel.split('/').pop()}` });
+  return proxy;
+}
+
+function walk(root, dir, rules, findings) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP_DIRS.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    const rel = path.relative(root, full).split(path.sep).join('/');
+    if (entry.isDirectory()) { walk(root, full, rules, findings); continue; }
+    scanFile(rel, fs.readFileSync(full), rules, findings);
+  }
+}
+
+function selfTest() {
+  // Synthetic values only; nothing here is a live credential.
+  const fake = 'A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0U1v2W3x4';
+  const ghTok = `ghp_${'Z9y8X7w6V5u4T3s2R1q0P9o8N7m6L5k4J3'}`;
+  // Random-looking base64 shaped like a key body; not a key.
+  const keyBody = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC' + fake;
+  // Assembled at runtime so the export's tenant/subscription identifier check never sees a literal.
+  const testGuid = ['1b2c3d4e', '0000', '4a5b', '8c9d', '0e1f2a3b4c5d'].join('-');
+  const pemHeader = ['-----BEGIN', 'PRIVATE', 'KEY-----'].join(' ');
+  const pemFooter = ['-----END', 'PRIVATE', 'KEY-----'].join(' ');
+  const azureHost = ['openai', 'azure', 'com'].join('.');
+  const rules = buildRules(['contosoprivate']);
+  const cases = [
+    { name: 'quoted JSON api_key', rel: 'a.json', text: `{"api_key": "${fake}"}`, want: 'connection-secret' },
+    { name: 'quoted JSON client_secret', rel: 'a.json', text: `{"client_secret":"${fake}"}`, want: 'connection-secret' },
+    { name: 'escaped JSON in notebook', rel: 'a.ipynb', text: `"source": ["cfg = \\"{\\\\\\"apiKey\\\\\\": \\\\\\"${fake}\\\\\\"}\\""]`, want: 'connection-secret' },
+    { name: 'python dict key', rel: 'a.py', text: `cfg = {'password': '${fake}'}`, want: 'connection-secret' },
+    { name: 'unquoted assignment', rel: 'a.env.example', text: `API_KEY=${fake}`, want: 'connection-secret' },
+    { name: 'GitHub token', rel: 'a.md', text: `token ${ghTok}`, want: 'github-token' },
+    { name: 'private term', rel: 'a.md', text: 'Built for ContosoPrivate.', want: 'private-term' },
+    { name: 'gzip payload', rel: 'raw.json.gz', buf: zlib.gzipSync(Buffer.from(`{"api_key": "${fake}"}`)), want: 'connection-secret' },
+    { name: 'corrupt gzip', rel: 'bad.json.gz', buf: Buffer.from('not gzip'), want: 'unreadable-archive' },
+    { name: 'zip refused', rel: 'pack.zip', buf: Buffer.from('PK'), want: 'unscannable-archive' },
+    { name: 'LICENSE holder allowed', rel: 'LICENSE', text: 'Copyright (c) 2026 Kapil Dhanger', want: null },
+    { name: 'holder elsewhere flagged', rel: 'README.md', text: 'Copyright (c) 2026 Kapil Dhanger', want: 'internal-name' },
+    { name: 'token counts are not secrets', rel: 'a.json', text: '{"total_tokens": 123456, "max_tokens": 2048}', want: null },
+    { name: 'pretty-printed api_key (LF)', rel: 'a.json', text: `{"api_key":\n  "${fake}"}`, want: 'connection-secret' },
+    { name: 'pretty-printed client_secret (CRLF)', rel: 'a.json', text: `{\r\n  "client_secret"\r\n  :\r\n  "${fake}"\r\n}`, want: 'connection-secret' },
+    { name: 'request_id GUID allowed', rel: 'run.jsonl', text: '{"request_id": "1b2c3d4e-0000-4a5b-8c9d-0e1f2a3b4c5d"}', want: null },
+    { name: 'escaped response_id GUID allowed', rel: 'a.ipynb', text: '"{\\"response_id\\": \\"1b2c3d4e-0000-4a5b-8c9d-0e1f2a3b4c5d\\"}"', want: null },
+    { name: 'placeholder endpoint in a test allowed', rel: 'harness/tests/test_x.py', text: `e = "https://example.${azureHost}"`, want: null },
+    { name: 'placeholder endpoint outside tests flagged', rel: 'harness/x.py', text: `e = "https://example.${azureHost}"`, want: 'foundry-endpoint' },
+    { name: 'real-looking endpoint in a test flagged', rel: 'harness/tests/test_x.py', text: `e = "https://contoso-ft-01.${azureHost}"`, want: 'foundry-endpoint' },
+    { name: 'tenant GUID still flagged', rel: 'a.json', text: `{"tenant_id": "${testGuid}"}`, want: 'guid' },
+    { name: 'chat completion ID allowed', rel: 'a.json', text: '{"id": "chatcmpl-1b2c3d4e-0000-4a5b-8c9d-0e1f2a3b4c5d"}', want: null },
+    { name: 'escaped chatcmpl response_id allowed', rel: 'a.json', text: '"{\\"response_id\\": \\"chatcmpl-1b2c3d4e-0000-4a5b-8c9d-0e1f2a3b4c5d\\"}"', want: null },
+    { name: 'public meterId allowed', rel: 'p.json', text: '"meterId": "1b2c3d4e-0000-4a5b-8c9d-0e1f2a3b4c5d"', want: null },
+    { name: 'subscription GUID after prefix still flagged', rel: 'a.json', text: `{"id": "/subscriptions/${testGuid}"}`, want: 'guid' },
+    { name: 'literal header in the fixture file flagged', rel: 'harness/tests/test_data.py', text: `    "${pemHeader}",`, want: 'private-key' },
+    { name: 'runtime-assembled header fixture allowed', rel: 'harness/tests/test_data.py', text: `    "-----BEGIN " + "PRIVATE KEY-----",`, want: null },
+    { name: 'key body after a comment row flagged', rel: 'harness/tests/test_data.py', text: `    "${pemHeader}",\n    # PEM body\n${(keyBody + keyBody).match(/.{1,32}/g).map((r) => `    "${r}",  # row`).join('\n')}\n    "${pemFooter}",\n`, want: 'private-key-body' },
+    { name: 'header-only key in another test flagged', rel: 'harness/tests/test_other.py', text: `    "${pemHeader}",`, want: 'private-key' },
+    { name: 'full PEM key under tests flagged', rel: 'harness/tests/fixtures/signing-key.pem', text: `${pemHeader}\n${keyBody}\n${keyBody}\n${pemFooter}\n`, want: 'private-key-body' },
+    { name: 'escaped key string in fixture file flagged', rel: 'harness/tests/test_data.py', text: `    "${pemHeader}\\n${keyBody}\\n${pemFooter}",`, want: 'private-key-body' },
+    { name: 'key body as 32-column Python string rows flagged', rel: 'harness/tests/test_data.py', text: `    "${pemHeader}",\n${(keyBody + keyBody).match(/.{1,32}/g).map((r) => `    "${r}",`).join('\n')}\n    "${pemFooter}",\n`, want: 'private-key-body' },
+    { name: 'key body as concatenated rows flagged', rel: 'harness/tests/test_data.py', text: `KEY = ("${pemHeader}\\n"\n${(keyBody + keyBody).match(/.{1,32}/g).map((r) => `  "${r}\\n"`).join('\n')}\n)\n`, want: 'private-key-body' },
+    { name: 'header-only literal followed by other cases still flagged', rel: 'harness/tests/test_data.py', text: `    "sk-" + "a" * 24,\n    "${pemHeader}",\n    '{"client_secret":"' + "x" * 24 + '"}',\n])\n`, want: 'private-key' },
+    { name: 'bare GUID still flagged', rel: 'a.md', text: `Subscription ${testGuid}`, want: 'guid' },
+  ];
+  let failed = 0;
+  for (const c of cases) {
+    const found = [];
+    scanFile(c.rel, c.buf || Buffer.from(c.text), rules, found);
+    const ids = found.map((f) => f.id);
+    const ok = c.want ? ids.includes(c.want) : ids.length === 0;
+    const leaked = found.some((f) => f.match.includes(fake) || f.match.includes(keyBody) || f.match.includes(ghTok) || /contosoprivate/i.test(f.match));
+    if (!ok || leaked) { failed++; console.error(`self-test FAIL: ${c.name} -> ${JSON.stringify(ids)}${leaked ? ' (value leaked in diagnostics)' : ''}`); }
+  }
+  if (failed) { console.error(`Scanner self-test FAILED: ${failed} of ${cases.length}`); process.exit(1); }
+  console.log(`Scanner self-test passed: ${cases.length} cases, no value printed.`);
+}
+
+const args = process.argv.slice(2);
+if (args[0] === '--self-test') { selfTest(); process.exit(0); }
+const root = path.resolve(args[0] || '.');
+const extraAt = args.indexOf('--extra-terms');
+const extraTerms = extraAt >= 0 && fs.existsSync(args[extraAt + 1])
+  ? fs.readFileSync(args[extraAt + 1], 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'))
+  : [];
+const findings = [];
+walk(root, root, buildRules(extraTerms), findings);
+if (findings.length) {
+  const byRule = {};
+  for (const f of findings) byRule[f.id] = (byRule[f.id] || 0) + 1;
+  if (process.env.SCAN_REPORT) fs.writeFileSync(process.env.SCAN_REPORT, JSON.stringify(findings));
+  for (const f of findings.slice(0, 200)) console.error(`${f.rel}:${f.line}: [${f.id}] ${f.match}`);
+  console.error(`Confidentiality scan FAILED: ${findings.length} findings ${JSON.stringify(byRule)} under ${root}`);
+  process.exit(1);
+}
+console.log(`Confidentiality scan passed under ${root}.`);

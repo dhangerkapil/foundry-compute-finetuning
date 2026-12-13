@@ -1,0 +1,85 @@
+"""Lossless codec experiment on a preserved tar stream, not a delivery export."""
+from compression import zstd
+from datetime import UTC, datetime
+import hashlib
+import json
+import lzma
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts import customer_copy as copy
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def main():
+    copy.check_stop_switch(ROOT)
+    output = ROOT / "outputs/t74-validation/zstd-v5-measurement-v2"
+    output.mkdir(parents=True, exist_ok=False)
+    packet = ROOT / "outputs/t74-customer-prototype-v5"
+    manifest = json.loads((packet / copy.REPORT).read_text(encoding="utf-8"))
+    original = packet / copy.ARCHIVE
+    source_sha = sha(original)
+    assert source_sha == manifest["archive"]["sha256"]
+    target = output / "original-tar.zst"
+    report = {"schema_version": 1, "status": "running", "accepted_delivery": False,
+        "scope": "Codec measurement only. The exact existing TAR byte stream is re-encoded and verified. No source, manifest, member or original archive is changed. Not a customer validation.",
+        "source_archive_sha256": source_sha,
+        "source_manifest_sha256": sha(packet / copy.REPORT),
+        "started_at": datetime.now(UTC).isoformat(), "level": 22,
+        "window_log": 30, "long_distance_matching": True, "workers": 2,
+        "script_sha256": sha(Path(__file__)), "input_bytes": 0}
+    report_path = output / "receipt.json"
+    def save():
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    save()
+    started = time.monotonic()
+    try:
+        options = {zstd.CompressionParameter.compression_level: 22, zstd.CompressionParameter.window_log: 30,
+                   zstd.CompressionParameter.enable_long_distance_matching: 1,
+                   zstd.CompressionParameter.nb_workers: 2,
+                   zstd.CompressionParameter.checksum_flag: 1}
+        source_tar_hash = hashlib.sha256()
+        next_progress = 64 * 1024 * 1024
+        with lzma.open(original, "rb") as source, target.open("xb") as raw_target:
+            with zstd.ZstdFile(raw_target, "wb", options=options) as compressed:
+                while block := source.read(4 * 1024 * 1024):
+                    source_tar_hash.update(block)
+                    compressed.write(block)
+                    report["input_bytes"] += len(block)
+                    if report["input_bytes"] >= next_progress:
+                        copy.check_stop_switch(ROOT)
+                        report["candidate_bytes_so_far"] = target.stat().st_size
+                        save()
+                        print(json.dumps({"input_bytes": report["input_bytes"],
+                                          "candidate_bytes": target.stat().st_size}), flush=True)
+                        next_progress += 64 * 1024 * 1024
+        copy.check_stop_switch(ROOT)
+        with zstd.ZstdFile(target, "rb") as restored:
+            restored_hash = hashlib.file_digest(restored, "sha256").hexdigest()
+        assert restored_hash == source_tar_hash.hexdigest()
+        assert sha(original) == source_sha
+        other_bytes = sum(p.stat().st_size for p in packet.rglob("*") if p.is_file() and p != original)
+        report.update(status="passed", tar_sha256=restored_hash, roundtrip_byte_exact=True,
+            candidate_bytes=target.stat().st_size, candidate_sha256=sha(target),
+            original_archive_bytes=original.stat().st_size,
+            archive_saving_bytes=original.stat().st_size - target.stat().st_size,
+            unchanged_other_delivery_bytes=other_bytes,
+            projected_bytes_before_new_manifest=other_bytes + target.stat().st_size,
+            scope_limitation="Projection excludes codec/bootstrap/manifest design changes; no delivery acceptance.")
+    except BaseException as exc:
+        report.update(status="failed", error=f"{type(exc).__name__}: {exc}".replace(str(ROOT), "<repo>"))
+    report.update(completed_at=datetime.now(UTC).isoformat(), seconds=round(time.monotonic() - started, 2))
+    save()
+    print(json.dumps(report), flush=True)
+    return 0 if report["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

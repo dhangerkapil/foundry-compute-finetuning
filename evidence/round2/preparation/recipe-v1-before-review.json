@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "task": "T78",
+  "model": "gpt-oss-20b",
+  "variant": "round2",
+  "training_type": "global",
+  "learning_rate_multiplier": 0.3,
+  "pilot_packs": [
+    "a-extract",
+    "b-code"
+  ],
+  "epochs": [
+    1,
+    2,
+    3
+  ],
+  "inputs": {
+    "a-extract": {
+      "pack": "a-extract",
+      "variant": "round2",
+      "manifest_sha256": "7bed06a9f50e71a6434312b0fd1b0e0ecf6becc66fb1dee6db6748311ef6024a",
+      "hashes": {
+        "train.jsonl": "73c89529b55e68a54cb0bda58784dbe567fda117f4f0b2053d81738560e7b5ea",
+        "train.meta.jsonl": "503fb6e5aa7eefdd24700570ca2c07b3b481cfd0bd5d410b7bb680c22c4c4aaa",
+        "val.jsonl": "c5ad764b88389bf045643306138d5103017c1a394dc9c333674e6767b68a5a26",
+        "val.meta.jsonl": "8d88c3e250c79000d1b2b8e665ef585ed6c4413b9a939962860bacba8d881522"
+      },
+      "schemas": {
+        "data/schemas/a-extract.descriptor.schema.json": "dc177c8c18b47787bcadd3999e8edd72a20e20d51efbeccc5e2cf89ac3f0a971",
+        "data/schemas/a-extract.dispute.schema.json": "deb39efa6a7a69f3cc1f56733938feda9edc748c0df180c79c53936e5f35ecc3",
+        "data/schemas/a-extract.settlement.schema.json": "1959a9ab82a346a6b89da2b59c12c541d2e6a384c78c29ad90dbf6960572c774"
+      },
+      "prompts": {
+        "descriptor": "447a2aca077833b09961744b86e3cb181cc8b636a1e319e2509bb58f7eb8650f",
+        "dispute": "767ea68228054a9c8a81a6cd2956f02743e4cd788a2516f2e4632efafad84c4e",
+        "settlement": "9057d7ab0ae5a2ec8b872bff4302785411dfca2d49014ed769871b7564c265ed"
+      },
+      "counts": {
+        "train": 2400,
+        "val": 200
+      },
+      "estimated_tokens_per_epoch": 4459426,
+      "estimated_usd_per_epoch": 16.0539336,
+      "estimate_basis": "Prior service training tokens scaled by UTF-8 training-file size, plus 50% margin; not a token count or billing cap"
+    },
+    "a-code": {
+      "pack": "a-code",
+      "variant": "round2",
+      "manifest_sha256": "8b1c7aae5b789a306f6e9e0c483de320ac08d14d08836d70873195d4449f7e9b",
+      "hashes": {
+        "train.jsonl": "799e6bd7434a5650ca572ee332371ad3cbebd5e70f6ea5f4f493ad052a3d8a72",
+        "train.meta.jsonl": "7d92d42807e429b44920aeb2e2b31e8028a1c1cb9d0f5697b3a86b3975ab6775",
+        "val.jsonl": "0341abb6957286200ca7a5012ba3bc847082cffd88a5987e305fd7db869b2263",
+        "val.meta.jsonl": "279867434f941e1a5ec475888ad9e441dd9c56e9303079a6b00a178010d04c25"
+      },
+      "schemas": {
+        "data/schemas/a-code.dispute.schema.json": "3305a8c5f0ba356395c212414086185df52192a31571a2cf96af2fb0aee3a787",
+        "data/schemas/a-code.settlement_break.schema.json": "0714390c7dfbbda860e7efceb3acaf5b071b2e6ce73c5039532a17f975ac8ada",
+        "data/schemas/a-code.mcc.schema.json": "9ec05f3f1ffa9bfe20864124227979509e6652edf46f4f5de79eff00b5423db1"
+      },
+      "prompts": {
+        "dispute": "dcb43819a3012ffd8da73e7efa5fdfc630159f6060167399e30560c377ae3009",
+        "settlement_break": "7e652674854c94cbf2573a34bbea08dbbf2784b2ac2404b1718bce67ffede948",
+        "mcc": "e15c726f10c74df87a495d27a371b846de5ee61aed445ae68900a71800cf3384"
+      },
+      "counts": {
+        "train": 2400,
+        "val": 200
+      },
+      "estimated_tokens_per_epoch": 7679620,
+      "estimated_usd_per_epoch": 27.646632,
+      "estimate_basis": "Prior service training tokens scaled by UTF-8 training-file size, plus 50% margin; not a token count or billing cap"
+    },
+    "b-extract": {
+      "pack": "b-extract",
+      "variant": "round2",
+      "manifest_sha256": "4997908bcd49ebffab7b5f6f2aa0909ded97e82bf8daf6d7944cf49052a9d503",
+      "hashes": {
+        "train.jsonl": "1c150f3effdba2907ebda149b12caad58407570dbb52d597276c29aca71f226c",
+        "train.meta.jsonl": "1cd79ff0dc92599068a8d00342295249a3fe0176a636236bd94a71484422cbfb",
+        "val.jsonl": "16562d799e564a9d2c96119f39af4ab868445cbd5b62e37efe78580cce350c6d",
+        "val.meta.jsonl": "3ebba61f92fcf93c85bb5fbb4c14700c19516adc65f5e0a506c49d1ef60720d9"
+      },
+      "schemas": {
+        "data/schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+        "data/schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+        "data/schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933",
+        "data/schemas/b-extract.kyc_loan.schema.json": "f390db80c075e8525c3f6ec6bddf69ef0f10829b05cae8e67f2320b4acf5fc4a"
+      },
+      "prompts": {
+        "complaint": "7456c7f2ceb640700aade4277f080ec54120cdde3ed866db3547fb72bd13a948",
+        "fnol": "e330de8492ae333934915c6a19a8b904dd44912b355bad357a9f7dc2efd8895e",
+        "submission": "cdcb7ad5b365662cae48097f1542ca6d4c8d617b23861676de00b0e10ce64d69",
+        "kyc_loan": "9621f43b33ef6cfd5ac540a13f05957099e8fa164bbf967d694c97ab659e728a"
+      },
+      "counts": {
+        "train": 2400,
+        "val": 200
+      },
+      "estimated_tokens_per_epoch": 3818942,
+      "estimated_usd_per_epoch": 13.748191199999999,
+      "estimate_basis": "Prior service training tokens scaled by UTF-8 training-file size, plus 50% margin; not a token count or billing cap"
+    },
+    "b-code": {
+      "pack": "b-code",
+      "variant": "round2",
+      "manifest_sha256": "58c9b5bcd01be48573880908103bb6a5a4b862b0b2f31a4b6fee0921a8d4e7e6",
+      "hashes": {
+        "train.jsonl": "bd981b1d5a849b1e8454dfa842c9a1049c09a79245c7d325a35b3fd42a2d7c52",
+        "train.meta.jsonl": "b81dce121b8052393380a2b0b74111e0fb5a2be38cefc64cc7005f2175f70d7c",
+        "val.jsonl": "2c1410860927064e6f052207338974dae687ae05473cd23e5129f22e470514a8",
+        "val.meta.jsonl": "abd9c39e37b69bb296e423850a53b739e52abfbbf44d9e04e94f3e44432e19fe"
+      },
+      "schemas": {
+        "data/schemas/b-code.peril.schema.json": "d28f94ed2429502c6498f68adaadbd028f74dba1dc11d383718233606d0f121c",
+        "data/schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+        "data/schemas/b-code.lob.schema.json": "46ab85eb7b90cf1ff8043eb3b32c25db0228113a5b33f1e21ee3e10ff31ac2f0",
+        "data/schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041"
+      },
+      "prompts": {
+        "peril": "26adcaba55a00d88ecf66f1716560bf401a457908dd7cc41c93d588515a7d44b",
+        "complaint_us": "2cc4b90e8a8c6cfddf2cf45dcb57f3a7e63ac674d7fd4f2d8cc5596073b2dc08",
+        "lob": "e92ffcd4a24001c918c8a0a01ca34fe97c0d943dabdceb9f1c2663a0dc71a272",
+        "complaint_uk": "e6beb8d6a79e9e17a1729f722f8acaf60f87d54864c9dc02a4a740a8b39111c2"
+      },
+      "counts": {
+        "train": 2400,
+        "val": 200
+      },
+      "estimated_tokens_per_epoch": 7106407,
+      "estimated_usd_per_epoch": 25.5830652,
+      "estimate_basis": "Prior service training tokens scaled by UTF-8 training-file size, plus 50% margin; not a token count or billing cap"
+    }
+  },
+  "selection": "200 validation items only; invalid <1%; extract field F1 / code accuracy, exact match, fewer epochs, request order",
+  "request_candidates": [
+    {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192
+    },
+    {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192
+    }
+  ],
+  "held_out_unlock": false,
+  "training_allowance_usd": 400.0,
+  "second_learning_rate": {
+    "value": 0.1,
+    "trigger": "No epoch/request combination passes invalid-output gate; requires a separately costed amendment before admission"
+  },
+  "rate_usd_per_million": 3.6,
+  "rate_source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+  "training_estimate_usd": 374.00646240000003
+}

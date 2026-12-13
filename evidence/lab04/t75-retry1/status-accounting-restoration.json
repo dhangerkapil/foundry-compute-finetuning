@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-12T00:59:49+00:00",
+  "task": "T75",
+  "finding": "F408",
+  "action": "Restored report-bound training status and accounting byte-for-byte from their immutable cleanup archives. Preserved the later service refreshes separately.",
+  "restored": [
+    {
+      "file": "training-status.json",
+      "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+      "archive_source": "artifact-archive/training-status.json"
+    },
+    {
+      "file": "accounting.json",
+      "sha256": "e78a4b95b249bb4c924ee7173d465c43d45c1c61fecd09a6a21f38c5a6a85a81",
+      "archive_source": "artifact-archive/accounting.json"
+    }
+  ],
+  "preserved_later_refresh": [
+    {
+      "file": "training-status-later-refresh.json",
+      "sha256": "ea44f00db29faf0364b606e7070883fb83beab7bd62da04634c803bedb05fc4f"
+    },
+    {
+      "file": "accounting-later-refresh.json",
+      "sha256": "7dc8528379f5544585b5cbf33ab9d5af165a88194510f091ec7d937fe65df8fa"
+    }
+  ],
+  "later_refresh_delta": {
+    "finished_at": {
+      "archived": 1797026077,
+      "later_refresh": 1797034254
+    },
+    "accounting": {
+      "creation_to_finish_seconds": {
+        "archived": 6350,
+        "later_refresh": 14527
+      },
+      "wall_clock_hours": {
+        "archived": 1.7638888888888888,
+        "later_refresh": 4.035277777777778
+      },
+      "wall_clock_upper_bound_usd": {
+        "archived": 70.55555555555556,
+        "later_refresh": 161.41111111111113
+      }
+    }
+  },
+  "report_bindings": "The existing report manifest, accounting-summary.json and serving-accounting.json bind the restored archived status. Summaries and reports were not regenerated.",
+  "root_cause": "The M2 guard recognized only completion.json. It did not recognize the exact completed recovery-completion.json and refreshed terminal evidence after owned result-file deletion. The later service status reports the result-file deletion-confirmation second as finished_at; the later events omit six archived metric events and add a missing-results warning.",
+  "guard_fix": "labs/lab04/run_t75.py::terminal_evidence_published preserves either an exact ordinary completion or the exact completed J648 recovery, including the pinned preserved completion bytes and matching run/context/spec/job/created_at.",
+  "related_evidence": [
+    "training-events-restoration.json",
+    "artifact-cleanup.json",
+    "recovery-completion.json",
+    "completion-attempt-J648.json"
+  ],
+  "interpretation": "Observed E7 behavior for this job. The later refresh does not extend actual training or change the preserved service-reported 1.250 billed hours. Timeline estimates are not billed training duration or an invoice.",
+  "billing_source": "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management"
+}

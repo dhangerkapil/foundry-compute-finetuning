@@ -1,0 +1,147 @@
+{
+ "pack": "a-code",
+ "kind": "code",
+ "generator_version": "0.6.0",
+ "seed": 20261210,
+ "round": 2,
+ "task": "T77",
+ "format": "chat JSONL, same system prompts as round 1 (data/prompts); metadata in <split>.meta.jsonl",
+ "difficulty_mix": {
+  "clean": 0.3,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.15,
+  "adversarial": 0.15
+ },
+ "counts": {
+  "train": {
+   "total": 2400,
+   "by_subtask": {
+    "dispute": 600,
+    "mcc": 1200,
+    "settlement_break": 600
+   },
+   "by_difficulty": {
+    "adversarial": 360,
+    "ambiguous": 360,
+    "clean": 720,
+    "missing": 360,
+    "noisy": 600
+   },
+   "by_renderer": {
+    "auth_log": 259,
+    "call_note": 487,
+    "chat": 150,
+    "email": 498,
+    "form": 378,
+    "letter": 121,
+    "ocr": 87,
+    "raw_line": 85,
+    "swift": 280,
+    "table": 55
+   },
+   "unknown_gold_items": 360,
+   "style_ops": {
+    "bullets": 272,
+    "chat_head": 60,
+    "email_footer": 97,
+    "export_wrapper": 453,
+    "external_banner": 39,
+    "forwarded": 73,
+    "kv_separator": 163,
+    "letter_stamp": 46,
+    "none:check_item": 54,
+    "note_tail": 192,
+    "ocr_light": 99,
+    "quoted_thread": 47,
+    "rewrap": 160,
+    "whitespace": 353
+   }
+  },
+  "val": {
+   "total": 200,
+   "by_subtask": {
+    "dispute": 50,
+    "mcc": 100,
+    "settlement_break": 50
+   },
+   "by_difficulty": {
+    "adversarial": 31,
+    "ambiguous": 31,
+    "clean": 60,
+    "missing": 29,
+    "noisy": 49
+   },
+   "by_renderer": {
+    "auth_log": 20,
+    "call_note": 35,
+    "chat": 17,
+    "email": 35,
+    "form": 37,
+    "letter": 11,
+    "ocr": 7,
+    "raw_line": 9,
+    "swift": 26,
+    "table": 3
+   },
+   "unknown_gold_items": 29,
+   "style_ops": {
+    "bullets": 21,
+    "chat_head": 8,
+    "email_footer": 7,
+    "export_wrapper": 44,
+    "external_banner": 5,
+    "forwarded": 4,
+    "kv_separator": 12,
+    "letter_stamp": 4,
+    "none:check_item": 4,
+    "note_tail": 12,
+    "ocr_light": 12,
+    "quoted_thread": 1,
+    "rewrap": 12,
+    "whitespace": 35
+   }
+  }
+ },
+ "paraphrase": {
+  "model": "gpt-oss-120b",
+  "share_of_items_picked": 0.21,
+  "renderers": [
+   "email",
+   "letter",
+   "call_note",
+   "chat"
+  ],
+  "cache": "paraphrase-cache.jsonl",
+  "cache_sha256": "245814ac7bf171350a8c104cad477927eb3042491043e7813f35355064100ec1",
+  "cache_entries": 1505,
+  "by_split": {
+   "val": {
+    "picked": 38,
+    "cached": 38,
+    "accepted": 38,
+    "rejected": {},
+    "balanced_out": 0
+   },
+   "train": {
+    "picked": 485,
+    "cached": 485,
+    "accepted": 464,
+    "rejected": {
+     "check_item": 1,
+     "dropped or changed": 3,
+     "duplicate": 13,
+     "lost numbers": 2
+    },
+    "balanced_out": 2
+   }
+  }
+ },
+ "round1_files_unchanged": "round-1 train, val, frozen test, realistic and sweep files are read, never written",
+ "sha256": {
+  "train.jsonl": "799e6bd7434a5650ca572ee332371ad3cbebd5e70f6ea5f4f493ad052a3d8a72",
+  "train.meta.jsonl": "7d92d42807e429b44920aeb2e2b31e8028a1c1cb9d0f5697b3a86b3975ab6775",
+  "val.jsonl": "0341abb6957286200ca7a5012ba3bc847082cffd88a5987e305fd7db869b2263",
+  "val.meta.jsonl": "279867434f941e1a5ec475888ad9e441dd9c56e9303079a6b00a178010d04c25"
+ }
+}

@@ -1,0 +1,483 @@
+# Workshop resources
+
+T1 creates no cloud resources. The existing comparison deployment is shared and
+is not eligible for this task's cleanup. Later CLI mutations append receipts below.
+`python -m fsi_ft cleanup` is a dry run. See the [cleanup contract](../docs/HARNESS_API.md).
+
+Lead Q2 assigned `fsi-lab00-oss120b-b77a` cleanup to T13 unless a later lab
+explicitly claims it. T9 claimed the fixed prompted appetite comparator on
+11 December, through its W5 comparison or 17 December 06:12 UTC at the latest.
+T9's earlier claim is retained as history. Lead Q49 assigned lifecycle ownership to T79 after T7's release, T11's approval and T79 calibration job J813; Agent-A accepted in Q52 ([handoff receipt](lab00/oss120b-retention-t13.json)).
+T79 now owns deletion after the last current consumer finishes, or an explicit
+handoff to T78 or T83 recorded on the bus and in this registry before the unchanged
+2026-12-17T06:12:00Z deadline. A later extension needs a lead decision.
+This base deployment has no hourly hosting meter in the
+[dated rate card](lab00/prices.json). MAI and
+Decision were deleted after their results were saved; later labs recreate their
+own deployments. The temporary baseline GPU is confirmed absent. The SFT job is
+terminal and its two uploaded inputs were deleted after result collection
+([cleanup receipt](lab00/training-input-cleanup.json)). The training artifact remains available. T21 confirmed its tuned deployment absent at
+2026-12-12T22:21:43+00:00, after T7, T72 and T73 were approved and T7 released its claim.
+The original 2026-12-12T03:20:19Z deadline was missed by 19.0233 hours;
+no retrospective extension is recorded. T21 also deleted the two exact saved
+evaluation runs, their definition and the backed-up remote metrics file
+([cleanup receipt](lab00/retention-cleanup.json)). The deployment row now uses the service creation time;
+the earlier 03:20:19 entry was its local registration time. The local CSV,
+all saved results and the successful training job/model remain retained.
+The shared frontier deployment was verified unchanged. Remote report links
+are archival; use the saved results and screenshots after cleanup.
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab00-oss120b-b77a | deployment | 2026-12-10T23:23:24+00:00 | T79 | 2026-12-17T06:12:00+00:00 | active |
+| fsi-lab00-mai-b77a | deployment | 2026-12-10T23:27:03+00:00 | T3 | 2026-12-11T23:27:03+00:00 | deleted |
+| file-641f6d6d568048aa99176a82a207c4f5 | file | 2026-12-10T23:29:08+00:00 | T3 | 2026-12-11T23:29:08+00:00 | deleted |
+| ftjob-ca52ef0bcf8148288e5007a348e59735 | job | 2026-12-10T23:29:16+00:00 | T3 | 2026-12-11T23:29:16+00:00 | cancelled |
+| fsi-lab00-decision-b77a | deployment | 2026-12-10T23:30:32+00:00 | T3 | 2026-12-11T23:30:32+00:00 | deleted |
+| fsi-lab00-base-mc77 | managed_compute_deployment | 2026-12-10T23:42:08+00:00 | T3 | 2026-12-11T01:41:29.470124+00:00 | deleted |
+| file-91d455e285d74f038ce3c9f0a1793e79 | file | 2026-12-11T00:03:33+00:00 | T3 | 2026-12-12T00:03:33+00:00 | deleted |
+| file-81f5a30a4f8f4f6ca46d6d81d38e3fc9 | file | 2026-12-11T00:03:39+00:00 | T3 | 2026-12-12T00:03:39+00:00 | deleted |
+| ftjob-95c693a9b1ce4e969a2004f371869fa8 | job | 2026-12-11T00:03:47+00:00 | T3 | 2026-12-12T00:03:47+00:00 | terminal |
+| file-bab929a61fe544b49bc444fe816c5eeb | file | 2026-12-11T00:57:27+00:00 | T5 | 2026-12-11T03:57:27+00:00 | deleted |
+| file-cc68645787b64d5e9da27979d2f464a2 | file | 2026-12-11T00:57:33+00:00 | T5 | 2026-12-11T03:57:33+00:00 | deleted |
+| file-8fbe9e93627c4a92bbf535875fa0652c | file | 2026-12-11T01:04:41+00:00 | T5 | 2026-12-11T04:04:41+00:00 | deleted |
+| file-b306f4f46faf420aa0a219dde915ed74 | file | 2026-12-11T01:04:42+00:00 | T5 | 2026-12-11T04:04:42+00:00 | deleted |
+| file-c0c2e25a4a0045508fab95b1692c3835 | file | 2026-12-11T01:04:47+00:00 | T5 | 2026-12-11T04:04:47+00:00 | deleted |
+| file-c9a74fe079a74088b621f8f963f54f4c | file | 2026-12-11T01:04:49+00:00 | T5 | 2026-12-11T04:04:49+00:00 | deleted |
+| file-ad8f0c009e684612a107bcfafa9eb77c | file | 2026-12-11T01:06:57+00:00 | T5 | 2026-12-11T04:06:57+00:00 | deleted |
+| file-9c5e866280d846bb9b5e783a0ea58593 | file | 2026-12-11T01:07:02+00:00 | T5 | 2026-12-11T04:07:02+00:00 | deleted |
+| file-fd5332fbc2674574a1639a72b0fd0783 | file | 2026-12-11T01:07:04+00:00 | T5 | 2026-12-11T04:07:04+00:00 | deleted |
+| file-3337cab4aba54ed595b06f04093f48d2 | file | 2026-12-11T01:07:09+00:00 | T5 | 2026-12-11T04:07:09+00:00 | deleted |
+| file-ddd202ac97134c35907377b16c6d9300 | file | 2026-12-11T01:13:39+00:00 | T5 | 2026-12-11T04:13:39+00:00 | deleted |
+| file-86ba3ac3cbd94e61ae8a1d4fef6dd8e3 | file | 2026-12-11T01:13:47+00:00 | T5 | 2026-12-11T04:13:47+00:00 | deleted |
+| ftjob-ace605991ba1400c938da4d39ae48348 | job | 2026-12-11T01:13:56+00:00 | T5 | 2026-12-11T04:13:56+00:00 | cancelled |
+| fsi-lab00-tuned-b77a | deployment | 2026-12-11T03:20:12.5437752Z | T3 | 2026-12-12T03:20:19+00:00 | deleted at 2026-12-12T22:21:43+00:00; T21 |
+| eval_e332502779364e87bcf33df744fc0721 | evaluation | 2026-12-11T03:29:35+00:00 | T3 | 2026-12-12T03:20:19Z | deleted at 2026-12-12T22:47:18+00:00; T21 |
+| evalrun_d0edf672fac242d398b9daac580caa98 | evaluation_run | 2026-12-11T03:29:40+00:00 | T3 | 2026-12-12T03:20:19Z | deleted at 2026-12-12T22:47:17+00:00; T21 |
+| evalrun_3eda2bde5bc74dabad6dc5b249af372e | evaluation_run | 2026-12-11T03:29:45+00:00 | T3 | 2026-12-12T03:20:19Z | deleted at 2026-12-12T22:47:17+00:00; T21 |
+| file-a9587aedbb274e438e3f177cd95446a1 | file | 2026-12-11T00:11:24+00:00 | T3 | 2026-12-12T03:20:19Z | deleted at 2026-12-12T22:25:40+00:00; T21 |
+| fsi-lab01-base-mc6a | managed_compute_deployment | 2026-12-11T07:36:55+00:00 | T6 | 2026-12-11T09:36:32.159898+00:00 | deleted |
+| fsi-lab01-base-mc6b | managed_compute_deployment | 2026-12-11T08:14:51+00:00 | T6 | 2026-12-11T10:14:17.761027+00:00 | deleted |
+| fsi-lab01-base-mc6c | managed_compute_deployment | 2026-12-11T10:23:24+00:00 | T6 | 2026-12-11T12:23:10.045092+00:00 | deleted |
+| file-8b1d10fd7b5247f7b4b02a38f6563f41 | file | 2026-12-11T11:08:51+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| file-67678b0a26f6412282fcb69b170bf381 | file | 2026-12-11T11:08:58+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| ftjob-4d63dc794f604600bcf5871f126ac20a | job | 2026-12-11T11:09:06+00:00 | T6 | 2026-12-13T13:27:07+00:00 | terminal |
+| file-8eea3aa2b7664d0484641371e019365f | file | 2026-12-11T11:09:17+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| file-f81730db40954622b21fa14a866b27f0 | file | 2026-12-11T11:09:23+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| ftjob-19daead453bb447cb7eb132a94034f49 | job | 2026-12-11T11:09:29+00:00 | T6 | 2026-12-13T13:27:07+00:00 | terminal |
+| file-678673ce81a4431bb02bce1d88146407 | file | 2026-12-11T11:09:35+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| file-309729be1abd44808cbcecf5bfd4d090 | file | 2026-12-11T11:09:41+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| ftjob-52e2ec6b722a4277ab8a9c2fbfabedee | job | 2026-12-11T11:09:47+00:00 | T6 | 2026-12-13T13:27:07+00:00 | terminal |
+| file-89a436ed2e774c6898d60a646650a01c | file | 2026-12-11T11:09:54+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| file-85e2238bec0f4a9aa4dc3e5d0df0e445 | file | 2026-12-11T11:10:01+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| ftjob-dd72bef27ddf4418b98e129bc281833a | job | 2026-12-11T11:10:07+00:00 | T6 | 2026-12-13T13:27:07+00:00 | terminal |
+| fsi-lab03-base-mc9a | managed_compute_deployment | 2026-12-11T11:33:41+00:00 | T9 | 2026-12-11T13:33:26.985853+00:00 | deleted |
+| eval_cae6358891bc4777bce233e1fd5e1eac | evaluation | 2026-12-11T12:15:53+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| eval_8a03c62bdd1a458687cc4ba88b4f73a5 | evaluation | 2026-12-11T12:15:53+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_c6c860ffaa8043a6ba4a236d583268a6 | evaluation_run | 2026-12-11T12:15:54+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_d6e0617f0579481fb1818fd32782835b | evaluation_run | 2026-12-11T12:15:54+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_8b1dcea1e8c64fbd8847c3493218a1ed | evaluation_run | 2026-12-11T12:15:55+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_4240d4a30bba4331a922c470baaf7568 | evaluation_run | 2026-12-11T12:15:55+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| eval_6e7a399b286244628c143d2834405c7c | evaluation | 2026-12-11T12:15:56+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| eval_0416d4927ca04f3a8a6b26fb3d8f9ab9 | evaluation | 2026-12-11T12:15:56+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_4693167d4dd54605b8039720c98cb802 | evaluation_run | 2026-12-11T12:15:57+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_422e75ef0cf14f4e99de5a973909f150 | evaluation_run | 2026-12-11T12:15:57+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_c05816bbec5d4c618c61118eb1800ed9 | evaluation_run | 2026-12-11T12:15:58+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| evalrun_abcbb5772db046f4a1a22e9bf18c8d8f | evaluation_run | 2026-12-11T12:15:58+00:00 | T9 | 2026-12-17T06:12:00Z | active |
+| file-94a2b7eea97e4d10b4f9cb706eeedf78 | file | 2026-12-11T13:11:40+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| fsi-lab01-a-extract-6a01 | deployment | 2026-12-11T13:11:43.3012542Z | T35 | 2026-12-13T13:11:43.301254+00:00 | active (T78 consumer) |
+| file-fcebcbdef7614fbc98d64bd22d5e2724 | file | 2026-12-11T13:15:05+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| fsi-lab02-a-code-6a01 | deployment | 2026-12-11T13:15:10.9020228Z | T35 | 2026-12-13T13:15:10.902022+00:00 | active (T78 consumer) |
+| file-9a6e196e7c384066a1b8ed0ddf6b80a8 | file | 2026-12-11T13:16:13+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| fsi-lab01-b-extract-6a01 | deployment | 2026-12-11T13:16:18.1176094Z | T35 | 2026-12-13T13:16:18.117609+00:00 | active (T78 consumer) |
+| file-dfaf2fab0d114a5a98f5b9bced5068aa | file | 2026-12-11T13:24:19+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
+| fsi-lab02-b-code-6a01 | deployment | 2026-12-11T13:25:22.2908018Z | T35 | 2026-12-13T13:25:22.290801+00:00 | active (T78 consumer) |
+| eval_6e2d94176b5c491bb46be60b36618908 | evaluation | 2026-12-11T14:11:50+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_ad55f2943ffb4918ae37ce1ef74418f9 | evaluation_run | 2026-12-11T14:11:52+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_9bd6a6a53383465aba19f68ba788e39a | evaluation_run | 2026-12-11T14:11:53+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_213c7462846d4870b466aeb48d6a4d24 | evaluation | 2026-12-11T14:11:55+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_9af149e441eb4071842e0f48a904ff92 | evaluation_run | 2026-12-11T14:11:57+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_f260dd1dd68a42b8ae416d4abb9226e7 | evaluation_run | 2026-12-11T14:11:58+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_3032a849ea764f959a3e340bf4015ecf | evaluation | 2026-12-11T14:14:26+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_dfa9d2582e2d4d18a47a08b2a7b87d82 | evaluation_run | 2026-12-11T14:14:28+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_79bba65e5fc6428c85ea8bfbc1246107 | evaluation_run | 2026-12-11T14:14:33+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_03511f6bfcca4322bab103a08dd99886 | evaluation | 2026-12-11T14:14:35+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_8977ce2721fc4a6cbefb944993639ee9 | evaluation_run | 2026-12-11T14:14:37+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_83db546052c14322bb3cf9f7284c3c14 | evaluation_run | 2026-12-11T14:14:38+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_a418429a76974bec92ffcc3ae57eda16 | evaluation | 2026-12-11T14:14:40+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_bc0b759c6188490fb72cd5dc9563d0e5 | evaluation | 2026-12-11T14:14:41+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_2034060289984819945773ec0ad7c365 | evaluation_run | 2026-12-11T14:14:43+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_1bf85ece10be48cf8e4f2357488f0a7f | evaluation_run | 2026-12-11T14:14:44+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_736688daac0a44aeb9c3ad99cc59d64f | evaluation_run | 2026-12-11T14:14:46+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_d90512b00b134648a9eae0986c890a95 | evaluation_run | 2026-12-11T14:14:47+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_f58ade587d45483d8b3cfc36c60926de | evaluation | 2026-12-11T14:14:48+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| eval_251ea092e6084f8aaeacfdfafc0c2f6a | evaluation | 2026-12-11T14:14:48+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_3fbdafe4d0154beaac101ba45cab0ce2 | evaluation_run | 2026-12-11T14:14:51+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_4c9eb4a17b6742c4a050714e320925ae | evaluation_run | 2026-12-11T14:14:52+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_92641f63e79c45e5847c6d9b10c8c246 | evaluation_run | 2026-12-11T14:14:54+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| evalrun_d724068e82b54c248747d07660a0cc00 | evaluation_run | 2026-12-11T14:14:54+00:00 | T6 | 2026-12-17T06:12:00Z | active |
+| file-fd26a291799a499e9fd4b115dda84ecf | file | 2026-12-11T15:11:50+00:00 | T11 | 2026-12-13T15:11:50+00:00 | deleted |
+| file-5967d8856b4a4a9c925c068be350ef53 | file | 2026-12-11T15:11:59+00:00 | T11 | 2026-12-13T15:11:59+00:00 | deleted |
+| session_a29291a7 | programmed_training_session | 2026-12-11T15:16:02+00:00 | T11 | 2026-12-11T15:16:02.381145+00:00 | deleted |
+| file-1ef9554131d04163ac68fa2cfb843a3b | file | 2026-12-11T15:18:45+00:00 | T11 | 2026-12-13T15:18:45+00:00 | deleted |
+| file-05dd87c99f47467c919b8c6f41129520 | file | 2026-12-11T15:18:53+00:00 | T11 | 2026-12-13T15:18:53+00:00 | deleted |
+| ftjob-8967646cbe604643b98b1453c00b1326 | job | 2026-12-11T15:19:08+00:00 | T11 | 2026-12-11T16:19:08+00:00 | terminal |
+| file-868a6c0690164643a199c4df4926e739 | file | 2026-12-11T15:25:22+00:00 | T11 | 2026-12-13T15:25:22+00:00 | deleted |
+| file-c0024ad664ab42d68effb80f4dcfac8c | file | 2026-12-11T15:25:30+00:00 | T11 | 2026-12-13T15:25:30+00:00 | deleted |
+| ftjob-1263eb36c4ea4ae59b48a17804801bc7 | job | 2026-12-11T15:25:47+00:00 | T11 | 2026-12-11T18:55:47+00:00 | cancelled |
+| session_aaca72ba | programmed_training_session | 2026-12-11T15:40:36+00:00 | T11 | 2026-12-11T15:54:53.253923+00:00 | deleted |
+
+T11 RFT handoff, 11 December 2026 UTC: J471 verified the exact live job and fresh readiness before J453/J455 were stopped. The same job now has an 18:40:47 UTC cancellation trigger and 18:55:47 UTC absolute deadline, with USD280 total reserved. No remote training cancellation or resubmission occurred during handoff. [Handoff receipt](lab02/preview/oss120b-user-v2/extensions/d166f183c80946d4a234e12cbe59b762/handoff.json).
+
+Later outcome: that job was cancelled at 15:52:05 UTC after the watcher's status
+read timed out. The handoff bounds above are historical. Both input files and
+the header-only result file were deleted. Its automatically created validation
+evaluation accepted asynchronous deletion; the later GET returned HTTP 404.
+No active resource from that attempt remains except the retained terminal job
+record. [Input cleanup](lab02/preview/oss120b-user-v2/inputs-cleanup.json) ·
+[Generated artifact cleanup](lab02/preview/oss120b-user-v2/generated-artifacts-cleanup.json) ·
+[Evaluation absence](lab02/preview/oss120b-user-v2/validation-eval-delete-poll.json).
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| session_aaca72ba/fsi-native-step-0 | programmed_training_checkpoint | 2026-12-11T15:47:32+00:00 | T11 | 2026-12-11T15:47:32+00:00 | deleted |
+| session_aaca72ba/fsi-native-step-1 | programmed_training_checkpoint | 2026-12-11T15:47:32+00:00 | T11 | 2026-12-11T15:47:32+00:00 | deleted |
+| session_aaca72ba/fsi-native-step-2 | programmed_training_checkpoint | 2026-12-11T15:47:32+00:00 | T11 | 2026-12-11T15:47:32+00:00 | deleted |
+| session_aaca72ba/fsi-native-final | programmed_training_checkpoint | 2026-12-11T15:47:32+00:00 | T11 | 2026-12-11T15:47:32+00:00 | deleted |
+| file-a9b94dd6e9654e519432b360819791da | file | 2026-12-11T15:57:12+00:00 | T11 | 2026-12-11T15:57:12+00:00 | deleted |
+| eval_28fcd15cec304d4eae183efcbb82eb28 | evaluation | 2026-12-11T15:57:13+00:00 | T11 | 2026-12-11T15:57:13+00:00 | deleted |
+| file-784dd3cec59e4c128ca2180472112725 | file | 2026-12-11T16:08:16+00:00 | T11 | 2026-12-13T16:08:16+00:00 | deleted |
+| file-442c768a06c6495098d88ed0058e0b8a | file | 2026-12-11T16:08:25+00:00 | T11 | 2026-12-13T16:08:25+00:00 | deleted |
+| ftjob-9b660d08df914e2493dfcf646fbbfdac | job | 2026-12-11T16:08:36+00:00 | T11 | 2026-12-11T19:38:35+00:00 | cancelled |
+| file-969c78db25ea4016ba7a0c0f72ad158d | file | 2026-12-11T17:28:09+00:00 | T11 | 2026-12-11T17:43:09.823901+00:00 | deleted |
+| eval_a7dd65f6dbeb41f7ab35e1a0f922ff57 | evaluation | 2026-12-11T17:28:10+00:00 | T11 | 2026-12-11T17:43:10.558687+00:00 | deleted |
+| eval_c0d039f6d18241769c17518710975166 | evaluation | 2026-12-11T17:28:12+00:00 | T11 | 2026-12-11T17:43:12.325771+00:00 | deleted |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| evalrun_7ab776c2cd754f3d949743af5701f2e3 | evaluation_run | 2026-12-11T17:18:30+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_cdba50f663344acbbe98ceb4f9b7f99f | evaluation_run | 2026-12-11T17:14:24+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_fe5fb578cba04b978042934798abcd0a | evaluation_run | 2026-12-11T17:11:19+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_37531e856943460c9be5c09cc7279d1d | evaluation_run | 2026-12-11T16:40:15+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_2b46e7ad6b48494bbeb2a9c2b75bea17 | evaluation_run | 2026-12-11T16:21:58+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_f4dfa5ada3564488b76735932bdc7d83 | evaluation_run | 2026-12-11T17:22:45+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_8d67bf936bbb493d97b3a0aeaa659d17 | evaluation_run | 2026-12-11T17:22:43+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_8088a1ee19354d239ef256c4ec81ca21 | evaluation_run | 2026-12-11T17:22:41+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_4ed79d151b6f43339833a55dd4227b0d | evaluation_run | 2026-12-11T17:22:41+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_1a0e8de17aef4729af04f856edfb730f | evaluation_run | 2026-12-11T17:09:07+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_66e74dfa44994e8fbd0888ab6e944fb4 | evaluation_run | 2026-12-11T17:05:01+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_0278d791d7ad46b3a19197a353628867 | evaluation_run | 2026-12-11T17:00:54+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_23c065a77a364e2281c7058ae27d359f | evaluation_run | 2026-12-11T17:00:54+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_6268cc6cd938464696ef90ade157399f | evaluation_run | 2026-12-11T17:00:54+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_d18862d9d6bd4c2f8a5d3e343a0e49a1 | evaluation_run | 2026-12-11T17:00:54+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_83837861c9224b849f1184c91e82edd4 | evaluation_run | 2026-12-11T16:59:14+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_a159aa7a19d54dbb851874230f2f8870 | evaluation_run | 2026-12-11T16:59:14+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_464728632aba4f8c88a8a8bd0e6f8a4b | evaluation_run | 2026-12-11T16:59:13+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_7f011c2a72204db2ae14356cc263ab00 | evaluation_run | 2026-12-11T16:59:13+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_b2a63aa957d9462da63be4bb37a0c6c4 | evaluation_run | 2026-12-11T16:57:17+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_ede94984ed6c4341a4b0e54c4c90d239 | evaluation_run | 2026-12-11T16:54:11+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_ac7a6af998f144b59a90a941c93f25ba | evaluation_run | 2026-12-11T16:54:10+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_0c2e8f58ce1f4fd489a54a37dee027e8 | evaluation_run | 2026-12-11T16:54:10+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_f19d73ed8b8c40d787764de9c9a2e534 | evaluation_run | 2026-12-11T16:54:09+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_86a8e2fd2de94081a77b41e35a7c3af2 | evaluation_run | 2026-12-11T16:51:25+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_3835bd7aaf124e91b8b5df64e8e222a3 | evaluation_run | 2026-12-11T16:46:33+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_17b258ff64cc47c892148fefa73902c6 | evaluation_run | 2026-12-11T16:46:19+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_33bcaf794c1546a28b11f20b9c1e4044 | evaluation_run | 2026-12-11T16:46:19+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_a22971edfc014c0ab3035c962636e0bf | evaluation_run | 2026-12-11T16:46:18+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_4d119e7141744762a7b27fccb6f9670e | evaluation_run | 2026-12-11T16:44:30+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_fefe5ab5573b4a4792fda52f161380f4 | evaluation_run | 2026-12-11T16:44:25+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_4fe4b40cf67b4b619b2f3654a3dd7990 | evaluation_run | 2026-12-11T16:44:25+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_6324bf5d875843d89c2a66c0fa6a6a82 | evaluation_run | 2026-12-11T16:44:24+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_245ff2eebe9644cca4d08d0ef24e27e7 | evaluation_run | 2026-12-11T16:38:11+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_61f279cbcb234bc6a72acae688baaae0 | evaluation_run | 2026-12-11T16:38:11+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_1dd69a69441541ec99990535effaec09 | evaluation_run | 2026-12-11T16:38:11+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_77c9cb73b3b04193b49cc48d29e86c4b | evaluation_run | 2026-12-11T16:38:11+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_8e50055f3f83495d8102c27791502368 | evaluation_run | 2026-12-11T16:36:28+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_f6ffa37ee52f41d38765e78277089279 | evaluation_run | 2026-12-11T16:36:28+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_aa59b35026884126b9118611421bc8c5 | evaluation_run | 2026-12-11T16:36:28+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_3769b67233584cfeac900200e1a2f70a | evaluation_run | 2026-12-11T16:36:28+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_ef29e3072bd84098bc2c52ed5bad38da | evaluation_run | 2026-12-11T16:34:42+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_8dad30b58b8f44378e2296532ab97476 | evaluation_run | 2026-12-11T16:34:41+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_ce4a71d152574ac4bc21d1a5ed0257fe | evaluation_run | 2026-12-11T16:34:33+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_208e79ea5ea044e5b63278a91434ad01 | evaluation_run | 2026-12-11T16:34:33+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_3fe9a1e0777248debfece28228a1ae58 | evaluation_run | 2026-12-11T16:32:29+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_28a9012044e843548490d1efcb690bde | evaluation_run | 2026-12-11T16:28:23+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_a9706e9234224f54b08c28592e4b5e8e | evaluation_run | 2026-12-11T16:28:15+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_a68964824c7143179e389a1246b2e6c3 | evaluation_run | 2026-12-11T16:28:15+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_a17b8daeab844bc3b30896d8246f4f36 | evaluation_run | 2026-12-11T16:28:15+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_4701b3e2f48c4b6cac6efcdeb85bce8d | evaluation_run | 2026-12-11T16:26:10+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_77cd32e1374146f5bb4d27702614a8a9 | evaluation_run | 2026-12-11T16:26:10+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_2b75f1292ed64a0795ad80fc4175f716 | evaluation_run | 2026-12-11T16:26:10+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+| evalrun_d497fea1a26742d9a4b04891638e85da | evaluation_run | 2026-12-11T16:26:10+00:00 | T11 | 2026-12-11T17:36:31+00:00 | deleted |
+
+<!-- t11-pilot-final-cleanup-20261211 -->
+T11 pilot cleanup, 11 December 2026: the exact training job was cancelled at
+17:24:31 UTC after its guard was lost. The two uploaded files and generated
+result file were deleted. Both automatic evaluations accepted deletion and
+later returned HTTP 404. A separate read-only verification confirmed all three
+files absent and both evaluation metadata and run collections absent. The
+54 automatic evaluation-run IDs above are marked deleted through those absent
+parent scopes; no individual run DELETE was issued. Their metadata was archived
+before deletion. Only the terminal job history remains. No serving resource was
+created and no further training is planned for this delivery.
+[Input deletion](lab02/preview/oss120b-pilot-v3/inputs-cleanup.json) ·
+[Generated artifact deletion](lab02/preview/oss120b-pilot-v3/generated-artifacts-cleanup.json) ·
+[Independent absence](lab02/preview/oss120b-pilot-v3/independent-absence.json) ·
+[Archived result and run metadata](lab02/preview/oss120b-pilot-v3/terminal-artifacts.json) ·
+[Delivery disposition](lab02/preview/oss120b-pilot-v3/delivery-disposition.json).
+
+
+## T72: Lab 0 paired re-score, 11 December 2026
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab00-base-mc72 | managed_compute_deployment | 2026-12-11T18:07:43+00:00 | T72 | 2026-12-11T20:07:21.417800+00:00 | deleted |
+
+J534 confirmed deletion at **2026-12-11 18:36:54 UTC**, after the 300-item
+audited base evaluation J532. The durable lifecycle J519 then closed at
+18:37:11 UTC. The resource lease was released. One A100 ran for an observed
+0.48948532 hours from create request through deletion, an estimated USD
+1.93346701. No T72 GPU remains active
+([deletion receipt](lab00/run2/managed-base-deployment.json),
+[cost reconciliation](lab00/run2/cost-reconciliation.json),
+[operation history](lab00/run2/operation-events.json)). The existing tuned
+deployment was retained under T21 at this check and was subsequently deleted
+([T21 receipt](lab00/retention-cleanup.json));
+T72 required no extension and created no new training job.
+
+## T41: Lab 5 gpt-oss-120b LoRA route, 11 December 2026
+
+T41 created one LoRA target and one adapter deployment, listed in the next table,
+and deleted both ([T41 check](CHECKS.md#t41-lab-5-gpt-oss-120b-lora-adapter-route-11-december-2026-utc)).
+An earlier version of this entry said the route was blocked; that was wrong. The
+adapter flow offers a LoRA-enabled template that the first check missed. The five
+LoRA models below were registered by
+the service (`managedBy: FineTuning`) from training checkpoints of T11's cancelled
+RFT pilot and Programmed Training smoke. No agent created them. They are model
+registrations with no hourly GPU charge, and the lead asked to keep them as T41's
+adapter source (BuildCoordinator Q31)
+([adapter billing](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview#billing-quota-and-limits),
+[registry receipt](lab05/t41-registered-models.json)).
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| model_aaca72ba-fsi-native-step-0 | registered LoRA model (service-registered by FineTuning, not created by an agent) | 2026-12-11T15:40:09Z | T41 | not set: retained per Q31, no hourly charge | retained as T41 adapter source |
+| model_aaca72ba-fsi-native-step-1 | registered LoRA model (service-registered by FineTuning, not created by an agent) | 2026-12-11T15:41:20Z | T41 | not set: retained per Q31, no hourly charge | retained as T41 adapter source |
+| model_aaca72ba-fsi-native-step-2 | registered LoRA model (service-registered by FineTuning, not created by an agent) | 2026-12-11T15:42:17Z | T41 | not set: retained per Q31, no hourly charge | retained as T41 adapter source |
+| model_381d4bf8-5 | registered LoRA model (service-registered by FineTuning, not created by an agent) | 2026-12-11T16:39:51Z | T41 | not set: retained per Q31, no hourly charge | retained as T41 adapter source |
+| model_381d4bf8-10 | registered LoRA model (service-registered by FineTuning, not created by an agent) | 2026-12-11T17:11:02Z | T41 | not set: retained per Q31, no hourly charge | retained as T41 adapter source |
+
+Before the run, the V4 recheck at 18:27 UTC listed no T41 or T11 Managed Compute
+deployment ([V4 recheck](lab05/t41-v4-recheck.json)).
+
+### T41 live demo resources, logged 2026-12-11T19:04:13+00:00 before creation
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab05-lora-41a1 | managed_compute_deployment (LoRA target, 2 x H100) | 2026-12-11T19:06:35+00:00 | T41 | 2026-12-11T20:06:35+00:00 (guard J547) | deleted, absence confirmed 2026-12-11T19:34:20+00:00 |
+| fsi-lab05-rftckpt-41a1 | adapter_deployment (source `model_381d4bf8-10`) | 2026-12-11T19:27:49+00:00 | T41 | with its target; deleted first | deleted, absence confirmed 2026-12-11T19:32:31+00:00 |
+
+## T75 planned MAI run resources, 11 December 2026
+
+Logged before creation. Owner: T75. Job and file identifiers are assigned by
+the service and will be appended immediately after admission. No deployment
+exists at this planning checkpoint.
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab04-rft-t75a (submission suffix) | Developer RFT job | pending | T75 | creation + 3 hours; cancel requested at +170 minutes | planned |
+| fsi-lab04-train-t75a | training input, 40 tasks | pending | T75 | terminal archival, no later than upload + 4 hours | planned |
+| fsi-lab04-validation-t75a | validation input, 10 tasks | pending | T75 | terminal archival, no later than upload + 4 hours | planned |
+| fsi-lab04-tuned-t75a-<sku> | tuned deployment | pending | T75 | creation + 1 hour, or immediately after scoring | conditional on usable model |
+
+The independent BuildCoordinator five-minute guard cancels only the exact journalled
+job and enforces the owned deployment expiry. A separate continuous durable
+watchdog supplements it. Cleanup receipts reconcile each planned row with
+actual resources (plan (internal build note omitted)).
+
+## T75 actual resources, 11 December 2026
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-70590caf86b2422da1d93557efe6fe5e | file | 2026-12-11T19:12:21+00:00 | T75 | 2026-12-11T23:12:21.892064+00:00 | deleted |
+| file-e3b10075d145416fa52f179afda80f6d | file | 2026-12-11T19:12:29+00:00 | T75 | 2026-12-11T23:12:29.845160+00:00 | deleted |
+| ftjob-01027c3d0dd14a3eadbc219497c7cf3a | job | 2026-12-11T19:12:38+00:00 | T75 | 2026-12-11T22:12:37+00:00 | failed at 2026-12-11T19:43:09Z; history retained, no model |
+
+
+## T75 corrective retry planned resources, Q34
+
+Logged before creation. Owner T75, isolated run `t75-retry1`. First-run inputs are deleted and its terminal history remains.
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab04-rft-t75-retry1 (suffix) | Developer RFT job | pending | T75 | creation + 3 hours, cancel requested +170 minutes | authorized once, pending |
+| t75-retry1 train and validation uploads | exact run input files | pending | T75 | terminal archive, upload + 4 hours latest | pending |
+| fsi-lab04-tuned-t75-retry1a-<sku> | tuned deployment | pending | T75 | creation + 1 hour or immediately after scoring | conditional on final model |
+| file-6ee10966e50441148b178af6f9f219e5 | file | 2026-12-11T20:08:32+00:00 | T75 | 2026-12-12T00:08:32.180385+00:00 | deleted |
+| file-8e2f24db806e42f1b96f21d717983f66 | file | 2026-12-11T20:08:39+00:00 | T75 | 2026-12-12T00:08:39.154554+00:00 | deleted |
+| ftjob-e2c79e98a86149efbf52a1795260b782 | job | 2026-12-11T20:08:48+00:00 | T75 | 2026-12-11T23:08:47+00:00 | succeeded at 2026-12-11T21:54:37Z; terminal history retained |
+
+The rows above record local receipt times; the service creation timestamp for
+the retry job is **20:08:47 UTC**. The planned suffix and inputs are fulfilled
+by those exact IDs. Cancel at **22:58:47 UTC**, then confirm terminal state by
+the absolute bound. Archive before removing these two inputs. No tuned
+deployment exists at admission ([submission](lab04/t75-retry1/training-submit.json),
+[guards](lab04/t75-retry1/guard-monitor-registration.json)).
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab04-tuned-t75-retry1a-globalstandard | deployment | 2026-12-12T00:03:40+00:00 | T75 | 2026-12-12T01:03:40.326331+00:00 | deleted |
+
+
+### T75 terminal reconciliation, 12 December 2026 UTC
+
+The corrected job succeeded at 21:54:37 UTC on 11 December, before the
+three-hour training bound. Its tuned deployment
+`fsi-lab04-tuned-t75-retry1a-globalstandard` was created at 00:03:40 UTC and
+confirmed absent by GET plus complete inventory at 00:09:31 UTC on 12 December.
+It carried `workshop=fsi-ft` and owner T75. No T75 paid hosting remains
+([serving receipt](lab04/t75-retry1/serving-outcome.json)).
+
+Both input uploads were archived, then deleted and confirmed absent at
+00:10:49 and 00:10:52 UTC. Their original delete-by times were missed by
+136.819615 and 132.845446 seconds respectively after the interrupted J614
+finalizer left a stale lock. Those deadlines are preserved, not rewritten.
+The stopped workers were checked before the exact stale lock was archived.
+J648 completed serving and deletion, then correctly refused to start archival
+past its stage deadline. J658 performed only verified archival/deletion and
+offline reporting; no training, deployment or inference was replayed
+([lock reconciliation](lab04/t75-retry1/finalizer-lock-reconciliation.json),
+[preserved J648 journal](lab04/t75-retry1/completion-attempt-J648.json),
+[recovery audit](lab04/t75-retry1/recovery-audit.json)).
+
+The service-created result file `file-aeafddd8a1534c4496b6d337eea9781c`
+was also archived and deleted, with absence confirmed at 00:10:54 UTC.
+Terminal job history, the final model and three checkpoint assets remain:
+no verified safe model/checkpoint deletion API is established by this run.
+They are retained model assets, with no owned deployment left running
+([archive and retention](lab04/t75-retry1/artifact-archive.json),
+[exact file cleanup](lab04/t75-retry1/artifact-cleanup.json)).
+
+
+## T78 round-2 SFT pilots
+
+These are the six initial build-A pilot jobs and their four shared uploads.
+T78 owns them. A job's delete-by is its fixed cancellation deadline, measured
+from service creation: 24 hours for queueing plus the rounded-up conservative
+training-token estimate at 1 million tokens/hour, capped at 48 hours. The
+independent guard enforces that deadline. A deadline cancellation is an
+operational interruption and blocks selection until disposition; it is not a
+failed model candidate ([policy](../labs/round2/training_deadline.py),
+[guard](../labs/round2/guard.py)).
+
+Each immutable `round2/training/<candidate>/lifecycle.json` preserves the
+prior admission hashes and old eight-hour deadline. Shared input files are
+retained until one hour after the latest dependent job deadline. T78 must
+archive and verify required evidence, then delete its exact uploaded files
+before those deadlines. The training guard does not itself delete files.
+Terminal training jobs retain their history rather than being treated as
+live paid serving. Temporary pilot deployments have separate two-hour
+lifetimes and exact-owned cleanup receipts.
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-1a74e91345ad4a3bad82e13e9d2c492c | file | 2026-12-12T00:19:51+00:00 | T78 | 2026-12-13T15:23:20+00:00 | active |
+| file-8d316c1e0c8242d29ef0106dea252466 | file | 2026-12-12T00:19:57+00:00 | T78 | 2026-12-13T15:23:20+00:00 | active |
+| ftjob-997672a2b1e443c58da05de6f7f658a0 | job | 2026-12-12T00:20:06+00:00 | T78 | 2026-12-13T05:20:04+00:00 | terminal |
+| ftjob-5a6bc7bf8c7241229f5ccb4a73fb7a59 | job | 2026-12-12T00:22:53+00:00 | T78 | 2026-12-13T09:22:52+00:00 | terminal |
+| ftjob-f3fc7ad4360b4e7b8a25c8ca9ba41fc9 | job | 2026-12-12T00:23:22+00:00 | T78 | 2026-12-13T14:23:20+00:00 | terminal |
+| file-153cb32e2c5a45e1b9eb7dfe86c6b34b | file | 2026-12-12T00:25:13+00:00 | T78 | 2026-12-13T23:29:50+00:00 | active |
+| file-faaa2299e7b243e3b7c7ae19b68576f4 | file | 2026-12-12T00:25:20+00:00 | T78 | 2026-12-13T23:29:50+00:00 | active |
+| ftjob-73f8b2f55e0f4097a34ff620e52a8537 | job | 2026-12-12T00:25:30+00:00 | T78 | 2026-12-13T08:25:28+00:00 | terminal |
+| ftjob-a0a5ea2c53df484788f06950d6d5a005 | job | 2026-12-12T00:27:58+00:00 | T78 | 2026-12-13T15:27:56+00:00 | terminal |
+| ftjob-1d4a320648e4448cb208370d0aa8312f | job | 2026-12-12T00:29:52+00:00 | T78 | 2026-12-13T22:29:50+00:00 | terminal |
+| fsi-r2-a-extract-e2-78a1 | deployment | 2026-12-12T01:18:51+00:00 | T78 | 2026-12-12T03:18:51.475094+00:00 | deleted |
+
+Worker recovery at 02:00 UTC on 12 December: J690, J691, J702 and J703 were
+lost at 01:27:10 UTC. Replacement J704 guards the same admitted training
+jobs; J706 checks temporary deployment cleanup; J707 collects existing
+training results; J708 resumes A2 validation. No deployment or training
+incarnation was recreated by these restarts. The A2 delete-by time above
+remains binding. The five-minute `t78-round2-safety` monitor is the separate
+fallback. Worker status is time-dependent; inspect current BuildCoordinator job
+records and the [safety receipt](round2/scheduled-safety.json) before reuse.
+
+At 02:10 UTC the owner had replaced J704/J706/J707 with watcher-launched
+J716/J717/J714 respectively. The new jobs have no supervised owner run.
+Their [launch receipts](round2/worker-launch/) preserve exact operations and
+explicitly leave survival after owner exit unverified. A2 J708 remains the
+one supervised validation worker; finish it before queue handoff.
+
+Collector J714 ended with a connection error at 02:10:48 UTC. After bounded
+GET-only retry tests passed, a distinct watcher operation launched J722 at
+02:17:42 UTC. This read-only restart created no cloud resource and renewed
+no deadline ([operation receipt](round2/worker-launch/t78-collector-20261212b.json)).
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-r2-a-extract-e1-78a1 | deployment | 2026-12-12T03:21:26+00:00 | T78 | 2026-12-12T05:21:25.974193+00:00 | deleted |
+| fsi-r2-b-code-e1-78a1 | deployment | 2026-12-12T04:41:30+00:00 | T78 | 2026-12-12T06:41:30.092827+00:00 | deleted |
+| file-8ba8336d0b6444c69255ca4fcbcc2dcb | file | 2026-12-12T05:44:41+00:00 | T79 | 2026-12-12T10:44:37+00:00 | deleted |
+| file-7860fb02251d40fe8584afd4685bd04f | file | 2026-12-12T05:44:47+00:00 | T79 | 2026-12-12T10:44:37+00:00 | deleted |
+| ftjob-9f127eae92f74d36a4425bb1be597ceb | job | 2026-12-12T05:44:55+00:00 | T79 | 2026-12-12T10:44:37+00:00 | cancelled |
+| fsi-r2-b-code-e2-78a1 | deployment | 2026-12-12T05:53:04+00:00 | T78 | 2026-12-12T07:53:04.850340+00:00 | deleted |
+| fsi-lab01-r3base-82a | managed_compute_deployment | 2026-12-12T06:55:13+00:00 | T82 | 2026-12-12T08:54:54.318794+00:00 | deleted |
+| fsi-r2-b-code-e3-78a1 | deployment | 2026-12-12T07:01:38+00:00 | T78 | 2026-12-12T09:01:38.297042+00:00 | deleted |
+| file-dfdcd8153eeb485c8db5666704054b76 | file | 2026-12-12T20:56:27+00:00 | T79 | 2026-12-13T02:55:50+00:00 | deleted |
+| file-e7ce6e70a3f1468c82a519d5ccaaf0e2 | file | 2026-12-12T20:56:34+00:00 | T79 | 2026-12-13T02:55:50+00:00 | deleted |
+| ftjob-2f47b3214d1e41bca8c442e539b08f67 | job | 2026-12-12T20:56:45+00:00 | T79 | 2026-12-13T02:55:50+00:00 | cancelled |
+
+
+## T35 round-1 retention correction, 12 December 2026
+
+All four original Lab 1 and Lab 2 deployments were present in exact-name GETs
+at 22:13 to 22:14 UTC. All 44 identity checks passed, including account,
+creation, model, SKU and workshop tag. The 20 original deployment, readiness,
+handoff and training receipt hashes remained unchanged
+([observation](lab01/t35/inventory-20261212.json)).
+
+Their original 12 December 13:11 to 13:25 UTC deadlines were missed. They
+remain recorded in the observation and [original retention receipt](lab01/terminal-retention.json).
+T72, T73, T8 and T9 are approved, but the current T78 plan (internal build note omitted)
+still explicitly claims all four round-1 comparators until a lead-approved
+swap. No release was recorded. The forward correction recorded now names T78
+as consumer and T35 as cleanup owner. Each current deadline above is exactly
+24 hours after its original deadline. This does not backdate approval or
+conceal the overdue interval. Lead question Q48 was unanswered when recorded.
+
+T35 rechecks at **13 December 12:30 UTC**, before the earliest 13:11:43 UTC
+deadline, or sooner upon release. Delete only after a fresh account, creation,
+model and tag match; save the deletion response and confirmed absence. Never
+recreate an absent resource. No cloud resource was changed by this correction.
+The [hosting estimate](SPEND.md#t35-round-1-retention-correction-12-december-2026)
+covers this bounded interval. No further renewal is implied.
+
+Training inputs and results remain under the existing **13 December
+13:27:07 UTC** audit window. Before removing them, verify terminal jobs,
+saved telemetry and independently reviewed local artifact hashes. Preserve
+all local evidence and original receipts
+([audit retention](lab01/terminal-retention.json)).
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-7d0c5df4987d4d5f9fc2409a382688ed | file | 2026-12-12T23:11:38+00:00 | T79 | 2026-12-13T05:11:07+00:00 | deleted |
+| file-7ba82e6963614f0687b802b7076bb025 | file | 2026-12-12T23:11:45+00:00 | T79 | 2026-12-13T05:11:07+00:00 | deleted |
+| ftjob-c78e2a27dc984cc8be20a302752ae446 | job | 2026-12-12T23:11:54+00:00 | T79 | 2026-12-13T05:11:07+00:00 | cancelled |
+| fsi-lab04-maithink-79c | deployment | 2026-12-12T23:31:11+00:00 | T79 | 2026-12-13T05:30:42+00:00 | deleted |
+| file-531c3bbbf12c4ffa9cfb2ea13139d992 | file | 2026-12-13T02:03:23+00:00 | T79 | 2026-12-13T08:02:53+00:00 | deleted |
+| file-c7815dc9f0094d048b4a11caf8eefe20 | file | 2026-12-13T02:03:30+00:00 | T79 | 2026-12-13T08:02:53+00:00 | deleted |
+| fsi-lab04-maithink-79d | deployment | 2026-12-13T02:03:37+00:00 | T79 | 2026-12-13T08:02:49+00:00 | deleted |
+| ftjob-64fcfa94040f4820a414a0506ac2a3c5 | job | 2026-12-13T02:03:39+00:00 | T79 | 2026-12-13T08:02:53+00:00 | cancelled |
+| fsi-r2-a-extract-e3-78a1 | deployment | 2026-12-13T04:09:23+00:00 | T78 | 2026-12-13T06:09:23.867792+00:00 | deleted |
+| fsi-lab00-r2-base-o20a | managed_compute_deployment | 2026-12-13T04:13:10+00:00 | T78 | 2026-12-13T06:13:10.430705+00:00 | deleted |
+| fsi-r2-b-code-o20a | deployment | 2026-12-13T04:13:28.6946698Z | T78 | 2026-12-13T06:13:19.830307+00:00 | deleted |
+| file-7d5f2a66b6bd4fad9b5dd646e44a9f8a | file | 2026-12-13T04:50:51+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
+| file-d6b0e7b2aa3448debde351e70ef00635 | file | 2026-12-13T04:50:59+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
+| ftjob-1418667cd2984c53b972db75bb7d26c3 | job | 2026-12-13T04:51:08+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
+| fsi-r2-a-extract-o20a | deployment | 2026-12-13T05:08:58+00:00 | T78 | 2026-12-13T07:08:58.086636+00:00 | deleted |
+| fsi-lab01-r3base-82b | managed_compute_deployment | 2026-12-13T08:55:00+00:00 | T82 | 2026-12-13T10:54:43.878782+00:00 | active |

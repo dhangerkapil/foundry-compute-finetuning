@@ -1,0 +1,94 @@
+"""Apply final T21 documentation evidence without replacing concurrent edits."""
+from pathlib import Path
+import os
+root=Path.cwd()
+def atomic(path,text):
+    temporary=path.with_suffix(path.suffix+'.t21.tmp')
+    temporary.write_text(text,encoding='utf-8',newline='')
+    os.replace(temporary,path)
+
+path=root/'an internal build note (not published)'
+text=path.read_text(encoding='utf-8')
+old="""T21 manages the tuned deployment's expiry at 2026-12-12 03:20:19 UTC. It is
+retained for T7 / Lab 5 and deleted at expiry unless a named consumer claims it.
+T21 also tracks the cloud evaluation resources' retention. No automatic extension
+is assumed ([resource ledger](../evidence/RESOURCES.md)). J168 confirmed the SFT"""
+new="""T21 completed the tuned deployment and cloud evaluation cleanup on 12 December
+2026, after T7 / Lab 5 released its claim and T72 and T73 were approved.
+The original 03:20:19 UTC deadline was missed; no retrospective extension is
+claimed ([resource ledger](../evidence/RESOURCES.md)). J168 confirmed the SFT"""
+assert text.count(old)==1
+text=text.replace(old,new)
+anchor='\n## Review follow-up, 11 December 2026'
+assert text.count(anchor)==1
+addition="""
+### Final evidence, 12 December 2026
+
+| Acceptance check | Observed outcome |
+|---|---|
+| Exact tuned deployment cleanup | Identity checks passed; absence confirmed at 22:21:43 UTC in the [cleanup receipt](../evidence/lab00/retention-cleanup.json). |
+| Exact evaluation cleanup | Both saved runs confirmed absent at 22:47:17 UTC; definition and parent run-list returned 404 by 22:47:18 UTC in the same receipt. |
+| Remote metrics cleanup | Saved 4,665-byte CSV matched its recorded SHA-256 before deletion; remote file confirmed absent at 22:25:40 UTC. |
+| Retained experiment and shared resources | GET-only J849 confirmed the successful job and exact artifact, unchanged shared frontier identity, and all 127 original local paths present. The evidence README is the only intentional hash change ([postcheck](../evidence/lab00/retention-postcheck.json)). |
+| Hosting settlement | 43.0251267292 hours at USD 0.30 gives USD 12.90753802. Deadline missed by 19.0233 hours. Both allowance differences are recorded in [spend](../evidence/SPEND.md); final invoice remains unverified. |
+| Facilitator routes and audit | Four linked facilitator/evidence documents now use saved results and screenshots. Source snapshots, privacy checks, hashes and local links are covered by the [offline validation](../evidence/lab00/retention-validation.json). |
+
+J844 confirmed evaluation absence, then its post-cleanup assertion failed.
+That exception handler saved only the error type, so the exact failed predicate
+cannot be recovered. J849 independently reran each preservation check and passed
+all of them. The receipt keeps the failure and the later successful observations
+separately. No further DELETE was issued after the five absence confirmations.
+J844's archived source is a reviewed prelaunch snapshot; it did not reach its
+runtime-hash statement. J849 records its own runtime source hash.
+
+HTTP 200 with `deleted: false` was treated as unconfirmed; later exact GET404
+and list404 observations established absence for these objects. This is recorded
+behavior for this cleanup, not a general service guarantee
+([observed checks](../evidence/CHECKS.md#t21-evaluation-cleanup-observations-12-december-2026-utc)).
+"""
+text=text.replace(anchor,'\n'+addition+anchor)
+text += '\n- [T21 cleanup receipt](../evidence/lab00/retention-cleanup.json), [read-only postcheck](../evidence/lab00/retention-postcheck.json), and [offline validation](../evidence/lab00/retention-validation.json)\n'
+atomic(path,text)
+
+path=root/'evidence/CHECKS.md'
+text=path.read_text(encoding='utf-8')
+assert '## T21 evaluation cleanup observations' not in text
+text += """
+
+## T21 evaluation cleanup observations, 12 December 2026 UTC
+
+The exact Lab 0 evaluation-run DELETE requests returned HTTP 200 with
+`deleted: false`; subsequent GETs initially still returned the objects.
+That response was recorded as unconfirmed. The response schema contains a
+separate `deleted` boolean, so HTTP success alone does not state that the
+object is deleted ([OpenAI run-delete response type](https://github.com/openai/openai-python/blob/main/src/openai/types/evals/run_delete_response.py),
+[delete operation](https://github.com/openai/openai-python/blob/main/src/openai/resources/evals/runs/runs.py#L282)).
+
+Reconciliation checked only the saved IDs, rejected unexpected children, and
+retained every attempt. Bounded polling observed both exact run GETs, their
+definition GET and the parent run-list route returning 404 by 22:47:18 UTC.
+Those observations establish absence for this cleanup. They do not establish
+general timing or archival semantics for the service
+([cleanup receipt](lab00/retention-cleanup.json),
+[executed sources](lab00/retention-sources/README.md)). No legacy evaluation
+route was used.
+
+J844 then failed a post-cleanup assertion without identifying its predicate.
+The separate GET-only J849 check confirmed the deployment and remote metrics
+file absent, the training job succeeded with the exact model artifact, and the
+shared frontier identity unchanged. All 127 original local paths remained;
+only the explicitly updated evidence README changed its hash. The earlier
+failure remains recorded; its cause is unlocalized
+([postcheck](lab00/retention-postcheck.json)). No new training, inference or
+deployment was needed.
+
+Sources:
+
+- [Cleanup receipt](lab00/retention-cleanup.json)
+- [GET-only postcheck](lab00/retention-postcheck.json)
+- [Operation source archive](lab00/retention-sources/README.md)
+- [OpenAI run-delete response type](https://github.com/openai/openai-python/blob/main/src/openai/types/evals/run_delete_response.py)
+- [OpenAI run-delete operation](https://github.com/openai/openai-python/blob/main/src/openai/resources/evals/runs/runs.py#L282)
+"""
+atomic(path,text)
+print('T21 final evidence added to implementation plan and CHECKS')

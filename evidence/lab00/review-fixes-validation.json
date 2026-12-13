@@ -1,0 +1,136 @@
+{
+  "observed_at": "2026-12-11T06:19:26.195900+00:00",
+  "task": "T3",
+  "findings": [
+    "F109",
+    "F110",
+    "F111"
+  ],
+  "scope": "Review corrections only. No repeated cloud training, deployment or inference.",
+  "tests": {
+    "J182": {
+      "scope": "Runner count independently checked for F110",
+      "passed": 39,
+      "rc": 0
+    },
+    "J191": {
+      "scope": "Lifecycle stale-poll test: ten repetitions of both schedules, then full managed-base file",
+      "race_case_executions": 20,
+      "file_tests_passed": 13,
+      "rc": 0
+    },
+    "J192": {
+      "scope": "Chat clients, evaluation, Lab0 and Lab4 runner tests; importlib collection",
+      "passed": 189,
+      "rc": 0
+    },
+    "J193": {
+      "scope": "Full Lab0 tests under concurrent validation load",
+      "passed": 106,
+      "rc": 0
+    },
+    "note": "Scopes overlap; counts must not be summed as unique tests."
+  },
+  "earlier_attempts": {
+    "J188": "Original timing-sensitive test reproduced a Resource registry changed while cleaning up error; stopped before edits.",
+    "J189": "No tests executed: collection failed because both lab runner files share a module name. J192 resolved with --import-mode=importlib."
+  },
+  "notebook": {
+    "execution_job": "J190",
+    "code_cells": 13,
+    "errors": 0,
+    "source_cells_matched": 27,
+    "code_cells_unchanged": true,
+    "changed_markdown_cells": 5,
+    "cloud_calls": 0,
+    "receipt": "notebook-validation.json"
+  },
+  "visual": {
+    "capture_job": "J195",
+    "inspected_captures": 2,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "receipt": "visual-validation.json"
+  },
+  "audit": {
+    "job": "J196",
+    "status": "passed",
+    "artifact_validation": {
+      "artifact_hashes": 12,
+      "source_hashes": 15,
+      "visual_hashes": 15,
+      "notebook_source_hash": "179bd09e350c92ec896b7dab82349c595483ea31bb6368958f697308e1765e90",
+      "local_links": 495,
+      "broken_links": 0,
+      "cloud_counts": "249/300 and214/300; zero errors/skips",
+      "status": "passed"
+    },
+    "privacy_scoped_files": 122,
+    "sensitive_findings": 0,
+    "json_errors": 0,
+    "style_findings": 0,
+    "additional_local_links_and_anchors_checked": 293,
+    "participant_template_counts": {
+      "Do this": 9,
+      "You should see": 9,
+      "What just happened": 9,
+      "If it goes wrong": 9
+    },
+    "original_base_and_tuned_bytes_unchanged": true,
+    "cloud_operations": 0
+  },
+  "output_failures": {
+    "receipt": "output-failures.json",
+    "full_test_items": 300,
+    "base_correct": 249,
+    "tuned_correct": 214,
+    "valid_tuned_subset": {
+      "items": 256,
+      "base_correct": 210,
+      "tuned_correct": 214
+    },
+    "invalid_tuned_subset": {
+      "items": 44,
+      "base_correct": 39,
+      "tuned_correct": 0
+    },
+    "categories": {
+      "empty": 36,
+      "explanatory_text": 7,
+      "unsupported_label": 1
+    },
+    "cause": "UNVERIFIED; original finish reasons and reasoning content were not retained.",
+    "subset_limitation": "Selected using tuned outputs; not evidence of improved classification."
+  },
+  "original_base_and_tuned_bytes_unchanged": true,
+  "new_diagnostic_behavior": "Offline SDK fixtures verify allowlisted fields, legacy cache loading and unchanged frozen scores. Real service exposure of optional reasoning fields was not tested in this review run.",
+  "source_file_sha256": {
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/tests/test_config_clients.py": "b9e956ce40731a5ec9eefdbfb8dd2fc67ef93253e3238d9e3a44c288c5ee56a3",
+    "labs/lab00/tests/test_managed_base.py": "aef8044f277811e9b0a171378c7eef8802edd6a675b15a24bb95abceff9500a4",
+    "labs/lab00/analyze_output_failures.py": "c407cc7d9fc2fe9ec745003db874acefe0792ac04a0066240a2bc261fdadf3ce",
+    "labs/lab00/lab00_evaluate_first.ipynb": "179bd09e350c92ec896b7dab82349c595483ea31bb6368958f697308e1765e90",
+    "docs/HARNESS_API.md": "fff972d854733ec2f2ac44944ec2fa0589137e29e114105ea5c10849f1ca0e6e",
+    "an internal build note (not published)": "ebb27ce0232aa88991be22252c763ff5742c70d97ef2f7b82f6f1af5b8421472",
+    "docs/labs/lab00.md": "aed5b626f075490f7707ca8e717a47af2d8cad01856936006621cf4c512a1ca7",
+    "docs/facilitator/lab00-notes.md": "6ae21f826adfd44531d2dac2a7fa9ff2f9f8b61adcc4d5e83f9762bdd68d3717",
+    "docs/images/lab00/README.md": "b60d75316859e29afe94a34ec8d300523775156a32afb6e7d5fd2667d3ec84ab",
+    "evidence/CHECKS.md": "3827f2636052e84ad95c44bc86bcad14cde3d3ae37c0b48e8e504b4ff94d2722",
+    "evidence/lab00/README.md": "b4230615302704853d2c9d2cfc8293ff45152d39edfb8bfbd9c32729ce9fef9b",
+    "evidence/lab00/output-failures.json": "a72b1ebb9be4b9614de12853060108781d34b8e5965ef128ba3f352c4cf22ce6",
+    "evidence/lab00/notebook-validation.json": "9f7b1e218363edaba0629f15380bd083fde2dcfaf4a0cbb195f5a5e84b143606",
+    "evidence/lab00/visual-validation.json": "5b1301a392550af8a8a4e9a686f67edf3a47fadc6d4ba246b24a71662a0e580c"
+  },
+  "limitations": [
+    "This is an owner verification receipt, not reviewer approval.",
+    "The historical missing diagnostics cannot be reconstructed from saved scores."
+  ],
+  "final_incremental_check": {
+    "job": "J197",
+    "status": "passed",
+    "scope": "Current artifact/link check after final doc additions; all 15 current review source hashes verified; scoped git diff --check passed."
+  },
+  "implementation_commit": "5c02eac"
+}

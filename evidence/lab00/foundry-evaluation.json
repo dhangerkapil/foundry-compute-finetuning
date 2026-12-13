@@ -1,0 +1,4378 @@
+{
+  "started": "2026-12-11T03:28:39+00:00",
+  "source": "https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-datasets",
+  "criterion_source": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders",
+  "scope": "Exact match on saved normalized predictions; no new model inference; paired CI remains local.",
+  "comparison_caveat": "Managed Compute vs serverless; underlying base-weight identity UNVERIFIED; runtime/quantization differ.",
+  "test_set_sha256": "d96cf5920ec4d873d8f1652f41738756dfd996a49c5b5da7c151c6bfa6fa9049",
+  "prompt_sha256": "00aeb7e514deaf9aea4d6200a79fbc72f05a4af8709a3cc836607b85b89b13b6",
+  "runs": {
+    "base": {
+      "object": "eval.run",
+      "created_at": 1796959777,
+      "modified_at": 1796960108,
+      "duration": "PT5M29.2324681S",
+      "created_by": "System Administrator",
+      "id": "evalrun_d0edf672fac242d398b9daac580caa98",
+      "eval_id": "eval_e332502779364e87bcf33df744fc0721",
+      "status": "completed",
+      "data_source": {
+        "type": "jsonl",
+        "source": {
+          "type": "file_content",
+          "content": [
+            {
+              "item": {
+                "item_id": "lab00-test-001",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-002",
+                "response": "contactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-003",
+                "response": "transfer_fee_charged",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-004",
+                "response": "card_arrival",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-005",
+                "response": "card_payment_wrong_exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-006",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-007",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-008",
+                "response": "transfer_not_received_by_recipient",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-009",
+                "response": "cancel_transfer",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-010",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-011",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-012",
+                "response": "pending_cash_withdrawal",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-013",
+                "response": "top_up_reverted",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-014",
+                "response": "request_refund",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-015",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-016",
+                "response": "top_up_reverted",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-017",
+                "response": "request_refund",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-018",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-019",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-020",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-021",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-022",
+                "response": "getting_virtual_card",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-023",
+                "response": "transfer_not_received_by_recipient",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-024",
+                "response": "top_up_limits",
+                "ground_truth": "top_up_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-025",
+                "response": "transfer_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-026",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-027",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-028",
+                "response": "Refund_not_showing_up",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-029",
+                "response": "reverted_card_payment?",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-030",
+                "response": "card_arrival",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-031",
+                "response": "declined_card_payment",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-032",
+                "response": "receiving_money",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-033",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-034",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-035",
+                "response": "transfer_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-036",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-037",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-038",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-039",
+                "response": "verify_my_identity",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-040",
+                "response": "compromised_card",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-041",
+                "response": "top_up_reverted",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-042",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-043",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-044",
+                "response": "exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-045",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-046",
+                "response": "cash_withdrawal_not_recognised",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-047",
+                "response": "declined_transfer",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-048",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-049",
+                "response": "transfer_timing",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-050",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-051",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-052",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-053",
+                "response": "pending_card_payment",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-054",
+                "response": "card_payment_wrong_exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-055",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-056",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-057",
+                "response": "verify_my_identity",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-058",
+                "response": "wrong_amount_of_cash_received",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-059",
+                "response": "direct_debit_payment_not_recognised",
+                "ground_truth": "direct_debit_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-060",
+                "response": "contactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-061",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-062",
+                "response": "cancel_transfer",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-063",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-064",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-065",
+                "response": "country_support",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-066",
+                "response": "change_pin",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-067",
+                "response": "pending_transfer",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-068",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-069",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-070",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-071",
+                "response": "card_acceptance",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-072",
+                "response": "passcode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-073",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-074",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-075",
+                "response": "pending_transfer",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-076",
+                "response": "pending_cash_withdrawal",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-077",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-078",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-079",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-080",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-081",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-082",
+                "response": "exchange_via_app",
+                "ground_truth": "exchange_via_app"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-083",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-084",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-085",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-086",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-087",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-088",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-089",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-090",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-091",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-092",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-093",
+                "response": "transfer_into_account",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-094",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-095",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-096",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_timing"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-097",
+                "response": "card_about_to_expire",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-098",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "direct_debit_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-099",
+                "response": "country_support",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-100",
+                "response": "country_support",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-101",
+                "response": "country_support",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-102",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-103",
+                "response": "top_up_by_bank_transfer_charge",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-104",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-105",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-106",
+                "response": "get_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-107",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-108",
+                "response": "fiat_currency_support",
+                "ground_truth": "exchange_via_app"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-109",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-110",
+                "response": "unable_to_verify_identity",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-111",
+                "response": "topping_up_by_card",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-112",
+                "response": "pending_card_payment",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-113",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-114",
+                "response": "transfer_not_received_by_recipient",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-115",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-116",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-117",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-118",
+                "response": "passcode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-119",
+                "response": "request_refund",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-120",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-121",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-122",
+                "response": "extra_charge_on_statement",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-123",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-124",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-125",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-126",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-127",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-128",
+                "response": "unable_to_verify_identity",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-129",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-130",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-131",
+                "response": "cash_withdrawal_not_recognised",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-132",
+                "response": "pending_cash_withdrawal",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-133",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_timing"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-134",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-135",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-136",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-137",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-138",
+                "response": "top_up_by_bank_transfer_charge",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-139",
+                "response": "pending_card_payment",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-140",
+                "response": "wrong_exchange_rate_for_cash_withdrawal",
+                "ground_truth": "wrong_exchange_rate_for_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-141",
+                "response": "failed_transfer",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-142",
+                "response": "top_up_limits",
+                "ground_truth": "top_up_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-143",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-144",
+                "response": "verify_my_identity",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-145",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-146",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-147",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-148",
+                "response": "request_refund",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-149",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-150",
+                "response": "verify_my_identity",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-151",
+                "response": "transfer_into_account",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-152",
+                "response": "cancel_transfer",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-153",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-154",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_timing"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-155",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-156",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-157",
+                "response": "getting_spare_card",
+                "ground_truth": "getting_spare_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-158",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-159",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-160",
+                "response": "wrong_amount_of_cash_received",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-161",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-162",
+                "response": "beneficiary_not_allowed",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-163",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-164",
+                "response": "verify_source_of_funds",
+                "ground_truth": "verify_source_of_funds"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-165",
+                "response": "country_support",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-166",
+                "response": "extra_charge_on_statement",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-167",
+                "response": "card_about_to_expire",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-168",
+                "response": "receiving_money",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-169",
+                "response": "Refund_not_showing_up",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-170",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-171",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-172",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-173",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-174",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-175",
+                "response": "receiving_money",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-176",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-177",
+                "response": "compromised_card",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-178",
+                "response": "cancel_transfer",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-179",
+                "response": "contactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-180",
+                "response": "transfer_into_account",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-181",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-182",
+                "response": "getting_spare_card",
+                "ground_truth": "getting_spare_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-183",
+                "response": "wrong_exchange_rate_for_cash_withdrawal",
+                "ground_truth": "wrong_exchange_rate_for_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-184",
+                "response": "balance_not_updated_after_cheque_or_cash_deposit",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-185",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-186",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-187",
+                "response": "card_about_to_expire",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-188",
+                "response": "get_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-189",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-190",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-191",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-192",
+                "response": "pending_transfer",
+                "ground_truth": "pending_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-193",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "direct_debit_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-194",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-195",
+                "response": "card_payment_wrong_exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-196",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-197",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-198",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-199",
+                "response": "change_pin",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-200",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-201",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-202",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-203",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-204",
+                "response": "disposable_card_limits",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-205",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-206",
+                "response": "exchange_rate",
+                "ground_truth": "wrong_exchange_rate_for_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-207",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-208",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-209",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-210",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-211",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-212",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-213",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-214",
+                "response": "balance_not_updated_after_bank_transfer",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-215",
+                "response": "disposable_card_limits",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-216",
+                "response": "change_pin",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-217",
+                "response": "wrong_amount_of_cash_received",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-218",
+                "response": "failed_transfer",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-219",
+                "response": "receiving_money",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-220",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-221",
+                "response": "fiat_currency_support",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-222",
+                "response": "balance_not_updated_after_cheque_or_cash_deposit",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-223",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-224",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-225",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-226",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-227",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-228",
+                "response": "declined_transfer",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-229",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-230",
+                "response": "card_arrival",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-231",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-232",
+                "response": "topping_up_by_card",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-233",
+                "response": "compromised_card",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-234",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-235",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-236",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-237",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-238",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-239",
+                "response": "passcode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-240",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-241",
+                "response": "passcode_forgotten",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-242",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-243",
+                "response": "card_about_to_expire",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-244",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-245",
+                "response": "Refund_not_showing_up",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-246",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-247",
+                "response": "top_up_reverted",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-248",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-249",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-250",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-251",
+                "response": "wrong_amount_of_cash_received",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-252",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-253",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-254",
+                "response": "passcode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-255",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-256",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-257",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-258",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-259",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-260",
+                "response": "transfer_timing",
+                "ground_truth": "pending_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-261",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-262",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-263",
+                "response": "getting_spare_card",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-264",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-265",
+                "response": "top_up_limits",
+                "ground_truth": "top_up_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-266",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-267",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-268",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-269",
+                "response": "cash_withdrawal_not_recognised",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-270",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-271",
+                "response": "fiat_currency_support",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-272",
+                "response": "disposable_card_limits",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-273",
+                "response": "exchange_via_app",
+                "ground_truth": "exchange_via_app"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-274",
+                "response": "getting_spare_card",
+                "ground_truth": "getting_spare_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-275",
+                "response": "order_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-276",
+                "response": "transfer_timing",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-277",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-278",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-279",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-280",
+                "response": "failed_transfer",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-281",
+                "response": "balance_not_updated_after_cheque_or_cash_deposit",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-282",
+                "response": "topping_up_by_card",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-283",
+                "response": "unable_to_verify_identity",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-284",
+                "response": "verify_source_of_funds",
+                "ground_truth": "verify_source_of_funds"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-285",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-286",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-287",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-288",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-289",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-290",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-291",
+                "response": "card_not_working",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-292",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-293",
+                "response": "transfer_timing",
+                "ground_truth": "pending_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-294",
+                "response": "change_pin",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-295",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-296",
+                "response": "compromised_card",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-297",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-298",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-299",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-300",
+                "response": "verify_source_of_funds",
+                "ground_truth": "verify_source_of_funds"
+              }
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "lab": "lab00",
+        "route": "base",
+        "source_file": "base.json",
+        "trigger_type": "oneoff"
+      },
+      "properties": {
+        "eval_id": "eval_e332502779364e87bcf33df744fc0721",
+        "runType": "eval_run",
+        "_azureml.evaluation_run": "evaluation.service",
+        "_azureml.evaluate_artifacts": "[{\"path\": \"instance_results.jsonl\", \"type\": \"table\"}]",
+        "DataSourceType": "Jsonl",
+        "AOAISubRunIds": "[{\"eval_group_id\": \"eval_6b1b6e28bed4819183a5ceb70dc9a917\", \"eval_run_id\": \"evalrun_6b1b6e2b9d348191b61258901a9b1878\"}]",
+        "job_logs": "azureai://accounts/[REDACTED]/projects/[REDACTED]/evaluationresults/eval-result-evalrun_d0edf672fac242d398b9daac580caa98-IYNM/versions/1"
+      },
+      "name": "fsi-lab00-base-b77a",
+      "report_url": "https://ai.azure.com/nextgen/r/[REDACTED_PROJECT_SCOPE]/build/evaluations/eval_e332502779364e87bcf33df744fc0721/run/evalrun_d0edf672fac242d398b9daac580caa98",
+      "result_counts": {
+        "total": 300,
+        "passed": 249,
+        "failed": 51,
+        "errored": 0,
+        "skipped": 0
+      },
+      "per_model_usage": [],
+      "per_testing_criteria_results": [
+        {
+          "testing_criteria": "exact_match",
+          "passed": 249,
+          "failed": 51,
+          "errored": 0,
+          "skipped": 0
+        }
+      ],
+      "error": null
+    },
+    "tuned": {
+      "object": "eval.run",
+      "created_at": 1796959782,
+      "modified_at": 1796960115,
+      "duration": "PT5M32.1820156S",
+      "created_by": "System Administrator",
+      "id": "evalrun_3eda2bde5bc74dabad6dc5b249af372e",
+      "eval_id": "eval_e332502779364e87bcf33df744fc0721",
+      "status": "completed",
+      "data_source": {
+        "type": "jsonl",
+        "source": {
+          "type": "file_content",
+          "content": [
+            {
+              "item": {
+                "item_id": "lab00-test-001",
+                "response": "",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-002",
+                "response": "contactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-003",
+                "response": "top_up_by_bank_transfer_charge",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-004",
+                "response": "",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-005",
+                "response": "card_payment_wrong_exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-006",
+                "response": "",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-007",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-008",
+                "response": "transfer_not_received_by_recipient",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-009",
+                "response": "",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-010",
+                "response": "",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-011",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-012",
+                "response": "pending_cash_withdrawal",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-013",
+                "response": "top_up_reverted",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-014",
+                "response": "request_refund",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-015",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-016",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-017",
+                "response": "",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-018",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-019",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-020",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-021",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-022",
+                "response": "get_virtual_card",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-023",
+                "response": "transfer_not_received_by_recipient",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-024",
+                "response": "top_up_limits",
+                "ground_truth": "top_up_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-025",
+                "response": "transfer_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-026",
+                "response": "",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-027",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-028",
+                "response": "",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-029",
+                "response": "top_up_reverted",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-030",
+                "response": "card_arrival",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-031",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-032",
+                "response": "top_up_by_bank_transfer_charge",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-033",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-034",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-035",
+                "response": "transfer_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-036",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-037",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-038",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-039",
+                "response": "",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-040",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-041",
+                "response": "top_up_reverted",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-042",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-043",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-044",
+                "response": "exchange_via_app",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-045",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-046",
+                "response": "cash_withdrawal_not_recognised",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-047",
+                "response": "declined_transfer",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-048",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-049",
+                "response": "transfer_into_account",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-050",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-051",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-052",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "transfer_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-053",
+                "response": "request_refund",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-054",
+                "response": "card_payment_wrong_exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-055",
+                "response": "",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-056",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-057",
+                "response": "verify_my_identity",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-058",
+                "response": "",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-059",
+                "response": "direct_debit_payment_not_recognised",
+                "ground_truth": "direct_debit_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-060",
+                "response": "We need to decide between \"contactless_not_working\" and \"activate_my_card.\" The user is asking about \"Are contactless payments enabled on my new card?\" That is \"contactless_not_working\" maybe yes. We'll pick \"contactless_not_working\".\ncontactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-061",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-062",
+                "response": "",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-063",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-064",
+                "response": "",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-065",
+                "response": "order_physical_card",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-066",
+                "response": "change_pin",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-067",
+                "response": "",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-068",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-069",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-070",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-071",
+                "response": "contactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-072",
+                "response": "passcode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-073",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-074",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-075",
+                "response": "",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-076",
+                "response": "pending_cash_withdrawal",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-077",
+                "response": "",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-078",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-079",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-080",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-081",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-082",
+                "response": "",
+                "ground_truth": "exchange_via_app"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-083",
+                "response": "",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-084",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-085",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-086",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-087",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-088",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-089",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-090",
+                "response": "verify_top_up",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-091",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-092",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-093",
+                "response": "top_up_by_bank_transfer_charge",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-094",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-095",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-096",
+                "response": "transfer_into_account",
+                "ground_truth": "transfer_timing"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-097",
+                "response": "card_about_to_expire",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-098",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "direct_debit_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-099",
+                "response": "order_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-100",
+                "response": "country_support",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-101",
+                "response": "country_support",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-102",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-103",
+                "response": "transfer_into_account",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-104",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-105",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-106",
+                "response": "order_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-107",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-108",
+                "response": "exchange_via_app",
+                "ground_truth": "exchange_via_app"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-109",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-110",
+                "response": "unable_to_verify_identity",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-111",
+                "response": "",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-112",
+                "response": "reverted_card_payment?",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-113",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-114",
+                "response": "transfer_not_received_by_recipient",
+                "ground_truth": "transfer_not_received_by_recipient"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-115",
+                "response": "",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-116",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-117",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-118",
+                "response": "They want to reset passcode. That is passcode_forgotten.",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-119",
+                "response": "request_refund",
+                "ground_truth": "request_refund"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-120",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-121",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-122",
+                "response": "extra_charge_on_statement",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-123",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-124",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-125",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-126",
+                "response": "edit_personal_details",
+                "ground_truth": "edit_personal_details"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-127",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-128",
+                "response": "unable_to_verify_identity",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-129",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-130",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-131",
+                "response": "pending_cash_withdrawal",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-132",
+                "response": "",
+                "ground_truth": "pending_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-133",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_timing"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-134",
+                "response": "pending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-135",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-136",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-137",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-138",
+                "response": "top_up_by_bank_transfer_charge",
+                "ground_truth": "top_up_by_bank_transfer_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-139",
+                "response": "verify_top_up",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-140",
+                "response": "wrong_exchange_rate_for_cash_withdrawal",
+                "ground_truth": "wrong_exchange_rate_for_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-141",
+                "response": "failed_transfer",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-142",
+                "response": "top_up_limits",
+                "ground_truth": "top_up_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-143",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-144",
+                "response": "verify_my_identity",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-145",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-146",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-147",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-148",
+                "response": "request_refund",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-149",
+                "response": "Thus choose \"pin_blocked\".\npin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-150",
+                "response": "",
+                "ground_truth": "verify_my_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-151",
+                "response": "transfer_into_account",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-152",
+                "response": "cancel_transfer",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-153",
+                "response": "card_arrival",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-154",
+                "response": "transfer_timing",
+                "ground_truth": "transfer_timing"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-155",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-156",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-157",
+                "response": "",
+                "ground_truth": "getting_spare_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-158",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-159",
+                "response": "declined_cash_withdrawal",
+                "ground_truth": "declined_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-160",
+                "response": "wrong_amount_of_cash_received",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-161",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-162",
+                "response": "beneficiary_not_allowed",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-163",
+                "response": "",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-164",
+                "response": "verify_source_of_funds",
+                "ground_truth": "verify_source_of_funds"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-165",
+                "response": "card_acceptance",
+                "ground_truth": "country_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-166",
+                "response": "extra_charge_on_statement",
+                "ground_truth": "extra_charge_on_statement"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-167",
+                "response": "card_about_to_expire",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-168",
+                "response": "receiving_money",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-169",
+                "response": "Refund_not_showing_up",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-170",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-171",
+                "response": "",
+                "ground_truth": "verify_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-172",
+                "response": "fiat_currency_support",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-173",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-174",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-175",
+                "response": "receiving_money",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-176",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-177",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-178",
+                "response": "cancel_transfer",
+                "ground_truth": "cancel_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-179",
+                "response": "contactless_not_working",
+                "ground_truth": "contactless_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-180",
+                "response": "transfer_into_account",
+                "ground_truth": "transfer_into_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-181",
+                "response": "why_verify_identity",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-182",
+                "response": "getting_spare_card",
+                "ground_truth": "getting_spare_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-183",
+                "response": "wrong_exchange_rate_for_cash_withdrawal",
+                "ground_truth": "wrong_exchange_rate_for_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-184",
+                "response": "balance_not_updated_after_cheque_or_cash_deposit",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-185",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-186",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-187",
+                "response": "",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-188",
+                "response": "get_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-189",
+                "response": "activate_my_card",
+                "ground_truth": "activate_my_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-190",
+                "response": "card_delivery_estimate",
+                "ground_truth": "card_delivery_estimate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-191",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-192",
+                "response": "We give the label.\npending_transfer",
+                "ground_truth": "pending_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-193",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "direct_debit_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-194",
+                "response": "apple_pay_or_google_pay",
+                "ground_truth": "apple_pay_or_google_pay"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-195",
+                "response": "card_payment_wrong_exchange_rate",
+                "ground_truth": "card_payment_wrong_exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-196",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-197",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_reverted"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-198",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-199",
+                "response": "change_pin",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-200",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-201",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-202",
+                "response": "exchange_via_app",
+                "ground_truth": "fiat_currency_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-203",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-204",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-205",
+                "response": "card_linking",
+                "ground_truth": "card_linking"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-206",
+                "response": "exchange_rate",
+                "ground_truth": "wrong_exchange_rate_for_cash_withdrawal"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-207",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-208",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-209",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-210",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-211",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-212",
+                "response": "card_acceptance",
+                "ground_truth": "card_acceptance"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-213",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-214",
+                "response": "balance_not_updated_after_bank_transfer",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-215",
+                "response": "disposable_card_limits",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-216",
+                "response": "",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-217",
+                "response": "wrong_amount_of_cash_received",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-218",
+                "response": "failed_transfer",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-219",
+                "response": "receiving_money",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-220",
+                "response": "",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-221",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-222",
+                "response": "balance_not_updated_after_cheque_or_cash_deposit",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-223",
+                "response": "top_up_failed",
+                "ground_truth": "top_up_failed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-224",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-225",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-226",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-227",
+                "response": "supported_cards_and_currencies",
+                "ground_truth": "supported_cards_and_currencies"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-228",
+                "response": "declined_transfer",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-229",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-230",
+                "response": "card_arrival",
+                "ground_truth": "card_arrival"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-231",
+                "response": "",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-232",
+                "response": "",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-233",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-234",
+                "response": "transaction_charged_twice",
+                "ground_truth": "transaction_charged_twice"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-235",
+                "response": "Correct.\npending_card_payment",
+                "ground_truth": "pending_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-236",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-237",
+                "response": "atm_support",
+                "ground_truth": "atm_support"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-238",
+                "response": "age_limit",
+                "ground_truth": "age_limit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-239",
+                "response": "User did not remember the code? That could be \"passcode_forgotten\". They can reset passcode.\n\nBut question: \"I do not remember the code\" could be about a pin? They might ask \"I forgot my PIN\" but that's not a code. There's no label for \"forgot_pin\" but there is \"passcode_forgotten\". The passcode is for the app. Code refers to passcode for the app, maybe. So label: passcode_forgotten.\n\n\nThe user says \"I do not remember the code\". Could also refer to \"passcode_forgotten\" or \"card_pin?\" But no such label. So best match: passcode_forgotten.\npasscode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-240",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "card_payment_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-241",
+                "response": "passcode_forgotten",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-242",
+                "response": "virtual_card_not_working",
+                "ground_truth": "virtual_card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-243",
+                "response": "",
+                "ground_truth": "card_about_to_expire"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-244",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-245",
+                "response": "Refund_not_showing_up",
+                "ground_truth": "Refund_not_showing_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-246",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-247",
+                "response": "top_up_reverted",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-248",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-249",
+                "response": "",
+                "ground_truth": "why_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-250",
+                "response": "terminate_account",
+                "ground_truth": "terminate_account"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-251",
+                "response": "",
+                "ground_truth": "wrong_amount_of_cash_received"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-252",
+                "response": "top_up_by_cash_or_cheque",
+                "ground_truth": "top_up_by_cash_or_cheque"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-253",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-254",
+                "response": "passcode_forgotten",
+                "ground_truth": "passcode_forgotten"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-255",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-256",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-257",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-258",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-259",
+                "response": "card_swallowed",
+                "ground_truth": "card_swallowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-260",
+                "response": "transfer_timing",
+                "ground_truth": "pending_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-261",
+                "response": "cash_withdrawal_charge",
+                "ground_truth": "cash_withdrawal_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-262",
+                "response": "failed_transfer",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-263",
+                "response": "automatic_top_up",
+                "ground_truth": "automatic_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-264",
+                "response": "",
+                "ground_truth": "failed_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-265",
+                "response": "",
+                "ground_truth": "top_up_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-266",
+                "response": "change_pin",
+                "ground_truth": "change_pin"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-267",
+                "response": "get_disposable_virtual_card",
+                "ground_truth": "get_disposable_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-268",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-269",
+                "response": "",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-270",
+                "response": "getting_virtual_card",
+                "ground_truth": "getting_virtual_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-271",
+                "response": "fiat_currency_support",
+                "ground_truth": "receiving_money"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-272",
+                "response": "disposable_card_limits",
+                "ground_truth": "disposable_card_limits"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-273",
+                "response": "exchange_via_app",
+                "ground_truth": "exchange_via_app"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-274",
+                "response": "getting_spare_card",
+                "ground_truth": "getting_spare_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-275",
+                "response": "order_physical_card",
+                "ground_truth": "order_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-276",
+                "response": "transfer_timing",
+                "ground_truth": "balance_not_updated_after_bank_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-277",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-278",
+                "response": "exchange_charge",
+                "ground_truth": "exchange_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-279",
+                "response": "pending_top_up",
+                "ground_truth": "pending_top_up"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-280",
+                "response": "failed_transfer",
+                "ground_truth": "beneficiary_not_allowed"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-281",
+                "response": "balance_not_updated_after_cheque_or_cash_deposit",
+                "ground_truth": "balance_not_updated_after_cheque_or_cash_deposit"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-282",
+                "response": "topping_up_by_card",
+                "ground_truth": "topping_up_by_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-283",
+                "response": "The user says \"I do not have what is required to prove my identity\" â€“ that is inability to verify identity. So label: unable_to_verify_identity.\nunable_to_verify_identity",
+                "ground_truth": "unable_to_verify_identity"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-284",
+                "response": "verify_source_of_funds",
+                "ground_truth": "verify_source_of_funds"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-285",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-286",
+                "response": "exchange_rate",
+                "ground_truth": "exchange_rate"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-287",
+                "response": "visa_or_mastercard",
+                "ground_truth": "visa_or_mastercard"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-288",
+                "response": "lost_or_stolen_card",
+                "ground_truth": "lost_or_stolen_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-289",
+                "response": "top_up_by_card_charge",
+                "ground_truth": "top_up_by_card_charge"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-290",
+                "response": "reverted_card_payment?",
+                "ground_truth": "reverted_card_payment?"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-291",
+                "response": "cash_withdrawal_not_recognised",
+                "ground_truth": "cash_withdrawal_not_recognised"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-292",
+                "response": "card_payment_fee_charged",
+                "ground_truth": "card_payment_fee_charged"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-293",
+                "response": "transfer_timing",
+                "ground_truth": "pending_transfer"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-294",
+                "response": "card_linking",
+                "ground_truth": "get_physical_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-295",
+                "response": "card_not_working",
+                "ground_truth": "card_not_working"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-296",
+                "response": "card_payment_not_recognised",
+                "ground_truth": "compromised_card"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-297",
+                "response": "lost_or_stolen_phone",
+                "ground_truth": "lost_or_stolen_phone"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-298",
+                "response": "pin_blocked",
+                "ground_truth": "pin_blocked"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-299",
+                "response": "declined_card_payment",
+                "ground_truth": "declined_card_payment"
+              }
+            },
+            {
+              "item": {
+                "item_id": "lab00-test-300",
+                "response": "verify_source_of_funds",
+                "ground_truth": "verify_source_of_funds"
+              }
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "lab": "lab00",
+        "route": "tuned",
+        "source_file": "tuned.json",
+        "trigger_type": "oneoff"
+      },
+      "properties": {
+        "eval_id": "eval_e332502779364e87bcf33df744fc0721",
+        "runType": "eval_run",
+        "_azureml.evaluation_run": "evaluation.service",
+        "_azureml.evaluate_artifacts": "[{\"path\": \"instance_results.jsonl\", \"type\": \"table\"}]",
+        "DataSourceType": "Jsonl",
+        "AOAISubRunIds": "[{\"eval_group_id\": \"eval_6b1b6e2b7eb88191aa9719646cf5cb69\", \"eval_run_id\": \"evalrun_6b1b6e2d20a08191a48a45640b621326\"}]",
+        "job_logs": "azureai://accounts/[REDACTED]/projects/[REDACTED]/evaluationresults/eval-result-evalrun_3eda2bde5bc74dabad6dc5b249af372e-RTCV/versions/1"
+      },
+      "name": "fsi-lab00-tuned-b77a",
+      "report_url": "https://ai.azure.com/nextgen/r/[REDACTED_PROJECT_SCOPE]/build/evaluations/eval_e332502779364e87bcf33df744fc0721/run/evalrun_3eda2bde5bc74dabad6dc5b249af372e",
+      "result_counts": {
+        "total": 300,
+        "passed": 214,
+        "failed": 86,
+        "errored": 0,
+        "skipped": 0
+      },
+      "per_model_usage": [],
+      "per_testing_criteria_results": [
+        {
+          "testing_criteria": "exact_match",
+          "passed": 214,
+          "failed": 86,
+          "errored": 0,
+          "skipped": 0
+        }
+      ],
+      "error": null
+    }
+  },
+  "preflight": {
+    "at": "2026-12-11T03:29:30+00:00",
+    "http_status": 200,
+    "object": "list"
+  },
+  "definition": {
+    "object": "eval",
+    "created_at": 1796959772,
+    "modified_at": 1796959772,
+    "created_by": "System Administrator",
+    "id": "eval_e332502779364e87bcf33df744fc0721",
+    "name": "fsi-lab00-exact-b77a",
+    "metadata": {
+      "lab": "lab00",
+      "owner_task": "T3",
+      "test_sha256": "d96cf5920ec4d873d8f1652f41738756dfd996a49c5b5da7c151c6bfa6fa9049",
+      "prompt_sha256": "00aeb7e514deaf9aea4d6200a79fbc72f05a4af8709a3cc836607b85b89b13b6"
+    },
+    "properties": {
+      "evals_run_type": "azure_ai"
+    },
+    "data_source_config": {
+      "type": "custom",
+      "item_schema": {},
+      "include_sample_schema": false,
+      "schema": {
+        "item": {
+          "type": "object",
+          "properties": {
+            "item_id": {
+              "type": "string"
+            },
+            "response": {
+              "type": "string"
+            },
+            "ground_truth": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item_id",
+            "response",
+            "ground_truth"
+          ]
+        }
+      }
+    },
+    "testing_criteria": [
+      {
+        "type": "string_check",
+        "id": "exact_match_48f5dc0d-9096-40fd-83fc-f5b61c3e0979",
+        "name": "exact_match",
+        "input": "{{item.response}}",
+        "operation": "eq",
+        "reference": "{{item.ground_truth}}"
+      }
+    ]
+  },
+  "observed_at": "2026-12-11T03:35:34+00:00",
+  "finished": "2026-12-11T03:35:34+00:00",
+  "redaction_note": "Project route scopes, including opaque encoded identifiers, are removed from report URLs; exact URLs are kept only in ignored local output."
+}

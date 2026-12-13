@@ -1,0 +1,68 @@
+FSI fine-tuning workshop
+
+harness/fsi_ft/data.py adapts the validation/reporting structure, strict JSON
+checks, tool-message validation, secret-pattern checks, and hashing ideas from:
+
+Microsoft Foundry fine-tuning
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/shared/dataset_validation.py
+Pinned source commit: 295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6
+
+Changes include prompt-based duplicate and split checks, RFT prompt records,
+JSON Schema support, expanded credential patterns, and strict duplicate keys.
+
+harness/fsi_ft/jobs.py also adapts submission-journal ideas (intent before POST,
+fingerprint binding, locking, and disabled mutation retries) from:
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/shared/sft_submission.py
+at the same pinned commit.
+
+labs/lab04 follows the RFT workflow and score-model grader structure from:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/03-rft-code-repair
+Changes include original deterministic finance functions, hidden tests in a
+restricted interpreter, Developer-tier admission probes, bounded cancellation,
+and frozen same-model evaluation. No upstream training examples are copied.
+
+labs/lab02/preview_rft.py follows the deterministic Python grader contract from:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown
+The original exact-code grader and RFT rows use this workshop's coding pack;
+no upstream training examples are copied.
+
+labs/preview/programmed_smoke.py adapts the ground_entities/finalize policy
+and exact-span F1 reward from the pinned tool_ner_rl recipe:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/programmed_training/programmed_training/recipes/tool_ner_rl
+It is an original bounded SDK text-mode driver with code-labelled synthetic
+FSI examples, not the unmodified cookbook launcher or its public datasets.
+
+labs/preview/programmed_native.py reuses the pinned cookbook's NerEpisode,
+NerLoggingEnv, NerRLDataset, NerEnvGroupBuilder, renderer and tool environment
+from the same tool_ner_rl recipe, plus trajectory_to_data from:
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/programmed_training/programmed_training/rl/data_processing.py
+Changes replace public-data examples with original code-labelled synthetic
+tax-reference, email and date notices; use a compact prompt and sequential
+two-update driver; and add guarded session ownership, local token reservations
+and independent cleanup integration. No upstream training examples are copied.
+labs/preview/day03_programmed_training.ipynb demonstrates the local adaptation's
+tools and grader with scripted fixtures, not recorded model outputs.
+
+The upstream license follows, as required for adapted portions:
+
+MIT License
+
+Copyright (c) 2025 Azure AI Foundry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

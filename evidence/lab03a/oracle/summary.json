@@ -1,0 +1,148 @@
+{
+  "manifest": {
+    "lab": "lab03a",
+    "run": "oracle",
+    "status": "offline rules check",
+    "date": "2026-12-11",
+    "extract_deployment": "oracle-extract",
+    "code_deployment": "oracle-code",
+    "requests_sha256": "9cfb6d3dcd54bee6ff5296a7e8ae782d714da4f016d962b32dba684693a2ac89",
+    "model_note": "",
+    "splits": [
+      "test",
+      "realistic"
+    ],
+    "price_routes": null,
+    "hosting_usd": null,
+    "case_source": "data/packs/a-extract (dispute items)",
+    "hashes": {
+      "a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+      "a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+      "a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+      "a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a"
+    },
+    "prompts": {
+      "prompts/a-extract.dispute.system.txt": "9bfc552d04e100b46308034ffc86a6fc0cb7f5b5f33d60dab5fe012df813096f",
+      "schemas/a-extract.dispute.schema.json": "deb39efa6a7a69f3cc1f56733938feda9edc748c0df180c79c53936e5f35ecc3",
+      "prompts/a-code.dispute.system.txt": "7e92fe7c4a71b1c57da0b678ec03e1c4ed41046a1621e7a7638fb7303944bd8c",
+      "schemas/a-code.dispute.schema.json": "3305a8c5f0ba356395c212414086185df52192a31571a2cf96af2fb0aee3a787"
+    },
+    "scoring_code": {
+      "labs/lab03a_disputes/rules.py": "8d0245606d17a662c1bf9af5ff1092d05faaa8c46efb8916501881e602f21731",
+      "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+      "data/taxonomies/dispute_categories.json": "85b75273f76dd6b36a294d78adb31095c68b4677a26fc314560fd144930b4ed7",
+      "data/generators/fsi_data/packs/a_extract.py": "31e90f1eed10e5cee68ab15303768261576db3c7a1d000b09fd52e19c2356b0c"
+    },
+    "chat_options": {
+      "max_completion_tokens": 2048
+    },
+    "minutes_assumptions": {
+      "manual": 12.0,
+      "review": 8.0,
+      "stp_check": 2.0
+    },
+    "assumptions": {
+      "target_precision": 0.95,
+      "min_gate_cases": 30,
+      "labour_usd_per_minute": 1.0
+    },
+    "guardrails": "No money movement, no trade or instruction change; tickets propose work for a person.",
+    "cases_sha256": "d8e8d85b31c4ae7faeb0abc5734cb6cba286426607b27d2f5fd259dd1b2fd0b7"
+  },
+  "summary": {
+    "realistic": {
+      "n": 7,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "cardholder_name": 1.0,
+        "card_last4": 1.0,
+        "transaction_date": 1.0,
+        "posting_date": 1.0,
+        "amount": 1.0,
+        "currency": 1.0,
+        "merchant_name": 1.0,
+        "notice_date": 1.0,
+        "card_rail": 1.0,
+        "claimed_issue": 1.0,
+        "merchant_response": 1.0,
+        "refund_amount": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.5714285714285714,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": false,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": null,
+      "flag_recall": 1.0,
+      "gold_flags": 4,
+      "flags_missed": 0,
+      "review_minutes_total": 56.0,
+      "manual_minutes_total": 84.0,
+      "review_minutes_per_case": 8.0,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 7,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "test": {
+      "n": 102,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "cardholder_name": 1.0,
+        "card_last4": 1.0,
+        "transaction_date": 1.0,
+        "posting_date": 1.0,
+        "amount": 1.0,
+        "currency": 1.0,
+        "merchant_name": 1.0,
+        "notice_date": 1.0,
+        "card_rail": 1.0,
+        "claimed_issue": 1.0,
+        "merchant_response": 1.0,
+        "refund_amount": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.8921568627450981,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": true,
+      "min_gate_cases": 30,
+      "gate_meets_target": true,
+      "stp_rate_at_target": 0.8921568627450981,
+      "flag_recall": 1.0,
+      "gold_flags": 10,
+      "flags_missed": 0,
+      "review_minutes_total": 270.0,
+      "manual_minutes_total": 1224.0,
+      "review_minutes_per_case": 2.6470588235294117,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 102,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  }
+}

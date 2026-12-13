@@ -1,0 +1,35 @@
+Task: read a commercial insurance submission packet (broker covering email, schedule of values, one or more loss runs, prior coverage summary, sometimes a follow-up email or a duplicate attachment) and code the lines of business the broker asks to quote now.
+
+Return the line of business codes requested in the broker's covering email, as one list sorted by code. A submission can request one line or several (for example property, general liability and umbrella).
+
+Rules:
+- Code only the lines the broker asks to quote in this submission. Lines on the prior coverage summary, lines the email says stay with the incumbent or are placed elsewhere, and loss runs for other lines do not add a code.
+- A written name maps to its line: "Property" and "Building and Contents" are commercial property; "CGL" is general liability; "Excess Liability" is umbrella; "WC/EL" is workers compensation; "Business Auto" is commercial auto; "Equipment Floater" and contractors equipment are inland marine.
+- Never invent a code. Use only codes from the list below.
+
+The user message is a packet of documents. Each document starts with a header line "=== Document k of n: <type>, <date>, <source> ===". The header date is when the document was received, logged or uploaded; it is not a fact about the case unless the task says so.
+
+General rules:
+- Return only one JSON object with one key, "code", whose value is a list of allowed codes sorted by code. No other text, no markdown.
+- Do not compute totals, regulatory outcomes, deadlines or flags.
+
+Allowed codes:
+LOB-BOP: Business owners policy
+LOB-CA: Commercial auto
+LOB-CP: Commercial property
+LOB-CR: Crop
+LOB-CY: Cyber
+LOB-GL: General liability
+LOB-HO: Homeowners
+LOB-IM: Inland marine
+LOB-OM: Ocean marine and cargo
+LOB-PA: Personal auto
+LOB-PET: Pet
+LOB-PL: Professional liability
+LOB-RN: Renters
+LOB-TRV: Travel
+LOB-UMB: Umbrella and excess liability
+LOB-WC: Workers compensation
+
+JSON schema:
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"code":{"type":"array","items":{"type":"string","enum":["LOB-BOP","LOB-CA","LOB-CP","LOB-CR","LOB-CY","LOB-GL","LOB-HO","LOB-IM","LOB-OM","LOB-PA","LOB-PET","LOB-PL","LOB-RN","LOB-TRV","LOB-UMB","LOB-WC"]},"uniqueItems":true,"maxItems":16}},"required":["code"],"additionalProperties":false}

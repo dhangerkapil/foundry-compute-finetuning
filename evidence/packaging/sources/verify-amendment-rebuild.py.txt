@@ -1,0 +1,167 @@
+"""One bounded offline amendment proof; not full export or clean-venv acceptance."""
+from datetime import UTC, datetime
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path, PurePosixPath
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT / "outputs/t74/amendment-proof-v2"
+FROZEN = BASE / "frozen"
+WORKSPACE = BASE / "workspace"
+INPUTS_SHA256 = "913f3c91db9c6be3e120c0ed71462ec9066c842c5ecb64cfbeaaa0e54e775fd9"
+DELIVERY_SHA256 = "616fbd5ea6e2502bcdc514620fb0c66f6dcd1fbdb085c931fd87f391aff1609c"
+REVISION = "c64900011fbc7087f22734d4872a62a62dd8ba03"
+AMENDMENT = "evidence/round2/metric-amendments/a-extract/r1-medium-4096/fe46040a19bd6e5f-4e9cdf1c437347e6"
+NAMES = {"report.json", "report.md", "original-result.json", "original-contract.json", "original-budget.json",
+         "original-infer.py.txt", "original-evaluate.py.txt", "scoring-source.py.txt", "report-source.py.txt"}
+CHILD = r'''
+import ast, os, runpy, socket, sys
+from pathlib import Path
+source, workspace, output = sys.argv[1:]
+tree = ast.parse(Path(source).read_bytes())
+guards = [node.value for node in tree.body if isinstance(node, ast.Assign)
+          and any(isinstance(target, ast.Name) and target.id == "NETWORK_GUARD" for target in node.targets)]
+assert len(guards) == 1
+os.environ["FSI_CUSTOMER_OFFLINE"] = "1"
+exec(ast.literal_eval(guards[0]), {})
+with socket.socket() as probe:
+    try:
+        probe.connect(("example.com", 443))
+    except RuntimeError:
+        print("external network blocked before project imports", flush=True)
+    else:
+        raise RuntimeError("Offline guard did not block external network")
+sys.argv = [source, "--worker-amendment", "--workspace", workspace, "--worker-output", output]
+runpy.run_path(source, run_name="__main__")
+'''
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def dump(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes((json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode())
+
+
+def enabled():
+    cli = Path(os.environ["LOCALAPPDATA"]) / "BuildCoordinator/bin/coordinator.cmd"
+    subprocess.run([str(cli), "is-enabled", str(ROOT)], cwd=ROOT, check=True, capture_output=True)
+
+
+def inventory(folder):
+    return {p.relative_to(folder).as_posix(): sha(p.read_bytes())
+            for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+def environment():
+    allowed = {"SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "SYSTEMDRIVE",
+               "PROCESSOR_ARCHITECTURE", "NUMBER_OF_PROCESSORS"}
+    env = {key: value for key, value in os.environ.items() if key.upper() in allowed}
+    home = BASE / "isolated-home"
+    for name in ("temp", "appdata", "local", "matplotlib"):
+        (home / name).mkdir(parents=True, exist_ok=True)
+    system = Path(os.environ["SystemRoot"])
+    env.update(PATH=os.pathsep.join((str(system / "System32"), str(system), str(Path(sys.base_prefix)))),
+        USERPROFILE=str(home), HOME=str(home), APPDATA=str(home / "appdata"), LOCALAPPDATA=str(home / "local"),
+        TEMP=str(home / "temp"), TMP=str(home / "temp"), MPLCONFIGDIR=str(home / "matplotlib"),
+        PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1", FSI_CUSTOMER_OFFLINE="1")
+    return env
+
+
+def main():
+    enabled()
+    if WORKSPACE.exists() or (BASE / "receipt.json").exists():
+        raise ValueError("This proof destination was already used; preserve it and choose a new run")
+    raw_inputs = (FROZEN / "inputs.json").read_bytes()
+    raw_delivery = (FROZEN / "v9-stage0-CUSTOMER-COPY.json").read_bytes()
+    if sha(raw_inputs) != INPUTS_SHA256 or sha(raw_delivery) != DELIVERY_SHA256:
+        raise ValueError("Frozen proof input metadata changed")
+    inputs = json.loads(raw_inputs)
+    delivery = json.loads(raw_delivery)
+    if delivery["source_revision"] != REVISION or delivery["archive_stage"] != 0:
+        raise ValueError("Expected immutable v9 stage-0 metadata")
+    if inputs["source_revision"] != REVISION or inputs["source_delivery_sha256"] != DELIVERY_SHA256:
+        raise ValueError("Frozen input revision changed")
+    WORKSPACE.mkdir()
+    for relative, metadata in sorted(inputs["files"].items()):
+        parts = PurePosixPath(relative).parts
+        if not parts or PurePosixPath(relative).is_absolute() or any(p in {".", ".."} or ":" in p or "\\" in p for p in parts):
+            raise ValueError("Unsafe frozen input path")
+        if "sealed-v2" in parts or "sealed-v3" in parts:
+            raise ValueError("Sealed inputs cannot enter this validation-only proof")
+        raw = (FROZEN / "files" / relative).read_bytes()
+        digest = sha(raw)
+        if digest != metadata["sha256"] or len(raw) != metadata["bytes"]:
+            raise ValueError("Frozen source changed: " + relative)
+        if metadata["source"] == REVISION:
+            row = delivery["files"][relative]
+            if digest != row["sha256"] or digest != row["source_sha256"] or len(raw) != row["bytes"]:
+                raise ValueError("Frozen source differs from v9 delivered bytes: " + relative)
+        elif metadata["source"] != "new-T74-supplemental-input":
+            raise ValueError("Unexpected source provenance: " + relative)
+        target = WORKSPACE / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+    before = inventory(WORKSPACE)
+    dump(BASE / "workspace-before.json", before)
+    expected = {name: sha((WORKSPACE / AMENDMENT / name).read_bytes()) for name in NAMES}
+    receipt = {"schema": 1, "status": "running", "started_at": datetime.now(UTC).isoformat(),
+        "scope": "Historical descriptive validation amendment rebuilt from exact v9 delivery bytes plus frozen T74 validator and public capture bundle. Not a full export or clean-venv acceptance.",
+        "source_revision": REVISION, "frozen_inputs_sha256": INPUTS_SHA256,
+        "source_delivery_sha256": DELIVERY_SHA256, "runner_sha256": sha(Path(__file__).read_bytes()),
+        "python": sys.version, "packages": {name: importlib.metadata.version(name) for name in
+            ("jsonschema", "azure-identity", "openai", "python-dotenv", "numpy")},
+        "workspace_files": len(before), "workspace_before_sha256": sha((BASE / "workspace-before.json").read_bytes()),
+        "published_sha256": expected, "network": "Python socket guard installed and tested before project imports",
+        "source_originals_written": False, "sealed_items_copied": 0,
+        "isolated_credentials": "Allowlisted environment, fresh empty home, no .env, no Azure cache; Python -I -B",
+        "parent_receipt": "This receipt binds the worker receipt, workspace hashes and every source hash in frozen/inputs.json"}
+    dump(BASE / "receipt.json", receipt)
+    try:
+        enabled()
+        out = BASE / "receipts/amendment.json"
+        log = BASE / "logs/worker.txt"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with log.open("w", encoding="utf-8", newline="\n") as stream:
+            result = subprocess.run([sys.executable, "-I", "-B", "-c", CHILD,
+                str(WORKSPACE / "scripts/validate_customer_copy.py"), str(WORKSPACE), str(out)],
+                cwd=WORKSPACE, env=environment(), stdout=stream, stderr=subprocess.STDOUT, timeout=300)
+        receipt["worker_exit_code"] = result.returncode
+        receipt["worker_log_sha256"] = sha(log.read_bytes())
+        receipt["comparison"] = json.loads(out.read_bytes()) if out.is_file() else {"status": "failed"}
+        receipt["worker_receipt_sha256"] = sha(out.read_bytes()) if out.is_file() else None
+        scratch = out.parent / (out.stem + "-scratch")
+        rebuilt = scratch / AMENDMENT
+        actual_names = {p.relative_to(rebuilt).as_posix() for p in rebuilt.rglob("*") if p.is_file()}
+        actual = {name: sha((rebuilt / name).read_bytes()) for name in actual_names}
+        receipt["independent_nine_artifact_comparison"] = {"expected_sha256": expected, "actual_sha256": actual,
+            "exact_files": sum(actual.get(name) == digest for name, digest in expected.items()),
+            "exact_inventory": actual_names == NAMES}
+        after = inventory(WORKSPACE)
+        dump(BASE / "workspace-after.json", after)
+        receipt["workspace_after_sha256"] = sha((BASE / "workspace-after.json").read_bytes())
+        receipt["workspace_unchanged"] = before == after
+        receipt["status"] = "passed" if (result.returncode == 0 and before == after and actual == expected
+            and receipt["comparison"].get("status") == "passed"
+            and receipt["comparison"].get("exact_files") == 9
+            and receipt["comparison"].get("restored_capture_files") == 400
+            and receipt["comparison"].get("validation_records") == 200) else "failed"
+    except BaseException as exc:
+        receipt.update(status="failed", error=type(exc).__name__ + ": " + str(exc))
+        raise
+    finally:
+        receipt["finished_at"] = datetime.now(UTC).isoformat()
+        dump(BASE / "receipt.json", receipt)
+    print(json.dumps({"status": receipt["status"], "workspace_unchanged": receipt["workspace_unchanged"],
+        "exact_files": receipt["independent_nine_artifact_comparison"]["exact_files"]}), flush=True)
+    return 0 if receipt["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

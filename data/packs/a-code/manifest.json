@@ -1,0 +1,198 @@
+{
+ "pack": "a-code",
+ "kind": "code",
+ "generator_version": "0.4.1",
+ "seed": 20261210,
+ "format": "chat JSONL, one {\"messages\": [system, user, assistant]} per line; metadata in <split>.meta.jsonl, same line order",
+ "subtasks": {
+  "dispute": 0.25,
+  "mcc": 0.5,
+  "settlement_break": 0.25
+ },
+ "workflow": {
+  "dispute": "3A",
+  "mcc": "3A",
+  "settlement_break": "3B"
+ },
+ "difficulty_mix": {
+  "clean": 0.4,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.1,
+  "adversarial": 0.1
+ },
+ "counts": {
+  "train": {
+   "total": 1000,
+   "by_subtask": {
+    "dispute": 250,
+    "mcc": 500,
+    "settlement_break": 250
+   },
+   "by_difficulty": {
+    "adversarial": 100,
+    "ambiguous": 151,
+    "clean": 400,
+    "missing": 100,
+    "noisy": 249
+   }
+  },
+  "val": {
+   "total": 100,
+   "by_subtask": {
+    "dispute": 25,
+    "mcc": 50,
+    "settlement_break": 25
+   },
+   "by_difficulty": {
+    "adversarial": 11,
+    "ambiguous": 16,
+    "clean": 40,
+    "missing": 9,
+    "noisy": 24
+   }
+  },
+  "test": {
+   "total": 300,
+   "by_subtask": {
+    "dispute": 75,
+    "mcc": 150,
+    "settlement_break": 75
+   },
+   "by_difficulty": {
+    "adversarial": 31,
+    "ambiguous": 45,
+    "clean": 120,
+    "missing": 29,
+    "noisy": 75
+   }
+  },
+  "realistic": {
+   "total": 20,
+   "by_subtask": {
+    "dispute": 6,
+    "mcc": 8,
+    "settlement_break": 6
+   },
+   "by_difficulty": {
+    "realistic": 20
+   }
+  }
+ },
+ "label_sweep": {
+  "dispute/010": {
+   "size": 10,
+   "sweep_items": 100,
+   "frozen_test_items": 27
+  },
+  "dispute/full": {
+   "size": 36,
+   "sweep_items": 100,
+   "frozen_test_items": 75
+  },
+  "mcc/010": {
+   "size": 10,
+   "sweep_items": 100,
+   "frozen_test_items": 19
+  },
+  "mcc/050": {
+   "size": 50,
+   "sweep_items": 100,
+   "frozen_test_items": 38
+  },
+  "mcc/150": {
+   "size": 150,
+   "sweep_items": 100,
+   "frozen_test_items": 86
+  },
+  "mcc/full": {
+   "size": 282,
+   "sweep_items": 100,
+   "frozen_test_items": 150
+  },
+  "settlement_break/010": {
+   "size": 10,
+   "sweep_items": 100,
+   "frozen_test_items": 23
+  },
+  "settlement_break/full": {
+   "size": 43,
+   "sweep_items": 100,
+   "frozen_test_items": 75
+  }
+ },
+ "train_label_coverage": {
+  "dispute": {
+   "labels": 36,
+   "labels_in_train": 36,
+   "min_train_examples": 2
+  },
+  "mcc": {
+   "labels": 282,
+   "labels_in_train": 282,
+   "min_train_examples": 1
+  },
+  "settlement_break": {
+   "labels": 43,
+   "labels_in_train": 43,
+   "min_train_examples": 2
+  }
+ },
+ "taxonomies": {
+  "dispute_categories": {
+   "file": "data/taxonomies/dispute_categories.json",
+   "labels": 36,
+   "sha256": "85b75273f76dd6b36a294d78adb31095c68b4677a26fc314560fd144930b4ed7"
+  },
+  "irs_mcc": {
+   "file": "data/taxonomies/irs_mcc.json",
+   "labels": 282,
+   "sha256": "010390318542f11b47e53d068a4dee9ccaa117a2d25186faf0e820726c11bfd1"
+  },
+  "settlement_break_reasons": {
+   "file": "data/taxonomies/settlement_break_reasons.json",
+   "labels": 43,
+   "sha256": "da16369ad03f7d9029b61b9c00b1b501b9117d3f46a864c1b328b5da3739d577"
+  }
+ },
+ "sha256": {
+  "label_subsets/dispute/010.json": "20664be116d5970ba56e65006749219a3673c851770dce11b391ac7310d6fa2b",
+  "label_subsets/dispute/010.jsonl": "1a611627ebff27394c6a772d076035853f089a3acf840dbee5605f565bcfe0fa",
+  "label_subsets/dispute/010.meta.jsonl": "954f8b58cdd06a8e369180625bdbdf521d2f5784a34e41aa0514ce0109420e80",
+  "label_subsets/dispute/full.json": "7a7cd05e524a9a7a6691d15c41c0bb114751de4960f5084c1666d8c5af118d18",
+  "label_subsets/dispute/full.jsonl": "ea1f4ed5cad849f54c543f23da43cca263a1daff6c8fc3873f91e338c78a31bf",
+  "label_subsets/dispute/full.meta.jsonl": "323b2f50f405fddb2307433919b54a19891aa07460cbe4ccc7c4c882b93ef44a",
+  "label_subsets/mcc/010.json": "cfdda7488d117e4983bf67cdc53fa8e991bca7a47b2fadea43af7126305616f6",
+  "label_subsets/mcc/010.jsonl": "0455d902beaa224b36926ae9713285f904c7352e2beb57bad4b87be2db92236d",
+  "label_subsets/mcc/010.meta.jsonl": "49335b506884ff4ef35fba59e9db9ebe73147a1c45cb311f69fd98258f3f2d8c",
+  "label_subsets/mcc/050.json": "76e3a085b5fa9f70e0b63324cf65a637b7d1766b637241d1a27d61f2ba46d1fa",
+  "label_subsets/mcc/050.jsonl": "b02f367bf3034a166c9559983ae8ee09eaf941f8ca61abe0aa5aa59f1426b8d8",
+  "label_subsets/mcc/050.meta.jsonl": "eb1a962f0f1bffb799317faf54158bad94f569a56ec6ac1d59f9c95742e32dfa",
+  "label_subsets/mcc/150.json": "a34394bbee7bf6b9db030aab6c55e57fc7f2cb92467801ca9f23905225d059e9",
+  "label_subsets/mcc/150.jsonl": "0c7165ecc7e41c1daa16345044c87c5789492b22b2d91e52f2756b0d52d2fe2b",
+  "label_subsets/mcc/150.meta.jsonl": "37ff8dd2606e16291b243b0fb02b908ee0e0b7e3da985a8d7a9e829889eec70b",
+  "label_subsets/mcc/full.json": "f85fbfb223300b58c55d9da604ec700b779cf02571b18a01816fab682934c530",
+  "label_subsets/mcc/full.jsonl": "62597e9fe1b3db6a475162dec5f960bff6bd3b57c28b8ae5c02a2b6a7bd1dcbe",
+  "label_subsets/mcc/full.meta.jsonl": "11fb012c709e0607adf2e1c3e98fced9f499fa6f4de629c17cb7d3058cba7f1b",
+  "label_subsets/settlement_break/010.json": "ca369de79378d28315f989b57272e370d3b5ee186904da2f8ddc66268303266c",
+  "label_subsets/settlement_break/010.jsonl": "9ecc82e1b2c6ae06200c18885a7d41f742f2463c5b87358f6a2b82cf54d4aad4",
+  "label_subsets/settlement_break/010.meta.jsonl": "63771c7f42e285ffe7a9c3ec74d885b52cf2607cc7ab5f220efeab816a03a128",
+  "label_subsets/settlement_break/full.json": "1f394cbf1fe74a8f3a1f41d895be62fabcf84367c3b512fc1c4caeb3624bacbf",
+  "label_subsets/settlement_break/full.jsonl": "75a6852089d2f44ebcee2d2de43a52c0bb6a243dc72e492efcca524067a23e69",
+  "label_subsets/settlement_break/full.meta.jsonl": "62681601418c53df43c9896afa0065ecab53eae6e026e32c206808f76ab264b5",
+  "realistic.jsonl": "1b80c0f7f0ecfa838a36df13388ba0b494d0d65c711b38ab2d4603f511b7d6c3",
+  "realistic.meta.jsonl": "dc7626493be8cf361866fc9028803be0869a2b7f8278f2cc3033ce81462cea62",
+  "test.jsonl": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5",
+  "test.meta.jsonl": "ecb2d0126fee53d05cea4807f3a8f9ae82c9e08e88220f479c7ab5412cfe9d44",
+  "train.jsonl": "3b14827e0ae0ee77bacf650ce2ad1bc72076af203d3981192bf949323f201dfa",
+  "train.meta.jsonl": "f702b59d1ad8668cfbc3a14d3102212ed4d0ed14cd1713cb3d93fbe0fce3fc26",
+  "val.jsonl": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c",
+  "val.meta.jsonl": "fabbb3056a5fffd704b546e45784c9dce441647458601e2addfe9e43fea01b38",
+  "../../prompts/a-code.dispute.system.txt": "7e92fe7c4a71b1c57da0b678ec03e1c4ed41046a1621e7a7638fb7303944bd8c",
+  "../../schemas/a-code.dispute.schema.json": "3305a8c5f0ba356395c212414086185df52192a31571a2cf96af2fb0aee3a787",
+  "../../prompts/a-code.mcc.system.txt": "90d2f93d7f63744bfad79638dc6ad435da6eeb75e7044d119dd88009e748858e",
+  "../../schemas/a-code.mcc.schema.json": "9ec05f3f1ffa9bfe20864124227979509e6652edf46f4f5de79eff00b5423db1",
+  "../../prompts/a-code.settlement_break.system.txt": "277f632d1695474977528f083fcfcf4db4f35d23ff51a4153bdf3a40a2e37b10",
+  "../../schemas/a-code.settlement_break.schema.json": "0714390c7dfbbda860e7efceb3acaf5b071b2e6ce73c5039532a17f975ac8ada"
+ }
+}

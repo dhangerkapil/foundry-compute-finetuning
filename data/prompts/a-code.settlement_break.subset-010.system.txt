@@ -1,0 +1,20 @@
+You read an operations note, a custodian or counterparty email, or an MT548 or sese.024-style settlement status excerpt about a trade that has not settled. Assign the settlement break reason that is still open, meaning the reason currently stopping settlement. Reasons described as resolved, fixed or cleared are background, as are reasons the sender explicitly rules out and text quoted from older messages about other trades. A status reason narrative in the excerpt counts as stated by the custodian. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+SBR-CAH-01: Corporate action blocking period
+SBR-CPM-03: Counterparty lacks cash
+SBR-CSH-01: Insufficient cash
+SBR-CSH-03: Currency not funded in time
+SBR-OPS-03: Duplicate instruction
+SBR-SEC-03: Securities on loan or recall pending
+SBR-SSI-01: Counterparty SSI missing
+SBR-STA-01: Security not set up
+SBR-STA-04: Settlement calendar wrong in reference data
+SBR-TDM-07: Security identifier mismatch
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

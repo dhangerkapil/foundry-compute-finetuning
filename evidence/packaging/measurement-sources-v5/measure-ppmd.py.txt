@@ -1,0 +1,79 @@
+"""Bounded, exact TAR-stream PPMd experiment; no delivery changes."""
+from datetime import UTC, datetime
+import hashlib
+import json
+import lzma
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts import customer_copy as copy
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+def main():
+    copy.check_stop_switch(ROOT)
+    tool = ROOT / "outputs/t74/tools/7zip-26.06/arm64/7za.exe"
+    assert sha(tool) == "4c7ead0105afb7abb564b30753b483e8e9f4652b0ecdec8081e073f098552552"
+    source = ROOT / "outputs/t74-customer-prototype-v5/customer-data.tar.xz"
+    assert sha(source) == "0cbac2b375b1009a9a3122fbca9f7d53e8456b6449d982f05be3f52dd90faf0a"
+    output = ROOT / "outputs/t74-validation/ppmd-v5-measurement"
+    output.mkdir(parents=True, exist_ok=False)
+    report = {"status": "running", "measurement_only": True, "accepted_delivery": False,
+        "started_at": datetime.now(UTC).isoformat(), "codec": "7-Zip26.06 PPMd", "order": 16,
+        "memory_mib": 512, "tool_sha256": sha(tool), "script_sha256": sha(Path(__file__)),
+        "source_archive_sha256": sha(source),
+        "scope": "Existing TAR bytes only; no PNG, source, member or delivery change."}
+    def save():
+        (output / "receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    save()
+    started = time.monotonic()
+    try:
+        original = output / "original.tar"
+        with lzma.open(source, "rb") as stream, original.open("xb") as target:
+            while block := stream.read(4 * 1024 * 1024):
+                target.write(block)
+        report["tar_sha256"] = sha(original)
+        assert report["tar_sha256"] == "c6f59abeb7aab7a744f37fcd1035bd3511b8830f35d97f94c9a7614ea2fa6414"
+        report["tar_bytes"] = original.stat().st_size
+        save()
+        copy.check_stop_switch(ROOT)
+        archive = output / "original-tar.7z"
+        print(json.dumps({"phase": "compress", "tar_bytes": report["tar_bytes"]}), flush=True)
+        with (output / "compression.log").open("wb") as log:
+            result = subprocess.run([str(tool), "a", "-t7z", "-m0=PPMd:mem=512m:o=16",
+                "-mtm=off", "-mtc=off", "-mta=off", "-bsp0", str(archive), original.name],
+                cwd=output, stdout=log, stderr=subprocess.STDOUT, timeout=1200)
+        report["compression_exit_code"] = result.returncode
+        assert result.returncode == 0
+        copy.check_stop_switch(ROOT)
+        restored_digest = hashlib.sha256()
+        print(json.dumps({"phase": "verify", "candidate_bytes": archive.stat().st_size}), flush=True)
+        with (output / "verification.log").open("wb") as log:
+            process = subprocess.Popen([str(tool), "x", "-so", str(archive), original.name],
+                cwd=output, stdout=subprocess.PIPE, stderr=log)
+            while block := process.stdout.read(4 * 1024 * 1024):
+                restored_digest.update(block)
+            assert process.wait(timeout=300) == 0
+        assert restored_digest.hexdigest() == report["tar_sha256"]
+        assert sha(source) == report["source_archive_sha256"]
+        report.update(status="passed", roundtrip_byte_exact=True, source_unchanged=True,
+            candidate_bytes=archive.stat().st_size, candidate_sha256=sha(archive),
+            archive_saving_bytes=source.stat().st_size - archive.stat().st_size,
+            compression_log_sha256=sha(output / "compression.log"),
+            verification_log_sha256=sha(output / "verification.log"),
+            limitation="Codec measurement only; no portable bootstrap or full customer-copy validation.")
+    except BaseException as exc:
+        report.update(status="failed", error=f"{type(exc).__name__}: {exc}".replace(str(ROOT), "<repo>"))
+    report.update(completed_at=datetime.now(UTC).isoformat(), seconds=round(time.monotonic() - started, 2))
+    save()
+    print(json.dumps(report), flush=True)
+    return 0 if report["status"] == "passed" else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

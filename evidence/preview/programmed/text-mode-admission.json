@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-11T15:11:36.692831+00:00",
+  "status": "failed",
+  "model": "openai/gpt-oss-120b",
+  "training_type": "DeveloperTier",
+  "text_only": true,
+  "lora_rank": 32,
+  "estimate_usd": 1.0,
+  "cumulative_before_usd": 458.03,
+  "data_sha256": {
+    "train": "595b2118de82d82230b976964e166dfc2c062876c0342989882c621a2b4e7001",
+    "held_out": "545e95d2e2dd2d0b976cd0fb314e79513601fcc9a81c12f4447752fecbeac417"
+  },
+  "limits": {
+    "updates": 2,
+    "train": 4,
+    "held_out": 4,
+    "turns": 2,
+    "max_tokens": 512,
+    "max_loop_seconds": 600,
+    "create_timeout_seconds": 300
+  },
+  "cleanup": "no_session_id_recorded_check_create_before_any_retry",
+  "session_id": null,
+  "user_metadata": {
+    "name": "fsi-day3-smoke-3f52a93d",
+    "owner_task": "T11",
+    "workshop": "fsi-ft",
+    "run_nonce": "3f52a93d"
+  },
+  "run_nonce": "3f52a93d",
+  "endpoint_sha256": "a0f34ca7cf59a824405a2008d93cb74e1aa5978a6d1f39ed7792baae76be8473",
+  "error_type": "HttpResponseError",
+  "finished_at": "2026-12-11T15:11:42.238402+00:00",
+  "source_job": "J426",
+  "observed_service_error": {
+    "http_status": 403,
+    "detail": "Text-only mode is not supported for this model"
+  },
+  "interpretation": "Mode rejected, not project-wide access denial; no session ID recorded."
+}

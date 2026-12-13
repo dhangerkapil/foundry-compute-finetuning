@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-11T14:13:08.205202+00:00",
+  "pack": "a-code",
+  "status": "reproduced_existing_result",
+  "read_only": true,
+  "cloud_calls": 0,
+  "scorer_or_run_or_manifest_writes": 0,
+  "n": 300,
+  "method": "paired percentile bootstrap; resample same document indices for gold/base/tuned; frozen complete label set; zero denominator class contributes0",
+  "confidence": 0.95,
+  "seed": 42,
+  "resamples": 2000,
+  "point": 0.10262372700559513,
+  "interval": [
+    0.0586689132099902,
+    0.09546651054748216
+  ],
+  "point_outside_interval": true,
+  "bootstrap_mean": 0.07696364177661764,
+  "bootstrap_median": 0.07696950217554617,
+  "bootstrap_bias_estimate_mean_minus_point": -0.02566008522897749,
+  "frozen_label_count": 364,
+  "supported_classes_in_original_sample": 172,
+  "singleton_classes": 109,
+  "support_count_histogram": {
+    "1": 109,
+    "2": 33,
+    "3": 18,
+    "4": 4,
+    "5": 4,
+    "6": 1,
+    "7": 2,
+    "15": 1
+  },
+  "bootstrap_mean_supported_classes": 126.5325,
+  "expected_missing_singleton_classes_per_draw": 40.03193467944912,
+  "draws_sha256": "d4a3c025405ba96e0896817dee8a0da3dbc6dcdf0ca2521a11afb9d85bf854dd",
+  "sources_sha256": {
+    "runs/base.json": "6383319045e0da267b389629c0abbba05265a1fca0e10f69fa93bd8cf3b753e7",
+    "runs/tuned.json": "253201bae1dff433eba5ac1872d10e3f7293116c78f974d2248a930865c044d9",
+    "manifest.json": "2fe6979f23f4c7e061df5d1add2693aa9139625ba277705f9866becdbebc5442"
+  },
+  "source_code_sha256": {
+    "labs/lab01/evaluate.py": "53784ee65c26c5b50ece3c7e12017e88df1633acda243ab927bfee170afb4d3b",
+    "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545"
+  },
+  "interpretation": "Percentile endpoints are quantiles of resampled differences, not a symmetric interval around the original point. Sparse support changes the nonlinear macro-F1 resampling distribution. Mean-minus-point is an empirical bootstrap bias estimate, not proof of population bias or calibrated coverage. The original frozen method and full300-pair headline remain unchanged."
+}

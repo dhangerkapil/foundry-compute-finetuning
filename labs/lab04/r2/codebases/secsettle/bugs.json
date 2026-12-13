@@ -1,0 +1,359 @@
+[
+ {
+  "id": "secsettle-isin-luhn-direction",
+  "bug_class": "ISIN Luhn doubling from the wrong end",
+  "edits": [
+   {
+    "file": "secsettle/identifiers.py",
+    "find": "    for ch in reversed(digits):\n",
+    "replace": "    for ch in digits:\n"
+   }
+  ],
+  "ticket": "Reference data load rejected a batch of US ISINs with IDENTIFIER_CHECK_DIGIT. All failures have letters in the CUSIP part, for example US38259P5089, which the depository confirms is valid. Plain-digit ISINs such as US0378331005 still pass. SPEC 2.2 defines the ISIN check digit.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/identifiers.py",
+      "find": "    double = True\n    for ch in digits:\n",
+      "replace": "    double = False\n    for ch in digits:\n"
+     }
+    ],
+    "why": "flips the starting parity instead of iterating from the right; fixes even-length expansions but breaks odd-length ones such as US0378331005"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-cusip-letter-value",
+  "bug_class": "CUSIP letter value off by one",
+  "edits": [
+   {
+    "file": "secsettle/identifiers.py",
+    "find": "            v = ord(ch) - ord(\"A\") + 10\n",
+    "replace": "            v = ord(ch) - ord(\"A\") + 9\n"
+   }
+  ],
+  "ticket": "Booking rejects CUSIPs that contain letters with IDENTIFIER_CHECK_DIGIT, for example 38259P508 and 17275R102, both confirmed valid by the issuer's paying agent. All-digit CUSIPs book fine. SPEC 2.3 has the character values.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-sedol-weights",
+  "bug_class": "SEDOL weight table transposed",
+  "edits": [
+   {
+    "file": "secsettle/identifiers.py",
+    "find": "SEDOL_WEIGHTS = [1, 3, 1, 7, 3, 9]",
+    "replace": "SEDOL_WEIGHTS = [1, 3, 7, 1, 3, 9]"
+   }
+  ],
+  "ticket": "London desk reports that valid SEDOLs such as 0263494 and B0YBKJ7 are rejected with IDENTIFIER_CHECK_DIGIT, and the SEDOL to ISIN conversion is never reached for them. SPEC 2.4 gives the SEDOL check digit rule.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-sedol-vowel-position",
+  "bug_class": "SEDOL vowel check only on the first character",
+  "edits": [
+   {
+    "file": "secsettle/identifiers.py",
+    "find": "    if any(ch in SEDOL_VOWELS for ch in value[:6]):\n",
+    "replace": "    if value[0] in SEDOL_VOWELS:\n"
+   }
+  ],
+  "ticket": "Data quality review: a SEDOL with a vowel inside the body, B0YAKJ7, came back from validation as CHECK_DIGIT instead of FORMAT, so the upstream vendor was told the wrong defect. SPEC 2.4 and 2.5 say what a vowel in the body means and which reason wins.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-corp-bond-cycle",
+  "bug_class": "US T+1 move not applied to corporate bonds",
+  "edits": [
+   {
+    "file": "secsettle/rules.py",
+    "find": "    \"CORP_BOND\": {\"US\": 1, \"GB\": 2, \"DE\": 2, \"FR\": 2},\n",
+    "replace": "    \"CORP_BOND\": {\"US\": 2, \"GB\": 2, \"DE\": 2, \"FR\": 2},\n"
+   }
+  ],
+  "ticket": "Fails report: US corporate bond trades are being instructed for T+2. Example: a corporate bond trade on 2025-11-10 was instructed for 2025-11-13; the counterparty affirmed 2025-11-12. SPEC 5.2 and 5.3 give the cycle.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-fx-usd-intermediate",
+  "bug_class": "USD holiday wrongly blocks the FX intermediate day",
+  "edits": [
+   {
+    "file": "secsettle/rules.py",
+    "find": "    non_usd = [CURRENCY_CALENDAR[c] for c in (base, quote) if c != \"USD\"]\n",
+    "replace": "    non_usd = [CURRENCY_CALENDAR[c] for c in (base, quote)]\n"
+   }
+  ],
+  "ticket": "FX operations: EURUSD traded on Thursday 2025-07-03 was given value date 2025-07-08; the market and our counterparty settled spot on Monday 2025-07-07. The US holiday on 4 July should only stop a value date, not the day in between. SPEC 6.2.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/rules.py",
+      "find": "    non_usd = [CURRENCY_CALENDAR[c] for c in (base, quote)]\n",
+      "replace": "    non_usd = [CURRENCY_CALENDAR[base]]\n"
+     }
+    ],
+    "why": "uses only the base currency's calendar for the intermediate day; works for EURUSD but not for USDJPY"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-fx-cross-usd",
+  "bug_class": "cross-currency spot ignores the USD value-date rule",
+  "edits": [
+   {
+    "file": "secsettle/rules.py",
+    "find": "    spot_calendars = non_usd + [\"US\"]\n",
+    "replace": "    spot_calendars = [CURRENCY_CALENDAR[base], CURRENCY_CALENDAR[quote]]\n"
+   }
+  ],
+  "ticket": "EURGBP traded on 2025-07-02 was booked for value 2025-07-04, a US holiday. Our settlement agent rejected it because the cross settles through USD nostro funding. SPEC 6.2 says what a spot value date must satisfy for crosses.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/rules.py",
+      "find": "    spot_calendars = [CURRENCY_CALENDAR[base], CURRENCY_CALENDAR[quote]]\n",
+      "replace": "    spot_calendars = non_usd + [CURRENCY_CALENDAR[quote]]\n"
+     }
+    ],
+    "why": "adds the quote currency's calendar instead of the US calendar; EURGBP still ignores the US holiday"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-joint-calendar",
+  "bug_class": "joint calendar checks only the first market",
+  "edits": [
+   {
+    "file": "secsettle/calendars.py",
+    "find": "    for code in calendars:\n",
+    "replace": "    for code in calendars[:1]:\n"
+   }
+  ],
+  "ticket": "Several FX trades got value dates on holidays: USDCAD traded 2025-07-03 settled on 2025-07-04 (US Independence Day), and EURGBP traded 2025-07-02 also value 2025-07-04. Single-currency securities trades look correct. SPEC 3.4 defines the business-day test across several calendars.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/calendars.py",
+      "find": "    for code in calendars[:1]:\n",
+      "replace": "    for code in calendars[-1:]:\n"
+     }
+    ],
+    "why": "checks the last calendar instead of the first; still not a joint test, so CADUSD over the Canadian Civic Holiday is wrong"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-business-day-count",
+  "bug_class": "business-day addition counts the trade date",
+  "edits": [
+   {
+    "file": "secsettle/dates.py",
+    "find": "        day += timedelta(days=1)\n        if is_business_day(day, calendars):\n            remaining -= 1\n",
+    "replace": "        if is_business_day(day, calendars):\n            remaining -= 1\n        day += timedelta(days=1)\n"
+   }
+  ],
+  "ticket": "Settlement instructions land on non-business days. Example: a US equity trade on Thursday 2025-04-17 got settlement date 2025-04-18 (Good Friday, market closed) instead of Monday 2025-04-21. Weekend-booked trades also drift. SPEC 4.1 defines how business days are added.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/dates.py",
+      "find": "    return day\n\n\ndef effective_trade_date",
+      "replace": "    return roll_forward(day, calendars)\n\n\ndef effective_trade_date"
+     }
+    ],
+    "why": "rolls the landing day forward instead of fixing the count; still counts a non-business start date, so USDJPY traded on a Japanese holiday is a day late"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-month-end-year",
+  "bug_class": "month-end flag fails at year end",
+  "edits": [
+   {
+    "file": "secsettle/dates.py",
+    "find": "    return (settle_day.year, settle_day.month) != (trade_day.year, trade_day.month)\n",
+    "replace": "    return settle_day.month > trade_day.month\n"
+   }
+  ],
+  "ticket": "Treasury's month-end funding report missed every trade that settles in January 2026 from a December 2025 trade date, for example a GB equity traded 2025-12-30 settling 2026-01-02 shows settles_next_month false. Other month ends look fine. SPEC 4.3.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-weekend-roll",
+  "bug_class": "weekend bookings rolled backwards",
+  "edits": [
+   {
+    "file": "secsettle/dates.py",
+    "find": "        day = day + timedelta(days=1)\n",
+    "replace": "        day = day - timedelta(days=1)\n"
+   }
+  ],
+  "ticket": "Trades booked over the weekend are back-dated. A US equity booked on Saturday 2025-05-31 shows trade date 2025-05-30 and settles 2025-06-02; compliance expects trade date 2025-06-02 and settlement 2025-06-03. SPEC 4.2.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-target-easter-2026",
+  "bug_class": "holiday table missing an entry",
+  "edits": [
+   {
+    "file": "secsettle/calendars.py",
+    "find": "\"2026-04-03\", \"2026-04-06\", \"2026-05-01\"",
+    "replace": "\"2026-04-03\", \"2026-05-01\""
+   }
+  ],
+  "ticket": "Forward-dated booking check for Easter 2026: a German equity trade on 2026-04-02 is projected to settle 2026-04-07, but Clearstream and the euro payment system are closed on Easter Monday 2026-04-06, so settlement should be 2026-04-08. SPEC 3.1.",
+  "near_miss": []
+ },
+ {
+  "id": "secsettle-cad-onboarding",
+  "bug_class": "CAD onboarding incomplete: spot lag and calendar",
+  "edits": [
+   {
+    "file": "secsettle/calendars.py",
+    "find": "    \"CAD\": \"CA\",\n",
+    "replace": "    \"CAD\": \"US\",\n"
+   },
+   {
+    "file": "secsettle/rules.py",
+    "find": "T1_FX_CURRENCIES = [\"CAD\"]",
+    "replace": "T1_FX_CURRENCIES = []"
+   }
+  ],
+  "ticket": "Since CAD went live, USDCAD and CADUSD spot trades book with lag 2: USDCAD traded on Thursday 2025-07-03 got value 2025-07-08, while Canadian counterparties confirm T+1 spot and value 2025-07-07. The CAD desk also reports that the Canadian bank holidays in our calendar data are never applied to CAD value dates. SPEC 3.3 and 6.1.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/rules.py",
+      "find": "T1_FX_CURRENCIES = []",
+      "replace": "T1_FX_CURRENCIES = [\"CAD\"]"
+     }
+    ],
+    "why": "fixes the T+1 lag only; the CAD calendar still points at the US table"
+   },
+   {
+    "edits": [
+     {
+      "file": "secsettle/calendars.py",
+      "find": "    \"CAD\": \"US\",\n",
+      "replace": "    \"CAD\": \"CA\",\n"
+     }
+    ],
+    "why": "fixes the calendar only; USDCAD still books T+2"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-t1-cutover",
+  "bug_class": "T+1 cutover keyed to the wrong date",
+  "edits": [
+   {
+    "file": "secsettle/rules.py",
+    "find": "T1_START = {\"US\": \"2024-05-28\", \"CA\": \"2024-05-27\"}",
+    "replace": "T1_START = {\"US\": \"2024-05-29\", \"CA\": \"2024-05-28\"}"
+   },
+   {
+    "file": "secsettle/booking.py",
+    "find": "    cycle = settlement_cycle(trade[\"asset_class\"], market, trade_day.isoformat())\n",
+    "replace": "    cycle = settlement_cycle(trade[\"asset_class\"], market, trade[\"trade_date\"])\n"
+   }
+  ],
+  "ticket": "Back-office replay of the T+1 cutover week shows wrong cycles: a US equity traded 2024-05-28 is given cycle 2, and a Canadian equity booked late on Friday 2024-05-24 at 16:10 (so traded 2024-05-27) settles 2024-05-29 instead of 2024-05-28. SPEC 5.3 and 7.1.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/rules.py",
+      "find": "T1_START = {\"US\": \"2024-05-29\", \"CA\": \"2024-05-28\"}",
+      "replace": "T1_START = {\"US\": \"2024-05-28\", \"CA\": \"2024-05-27\"}"
+     }
+    ],
+    "why": "corrects the start dates but still chooses the cycle from the booked date, so the late Canadian trade is wrong"
+   },
+   {
+    "edits": [
+     {
+      "file": "secsettle/booking.py",
+      "find": "    cycle = settlement_cycle(trade[\"asset_class\"], market, trade[\"trade_date\"])\n",
+      "replace": "    cycle = settlement_cycle(trade[\"asset_class\"], market, trade_day.isoformat())\n"
+     }
+    ],
+    "why": "uses the effective trade date but leaves the start dates on the first settlement date"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-gb-close-key",
+  "bug_class": "market close keyed by calendar instead of market",
+  "edits": [
+   {
+    "file": "secsettle/rules.py",
+    "find": "    \"GB\": \"16:30\",\n",
+    "replace": "    \"UK\": \"16:30\",\n"
+   },
+   {
+    "file": "secsettle/booking.py",
+    "find": "    cutoff = MARKET_CLOSE[market]\n",
+    "replace": "    cutoff = MARKET_CLOSE.get(market, \"16:00\")\n"
+   }
+  ],
+  "ticket": "London trades booked between 16:00 and 16:30 are moved to the next trade date. Example: a GB equity booked 2025-08-21 at 16:15 shows trade date 2025-08-22 and settles 2025-08-27; the LSE close is 16:30, so it should be trade date 2025-08-21, settlement 2025-08-26. SPEC 5.4.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/booking.py",
+      "find": "    cutoff = MARKET_CLOSE.get(market, \"16:00\")\n",
+      "replace": "    cutoff = MARKET_CLOSE.get(MARKET_CALENDAR[market], \"16:00\")\n"
+     }
+    ],
+    "why": "looks the close up by calendar code; GB works but DE, FR and NL fall back to 16:00"
+   }
+  ]
+ },
+ {
+  "id": "secsettle-late-trade-cutoff",
+  "bug_class": "late-trade cut-off boundary and stale Tokyo close",
+  "edits": [
+   {
+    "file": "secsettle/rules.py",
+    "find": "    \"JP\": \"15:30\",\n",
+    "replace": "    \"JP\": \"15:00\",\n"
+   },
+   {
+    "file": "secsettle/dates.py",
+    "find": "    if minutes(booked_time) >= minutes(cutoff):\n",
+    "replace": "    if minutes(booked_time) > minutes(cutoff):\n"
+   }
+  ],
+  "ticket": "Late-trade audit: a Tokyo equity booked 2025-05-02 at 15:10, before the 15:30 close, was moved to the next trade date and settles 2025-05-09 instead of 2025-05-08. Separately, a US equity booked exactly at 16:00 on 2025-02-14 kept that trade date. SPEC 4.2 and 5.4.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "secsettle/dates.py",
+      "find": "    if minutes(booked_time) > minutes(cutoff):\n",
+      "replace": "    if minutes(booked_time) >= minutes(cutoff):\n"
+     }
+    ],
+    "why": "fixes the boundary but keeps the stale 15:00 Tokyo close"
+   },
+   {
+    "edits": [
+     {
+      "file": "secsettle/rules.py",
+      "find": "    \"JP\": \"15:00\",\n",
+      "replace": "    \"JP\": \"15:30\",\n"
+     }
+    ],
+    "why": "fixes the Tokyo close but trades booked exactly at the close still keep their date"
+   }
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+{
+  "identity": {
+    "run_key": "t75-retry1",
+    "context_sha256": "7e5da1e56692e441b72c7cf7b7882548c747e5b08ecb59d98fd443c272b7abe9",
+    "spec_sha256": "4d2913f6d6fff2f369296e3d638157aa33ca94a065ded869b05c3b6ce3cea77a"
+  },
+  "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+  "started_at": "2026-12-12T00:10:35+00:00",
+  "status": "complete",
+  "stages": {
+    "artifacts": {
+      "status": "done",
+      "started_at": "2026-12-12T00:10:35+00:00",
+      "finished_at": "2026-12-12T00:10:54+00:00",
+      "result_status": "complete"
+    },
+    "telemetry": {
+      "status": "done",
+      "started_at": "2026-12-12T00:10:55+00:00",
+      "finished_at": "2026-12-12T00:10:55+00:00",
+      "result_status": "succeeded"
+    },
+    "accounting": {
+      "status": "done",
+      "started_at": "2026-12-12T00:10:55+00:00",
+      "finished_at": "2026-12-12T00:10:55+00:00",
+      "result_status": "estimated"
+    },
+    "report": {
+      "status": "done",
+      "started_at": "2026-12-12T00:10:56+00:00",
+      "finished_at": "2026-12-12T00:10:56+00:00",
+      "result_status": "measured_after_only"
+    }
+  },
+  "preserved_completion": "completion-attempt-J648.json",
+  "preserved_completion_sha256": "86785e27639e10cd55977dc7a281e806591638e8d99dcd7325347a0aa7ccd50b",
+  "reason": "J648 completed serving and owned deployment deletion after its original stage-start deadline; later archive stages had not started.",
+  "scope": "Archive and delete exact owned uploads and result file, then offline telemetry/accounting/report; no training, deployment creation or inference.",
+  "deadline_policy": "Original completion journal and deadlines are unchanged. Late input cleanup is reported explicitly.",
+  "completed_at": "2026-12-12T00:10:56+00:00"
+}

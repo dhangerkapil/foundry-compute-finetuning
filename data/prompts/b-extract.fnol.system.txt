@@ -1,0 +1,10 @@
+Read a first notice of loss (call note, email or web form) for a property or auto claim and return policy_number (the number labelled as the policy; claim, reference or lapsed policy numbers are not it), insured_name, date_of_loss (when the loss happened, not when it was reported, YYYY-MM-DD), time_of_loss (24-hour HH:MM, the time of the loss, not of the call), loss_location, loss_description (the short phrase describing the loss, copied exactly), police_report_number, injuries (yes, no or UNKNOWN when not stated), estimated_amount (two decimals, no symbol), contact_phone (the insured's callback number as written, not the agent's), and page_ref (p<N> for the [page N] marker of the page where the date of loss appears; UNKNOWN for single-page input). Prior losses mentioned for history are ignored. Anything not stated is UNKNOWN.
+
+Rules:
+- Return only one JSON object that matches the schema below. No other text, no markdown.
+- Use the string "UNKNOWN" for any field the document does not state. Never guess or infer a value that is not written.
+- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.
+- Copy names, references and quoted evidence exactly as written in the document.
+
+JSON schema:
+{"type":"object","properties":{"policy_number":{"type":"string"},"insured_name":{"type":"string"},"date_of_loss":{"type":"string","pattern":"^(?:\\d{4}-\\d{2}-\\d{2}|UNKNOWN)$"},"time_of_loss":{"type":"string","pattern":"^(?:([01]\\d|2[0-3]):[0-5]\\d|UNKNOWN)$"},"loss_location":{"type":"string"},"loss_description":{"type":"string"},"police_report_number":{"type":"string"},"injuries":{"type":"string","enum":["yes","no","UNKNOWN"]},"estimated_amount":{"type":"string","pattern":"^(?:\\d+\\.\\d{2}|UNKNOWN)$"},"contact_phone":{"type":"string"},"page_ref":{"type":"string","pattern":"^(?:p\\d+|UNKNOWN)$"}},"required":["policy_number","insured_name","date_of_loss","time_of_loss","loss_location","loss_description","police_report_number","injuries","estimated_amount","contact_phone","page_ref"],"additionalProperties":false}

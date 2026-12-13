@@ -1,0 +1,168 @@
+"""Bounded telemetry rebuild proof from pinned public bytes; no export acceptance."""
+from datetime import UTC, datetime
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT / "outputs/t74/telemetry-proof-v1"
+FROZEN = BASE / "frozen"
+WORKSPACE = BASE / "workspace"
+REVISION = "c64900011fbc7087f22734d4872a62a62dd8ba03"
+HASHES = {
+    "validate_customer_copy.py": "5e2537e051aa70048e623338904d2d30ef1f02bcafb338ba8945e05452bd086a",
+    "training-report-a-95e768a.py.txt": "1228878ee4259db0c0b793e2ddc435632f560a3e21fe1522bd3755f818808fc3",
+    "v9-stage0-CUSTOMER-COPY.json": "616fbd5ea6e2502bcdc514620fb0c66f6dcd1fbdb085c931fd87f391aff1609c",
+}
+FOLDERS = {
+    "a-extract": "evidence/round2/training-telemetry/a-pilots-b83d65536ec647b6",
+    "b-code": "evidence/round2/training-telemetry/b-pilots-8becc1ab1b775672",
+}
+FILES = ("manifest.json", "training.json", "training.md", "training.html", "charts/training-loss.png")
+CHILD = r'''
+import importlib.util, json, os, socket, sys
+from pathlib import Path
+source, workspace, pack, output = map(str, sys.argv[1:])
+spec = importlib.util.spec_from_file_location("frozen_customer_validation", source)
+validator = importlib.util.module_from_spec(spec)
+exec(compile(Path(source).read_bytes(), source, "exec"), validator.__dict__)
+os.environ["FSI_CUSTOMER_OFFLINE"] = "1"
+exec(validator.NETWORK_GUARD, {})
+try:
+    socket.socket().connect(("example.com", 443))
+except RuntimeError:
+    print("external network blocked", flush=True)
+else:
+    raise RuntimeError("Offline guard did not block the network")
+report = validator.telemetry_worker(Path(workspace), pack, Path(output))
+print(json.dumps({"pack": pack, "status": report["status"], "exact_files": report["exact_files"]}), flush=True)
+raise SystemExit(0 if report["status"] == "passed" else 1)
+'''
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def dump(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes((json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode())
+
+
+def enabled():
+    cli = Path(os.environ["LOCALAPPDATA"]) / "BuildCoordinator/bin/coordinator.cmd"
+    subprocess.run([str(cli), "is-enabled", str(ROOT)], cwd=ROOT, check=True, capture_output=True)
+
+
+def git_bytes(relative):
+    return subprocess.check_output(["git", "-C", str(ROOT), "show", REVISION + ":" + relative],
+        env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"})
+
+
+def inventory(folder):
+    return {p.relative_to(folder).as_posix(): sha(p.read_bytes())
+            for p in sorted(folder.rglob("*")) if p.is_file()}
+
+
+def environment(pack):
+    allowed = {"PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "SYSTEMDRIVE",
+               "PROCESSOR_ARCHITECTURE", "NUMBER_OF_PROCESSORS"}
+    env = {key: value for key, value in os.environ.items() if key.upper() in allowed}
+    home = BASE / "isolated-home" / pack
+    for name in ("temp", "appdata", "local", "matplotlib"):
+        (home / name).mkdir(parents=True, exist_ok=True)
+    env.update(USERPROFILE=str(home), HOME=str(home), APPDATA=str(home / "appdata"),
+        LOCALAPPDATA=str(home / "local"), TEMP=str(home / "temp"), TMP=str(home / "temp"),
+        MPLCONFIGDIR=str(home / "matplotlib"), PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1",
+        FSI_CUSTOMER_OFFLINE="1")
+    return env
+
+
+def main():
+    enabled()
+    if WORKSPACE.exists() or (BASE / "receipt.json").exists():
+        raise ValueError("This proof destination was already used; preserve it and choose a new run")
+    for name, digest in HASHES.items():
+        if sha((FROZEN / name).read_bytes()) != digest:
+            raise ValueError("Frozen proof input changed: " + name)
+    delivery = json.loads((FROZEN / "v9-stage0-CUSTOMER-COPY.json").read_bytes())
+    if delivery["source_revision"] != REVISION or delivery["archive_stage"] != 0:
+        raise ValueError("Expected the immutable v9 stage-0 measurement manifest")
+    selected = {"labs/round2/training_report.py", "labs/round2/__init__.py", "labs/lab00/run_cloud.py"}
+    manifests = {}
+    for pack, folder in FOLDERS.items():
+        manifests[pack] = json.loads(git_bytes(folder + "/manifest.json"))
+        selected.update(folder + "/" + name for name in FILES)
+        selected.update(manifests[pack]["source_files_sha256"])
+    if sum(len(m["source_files_sha256"]) for m in manifests.values()) != 15:
+        raise ValueError("Expected the two saved telemetry packs' 15 exact input files")
+    WORKSPACE.mkdir()
+    sources = {}
+    for relative in sorted(selected):
+        raw = git_bytes(relative)
+        expected = delivery["files"][relative]
+        digest = sha(raw)
+        if digest != expected["sha256"] or digest != expected["source_sha256"] or len(raw) != expected["bytes"]:
+            raise ValueError("Pinned source is not byte-identical to its v9 delivered metadata: " + relative)
+        path = WORKSPACE / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        sources[relative] = {"sha256": digest, "bytes": len(raw), "source": REVISION,
+                             "v9_delivered_sha256_verified": True}
+    historical = "evidence/packaging/sources/training-report-a-95e768a.py.txt"
+    path = WORKSPACE / historical
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes((FROZEN / path.name).read_bytes())
+    sources[historical] = {"sha256": HASHES[path.name], "bytes": path.stat().st_size,
+        "source": "95e768a81fc70a0c71025bbf84fecc4e7ddbbf4e:labs/round2/training_report.py",
+        "v9_exception": "New exact historical source snapshot; not present in v9"}
+    before = inventory(WORKSPACE)
+    dump(BASE / "workspace-before.json", before)
+    dump(BASE / "source-provenance.json", sources)
+    receipt = {"schema": 1, "status": "running", "started_at": datetime.now(UTC).isoformat(),
+        "scope": "Two supporting telemetry packs rebuilt from exact v9 delivery bytes plus historical source. Not a full export or clean-venv acceptance.",
+        "source_revision": REVISION, "frozen_sha256": HASHES, "runner_sha256": sha(Path(__file__).read_bytes()),
+        "python": sys.version, "packages": {name: importlib.metadata.version(name) for name in ("matplotlib", "mistune", "numpy")},
+        "source_provenance_sha256": sha((BASE / "source-provenance.json").read_bytes()),
+        "workspace_before_sha256": sha((BASE / "workspace-before.json").read_bytes()),
+        "workspace_files": len(before), "namespace_packages": "labs and labs/lab00 have no tracked __init__.py; none invented",
+        "network": "Child Python socket access limited to loopback and guard tested before rendering",
+        "original_source_writes": False, "steps": {}, "comparisons": {}}
+    dump(BASE / "receipt.json", receipt)
+    try:
+        for pack in FOLDERS:
+            enabled()
+            out = BASE / "receipts" / (pack + ".json")
+            log = BASE / "logs" / (pack + ".txt")
+            log.parent.mkdir(parents=True, exist_ok=True)
+            with log.open("w", encoding="utf-8", newline="\n") as stream:
+                result = subprocess.run([sys.executable, "-I", "-B", "-c", CHILD,
+                    str(FROZEN / "validate_customer_copy.py"), str(WORKSPACE), pack, str(out)],
+                    cwd=WORKSPACE, env=environment(pack), stdout=stream, stderr=subprocess.STDOUT, timeout=300)
+            receipt["steps"][pack] = {"exit_code": result.returncode, "log_sha256": sha(log.read_bytes())}
+            receipt["comparisons"][pack] = (json.loads(out.read_bytes()) if out.is_file() else {"status": "failed"})
+            dump(BASE / "receipt.json", receipt)
+        after = inventory(WORKSPACE)
+        dump(BASE / "workspace-after.json", after)
+        receipt["workspace_after_sha256"] = sha((BASE / "workspace-after.json").read_bytes())
+        receipt["workspace_unchanged"] = before == after
+        receipt["status"] = "passed" if (before == after and all(v["exit_code"] == 0 for v in receipt["steps"].values())
+            and len(receipt["comparisons"]) == 2 and all(v.get("status") == "passed" and v.get("exact_files") == 5
+                for v in receipt["comparisons"].values())) else "failed"
+    except BaseException as exc:
+        receipt.update(status="failed", error=type(exc).__name__ + ": " + str(exc))
+        raise
+    finally:
+        receipt["finished_at"] = datetime.now(UTC).isoformat()
+        dump(BASE / "receipt.json", receipt)
+    print(json.dumps({"status": receipt["status"], "workspace_unchanged": receipt["workspace_unchanged"],
+                      "packs": {k: v.get("exact_files") for k, v in receipt["comparisons"].items()}}), flush=True)
+    return 0 if receipt["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

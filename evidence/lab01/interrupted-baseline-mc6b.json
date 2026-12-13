@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-11T10:19:54+00:00",
+  "status": "archived_incomplete_no_training",
+  "identity": {
+    "name": "fsi-lab01-base-mc6b",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "created_at": "2026-12-11T08:14:17.761027+00:00",
+    "create_requested_at": "2026-12-11T08:14:40.922298+00:00",
+    "accepted_at": "2026-12-11T08:14:51.505774+00:00",
+    "request": {
+      "properties": {
+        "acceleratorType": "A100_80GB",
+        "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+        "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+        "versionUpgradeOption": "NoAutoUpgrade"
+      },
+      "sku": {
+        "capacity": 1,
+        "name": "GlobalManagedCompute"
+      }
+    }
+  },
+  "closed_status": "deleted",
+  "deleted_at": "2026-12-11T10:16:58.704456+00:00",
+  "packs": [
+    {
+      "pack": "a-extract",
+      "saved_main_rows": 420,
+      "response_count": 420,
+      "archive": "outputs/pattern-evaluation/a-extract/base-interrupted-mc6b",
+      "response_file_hashes_sha256": "b4e24d51aa013e2148c981ea64702a33b449921f3d641a95185121aeb843da44",
+      "main_evidence": "evidence/lab01/trackA/runs/base.json",
+      "main_evidence_sha256": "ef551d1b755643d817fe79d09891c5df72c082b9c53b5ee648c7c691dd34ce4f"
+    },
+    {
+      "pack": "a-code",
+      "saved_main_rows": 420,
+      "response_count": 1011,
+      "archive": "outputs/pattern-evaluation/a-code/base-interrupted-mc6b",
+      "response_file_hashes_sha256": "fd518f446233e63cba82758463f859c03d333875f0c4c50ada71235fe1412e74",
+      "main_evidence": "evidence/lab02/trackA/runs/base.json",
+      "main_evidence_sha256": "eecf4d5c064f6332e4624a70df2eca6c18ccd9e0cbf31c313aa11383600aa8c2"
+    },
+    {
+      "pack": "b-extract",
+      "saved_main_rows": 420,
+      "response_count": 420,
+      "archive": "outputs/pattern-evaluation/b-extract/base-interrupted-mc6b",
+      "response_file_hashes_sha256": "270114476af6580a927f16bd3cffbaf56295cd833fc32c79e73f807816ab6b77",
+      "main_evidence": "evidence/lab01/trackB/runs/base.json",
+      "main_evidence_sha256": "4bc9758ac06bd0392fe7fd445666547b11619e94f071a01809b83414994838a2"
+    },
+    {
+      "pack": "b-code",
+      "saved_main_rows": 420,
+      "response_count": 420,
+      "archive": "outputs/pattern-evaluation/b-code/base-interrupted-mc6b",
+      "response_file_hashes_sha256": "557c40fc91edf9835d30bc3f38893cb2c40095e3d7b1f42d6833255bd16e0938",
+      "main_evidence": "evidence/lab02/trackB/runs/base.json",
+      "main_evidence_sha256": "f51ad63b9a3e001701d8430fb395155f18ff0aabbfba54a5bf475871d7173896"
+    }
+  ],
+  "missing_calls": {
+    "a-code": 209,
+    "b-code": 900
+  },
+  "reason": "Original durable jobs were lost. Recovery reached the unchanged 180-second fresh-call cutoff before sweeps completed.",
+  "selection": "Preserve every response. Repeat the entire baseline under a new creation; do not combine incarnations or select scores.",
+  "undo": "Before creating any replacement base cache, rename each archive back to base. No files were deleted.",
+  "main_evidence_snapshot_commit": "39f2c38"
+}

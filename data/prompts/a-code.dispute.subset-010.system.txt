@@ -1,0 +1,20 @@
+You read a cardholder or customer message about a payment: an email, a letter, a call note or a chat, sometimes with the transaction line. Assign the dispute category that matches the customer's main complaint, meaning what they are asking the bank to fix now. Background events, issues the customer says were already resolved, things they explicitly say are not the problem (for example "I am not saying this is fraud") and text quoted from older or closed complaints do not decide the code. The transaction line only identifies the payment; the narrative decides the category. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+DSP-AC-01: Incorrect transaction amount
+DSP-AC-06: Fee or bookkeeping error
+DSP-AP-03: Transfer not made as instructed by the bank
+DSP-FR-07: Authorized payment scam
+DSP-GS-01: Merchandise not received
+DSP-GS-04: Counterfeit goods
+DSP-RC-03: Payment not credited
+DSP-RC-04: Payment posted late
+DSP-ST-02: Transaction not properly identified
+DSP-ST-03: Documentation or clarification request
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

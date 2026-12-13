@@ -1,0 +1,107 @@
+{
+  "exact_inputs": {
+    "overlaps": [],
+    "record_counts": {
+      "test": 300,
+      "train": 1001,
+      "validation": 200
+    },
+    "sha256": {
+      "test": "b773d6e31c06adf89105fb72012af8e9229c7c0adc71124730192100e67a0503",
+      "train": "a9d11637d22c00bdd7016f25ab54b5538e96fd1af125f26b23688beec31f020f",
+      "validation": "f26d2c5f7d9e96be7e365ae2975bba5e58e4d9a0b5f61e8bc26bd3ba1c81881f"
+    },
+    "splits": {
+      "test": "test.jsonl",
+      "train": "train.jsonl",
+      "validation": "validation.jsonl"
+    }
+  },
+  "limitations": [
+    "Credential and contact-pattern scans are heuristics, not a PII certification.",
+    "Exact and normalized input checks do not detect every semantic paraphrase."
+  ],
+  "normalized_inputs": {
+    "overlaps": [],
+    "record_counts": {
+      "test": 300,
+      "train": 1001,
+      "validation": 200
+    },
+    "sha256": {
+      "test": "b773d6e31c06adf89105fb72012af8e9229c7c0adc71124730192100e67a0503",
+      "train": "a9d11637d22c00bdd7016f25ab54b5538e96fd1af125f26b23688beec31f020f",
+      "validation": "f26d2c5f7d9e96be7e365ae2975bba5e58e4d9a0b5f61e8bc26bd3ba1c81881f"
+    },
+    "splits": {
+      "test": "test.jsonl",
+      "train": "train.jsonl",
+      "validation": "validation.jsonl"
+    }
+  },
+  "source_id_isolation": {
+    "overlaps": [],
+    "rows": 1501,
+    "unique": 1501
+  },
+  "test": {
+    "bytes": 48350,
+    "duplicate_prompts": 0,
+    "duplicate_rows": 0,
+    "issues": [],
+    "path": "test.jsonl",
+    "roles": {},
+    "rows": 300,
+    "sha256": "b773d6e31c06adf89105fb72012af8e9229c7c0adc71124730192100e67a0503",
+    "unique_rows": 300,
+    "valid": true
+  },
+  "train": {
+    "bytes": 2096651,
+    "duplicate_prompts": 0,
+    "duplicate_rows": 0,
+    "issues": [],
+    "path": "train.jsonl",
+    "roles": {
+      "assistant": 1001,
+      "system": 1001,
+      "user": 1001
+    },
+    "rows": 1001,
+    "sha256": "a9d11637d22c00bdd7016f25ab54b5538e96fd1af125f26b23688beec31f020f",
+    "unique_rows": 1001,
+    "valid": true
+  },
+  "v2_probe": {
+    "bytes": 21266,
+    "duplicate_prompts": 0,
+    "duplicate_rows": 0,
+    "issues": [],
+    "path": "v2_probe.jsonl",
+    "roles": {
+      "assistant": 10,
+      "system": 10,
+      "user": 10
+    },
+    "rows": 10,
+    "sha256": "8feab1b10973a58c69c9385d5c9aea385d872cecd6cbd8ebd3ebee3961471f48",
+    "unique_rows": 10,
+    "valid": true
+  },
+  "validation": {
+    "bytes": 418633,
+    "duplicate_prompts": 0,
+    "duplicate_rows": 0,
+    "issues": [],
+    "path": "validation.jsonl",
+    "roles": {
+      "assistant": 200,
+      "system": 200,
+      "user": 200
+    },
+    "rows": 200,
+    "sha256": "f26d2c5f7d9e96be7e365ae2975bba5e58e4d9a0b5f61e8bc26bd3ba1c81881f",
+    "unique_rows": 200,
+    "valid": true
+  }
+}

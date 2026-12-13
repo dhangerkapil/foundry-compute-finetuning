@@ -1,0 +1,74 @@
+{
+  "started_at": "2026-12-11T14:09:34+00:00",
+  "target_capacity": 100,
+  "changes": [
+    {
+      "pack": "a-code",
+      "deployment": "fsi-lab02-a-code-6a01",
+      "requested_at": "2026-12-11T14:09:37+00:00",
+      "before_capacity": 350,
+      "after_capacity": 100,
+      "created_at": "2026-12-11T13:15:10.9020228Z",
+      "model": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01"
+      },
+      "status": "confirmed",
+      "request_status": 200,
+      "confirmed_at": "2026-12-11T14:09:39+00:00",
+      "rate_limits": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 100
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 100000
+        }
+      ],
+      "before_sha256": "f17750e94ec3757611c9e1734f8afe40065558c404cb11bfb95c26294a2a61aa",
+      "after_sha256": "28a9fef36e4717a68fcbebb3b6967a1533f64dbc617bed054b82534bbabd374a"
+    },
+    {
+      "pack": "b-code",
+      "deployment": "fsi-lab02-b-code-6a01",
+      "requested_at": "2026-12-11T14:09:39+00:00",
+      "before_capacity": 350,
+      "after_capacity": 100,
+      "created_at": "2026-12-11T13:25:22.2908018Z",
+      "model": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01"
+      },
+      "status": "confirmed",
+      "request_status": 200,
+      "confirmed_at": "2026-12-11T14:09:41+00:00",
+      "rate_limits": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 100
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 100000
+        }
+      ],
+      "before_sha256": "2534f2d804302e5bbb0039c9d6d246dd67274cc418dc4f4e46b818bd541c5580",
+      "after_sha256": "f0689efad4220fa2f084c9f7baa175f19c32628a9c5c606c3925c576ee048d56"
+    }
+  ],
+  "reason": "Observed token rate limiting; fixed model, creation, frozen prompts and decoding options retained",
+  "cost_basis": "Existing GlobalStandard token rate and hosting allowance retained; actual invoice unverified",
+  "latency_caveat": "Observed coding latencies span capacity phases; they do not isolate tuning or steady-state throughput",
+  "undo_command": ".venv\\Scripts\\python.exe -m outputs.lab01.scale_coding_capacity 100",
+  "quota_before": {
+    "currentValue": 1000,
+    "limit": 1000,
+    "unit": "Count"
+  },
+  "completed_at": "2026-12-11T14:09:41+00:00"
+}

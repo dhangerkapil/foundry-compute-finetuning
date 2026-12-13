@@ -1,0 +1,823 @@
+{
+ "name": "FCA PS25/19 complaints reporting product and issue slice",
+ "version": "1.0",
+ "source": "FCA Policy Statement PS25/19, Annex 2 'Product and service categories' (product and service categories and complaint issue categories for the new consolidated complaints return)",
+ "source_url": "https://www.fca.org.uk/publication/policy/ps25-19.pdf",
+ "licence": "Copyright Financial Conduct Authority 2025 (as stated in the PDF); categories quoted as facts for reference",
+ "retrieved": "2026-12-10",
+ "notes": "Categories come from Annex 2 of PS25/19 (PDF pages 33 to 68; printed page numbers match PDF page numbers). Banking and Savings products: pages 33-35; Banking/Savings complaint issue: pages 35-36. General Insurance products: pages 39-42; Insurance complaint issue (General Insurance/Pure Protection): pages 44-45. Payment Services products: page 54; Payment Services complaint issue: pages 55-57. Annex 2 also covers mortgages, pure protection, retirement and decumulation, investments, CMCs and consumer credit lending products; consumer credit lending (including credit cards, page 60) has product categories but no separate complaint issue table in Annex 2, so credit cards are not in this slice. Slice rule: 40 product and issue pairs chosen by hand for retail banking (personal current accounts, overdrafts, packaged accounts), cards and payments (debit cards, Faster Payments, international transfers, money remittance, e-money, ATM withdrawals) and personal general insurance (motor, buildings and contents, travel, pet, card protection, gadget). The pairing of a product with an issue is a workshop choice; the PDF defines products and issues as separate lists per sector. parent and product are the product text and name and issue the issue text exactly as written in the PDF (text extracted with pdftotext). pdf_pages gives the PDF page of the product and of the issue. definition and cues are original text, not FCA text.",
+ "labels": [
+  {
+   "code": "FCA-ATM-01",
+   "name": "Charges, Fees and Commission",
+   "parent": "ATM withdrawals",
+   "definition": "The customer objects to fees charged for taking cash out of a cash machine.",
+   "cues": [
+    "I was charged to withdraw my own cash",
+    "the cash machine fee wasn't shown on screen",
+    "I was charged a fee abroad I didn't expect",
+    "two withdrawal fees for one transaction"
+   ],
+   "product_group": "Payment Services products",
+   "product": "ATM withdrawals",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Charges, Fees and Commission",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-BC-01",
+   "name": "Claim Outcome",
+   "parent": "Buildings and Contents Insurance",
+   "definition": "The customer disagrees with the outcome of their home buildings and contents claim, such as a rejection or low settlement.",
+   "cues": [
+    "they rejected my flood claim saying it was wear and tear",
+    "the offer won't even cover the repairs",
+    "they've applied an exclusion I was never told about",
+    "they only paid for part of the stolen items"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Buildings and Contents Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Claim Outcome",
+   "pdf_pages": {
+    "product": 39,
+    "issue": 45
+   },
+   "issue_subgroup": "Claims (to only be completed by insurers)"
+  },
+  {
+   "code": "FCA-BC-02",
+   "name": "Mis-selling/ Non-Disclosure/ Misrepresentation",
+   "parent": "Buildings and Contents Insurance",
+   "definition": "The policy may not have suited the customer, or a claim was refused because information about the home was said to be wrong or missing.",
+   "cues": [
+    "they refused my claim saying I didn't disclose something",
+    "the broker filled in the form wrongly for me",
+    "the policy wasn't right for a listed building",
+    "I was never asked about the extension"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Buildings and Contents Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Mis-selling/ Non-Disclosure/ Misrepresentation",
+   "pdf_pages": {
+    "product": 39,
+    "issue": 44
+   },
+   "issue_subgroup": "Advising, Selling, Arranging and Renewing"
+  },
+  {
+   "code": "FCA-BC-03",
+   "name": "Customer Service and Policy Administration",
+   "parent": "Buildings and Contents Insurance",
+   "definition": "The customer is unhappy with the service or admin on their home insurance policy, such as documents or changes not handled properly.",
+   "cues": [
+    "I still haven't received my policy documents",
+    "they didn't update my address when I moved",
+    "the renewal was processed even though I cancelled",
+    "nobody answers my emails about the policy"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Buildings and Contents Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Customer Service and Policy Administration",
+   "pdf_pages": {
+    "product": 39,
+    "issue": 44
+   },
+   "issue_subgroup": "Product Performance, General Admin and Customer Service"
+  },
+  {
+   "code": "FCA-CPI-01",
+   "name": "Mis-selling/ Non-Disclosure/ Misrepresentation",
+   "parent": "Card Protection Insurance",
+   "definition": "The customer believes card protection cover was sold to them when it was not suitable or not explained properly.",
+   "cues": [
+    "I was sold card protection I never needed",
+    "they said it was compulsory with my card",
+    "I didn't realise I was paying for this every year",
+    "the cover duplicates what my bank already gives"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Card Protection Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Mis-selling/ Non-Disclosure/ Misrepresentation",
+   "pdf_pages": {
+    "product": 39,
+    "issue": 44
+   },
+   "issue_subgroup": "Advising, Selling, Arranging and Renewing"
+  },
+  {
+   "code": "FCA-DCC-01",
+   "name": "Chargebacks",
+   "parent": "Debit cards/cash cards",
+   "definition": "The customer is unhappy with how the card issuer handled a request to reverse a debit card payment disputed with a merchant.",
+   "cues": [
+    "the bank refused my chargeback for goods that never arrived",
+    "they reversed the refund after a few weeks",
+    "I asked for a chargeback and heard nothing",
+    "the shop went bust and my card provider won't help"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Debit cards/cash cards",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Chargebacks",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-DCC-02",
+   "name": "Disputed transactions - card payments",
+   "parent": "Debit cards/cash cards",
+   "definition": "The customer contests a payment taken on their debit or cash card and is unhappy with how the dispute was handled.",
+   "cues": [
+    "there's a card payment on my statement I don't recognise",
+    "I was charged twice for the same purchase",
+    "the amount taken was more than I agreed",
+    "the bank says the payment is valid but it isn't"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Debit cards/cash cards",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Disputed transactions - card payments",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 57
+   }
+  },
+  {
+   "code": "FCA-DCC-03",
+   "name": "Fraud - unauthorised payments",
+   "parent": "Debit cards/cash cards",
+   "definition": "Payments were taken from the customer's debit or cash card without their consent after fraud or theft.",
+   "cues": [
+    "my card was stolen and used before I could cancel it",
+    "payments went out that I never made",
+    "someone cloned my card abroad",
+    "the bank says I must have authorised it but I didn't"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Debit cards/cash cards",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Fraud - unauthorised payments",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 56
+   }
+  },
+  {
+   "code": "FCA-DCC-04",
+   "name": "Account Operation - Blocks and Suspensions",
+   "parent": "Debit cards/cash cards",
+   "definition": "The customer's debit or cash card was blocked or suspended, stopping them paying or getting at their money.",
+   "cues": [
+    "my card keeps getting declined at the till",
+    "they blocked my card for security and won't unblock it",
+    "I was stuck abroad with a suspended card",
+    "every online payment is being stopped"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Debit cards/cash cards",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Account Operation - Blocks and Suspensions",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-DCC-05",
+   "name": "Digital wallets - card/ account takeover fraud",
+   "parent": "Debit cards/cash cards",
+   "definition": "A fraudster added the customer's debit card to a digital wallet or took over the wallet and used it to spend.",
+   "cues": [
+    "someone added my card to their phone wallet",
+    "payments were made from a phone that isn't mine",
+    "I never got a code but my card was registered elsewhere",
+    "my wallet was taken over and money spent"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Debit cards/cash cards",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Digital wallets - card/ account takeover fraud",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-DCC-06",
+   "name": "Continuous payment authorities - cancellation issues and disputed payments",
+   "parent": "Debit cards/cash cards",
+   "definition": "The card issuer made it hard to cancel a recurring card payment or to get back payments taken after cancelling.",
+   "cues": [
+    "I cancelled the subscription but they keep taking money",
+    "the bank told me to contact the merchant instead of stopping it",
+    "a recurring payment came out after I cancelled",
+    "I can't get the gym payments stopped on my card"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Debit cards/cash cards",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Continuous payment authorities - cancellation issues and disputed payments",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-EM-01",
+   "name": "Account access - app functionality issues",
+   "parent": "E-money (issuing/ distributing/redeeming)",
+   "definition": "The customer cannot use their e-money account properly because of problems with the app.",
+   "cues": [
+    "the app won't let me log in",
+    "I can't top up because the app keeps freezing",
+    "the send money button doesn't work",
+    "my balance won't load in the app"
+   ],
+   "product_group": "Payment Services products",
+   "product": "E-money (issuing/ distributing/redeeming)",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Account access - app functionality issues",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-EM-02",
+   "name": "Account access - customer due diligence checks and/or application declined",
+   "parent": "E-money (issuing/ distributing/redeeming)",
+   "definition": "The customer's e-money account was refused or restricted because of identity checks or not meeting the provider's requirements.",
+   "cues": [
+    "they keep rejecting my ID photos",
+    "my application was declined with no reason",
+    "my account is locked until I verify again",
+    "I've sent proof of address three times"
+   ],
+   "product_group": "Payment Services products",
+   "product": "E-money (issuing/ distributing/redeeming)",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Account access - customer due diligence checks and/or application declined",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-EM-03",
+   "name": "Account closures/ terminations",
+   "parent": "E-money (issuing/ distributing/redeeming)",
+   "definition": "The customer's e-money account was closed or terminated and they are unhappy with how it was done.",
+   "cues": [
+    "they closed my account and kept my balance",
+    "I got an email saying my account is terminated",
+    "I can't get my money back after closure",
+    "they shut my wallet without explaining why"
+   ],
+   "product_group": "Payment Services products",
+   "product": "E-money (issuing/ distributing/redeeming)",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Account closures/ terminations",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-FPS-01",
+   "name": "Fraud - authorised push payments (APP) - FPS",
+   "parent": "Credit transfer - FPS",
+   "definition": "The customer was tricked into sending a Faster Payment to a fraudster and is unhappy with the firm's response.",
+   "cues": [
+    "I was scammed into moving my savings to a safe account",
+    "I paid a builder who turned out to be fake",
+    "the bank won't reimburse the money I sent to the scammer",
+    "I thought I was paying my solicitor but it was a fraudster"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Credit transfer - FPS",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Fraud - authorised push payments (APP) - FPS",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 56
+   }
+  },
+  {
+   "code": "FCA-FPS-02",
+   "name": "Payment delays - operational disruptions (including IT issues)",
+   "parent": "Credit transfer - FPS",
+   "definition": "A Faster Payment was delayed because of a system outage or other problem inside the firm.",
+   "cues": [
+    "my transfer didn't arrive because their system was down",
+    "my rent payment was late due to the outage",
+    "the payment has been pending for hours",
+    "they blamed an IT problem for the delay"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Credit transfer - FPS",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Payment delays - operational disruptions (including IT issues)",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-FPS-03",
+   "name": "Payment delays - customer due diligence checks",
+   "parent": "Credit transfer - FPS",
+   "definition": "A Faster Payment was held up while the firm carried out identity or security checks.",
+   "cues": [
+    "my payment was held for security checks",
+    "they want more ID before releasing the transfer",
+    "the house deposit was stuck while they verified me",
+    "nobody told me how long the checks would take"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Credit transfer - FPS",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Payment delays - customer due diligence checks",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 55
+   }
+  },
+  {
+   "code": "FCA-GAD-01",
+   "name": "Product Performance/ Features",
+   "parent": "Gadget (including Mobile Phone) Insurance",
+   "definition": "The gadget or mobile phone insurance is missing a feature or does not work the way it was designed or sold.",
+   "cues": [
+    "the replacement phone isn't like for like",
+    "the cover doesn't include accidental damage after all",
+    "the repair service they promised isn't available",
+    "I can't make a claim through the app"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Gadget (including Mobile Phone) Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Product Performance/ Features",
+   "pdf_pages": {
+    "product": 40,
+    "issue": 44
+   },
+   "issue_subgroup": "Product Performance, General Admin and Customer Service"
+  },
+  {
+   "code": "FCA-INTL-01",
+   "name": "Fraud - authorised push payments (APP) - international payments",
+   "parent": "Credit transfer - International",
+   "definition": "The customer was deceived into sending an international payment to a fraudster.",
+   "cues": [
+    "I sent money overseas for an investment that was a scam",
+    "I was tricked into paying a fake supplier abroad",
+    "the person I sent money to online disappeared",
+    "the bank won't help recover my international transfer"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Credit transfer - International",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Fraud - authorised push payments (APP) - international payments",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 56
+   }
+  },
+  {
+   "code": "FCA-MOT-01",
+   "name": "Claims Handling and Delays",
+   "parent": "Motor Insurance",
+   "definition": "The customer is unhappy with how the insurer handled their motor insurance claim, including how long it took.",
+   "cues": [
+    "my car has been at the garage for weeks waiting on the insurer",
+    "nobody updates me on my claim",
+    "I've had no courtesy car despite being promised one",
+    "the claim is taking forever"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Motor Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Claims Handling and Delays",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 45
+   },
+   "issue_subgroup": "Claims (to only be completed by insurers)"
+  },
+  {
+   "code": "FCA-MOT-02",
+   "name": "Claim Outcome",
+   "parent": "Motor Insurance",
+   "definition": "The customer disagrees with how their motor insurance claim was settled, such as the payout or a refusal.",
+   "cues": [
+    "the payout for my written-off car is far too low",
+    "they've declined my claim on a technicality",
+    "they're refusing to cover the damage",
+    "the valuation is well below what similar cars sell for"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Motor Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Claim Outcome",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 45
+   },
+   "issue_subgroup": "Claims (to only be completed by insurers)"
+  },
+  {
+   "code": "FCA-MOT-03",
+   "name": "Product Fair Value",
+   "parent": "Motor Insurance",
+   "definition": "The customer thinks their motor insurance does not give fair value, for example a premium too high for the cover.",
+   "cues": [
+    "my renewal price went up by hundreds for no reason",
+    "new customers get a better deal than me",
+    "I'm paying a fortune for very basic cover",
+    "the premium is way out of line for what I get"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Motor Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Product Fair Value",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 44
+   },
+   "issue_subgroup": "Product Performance, General Admin and Customer Service"
+  },
+  {
+   "code": "FCA-MR-01",
+   "name": "Misleading/unclear pricing for FX remittance services",
+   "parent": "Money remittance",
+   "definition": "The customer did not understand the true cost of sending money abroad because fees or the exchange rate were not clearly shown.",
+   "cues": [
+    "the exchange rate was much worse than advertised",
+    "my family received far less than I expected",
+    "the fees were hidden in the rate",
+    "they said no fees but took a big cut"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Money remittance",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Misleading/unclear pricing for FX remittance services",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 57
+   }
+  },
+  {
+   "code": "FCA-MR-02",
+   "name": "Services provided by agents and distributors",
+   "parent": "Money remittance",
+   "definition": "The customer had a problem with an agent who handles money transfers on behalf of an authorised firm.",
+   "cues": [
+    "the agent in the shop got the recipient's name wrong",
+    "the local agent wouldn't pay out the money",
+    "the counter staff were rude and unhelpful",
+    "the agent gave me the wrong receipt"
+   ],
+   "product_group": "Payment Services products",
+   "product": "Money remittance",
+   "issue_group": "Payment Services complaint issue",
+   "issue": "Services provided by agents and distributors",
+   "pdf_pages": {
+    "product": 54,
+    "issue": 57
+   }
+  },
+  {
+   "code": "FCA-OD-01",
+   "name": "Irresponsibility of Lending and/or Unaffordability of Product",
+   "parent": "Overdrafts",
+   "definition": "The customer believes the firm gave or increased an overdraft that they could not afford to repay.",
+   "cues": [
+    "they kept raising my overdraft limit even though I was struggling",
+    "I should never have been given an overdraft this big",
+    "I've been stuck in my overdraft for years",
+    "no one checked if I could afford it"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Overdrafts",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Irresponsibility of Lending and/or Unaffordability of Product",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 35
+   }
+  },
+  {
+   "code": "FCA-OD-02",
+   "name": "Price, Sums, Fees and Charges",
+   "parent": "Overdrafts",
+   "definition": "The customer feels the interest or charges on their overdraft are excessive or unfair.",
+   "cues": [
+    "the overdraft interest rate is shocking",
+    "I was charged for going a few pounds over my limit",
+    "the overdraft fees keep piling up",
+    "it costs far more than I was told"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Overdrafts",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Price, Sums, Fees and Charges",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 35
+   }
+  },
+  {
+   "code": "FCA-OD-03",
+   "name": "Financial Difficulties",
+   "parent": "Overdrafts",
+   "definition": "The customer is in financial difficulty with their overdraft and feels the firm has not supported them properly.",
+   "cues": [
+    "I told them I lost my job and they still demanded repayment",
+    "they won't freeze the interest while I get back on my feet",
+    "I asked for a payment plan and got nowhere",
+    "they keep chasing me even though I'm in hardship"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Overdrafts",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Financial Difficulties",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 36
+   }
+  },
+  {
+   "code": "FCA-PCA-01",
+   "name": "Access to Product (inc. temporary restrictions)",
+   "parent": "Personal Current Account",
+   "definition": "The customer cannot open, keep using or fully access their personal current account, for example after a declined application, a restriction or a closure.",
+   "cues": [
+    "my account has been frozen with no warning",
+    "they refused my application to open a current account",
+    "I can't get at my own money",
+    "the bank closed my account without explaining why"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Access to Product (inc. temporary restrictions)",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 35
+   }
+  },
+  {
+   "code": "FCA-PCA-02",
+   "name": "Product Features or Performance",
+   "parent": "Personal Current Account",
+   "definition": "The personal current account or its digital channels do not work or behave as advertised or as agreed.",
+   "cues": [
+    "the banking app keeps crashing when I log in",
+    "the account doesn't do what the advert promised",
+    "I can't set up standing orders online",
+    "the feature I signed up for has disappeared"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Product Features or Performance",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 35
+   }
+  },
+  {
+   "code": "FCA-PCA-03",
+   "name": "Price, Sums, Fees and Charges",
+   "parent": "Personal Current Account",
+   "definition": "The customer feels the fees, charges or interest on the personal current account are unfair or poor value for the service given.",
+   "cues": [
+    "I've been charged a monthly fee I wasn't expecting",
+    "the charges are far too high for a basic account",
+    "they took a fee for a simple transfer",
+    "interest on my balance is much lower than elsewhere"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Price, Sums, Fees and Charges",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 35
+   }
+  },
+  {
+   "code": "FCA-PCA-04",
+   "name": "Errors/Not Following Instructions",
+   "parent": "Personal Current Account",
+   "definition": "The firm made a mistake on the personal current account or did not carry out what the customer asked it to do.",
+   "cues": [
+    "they still haven't updated my address after three requests",
+    "a standing order I cancelled went out again",
+    "the balance shown is wrong",
+    "my name is spelt wrong on the account despite me telling them"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Errors/Not Following Instructions",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 36
+   }
+  },
+  {
+   "code": "FCA-PCA-05",
+   "name": "Delays/Timescales",
+   "parent": "Personal Current Account",
+   "definition": "The firm took too long to deal with a request or change on the personal current account.",
+   "cues": [
+    "it's been weeks and my account switch still isn't done",
+    "I'm still waiting for my new debit card",
+    "they keep saying it will be sorted in a few more days",
+    "the change I asked for is taking far too long"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Delays/Timescales",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 36
+   }
+  },
+  {
+   "code": "FCA-PCA-06",
+   "name": "General administration and customer support during product life",
+   "parent": "Personal Current Account",
+   "definition": "The customer is unhappy with general service or administration on the personal current account that no other category covers.",
+   "cues": [
+    "I can never get through to anyone on the phone",
+    "nobody replied to my secure message",
+    "the branch staff were unhelpful and rude",
+    "I keep getting passed between departments"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "General administration and customer support during product life",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 36
+   }
+  },
+  {
+   "code": "FCA-PCA-07",
+   "name": "Fraud",
+   "parent": "Personal Current Account",
+   "definition": "The customer lost money from the personal current account to fraud and thinks the firm should have stopped it or refunded more.",
+   "cues": [
+    "someone emptied my account and the bank won't refund me",
+    "they should have spotted those payments were not mine",
+    "a fraudster opened an account in my name",
+    "I was scammed and the bank only gave back half"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Personal Current Account",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Fraud",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 36
+   }
+  },
+  {
+   "code": "FCA-PET-01",
+   "name": "Claims Handling and Delays",
+   "parent": "Pet Insurance",
+   "definition": "The customer is unhappy with how slowly or poorly the insurer handled their pet insurance claim.",
+   "cues": [
+    "the vet's claim has been sitting with them for weeks",
+    "they keep asking for the same records",
+    "I've had to pay the vet bill myself while I wait",
+    "no one tells me where my claim is up to"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Pet Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Claims Handling and Delays",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 45
+   },
+   "issue_subgroup": "Claims (to only be completed by insurers)"
+  },
+  {
+   "code": "FCA-PET-02",
+   "name": "Fees and Charges",
+   "parent": "Pet Insurance",
+   "definition": "The customer questions whether a fee or charge on their pet insurance, such as an excess or admin fee, was set or applied properly.",
+   "cues": [
+    "they charged an admin fee to change my policy",
+    "I was charged a cancellation fee nobody mentioned",
+    "the excess taken was higher than in my documents",
+    "they added a fee for paying monthly"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Pet Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Fees and Charges",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 44
+   },
+   "issue_subgroup": "Product Performance, General Admin and Customer Service"
+  },
+  {
+   "code": "FCA-PKG-01",
+   "name": "Mis-Sale",
+   "parent": "Packaged accounts",
+   "definition": "The customer believes they were sold a packaged account that did not suit their needs or was not as described.",
+   "cues": [
+    "I was sold a packaged account I didn't need",
+    "I couldn't even claim on the travel insurance it came with",
+    "nobody told me I was paying for extras",
+    "they upgraded me without asking"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Packaged accounts",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Mis-Sale",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 35
+   }
+  },
+  {
+   "code": "FCA-PKG-02",
+   "name": "Information Provision or Content",
+   "parent": "Packaged accounts",
+   "definition": "The firm did not give clear enough information for the customer to understand what the packaged account included and cost.",
+   "cues": [
+    "I didn't know what benefits came with the account",
+    "the monthly fee was never explained",
+    "the paperwork didn't mention the exclusions",
+    "I only found out what I was paying for after a year"
+   ],
+   "product_group": "Banking and Savings products",
+   "product": "Packaged accounts",
+   "issue_group": "Banking/Savings complaint issue",
+   "issue": "Information Provision or Content",
+   "pdf_pages": {
+    "product": 34,
+    "issue": 36
+   }
+  },
+  {
+   "code": "FCA-TRV-01",
+   "name": "Claim Outcome",
+   "parent": "Travel Insurance",
+   "definition": "The customer disagrees with the decision on their travel insurance claim, such as a refusal or low payment.",
+   "cues": [
+    "they won't pay for my cancelled holiday",
+    "my medical bills abroad were refused",
+    "they paid nowhere near the cost of my lost luggage",
+    "they say my condition wasn't covered"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Travel Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Claim Outcome",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 45
+   },
+   "issue_subgroup": "Claims (to only be completed by insurers)"
+  },
+  {
+   "code": "FCA-TRV-02",
+   "name": "Product Information Disclosure",
+   "parent": "Travel Insurance",
+   "definition": "The information given about the travel insurance cover was unclear, incomplete or inaccurate.",
+   "cues": [
+    "the exclusions were buried in the small print",
+    "nobody explained the cover for pre-existing conditions",
+    "the website said I was covered for this",
+    "the policy summary was confusing"
+   ],
+   "product_group": "General Insurance products",
+   "product": "Travel Insurance",
+   "issue_group": "Insurance complaint issue (General Insurance/Pure Protection)",
+   "issue": "Product Information Disclosure",
+   "pdf_pages": {
+    "product": 41,
+    "issue": 44
+   },
+   "issue_subgroup": "Advising, Selling, Arranging and Renewing"
+  }
+ ]
+}

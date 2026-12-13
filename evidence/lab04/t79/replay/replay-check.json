@@ -1,0 +1,87 @@
+{
+  "runs": {
+    "probe1": [
+      {
+        "run": "probe1",
+        "report": "evidence/lab04/t79/probe1/regrade.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "mismatches": [],
+        "committed_unchanged": true
+      }
+    ],
+    "probe2": [
+      {
+        "run": "probe2",
+        "report": "evidence/lab04/t79/probe2/regrade.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "mismatches": [],
+        "committed_unchanged": true
+      },
+      {
+        "run": "probe2",
+        "report": "evidence/lab04/t79/probe2/missed-defects.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "committed_unchanged": true
+      }
+    ],
+    "probe3": [
+      {
+        "run": "probe3",
+        "report": "evidence/lab04/t79/probe3/regrade.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "mismatches": [],
+        "committed_unchanged": true
+      },
+      {
+        "run": "probe3",
+        "report": "evidence/lab04/t79/probe3/missed-defects.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "committed_unchanged": true
+      }
+    ],
+    "probe4": [
+      {
+        "run": "probe4",
+        "report": "evidence/lab04/t79/probe4/regrade.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "mismatches": [],
+        "committed_unchanged": true
+      },
+      {
+        "run": "probe4",
+        "report": "evidence/lab04/t79/probe4/missed-defects.json",
+        "exit_code": 0,
+        "equal_except_at": true,
+        "fields_differing": [],
+        "committed_unchanged": true
+      }
+    ]
+  },
+  "at": "2026-12-13T08:37:43+00:00",
+  "blocked_modules": [
+    "subprocess",
+    "socket",
+    "ssl",
+    "openai",
+    "azure",
+    "httpx",
+    "requests",
+    "fsi_ft"
+  ],
+  "how": "each offline replay runs in a child python -I with the blocked modules set to None in sys.modules, so it cannot import a client, open a socket or call git",
+  "all_equal_except_at": true,
+  "no_mismatches": true,
+  "committed_reports_unchanged": true
+}

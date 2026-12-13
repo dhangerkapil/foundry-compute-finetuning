@@ -1,0 +1,769 @@
+[
+ {
+  "id": "iban-001",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "GB82 WEST 1234 5698 7654 32"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "iban": "GB82WEST12345698765432",
+   "country": "GB",
+   "error": null
+  },
+  "spec": "SPEC 2.1, 2.4"
+ },
+ {
+  "id": "iban-002",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "gb82 west 1234 5698 7654 32"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "iban": "GB82WEST12345698765432",
+   "country": "GB",
+   "error": null
+  },
+  "spec": "SPEC 2.1 lower case"
+ },
+ {
+  "id": "iban-003",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "SA03 8000 0000 6080 1016 7519"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "iban": "SA0380000000608010167519",
+   "country": "SA",
+   "error": null
+  },
+  "spec": "SPEC 2.3 SA 24"
+ },
+ {
+  "id": "iban-005",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "NO9386011117947"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "iban": "NO9386011117947",
+   "country": "NO",
+   "error": null
+  },
+  "spec": "SPEC 2.3 NO 15"
+ },
+ {
+  "id": "iban-006",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "GB82WEST1234569876543"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "iban": "GB82WEST1234569876543",
+   "country": "GB",
+   "error": "LENGTH"
+  },
+  "spec": "SPEC 2.3 wrong length"
+ },
+ {
+  "id": "iban-007",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "GB83WEST12345698765432"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "iban": "GB83WEST12345698765432",
+   "country": "GB",
+   "error": "CHECKSUM"
+  },
+  "spec": "SPEC 2.4"
+ },
+ {
+  "id": "iban-008",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "GB99WEST12345698760082"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "iban": "GB99WEST12345698760082",
+   "country": "GB",
+   "error": "CHECKSUM"
+  },
+  "spec": "SPEC 2.4 reserved 99"
+ },
+ {
+  "id": "iban-009",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "GB01WEST12345698760003"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "iban": "GB01WEST12345698760003",
+   "country": "GB",
+   "error": "CHECKSUM"
+  },
+  "spec": "SPEC 2.4 reserved 01"
+ },
+ {
+  "id": "iban-010",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "GB00WEST12345698760021"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "iban": "GB00WEST12345698760021",
+   "country": "GB",
+   "error": "CHECKSUM"
+  },
+  "spec": "SPEC 2.4 reserved 00"
+ },
+ {
+  "id": "iban-012",
+  "call": "payval.iban.print_format",
+  "args": [
+   "FR1420041010050500013M02606"
+  ],
+  "kwargs": {},
+  "expected": "FR14 2004 1010 0505 0001 3M02 606",
+  "spec": "SPEC 2.1 print format"
+ },
+ {
+  "id": "iban-013",
+  "call": "payval.iban.check_iban",
+  "args": [
+   "FR14 2004 1010 0505 0001 3M02 606"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "iban": "FR1420041010050500013M02606",
+   "country": "FR",
+   "error": null
+  },
+  "spec": "SPEC 2.4 letters in BBAN"
+ },
+ {
+  "id": "bic-001",
+  "call": "payval.bic.check_bic",
+  "args": [
+   "DEUTDEFF"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "bic11": "DEUTDEFFXXX",
+   "country": "DE",
+   "primary_office": true,
+   "error": null
+  },
+  "spec": "SPEC 3.2 eight characters"
+ },
+ {
+  "id": "bic-002",
+  "call": "payval.bic.check_bic",
+  "args": [
+   "deutdeff500"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "bic11": "DEUTDEFF500",
+   "country": "DE",
+   "primary_office": false,
+   "error": null
+  },
+  "spec": "SPEC 3.2 branch"
+ },
+ {
+  "id": "bic-003",
+  "call": "payval.bic.check_bic",
+  "args": [
+   "NWBKGB2LXXX"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "bic11": "NWBKGB2LXXX",
+   "country": "GB",
+   "primary_office": true,
+   "error": null
+  },
+  "spec": "SPEC 3.2 explicit XXX"
+ },
+ {
+  "id": "bic-004",
+  "call": "payval.bic.check_bic",
+  "args": [
+   "DEUTDEF"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "bic11": null,
+   "country": null,
+   "primary_office": false,
+   "error": "LENGTH"
+  },
+  "spec": "SPEC 3.1 length"
+ },
+ {
+  "id": "bic-005",
+  "call": "payval.bic.check_bic",
+  "args": [
+   "DEUTDE20"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "bic11": null,
+   "country": null,
+   "primary_office": false,
+   "error": "TEST_BIC"
+  },
+  "spec": "SPEC 3.1 test BIC"
+ },
+ {
+  "id": "bic-007",
+  "call": "payval.bic.reachable",
+  "args": [
+   "JE",
+   "GB"
+  ],
+  "kwargs": {},
+  "expected": true,
+  "spec": "SPEC 3.3 alias"
+ },
+ {
+  "id": "bic-008",
+  "call": "payval.bic.reachable",
+  "args": [
+   "RE",
+   "FR"
+  ],
+  "kwargs": {},
+  "expected": true,
+  "spec": "SPEC 3.3 alias"
+ },
+ {
+  "id": "bic-009",
+  "call": "payval.bic.reachable",
+  "args": [
+   "FR",
+   "BE"
+  ],
+  "kwargs": {},
+  "expected": false,
+  "spec": "SPEC 3.3 no alias"
+ },
+ {
+  "id": "ccy-001",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "1500",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": [],
+  "spec": "SPEC 4.1 JPY has no minor units"
+ },
+ {
+  "id": "ccy-002",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "1500.00",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AM12"
+  ],
+  "spec": "SPEC 4.3 trailing zeros still count"
+ },
+ {
+  "id": "ccy-003",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "1.250",
+   "KWD"
+  ],
+  "kwargs": {},
+  "expected": [],
+  "spec": "SPEC 4.1 KWD 3"
+ },
+ {
+  "id": "ccy-004",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "1.2505",
+   "BHD"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AM12"
+  ],
+  "spec": "SPEC 4.3 BHD 3"
+ },
+ {
+  "id": "ccy-005",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "250000.50",
+   "CLP"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AM12"
+  ],
+  "spec": "SPEC 4.1 CLP 0"
+ },
+ {
+  "id": "ccy-006",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "0.00",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AM01"
+  ],
+  "spec": "SPEC 4.4"
+ },
+ {
+  "id": "ccy-007",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "10.00",
+   "XYZ"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AM03"
+  ],
+  "spec": "SPEC 4.1 unsupported currency"
+ },
+ {
+  "id": "ccy-009",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "50000000.01",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AM02"
+  ],
+  "spec": "SPEC 4.5 above limit"
+ },
+ {
+  "id": "ccy-010",
+  "call": "payval.currency.check_amount",
+  "args": [
+   "50000000.00",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": [],
+  "spec": "SPEC 4.5 limit is inclusive"
+ },
+ {
+  "id": "ccy-012",
+  "call": "payval.currency.format_amount",
+  "args": [
+   "1.25",
+   "TND"
+  ],
+  "kwargs": {},
+  "expected": "1.250",
+  "spec": "SPEC 4.6 TND 3"
+ },
+ {
+  "id": "ccy-013",
+  "call": "payval.currency.to_minor",
+  "args": [
+   "1.250",
+   "KWD"
+  ],
+  "kwargs": {},
+  "expected": 1250,
+  "spec": "SPEC 4.6"
+ },
+ {
+  "id": "ccy-014",
+  "call": "payval.currency.to_minor",
+  "args": [
+   "1500",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": 1500,
+  "spec": "SPEC 4.6 zero decimal"
+ },
+ {
+  "id": "ccy-015",
+  "call": "payval.currency.format_amount",
+  "args": [
+   "250000",
+   "CLP"
+  ],
+  "kwargs": {},
+  "expected": "250000",
+  "spec": "SPEC 4.6 no point"
+ },
+ {
+  "id": "cal-001",
+  "call": "payval.calendars.business_day_report",
+  "args": [
+   "2026-04-06",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "date": "2026-04-06",
+   "business_day": false,
+   "covered": true,
+   "adjusted": "2026-04-07"
+  },
+  "spec": "SPEC 6.1 Easter Monday 2026"
+ },
+ {
+  "id": "cal-002",
+  "call": "payval.calendars.business_day_report",
+  "args": [
+   "2026-07-03",
+   [
+    "FEDWIRE"
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "date": "2026-07-03",
+   "business_day": true,
+   "covered": true,
+   "adjusted": "2026-07-03"
+  },
+  "spec": "SPEC 6.2 Saturday holiday not moved"
+ },
+ {
+  "id": "cal-003",
+  "call": "payval.calendars.business_day_report",
+  "args": [
+   "2025-05-05",
+   [
+    "TARGET2",
+    "UK"
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "date": "2025-05-05",
+   "business_day": false,
+   "covered": true,
+   "adjusted": "2025-05-06"
+  },
+  "spec": "SPEC 6.5 joint calendar"
+ },
+ {
+  "id": "cal-005",
+  "call": "payval.calendars.business_day_report",
+  "args": [
+   "2026-12-26",
+   [
+    "UK"
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "date": "2026-12-26",
+   "business_day": false,
+   "covered": true,
+   "adjusted": "2026-12-29"
+  },
+  "spec": "SPEC 6.3 substitute day"
+ },
+ {
+  "id": "cal-008",
+  "call": "payval.calendars.business_day_report",
+  "args": [
+   "2025-05-31",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "date": "2025-05-31",
+   "business_day": false,
+   "covered": true,
+   "adjusted": "2025-06-02"
+  },
+  "spec": "SPEC 6.6 roll across month end"
+ },
+ {
+  "id": "cal-010",
+  "call": "payval.calendars.business_day_report",
+  "args": [
+   "2026-07-06",
+   [
+    "FEDWIRE"
+   ]
+  ],
+  "kwargs": {},
+  "expected": {
+   "date": "2026-07-06",
+   "business_day": true,
+   "covered": true,
+   "adjusted": "2026-07-06"
+  },
+  "spec": "SPEC 6.2 no Monday substitute"
+ },
+ {
+  "id": "cut-001",
+  "call": "payval.cutoff.to_local",
+  "args": [
+   "Europe/London",
+   "2025-03-30T01:00"
+  ],
+  "kwargs": {},
+  "expected": "2025-03-30T02:00",
+  "spec": "SPEC 7.2 switch instant"
+ },
+ {
+  "id": "cut-003",
+  "call": "payval.cutoff.to_local",
+  "args": [
+   "America/New_York",
+   "2025-03-10T21:30"
+  ],
+  "kwargs": {},
+  "expected": "2025-03-10T17:30",
+  "spec": "SPEC 7.2 US summer time"
+ },
+ {
+  "id": "cut-004",
+  "call": "payval.cutoff.to_local",
+  "args": [
+   "America/New_York",
+   "2025-10-28T21:30"
+  ],
+  "kwargs": {},
+  "expected": "2025-10-28T17:30",
+  "spec": "SPEC 7.2 US still on summer time"
+ },
+ {
+  "id": "val-002",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "DE89370400440532013000",
+    "creditor_bic": "COBADEFFXXX",
+    "currency": "EUR",
+    "amount": "1000.00",
+    "received_utc": "2025-06-10T14:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-06-11",
+   "amount": "1000.00",
+   "amount_minor": 100000
+  },
+  "spec": "SPEC 7.4 at the cut-off"
+ },
+ {
+  "id": "val-003",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "DE89370400440532013000",
+    "creditor_bic": "CHASUS33",
+    "currency": "USD",
+    "amount": "1000.00",
+    "received_utc": "2025-03-10T21:30"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-03-11",
+   "amount": "1000.00",
+   "amount_minor": 100000
+  },
+  "spec": "SPEC 7.2 7.4 US cut-off"
+ },
+ {
+  "id": "val-005",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "DE89370400440532013000",
+    "creditor_bic": "CHASUS33",
+    "currency": "USD",
+    "amount": "1000.00",
+    "received_utc": "2025-06-03T02:00",
+    "requested_date": "2025-06-02"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-06-03",
+   "amount": "1000.00",
+   "amount_minor": 100000
+  },
+  "spec": "SPEC 8.3 local receipt day"
+ },
+ {
+  "id": "val-006",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "DE89370400440532013000",
+    "creditor_bic": "COBADEFFXXX",
+    "currency": "EUR",
+    "amount": "1000.00",
+    "received_utc": "2025-06-10T08:00",
+    "requested_date": "2025-06-09"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [
+    "DT01"
+   ],
+   "value_date": null,
+   "amount": "1000.00",
+   "amount_minor": 100000
+  },
+  "spec": "SPEC 8.3 past date"
+ },
+ {
+  "id": "val-007",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "GB82WEST12345698765432",
+    "creditor_bic": "NWBKGB2L",
+    "currency": "GBP",
+    "amount": "250.00",
+    "received_utc": "2025-06-10T13:45"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-06-10",
+   "amount": "250.00",
+   "amount_minor": 25000
+  },
+  "spec": "SPEC 7.1 London cut-off"
+ },
+ {
+  "id": "val-008",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "GB82WEST12345698765432",
+    "creditor_bic": "NWBKGB2L",
+    "currency": "GBP",
+    "amount": "250.00",
+    "received_utc": "2025-05-02T15:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-05-06",
+   "amount": "250.00",
+   "amount_minor": 25000
+  },
+  "spec": "SPEC 6.3 7.4 bank holiday weekend"
+ },
+ {
+  "id": "val-009",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "FR1420041010050500013M02606",
+    "creditor_bic": "BNPAFRPP",
+    "currency": "EUR",
+    "amount": "75.10",
+    "received_utc": "2025-05-02T09:00",
+    "requested_date": "2025-05-05",
+    "debit_currency": "GBP"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-05-06",
+   "amount": "75.10",
+   "amount_minor": 7510
+  },
+  "spec": "SPEC 6.4 joint calendar"
+ },
+ {
+  "id": "val-010",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "GB82WEST12345698765432",
+    "creditor_bic": "HBUKJESH",
+    "currency": "EUR",
+    "amount": "75.10",
+    "received_utc": "2025-06-10T08:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [],
+   "value_date": "2025-06-10",
+   "amount": "75.10",
+   "amount_minor": 7510
+  },
+  "spec": "SPEC 3.3 JE serves GB"
+ },
+ {
+  "id": "val-012",
+  "call": "payval.validate.validate_payment",
+  "args": [
+   {
+    "creditor_iban": "BE68539007547034",
+    "creditor_bic": "BNPAFRPP",
+    "currency": "EUR",
+    "amount": "75.10",
+    "received_utc": "2025-06-10T08:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "codes": [
+    "RC01"
+   ],
+   "value_date": null,
+   "amount": "75.10",
+   "amount_minor": 7510
+  },
+  "spec": "SPEC 3.3 not reachable"
+ }
+]

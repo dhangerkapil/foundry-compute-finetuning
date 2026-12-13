@@ -1,0 +1,2563 @@
+{
+  "purpose": "Diagnostic re-query, not reconstruction of missing run 1 responses",
+  "created_at": "2026-12-11T18:08:09+00:00",
+  "original_invalid_count": 44,
+  "options": {
+    "max_completion_tokens": 2048,
+    "reasoning_effort": "low"
+  },
+  "responses": [
+    {
+      "record_id": "lab00-test-001",
+      "captured_at": "2026-12-11T18:08:04+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I'd like to make a new PIN selection."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 14.346148699994956,
+      "request_id": "5c09111c-af23-4091-ba45-c1bb8e37fa93",
+      "raw_response": {
+        "id": "chatcmpl-5c09111c-af23-4091-ba45-c1bb8e37fa93",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "change_pin",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Need card_not_working? Actually change_pin."
+            }
+          }
+        ],
+        "created": 1797012483,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 513,
+          "total_tokens": 535,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-004",
+      "captured_at": "2026-12-11T18:08:04+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "My card hasn't arrived yet."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 14.453040200001851,
+      "request_id": "ec7bebb3-f102-48f5-92dd-2ce5c7cf6871",
+      "raw_response": {
+        "id": "chatcmpl-ec7bebb3-f102-48f5-92dd-2ce5c7cf6871",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "card_arrival",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "pending delivery => card_arrival? Actually hasn't arrived => card_arrival."
+            }
+          }
+        ],
+        "created": 1797012483,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 510,
+          "total_tokens": 538,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-006",
+      "captured_at": "2026-12-11T18:08:04+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do I link my card"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 14.492355600006704,
+      "request_id": "1429bef1-d58c-41cd-864d-cf02f59a03cd",
+      "raw_response": {
+        "id": "chatcmpl-1429bef1-d58c-41cd-864d-cf02f59a03cd",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "That's card_linking."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012483,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 510,
+          "total_tokens": 534,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-009",
+      "captured_at": "2026-12-11T18:08:04+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I want to cancel a transfer right away! Can you help?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 14.541133600003377,
+      "request_id": "80ac4c5d-046e-4e0f-9b3a-12c4b8ddbdb3",
+      "raw_response": {
+        "id": "chatcmpl-80ac4c5d-046e-4e0f-9b3a-12c4b8ddbdb3",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "cancel_transfer",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "That's cancel_transfer."
+            }
+          }
+        ],
+        "created": 1797012483,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 517,
+          "total_tokens": 533,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-010",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Why does my top up say still pending when I used my card to do it."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3722823999996763,
+      "request_id": "72630c0d-be9c-4a85-8af5-62860ebdeade",
+      "raw_response": {
+        "id": "chatcmpl-72630c0d-be9c-4a85-8af5-62860ebdeade",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Seems like pending_top_up."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 521,
+          "total_tokens": 546,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-017",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I am chatting about an order from a long while back.  I never got it to this day and am deeply upset by this!  I want all of my money back!  I just can not accept paying for something I never got."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.30067339999368414,
+      "request_id": "66f53a42-4473-4925-ad94-de4808ac14b0",
+      "raw_response": {
+        "id": "chatcmpl-66f53a42-4473-4925-ad94-de4808ac14b0",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "request_refund",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "This is request_refund."
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 553,
+          "total_tokens": 572,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-022",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How many virtual cards do I get?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.5340832000001683,
+      "request_id": "a3ee301e-89c6-4d71-be6b-1e27367f69f4",
+      "raw_response": {
+        "id": "chatcmpl-a3ee301e-89c6-4d71-be6b-1e27367f69f4",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "getting_virtual_card",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "This is about get_physical_card? no. \"How many virtual cards do I get?\" refers to \"virtual card\" count. Maybe it's \"getting_virtual_card\" but that's about creating one. The question: number of virtual cards? There's label \"disposable_card_limits\" or \"get_disposable_virtual_card\". Likely \"getting_virtual_card\"."
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 84,
+          "prompt_tokens": 512,
+          "total_tokens": 596,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-026",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "how old do i need to be to get an account for myself"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3725421999988612,
+      "request_id": "5fb4cc39-7eee-411c-9792-cf4ee385a930",
+      "raw_response": {
+        "id": "chatcmpl-5fb4cc39-7eee-411c-9792-cf4ee385a930",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "age_limit",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "age_limit"
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 517,
+          "total_tokens": 531,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-028",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "The refund isn't showing up on my account."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3667031000004499,
+      "request_id": "4711bade-c919-4273-a8bd-c31898ac34e5",
+      "raw_response": {
+        "id": "chatcmpl-4711bade-c919-4273-a8bd-c31898ac34e5",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "Refund_not_showing_up",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Refund_not_showing_up"
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 40,
+          "prompt_tokens": 513,
+          "total_tokens": 553,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-039",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do you verify an identity?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.31078960000013467,
+      "request_id": "98a4423e-e88e-45e3-9770-f4d70ab85397",
+      "raw_response": {
+        "id": "chatcmpl-98a4423e-e88e-45e3-9770-f4d70ab85397",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "They want instructions: verify_my_identity."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 511,
+          "total_tokens": 538,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-055",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "In my statement there is a payment that is I do not recognize"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3136797999977716,
+      "request_id": "9a0dee61-0826-4b74-9cb9-221b34b61183",
+      "raw_response": {
+        "id": "chatcmpl-9a0dee61-0826-4b74-9cb9-221b34b61183",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "direct_debit_payment_not_recognised",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "direct_debit_payment_not_recognised\n"
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 517,
+          "total_tokens": 544,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-058",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Why did I only get $20 when I tried to get $100"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.4112368999994942,
+      "request_id": "9b0d48e9-1b91-4223-a28e-5312a4da1c04",
+      "raw_response": {
+        "id": "chatcmpl-9b0d48e9-1b91-4223-a28e-5312a4da1c04",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "wrong_amount_of_cash_received",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "wrong_amount_of_cash_received"
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 518,
+          "total_tokens": 538,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-060",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Are contactless payments enabled on my new card?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3662521000005654,
+      "request_id": "0fad825f-aa4f-45e5-9576-d23d7d919c4c",
+      "raw_response": {
+        "id": "chatcmpl-0fad825f-aa4f-45e5-9576-d23d7d919c4c",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Contactless card not enabled?问题标签: contactless_not_working."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 514,
+          "total_tokens": 550,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-062",
+      "captured_at": "2026-12-11T18:08:05+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "The transfer I just made needs to be cancelled right now. It was my mistake. Please help me cancel it before it goes through!"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.31883680000464665,
+      "request_id": "015f5914-569e-45ac-9d2e-b765867a73ce",
+      "raw_response": {
+        "id": "chatcmpl-015f5914-569e-45ac-9d2e-b765867a73ce",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "This is cancel_transfer."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 531,
+          "total_tokens": 554,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-064",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I tried to make a cash withdrawal and it was declined. Why did this happen?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3756744999991497,
+      "request_id": "5e8d3b0f-d1d0-4264-afde-7370872a561f",
+      "raw_response": {
+        "id": "chatcmpl-5e8d3b0f-d1d0-4264-afde-7370872a561f",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "declined_cash_withdrawal",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "declined_cash_withdrawal"
+            }
+          }
+        ],
+        "created": 1797012484,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 521,
+          "total_tokens": 543,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-067",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "My transfer is pending."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.39707780000026105,
+      "request_id": "14930ebc-0dfe-4d31-9cc0-ad82867840af",
+      "raw_response": {
+        "id": "chatcmpl-14930ebc-0dfe-4d31-9cc0-ad82867840af",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "Transfer pending => pending_transfer.",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 509,
+          "total_tokens": 532,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-075",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Im waiting for my transaction to go through."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.27146199999697274,
+      "request_id": "a6e22fa9-d174-4fef-ae6f-6be57a460db3",
+      "raw_response": {
+        "id": "chatcmpl-a6e22fa9-d174-4fef-ae6f-6be57a460db3",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "pending_card_payment",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "pending_card_payment"
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 513,
+          "total_tokens": 529,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-077",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Oh no!  I lost my card!  Help!"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.45353939999768045,
+      "request_id": "813312d6-d8c6-472b-85aa-543805e195b6",
+      "raw_response": {
+        "id": "chatcmpl-813312d6-d8c6-472b-85aa-543805e195b6",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "lost_or_stolen_card",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Lost or stolen? That's lost_or_stolen_card."
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 516,
+          "total_tokens": 542,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-082",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do I convert currencies with the app?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.42381229999591596,
+      "request_id": "2c2ae977-66d3-413a-8ab8-9b49bcbf6e83",
+      "raw_response": {
+        "id": "chatcmpl-2c2ae977-66d3-413a-8ab8-9b49bcbf6e83",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "exchange_via_app",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "exchange_via_app"
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 513,
+          "total_tokens": 531,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-083",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How long does it take to get my card? Can I choose when to receive it?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2550535999980639,
+      "request_id": "7f1fee12-4e11-4e5f-9cdf-32881d43c5e0",
+      "raw_response": {
+        "id": "chatcmpl-7f1fee12-4e11-4e5f-9cdf-32881d43c5e0",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Card delivery estimate."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 522,
+          "total_tokens": 544,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-111",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do I top up my card?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.3494074999980512,
+      "request_id": "cf414d11-b83e-4bf2-903c-225b49469f6f",
+      "raw_response": {
+        "id": "chatcmpl-cf414d11-b83e-4bf2-903c-225b49469f6f",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "topping_up_by_card",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "top up by card? So \"topping_up_by_card\" category."
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 512,
+          "total_tokens": 542,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-115",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "My address has changed."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.4496428999991622,
+      "request_id": "97d3f2ce-7904-4959-8f12-73fd14b18843",
+      "raw_response": {
+        "id": "chatcmpl-97d3f2ce-7904-4959-8f12-73fd14b18843",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "edit_personal_details",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 509,
+          "total_tokens": 531,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-118",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do I reset the passcode?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.28779560000111815,
+      "request_id": "69c16e29-3dbe-4add-b8ee-4ec1e3a92832",
+      "raw_response": {
+        "id": "chatcmpl-69c16e29-3dbe-4add-b8ee-4ec1e3a92832",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": null
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 512,
+          "total_tokens": 544,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-132",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Why is a transaction showing as pending when I recieved cash from an ATM?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.34711239999887766,
+      "request_id": "15ab3cdb-9fc6-48fa-997a-e72bfee65b7a",
+      "raw_response": {
+        "id": "chatcmpl-15ab3cdb-9fc6-48fa-997a-e72bfee65b7a",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "pending_cash_withdrawal",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "pending_cash_withdrawal"
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 519,
+          "total_tokens": 551,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-149",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "When I put the wrong pin too much, I got blocked, so can you help me unblock my pin"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.29749740000261227,
+      "request_id": "5461743f-6588-4342-bc68-49640d8d86e5",
+      "raw_response": {
+        "id": "chatcmpl-5461743f-6588-4342-bc68-49640d8d86e5",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "This is pin blocked.\npin_blocked",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 525,
+          "total_tokens": 544,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-150",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "What should I do to verify my identity?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.373152600004687,
+      "request_id": "2576642f-b797-4b5a-a449-30cd5823d959",
+      "raw_response": {
+        "id": "chatcmpl-2576642f-b797-4b5a-a449-30cd5823d959",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Need verify_my_identity."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 513,
+          "total_tokens": 537,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-157",
+      "captured_at": "2026-12-11T18:08:06+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Where do I request another card?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.25186480000411393,
+      "request_id": "17b4d475-6e85-4156-91a5-43dea1c6bad8",
+      "raw_response": {
+        "id": "chatcmpl-17b4d475-6e85-4156-91a5-43dea1c6bad8",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "getting_spare_card",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "getting_spare_card"
+            }
+          }
+        ],
+        "created": 1797012485,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 511,
+          "total_tokens": 529,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-163",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do I know if my top up was unsuccessful?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2848273999989033,
+      "request_id": "9b5e6f93-4a1b-4976-88fe-c5ce84584143",
+      "raw_response": {
+        "id": "chatcmpl-9b5e6f93-4a1b-4976-88fe-c5ce84584143",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Check pending_top_up or top_up_failed? Probably pending_top_up."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 515,
+          "total_tokens": 548,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-171",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Can I verify a top up?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2553081000005477,
+      "request_id": "c0fca5cd-d2d2-4cc8-8ba6-10cd0b1ce4ba",
+      "raw_response": {
+        "id": "chatcmpl-c0fca5cd-d2d2-4cc8-8ba6-10cd0b1ce4ba",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Use verify_top_up."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 511,
+          "total_tokens": 535,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-187",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "The expiration date of my card is approaching ."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2718070000046282,
+      "request_id": "8db66af0-ab87-43aa-990a-fbbbcc8a5847",
+      "raw_response": {
+        "id": "chatcmpl-8db66af0-ab87-43aa-990a-fbbbcc8a5847",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "card_about_to_expire",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "card_about_to_expire"
+            }
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 513,
+          "total_tokens": 533,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-192",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Please explain why the transfers shows up as pending?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.29035339999973075,
+      "request_id": "da9692ab-8b06-4b8f-9316-b6ee3e2d5111",
+      "raw_response": {
+        "id": "chatcmpl-da9692ab-8b06-4b8f-9316-b6ee3e2d5111",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "pending_transfer."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 514,
+          "total_tokens": 539,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-216",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Please help in finding my card PIN, thank you!"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 1.0598559000063688,
+      "request_id": "aa0e335a-f33d-450e-b4af-7122a85d545e",
+      "raw_response": {
+        "id": "chatcmpl-aa0e335a-f33d-450e-b4af-7122a85d545e",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "get_physical_card",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "\"get_physical_card\" wrong. Actually need card PIN. label \"get_physical_card\" no. There's \"lost_or_stolen_card\" no. Pin retrieving. Label \"change_pin\"? no. There's \"card_linking\"? no. The right label is \"get_physical_card\"? no. There's \"get_physical_card\" is order. For PIN: \"get_physical_card\" not. There is \"card_linking\"? \"get_physical_card\" contains PIN retrieval when ordering. Possibly \"change_pin\". But finding PIN is \"card_linking\"? Wait there's no specific. Maybe \"change_pin\" covers retrieving? Actually change PIN. For find PIN should be \"get_physical_card\" or \"order_physical_card\"? I think \"get_physical_card\" is for ordering. There's \"order_physical_card\". PIN retrieval: \"get_physical_card\" maybe. I'll choose \"get_physical_card\"."
+            }
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 203,
+          "prompt_tokens": 515,
+          "total_tokens": 718,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-220",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I would like to close my account."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.258200800002669,
+      "request_id": "1deefa2c-4ff8-4bf4-b7f7-da1039488ce6",
+      "raw_response": {
+        "id": "chatcmpl-1deefa2c-4ff8-4bf4-b7f7-da1039488ce6",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "terminate_account",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "terminate_account"
+            }
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 14,
+          "prompt_tokens": 512,
+          "total_tokens": 526,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-231",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How do I top up my account with a cash payment?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.46365300000616116,
+      "request_id": "d4f1db0c-a52a-43ef-9ab0-fe4528586c89",
+      "raw_response": {
+        "id": "chatcmpl-d4f1db0c-a52a-43ef-9ab0-fe4528586c89",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "top_up_by_cash_or_cheque",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "top_up_by_cash_or_cheque"
+            }
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 516,
+          "total_tokens": 540,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-232",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Who else can top up my account"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.7190772000030847,
+      "request_id": "d63c89d5-9b61-404e-a0f2-367a584157de",
+      "raw_response": {
+        "id": "chatcmpl-d63c89d5-9b61-404e-a0f2-367a584157de",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Likely \"top_up_by_card\" or \"top_up_limits\"? But question: \"Who else can top up my account\" indicates third party top-ups? Actually top ups generally from your own card. Maybe ask about authorized third party? There's no direct label; maybe \"top_up_by_card\" covers? But question \"Who else can top up my account\" meaning could someone else add money? That is \"top_up_by_card\". Probably \"top_up_by_card\"."
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 115,
+          "prompt_tokens": 511,
+          "total_tokens": 626,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-235",
+      "captured_at": "2026-12-11T18:08:07+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "How long do card transactions take to clear?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.4198644999996759,
+      "request_id": "4e62b604-89e4-44ac-8ac6-7e331a65a2df",
+      "raw_response": {
+        "id": "chatcmpl-4e62b604-89e4-44ac-8ac6-7e331a65a2df",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "pending_card_payment",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "balance_not_updated_after_bank_transfer? Actually card transactions clearing refers to pending_card_payment? But question: \"How long do card transactions take to clear?\" That's pending_card_payment? The label is pending_card_payment."
+            }
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 55,
+          "prompt_tokens": 513,
+          "total_tokens": 568,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-239",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I do not remember the code, what should I do?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.6282628000044497,
+      "request_id": "3bdd53cd-2bc3-4da3-ab74-1c00713de945",
+      "raw_response": {
+        "id": "chatcmpl-3bdd53cd-2bc3-4da3-ab74-1c00713de945",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "We have a prompt: \"I do not remember the code, what should I do?\" This likely refers to lost passcode? \"Please help me reset my passcode.\" That would be \"passcode_forgotten\".\npasscode_forgotten",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "created": 1797012486,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 61,
+          "prompt_tokens": 516,
+          "total_tokens": 577,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-243",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "My card's expiring, what happens now?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.42932139999902574,
+      "request_id": "d08f4414-366d-4c51-9464-17271e842b7c",
+      "raw_response": {
+        "id": "chatcmpl-d08f4414-366d-4c51-9464-17271e842b7c",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "card_about_to_expire",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "card_about_to_expire"
+            }
+          }
+        ],
+        "created": 1797012487,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 514,
+          "total_tokens": 534,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-249",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Why am I required to verify my identity?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2967852000001585,
+      "request_id": "4725b229-752f-4b8d-8366-ee1720fe5ee0",
+      "raw_response": {
+        "id": "chatcmpl-4725b229-752f-4b8d-8366-ee1720fe5ee0",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "Why_verify_identity.\nwhy_verify_identity",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": null
+            }
+          }
+        ],
+        "created": 1797012487,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 513,
+          "total_tokens": 531,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-251",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I tried to get $100 but I just got $20"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2869088000006741,
+      "request_id": "0c0030d4-a207-4b6c-80d8-8b983f01968c",
+      "raw_response": {
+        "id": "chatcmpl-0c0030d4-a207-4b6c-80d8-8b983f01968c",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "wrong_amount_of_cash_received",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "wrong_amount_of_cash_received"
+            }
+          }
+        ],
+        "created": 1797012487,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 516,
+          "total_tokens": 536,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-264",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Can you provide a reason as to why my transfer did not work?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.49157589999958873,
+      "request_id": "e5e7578f-c302-4dfd-bad4-b62f833e8844",
+      "raw_response": {
+        "id": "chatcmpl-e5e7578f-c302-4dfd-bad4-b62f833e8844",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": "failed_transfer",
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "Possible reasons: transfer failed or canceled etc. The best match: failed_transfer."
+            }
+          }
+        ],
+        "created": 1797012487,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 518,
+          "total_tokens": 546,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        },
+        "prompt_filter_results": null
+      }
+    },
+    {
+      "record_id": "lab00-test-265",
+      "captured_at": "2026-12-11T18:08:09+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "Is there a limit to top-up amounts?"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 1.0942777000018395,
+      "request_id": "fd672e9f-f333-4b9f-80b3-82cc3ddd4060",
+      "raw_response": {
+        "id": "chatcmpl-fd672e9f-f333-4b9f-80b3-82cc3ddd4060",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "top_up_limits"
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012488,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 513,
+          "total_tokens": 535,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-269",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "There is an error, the app says I made an ATM withdrawal and I didn't."
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2805291999975452,
+      "request_id": "513aa1ea-ac3a-4b69-accd-f89234244b44",
+      "raw_response": {
+        "id": "chatcmpl-513aa1ea-ac3a-4b69-accd-f89234244b44",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "cash_withdrawal_not_recognised"
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012487,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 521,
+          "total_tokens": 553,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    },
+    {
+      "record_id": "lab00-test-283",
+      "captured_at": "2026-12-11T18:08:08+00:00",
+      "contract": {
+        "deployment": "fsi-lab00-tuned-b77a",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the banking customer query into exactly one label from the list below.\nReturn only the label exactly as written. Do not explain your answer.\nAllowed labels:\nRefund_not_showing_up\nactivate_my_card\nage_limit\napple_pay_or_google_pay\natm_support\nautomatic_top_up\nbalance_not_updated_after_bank_transfer\nbalance_not_updated_after_cheque_or_cash_deposit\nbeneficiary_not_allowed\ncancel_transfer\ncard_about_to_expire\ncard_acceptance\ncard_arrival\ncard_delivery_estimate\ncard_linking\ncard_not_working\ncard_payment_fee_charged\ncard_payment_not_recognised\ncard_payment_wrong_exchange_rate\ncard_swallowed\ncash_withdrawal_charge\ncash_withdrawal_not_recognised\nchange_pin\ncompromised_card\ncontactless_not_working\ncountry_support\ndeclined_card_payment\ndeclined_cash_withdrawal\ndeclined_transfer\ndirect_debit_payment_not_recognised\ndisposable_card_limits\nedit_personal_details\nexchange_charge\nexchange_rate\nexchange_via_app\nextra_charge_on_statement\nfailed_transfer\nfiat_currency_support\nget_disposable_virtual_card\nget_physical_card\ngetting_spare_card\ngetting_virtual_card\nlost_or_stolen_card\nlost_or_stolen_phone\norder_physical_card\npasscode_forgotten\npending_card_payment\npending_cash_withdrawal\npending_top_up\npending_transfer\npin_blocked\nreceiving_money\nrequest_refund\nreverted_card_payment?\nsupported_cards_and_currencies\nterminate_account\ntop_up_by_bank_transfer_charge\ntop_up_by_card_charge\ntop_up_by_cash_or_cheque\ntop_up_failed\ntop_up_limits\ntop_up_reverted\ntopping_up_by_card\ntransaction_charged_twice\ntransfer_fee_charged\ntransfer_into_account\ntransfer_not_received_by_recipient\ntransfer_timing\nunable_to_verify_identity\nverify_my_identity\nverify_source_of_funds\nverify_top_up\nvirtual_card_not_working\nvisa_or_mastercard\nwhy_verify_identity\nwrong_amount_of_cash_received\nwrong_exchange_rate_for_cash_withdrawal\n"
+          },
+          {
+            "role": "user",
+            "content": "I do not have what is required to prove my identity"
+          }
+        ],
+        "options": {
+          "max_completion_tokens": 2048,
+          "reasoning_effort": "low"
+        }
+      },
+      "latency_seconds": 0.2753711999976076,
+      "request_id": "afffc349-ba79-4216-9916-0bc73bb1cfa0",
+      "raw_response": {
+        "id": "chatcmpl-afffc349-ba79-4216-9916-0bc73bb1cfa0",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "content": null,
+              "refusal": null,
+              "role": "assistant",
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": null,
+              "reasoning": "\"unable_to_verify_identity\""
+            },
+            "stop_reason": null
+          }
+        ],
+        "created": 1797012487,
+        "model": "rp-d008979f665366830fb9a639390f6678-1",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 515,
+          "total_tokens": 541,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": null,
+          "audio_prompt_tokens": 0
+        }
+      }
+    }
+  ]
+}

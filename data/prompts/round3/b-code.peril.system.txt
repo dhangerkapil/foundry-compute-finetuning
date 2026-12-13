@@ -1,0 +1,104 @@
+Task: read a commercial insurance submission packet (broker covering email, schedule of values, one or more loss runs, prior coverage summary, sometimes a follow-up email, an updated valuation of a loss run or a duplicate attachment) and code the perils of the losses.
+
+Return the distinct peril codes of the claims listed in the loss runs, as one list sorted by code. Each claim has one peril: the proximate cause written in its description (for example "Burst pipe in ceiling" is a burst pipe, "Hail damage to roof" is hail). Several claims with the same peril give that code once.
+
+Rules:
+- Code only claims listed in a loss run. Causes mentioned in the email, the risk details or the prior coverage summary are not claims.
+- A duplicate attachment or an earlier valuation of the same loss run adds no claims; the claims are the same.
+- When the loss runs list no claims, return an empty list.
+- Never invent a code. Use only codes from the list below.
+
+The user message is a packet of documents. Each document starts with a header line "=== Document k of n: <type>, <date>, <source> ===". The header date is when the document was received, logged or uploaded; it is not a fact about the case unless the task says so.
+
+General rules:
+- Return only one JSON object with one key, "code", whose value is a list of allowed codes sorted by code. No other text, no markdown.
+- Do not compute totals, regulatory outcomes, deadlines or flags.
+
+Allowed codes:
+PRL-AGR-01: Drought
+PRL-AGR-02: Excess moisture or prevented planting
+PRL-AGR-03: Frost or freeze on crops
+PRL-BIT-01: Civil authority closure
+PRL-BIT-02: Supplier or customer disruption
+PRL-BIT-03: Off-premises utility failure
+PRL-CRM-01: Burglary with forced entry
+PRL-CRM-02: Theft without forced entry
+PRL-CRM-03: Robbery
+PRL-CRM-04: Employee dishonesty
+PRL-CRM-05: Social engineering payment fraud
+PRL-CRM-06: Vandalism to property
+PRL-CRM-07: Mysterious disappearance
+PRL-CYB-01: Ransomware
+PRL-CYB-02: Data breach
+PRL-CYB-03: Email account compromise
+PRL-CYB-04: Non-malicious system failure
+PRL-EQB-01: Mechanical breakdown
+PRL-EQB-02: Electrical breakdown
+PRL-EQB-03: Boiler or pressure vessel failure
+PRL-EQB-04: Utility power surge
+PRL-EQB-05: Spoilage after breakdown
+PRL-ERT-01: Earthquake
+PRL-ERT-02: Subsidence
+PRL-ERT-03: Sinkhole collapse
+PRL-FIR-01: Kitchen or cooking fire
+PRL-FIR-02: Electrical fire
+PRL-FIR-03: Wildfire
+PRL-FIR-04: Arson suspected
+PRL-FIR-05: Heating or chimney fire
+PRL-FIR-06: Smoke damage without fire
+PRL-FIR-07: Explosion
+PRL-FLD-01: River flood
+PRL-FLD-02: Storm surge
+PRL-FLD-03: Surface water
+PRL-FLD-04: Groundwater seepage
+PRL-LIA-01: Slip, trip or fall
+PRL-LIA-02: Product liability injury
+PRL-LIA-03: Professional error or omission
+PRL-LIA-04: Damage to third-party property during work
+PRL-LIA-05: Dog or animal bite
+PRL-MAR-01: Cargo wet damage
+PRL-MAR-02: Cargo theft or shortage in transit
+PRL-MAR-03: Temperature deviation in transit
+PRL-MAR-04: General average
+PRL-MAR-05: Vessel grounding or collision
+PRL-MAR-06: Inland transit accident
+PRL-OTH-01: Vehicle impact to building
+PRL-OTH-02: Falling object
+PRL-OTH-03: Structural collapse
+PRL-OTH-04: Accidental damage
+PRL-PET-01: Pet accident injury
+PRL-PET-02: Pet illness
+PRL-TRV-01: Trip cancellation or interruption
+PRL-TRV-02: Baggage lost or delayed
+PRL-TRV-03: Medical emergency abroad
+PRL-VEH-01: Rear-end collision
+PRL-VEH-02: Intersection or side-impact collision
+PRL-VEH-03: Single-vehicle collision
+PRL-VEH-04: Hit while parked
+PRL-VEH-05: Animal strike
+PRL-VEH-06: Glass breakage
+PRL-VEH-07: Vehicle vandalism
+PRL-VEH-08: Vehicle theft
+PRL-VEH-09: Theft from vehicle
+PRL-VEH-10: Vehicle fire
+PRL-WKC-01: Acute workplace injury
+PRL-WKC-02: Gradual or occupational injury
+PRL-WTH-01: Windstorm
+PRL-WTH-02: Hurricane or named storm wind
+PRL-WTH-03: Tornado
+PRL-WTH-04: Hail
+PRL-WTH-05: Lightning
+PRL-WTH-06: Weight of snow or ice
+PRL-WTH-07: Ice dam
+PRL-WTH-08: Freezing of plumbing
+PRL-WTH-09: Wind-driven rain
+PRL-WTR-01: Burst pipe
+PRL-WTR-02: Appliance leak
+PRL-WTR-03: Roof leak
+PRL-WTR-04: Sewer or drain backup
+PRL-WTR-05: Sump pump failure
+PRL-WTR-06: Gradual leak
+PRL-WTR-07: Sprinkler leakage
+
+JSON schema:
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"code":{"type":"array","items":{"type":"string","enum":["PRL-AGR-01","PRL-AGR-02","PRL-AGR-03","PRL-BIT-01","PRL-BIT-02","PRL-BIT-03","PRL-CRM-01","PRL-CRM-02","PRL-CRM-03","PRL-CRM-04","PRL-CRM-05","PRL-CRM-06","PRL-CRM-07","PRL-CYB-01","PRL-CYB-02","PRL-CYB-03","PRL-CYB-04","PRL-EQB-01","PRL-EQB-02","PRL-EQB-03","PRL-EQB-04","PRL-EQB-05","PRL-ERT-01","PRL-ERT-02","PRL-ERT-03","PRL-FIR-01","PRL-FIR-02","PRL-FIR-03","PRL-FIR-04","PRL-FIR-05","PRL-FIR-06","PRL-FIR-07","PRL-FLD-01","PRL-FLD-02","PRL-FLD-03","PRL-FLD-04","PRL-LIA-01","PRL-LIA-02","PRL-LIA-03","PRL-LIA-04","PRL-LIA-05","PRL-MAR-01","PRL-MAR-02","PRL-MAR-03","PRL-MAR-04","PRL-MAR-05","PRL-MAR-06","PRL-OTH-01","PRL-OTH-02","PRL-OTH-03","PRL-OTH-04","PRL-PET-01","PRL-PET-02","PRL-TRV-01","PRL-TRV-02","PRL-TRV-03","PRL-VEH-01","PRL-VEH-02","PRL-VEH-03","PRL-VEH-04","PRL-VEH-05","PRL-VEH-06","PRL-VEH-07","PRL-VEH-08","PRL-VEH-09","PRL-VEH-10","PRL-WKC-01","PRL-WKC-02","PRL-WTH-01","PRL-WTH-02","PRL-WTH-03","PRL-WTH-04","PRL-WTH-05","PRL-WTH-06","PRL-WTH-07","PRL-WTH-08","PRL-WTH-09","PRL-WTR-01","PRL-WTR-02","PRL-WTR-03","PRL-WTR-04","PRL-WTR-05","PRL-WTR-06","PRL-WTR-07"]},"uniqueItems":true,"maxItems":84}},"required":["code"],"additionalProperties":false}

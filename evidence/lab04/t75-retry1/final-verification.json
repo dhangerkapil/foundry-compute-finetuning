@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-12T00:14:42.222043+00:00",
+  "status": "passed",
+  "task": "T75",
+  "scope": "Final corrected-run lifecycle, evidence and documentation",
+  "tests": {
+    "J646": {
+      "passed": 23,
+      "scope": "focused finalizer regression tests"
+    },
+    "J656": {
+      "passed": 141,
+      "scope": "finalizer, serving, artifact cleanup, telemetry, report, serving accounting"
+    }
+  },
+  "notebook": {
+    "at": "2026-12-12T00:12:19+00:00",
+    "status": "passed",
+    "notebook_sha256": "b006fdce493ae93ec8892ba1e6c1e2a048ffa997286fdd291fbb2500969679e0",
+    "cells": 22,
+    "code_cells": 10,
+    "executed_code_cells": 10,
+    "cloud_calls": 0,
+    "cloud_call_guard": "httpx and subprocess.run raise during execution",
+    "protected_files_unchanged": 52,
+    "historical_evidence_regenerated": false,
+    "output": "outputs\\lab04\\t75\\notebook-executed.ipynb"
+  },
+  "render": {
+    "job": "J659",
+    "checks_passed": true,
+    "visual_inspection": "visual-inspection.json",
+    "crops_inspected": 4,
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  "links": {
+    "checked_local": 418,
+    "missing": [],
+    "distinct_web_urls_not_refetched": 27
+  },
+  "privacy": {
+    "mapped_identity_hits": []
+  },
+  "source_sha256": {
+    "an internal build note (not published)": "ad59fb9e13a8dd6b748f35c778269a38f6ec4c6b357b46684cfc157e759efdb2",
+    "docs/labs/lab04.md": "7f75f4d2da7263b025641460d7a4d383d46dbbe4300e22d29d9ed1210f205aab",
+    "docs/labs/lab04-cost-model.md": "8a8f2a5d8e62cc1e11037824b68f79ce4140bbf9ed09513f3a5e94aec36ee3a1",
+    "docs/facilitator/lab04-notes.md": "6104d937785fd1038b06da34900549b6de49962dfab25e9f244faf6470e315d3",
+    "docs/facilitator/RUNBOOK.md": "d889ac16b77d6d0b169ee44585cdcbac3c1f06510fb30c25780b15adc3bbc375",
+    "evidence/lab04/README.md": "8420bbbc3aec58068615a59d707994a1e7156bd3da5eb90a0ed7a1c69df1bddd",
+    "evidence/lab04/scorecard.md": "93f6a1018f6fa72a763d7c06f635ccc4ad322eedfcd7f15a454b5172be044020"
+  },
+  "measured_result": {
+    "tuned_passed": 20,
+    "frontier_passed": 20,
+    "n": 20,
+    "realistic_passed_each": 10,
+    "realistic_n": 10,
+    "service_billed_hours": 1.25,
+    "training_usd_estimate": 50.0,
+    "serving_usd_estimate": 0.17669616698150634,
+    "owned_paid_hosting_remaining": 0
+  },
+  "limitations": [
+    "No deployed untuned MAI base score; no paired fine-tuning-effect claim.",
+    "Validation aggregate reward declined from step0 to final step5; no significance test available.",
+    "Two input delete-by times missed by about two minutes; original deadlines and recovery journal retained.",
+    "Final model and three checkpoint assets retained; no verified safe deletion API.",
+    "Invoice not verified."
+  ],
+  "monitor": {
+    "name": "mai-code-2-access",
+    "id": "M3",
+    "enabled": true,
+    "every_minutes": 360,
+    "always": true,
+    "command": ".venv\\Scripts\\python.exe -m labs.lab04.probe_access --notify",
+    "last_run": "2026-12-11T19:11:23+00:00",
+    "last_rc": 0,
+    "verified_via": "coordinator monitor list",
+    "checked_at": "2026-12-12T00:15:36.615775+00:00"
+  },
+  "training_guard_retirement": {
+    "monitor": "M2 t75-mai-rft-cap",
+    "status": "removed_after_terminal_resource_cleanup",
+    "at": "2026-12-12T00:16:06.958660+00:00",
+    "remaining_successor_monitor": "M3 mai-code-2-access stays enabled",
+    "undo": "coordinator monitor add t75-mai-rft-cap --every 5m --always --command '.venv\\Scripts\\python.exe -m labs.lab04.run_t75 guard-once --run-key t75-retry1'"
+  },
+  "index_binding_note": "Initial staged-byte check found only CRLF normalization in docs/labs/lab04.md; normalized that document to LF and refreshed this hash, without content changes."
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "validated_at": "2026-12-11T18:46:02.614821+00:00",
+  "status": "passed",
+  "formal_acceptance": "Pending final BuildCoordinator review; not an approval verdict",
+  "unit_tests": [
+    {
+      "job": "J527",
+      "command": ".venv/Scripts/python.exe -m pytest labs/lab00/tests harness/tests -q",
+      "passed": 650,
+      "scope": "Broad Lab 0 and harness checks before the final explicit transport patch"
+    },
+    {
+      "job": "J531",
+      "command": ".venv/Scripts/python.exe -m pytest labs/lab00/tests/test_evaluate_run2.py harness/tests/test_evidence.py harness/tests/test_evidence_cross_serving.py harness/tests/test_evidence_dedicated_cost.py -q",
+      "passed": 158,
+      "scope": "Focused final transport and pairing tests; overlaps the broad suite, counts must not be added"
+    }
+  ],
+  "live_execution": {
+    "base_job": "J532",
+    "tuned_job": "J533",
+    "items_per_role": 300,
+    "all_captured_attempts": 673,
+    "sdk_retries": 0,
+    "parser_errors": 0,
+    "transport_rejections": 0,
+    "unknown_usage_attempts": 0,
+    "gpu_deletion_job": "J534",
+    "lifecycle_job": "J519",
+    "gpu_deleted_at": "2026-12-11T18:36:54.351431+00:00"
+  },
+  "offline_execution": {
+    "report_job": "J537",
+    "paired_reproduction_job": "J538",
+    "independent_audit_and_cost_job": "J539",
+    "original_files_unchanged": 23,
+    "report_artifact_hashes_verified": 12
+  },
+  "navigation": {
+    "local_job": "J546",
+    "local_links": 375,
+    "public_job": "J545",
+    "public_urls": 17,
+    "failures": 0,
+    "warnings": 0
+  },
+  "visual_inspection": {
+    "render_job": "J543",
+    "screenshot": "report-preview.png",
+    "dimensions": [
+      1440,
+      9208
+    ],
+    "loaded_images": 8,
+    "horizontal_overflow": false,
+    "reviewed_by": "agent_b",
+    "method": "Inspected five contiguous screenshot sections covering the full HTML report at its captured width",
+    "result": "First-attempt table, retry result, historical disclosures and all eight charts rendered. Dense 77-label confusion charts require zoom for individual labels; README links full-resolution PNGs and exact scored rows."
+  },
+  "privacy": {
+    "receipt": "final-static-check.json",
+    "text_files": 47,
+    "configured_private_matches": 0,
+    "email_or_tenant_matches": 0
+  },
+  "limitations": [
+    "Original run and three diagnostic batches used unlogged SDK retries; their complete usage and hidden generation counts cannot be reconstructed.",
+    "The preliminary tuned sample is retained and disclosed; replacement was for auditability before base scoring, not accuracy.",
+    "The underlying missing-final-answer training-versus-serving cause and exact historical attribution remain UNVERIFIED.",
+    "Run 2 uses a changed protocol on the already diagnosed frozen sample, not a new independent holdout.",
+    "Weight identity across serving routes is UNVERIFIED; runtime and quantization may differ.",
+    "Cost estimates are not invoices; historical unreported usage remains unknown."
+  ],
+  "source_sha256": {
+    "docs/facilitator/lab00-notes.md": "18739167c339f8d8ef6893cb416996e38879e50b8b05a1f96e511d06d9e33e07",
+    "docs/labs/lab00.md": "4a95419d3b2b72abcec1778b0c42b1dfb61a0569a0ac0732bf4f7d13fee0703d",
+    "an internal build note (not published)": "ec84a198337a4f49526f0d5ac5fee2d1234225f9b8485f8c31775397d2a993a9",
+    "evidence/lab00/diagnosis/README.md": "c00c232eec412e166d3c618bfdc2a86432a9034d04d78bc4c553d2b8500a13d7",
+    "evidence/lab00/diagnosis/summary.json": "8dc21643525e82cddda684bc85f37817cfd5d8db35644185b43a10fcbc78b9a2",
+    "evidence/lab00/README.md": "4b827f1da5e96710ceccf8cb684d885af7dc6ef14fc593f68b76199c66a0882b",
+    "evidence/lab00/run-comparison.json": "e07cf564a72946a581dc408bc8836dbce3231c02d05fd53e8cfb0a969b34f99d",
+    "evidence/lab00/run-comparison.md": "23d129b9dc4964f5e581f99165debce577a8ec3840416a1397deafd42d7bbf2d",
+    "evidence/lab00/run2/base-responses.json": "7e80b787d84096c85a15e430498d517686ebac62ef02fc71ae2f51d7de5accca",
+    "evidence/lab00/run2/base.json": "91778a860a47bf538d33cb4b1e1e30bd9c8f1f3ac30a6665e0d3dee91784a2c5",
+    "evidence/lab00/run2/charts/accuracy.png": "989f34ddd6f5e7cbcc715a544ab58ce6cce42f5f7a62684a7b947f8e9cdba462",
+    "evidence/lab00/run2/charts/confusion_base.png": "dd460cfb977b89395fc285590b7da5fbba52d2104f4e0a38d0280239f971ca42",
+    "evidence/lab00/run2/charts/confusion_tuned.png": "bcb43333700b3b0a72758dd81da6d58247229ee9e911103d0052f91f19ccdbfc",
+    "evidence/lab00/run2/charts/invalid_label_rate.png": "8e901fbb953b8be7bd63cb76602c68db6b2006a5f2e16465b7f1a1c6fcce13fa",
+    "evidence/lab00/run2/charts/lowest_per_class_recall.png": "9eae4951788ebd0869762ccddc9d9d42528fd7aa432dc4736034bcd3932e83ae",
+    "evidence/lab00/run2/charts/macro_f1.png": "c532adfcac35449ca705e53a39e99a960bb3d42f9843f0d531f8cb0eaed13605",
+    "evidence/lab00/run2/charts/per_class_or_field_delta.png": "6bba94363f5d83a82ba6e11cb342875cf1dccc00089151b58b065a30db465e5a",
+    "evidence/lab00/run2/config.json": "d8da0ade5a1a2500279f40ec63edf36e7d6a4f0f779087962988b917a2f33c84",
+    "evidence/lab00/run2/cost-reconciliation.json": "452d53e2e35676f80dc2093c790048572aa98760a6720a29f8b50e84b5023703",
+    "evidence/lab00/run2/cost_latency.md": "5d1cd4831c515046f47a1977da274f6ed715745fa3da2c58aab1add03ca1b751",
+    "evidence/lab00/run2/examples.md": "8299c29a21ba29694c9f0ee615451c731adcd3e0122ae4158c8f090da538339e",
+    "evidence/lab00/run2/final-static-check.json": "a8e0c40c95f832e0be1cbb321802fd51e43e50b942919494b6991e5a4843d96b",
+    "evidence/lab00/run2/independent-audit.json": "b8a03839d1f61eb88c385826d5a0be992920fc8cec22afec19e6d158a1db90d8",
+    "evidence/lab00/run2/local-links.json": "5f513cc069ccb7711b46794d976e3d41965511ef4314296518386ce2f18568af",
+    "evidence/lab00/run2/managed-base-deployment.json": "f1c19b0cb88562456ac0125b727ec764f42da55a57540e660f3f4b21a68c1cb4",
+    "evidence/lab00/run2/manifest.json": "2708fca46daa8e9d8a030f9b2a42145dd95bfa8b45a5e550775cec153023c25e",
+    "evidence/lab00/run2/operation-events.json": "59820809aaa20f65510154f2fd990db1ccc29699d247466bd860bf7d3c054941",
+    "evidence/lab00/run2/policy.json": "7ef7a955664fa1745a2caf51d9e759b56d8d7b0a3740502aed08edf4b9b5d275",
+    "evidence/lab00/run2/pre-sdk-audit/operation-events.json": "55054b1851674a1b8605b80190e1129aab38a467eafe5c8c994cb6990f11fd1c",
+    "evidence/lab00/run2/pre-sdk-audit/policy.json": "7ef7a955664fa1745a2caf51d9e759b56d8d7b0a3740502aed08edf4b9b5d275",
+    "evidence/lab00/run2/pre-sdk-audit/README.md": "922ff928486db8bd2fb0930dc2aa1f727b44ae47749d34439377148634d29fc0",
+    "evidence/lab00/run2/pre-sdk-audit/tuned-responses.json": "a9251f9b90812929843f2e2c0b19afe6ffae865368b39945c8b349fa2abe1760",
+    "evidence/lab00/run2/pre-sdk-audit/tuned.json": "4c7807f54ddf7b17ec8fc4cd2d8d3ac610fa62532db6c0dced93673e0da8c918",
+    "evidence/lab00/run2/README.md": "6313d4aeb61fdf418061fd0588a2db06e073ad916fccf5b57c7c9d209fff7728",
+    "evidence/lab00/run2/render-check.json": "4c45e23eff1a2f8a829e639965936d451abac84dac269d3937745fdd597e523c",
+    "evidence/lab00/run2/report-preview.png": "2f845de22e39a33227aa89d4aff69929720e6e2292c0502b44df370ae4fb2a43",
+    "evidence/lab00/run2/scorecard.html": "a6d38ee30475b9173e196c65b640c3ad4f95f47803500f4392fcba515c244924",
+    "evidence/lab00/run2/scorecard.md": "1b253fb724fad533daa3a24b8e18a0186cebac3e501d0ec950c90ce49d8a0b3c",
+    "evidence/lab00/run2/training.png": "5be99ae0329d92ba6214344f5d312573328f11842eac919b500e0dcc0eac25d6",
+    "evidence/lab00/run2/transport-policy.json": "37da4a35a43c628314637272b2ba6d6a07b1e80597c8bb4de0557e77cb0f4f0f",
+    "evidence/lab00/run2/tuned-deployment-check.json": "1d5d15e104c176acb1da7764fba6e90f45d7ae04bb9c69bfd158e9f64edb5a4b",
+    "evidence/lab00/run2/tuned-responses.json": "1cd40b7c2cd119b69ca9f942d0683fcc21d3780831ed5897aeae7240e2e93a67",
+    "evidence/lab00/run2/tuned.json": "e125f6a3180726c6fb90454b370b40b174dfb5251188af15dd1ecfdc79cc2fcd",
+    "evidence/lab00/run2/web-links.json": "d22ed28d92a66694e74a08de58364255669a8284590c6194834ccbdac8b8bc01",
+    "harness/fsi_ft/evidence.py": "a289d43a74529c7f32da2334e49e58efa79d1bf33a2f59771ebb5d7a878a1319",
+    "labs/lab00/audit_run2.py": "a2f924c24e2a9838c7e9fa2680e5e61e74511394a5ea946b1beaf8931a199c91",
+    "labs/lab00/check_run2_links.py": "6dbc0c6c1de36f080054bd0c8d5504e5b09deb352325b801a3048925e9fa3ebf",
+    "labs/lab00/evaluate_run2.py": "9a3f6350844f97d2a23377ee94ed296db3e1f58c80e43c2611e9df41a6bd2a7b",
+    "labs/lab00/reconcile_run2_cost.py": "b77d7fef26b71b767760fff49e0f56bb57b8ae4e9414bf263663ca13d8dc843a",
+    "labs/lab00/render_run2.py": "a8f083e9cde32e45983ef3f4a5f039cef0f428b543bdc9ac726b0118763fc267",
+    "labs/lab00/summarize_run2.py": "1773168b74acbc66f953cc1739d6fe8b9a6482c1536035458cac7c9f53867132"
+  },
+  "byte_hash_portability": "Source and artifact paths are marked -text in .gitattributes; hashed docs use LF. Preserve exact bytes on Windows and Linux."
+}

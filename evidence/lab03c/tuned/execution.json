@@ -1,0 +1,45 @@
+{
+  "task": "T73",
+  "lab": "3c",
+  "started_at": "2026-12-11T20:51:30.633827+00:00",
+  "completed_at": "2026-12-11T20:57:27.347494+00:00",
+  "args": [
+    "score",
+    "--lab",
+    "3c",
+    "--run",
+    "tuned",
+    "--extract-deployment",
+    "fsi-lab01-b-extract-6a01",
+    "--code-deployment",
+    "fsi-lab02-b-code-6a01",
+    "--extract-price",
+    "tuned",
+    "--code-price",
+    "tuned",
+    "--status",
+    "measured",
+    "--concurrency",
+    "2"
+  ],
+  "logical_call_receipts": 192,
+  "error_receipts": 0,
+  "known_usage_receipts": 192,
+  "missing_usage_receipts": 0,
+  "prompt_tokens": 335341,
+  "completion_tokens": 94888,
+  "known_usage_estimate_usd": 0.051940270000000004,
+  "usage_complete": true,
+  "accounting_note": "SDK transport retries do not expose separate usage; known usage is an estimate, not an invoice. Missing usage is not zero. No new hosting resource, training or appetite inference.",
+  "hosting_scenario": {
+    "method": "Both existing tuned deployments at their recorded hourly rates for this run's elapsed wall time",
+    "elapsed_seconds": 356.691075200004,
+    "combined_hourly_usd": 0.6,
+    "status": "busy-window serving scenario; excludes idle retention; already owned/accounted by T35, not incremental T73 spend"
+  },
+  "cases_sha256": "936313249b6c4b702e7ed643fd29aba8c143a6dff65de01e6347703ba6be8178",
+  "cache_sha256": {
+    "outputs/lab03c/tuned/complaint-complaint_uk/calls.jsonl": "b55690040715e149667175919cbe8f71843489ba8031f7bb25fec34acb5252e9",
+    "outputs/lab03c/tuned/complaint-complaint_us/calls.jsonl": "6b81a296af31fbb3f3ea9c51bd2643d199038981f4cd81082bec931c7aeb620d"
+  }
+}

@@ -1,0 +1,4523 @@
+{
+ "name": "IRS merchant category codes (MCC)",
+ "version": "1.0",
+ "source": "IRS Rev. Proc. 2004-43 merchant category code list, machine-readable transcription greggles/mcc-codes (mcc_codes.csv)",
+ "source_url": "https://github.com/greggles/mcc-codes",
+ "licence": "The Unlicense (greggles/mcc-codes); underlying IRS list is a US government work",
+ "retrieved": "2026-12-10",
+ "notes": "Origin: IRS Rev. Proc. 2004-43, published in Internal Revenue Bulletin 2004-31 (https://www.irs.gov/pub/irs-irbs/irb04-31.pdf, HTTP 200 on 2026-12-10, the bulletin text cites Rev. Proc. 2004-43 at page 124). Selection: rows of mcc_codes.csv with a non-empty irs_description, excluding the brand-specific range 3000-3999 (airlines, car rental and hotels by brand). name is irs_description (trimmed); definition is edited_description; irs_reportable is copied from the CSV. parent is assigned only from the numeric MCC range: 0001-1499 Agricultural services; 1500-2999 Contracted services; 4000-4799 Transportation; 4800-4999 Utilities; 5000-5599 Retail outlets; 5600-5699 Clothing; 5700-7299 Miscellaneous stores; 7300-7999 Business services; 8000-8999 Professional services and membership organizations; 9000-9999 Government services. name_stems and cues are original text written for this workshop to build obviously fictional merchant names; they are not part of the source. Code 4723 carries a brand name in the IRS text; its name_stems are generic. Label count: 282.",
+ "labels": [
+  {
+   "code": "0742",
+   "name": "Veterinary Services",
+   "parent": "Agricultural services",
+   "definition": "Veterinary Services",
+   "cues": [
+    "pet check-ups and vaccinations",
+    "animal surgery and treatment"
+   ],
+   "name_stems": [
+    "Vet Clinic",
+    "Animal Hospital",
+    "Pet Care"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "0763",
+   "name": "Agricultural Cooperative",
+   "parent": "Agricultural services",
+   "definition": "Agricultural Co-operatives",
+   "cues": [
+    "seed and feed supplies",
+    "shared farm services"
+   ],
+   "name_stems": [
+    "Growers Co-op",
+    "Farm Cooperative",
+    "Harvest Union"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "0780",
+   "name": "Landscaping Services",
+   "parent": "Agricultural services",
+   "definition": "Horticultural Services, Landscaping Services",
+   "cues": [
+    "lawn mowing and planting",
+    "garden landscaping work"
+   ],
+   "name_stems": [
+    "Lawn & Garden Care",
+    "Landscape Design",
+    "Green Yard"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1520",
+   "name": "General Contractors",
+   "parent": "Contracted services",
+   "definition": "General Contractors-Residential and Commercial",
+   "cues": [
+    "home building and renovation",
+    "general construction contracts"
+   ],
+   "name_stems": [
+    "Builders",
+    "Construction Co",
+    "Home Builders"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1711",
+   "name": "Heating, Plumbing, A/C",
+   "parent": "Contracted services",
+   "definition": "Air Conditioning Contractors – Sales and Installation, Heating Contractors – Sales, Service, Installation",
+   "cues": [
+    "plumbing and heating repairs",
+    "air conditioning installation"
+   ],
+   "name_stems": [
+    "Plumbing & Heating",
+    "Air Comfort",
+    "Boiler Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1731",
+   "name": "Electrical Contractors",
+   "parent": "Contracted services",
+   "definition": "Electrical Contractors",
+   "cues": [
+    "electrical wiring and repairs",
+    "lighting and power installation"
+   ],
+   "name_stems": [
+    "Electrical Services",
+    "Wiring Co",
+    "Sparks Electric"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1740",
+   "name": "Masonry, Stonework, and Plaster",
+   "parent": "Contracted services",
+   "definition": "Insulation – Contractors, Masonry, Stonework Contractors, Plastering Contractors, Stonework and Masonry Contractors, Tile Settings Contractors",
+   "cues": [
+    "brick and stone work",
+    "plastering and rendering"
+   ],
+   "name_stems": [
+    "Stoneworks",
+    "Masonry",
+    "Plastering Co"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1750",
+   "name": "Carpentry Contractors",
+   "parent": "Contracted services",
+   "definition": "Carpentry Contractors",
+   "cues": [
+    "custom carpentry work",
+    "doors, frames and fittings"
+   ],
+   "name_stems": [
+    "Carpentry",
+    "Joinery",
+    "Woodcraft Builders"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1761",
+   "name": "Roofing/Siding, Sheet Metal",
+   "parent": "Contracted services",
+   "definition": "Roofing – Contractors, Sheet Metal Work – Contractors, Siding – Contractors",
+   "cues": [
+    "roof repairs and replacement",
+    "siding and gutter installation"
+   ],
+   "name_stems": [
+    "Roofing",
+    "Siding Co",
+    "Sheet Metal Works"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1771",
+   "name": "Concrete Work Contractors",
+   "parent": "Contracted services",
+   "definition": "Contractors – Concrete Work",
+   "cues": [
+    "concrete driveways and slabs",
+    "foundation pouring"
+   ],
+   "name_stems": [
+    "Concrete Works",
+    "Paving Co",
+    "Foundations"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "1799",
+   "name": "Special Trade Contractors",
+   "parent": "Contracted services",
+   "definition": "Contractors – Special Trade, Not Elsewhere Classified",
+   "cues": [
+    "specialist building trades",
+    "insulation, glazing or demolition work"
+   ],
+   "name_stems": [
+    "Trade Specialists",
+    "Specialty Contractors",
+    "Fit-Out Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "2741",
+   "name": "Miscellaneous Publishing and Printing",
+   "parent": "Contracted services",
+   "definition": "Miscellaneous Publishing and Printing",
+   "cues": [
+    "printed materials and publications",
+    "leaflets and booklets"
+   ],
+   "name_stems": [
+    "Print House",
+    "Publishing Press",
+    "Print & Copy"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "2791",
+   "name": "Typesetting, Plate Making, and Related Services",
+   "parent": "Contracted services",
+   "definition": "Typesetting, Plate Making, & Related Services",
+   "cues": [
+    "typesetting and layout",
+    "printing plates and proofs"
+   ],
+   "name_stems": [
+    "Typesetting Studio",
+    "Prepress Services",
+    "Plate Makers"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "2842",
+   "name": "Specialty Cleaning",
+   "parent": "Contracted services",
+   "definition": "Specialty Cleaning, Polishing, and Sanitation Preparations",
+   "cues": [
+    "specialist cleaning services",
+    "cleaning and polishing products"
+   ],
+   "name_stems": [
+    "Specialty Cleaners",
+    "Deep Clean Co",
+    "Sanitation Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4011",
+   "name": "Railroads",
+   "parent": "Transportation",
+   "definition": "Railroads",
+   "cues": [
+    "rail freight shipping",
+    "railway transport services"
+   ],
+   "name_stems": [
+    "Rail Freight",
+    "Railway Co",
+    "Rail Lines"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4111",
+   "name": "Commuter Transport, Ferries",
+   "parent": "Transportation",
+   "definition": "Local/Suburban Commuter Passenger Transportation – Railroads, Feries, Local Water Transportation.",
+   "cues": [
+    "commuter fares and passes",
+    "ferry tickets"
+   ],
+   "name_stems": [
+    "Commuter Lines",
+    "Ferry Services",
+    "Metro Transit"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4112",
+   "name": "Passenger Railways",
+   "parent": "Transportation",
+   "definition": "Passenger Railways",
+   "cues": [
+    "train tickets",
+    "rail passes and seat bookings"
+   ],
+   "name_stems": [
+    "Passenger Rail",
+    "Rail Tickets",
+    "Intercity Trains"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4119",
+   "name": "Ambulance Services",
+   "parent": "Transportation",
+   "definition": "Ambulance Services",
+   "cues": [
+    "emergency ambulance transport",
+    "patient transfer services"
+   ],
+   "name_stems": [
+    "Ambulance Services",
+    "Medical Transport",
+    "Emergency Response"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4121",
+   "name": "Taxicabs/Limousines",
+   "parent": "Transportation",
+   "definition": "Taxicabs and Limousines",
+   "cues": [
+    "taxi rides",
+    "chauffeured car hire"
+   ],
+   "name_stems": [
+    "Taxi Co",
+    "Limo Services",
+    "City Cabs"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4131",
+   "name": "Bus Lines",
+   "parent": "Transportation",
+   "definition": "Bus Lines, Including Charters, Tour Buses",
+   "cues": [
+    "bus tickets",
+    "coach travel fares"
+   ],
+   "name_stems": [
+    "Coach Lines",
+    "Bus Travel",
+    "Express Coaches"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4214",
+   "name": "Motor Freight Carriers and Trucking - Local and Long Distance, Moving and Storage Companies, and Local Delivery Services",
+   "parent": "Transportation",
+   "definition": "Motor Freight Carriers, Moving and Storage Companies, Trucking – Local/Long Distance, Delivery Services – Local",
+   "cues": [
+    "household moving services",
+    "truck freight delivery"
+   ],
+   "name_stems": [
+    "Moving Co",
+    "Freight Haulage",
+    "Removals"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4215",
+   "name": "Courier Services",
+   "parent": "Transportation",
+   "definition": "Courier Services – Air or Ground, Freight forwarders",
+   "cues": [
+    "parcel and document delivery",
+    "express courier services"
+   ],
+   "name_stems": [
+    "Courier Express",
+    "Parcel Delivery",
+    "Same Day Couriers"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4225",
+   "name": "Public Warehousing and Storage - Farm Products, Refrigerated Goods, Household Goods, and Storage",
+   "parent": "Transportation",
+   "definition": "Public warehousing, Storage",
+   "cues": [
+    "storage space rental",
+    "refrigerated warehousing"
+   ],
+   "name_stems": [
+    "Storage Depot",
+    "Cold Store",
+    "Warehousing"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4411",
+   "name": "Cruise Lines",
+   "parent": "Transportation",
+   "definition": "Cruise and Steamship Lines",
+   "cues": [
+    "cruise bookings",
+    "onboard cruise services"
+   ],
+   "name_stems": [
+    "Cruise Holidays",
+    "Ocean Voyages",
+    "Cruise Line"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4457",
+   "name": "Boat Rentals and Leases",
+   "parent": "Transportation",
+   "definition": "Boat Rentals and Leases",
+   "cues": [
+    "boat and yacht rental",
+    "charter trips on the water"
+   ],
+   "name_stems": [
+    "Boat Hire",
+    "Yacht Charters",
+    "Boat Rentals"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4468",
+   "name": "Marinas, Service and Supplies",
+   "parent": "Transportation",
+   "definition": "Marinas, Marine Service, and Supplies",
+   "cues": [
+    "mooring and berthing fees",
+    "marine fuel and supplies"
+   ],
+   "name_stems": [
+    "Marina",
+    "Harbour Services",
+    "Boat Supplies"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4511",
+   "name": "Airlines, Air Carriers",
+   "parent": "Transportation",
+   "definition": "Airlines, Air Carriers ( not listed elsewhere)",
+   "cues": [
+    "airline tickets",
+    "baggage and seat fees"
+   ],
+   "name_stems": [
+    "Air Travel",
+    "Airways",
+    "Air Carrier"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4582",
+   "name": "Airports, Flying Fields",
+   "parent": "Transportation",
+   "definition": "Airports, Airport Terminals, Flying Fields",
+   "cues": [
+    "airport fees and services",
+    "aircraft parking and handling"
+   ],
+   "name_stems": [
+    "Airfield",
+    "Airport Services",
+    "Aviation Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4722",
+   "name": "Travel Agencies, Tour Operators",
+   "parent": "Transportation",
+   "definition": "Travel Agencies and Tour Operations",
+   "cues": [
+    "package holidays",
+    "tour bookings"
+   ],
+   "name_stems": [
+    "Travel Agency",
+    "Tour Operator",
+    "Holiday Planners"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4723",
+   "name": "TUI Travel - Germany",
+   "parent": "Transportation",
+   "definition": "Package Tour Operators (For use in Germany only)",
+   "cues": [
+    "package holiday bookings",
+    "organised tours abroad"
+   ],
+   "name_stems": [
+    "Holiday Tours",
+    "Package Travel",
+    "Getaway Planners"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4784",
+   "name": "Tolls/Bridge Fees",
+   "parent": "Transportation",
+   "definition": "Toll and Bridge Fees",
+   "cues": [
+    "road and bridge tolls",
+    "toll account top-ups"
+   ],
+   "name_stems": [
+    "Toll Road",
+    "Bridge Tolls",
+    "Tunnel Crossing"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4789",
+   "name": "Transportation Services (Not Elsewhere Classified)",
+   "parent": "Transportation",
+   "definition": "Transportation Services, Not elsewhere classified)",
+   "cues": [
+    "shuttle and transfer services",
+    "miscellaneous transport fares"
+   ],
+   "name_stems": [
+    "Transport Services",
+    "Shuttle Co",
+    "Transit Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "4812",
+   "name": "Telecommunication Equipment and Telephone Sales",
+   "parent": "Utilities",
+   "definition": "Telecommunications Equipment including telephone sales",
+   "cues": [
+    "mobile phones and handsets",
+    "telephone equipment"
+   ],
+   "name_stems": [
+    "Phone Shop",
+    "Mobile Store",
+    "Telecom Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4814",
+   "name": "Telecommunication Services",
+   "parent": "Utilities",
+   "definition": "Fax services, Telecommunication Services",
+   "cues": [
+    "mobile and phone bills",
+    "prepaid call credit"
+   ],
+   "name_stems": [
+    "Telecom",
+    "Mobile Network",
+    "Phone Services"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4816",
+   "name": "Computer Network Services",
+   "parent": "Utilities",
+   "definition": "Computer Network Services",
+   "cues": [
+    "internet and hosting services",
+    "online network access"
+   ],
+   "name_stems": [
+    "Network Services",
+    "Web Hosting",
+    "Internet Provider"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4821",
+   "name": "Telegraph Services",
+   "parent": "Utilities",
+   "definition": "Telegraph services",
+   "cues": [
+    "telegram sending",
+    "telegraph messages"
+   ],
+   "name_stems": [
+    "Telegram Services",
+    "Wire Office",
+    "Telegraph Co"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4829",
+   "name": "Wires, Money Orders",
+   "parent": "Utilities",
+   "definition": "Money Orders – Wire Transfer",
+   "cues": [
+    "money wires and transfers",
+    "money orders sent abroad"
+   ],
+   "name_stems": [
+    "Money Transfer",
+    "Wire Services",
+    "Remittance Co"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4899",
+   "name": "Cable, Satellite, and Other Pay Television and Radio",
+   "parent": "Utilities",
+   "definition": "Cable and other pay television (previously Cable Services)",
+   "cues": [
+    "pay television subscriptions",
+    "satellite and cable packages"
+   ],
+   "name_stems": [
+    "Cable TV",
+    "Satellite Television",
+    "Streaming Radio"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "4900",
+   "name": "Utilities",
+   "parent": "Utilities",
+   "definition": "Electric, Gas, Sanitary and Water Utilities",
+   "cues": [
+    "electricity and gas bills",
+    "water and sewer charges"
+   ],
+   "name_stems": [
+    "Power & Water",
+    "Utility Co",
+    "Energy Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5013",
+   "name": "Motor Vehicle Supplies and New Parts",
+   "parent": "Retail outlets",
+   "definition": "Motor vehicle supplies and new parts",
+   "cues": [
+    "new vehicle parts",
+    "motor supplies for trade"
+   ],
+   "name_stems": [
+    "Auto Parts Supply",
+    "Motor Spares",
+    "Vehicle Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5021",
+   "name": "Office and Commercial Furniture",
+   "parent": "Retail outlets",
+   "definition": "Office and Commercial Furniture",
+   "cues": [
+    "office desks and chairs",
+    "commercial furniture"
+   ],
+   "name_stems": [
+    "Office Furniture",
+    "Commercial Interiors",
+    "Workspace Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5039",
+   "name": "Construction Materials (Not Elsewhere Classified)",
+   "parent": "Retail outlets",
+   "definition": "Construction Materials, Not Elsewhere Classified",
+   "cues": [
+    "construction materials",
+    "building supplies for trade"
+   ],
+   "name_stems": [
+    "Building Supplies",
+    "Construction Materials",
+    "Materials Depot"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5044",
+   "name": "Photographic, Photocopy, Microfilm Equipment, and Supplies",
+   "parent": "Retail outlets",
+   "definition": "Office, Photographic, Photocopy, and Microfilm Equipment",
+   "cues": [
+    "photocopiers and supplies",
+    "photographic equipment"
+   ],
+   "name_stems": [
+    "Photo Equipment",
+    "Copier Supply",
+    "Imaging Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5045",
+   "name": "Computers, Peripherals, and Software",
+   "parent": "Retail outlets",
+   "definition": "Computers, Computer Peripheral Equipment, Software",
+   "cues": [
+    "computers and peripherals",
+    "business software licences"
+   ],
+   "name_stems": [
+    "Computer Supply",
+    "Tech Wholesale",
+    "Software Distributors"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5046",
+   "name": "Commercial Equipment (Not Elsewhere Classified)",
+   "parent": "Retail outlets",
+   "definition": "Commercial Equipment, Not Elsewhere Classified",
+   "cues": [
+    "commercial kitchen and shop equipment",
+    "business equipment"
+   ],
+   "name_stems": [
+    "Commercial Equipment",
+    "Trade Equipment",
+    "Shopfit Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5047",
+   "name": "Medical, Dental, Ophthalmic, and Hospital Equipment and Supplies",
+   "parent": "Retail outlets",
+   "definition": "Medical, Dental Ophthalmic, Hospital Equipment and Supplies",
+   "cues": [
+    "medical and dental equipment",
+    "hospital supplies"
+   ],
+   "name_stems": [
+    "Medical Supply",
+    "Dental Equipment",
+    "Hospital Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5051",
+   "name": "Metal Service Centers",
+   "parent": "Retail outlets",
+   "definition": "Metal Service Centers and Offices",
+   "cues": [
+    "steel and metal stock",
+    "cut metal products"
+   ],
+   "name_stems": [
+    "Metal Supply",
+    "Steel Centre",
+    "Metals Depot"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5065",
+   "name": "Electrical Parts and Equipment",
+   "parent": "Retail outlets",
+   "definition": "Electrical Parts and Equipment",
+   "cues": [
+    "electrical parts and components",
+    "electronic equipment"
+   ],
+   "name_stems": [
+    "Electrical Parts",
+    "Electronic Components",
+    "Circuit Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5072",
+   "name": "Hardware, Equipment, and Supplies",
+   "parent": "Retail outlets",
+   "definition": "Hardware Equipment and Supplies",
+   "cues": [
+    "hardware and tools",
+    "fasteners and fittings"
+   ],
+   "name_stems": [
+    "Hardware Supply",
+    "Tool Wholesale",
+    "Fixings Depot"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5074",
+   "name": "Plumbing, Heating Equipment, and Supplies",
+   "parent": "Retail outlets",
+   "definition": "Plumbing and Heating Equipment and Supplies",
+   "cues": [
+    "plumbing parts and fittings",
+    "heating equipment"
+   ],
+   "name_stems": [
+    "Plumbing Supply",
+    "Heating Equipment",
+    "Pipe & Boiler Depot"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5085",
+   "name": "Industrial Supplies (Not Elsewhere Classified)",
+   "parent": "Retail outlets",
+   "definition": "Industrial Supplies, Not Elsewhere Classified",
+   "cues": [
+    "industrial supplies",
+    "machine parts and consumables"
+   ],
+   "name_stems": [
+    "Industrial Supply",
+    "Factory Supplies",
+    "Industrial Parts"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5094",
+   "name": "Precious Stones and Metals, Watches and Jewelry",
+   "parent": "Retail outlets",
+   "definition": "Precious Stones and Metals, Watches and Jewelry",
+   "cues": [
+    "precious stones and metals",
+    "watches and jewellery for trade"
+   ],
+   "name_stems": [
+    "Jewellery Wholesale",
+    "Precious Metals",
+    "Gem Traders"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5099",
+   "name": "Durable Goods (Not Elsewhere Classified)",
+   "parent": "Retail outlets",
+   "definition": "Durable Goods, Not Elsewhere Classified",
+   "cues": [
+    "durable goods wholesale",
+    "assorted trade goods"
+   ],
+   "name_stems": [
+    "Durable Goods",
+    "Trade Supplies",
+    "General Wholesale"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5111",
+   "name": "Stationary, Office Supplies, Printing and Writing Paper",
+   "parent": "Retail outlets",
+   "definition": "Stationery, Office Supplies, Printing, and Writing Paper",
+   "cues": [
+    "office supplies and paper",
+    "printing and writing paper"
+   ],
+   "name_stems": [
+    "Office Supplies",
+    "Paper Merchants",
+    "Stationery Wholesale"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5122",
+   "name": "Drugs, Drug Proprietaries, and Druggist Sundries",
+   "parent": "Retail outlets",
+   "definition": "Drugs, Drug Proprietors, and Druggist’s Sundries",
+   "cues": [
+    "pharmaceutical products",
+    "druggist sundries"
+   ],
+   "name_stems": [
+    "Pharma Wholesale",
+    "Drug Distributors",
+    "Pharmacy Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5131",
+   "name": "Piece Goods, Notions, and Other Dry Goods",
+   "parent": "Retail outlets",
+   "definition": "Piece Goods, Notions, and Other Dry Goods",
+   "cues": [
+    "fabrics and piece goods",
+    "sewing notions"
+   ],
+   "name_stems": [
+    "Fabric Wholesale",
+    "Textile Supply",
+    "Dry Goods"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5137",
+   "name": "Uniforms, Commercial Clothing",
+   "parent": "Retail outlets",
+   "definition": "Men’s Women’s and Children’s Uniforms and Commercial Clothing",
+   "cues": [
+    "uniforms and workwear",
+    "commercial clothing"
+   ],
+   "name_stems": [
+    "Uniform Supply",
+    "Workwear Co",
+    "Corporate Apparel"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5139",
+   "name": "Commercial Footwear",
+   "parent": "Retail outlets",
+   "definition": "Commercial Footwear",
+   "cues": [
+    "commercial footwear",
+    "safety and work boots"
+   ],
+   "name_stems": [
+    "Footwear Wholesale",
+    "Work Boots Supply",
+    "Trade Shoes"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5169",
+   "name": "Chemicals and Allied Products (Not Elsewhere Classified)",
+   "parent": "Retail outlets",
+   "definition": "Chemicals and Allied Products, Not Elsewhere Classified",
+   "cues": [
+    "industrial chemicals",
+    "cleaning and allied products"
+   ],
+   "name_stems": [
+    "Chemical Supply",
+    "Industrial Chemicals",
+    "Chem Distributors"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5172",
+   "name": "Petroleum and Petroleum Products",
+   "parent": "Retail outlets",
+   "definition": "Petroleum and Petroleum Products",
+   "cues": [
+    "bulk fuel and oil",
+    "petroleum products"
+   ],
+   "name_stems": [
+    "Fuel Distributors",
+    "Petroleum Supply",
+    "Oil Merchants"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5192",
+   "name": "Books, Periodicals, and Newspapers",
+   "parent": "Retail outlets",
+   "definition": "Books, Periodicals, and Newspapers",
+   "cues": [
+    "books and newspapers",
+    "magazines and periodicals"
+   ],
+   "name_stems": [
+    "Book Distributors",
+    "News Wholesale",
+    "Periodicals Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5193",
+   "name": "Florists Supplies, Nursery Stock, and Flowers",
+   "parent": "Retail outlets",
+   "definition": "Florists’ Supplies, Nursery Stock and Flowers",
+   "cues": [
+    "cut flowers and plants",
+    "nursery stock"
+   ],
+   "name_stems": [
+    "Flower Wholesale",
+    "Nursery Stock",
+    "Florist Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5198",
+   "name": "Paints, Varnishes, and Supplies",
+   "parent": "Retail outlets",
+   "definition": "Paints, Varnishes, and Supplies",
+   "cues": [
+    "paints and varnishes",
+    "decorating supplies"
+   ],
+   "name_stems": [
+    "Paint Supply",
+    "Coatings Depot",
+    "Varnish & Paint"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5199",
+   "name": "Nondurable Goods (Not Elsewhere Classified)",
+   "parent": "Retail outlets",
+   "definition": "Non-durable Goods, Not Elsewhere Classified",
+   "cues": [
+    "nondurable goods wholesale",
+    "packaging and consumables"
+   ],
+   "name_stems": [
+    "General Supplies",
+    "Nondurable Goods",
+    "Trade Consumables"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5200",
+   "name": "Home Supply Warehouse Stores",
+   "parent": "Retail outlets",
+   "definition": "Home Supply Warehouse Stores",
+   "cues": [
+    "home improvement supplies",
+    "tools and building materials"
+   ],
+   "name_stems": [
+    "Home Supply Warehouse",
+    "DIY Depot",
+    "Home Improvement Centre"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5211",
+   "name": "Lumber, Building Materials Stores",
+   "parent": "Retail outlets",
+   "definition": "Lumber and Building Materials Stores",
+   "cues": [
+    "timber and lumber",
+    "building materials"
+   ],
+   "name_stems": [
+    "Timber Yard",
+    "Lumber Supply",
+    "Building Materials"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5231",
+   "name": "Glass, Paint, and Wallpaper Stores",
+   "parent": "Retail outlets",
+   "definition": "Glass, Paint, and Wallpaper Stores",
+   "cues": [
+    "paint and wallpaper",
+    "window glass"
+   ],
+   "name_stems": [
+    "Paint & Paper",
+    "Decor Centre",
+    "Glass & Wallpaper"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5251",
+   "name": "Hardware Stores",
+   "parent": "Retail outlets",
+   "definition": "Hardware Stores",
+   "cues": [
+    "hand tools and hardware",
+    "nails, screws and fittings"
+   ],
+   "name_stems": [
+    "Hardware Store",
+    "Tool Shop",
+    "Hardware & Keys"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5261",
+   "name": "Nurseries, Lawn and Garden Supply Stores",
+   "parent": "Retail outlets",
+   "definition": "Nurseries – Lawn and Garden Supply Store",
+   "cues": [
+    "plants and seeds",
+    "lawn and garden supplies"
+   ],
+   "name_stems": [
+    "Garden Centre",
+    "Plant Nursery",
+    "Lawn Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5271",
+   "name": "Mobile Home Dealers",
+   "parent": "Retail outlets",
+   "definition": "Mobile Home Dealers",
+   "cues": [
+    "mobile home purchase",
+    "manufactured home sales"
+   ],
+   "name_stems": [
+    "Mobile Homes",
+    "Manufactured Housing",
+    "Park Homes"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5300",
+   "name": "Wholesale Clubs",
+   "parent": "Retail outlets",
+   "definition": "Wholesale Clubs",
+   "cues": [
+    "bulk groceries and goods",
+    "membership warehouse shopping"
+   ],
+   "name_stems": [
+    "Warehouse Club",
+    "Bulk Buy Club",
+    "Members Warehouse"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5309",
+   "name": "Duty Free Stores",
+   "parent": "Retail outlets",
+   "definition": "Duty Free Store",
+   "cues": [
+    "duty-free goods",
+    "travel retail purchases"
+   ],
+   "name_stems": [
+    "Duty Free",
+    "Travel Retail",
+    "Tax Free Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5310",
+   "name": "Discount Stores",
+   "parent": "Retail outlets",
+   "definition": "Discount Stores",
+   "cues": [
+    "discounted household goods",
+    "low-price general merchandise"
+   ],
+   "name_stems": [
+    "Discount Store",
+    "Bargain Outlet",
+    "Value Mart"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5311",
+   "name": "Department Stores",
+   "parent": "Retail outlets",
+   "definition": "Department Stores",
+   "cues": [
+    "clothing and homeware",
+    "general department store goods"
+   ],
+   "name_stems": [
+    "Department Store",
+    "Emporium",
+    "Grand Store"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5331",
+   "name": "Variety Stores",
+   "parent": "Retail outlets",
+   "definition": "Variety Stores",
+   "cues": [
+    "inexpensive household items",
+    "variety goods"
+   ],
+   "name_stems": [
+    "Variety Store",
+    "Pound Shop",
+    "Five & Dime"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5399",
+   "name": "Miscellaneous General Merchandise",
+   "parent": "Retail outlets",
+   "definition": "Misc. General Merchandise",
+   "cues": [
+    "general merchandise",
+    "household and personal goods"
+   ],
+   "name_stems": [
+    "General Merchandise",
+    "General Store",
+    "Trading Post"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5411",
+   "name": "Grocery Stores, Supermarkets",
+   "parent": "Retail outlets",
+   "definition": "Grocery Stores, Supermarkets",
+   "cues": [
+    "weekly groceries",
+    "food and household essentials"
+   ],
+   "name_stems": [
+    "Grocery",
+    "Supermarket",
+    "Fresh Market"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5422",
+   "name": "Freezer and Locker Meat Provisioners",
+   "parent": "Retail outlets",
+   "definition": "Meat Provisioners – Freezer and Locker",
+   "cues": [
+    "bulk meat",
+    "frozen meat orders"
+   ],
+   "name_stems": [
+    "Meat Provisioners",
+    "Butchery",
+    "Freezer Meats"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5441",
+   "name": "Candy, Nut, and Confectionery Stores",
+   "parent": "Retail outlets",
+   "definition": "Candy, Nut, and Confectionery Stores",
+   "cues": [
+    "sweets and chocolates",
+    "nuts and confectionery"
+   ],
+   "name_stems": [
+    "Sweet Shop",
+    "Candy Store",
+    "Nuts & Treats"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5451",
+   "name": "Dairy Products Stores",
+   "parent": "Retail outlets",
+   "definition": "Dairy Products Stores",
+   "cues": [
+    "milk and cheese",
+    "dairy products"
+   ],
+   "name_stems": [
+    "Dairy Shop",
+    "Creamery",
+    "Cheese & Milk"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5462",
+   "name": "Bakeries",
+   "parent": "Retail outlets",
+   "definition": "Bakeries",
+   "cues": [
+    "bread and cakes",
+    "pastries and baked goods"
+   ],
+   "name_stems": [
+    "Bakery",
+    "Bake House",
+    "Bread & Pastry"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5499",
+   "name": "Miscellaneous Food Stores - Convenience Stores and Specialty Markets",
+   "parent": "Retail outlets",
+   "definition": "Misc. Food Stores – Convenience Stores and Specialty Markets",
+   "cues": [
+    "convenience snacks and drinks",
+    "specialty food items"
+   ],
+   "name_stems": [
+    "Corner Shop",
+    "Convenience Store",
+    "Specialty Market"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5511",
+   "name": "Car and Truck Dealers (New & Used) Sales, Service, Repairs Parts and Leasing",
+   "parent": "Retail outlets",
+   "definition": "Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing",
+   "cues": [
+    "new and used vehicles",
+    "vehicle servicing and parts"
+   ],
+   "name_stems": [
+    "Motor Dealership",
+    "Auto Sales",
+    "Car & Truck Centre"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5521",
+   "name": "Car and Truck Dealers (Used Only) Sales, Service, Repairs Parts and Leasing",
+   "parent": "Retail outlets",
+   "definition": "Automobile and Truck Dealers (Used Only)",
+   "cues": [
+    "used cars and trucks",
+    "used vehicle servicing"
+   ],
+   "name_stems": [
+    "Used Car Sales",
+    "Pre-Owned Motors",
+    "Second-Hand Autos"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5531",
+   "name": "Auto and Home Supply Stores",
+   "parent": "Retail outlets",
+   "definition": "Automobile Supply Stores",
+   "cues": [
+    "car accessories",
+    "home and auto supplies"
+   ],
+   "name_stems": [
+    "Auto & Home Supply",
+    "Motor & Home Store",
+    "Car Care Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5532",
+   "name": "Automotive Tire Stores",
+   "parent": "Retail outlets",
+   "definition": "Automotive Tire Stores",
+   "cues": [
+    "new tyres",
+    "tyre fitting"
+   ],
+   "name_stems": [
+    "Tyre Centre",
+    "Tyre Shop",
+    "Wheel & Tyre"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5533",
+   "name": "Automotive Parts and Accessories Stores",
+   "parent": "Retail outlets",
+   "definition": "Automotive Parts, Accessories Stores",
+   "cues": [
+    "car parts",
+    "vehicle accessories"
+   ],
+   "name_stems": [
+    "Auto Parts",
+    "Car Spares",
+    "Motor Accessories"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5541",
+   "name": "Service Stations",
+   "parent": "Retail outlets",
+   "definition": "Service Stations ( with or without ancillary services)",
+   "cues": [
+    "fuel and snacks",
+    "car wash and services"
+   ],
+   "name_stems": [
+    "Service Station",
+    "Fuel Stop",
+    "Filling Station"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5542",
+   "name": "Automated Fuel Dispensers",
+   "parent": "Retail outlets",
+   "definition": "Automated Fuel Dispensers",
+   "cues": [
+    "pay-at-pump fuel",
+    "automated fuel purchases"
+   ],
+   "name_stems": [
+    "Fuel Pumps",
+    "Pay-at-Pump",
+    "Auto Fuel"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5551",
+   "name": "Boat Dealers",
+   "parent": "Retail outlets",
+   "definition": "Boat Dealers",
+   "cues": [
+    "boats and outboards",
+    "marine equipment"
+   ],
+   "name_stems": [
+    "Boat Sales",
+    "Marine Dealers",
+    "Yacht Brokers"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5561",
+   "name": "Motorcycle Shops, Dealers",
+   "parent": "Retail outlets",
+   "definition": "Recreational and Utility Trailers, Camp Dealers",
+   "cues": [
+    "motorcycles and scooters",
+    "motorcycle parts"
+   ],
+   "name_stems": [
+    "Motorcycle Dealer",
+    "Bike Motors",
+    "Scooter Centre"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5571",
+   "name": "Motorcycle Shops and Dealers",
+   "parent": "Retail outlets",
+   "definition": "Motorcycle Dealers",
+   "cues": [
+    "motorbikes",
+    "riding gear and parts"
+   ],
+   "name_stems": [
+    "Motorbike Shop",
+    "Moto Dealers",
+    "Two Wheel Motors"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5592",
+   "name": "Motor Homes Dealers",
+   "parent": "Retail outlets",
+   "definition": "Motor Home Dealers",
+   "cues": [
+    "motorhomes",
+    "camper vans"
+   ],
+   "name_stems": [
+    "Motorhome Sales",
+    "Camper Dealers",
+    "RV Centre"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5598",
+   "name": "Snowmobile Dealers",
+   "parent": "Retail outlets",
+   "definition": "Snowmobile Dealers",
+   "cues": [
+    "snowmobiles",
+    "snowmobile parts"
+   ],
+   "name_stems": [
+    "Snowmobile Dealer",
+    "Snow Sports Motors",
+    "Sled Sales"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5599",
+   "name": "Miscellaneous Auto Dealers",
+   "parent": "Retail outlets",
+   "definition": "Miscellaneous Auto Dealers",
+   "cues": [
+    "miscellaneous vehicles",
+    "quad bikes and go-karts"
+   ],
+   "name_stems": [
+    "Auto Dealers",
+    "Vehicle Sales",
+    "Motor Traders"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5611",
+   "name": "Men’s and Boy’s Clothing and Accessories Stores",
+   "parent": "Clothing",
+   "definition": "Men’s and Boy’s Clothing and Accessories Stores",
+   "cues": [
+    "men's clothing",
+    "boys' clothing and accessories"
+   ],
+   "name_stems": [
+    "Menswear",
+    "Gents Outfitters",
+    "Boys & Men Clothing"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5621",
+   "name": "Women’s Ready-To-Wear Stores",
+   "parent": "Clothing",
+   "definition": "Women’s Ready-to-Wear Stores",
+   "cues": [
+    "women's clothing",
+    "ready-to-wear outfits"
+   ],
+   "name_stems": [
+    "Womenswear",
+    "Ladies Fashion",
+    "Women's Boutique"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5631",
+   "name": "Women’s Accessory and Specialty Shops",
+   "parent": "Clothing",
+   "definition": "Women’s Accessory and Specialty Shops",
+   "cues": [
+    "handbags and accessories",
+    "women's specialty items"
+   ],
+   "name_stems": [
+    "Accessory Boutique",
+    "Handbags & Scarves",
+    "Women's Accessories"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5641",
+   "name": "Children’s and Infant’s Wear Stores",
+   "parent": "Clothing",
+   "definition": "Children’s and Infant’s Wear Stores",
+   "cues": [
+    "children's clothes",
+    "baby and infant wear"
+   ],
+   "name_stems": [
+    "Kids Wear",
+    "Baby Boutique",
+    "Children's Clothing"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5651",
+   "name": "Family Clothing Stores",
+   "parent": "Clothing",
+   "definition": "Family Clothing Stores",
+   "cues": [
+    "clothing for the family",
+    "everyday apparel"
+   ],
+   "name_stems": [
+    "Family Clothing",
+    "Clothing Outlet",
+    "Fashion Store"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5655",
+   "name": "Sports and Riding Apparel Stores",
+   "parent": "Clothing",
+   "definition": "Sports Apparel, Riding Apparel Stores",
+   "cues": [
+    "sports clothing",
+    "horse riding wear"
+   ],
+   "name_stems": [
+    "Sportswear",
+    "Riding Apparel",
+    "Active Wear"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5661",
+   "name": "Shoe Stores",
+   "parent": "Clothing",
+   "definition": "Shoe Stores",
+   "cues": [
+    "shoes and boots",
+    "trainers and sandals"
+   ],
+   "name_stems": [
+    "Shoe Shop",
+    "Footwear Store",
+    "Boots & Shoes"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5681",
+   "name": "Furriers and Fur Shops",
+   "parent": "Clothing",
+   "definition": "Furriers and Fur Shops",
+   "cues": [
+    "fur coats",
+    "fur accessories"
+   ],
+   "name_stems": [
+    "Fur Shop",
+    "Furrier",
+    "Fur Boutique"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5691",
+   "name": "Men’s, Women’s Clothing Stores",
+   "parent": "Clothing",
+   "definition": "Men’s and Women’s Clothing Stores",
+   "cues": [
+    "men's and women's clothing",
+    "fashion items"
+   ],
+   "name_stems": [
+    "Clothing Store",
+    "Fashion House",
+    "Apparel Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5697",
+   "name": "Tailors, Alterations",
+   "parent": "Clothing",
+   "definition": "Tailors, Seamstress, Mending, and Alterations",
+   "cues": [
+    "clothing alterations",
+    "tailoring services"
+   ],
+   "name_stems": [
+    "Tailor",
+    "Alterations",
+    "Stitch & Fit"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "5698",
+   "name": "Wig and Toupee Stores",
+   "parent": "Clothing",
+   "definition": "Wig and Toupee Stores",
+   "cues": [
+    "wigs and hairpieces",
+    "toupees"
+   ],
+   "name_stems": [
+    "Wig Shop",
+    "Hairpiece Studio",
+    "Wig Boutique"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5699",
+   "name": "Miscellaneous Apparel and Accessory Shops",
+   "parent": "Clothing",
+   "definition": "Miscellaneous Apparel and Accessory Shops",
+   "cues": [
+    "miscellaneous apparel",
+    "belts, hats and accessories"
+   ],
+   "name_stems": [
+    "Accessory Shop",
+    "Apparel Boutique",
+    "Fashion Extras"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5712",
+   "name": "Furniture, Home Furnishings, and Equipment Stores, Except Appliances",
+   "parent": "Miscellaneous stores",
+   "definition": "Furniture, Home Furnishings, and Equipment Stores, ExceptAppliances",
+   "cues": [
+    "sofas and beds",
+    "home furnishings"
+   ],
+   "name_stems": [
+    "Furniture Store",
+    "Home Furnishings",
+    "Living Interiors"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5713",
+   "name": "Floor Covering Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Floor Covering Stores",
+   "cues": [
+    "carpets and rugs",
+    "flooring installation"
+   ],
+   "name_stems": [
+    "Flooring Centre",
+    "Carpet Shop",
+    "Floor Coverings"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5714",
+   "name": "Drapery, Window Covering, and Upholstery Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Drapery, Window Covering and Upholstery Stores",
+   "cues": [
+    "curtains and blinds",
+    "upholstery fabrics"
+   ],
+   "name_stems": [
+    "Curtain Shop",
+    "Blinds & Drapes",
+    "Upholstery Studio"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5718",
+   "name": "Fireplace, Fireplace Screens, and Accessories Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Fireplace, Fireplace Screens, and Accessories Stores",
+   "cues": [
+    "fireplaces and stoves",
+    "fireplace screens and tools"
+   ],
+   "name_stems": [
+    "Fireplace Shop",
+    "Hearth & Stove",
+    "Fireside Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5719",
+   "name": "Miscellaneous Home Furnishing Specialty Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Miscellaneous Home Furnishing Specialty Stores",
+   "cues": [
+    "home decor items",
+    "kitchenware and specialty furnishings"
+   ],
+   "name_stems": [
+    "Home Decor",
+    "Interiors Shop",
+    "Homeware Boutique"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5722",
+   "name": "Household Appliance Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Household Appliance Stores",
+   "cues": [
+    "washing machines and fridges",
+    "household appliances"
+   ],
+   "name_stems": [
+    "Appliance Store",
+    "Home Appliances",
+    "Kitchen Appliances"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5732",
+   "name": "Electronics Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Electronic Sales",
+   "cues": [
+    "televisions and audio",
+    "consumer electronics"
+   ],
+   "name_stems": [
+    "Electronics Store",
+    "Tech Shop",
+    "Gadget Centre"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5733",
+   "name": "Music Stores-Musical Instruments, Pianos, and Sheet Music",
+   "parent": "Miscellaneous stores",
+   "definition": "Music Stores, Musical Instruments, Piano Sheet Music",
+   "cues": [
+    "musical instruments",
+    "sheet music"
+   ],
+   "name_stems": [
+    "Music Shop",
+    "Instrument Store",
+    "Piano & Sheet Music"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5734",
+   "name": "Computer Software Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Computer Software Stores",
+   "cues": [
+    "computer software",
+    "software licences"
+   ],
+   "name_stems": [
+    "Software Store",
+    "Apps & Software",
+    "Program Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5735",
+   "name": "Record Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Record Shops",
+   "cues": [
+    "vinyl records and CDs",
+    "recorded music"
+   ],
+   "name_stems": [
+    "Record Shop",
+    "Vinyl Store",
+    "Music Records"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5811",
+   "name": "Caterers",
+   "parent": "Miscellaneous stores",
+   "definition": "Caterers",
+   "cues": [
+    "event catering",
+    "food for functions"
+   ],
+   "name_stems": [
+    "Caterers",
+    "Event Catering",
+    "Party Kitchen"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "5812",
+   "name": "Eating Places, Restaurants",
+   "parent": "Miscellaneous stores",
+   "definition": "Eating places and Restaurants",
+   "cues": [
+    "restaurant meals",
+    "sit-down dining"
+   ],
+   "name_stems": [
+    "Restaurant",
+    "Bistro",
+    "Dining Room"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5813",
+   "name": "Drinking Places",
+   "parent": "Miscellaneous stores",
+   "definition": "Drinking Places (Alcoholic Beverages), Bars, Taverns, Cocktail lounges, Nightclubs and Discotheques",
+   "cues": [
+    "drinks at a bar",
+    "pub food and beverages"
+   ],
+   "name_stems": [
+    "Bar",
+    "Pub",
+    "Tavern"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5814",
+   "name": "Fast Food Restaurants",
+   "parent": "Miscellaneous stores",
+   "definition": "Fast Food Restaurants",
+   "cues": [
+    "quick meals",
+    "takeaway food"
+   ],
+   "name_stems": [
+    "Fast Food",
+    "Burger Bar",
+    "Takeaway"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5912",
+   "name": "Drug Stores and Pharmacies",
+   "parent": "Miscellaneous stores",
+   "definition": "Drug Stores and Pharmacies",
+   "cues": [
+    "prescriptions",
+    "medicines and toiletries"
+   ],
+   "name_stems": [
+    "Pharmacy",
+    "Chemist",
+    "Drug Store"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5921",
+   "name": "Package Stores-Beer, Wine, and Liquor",
+   "parent": "Miscellaneous stores",
+   "definition": "Package Stores – Beer, Wine, and Liquor",
+   "cues": [
+    "beer and wine",
+    "spirits and liquor"
+   ],
+   "name_stems": [
+    "Wine Shop",
+    "Off-Licence",
+    "Beer & Spirits"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5931",
+   "name": "Used Merchandise and Secondhand Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Used Merchandise and Secondhand Stores",
+   "cues": [
+    "used items",
+    "second-hand goods"
+   ],
+   "name_stems": [
+    "Second-Hand Shop",
+    "Thrift Store",
+    "Used Goods"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5932",
+   "name": "Antique Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Antique Shops",
+   "cues": [
+    "antique furniture",
+    "collectible antiques"
+   ],
+   "name_stems": [
+    "Antiques",
+    "Antique Shop",
+    "Vintage Collectibles"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5933",
+   "name": "Pawn Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Pawn Shops and Salvage Yards",
+   "cues": [
+    "pawn loans",
+    "pre-owned goods"
+   ],
+   "name_stems": [
+    "Pawnbroker",
+    "Pawn Shop",
+    "Cash Loans & Pawn"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5935",
+   "name": "Wrecking and Salvage Yards",
+   "parent": "Miscellaneous stores",
+   "definition": "Wrecking and Salvage Yards",
+   "cues": [
+    "salvaged parts",
+    "scrap materials"
+   ],
+   "name_stems": [
+    "Salvage Yard",
+    "Scrap Merchants",
+    "Breakers Yard"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "5937",
+   "name": "Antique Reproductions",
+   "parent": "Miscellaneous stores",
+   "definition": "Antique Reproductions",
+   "cues": [
+    "antique reproductions",
+    "replica furniture"
+   ],
+   "name_stems": [
+    "Reproductions",
+    "Replica Antiques",
+    "Period Copies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5940",
+   "name": "Bicycle Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Bicycle Shops – Sales and Service",
+   "cues": [
+    "bicycles",
+    "cycling parts and repairs"
+   ],
+   "name_stems": [
+    "Bike Shop",
+    "Cycle Centre",
+    "Pedal Works"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5941",
+   "name": "Sporting Goods Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Sporting Goods Stores",
+   "cues": [
+    "sports equipment",
+    "outdoor and fitness gear"
+   ],
+   "name_stems": [
+    "Sports Shop",
+    "Sporting Goods",
+    "Outdoor Gear"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5942",
+   "name": "Book Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Book Stores",
+   "cues": [
+    "books",
+    "reading materials"
+   ],
+   "name_stems": [
+    "Bookshop",
+    "Book Nook",
+    "Page Turners"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5943",
+   "name": "Stationery Stores, Office, and School Supply Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Stationery Stores, Office and School Supply Stores",
+   "cues": [
+    "pens and paper",
+    "office and school supplies"
+   ],
+   "name_stems": [
+    "Stationery Shop",
+    "School Supplies",
+    "Paper & Pens"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5944",
+   "name": "Jewelry Stores, Watches, Clocks, and Silverware Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Watch, Clock, Jewelry, and Silverware Stores",
+   "cues": [
+    "jewellery and watches",
+    "clocks and silverware"
+   ],
+   "name_stems": [
+    "Jewellers",
+    "Watch & Clock Shop",
+    "Silverware"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5945",
+   "name": "Hobby, Toy, and Game Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Hobby, Toy, and Game Shops",
+   "cues": [
+    "toys and games",
+    "hobby kits"
+   ],
+   "name_stems": [
+    "Toy Shop",
+    "Hobby Store",
+    "Games Den"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5946",
+   "name": "Camera and Photographic Supply Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Camera and Photographic Supply Stores",
+   "cues": [
+    "cameras and lenses",
+    "photographic supplies"
+   ],
+   "name_stems": [
+    "Camera Shop",
+    "Photo Supplies",
+    "Lens & Film"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5947",
+   "name": "Gift, Card, Novelty, and Souvenir Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Card Shops, Gift, Novelty, and Souvenir Shops",
+   "cues": [
+    "greeting cards and gifts",
+    "souvenirs and novelties"
+   ],
+   "name_stems": [
+    "Gift Shop",
+    "Card & Gift",
+    "Souvenirs"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5948",
+   "name": "Luggage and Leather Goods Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Leather Goods Stores",
+   "cues": [
+    "suitcases and travel bags",
+    "leather goods"
+   ],
+   "name_stems": [
+    "Luggage Shop",
+    "Leather Goods",
+    "Bags & Cases"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5949",
+   "name": "Sewing, Needlework, Fabric, and Piece Goods Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Sewing, Needle, Fabric, and Price Goods Stores",
+   "cues": [
+    "fabric by the metre",
+    "sewing and needlework supplies"
+   ],
+   "name_stems": [
+    "Fabric Shop",
+    "Sewing Centre",
+    "Needlework Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5950",
+   "name": "Glassware, Crystal Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Glassware/Crystal Stores",
+   "cues": [
+    "glassware",
+    "crystal items"
+   ],
+   "name_stems": [
+    "Glassware Shop",
+    "Crystal Gallery",
+    "Glass & China"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5960",
+   "name": "Direct Marketing - Insurance Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing- Insurance Service",
+   "cues": [
+    "insurance sold by mail or phone",
+    "direct insurance premiums"
+   ],
+   "name_stems": [
+    "Insurance Direct",
+    "Policy Services",
+    "Cover Direct"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "5962",
+   "name": "Direct Marketing - Travel",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing – Travel Related Arrangements Services",
+   "cues": [
+    "travel sold by phone or mail",
+    "direct travel bookings"
+   ],
+   "name_stems": [
+    "Travel Direct",
+    "Holiday Direct",
+    "Trip Sales"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "5963",
+   "name": "Door-To-Door Sales",
+   "parent": "Miscellaneous stores",
+   "definition": "Door-to-Door Sales",
+   "cues": [
+    "goods sold at the door",
+    "home demonstrations"
+   ],
+   "name_stems": [
+    "Door-to-Door Sales",
+    "Home Sales Rep",
+    "Doorstep Traders"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5964",
+   "name": "Direct Marketing - Catalog Merchant",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing – Catalog Merchant",
+   "cues": [
+    "catalogue orders",
+    "mail order goods"
+   ],
+   "name_stems": [
+    "Catalogue Shop",
+    "Mail Order",
+    "Catalogue Direct"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5965",
+   "name": "Direct Marketing - Combination Catalog and Retail Merchant",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing – Catalog and Catalog and Retail Merchant",
+   "cues": [
+    "catalogue and in-store goods",
+    "combined retail orders"
+   ],
+   "name_stems": [
+    "Catalogue & Store",
+    "Mail & Retail",
+    "Order Direct"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5966",
+   "name": "Direct Marketing - Outbound Tele",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing- Outbound Telemarketing Merchant",
+   "cues": [
+    "goods sold by outbound calls",
+    "phone sales offers"
+   ],
+   "name_stems": [
+    "Telesales",
+    "Phone Offers",
+    "Call Centre Sales"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5967",
+   "name": "Direct Marketing - Inbound Tele",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing – Inbound Teleservices Merchant",
+   "cues": [
+    "goods ordered by phone",
+    "inbound telephone orders"
+   ],
+   "name_stems": [
+    "Order Line",
+    "Phone Order Centre",
+    "Call-In Sales"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5968",
+   "name": "Direct Marketing - Subscription",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing – Continuity/Subscription Merchant",
+   "cues": [
+    "recurring subscriptions",
+    "monthly deliveries"
+   ],
+   "name_stems": [
+    "Subscription Box",
+    "Monthly Club",
+    "Subscription Services"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5969",
+   "name": "Direct Marketing - Other",
+   "parent": "Miscellaneous stores",
+   "definition": "Direct Marketing – Not Elsewhere Classified",
+   "cues": [
+    "direct marketing purchases",
+    "online and mail offers"
+   ],
+   "name_stems": [
+    "Direct Sales",
+    "Direct Marketing",
+    "Mail Offers"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5970",
+   "name": "Artist’s Supply and Craft Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Artist’s Supply and Craft Shops",
+   "cues": [
+    "paints and canvases",
+    "craft materials"
+   ],
+   "name_stems": [
+    "Art Supplies",
+    "Craft Shop",
+    "Artist's Corner"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5971",
+   "name": "Art Dealers and Galleries",
+   "parent": "Miscellaneous stores",
+   "definition": "Art Dealers and Galleries",
+   "cues": [
+    "paintings and prints",
+    "artworks"
+   ],
+   "name_stems": [
+    "Art Gallery",
+    "Fine Art Dealers",
+    "Gallery Studio"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5972",
+   "name": "Stamp and Coin Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Stamp and Coin Stores – Philatelic and Numismatic Supplies",
+   "cues": [
+    "collectible coins",
+    "postage stamps for collectors"
+   ],
+   "name_stems": [
+    "Stamp & Coin",
+    "Coin Dealers",
+    "Philately Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5973",
+   "name": "Religious Goods Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Religious Goods Stores",
+   "cues": [
+    "religious books and items",
+    "devotional gifts"
+   ],
+   "name_stems": [
+    "Religious Goods",
+    "Faith Store",
+    "Devotional Supplies"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5975",
+   "name": "Hearing Aids Sales and Supplies",
+   "parent": "Miscellaneous stores",
+   "definition": "Hearing Aids – Sales, Service, and Supply Stores",
+   "cues": [
+    "hearing aids",
+    "hearing aid batteries"
+   ],
+   "name_stems": [
+    "Hearing Centre",
+    "Hearing Aids",
+    "Sound Care"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5976",
+   "name": "Orthopedic Goods - Prosthetic Devices",
+   "parent": "Miscellaneous stores",
+   "definition": "Orthopedic Goods Prosthetic Devices",
+   "cues": [
+    "prosthetic devices",
+    "orthopaedic supports"
+   ],
+   "name_stems": [
+    "Orthopaedic Supplies",
+    "Prosthetics",
+    "Mobility Aids"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5977",
+   "name": "Cosmetic Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Cosmetic Stores",
+   "cues": [
+    "makeup",
+    "skincare and cosmetics"
+   ],
+   "name_stems": [
+    "Cosmetics Store",
+    "Beauty Counter",
+    "Makeup Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5978",
+   "name": "Typewriter Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Typewriter Stores – Sales, Rental, Service",
+   "cues": [
+    "typewriters",
+    "typewriter repairs and ribbons"
+   ],
+   "name_stems": [
+    "Typewriter Shop",
+    "Office Machines",
+    "Type & Print"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5983",
+   "name": "Fuel Dealers (Non Automotive)",
+   "parent": "Miscellaneous stores",
+   "definition": "Fuel – Fuel Oil, Wood, Coal, Liquefied Petroleum",
+   "cues": [
+    "heating oil",
+    "propane and coal"
+   ],
+   "name_stems": [
+    "Heating Oil",
+    "Fuel Merchants",
+    "Home Fuel Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5992",
+   "name": "Florists",
+   "parent": "Miscellaneous stores",
+   "definition": "Florists",
+   "cues": [
+    "flowers and bouquets",
+    "floral arrangements"
+   ],
+   "name_stems": [
+    "Florist",
+    "Flower Shop",
+    "Bouquets"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5993",
+   "name": "Cigar Stores and Stands",
+   "parent": "Miscellaneous stores",
+   "definition": "Cigar Stores and Stands",
+   "cues": [
+    "cigars and tobacco",
+    "smoking accessories"
+   ],
+   "name_stems": [
+    "Tobacconist",
+    "Cigar Shop",
+    "Smoke Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5994",
+   "name": "News Dealers and Newsstands",
+   "parent": "Miscellaneous stores",
+   "definition": "News Dealers and Newsstands",
+   "cues": [
+    "newspapers",
+    "magazines"
+   ],
+   "name_stems": [
+    "Newsagent",
+    "News Stand",
+    "Papers & Magazines"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5995",
+   "name": "Pet Shops, Pet Food, and Supplies",
+   "parent": "Miscellaneous stores",
+   "definition": "Pet Shops, Pet Foods, and Supplies Stores",
+   "cues": [
+    "pet food",
+    "pet accessories"
+   ],
+   "name_stems": [
+    "Pet Shop",
+    "Pet Supplies",
+    "Pet Food Store"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5996",
+   "name": "Swimming Pools Sales",
+   "parent": "Miscellaneous stores",
+   "definition": "Swimming Pools – Sales, Service, and Supplies",
+   "cues": [
+    "swimming pools",
+    "pool chemicals and equipment"
+   ],
+   "name_stems": [
+    "Pool Supplies",
+    "Swimming Pools",
+    "Pool & Spa"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5997",
+   "name": "Electric Razor Stores",
+   "parent": "Miscellaneous stores",
+   "definition": "Electric Razor Stores – Sales and Service",
+   "cues": [
+    "electric razors",
+    "shaver parts"
+   ],
+   "name_stems": [
+    "Shaver Shop",
+    "Razor Centre",
+    "Grooming Electrics"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5998",
+   "name": "Tent and Awning Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Tent and Awning Shops",
+   "cues": [
+    "tents",
+    "awnings and canopies"
+   ],
+   "name_stems": [
+    "Tents & Awnings",
+    "Canvas Works",
+    "Shade Shop"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "5999",
+   "name": "Miscellaneous Specialty Retail",
+   "parent": "Miscellaneous stores",
+   "definition": "Miscellaneous and Specialty Retail Stores",
+   "cues": [
+    "specialty retail goods",
+    "miscellaneous shop purchases"
+   ],
+   "name_stems": [
+    "Specialty Retail",
+    "Specialty Store",
+    "Boutique Goods"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "6010",
+   "name": "Manual Cash Disburse",
+   "parent": "Miscellaneous stores",
+   "definition": "Financial Institutions – Manual Cash Disbursements",
+   "cues": [
+    "cash withdrawals at the counter",
+    "manual cash disbursement"
+   ],
+   "name_stems": [
+    "Bank Counter",
+    "Cash Desk",
+    "Teller Services"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "6011",
+   "name": "Automated Cash Disburse",
+   "parent": "Miscellaneous stores",
+   "definition": "Financial Institutions – Manual Cash Disbursements",
+   "cues": [
+    "ATM cash withdrawals",
+    "automated cash"
+   ],
+   "name_stems": [
+    "Cash Machine",
+    "ATM",
+    "Cashpoint"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "6012",
+   "name": "Financial Institutions",
+   "parent": "Miscellaneous stores",
+   "definition": "Financial Institutions – Merchandise and Services",
+   "cues": [
+    "financial services",
+    "account funding and payments"
+   ],
+   "name_stems": [
+    "Bank",
+    "Building Society",
+    "Savings Bank"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "6051",
+   "name": "Non-FI, Money Orders",
+   "parent": "Miscellaneous stores",
+   "definition": "Non-Financial Institutions – Foreign Currency, Money Orders (not wire transfer) and Travelers Cheques",
+   "cues": [
+    "money orders and foreign currency",
+    "stored value top-ups"
+   ],
+   "name_stems": [
+    "Currency Exchange",
+    "Money Orders",
+    "E-Money Services"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "6211",
+   "name": "Security Brokers/Dealers",
+   "parent": "Miscellaneous stores",
+   "definition": "Security Brokers/Dealers",
+   "cues": [
+    "share trading",
+    "investment brokerage"
+   ],
+   "name_stems": [
+    "Stockbrokers",
+    "Investment Dealers",
+    "Securities Co"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "6300",
+   "name": "Insurance Underwriting, Premiums",
+   "parent": "Miscellaneous stores",
+   "definition": "Insurance Sales, Underwriting, and Premiums",
+   "cues": [
+    "insurance premiums",
+    "policy payments"
+   ],
+   "name_stems": [
+    "Insurance Co",
+    "Assurance",
+    "Underwriters"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "6399",
+   "name": "Insurance - Default",
+   "parent": "Miscellaneous stores",
+   "definition": "Insurance, Not Elsewhere Classified ( no longer valid forfirst presentment work)",
+   "cues": [
+    "insurance payments",
+    "policy premiums"
+   ],
+   "name_stems": [
+    "Insurers",
+    "Insurance Services",
+    "Cover Co"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "6513",
+   "name": "Real Estate Agents and Managers - Rentals",
+   "parent": "Miscellaneous stores",
+   "definition": "Real Estate Agents and Managers - Rentals",
+   "cues": [
+    "rent payments",
+    "property management fees"
+   ],
+   "name_stems": [
+    "Lettings Agency",
+    "Property Managers",
+    "Rental Homes"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7011",
+   "name": "Hotels, Motels, and Resorts",
+   "parent": "Miscellaneous stores",
+   "definition": "Lodging – Hotels, Motels, Resorts, Central Reservation Services (not elsewhere classified)",
+   "cues": [
+    "hotel rooms",
+    "overnight stays"
+   ],
+   "name_stems": [
+    "Hotel",
+    "Inn",
+    "Resort"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7012",
+   "name": "Timeshares",
+   "parent": "Miscellaneous stores",
+   "definition": "Timeshares",
+   "cues": [
+    "timeshare payments",
+    "holiday property shares"
+   ],
+   "name_stems": [
+    "Timeshare",
+    "Holiday Ownership",
+    "Vacation Club"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7032",
+   "name": "Sporting/Recreation Camps",
+   "parent": "Miscellaneous stores",
+   "definition": "Sporting and Recreational Camps",
+   "cues": [
+    "camp places",
+    "recreation activities"
+   ],
+   "name_stems": [
+    "Activity Camp",
+    "Sports Camp",
+    "Outdoor Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7033",
+   "name": "Trailer Parks, Campgrounds",
+   "parent": "Miscellaneous stores",
+   "definition": "Trailer Parks and Camp Grounds",
+   "cues": [
+    "pitch fees",
+    "camping stays"
+   ],
+   "name_stems": [
+    "Campsite",
+    "Caravan Park",
+    "Trailer Park"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7210",
+   "name": "Laundry, Cleaning Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Laundry, Cleaning, and Garment Services",
+   "cues": [
+    "laundry services",
+    "garment cleaning"
+   ],
+   "name_stems": [
+    "Laundry Services",
+    "Cleaning Services",
+    "Wash & Fold"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7211",
+   "name": "Laundries",
+   "parent": "Miscellaneous stores",
+   "definition": "Laundry – Family and Commercial",
+   "cues": [
+    "washing and drying",
+    "laundry service"
+   ],
+   "name_stems": [
+    "Laundrette",
+    "Laundry",
+    "Wash House"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7216",
+   "name": "Dry Cleaners",
+   "parent": "Miscellaneous stores",
+   "definition": "Dry Cleaners",
+   "cues": [
+    "dry cleaning",
+    "pressing and finishing"
+   ],
+   "name_stems": [
+    "Dry Cleaners",
+    "Press & Clean",
+    "Garment Care"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7217",
+   "name": "Carpet/Upholstery Cleaning",
+   "parent": "Miscellaneous stores",
+   "definition": "Carpet and Upholstery Cleaning",
+   "cues": [
+    "carpet cleaning",
+    "upholstery cleaning"
+   ],
+   "name_stems": [
+    "Carpet Cleaning",
+    "Upholstery Care",
+    "Steam Clean"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7221",
+   "name": "Photographic Studios",
+   "parent": "Miscellaneous stores",
+   "definition": "Photographic Studios",
+   "cues": [
+    "portrait photography",
+    "photo sessions"
+   ],
+   "name_stems": [
+    "Photo Studio",
+    "Portrait Studio",
+    "Snapshot Studio"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7230",
+   "name": "Barber and Beauty Shops",
+   "parent": "Miscellaneous stores",
+   "definition": "Barber and Beauty Shops",
+   "cues": [
+    "haircuts",
+    "hair and beauty treatments"
+   ],
+   "name_stems": [
+    "Barber",
+    "Hair Salon",
+    "Beauty Salon"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7251",
+   "name": "Shoe Repair/Hat Cleaning",
+   "parent": "Miscellaneous stores",
+   "definition": "Shop Repair Shops and Shoe Shine Parlors, and Hat Cleaning Shops",
+   "cues": [
+    "shoe repairs",
+    "hat cleaning and key cutting"
+   ],
+   "name_stems": [
+    "Shoe Repair",
+    "Cobbler",
+    "Heel Bar"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7261",
+   "name": "Funeral Services, Crematories",
+   "parent": "Miscellaneous stores",
+   "definition": "Funeral Service and Crematories",
+   "cues": [
+    "funeral services",
+    "cremation"
+   ],
+   "name_stems": [
+    "Funeral Home",
+    "Funeral Directors",
+    "Crematorium"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7273",
+   "name": "Dating/Escort Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Dating and Escort Services",
+   "cues": [
+    "dating memberships",
+    "introduction services"
+   ],
+   "name_stems": [
+    "Dating Service",
+    "Matchmakers",
+    "Introductions Agency"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7276",
+   "name": "Tax Preparation Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Tax Preparation Service",
+   "cues": [
+    "tax return preparation",
+    "tax filing services"
+   ],
+   "name_stems": [
+    "Tax Preparers",
+    "Tax Returns Service",
+    "Tax Help"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7277",
+   "name": "Counseling Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Counseling Service – Debt, Marriage, Personal",
+   "cues": [
+    "counselling sessions",
+    "personal advice services"
+   ],
+   "name_stems": [
+    "Counselling Services",
+    "Advice Centre",
+    "Wellbeing Counselling"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7278",
+   "name": "Buying/Shopping Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Buying/Shopping Services, Clubs",
+   "cues": [
+    "shopping services",
+    "buying on behalf of clients"
+   ],
+   "name_stems": [
+    "Personal Shopper",
+    "Buying Service",
+    "Shopping Agents"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7296",
+   "name": "Clothing Rental",
+   "parent": "Miscellaneous stores",
+   "definition": "Clothing Rental – Costumes, Formal Wear, Uniforms",
+   "cues": [
+    "clothing rental",
+    "costume hire"
+   ],
+   "name_stems": [
+    "Costume Hire",
+    "Formal Wear Hire",
+    "Dress Rental"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7297",
+   "name": "Massage Parlors",
+   "parent": "Miscellaneous stores",
+   "definition": "Massage Parlors",
+   "cues": [
+    "massage sessions",
+    "relaxation treatments"
+   ],
+   "name_stems": [
+    "Massage Studio",
+    "Massage Therapy",
+    "Bodywork Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7298",
+   "name": "Health and Beauty Spas",
+   "parent": "Miscellaneous stores",
+   "definition": "Health and Beauty Shops",
+   "cues": [
+    "spa treatments",
+    "beauty therapies"
+   ],
+   "name_stems": [
+    "Day Spa",
+    "Health & Beauty Spa",
+    "Wellness Spa"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7299",
+   "name": "Miscellaneous General Services",
+   "parent": "Miscellaneous stores",
+   "definition": "Miscellaneous Personal Services ( not elsewhere classifies)",
+   "cues": [
+    "miscellaneous personal services",
+    "general services"
+   ],
+   "name_stems": [
+    "General Services",
+    "Services Co",
+    "Handy Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7311",
+   "name": "Advertising Services",
+   "parent": "Business services",
+   "definition": "Advertising Services",
+   "cues": [
+    "advertising campaigns",
+    "media placement"
+   ],
+   "name_stems": [
+    "Advertising Agency",
+    "Ad Studio",
+    "Media Buyers"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7321",
+   "name": "Credit Reporting Agencies",
+   "parent": "Business services",
+   "definition": "Consumer Credit Reporting Agencies",
+   "cues": [
+    "credit reports",
+    "credit checks"
+   ],
+   "name_stems": [
+    "Credit Reports",
+    "Credit Check Services",
+    "Credit Bureau"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7333",
+   "name": "Commercial Photography, Art and Graphics",
+   "parent": "Business services",
+   "definition": "Commercial Photography, Art and Graphics",
+   "cues": [
+    "commercial photography",
+    "graphic design"
+   ],
+   "name_stems": [
+    "Commercial Photography",
+    "Graphic Studio",
+    "Design & Art"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7338",
+   "name": "Quick Copy, Repro, and Blueprint",
+   "parent": "Business services",
+   "definition": "Quick Copy, Reproduction and Blueprinting Services",
+   "cues": [
+    "photocopies and prints",
+    "blueprint reproduction"
+   ],
+   "name_stems": [
+    "Copy Shop",
+    "Print & Copy",
+    "Blueprint Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7339",
+   "name": "Secretarial Support Services",
+   "parent": "Business services",
+   "definition": "Stenographic and Secretarial Support Services",
+   "cues": [
+    "secretarial support",
+    "transcription and typing"
+   ],
+   "name_stems": [
+    "Secretarial Services",
+    "Admin Support",
+    "Typing Bureau"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7342",
+   "name": "Exterminating Services",
+   "parent": "Business services",
+   "definition": "Exterminating and Disinfecting Services",
+   "cues": [
+    "pest control",
+    "extermination services"
+   ],
+   "name_stems": [
+    "Pest Control",
+    "Exterminators",
+    "Bug Busters"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7349",
+   "name": "Cleaning and Maintenance",
+   "parent": "Business services",
+   "definition": "Cleaning and Maintenance, Janitorial Services",
+   "cues": [
+    "office cleaning",
+    "building maintenance"
+   ],
+   "name_stems": [
+    "Cleaning Co",
+    "Facilities Maintenance",
+    "Janitorial Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7361",
+   "name": "Employment/Temp Agencies",
+   "parent": "Business services",
+   "definition": "Employment Agencies, Temporary Help Services",
+   "cues": [
+    "staffing fees",
+    "temporary workers"
+   ],
+   "name_stems": [
+    "Recruitment Agency",
+    "Temp Staffing",
+    "Employment Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7372",
+   "name": "Computer Programming",
+   "parent": "Business services",
+   "definition": "Computer Programming, Integrated Systems Design and Data Processing Services",
+   "cues": [
+    "custom software development",
+    "programming services"
+   ],
+   "name_stems": [
+    "Software Development",
+    "Coding Studio",
+    "IT Programming"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7375",
+   "name": "Information Retrieval Services",
+   "parent": "Business services",
+   "definition": "Information Retrieval Services",
+   "cues": [
+    "online information access",
+    "database searches"
+   ],
+   "name_stems": [
+    "Information Services",
+    "Data Search",
+    "Research Retrieval"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7379",
+   "name": "Computer Repair",
+   "parent": "Business services",
+   "definition": "Computer Maintenance and Repair Services, Not Elsewhere Classified",
+   "cues": [
+    "computer repairs",
+    "IT support services"
+   ],
+   "name_stems": [
+    "Computer Repair",
+    "PC Fix",
+    "IT Support"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7392",
+   "name": "Consulting, Public Relations",
+   "parent": "Business services",
+   "definition": "Management, Consulting, and Public Relations Services",
+   "cues": [
+    "consulting services",
+    "public relations"
+   ],
+   "name_stems": [
+    "Consulting Group",
+    "PR Agency",
+    "Management Consultants"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7393",
+   "name": "Detective Agencies",
+   "parent": "Business services",
+   "definition": "Protective and Security Services – Including Armored Carsand Guard Dogs",
+   "cues": [
+    "private investigation",
+    "security guard services"
+   ],
+   "name_stems": [
+    "Investigations",
+    "Detective Agency",
+    "Security Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7394",
+   "name": "Equipment Rental",
+   "parent": "Business services",
+   "definition": "Equipment Rental and Leasing Services, Tool Rental, Furniture Rental, and Appliance Rental",
+   "cues": [
+    "equipment rental",
+    "tool and machinery hire"
+   ],
+   "name_stems": [
+    "Equipment Hire",
+    "Tool Rental",
+    "Plant Hire"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7395",
+   "name": "Photo Developing",
+   "parent": "Business services",
+   "definition": "Photofinishing Laboratories, Photo Developing",
+   "cues": [
+    "photo developing",
+    "photo printing"
+   ],
+   "name_stems": [
+    "Photo Lab",
+    "Film Processing",
+    "Print Lab"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7399",
+   "name": "Miscellaneous Business Services",
+   "parent": "Business services",
+   "definition": "Business Services, Not Elsewhere Classified",
+   "cues": [
+    "miscellaneous business services",
+    "business support"
+   ],
+   "name_stems": [
+    "Business Services",
+    "Business Support",
+    "Office Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7511",
+   "name": "Truck Stop",
+   "parent": "Business services",
+   "definition": "Truck Stop",
+   "cues": [
+    "truck stop fuel and services",
+    "driver rest services"
+   ],
+   "name_stems": [
+    "Truck Stop",
+    "Road Stop",
+    "Haulier Rest"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7512",
+   "name": "Car Rental Agencies",
+   "parent": "Business services",
+   "definition": "Car Rental Companies ( Not Listed Below)",
+   "cues": [
+    "car rental",
+    "vehicle hire"
+   ],
+   "name_stems": [
+    "Car Hire",
+    "Car Rental",
+    "Rent-a-Car"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7513",
+   "name": "Truck/Utility Trailer Rentals",
+   "parent": "Business services",
+   "definition": "Truck and Utility Trailer Rentals",
+   "cues": [
+    "truck and van rental",
+    "utility trailer hire"
+   ],
+   "name_stems": [
+    "Van Hire",
+    "Truck Rental",
+    "Trailer Hire"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7519",
+   "name": "Recreational Vehicle Rentals",
+   "parent": "Business services",
+   "definition": "Motor Home and Recreational Vehicle Rentals",
+   "cues": [
+    "motorhome rental",
+    "recreational vehicle hire"
+   ],
+   "name_stems": [
+    "Motorhome Hire",
+    "RV Rentals",
+    "Camper Hire"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7523",
+   "name": "Parking Lots, Garages",
+   "parent": "Business services",
+   "definition": "Automobile Parking Lots and Garages",
+   "cues": [
+    "parking fees",
+    "garage parking"
+   ],
+   "name_stems": [
+    "Car Park",
+    "Parking Garage",
+    "Parking Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7531",
+   "name": "Auto Body Repair Shops",
+   "parent": "Business services",
+   "definition": "Automotive Body Repair Shops",
+   "cues": [
+    "bodywork repairs",
+    "collision repair"
+   ],
+   "name_stems": [
+    "Body Shop",
+    "Panel Beaters",
+    "Collision Repairs"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7534",
+   "name": "Tire Retreading and Repair",
+   "parent": "Business services",
+   "definition": "Tire Re-treading and Repair Shops",
+   "cues": [
+    "tyre repairs",
+    "retreaded tyres"
+   ],
+   "name_stems": [
+    "Tyre Repair",
+    "Retread Centre",
+    "Puncture Fix"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7535",
+   "name": "Auto Paint Shops",
+   "parent": "Business services",
+   "definition": "Paint Shops – Automotive",
+   "cues": [
+    "car paint jobs",
+    "vehicle respray"
+   ],
+   "name_stems": [
+    "Auto Paint Shop",
+    "Spray Shop",
+    "Car Refinishing"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7538",
+   "name": "Auto Service Shops",
+   "parent": "Business services",
+   "definition": "Automotive Service Shops",
+   "cues": [
+    "car servicing",
+    "vehicle repairs"
+   ],
+   "name_stems": [
+    "Auto Service",
+    "Car Garage",
+    "Motor Repairs"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7542",
+   "name": "Car Washes",
+   "parent": "Business services",
+   "definition": "Car Washes",
+   "cues": [
+    "car washing",
+    "valeting"
+   ],
+   "name_stems": [
+    "Car Wash",
+    "Auto Valet",
+    "Wash & Shine"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7549",
+   "name": "Towing Services",
+   "parent": "Business services",
+   "definition": "Towing Services",
+   "cues": [
+    "towing services",
+    "vehicle recovery"
+   ],
+   "name_stems": [
+    "Towing",
+    "Recovery Services",
+    "Breakdown Recovery"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7622",
+   "name": "Electronics Repair Shops",
+   "parent": "Business services",
+   "definition": "Radio Repair Shops",
+   "cues": [
+    "electronics repairs",
+    "TV and audio repairs"
+   ],
+   "name_stems": [
+    "Electronics Repair",
+    "TV & Audio Repair",
+    "Gadget Fix"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7623",
+   "name": "A/C, Refrigeration Repair",
+   "parent": "Business services",
+   "definition": "Air Conditioning and Refrigeration Repair Shops",
+   "cues": [
+    "air conditioning repairs",
+    "refrigeration repairs"
+   ],
+   "name_stems": [
+    "Cooling Repairs",
+    "Refrigeration Services",
+    "AC Repair"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7629",
+   "name": "Small Appliance Repair",
+   "parent": "Business services",
+   "definition": "Electrical And Small Appliance Repair Shops",
+   "cues": [
+    "small appliance repairs",
+    "household gadget fixes"
+   ],
+   "name_stems": [
+    "Appliance Repair",
+    "Fix-It Shop",
+    "Small Appliance Care"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7631",
+   "name": "Watch/Jewelry Repair",
+   "parent": "Business services",
+   "definition": "Watch, Clock, and Jewelry Repair",
+   "cues": [
+    "watch repairs",
+    "jewellery mending"
+   ],
+   "name_stems": [
+    "Watch Repair",
+    "Jewellery Repair",
+    "Clock Mender"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7641",
+   "name": "Furniture Repair, Refinishing",
+   "parent": "Business services",
+   "definition": "Furniture, Furniture Repair, and Furniture Refinishing",
+   "cues": [
+    "furniture repairs",
+    "refinishing and reupholstery"
+   ],
+   "name_stems": [
+    "Furniture Repair",
+    "Restoration Workshop",
+    "Refinishing Co"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7692",
+   "name": "Welding Repair",
+   "parent": "Business services",
+   "definition": "Welding Repair",
+   "cues": [
+    "welding repairs",
+    "metal fabrication"
+   ],
+   "name_stems": [
+    "Welding Services",
+    "Metal Repairs",
+    "Weld Shop"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7699",
+   "name": "Miscellaneous Repair Shops",
+   "parent": "Business services",
+   "definition": "Repair Shops and Related Services –Miscellaneous",
+   "cues": [
+    "miscellaneous repairs",
+    "maintenance and fixing services"
+   ],
+   "name_stems": [
+    "Repair Shop",
+    "Fix & Mend",
+    "Repair Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7829",
+   "name": "Picture/Video Production",
+   "parent": "Business services",
+   "definition": "Motion Pictures and Video Tape Production and Distribution",
+   "cues": [
+    "video production",
+    "film distribution"
+   ],
+   "name_stems": [
+    "Film Production",
+    "Video Studio",
+    "Picture Productions"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7832",
+   "name": "Motion Picture Theaters",
+   "parent": "Business services",
+   "definition": "Motion Picture Theaters",
+   "cues": [
+    "film tickets",
+    "cinema snacks"
+   ],
+   "name_stems": [
+    "Cinema",
+    "Picture House",
+    "Movie Theatre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7841",
+   "name": "Video Tape Rental Stores",
+   "parent": "Business services",
+   "definition": "Video Tape Rental Stores",
+   "cues": [
+    "video rentals",
+    "film hire"
+   ],
+   "name_stems": [
+    "Video Rental",
+    "Film Hire",
+    "Movie Rentals"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7911",
+   "name": "Dance Hall, Studios, Schools",
+   "parent": "Business services",
+   "definition": "Dance Halls, Studios and Schools",
+   "cues": [
+    "dance classes",
+    "dance hall entry"
+   ],
+   "name_stems": [
+    "Dance Studio",
+    "Dance School",
+    "Ballroom"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7922",
+   "name": "Theatrical Ticket Agencies",
+   "parent": "Business services",
+   "definition": "Theatrical Producers (Except Motion Pictures), Ticket Agencies",
+   "cues": [
+    "theatre tickets",
+    "concert tickets"
+   ],
+   "name_stems": [
+    "Ticket Agency",
+    "Theatre Box Office",
+    "Show Tickets"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7929",
+   "name": "Bands, Orchestras",
+   "parent": "Business services",
+   "definition": "Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)",
+   "cues": [
+    "live music bookings",
+    "performers for events"
+   ],
+   "name_stems": [
+    "Live Band",
+    "Orchestra",
+    "Entertainers"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7932",
+   "name": "Billiard/Pool Establishments",
+   "parent": "Business services",
+   "definition": "Billiard and Pool Establishments",
+   "cues": [
+    "table hire",
+    "billiards and pool"
+   ],
+   "name_stems": [
+    "Pool Hall",
+    "Billiards Club",
+    "Snooker Hall"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7933",
+   "name": "Bowling Alleys",
+   "parent": "Business services",
+   "definition": "Bowling Alleys",
+   "cues": [
+    "bowling games",
+    "shoe hire and lanes"
+   ],
+   "name_stems": [
+    "Bowling Alley",
+    "Tenpin Centre",
+    "Bowl & Play"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7941",
+   "name": "Sports Clubs/Fields",
+   "parent": "Business services",
+   "definition": "Commercial Sports, Athletic Fields, Professional Sport Clubs, and Sport Promoters",
+   "cues": [
+    "sports club fees",
+    "match tickets"
+   ],
+   "name_stems": [
+    "Sports Club",
+    "Athletic Ground",
+    "Sports Arena"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7991",
+   "name": "Tourist Attractions and Exhibits",
+   "parent": "Business services",
+   "definition": "Tourist Attractions and Exhibits",
+   "cues": [
+    "attraction tickets",
+    "exhibition entry"
+   ],
+   "name_stems": [
+    "Visitor Attraction",
+    "Exhibition Centre",
+    "Heritage Site"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7992",
+   "name": "Golf Courses - Public",
+   "parent": "Business services",
+   "definition": "Golf Courses – Public",
+   "cues": [
+    "green fees",
+    "golf course play"
+   ],
+   "name_stems": [
+    "Public Golf",
+    "Golf Course",
+    "Fairways"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7993",
+   "name": "Video Amusement Game Supplies",
+   "parent": "Business services",
+   "definition": "Video Amusement Game Supplies",
+   "cues": [
+    "video game equipment",
+    "amusement machine supplies"
+   ],
+   "name_stems": [
+    "Arcade Supplies",
+    "Game Machines",
+    "Amusement Supply"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  },
+  {
+   "code": "7994",
+   "name": "Video Game Arcades",
+   "parent": "Business services",
+   "definition": "Video Game Arcades/Establishments",
+   "cues": [
+    "arcade games",
+    "game tokens"
+   ],
+   "name_stems": [
+    "Games Arcade",
+    "Amusements",
+    "Play Zone"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7995",
+   "name": "Betting/Casino Gambling",
+   "parent": "Business services",
+   "definition": "Betting (including Lottery Tickets, Casino Gaming Chips, Off-track Betting and Wagers at Race Tracks)",
+   "cues": [
+    "betting stakes",
+    "casino chips"
+   ],
+   "name_stems": [
+    "Casino",
+    "Betting Shop",
+    "Gaming Lounge"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7996",
+   "name": "Amusement Parks/Carnivals",
+   "parent": "Business services",
+   "definition": "Amusement Parks, Carnivals, Circuses, Fortune Tellers",
+   "cues": [
+    "theme park entry",
+    "carnival rides"
+   ],
+   "name_stems": [
+    "Amusement Park",
+    "Fun Fair",
+    "Theme Park"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7997",
+   "name": "Country Clubs",
+   "parent": "Business services",
+   "definition": "Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses",
+   "cues": [
+    "club membership dues",
+    "leisure club facilities"
+   ],
+   "name_stems": [
+    "Country Club",
+    "Golf & Country Club",
+    "Members Club"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7998",
+   "name": "Aquariums",
+   "parent": "Business services",
+   "definition": "Aquariums, Sea-aquariums, Dolphinariums",
+   "cues": [
+    "aquarium entry",
+    "marine exhibits"
+   ],
+   "name_stems": [
+    "Aquarium",
+    "Sea Life Centre",
+    "Marine World"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "7999",
+   "name": "Miscellaneous Recreation Services",
+   "parent": "Business services",
+   "definition": "Recreation Services (Not Elsewhere Classified)",
+   "cues": [
+    "leisure activities",
+    "recreation services"
+   ],
+   "name_stems": [
+    "Recreation Centre",
+    "Leisure Activities",
+    "Fun Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8011",
+   "name": "Doctors",
+   "parent": "Professional services and membership organizations",
+   "definition": "Doctors and Physicians (Not Elsewhere Classified)",
+   "cues": [
+    "doctor consultations",
+    "medical appointments"
+   ],
+   "name_stems": [
+    "Medical Practice",
+    "Doctors Surgery",
+    "Family Physicians"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8021",
+   "name": "Dentists, Orthodontists",
+   "parent": "Professional services and membership organizations",
+   "definition": "Dentists and Orthodontists",
+   "cues": [
+    "dental treatment",
+    "braces and check-ups"
+   ],
+   "name_stems": [
+    "Dental Practice",
+    "Orthodontics",
+    "Smile Clinic"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8031",
+   "name": "Osteopaths",
+   "parent": "Professional services and membership organizations",
+   "definition": "Osteopaths",
+   "cues": [
+    "osteopathic treatment",
+    "manipulation therapy"
+   ],
+   "name_stems": [
+    "Osteopathy",
+    "Osteopath Clinic",
+    "Spine & Joint"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8041",
+   "name": "Chiropractors",
+   "parent": "Professional services and membership organizations",
+   "definition": "Chiropractors",
+   "cues": [
+    "chiropractic adjustments",
+    "back pain treatment"
+   ],
+   "name_stems": [
+    "Chiropractic",
+    "Back Clinic",
+    "Spinal Care"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8042",
+   "name": "Optometrists, Ophthalmologist",
+   "parent": "Professional services and membership organizations",
+   "definition": "Optometrists and Ophthalmologists",
+   "cues": [
+    "eye tests",
+    "eye care treatment"
+   ],
+   "name_stems": [
+    "Eye Clinic",
+    "Optometrists",
+    "Vision Care"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8043",
+   "name": "Opticians, Eyeglasses",
+   "parent": "Professional services and membership organizations",
+   "definition": "Opticians, Opticians Goods and Eyeglasses",
+   "cues": [
+    "glasses",
+    "contact lenses"
+   ],
+   "name_stems": [
+    "Opticians",
+    "Spectacle Shop",
+    "Eyewear Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8049",
+   "name": "Chiropodists, Podiatrists",
+   "parent": "Professional services and membership organizations",
+   "definition": "Podiatrists and Chiropodists",
+   "cues": [
+    "foot care",
+    "podiatry treatment"
+   ],
+   "name_stems": [
+    "Podiatry",
+    "Foot Clinic",
+    "Chiropody"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8050",
+   "name": "Nursing/Personal Care",
+   "parent": "Professional services and membership organizations",
+   "definition": "Nursing and Personal Care Facilities",
+   "cues": [
+    "residential care",
+    "nursing services"
+   ],
+   "name_stems": [
+    "Care Home",
+    "Nursing Home",
+    "Personal Care Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8062",
+   "name": "Hospitals",
+   "parent": "Professional services and membership organizations",
+   "definition": "Hospitals",
+   "cues": [
+    "hospital treatment",
+    "inpatient care"
+   ],
+   "name_stems": [
+    "Hospital",
+    "Medical Centre",
+    "Infirmary"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8071",
+   "name": "Medical and Dental Labs",
+   "parent": "Professional services and membership organizations",
+   "definition": "Medical and Dental Laboratories",
+   "cues": [
+    "lab tests",
+    "dental lab work"
+   ],
+   "name_stems": [
+    "Medical Lab",
+    "Dental Lab",
+    "Diagnostic Lab"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8099",
+   "name": "Medical Services",
+   "parent": "Professional services and membership organizations",
+   "definition": "Medical Services and Health Practitioners (Not Elsewhere Classified)",
+   "cues": [
+    "medical services",
+    "health treatments"
+   ],
+   "name_stems": [
+    "Health Services",
+    "Medical Clinic",
+    "Health Centre"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8111",
+   "name": "Legal Services, Attorneys",
+   "parent": "Professional services and membership organizations",
+   "definition": "Legal Services and Attorneys",
+   "cues": [
+    "legal advice",
+    "attorney fees"
+   ],
+   "name_stems": [
+    "Law Firm",
+    "Solicitors",
+    "Legal Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8211",
+   "name": "Elementary, Secondary Schools",
+   "parent": "Professional services and membership organizations",
+   "definition": "Elementary and Secondary Schools",
+   "cues": [
+    "school fees",
+    "school trips and meals"
+   ],
+   "name_stems": [
+    "School",
+    "Academy",
+    "Primary & Secondary School"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8220",
+   "name": "Colleges, Universities",
+   "parent": "Professional services and membership organizations",
+   "definition": "Colleges, Junior Colleges, Universities, and ProfessionalSchools",
+   "cues": [
+    "tuition fees",
+    "university charges"
+   ],
+   "name_stems": [
+    "College",
+    "University",
+    "Institute"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8241",
+   "name": "Correspondence Schools",
+   "parent": "Professional services and membership organizations",
+   "definition": "Correspondence Schools",
+   "cues": [
+    "correspondence courses",
+    "distance learning fees"
+   ],
+   "name_stems": [
+    "Distance Learning",
+    "Correspondence College",
+    "Home Study"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8244",
+   "name": "Business/Secretarial Schools",
+   "parent": "Professional services and membership organizations",
+   "definition": "Business and Secretarial Schools",
+   "cues": [
+    "business courses",
+    "secretarial training"
+   ],
+   "name_stems": [
+    "Business School",
+    "Secretarial College",
+    "Office Skills Academy"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8249",
+   "name": "Vocational/Trade Schools",
+   "parent": "Professional services and membership organizations",
+   "definition": "Vocational Schools and Trade Schools",
+   "cues": [
+    "vocational training",
+    "trade certification"
+   ],
+   "name_stems": [
+    "Trade School",
+    "Vocational College",
+    "Skills Training"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8299",
+   "name": "Educational Services",
+   "parent": "Professional services and membership organizations",
+   "definition": "Schools and Educational Services ( Not Elsewhere Classified)",
+   "cues": [
+    "tutoring sessions",
+    "educational courses"
+   ],
+   "name_stems": [
+    "Learning Centre",
+    "Tutoring",
+    "Education Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8351",
+   "name": "Child Care Services",
+   "parent": "Professional services and membership organizations",
+   "definition": "Child Care Services",
+   "cues": [
+    "childcare fees",
+    "day care sessions"
+   ],
+   "name_stems": [
+    "Nursery",
+    "Childcare Centre",
+    "Day Care"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8398",
+   "name": "Charitable and Social Service Organizations - Fundraising",
+   "parent": "Professional services and membership organizations",
+   "definition": "Charitable and Social Service Organizations",
+   "cues": [
+    "charitable donations",
+    "fundraising contributions"
+   ],
+   "name_stems": [
+    "Charity",
+    "Community Fund",
+    "Relief Trust"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8641",
+   "name": "Civic, Social, Fraternal Associations",
+   "parent": "Professional services and membership organizations",
+   "definition": "Civic, Fraternal, and Social Associations",
+   "cues": [
+    "membership dues",
+    "club events"
+   ],
+   "name_stems": [
+    "Civic Association",
+    "Social Club",
+    "Fraternal Society"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8651",
+   "name": "Political Organizations",
+   "parent": "Professional services and membership organizations",
+   "definition": "Political Organizations",
+   "cues": [
+    "political donations",
+    "party membership"
+   ],
+   "name_stems": [
+    "Political Party",
+    "Campaign Fund",
+    "Political Association"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8661",
+   "name": "Religious Organizations",
+   "parent": "Professional services and membership organizations",
+   "definition": "Religious Organizations",
+   "cues": [
+    "religious donations",
+    "offerings and tithes"
+   ],
+   "name_stems": [
+    "Church",
+    "Place of Worship",
+    "Faith Community"
+   ],
+   "irs_reportable": "No1.6041-3(p)(2)"
+  },
+  {
+   "code": "8675",
+   "name": "Automobile Associations",
+   "parent": "Professional services and membership organizations",
+   "definition": "Automobile Associations",
+   "cues": [
+    "motoring club membership",
+    "roadside assistance plans"
+   ],
+   "name_stems": [
+    "Motoring Association",
+    "Auto Club",
+    "Driver's Club"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8699",
+   "name": "Membership Organizations",
+   "parent": "Professional services and membership organizations",
+   "definition": "Membership Organizations ( Not Elsewhere Classified)",
+   "cues": [
+    "membership fees",
+    "association dues"
+   ],
+   "name_stems": [
+    "Members Association",
+    "Membership Society",
+    "Professional Body"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8734",
+   "name": "Testing Laboratories",
+   "parent": "Professional services and membership organizations",
+   "definition": "Testing Laboratories ( non-medical)",
+   "cues": [
+    "product testing",
+    "laboratory analysis"
+   ],
+   "name_stems": [
+    "Testing Lab",
+    "Inspection Services",
+    "Quality Lab"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8911",
+   "name": "Architectural/Surveying Services",
+   "parent": "Professional services and membership organizations",
+   "definition": "Architectural – Engineering and Surveying Services",
+   "cues": [
+    "architectural design",
+    "land surveying"
+   ],
+   "name_stems": [
+    "Architects",
+    "Surveyors",
+    "Design & Survey"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8931",
+   "name": "Accounting/Bookkeeping Services",
+   "parent": "Professional services and membership organizations",
+   "definition": "Accounting, Auditing, and Bookkeeping Services",
+   "cues": [
+    "bookkeeping",
+    "accounting services"
+   ],
+   "name_stems": [
+    "Accountants",
+    "Bookkeeping",
+    "Accounts Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "8999",
+   "name": "Professional Services",
+   "parent": "Professional services and membership organizations",
+   "definition": "Professional Services ( Not Elsewhere Defined)",
+   "cues": [
+    "professional fees",
+    "specialist advisory services"
+   ],
+   "name_stems": [
+    "Professional Services",
+    "Consultancy",
+    "Advisory Services"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "9211",
+   "name": "Court Costs, Including Alimony and Child Support - Courts of Law",
+   "parent": "Government services",
+   "definition": "Court Costs, including Alimony and Child Support",
+   "cues": [
+    "court costs",
+    "child support payments"
+   ],
+   "name_stems": [
+    "County Court",
+    "Court Fees",
+    "Courts Payments"
+   ],
+   "irs_reportable": "No1.6041-3(p)(4)"
+  },
+  {
+   "code": "9222",
+   "name": "Fines - Government Administrative Entities",
+   "parent": "Government services",
+   "definition": "Fines",
+   "cues": [
+    "government fines",
+    "penalty notices"
+   ],
+   "name_stems": [
+    "Fines Office",
+    "Penalty Payments",
+    "Council Fines"
+   ],
+   "irs_reportable": "No1.6041-3(p)(4)"
+  },
+  {
+   "code": "9223",
+   "name": "Bail and Bond Payments (payment to the surety for the bond, not the actual bond paid to the government agency)",
+   "parent": "Government services",
+   "definition": "Bail and Bond Payments",
+   "cues": [
+    "bail bond payments",
+    "surety fees"
+   ],
+   "name_stems": [
+    "Bail Bonds",
+    "Surety Services",
+    "Bond Office"
+   ],
+   "irs_reportable": "Yes"
+  },
+  {
+   "code": "9311",
+   "name": "Tax Payments - Government Agencies",
+   "parent": "Government services",
+   "definition": "Tax Payments",
+   "cues": [
+    "tax payments",
+    "government tax bills"
+   ],
+   "name_stems": [
+    "Tax Office",
+    "Revenue Payments",
+    "Tax Collection"
+   ],
+   "irs_reportable": "No1.6041-3(p)(4)"
+  },
+  {
+   "code": "9399",
+   "name": "Government Services (Not Elsewhere Classified)",
+   "parent": "Government services",
+   "definition": "Government Services ( Not Elsewhere Classified)",
+   "cues": [
+    "government service fees",
+    "licences and permits"
+   ],
+   "name_stems": [
+    "Government Services",
+    "Public Services",
+    "Council Services"
+   ],
+   "irs_reportable": "No1.6041-3(p)(4)"
+  },
+  {
+   "code": "9402",
+   "name": "Postal Services - Government Only",
+   "parent": "Government services",
+   "definition": "Postal Services – Government Only",
+   "cues": [
+    "postage",
+    "postal services"
+   ],
+   "name_stems": [
+    "Post Office",
+    "Postal Counter",
+    "Mail Services"
+   ],
+   "irs_reportable": "No1.6041-3(p)(3)"
+  },
+  {
+   "code": "9405",
+   "name": "U.S. Federal Government Agencies or Departments",
+   "parent": "Government services",
+   "definition": "Intra – Government Transactions",
+   "cues": [
+    "federal government payments",
+    "agency fees"
+   ],
+   "name_stems": [
+    "Federal Agency",
+    "Government Department",
+    "Federal Services"
+   ],
+   "irs_reportable": "No1.6041-3(p)(3)"
+  },
+  {
+   "code": "9950",
+   "name": "Intra-Company Purchases",
+   "parent": "Government services",
+   "definition": "Intra – Company Purchases ( For Visa Only)",
+   "cues": [
+    "intra-company purchases",
+    "internal transfers of goods"
+   ],
+   "name_stems": [
+    "Internal Purchases",
+    "Intra-Company",
+    "Group Purchasing"
+   ],
+   "irs_reportable": "No1.6041-3(c)"
+  }
+ ]
+}
