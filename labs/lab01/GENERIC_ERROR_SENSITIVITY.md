@@ -1,6 +1,6 @@
 # Q20: one generic service failure in B coding
 
-T66 implements the Q20 disclosure under the [T6 implementation plan](../../docs/T6-IMPLEMENTATION.md).
+T66 implements the Q20 disclosure under the T6 implementation plan (internal build note omitted).
 This is a one-off offline report helper. It does not change the scorer or
 teach the runner to catch generic errors.
 
@@ -22,7 +22,7 @@ All other errors remain in the sensitivity denominator. The realistic result
 remains beside the full synthetic headline. The serving/version caveat is
 also retained in the additional table.
 
-Read-only audit, through an AgentBus durable job:
+Read-only audit, in a separate terminal that stays running, with a bounded runtime and saved receipts:
 
 ```powershell
 .venv\Scripts\python.exe -m labs.lab01.generic_error_sensitivity audit-recovery --receipt evidence/lab02/trackB/serving-error-recovery.json --output evidence/lab02/trackB/generic500-independent-validation.json
@@ -70,4 +70,4 @@ Parent T6 provides the corresponding A coding legend.
 - [Frozen paired evaluator](evaluate.py)
 - [Paired statistics and deterministic seed](../../harness/fsi_ft/stats.py)
 - [Generic HTTP 500 recovery](../../evidence/lab02/trackB/serving-error-recovery.json)
-- [T6 implementation plan](../../docs/T6-IMPLEMENTATION.md)
+- T6 implementation plan (internal build note omitted)

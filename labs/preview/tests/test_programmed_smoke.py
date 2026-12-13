@@ -180,9 +180,9 @@ def test_approved_spend_gate_boundary_passes_to_next_guard(monkeypatch, tmp_path
     from labs.lab00 import run_cloud
     (tmp_path / ".agents/coord").mkdir(parents=True)
     monkeypatch.setattr(smoke, "__file__", str(tmp_path / "labs/preview/programmed_smoke.py"))
-    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "agentbus")
+    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "coordinator")
     monkeypatch.setattr(smoke.subprocess, "run", lambda *_a, **_kw: SimpleNamespace(returncode=1))
-    with pytest.raises(RuntimeError, match="AgentBus is disabled"):
+    with pytest.raises(RuntimeError, match="BuildCoordinator is disabled"):
         smoke.run_live(tmp_path, estimate_usd=estimate, cumulative_before_usd=total)
 
 

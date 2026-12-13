@@ -1,6 +1,6 @@
 """Independent exact-job T78 watchdog. Never uploads or submits training.
 
-Run ``watch`` in bounded durable process windows. AgentBus currently caps a
+Run ``watch`` in bounded durable process windows. BuildCoordinator currently caps a
 job at 24 hours; existing longer job lifetimes also need scheduled safety.
 Only admitted job IDs and recorded local POST responses can be guarded. A
 pending POST with no returned ID raises an alert; it is never blindly repeated.

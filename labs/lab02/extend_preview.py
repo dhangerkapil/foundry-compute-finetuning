@@ -1,9 +1,9 @@
 """Explicit takeover of an existing T11 RFT watchdog. Never submits training.
 
 Prepare a fresh local receipt after recording the added spend reservation. Start
-``watch`` as a durable AgentBus job. Keep both old durable processes alive until
+``watch`` as a durable BuildCoordinator job. Keep both old durable processes alive until
 this process publishes ``awaiting_handoff``. The parent checks that readiness and
-stops the old jobs with AgentBus; this module never stops another process.
+stops the old jobs with BuildCoordinator; this module never stops another process.
 
 The only service mutation is bounded cancellation of the exact recorded job.
 Pause is not assumed from an SDK method: the pinned native RFT recipe does not
@@ -179,7 +179,7 @@ def validate_receipt(settings, folder, path, *, now=None):
 
 def prepare_receipt(settings, folder, route, original_budget, previous_ids, spend_entry, total, *, now=None,
                     lookup=original.watchdog_status):
-    """Local receipt only. Queries AgentBus jobs, never the training service."""
+    """Local receipt only. Queries BuildCoordinator jobs, never the training service."""
     now = time.time() if now is None else now
     context, state = inspect_origin(settings, folder, route)
     intent = original.load(folder / "watchdog-intent.json")

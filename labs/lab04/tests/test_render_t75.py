@@ -51,7 +51,7 @@ def inspection(tmp_path):
         "input_sha256": {"scorecard.html": "original-report-hash"}, "screenshot": "report-preview.png",
         "screenshot_sha256": render.sha(tmp_path / "report-preview.png"),
         "inspection_crops": ["report-preview-01.png"], "visual_inspection": "pending"}
-    reviewed = {"at": "2026-12-11T19:52:31+00:00", "reviewer": "codex", "status": "passed",
+    reviewed = {"at": "2026-12-11T19:52:31+00:00", "reviewer": "agent_b", "status": "passed",
         "viewport": [1440, 1000], "report_sha256": "original-report-hash",
         "artifacts": {"report-preview-01.png": render.sha(tmp_path / "report-preview-01.png")}}
     put(tmp_path / "render-check.json", captured)

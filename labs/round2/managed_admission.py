@@ -1,7 +1,7 @@
 """Read-only admission against the existing Managed Compute lifecycle.
 
 This adapter never creates a deployment, a lease, a job or an accounting file.
-It observes the real AgentBus exclusive lease and registered cleanup process,
+It observes the real BuildCoordinator exclusive lease and registered cleanup process,
 the existing resource registry and both lifecycle receipts, then performs an
 exact ARM GET. Call it after pacing and immediately before every dispatch.
 The caller still owns the frozen evaluation contract and request journal.
@@ -47,27 +47,27 @@ def _stamp(epoch):
 
 
 class ReadOnlyBus:
-    """Use supported AgentBus tools; never advance the owner's inbox cursor."""
+    """Use supported BuildCoordinator tools; never advance the owner's inbox cursor."""
     def __init__(self, root, *, runner=None, cli=None):
         self.root = Path(root).resolve()
         self.runner = runner or subprocess.run
-        self.cli = Path(cli) if cli else Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
-        _require(self.cli.is_file(), "Installed AgentBus CLI is required for live admission")
+        self.cli = Path(cli) if cli else Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
+        _require(self.cli.is_file(), "Installed BuildCoordinator CLI is required for live admission")
 
     def __call__(self, tool, **arguments):
         _require(tool == "job_status" or tool == "get_inbox" and arguments == {"peek": True},
                  "Admission permits only job status and a non-consuming inbox read")
-        command = [str(self.cli), "tool", tool, "--as", "codex", "--path", str(self.root)]
+        command = [str(self.cli), "tool", tool, "--as", "agent_b", "--path", str(self.root)]
         for key, value in arguments.items():
             command.extend(["--arg", f"{key}={json.dumps(value) if isinstance(value, bool) else value}"])
         result = self.runner(command, cwd=self.root, capture_output=True, text=True,
                              encoding="utf-8", timeout=60, stdin=subprocess.DEVNULL)
-        _require(result.returncode == 0, "AgentBus observation failed; no dispatch admitted")
+        _require(result.returncode == 0, "BuildCoordinator observation failed; no dispatch admitted")
         try:
             value = json.loads(result.stdout)
         except (TypeError, ValueError):
-            raise ValueError("AgentBus returned no valid observation") from None
-        _require(isinstance(value, dict), "AgentBus observation must be an object")
+            raise ValueError("BuildCoordinator returned no valid observation") from None
+        _require(isinstance(value, dict), "BuildCoordinator observation must be an object")
         return value
 
 
@@ -80,7 +80,7 @@ class ManagedLifecycleAdmission:
     used as ownership authority. No on-disk receipt is changed.
 
     Test doubles replace observations at their boundaries. Production defaults
-    read this project's state.json, supported AgentBus tools and an exact GET.
+    read this project's state.json, supported BuildCoordinator tools and an exact GET.
     A successful observation cannot prevent later process death; every new
     request must call this adapter again, immediately after any pacing wait.
     """
@@ -165,13 +165,13 @@ class ManagedLifecycleAdmission:
                  < managed_slots.instant(receipt["delete_by"]), "Managed ARM incarnation was replaced")
 
     def _lease(self, now, expires):
-        # AgentBus has no structured resource-holder tool. Read only this known
+        # BuildCoordinator has no structured resource-holder tool. Read only this known
         # project state field, and verify liveness through the supported inbox.
         state = managed_base.read_receipt(self.root / ".agents/coord/state.json")
         holder = state.get("resources", {}).get(GPU_RESOURCE, {}).get("holder")
         _require(isinstance(holder, dict) and holder.get("task") == TASK
                  and isinstance(holder.get("session"), str) and bool(holder["session"])
-                 and holder.get("agent") == "codex", "No exclusive T78 GPU lease is held")
+                 and holder.get("agent") == "agent_b", "No exclusive T78 GPU lease is held")
         _require(managed_slots.instant(holder.get("since")) <= now < managed_slots.instant(holder.get("until"))
                  and managed_slots.instant(holder["until"]) >= expires + CLEANUP_SECONDS,
                  "GPU lease does not cover the original deletion deadline and cleanup margin")
@@ -184,7 +184,7 @@ class ManagedLifecycleAdmission:
 
     def _job(self, now, receipt):
         job = self.bus("job_status", job_id=self.cleanup_job, tail_lines=1)
-        _require(job.get("job_id") == self.cleanup_job and job.get("task") == TASK and job.get("agent") == "codex"
+        _require(job.get("job_id") == self.cleanup_job and job.get("task") == TASK and job.get("agent") == "agent_b"
                  and job.get("status") == "running" and job.get("process_alive") is True and not job.get("ended")
                  and isinstance(job.get("cwd"), str) and bool(job["cwd"])
                  and self._path(job.get("cwd") or "") == self.root,
@@ -235,7 +235,7 @@ class ManagedLifecycleAdmission:
 
     def inspect(self):
         if not managed_base.enabled():
-            raise ValueError("AgentBus is disabled; no dispatch admitted")
+            raise ValueError("BuildCoordinator is disabled; no dispatch admitted")
         now = self.clock()
         receipt = self._receipts(now)
         expires = managed_slots.instant(receipt["delete_by"])
@@ -259,7 +259,7 @@ class ManagedLifecycleAdmission:
         lease = self._lease(self.clock(), expires)
         _require(all(lease.get(k) == first_lease.get(k) for k in ("session", "agent", "since", "task")),
                  "GPU lease changed hands while admission was in flight")
-        _require(managed_base.enabled(), "AgentBus was disabled during admission")
+        _require(managed_base.enabled(), "BuildCoordinator was disabled during admission")
         now = self.clock()
         receipt = self._receipts(now)
         _require(managed_slots.instant(lease["until"]) > now and job_expiry > now,

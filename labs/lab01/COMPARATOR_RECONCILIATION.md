@@ -28,7 +28,7 @@ Budget reservations are conservative ceilings, not invoices. The receipt separat
 
 ## Sources
 
-- [Workshop evidence requirements](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)
+- Workshop evidence requirements (internal build note omitted)
 - [Dated comparator rate cards](../../evidence/lab00/prices.json)
 - [Saved deployment inventory](../../evidence/lab01/comparator-deployments.json)
 - [Reconciliation implementation](reconcile_comparators.py)

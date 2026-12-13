@@ -1,4 +1,4 @@
-"""Round-3 FNOL packets (b-extract fnol), per docs/ROUND3-SPEC.md section 4.
+"""Round-3 FNOL packets (b-extract fnol), per the round-3 build specification (not published) section 4.
 
 A packet holds 2 to 4 documents in date order: the first notice (call note,
 web form, voicemail transcript, broker email or faxed loss notice), then some

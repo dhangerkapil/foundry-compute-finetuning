@@ -1,6 +1,6 @@
 # Pattern-lab evaluation plan and contract
 
-This runner implements the [Lab 1 and Lab 2 specifications](../../docs/PLAN.md#6-lab-specifications) and the [before/after evidence contract](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab). The parent task owns cloud resources, training and the spend ledger. This support task owns `evaluate.py` and its offline tests.
+This runner implements the Lab 1 and Lab 2 specifications (internal build note omitted) and the before/after evidence contract (internal build note omitted). The parent task owns cloud resources, training and the spend ledger. This support task owns `evaluate.py` and its offline tests.
 
 ## Acceptance and evidence
 
@@ -34,10 +34,10 @@ Use `UNREPORTED` when the service does not report the served version; do not
 invent version `1`. A deleted build's lifecycle receipt cannot authorize a new
 live baseline. Start with one worker and preserve the same run key/cache when
 lowering dispatch concurrency after rate-limit errors
-([E7 recovery](../../docs/T6-IMPLEMENTATION.md#independent-pack-collection-11-december-2026-at-1345-utc),
+(E7 recovery (internal build note omitted),
 [quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)).
 
-`run` is a paid operation. Use an AgentBus durable job after the owner records its estimate. It checks that AgentBus is enabled before making calls. `--limit N` is a smoke run saved under a separate `-smoke` key. A full run defaults to `val,test,realistic`. Coding base and tuned runs need `--sweep`; comparators do not. Baseline and tuned runs use the same 4,096-token output limit. A run key refuses a different deployment, incarnation, prompt, data hash or request options. Cached answers and recognized error cases survive interruption.
+`run` is a paid operation. Run in a separate terminal that stays running, with a bounded runtime and saved receipts after the owner records its estimate. `--limit N` is a smoke run saved under a separate `-smoke` key. A full run defaults to `val,test,realistic`. Coding base and tuned runs need `--sweep`; comparators do not. Baseline and tuned runs use the same 4,096-token output limit. A run key refuses a different deployment, incarnation, prompt, data hash or request options. Cached answers and recognized error cases survive interruption.
 
 The runner recognizes two observed service diagnostics, both HTTP 500 with a nested `InternalServerError` and code `500` ([observed checks and reconstructions](../../evidence/CHECKS.md#t6-tuned-serving-parser-check-11-december-2026)):
 
@@ -72,7 +72,7 @@ The untuned Managed Compute catalog and training catalog use different version s
 
 ## Sources
 
-- [Workshop plan](../../docs/PLAN.md)
+- Workshop plan (internal build note omitted)
 - [Microsoft Foundry cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
 - [Training telemetry reference](https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown)
 - [Project serving checks](../../evidence/CHECKS.md)

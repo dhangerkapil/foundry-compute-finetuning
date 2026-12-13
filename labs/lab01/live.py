@@ -1,4 +1,4 @@
-"""Facilitator's resumable four-pack SFT lifecycle. Use AgentBus durable jobs.
+"""Facilitator's resumable four-pack SFT lifecycle. Use BuildCoordinator durable jobs.
 
 Cloud operations require this project's .env and prior SPEND.md allowances.
 Participant jobs use the harness CLI with their own journals, as in the guides.

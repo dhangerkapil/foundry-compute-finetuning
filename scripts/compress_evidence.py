@@ -1,6 +1,6 @@
 """Lossless completed-run packaging with an auditable scorer-source refresh.
 
-Run once through an AgentBus durable job. Active round-2 files are not changed.
+Run once through an BuildCoordinator durable job. Active round-2 files are not changed.
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Capture the current Lab 4 report at 1440 x 1000 on the leased project CDP.
 
-Acquire the project's AgentBus browser lease before running this module as a
+Acquire the project's BuildCoordinator browser lease before running this module as a
 durable job. It creates and closes only its own target; existing tabs are never
 enumerated or read. Inspect the saved 1000-pixel crops at their native size.
 """

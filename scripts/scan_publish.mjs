@@ -123,12 +123,28 @@ export function citedBy(rel, buf, index) {
   by.delete(rel);
   return [...by].sort();
 }
-export const hashBound = (rel, buf, index) => staticBound(rel, buf) || citedBy(rel, buf, index).length > 0;
-
-// Source code is published byte-identical: relabelling strings or comments in code could change
-// behaviour, break code-to-test agreement or break a code hash a receipt binds. Build-tool names
-// that remain in code are allowed (internal-name only); every other rule still applies to code.
-export const CODE = /\.(py|ps1|sh|js|mjs|ts|tsx)$/i;
+// Customer guides (Markdown under docs/ and labs/, and the root README) always publish in their cleaned,
+// relabelled form, even when a build-time receipt cites their committed bytes: a reader follows their
+// links and reads their words. The relabel record keeps the committed and published SHA-256 of each one,
+// so the receipt binding is still checkable. Exception: a Markdown file that lab code reads as a model
+// input and binds by hash (listed with the reason) stays byte-identical, like evidence.
+export const GUIDE = /^(?:(?:docs|labs)\/.+|README)\.md$/i;
+export const BOUND_INPUTS = {
+  'labs/lab03d_claims/appetite-guideline.md': 'model input: labs/lab03d_claims/appetite.py reads it and the Lab 3D manifests bind its SHA-256',
+};
+// Code/test agreement: a test that drives hash-cited (byte-identical) code and asserts its exact launch identity
+// (CLI path, agent name) would fail once relabelled. Only these exact files, pinned to their committed SHA-256,
+// keep their names, each with its reason; any edit changes the hash and the publisher refuses until re-listed.
+export const AGREEMENT_TESTS = {
+  'labs/round2/tests/test_worker_launch.py': {
+    sha256: '6eae09350bfd334d49e0a655d407143a562bd6d3d12aed36981b5b84b0329b6d',
+    reason: 'tests hash-cited labs/round2/worker_launch.py, whose exact job identity (CLI path, --as agent) it asserts',
+  },
+};
+export const agreementTest = (rel, buf) => AGREEMENT_TESTS[rel] !== undefined
+  && crypto.createHash('sha256').update(buf).digest('hex') === AGREEMENT_TESTS[rel].sha256;
+export const freezable = (rel) => !GUIDE.test(rel) || BOUND_INPUTS[rel] !== undefined;
+export const hashBound = (rel, buf, index) => staticBound(rel, buf) || (freezable(rel) && citedBy(rel, buf, index).length > 0);
 
 // File and folder names are part of the published copy too. Underscores, dots and hyphens separate words.
 const INTERNAL_PATH = /(^|[/._-])(agentbus|codex|claude|kapil)([/._-]|$)/i;
@@ -173,7 +189,7 @@ export function scanText(rel, text, rules, findings) {
   text.split(/\r?\n/).forEach((line, i) => {
     for (const rule of rules) {
       if (WHOLE_TEXT.has(rule.id)) continue;
-      if (rule.id === 'internal-name' && /^scripts\/(scan_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|publish-site-repo\.ps1|tests\/test_(customer_copy|validate_customer_copy)\.py)$/.test(rel)) continue;
+      if (rule.id === 'internal-name' && /^scripts\/(scan_publish\.mjs|relabel_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|publish-site-repo\.ps1|tests\/test_(customer_copy|validate_customer_copy)\.py)$/.test(rel)) continue;
       if (rule.id === 'internal-file' && /^(scripts\/(scan_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|tests\/test_(customer_copy|validate_customer_copy)\.py)|site\/scripts\/prepare-docs\.mjs)$/.test(rel)) continue;
       if (LINE_EXCEPTIONS.some((x) => x.id === rule.id && x.rel.test(rel) && x.line.test(line.trim()))) continue;
       for (const m of line.matchAll(rule.re)) {
@@ -200,14 +216,14 @@ export function scanFile(rel, buf, rules, findings, ctx = {}) {
       findings.push({ rel, line: 0, id: 'unreadable-archive', match: String(e.code || e.message).slice(0, 60) });
       return;
     }
-    const exempt = ctx.exempt || (ctx.published && (citedBy(rel, buf, ctx.index).length > 0 || citedBy(rel, inner, ctx.index).length > 0));
+    const exempt = ctx.exempt || (ctx.published && freezable(rel) && (citedBy(rel, buf, ctx.index).length > 0 || citedBy(rel, inner, ctx.index).length > 0));
     scanFile(rel.replace(/\.gz$/i, ''), inner, rules, findings.__wrap ? findings : wrapFor(rel, findings), { ...ctx, exempt });
     return;
   }
   if (UNSCANNABLE_ARCHIVE.test(name)) { findings.push({ rel, line: 0, id: 'unscannable-archive', match: name }); return; }
   if (BINARY.test(name)) return;
   // Exceptions apply only to a published copy (a tree with the relabel record), never to the site build.
-  if (ctx.exempt || staticBound(rel, buf) || (ctx.published && (CODE.test(rel) || citedBy(rel, buf, ctx.index).length > 0))) {
+  if (ctx.exempt || staticBound(rel, buf) || (ctx.published && (hashBound(rel, buf, ctx.index) || agreementTest(rel, buf)))) {
     const kept = [];
     scanText(rel, buf.toString('utf8'), rules, kept);
     for (const f of kept) if (f.id !== 'internal-name' && f.id !== 'internal-file') findings.push(f);
@@ -287,7 +303,12 @@ function selfTest() {
     { name: 'internal name in a file path flagged', rel: 'labs/lab00/tests/test_agentbus_gate.py', text: 'x = 1', want: 'internal-path' },
     { name: 'internal name as a folder flagged', rel: 'notes/Codex/readme.md', text: 'x', want: 'internal-path' },
     { name: 'name inside a longer word is not a path hit', rel: 'docs/claudette-notes.md', text: 'x', want: null },
-    { name: 'code keeps build-tool names in a published copy', rel: 'labs/x.py', text: 'raise RuntimeError("AgentBus is required")', ctx: { published: true, index: new Map() }, want: null },
+    { name: 'uncited code flagged in a published copy', rel: 'labs/x.py', text: 'raise RuntimeError("AgentBus is required")', ctx: { published: true, index: new Map() }, want: 'internal-name' },
+    { name: 'cited code keeps names', rel: 'labs/x.py', text: 'raise RuntimeError("AgentBus is required")', cite: 'evidence/manifest.json', want: null },
+    { name: 'cited customer guide still flagged', rel: 'labs/lab01/EVALUATION.md', text: 'Use an AgentBus durable job.', cite: 'evidence/lab01/final.json', want: 'internal-name' },
+    { name: 'cited guide link to a build note flagged', rel: 'docs/labs/lab01.md', text: 'See [plan](../PLAN.md) and docs/PLAN.md.', cite: 'evidence/round2/final.json', want: 'internal-file' },
+    { name: 'listed bound model input keeps names', rel: 'labs/lab03d_claims/appetite-guideline.md', text: 'See docs/PLAN.md.', cite: 'evidence/lab03d/manifest.json', want: null },
+    { name: 'listed agreement test with other bytes flagged', rel: 'labs/round2/tests/test_worker_launch.py', text: 'agent = "codex"', ctx: { published: true, index: new Map() }, want: 'internal-name' },
     { name: 'code names flagged outside a published copy (site build)', rel: 'assets/js/main.js', text: 'const s = "AgentBus";', want: 'internal-name' },
     { name: 'secret in published code still flagged', rel: 'labs/x.py', text: `cfg = {'password': '${fake}'}`, ctx: { published: true, index: new Map() }, want: 'connection-secret' },
     { name: 'cited evidence file keeps names', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/report.json', want: null },

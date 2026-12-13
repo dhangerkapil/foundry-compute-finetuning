@@ -307,7 +307,7 @@ def test_pairing_caveat_uses_actual_versions_and_does_not_invent_mismatch():
 
 def test_repository_links_resolve_from_custom_review_directory(tmp_path):
     output = tmp_path / "arbitrary" / "depth" / "review"
-    for relative in ("evidence/CHECKS.md", "docs/PLAN.md"):
+    for relative in ("evidence/CHECKS.md", "the build plan (not published)"):
         link = ev.repository_link(relative, output)
         assert (output / link).resolve() == (ev.ROOT / relative).resolve()
 

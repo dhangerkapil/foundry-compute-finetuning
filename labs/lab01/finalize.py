@@ -1,6 +1,6 @@
 """Monitor saved T6 jobs, deploy successful artifacts and finish paired evidence.
 
-Run as an AgentBus durable job after at least one training submission exists.
+Run as an BuildCoordinator durable job after at least one training submission exists.
 Never submits training. Journalled inference can resume with the same run keys.
 """
 from __future__ import annotations
@@ -50,7 +50,7 @@ def publish_handoff(pack, deployment, training):
             raise ValueError("Saved handoff notice belongs to another job or deployment creation")
         if previous.get("status") == "recorded":
             return
-        raise RuntimeError("Handoff notice has an unknown send outcome; reconcile AgentBus history and the pending receipt before retrying")
+        raise RuntimeError("Handoff notice has an unknown send outcome; reconcile BuildCoordinator history and the pending receipt before retrying")
     value = {"at": stamp(), **identity, "model_version": "UNREPORTED",
              "base_model_id": "gpt-oss-20b", "base_model_version": "11",
              "route": "configured AZURE_OPENAI_ENDPOINT plus /openai/v1; Entra authentication",
@@ -61,13 +61,13 @@ def publish_handoff(pack, deployment, training):
     if not coordinated:
         save(marker, {"at": stamp(), "identity": identity, "status": "not_applicable"})
         return "not_applicable"
-    cli = Path(os.environ["LOCALAPPDATA"]) / "AgentBus/bin/agentbus.cmd"
+    cli = Path(os.environ["LOCALAPPDATA"]) / "BuildCoordinator/bin/coordinator.cmd"
     notice = (f"T6 handoff: {pack} is callable as {value['name']} on configured OpenAI v1 route; "
               f"job {value['job_id']}, artifact {value['model_id']}. "
               f"Receipt {value['readiness_receipt']}. Retain for {','.join(value['consumer_tasks'])} up to the initial 24 hours.")
     # A lost CLI result is not proof that the notice was never posted.
     save(marker, {"at": stamp(), "identity": identity, "status": "pending"})
-    subprocess.run([str(cli), "tool", "post_notice", "--as", "codex", "--arg", "task_id=T6", "--arg", "text=" + notice],
+    subprocess.run([str(cli), "tool", "post_notice", "--as", "agent_b", "--arg", "task_id=T6", "--arg", "text=" + notice],
                    cwd=ROOT, check=True, timeout=60)
     save(marker, {"at": stamp(), "identity": identity, "status": "recorded"})
 

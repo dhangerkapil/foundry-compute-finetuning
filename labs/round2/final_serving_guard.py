@@ -1,7 +1,7 @@
 """Independent exact-owned final-serving cleanup; no create/inference path.
 
 Run watch in a durable job for at most 23 hours. Separately register cycle as
-an always-running five-minute AgentBus monitor with a fixed explicit horizon.
+an always-running five-minute BuildCoordinator monitor with a fixed explicit horizon.
 Both actual receipts are required before final creation or new inference.
 """
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Maintainer check: build a fresh venv, follow guide step 1, run the notebook offline.
 
-Run as an AgentBus durable job from the repository root. Writes a receipt to
+Run as an BuildCoordinator durable job from the repository root. Writes a receipt to
 evidence/lab05/clean-venv-validation.json. No cloud call: the notebook keeps
 RUN_CLOUD = False.
 """

@@ -1,6 +1,6 @@
 """Five bounded, resumable calls to the configured existing deployment.
 
-Run through run_t1_checks.ps1 -Mode smoke so AgentBus enablement is checked.
+Run through run_t1_checks.ps1 -Mode smoke so BuildCoordinator enablement is checked.
 The script records each response before proceeding and refuses ambiguous retries.
 """
 from dataclasses import asdict

@@ -408,7 +408,7 @@ def run_live(output: Path, *, estimate_usd: float, cumulative_before_usd: float,
     try:
         enabled(repo)
     except SystemExit as exc:
-        raise RuntimeError("AgentBus is disabled") from exc
+        raise RuntimeError("BuildCoordinator is disabled") from exc
     from fsi_ft.config import Settings
     settings = Settings.load(repo / ".env")
     endpoint, tenant = settings.project_endpoint.rstrip("/"), settings.tenant_id

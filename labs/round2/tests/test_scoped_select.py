@@ -94,7 +94,7 @@ def test_explicit_approval_ranks_failed_a_without_rewriting_quality(grid):
     assert all(hash_file(path) == digest for path, digest in pins.items())
 
 
-@pytest.mark.parametrize("field,value", [("id", "Q63"), ("answered_by", "codex"),
+@pytest.mark.parametrize("field,value", [("id", "Q63"), ("answered_by", "agent_b"),
                                          ("status", "open"), ("decision", "denied")])
 def test_unanswered_or_wrong_authority_is_rejected(grid, field, value):
     args = _approval(grid)

@@ -17,7 +17,7 @@ One epoch per full pack is fixed before evaluation. Rates come from the dated
 | Existing frontier comparator, four packs, val/test/realistic only | T6 | 100.00 | Evaluation only; USD25 per-pack guard, raised before significant inference because each response permits 4096 output tokens |
 | Existing OSS120B comparator, four packs, val/test/realistic only | T6 | 10.00 | Completed; evaluation-only usage and uncertain attempts reconciled below |
 | Four tuned evaluations including coding sweeps | T6 | 10.00 | Completed; USD 0.81936011 known estimate plus retained ceilings, reconciled below |
-| Four tuned deployments, initial 24-hour handoff plus bounded T78 retention, at USD 0.30/hour each ([dated rate](lab00/prices.json)) | T35 (T78 consumer) | 57.60 | Replaces the initial USD 28.80 allowance; full 48-hour estimate. Current deadlines 13 December 13:11 to 13:25 UTC; see T35 correction below |
+| Four tuned deployments, initial handoff and T78 retention, at USD 0.30/hour each ([dated rate](lab00/prices.json)) | T35 | 57.197504 | Deleted; replaces USD 57.60 bound, releases USD 0.402496. Includes delayed cleanup after Q48 release; [reconciliation](#t35-completed-deployment-cleanup-13-december-2026) |
 | Cancelled pre-guard comparator attempts J212/J214 with no returned usage | T6 | 12.25 | Conservative uncertainty allowance: USD12 frontier and USD0.25 OSS120B; cached successes are counted by resumed ledgers, not twice |
 
 Historical totals before T35's additional USD 28.80 retention correction:
@@ -1282,6 +1282,8 @@ allocation is preserved. Training and inference amounts are unchanged.
 
 ## T35 round-1 retention correction, 12 December 2026
 
+Historical estimate, now settled by the [completed cleanup](#t35-completed-deployment-cleanup-13-december-2026).
+
 The existing four-deployment operation above now carries a **USD 57.60**
 48-hour hosting estimate: original allowance USD 28.80 plus **USD 28.80**
 for the interval from each original deadline to its new deadline, 13 December
@@ -1384,3 +1386,40 @@ here replace its estimates rather than adding another operation charge.
 
 <!-- T78 O20 base settlement -->
 The shared O20 Managed Compute base `fsi-lab00-r2-base-o20a` was confirmed absent at 2026-12-13T05:21:10.740711+00:00. The service-created-to-absence interval from 2026-12-13T04:21:39.5365321Z is 0.9920011608 hours at USD 3.95/hour, a settled hosting estimate of **USD 3.91840459**. This replaces its initial USD 7.90 bound and releases **USD 3.98159541** of unused hosting headroom; it is not an additional charge or an invoice. Both packs completed 100 sealed-v2 and 20 realistic first responses on this shared host. [Cleanup receipt](round2/scoped-hosting/base/managed.json), [dated pricing](lab00/prices.json).
+
+## T35 completed deployment cleanup, 13 December 2026
+
+The existing four-deployment hosting operation is settled to a conservative
+**USD 57.197504** lifetime estimate, replacing its USD 57.60 bound and
+releasing **USD 0.402496** of unused allowance. This is one operation,
+not a second charge. It assumes continuous hosting from original ARM creation
+through the final confirmed absence at **2026-12-13T12:57:01.164984+00:00**, including the read-only
+reconciliation interval ([absence proof](lab01/t35/absence-20261213.json)).
+
+| Deployment | Lifetime hours through confirmation | USD estimate |
+|---|---:|---:|
+| `fsi-lab01-a-extract-6a01` | 47.754962 | 14.326489 |
+| `fsi-lab02-a-code-6a01` | 47.697295 | 14.309189 |
+| `fsi-lab01-b-extract-6a01` | 47.678624 | 14.303587 |
+| `fsi-lab02-b-code-6a01` | 47.527465 | 14.258240 |
+
+The total includes **USD 28.397504** after the original 24-hour deadlines.
+It also includes **USD 16.954722** from Q48's release at 12 December
+22:49:17 UTC through confirmed absence. Those intervals overlap and are
+already inside the lifetime total; do not add them again. The fixed-time wait
+missed the release and delayed cleanup. This is disclosed as a lifecycle
+failure, not a funded extension after release. All four deletions were
+confirmed before their amended deadlines. No further retention was added.
+
+The rate remains the dated USD 0.30 per deployment-hour estimate. Invoice
+charges are unverified ([rate receipt](lab00/prices.json),
+[cost guidance](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
+Four tuned model artifacts and all audit files remain preserved; no training,
+inference or new deployment was performed by this cleanup. J1034's ambiguous
+missing responses remain in its original journal. J1036 confirmed absence
+using only GETs ([journal](lab01/t35/cleanup-20261213.json),
+[confirmation](lab01/t35/absence-20261213.json)).
+
+Sources: [rate receipt](lab00/prices.json),
+[final lifecycle and arithmetic](lab01/t35/absence-20261213.json),
+[resource disposition](RESOURCES.md#t35-completed-deployment-cleanup-13-december-2026).

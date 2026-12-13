@@ -339,7 +339,7 @@ observations, not a proven reason for the older feature rejection
 
 ## MAI-Code-2 switch
 
-The six-hour, GET-only AgentBus monitor is registered and running with `always`
+The six-hour, GET-only BuildCoordinator monitor is registered and running with `always`
 enabled ([registration](t75/access-monitor-registration.json)). The current
 [E7 probe](t75/mai-code-2-probe.json) and [secondary check](t75/secondary-access.json)
 find no MAI-Code-2-Flash catalog entry. MAI feature-registration changes also

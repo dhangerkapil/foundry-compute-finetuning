@@ -1,0 +1,107 @@
+"""One-shot, exact-name, read-only T35 deployment observation."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import sys
+from datetime import UTC, datetime, timedelta
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+from labs.lab00.run_cloud import enabled, save, stamp
+from labs.lab01.live import PACKS, paths
+from fsi_ft.config import Settings
+from fsi_ft.deploy import arm_request, account_path, ArmError
+from fsi_ft.artifacts import read_json, resolve_json
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    enabled(ROOT)
+    settings = Settings.load()
+    if not os.environ.get("AZURE_CONFIG_DIR") or settings.azure_config_dir != os.environ["AZURE_CONFIG_DIR"]:
+        raise ValueError("Use only the injected project Azure CLI profile")
+    account_hash = hashlib.sha256(settings.account_resource_id.encode()).hexdigest()
+    rate = read_json(ROOT / "evidence/lab00/prices.json")["prices"]["tuned"]["hosting_per_hour"]
+    result = {"task": "T35", "operation": "20261212-170106-resume-T35-codex:exact-inventory",
+              "started_at": stamp(), "source_sha256": sha(Path(__file__)),
+              "account_sha256": account_hash, "cloud_methods": ["GET"],
+              "cloud_mutations": 0, "model_inference_calls": 0,
+              "rate_usd_per_hour": rate, "rate_receipt": "evidence/lab00/prices.json",
+              "consumer_claim": "T78 retained round-1 comparators until lead-approved swap; Q48 pending",
+              "items": []}
+    dest = ROOT / "evidence/lab01/t35/inventory-20261212.json"
+    if dest.exists():
+        raise ValueError("Never overwrite this observation; use a new operation path")
+    for pack in PACKS:
+        _, evidence, _, name = paths(pack)
+        receipts = {}
+        hashes = {}
+        for key in ("deployment", "deployment-readiness", "workflow-handoff", "training-status", "training-telemetry"):
+            file = resolve_json(evidence / (key + ".json"))
+            receipts[key] = read_json(file)
+            hashes[str(file.relative_to(ROOT)).replace("\\", "/")] = sha(file)
+        original = receipts["deployment"]
+        handoff = receipts["workflow-handoff"]
+        old = original["deployment"]
+        created = old["systemData"]["createdAt"]
+        model = old["properties"]["model"]
+        checks = {
+            "receipt_account_matches": original["account_sha256"] == account_hash,
+            "receipt_name_matches": original["name"] == name == old["name"] == handoff["name"],
+            "handoff_creation_matches": handoff["created_at"] == created,
+            "handoff_model_matches": handoff["model_id"] == model["name"],
+            "readiness_model_matches": receipts["deployment-readiness"]["fine_tuned_model"] == model["name"],
+        }
+        if not all(checks.values()):
+            raise ValueError("Original receipt mismatch for " + pack)
+        original_deadline = datetime.fromisoformat(created.replace("Z", "+00:00")) + timedelta(hours=24)
+        item = {"pack": pack, "name": name, "original_created_at": created,
+                "original_delete_by": original_deadline.isoformat(),
+                "original_model": model, "receipt_sha256": hashes, "identity_checks": checks}
+        try:
+            current = arm_request(settings, "GET", account_path(settings) + "/deployments/" + name, timeout=180)
+            observed = datetime.now(UTC)
+            current_created = current.get("systemData", {}).get("createdAt")
+            current_model = current.get("properties", {}).get("model")
+            checks.update({
+                "current_name_matches": current.get("name") == name,
+                "current_account_path_matches": current.get("id", "").casefold() == (account_path(settings) + "/deployments/" + name).casefold(),
+                "current_creation_matches": current_created == created,
+                "current_model_matches": current_model == model,
+                "current_sku_matches": current.get("sku", {}).get("name") == old["sku"]["name"],
+                "current_workshop_tag_matches": current.get("tags", {}).get("workshop") == "fsi-ft",
+            })
+            elapsed = (observed - datetime.fromisoformat(created.replace("Z", "+00:00"))).total_seconds() / 3600
+            overdue = max(0.0, (observed - original_deadline).total_seconds() / 3600)
+            item.update({"observed_at": observed.isoformat(), "status": "present" if all(checks.values()) else "identity_mismatch",
+                         "current": {"created_at": current_created, "model": current_model,
+                                     "sku": current.get("sku"), "workshop_tag": current.get("tags", {}).get("workshop"),
+                                     "provisioning_state": current.get("properties", {}).get("provisioningState")},
+                         "elapsed_hours": elapsed, "hosting_estimate_usd": elapsed * rate,
+                         "overdue_hours": overdue, "overdue_hosting_estimate_usd": overdue * rate,
+                         "estimate_basis": "Continuous retention assumed from original ARM creation to exact GET. Dated retail estimate, not invoice."})
+        except ArmError as error:
+            item.update({"observed_at": stamp(), "status": "absent" if error.not_found else "read_failed",
+                         "arm_error_code": error.error_code,
+                         "absence_confirmed": error.not_found,
+                         "deleted_at": None})
+        except Exception as error:
+            item.update({"observed_at": stamp(), "status": "read_failed", "error_type": type(error).__name__})
+        result["items"].append(item)
+        save(dest, result, settings)
+        print(json.dumps({"pack": pack, "status": item["status"], "checks": checks}), flush=True)
+    result["completed_at"] = stamp()
+    result["all_four_exact_incarnations_present"] = all(i["status"] == "present" for i in result["items"])
+    result["observed_hosting_estimate_usd"] = sum(i.get("hosting_estimate_usd", 0) for i in result["items"])
+    result["observed_overdue_hosting_estimate_usd"] = sum(i.get("overdue_hosting_estimate_usd", 0) for i in result["items"])
+    result["original_receipts_unchanged"] = all(sha(ROOT / p) == value for i in result["items"] for p, value in i["receipt_sha256"].items())
+    save(dest, result, settings)
+
+
+if __name__ == "__main__":
+    main()

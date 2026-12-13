@@ -1,0 +1,152 @@
+{
+  "task": "T35",
+  "audit_kind": "delegated assistant offline source and mock audit",
+  "formal_copilot_or_claude_approval": false,
+  "started_at": "2026-12-13T12:55:34.274268+00:00",
+  "cloud_calls": 0,
+  "cloud_mutations": 0,
+  "source_path": "outputs/t35-confirm-absence-20261213.py",
+  "source_sha256": "e5a6956a2b8b4b1ced3e0eb92b2888eb8e40c3fca8cbcc7ee108a8d6a80fd913",
+  "snapshot_path": "evidence/lab01/t35/sources/t35-confirm-absence-20261213.py.txt",
+  "snapshot_sha256": "e5a6956a2b8b4b1ced3e0eb92b2888eb8e40c3fca8cbcc7ee108a8d6a80fd913",
+  "source_snapshot_byte_identical": true,
+  "verification_program_sha256": "6d88f839ba2a80634a6472fba77f0d5db24e0e8bc955b2dec7f9e96624812fa6",
+  "tests": [
+    {
+      "scenario": "parent_identity_matches",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "parent_path_matches": true
+        }
+      ]
+    },
+    {
+      "scenario": "parent_id_mismatch",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "parent_path_matches": true
+        }
+      ]
+    },
+    {
+      "scenario": "parent_name_mismatch",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "parent_path_matches": true
+        }
+      ]
+    },
+    {
+      "scenario": "parent_type_mismatch",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "parent_path_matches": true
+        }
+      ]
+    },
+    {
+      "scenario": "child_error_NotFound",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "exact_child_path_matches": true
+        }
+      ],
+      "expected": "recognized missing response"
+    },
+    {
+      "scenario": "child_error_ResourceNotFound",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "exact_child_path_matches": true
+        }
+      ],
+      "expected": "recognized missing response"
+    },
+    {
+      "scenario": "child_error_DeploymentNotFound",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "exact_child_path_matches": true
+        }
+      ],
+      "expected": "recognized missing response"
+    },
+    {
+      "scenario": "child_error_AuthorizationFailed",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "exact_child_path_matches": true
+        }
+      ],
+      "expected": "raise; no absence assertion"
+    },
+    {
+      "scenario": "child_error_None",
+      "passed": true,
+      "mock_calls": [
+        {
+          "method": "GET",
+          "exact_child_path_matches": true
+        }
+      ],
+      "expected": "raise; no absence assertion"
+    },
+    {
+      "scenario": "child_present",
+      "passed": true,
+      "mock_methods": [
+        "GET"
+      ]
+    },
+    {
+      "scenario": "outside_allowlist",
+      "passed": true,
+      "mock_methods": []
+    }
+  ],
+  "source_contract": {
+    "arm_request_methods": [
+      "GET",
+      "GET"
+    ],
+    "all_requests_are_get": true,
+    "four_name_allowlist": [
+      "fsi-lab01-a-extract-6a01",
+      "fsi-lab02-a-code-6a01",
+      "fsi-lab01-b-extract-6a01",
+      "fsi-lab02-b-code-6a01"
+    ],
+    "existing_receipt_refuses_overwrite": true,
+    "one_accepted_delete_and_identity_required_in_prior_journal": true,
+    "original20hashes_checked_before_and_after": true,
+    "parent_checks_bracket_all_eight_missing_gets": true,
+    "unknown_or_present_response_aborts_before_all_four_absent": true,
+    "conservative_cost_uses_parent_after_timestamp": true,
+    "normalization_records_paths_rawhash_replacementhash_and_ignored_rawarchive": true,
+    "global_ArmError_semantics_unchanged": true,
+    "review_method": "source inspection; helper behavior independently mocked; no live reconciliation claimed"
+  },
+  "all_checks_passed": true,
+  "completed_at": "2026-12-13T12:55:34.987334+00:00",
+  "verification_program_source_snapshot": "evidence/lab01/t35/sources/t35-absence-source-checks.py.txt",
+  "verification_program_source_recovery": {
+    "at": "2026-12-13T12:56:36.761987+00:00",
+    "note": "Exact inline source recovered from the executed tool argument; SHA-256 matches the hash captured during the audit."
+  }
+}

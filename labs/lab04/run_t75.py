@@ -1,6 +1,6 @@
 """Authorized single MAI run, with independent exact-job cancellation checks.
 
-Live commands run through AgentBus. T5 receipts and frozen source data are retained.
+Live commands run through BuildCoordinator. T5 receipts and frozen source data are retained.
 """
 from __future__ import annotations
 

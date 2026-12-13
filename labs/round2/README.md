@@ -1,6 +1,6 @@
 # Round-2 training and evaluation
 
-The [O20 milestone](../../docs/T78-O20-MEASUREMENT.md) compares one
+The O20 milestone (internal build note omitted) compares one
 validation-selected A-extract model and one validation-selected B-code model
 with the untuned base. B selected one epoch, learning-rate multiplier 0.3,
 high reasoning, 8,192 completion tokens and temperature 1. A selected one
@@ -29,7 +29,7 @@ reduce empty or invalid first answers and improve measured quality. It
 uses the same frozen prompt and request settings for each base/tuned pair.
 It keeps the original round-1 results beside the new measurement. Training
 loss is supporting telemetry; it does not establish a held-out gain.
-[Measurement contract](../../docs/T78-O20-MEASUREMENT.md).
+Measurement contract (internal build note omitted).
 
 ### How selection and measurement work
 
@@ -82,7 +82,7 @@ fine-tuning compared with the model you run after fine-tuning.
 [Managed Compute documentation](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed).
 Weight identity and runtime equivalence remain **UNVERIFIED**. The paired
 difference measures the served comparison; it does not isolate fine-tuning
-from serving differences. [Measurement limits](../../docs/T78-O20-MEASUREMENT.md).
+from serving differences. Measurement limits (internal build note omitted).
 
 ### What good looks like
 
@@ -126,7 +126,7 @@ interval. An interval containing zero means **no significant difference**.
 An incomplete or missing cell means **unmeasured**. Show realistic results
 beside synthetic results, and keep round 1 visible. These small workshop
 sets do not establish readiness for an operational decision.
-[Evidence standard](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab),
+Evidence standard (internal build note omitted),
 [paired scoring](evaluate.py).
 
 ### Measured outcome
@@ -162,7 +162,7 @@ record owners, deletion deadlines and cleanup in
 ## Do
 
 Run commands from the repository root with the repository's `.venv`.
-Paid work and long captures run through AgentBus durable jobs. Check the
+Paid work and long captures run as long-running jobs in a separate terminal that stays running, with a bounded runtime and saved receipts. Check the
 current task and job state before dispatching anything. Both packs have completed 100 sealed and 20 realistic first answers per
 role, and all temporary hosts are deleted. The capture commands below
 document the completed jobs. Use the saved reports for this exercise;
@@ -312,8 +312,8 @@ measurement intent.
 
 ## Historical full-scope workflow
 
-The [original implementation plan](../../docs/T78-IMPLEMENTATION.md) and
-[original evaluation plan](../../docs/T78-EVALUATION-PLAN.md) describe a
+The original implementation plan (internal build note omitted) and
+original evaluation plan (internal build note omitted) describe a
 broader experiment: four packs, five model roles, three evaluation sets
 and two-sample agreement calibration. O20/Q64 narrowed this milestone to
 the two pilot packs, each compared with the untuned base. The broader
@@ -335,16 +335,16 @@ failures. The historical recovery receipts and training reports remain
 evidence of what happened; they are not held-out quality results. Do not
 re-run the original pilot queue or launch additional training to finish
 O20. Its deliverable is the honest scoped scorecard with cleanup receipts.
-[Current measurement plan](../../docs/T78-O20-MEASUREMENT.md).
+Current measurement plan (internal build note omitted).
 
 ## Sources
 
-- [Workshop plan and evidence standard](../../docs/PLAN.md).
-- [Current scoped measurement contract](../../docs/T78-O20-MEASUREMENT.md).
+- Workshop plan and evidence standard (internal build note omitted).
+- Current scoped measurement contract (internal build note omitted).
 - [O20 instruction](../../evidence/round2/o20-instruction.json), [Q64 scope decision](../../evidence/round2/o20-approval.json) and [Q66 metric clarification](../../evidence/round2/o20-metric-clarification.json).
 - [Frozen training recipe](../../evidence/round2/recipe.json) and [B validation selection](../../evidence/round2/o20-b-code-selection.json).
 - [B frozen capture plan](../../evidence/round2/scoped/t78-o20-20261213-b/plan.json).
-- [Original implementation](../../docs/T78-IMPLEMENTATION.md) and [original evaluation design](../../docs/T78-EVALUATION-PLAN.md).
+- Original implementation (internal build note omitted) and original evaluation design (internal build note omitted).
 - [Primary scoring and paired intervals](evaluate.py), [scoped capture and reporting](scoped_eval.py), [strict-F1 sensitivity](scoped_sensitivity.py) and [hosting lifecycle](scoped_host.py).
 - [Managed Compute deployment in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed).
 - [Observed base-serving route](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026) and [dated price card](../../evidence/lab00/prices.json).

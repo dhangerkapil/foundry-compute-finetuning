@@ -1,0 +1,73 @@
+"""Offline destructive-boundary tests; no live calls."""
+from pathlib import Path
+import importlib.util
+import json
+import sys
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("t35_cleanup", ROOT / "outputs/t35-cleanup-20261213.py")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+settings = SimpleNamespace(subscription_id="s", resource_group="r", account_name="a")
+old = {"name": m.NAMES[0], "id": m.account_path(settings) + "/deployments/" + m.NAMES[0],
+       "systemData": {"createdAt": "2026-12-11T13:11:43Z"},
+       "properties": {"model": {"name": "ft-test", "format": "OpenAI-OSS"}},
+       "sku": {"name": "GlobalStandard", "capacity": 100}, "tags": {"workshop": "fsi-ft"}}
+
+
+class BoundaryTests(unittest.TestCase):
+    def run_case(self, sequence, error=None):
+        item = {}
+        with patch.object(m, "enabled"), patch.object(m, "arm_request", side_effect=sequence) as arm:
+            if error:
+                with self.assertRaises(error):
+                    m.cleanup_one(settings, old, item, lambda: None)
+            else:
+                m.cleanup_one(settings, old, item, lambda: None)
+        return item, [call.args[1] for call in arm.call_args_list]
+
+    def test_exact_deletion_and_proven_absence(self):
+        item, methods = self.run_case([old, {}, m.ArmError("absent", not_found=True, error_code="DeploymentNotFound")])
+        self.assertEqual(methods, ["GET", "DELETE", "GET"])
+        self.assertEqual(item["status"], "deleted")
+        self.assertEqual(item["delete_attempts"], 1)
+
+    def test_each_identity_mismatch_refuses_delete(self):
+        for field in ("name", "id", "systemData", "properties", "sku", "tags"):
+            with self.subTest(field=field):
+                current = {**old, field: "wrong" if field in ("name", "id") else {}}
+                _, methods = self.run_case([current], ValueError)
+                self.assertEqual(methods, ["GET"])
+
+    def test_already_absent_does_not_delete(self):
+        item, methods = self.run_case([m.ArmError("absent", not_found=True, error_code="DeploymentNotFound")])
+        self.assertEqual(methods, ["GET"])
+        self.assertEqual(item["status"], "already_absent")
+
+    def test_generic_404_is_not_absence(self):
+        _, methods = self.run_case([m.ArmError("unknown", error_code="ResourceNotFound")], m.ArmError)
+        self.assertEqual(methods, ["GET"])
+
+    def test_uncertain_delete_is_not_retried(self):
+        item, methods = self.run_case([old, TimeoutError()], TimeoutError)
+        self.assertEqual(methods, ["GET", "DELETE"])
+        self.assertEqual(item["status"], "delete_outcome_pending")
+
+    def test_changed_incarnation_during_poll_stops(self):
+        changed = {**old, "systemData": {"createdAt": "new"}}
+        item, methods = self.run_case([old, {}, changed], ValueError)
+        self.assertEqual(methods, ["GET", "DELETE", "GET"])
+        self.assertNotEqual(item["status"], "deleted")
+
+    def test_existing_receipt_refuses_replay(self):
+        with patch.object(m, "enabled"), patch.object(m.Path, "exists", return_value=True), patch.object(m, "Settings") as config:
+            with self.assertRaisesRegex(ValueError, "never replay"):
+                m.main()
+            config.load.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

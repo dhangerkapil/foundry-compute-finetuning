@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { BOUND_INPUTS } from './scan_publish.mjs';
 
 const REPO = 'dhangerkapil/foundry-compute-finetuning';
 const SKIP = new Set(['.git', 'node_modules', '.docusaurus', '.venv', 'site']);
@@ -41,9 +42,10 @@ function existsExact(target) {
   return true;
 }
 
-// Files whose exact bytes a published receipt cites stay byte-identical (PUBLISHED-COPY.json: kept with
-// reason 'cited by evidence', or restored). Their links to unpublished build notes are reported, not failed,
-// and only while the file still has the recorded bytes.
+// Evidence files whose exact bytes a published receipt cites stay byte-identical (PUBLISHED-COPY.json: kept
+// or restored), as do the listed bound model inputs (BOUND_INPUTS). Their links to unpublished build notes are
+// reported, not failed, and only while the file is under evidence/ or listed, and still has the recorded bytes.
+// A broken link anywhere else fails, frozen or not.
 const frozen = new Map();
 try {
   const rec = JSON.parse(fs.readFileSync(path.join(root, 'PUBLISHED-COPY.json'), 'utf8'));
@@ -51,7 +53,7 @@ try {
   for (const r of rec.restored || []) frozen.set(r.path, r.sha256);
 } catch { /* no record: nothing is frozen */ }
 const frozenLinks = [];
-const isFrozen = (rel, text) => frozen.has(rel)
+const isFrozen = (rel) => (rel.startsWith('evidence/') || BOUND_INPUTS[rel] !== undefined) && frozen.has(rel)
   && crypto.createHash('sha256').update(fs.readFileSync(path.join(root, rel))).digest('hex') === frozen.get(rel);
 
 for (const file of files(root, SKIP)) {
@@ -70,7 +72,7 @@ for (const file of files(root, SKIP)) {
     else broken.push(`${rel}: ${target}`);
   }
 }
-if (frozenLinks.length) console.log(`${frozenLinks.length} links in hash-cited frozen files point outside the published copy (kept byte-identical): ${frozenLinks.slice(0, 5).join('; ')}`);
+if (frozenLinks.length) console.log(`${frozenLinks.length} links in hash-cited evidence files and bound inputs point outside the published copy (kept byte-identical): ${frozenLinks.slice(0, 5).join('; ')}`);
 
 if (built) {
   const re = new RegExp(`https://github\\.com/${REPO.replace('/', '\\/')}/(?:blob|tree)/main/([^"'#?<>\\s)]+)`, 'g');

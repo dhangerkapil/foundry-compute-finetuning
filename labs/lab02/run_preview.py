@@ -1,4 +1,4 @@
-"""Bounded optional RFT operations. Invoke live actions through AgentBus jobs.
+"""Bounded optional RFT operations. Invoke live actions through BuildCoordinator jobs.
 
 No action is implicit. The submit command requires an existing spend reservation,
 a checked grader and a running independent watchdog before the training POST.
@@ -67,7 +67,7 @@ def error_receipt(exc):
 
 def require_enabled():
     if read_agentbus_status()["state"] not in {"enabled", "not_applicable"}:
-        raise RuntimeError("AgentBus is disabled or unavailable; no new operation started")
+        raise RuntimeError("BuildCoordinator is disabled or unavailable; no new operation started")
 
 
 class DisableCheck:
@@ -197,7 +197,7 @@ def ensure_ready(folder, generation):
         raise RuntimeError("Independent watchdog readiness is stale or mismatched")
     status = watchdog_status(start["job_id"])
     if status.get("status") != "running" or status.get("process_alive") is not True or status.get("task") != "T11":
-        raise RuntimeError("Independent AgentBus watchdog is not running")
+        raise RuntimeError("Independent BuildCoordinator watchdog is not running")
     if time.time() >= ready["deadline"]:
         raise RuntimeError("Training budget deadline has already passed")
     return ready
@@ -328,7 +328,7 @@ def watchdog(settings, client, folder, key):
                             save(folder / "reconciled-job.json", {"id": job_id, "at": stamp(),
                                                                   "basis": "exact unique files/model/grader/time match"})
                         if time.time() >= intent["deadline"] or disabled():
-                            return cancellation(settings, client, job_id, key, "independent watchdog cap or confirmed AgentBus disable")
+                            return cancellation(settings, client, job_id, key, "independent watchdog cap or confirmed BuildCoordinator disable")
                         job = jobs.get_job(settings, job_id, client=client.with_options(timeout=20, max_retries=0))
                         if job.get("status") in TERMINAL:
                             mark_terminal(job)
@@ -366,7 +366,7 @@ def monitor(settings, client, job_id, folder, key):
     try:
         while True:
             if time.time() >= deadline or disabled():
-                return cancellation(settings, client, job_id, key, "monitor cap or confirmed AgentBus disable")
+                return cancellation(settings, client, job_id, key, "monitor cap or confirmed BuildCoordinator disable")
             try:
                 job = jobs.get_job(settings, job_id, client=client.with_options(timeout=20, max_retries=0))
                 failures = 0
@@ -504,7 +504,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     os.chdir(ROOT)
     folder = folder_for(args.key)
-    # Recovery must still cancel/delete owned resources after AgentBus is off.
+    # Recovery must still cancel/delete owned resources after BuildCoordinator is off.
     if args.action in {"grader-check", "submit"}:
         require_enabled()
     from azure.identity import AzureCliCredential

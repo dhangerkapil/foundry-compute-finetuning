@@ -1,7 +1,7 @@
 """Long admission uses a live short guard plus the actual local scheduler.
 
 All receipts and scheduler files below live in a temporary invented repo.
-There are no Azure calls and no changes to the real AgentBus configuration.
+There are no Azure calls and no changes to the real BuildCoordinator configuration.
 """
 from datetime import UTC, datetime, timedelta
 import hashlib

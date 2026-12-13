@@ -59,7 +59,7 @@ tuning brings no useful measured gain. Judge accuracy, per-class recall,
 invalid labels and the separately calibrated auto-coding precision; a
 high accuracy alone does not establish 99% auto-coding precision.
 [Scoring implementation](../../labs/lab01/evaluate.py),
-[evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab).
+evidence standard (internal build note omitted).
 
 ### Round 2 results
 
@@ -128,7 +128,7 @@ Start live evaluation with `EVAL_CONCURRENCY = 1`. It controls simultaneous
 requests and accepts integers from 1 to 32. A larger value needs sufficient
 deployment request capacity; it does not change the frozen model request
 ([quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota),
-[observed E7 retry exhaustion](../T6-IMPLEMENTATION.md#independent-pack-collection-11-december-2026-at-1345-utc)).
+observed E7 retry exhaustion (internal build note omitted)).
 Inspect five training examples, their system prompts and `{"code": "..."}`
 answers. Read the `UNKNOWN` rule. Validate the pack:
 
@@ -165,7 +165,7 @@ Replace placeholders from the receipt; use `b-code` for Track B. Set
 deployment, as in [Lab 1 step 3](lab01.md#3-measure-the-baseline-ladder). The facilitator
 supplies the Managed Compute baseline and cleanup window. Larger-model comparators
 are evaluation only, never training-label sources
-([data rule](../PLAN.md#0-decisions-already-made)).
+(data rule (internal build note omitted)).
 Live notebook runs use team-suffixed keys. Set dated prices and explicit hosting
 allocations as explained in [Lab 1 step 3](lab01.md#3-measure-the-baseline-ladder).
 
@@ -193,7 +193,7 @@ For exhausted HTTP 429 retries, lower `EVAL_CONCURRENCY` or `--concurrency`
 and resume the original run key/cache after the service's retry interval.
 Keep unresolved attempt reservations and the original prompt, model, options
 and data ([Lab 1 recovery](lab01.md#3-measure-the-baseline-ladder),
-[E7 recovery evidence](../T6-IMPLEMENTATION.md#independent-pack-collection-11-december-2026-at-1345-utc),
+E7 recovery evidence (internal build note omitted),
 [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)).
 
 ### 3. Train once on the full label set
@@ -283,7 +283,7 @@ assigning a code automatically. The 99% value is a selection target on validatio
 not a guarantee or lower confidence bound for future precision. Report held-out
 performance even when it misses that target. A 100-item validation split cannot
 establish a durable operational guarantee
-([workshop evidence limits](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
+(workshop evidence limits (internal build note omitted)).
 
 **If it goes wrong.** Zero auto-coded share is an honest outcome. Do not lower
 the target after seeing test results. A future confidence-based gate requires a
@@ -319,12 +319,12 @@ tuned-minus-base difference and its 95% confidence interval. An interval above
 zero for accuracy supports a higher observed score; one below zero is a
 regression. If it includes zero, report **no significant difference**. Repeat
 the serving qualification beside each conclusion
-([evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
+(evidence standard (internal build note omitted)).
 
 **What just happened.** You tested a closed-list coder and measured how much work
 can actually pass the chosen acceptance gate. Keep prompting is a valid decision.
 The [optional RFT variant](lab02-preview.md) is a separate preview exercise; it is not evidence for
-this SFT model ([lab plan](../PLAN.md#lab-2-uc2-large-taxonomy-coding-90-minutes)).
+this SFT model (lab plan (internal build note omitted)).
 
 **If it goes wrong.** Label absent curves, prices or results unavailable. Do not
 copy another pack's results or cherry-pick winning items. Where there are fewer
@@ -373,7 +373,7 @@ documents the original capture and cleanup entry points.
 
 - [Final round-2 scorecard](../../evidence/round2/scorecard.md), [scoped measurement guide](../../labs/round2/README.md) and [report renderer](../../labs/round2/scoped_report.py).
 
-- [Round-2 experiment and measured validation evidence](../T78-IMPLEMENTATION.md).
+- Round-2 experiment and measured validation evidence (internal build note omitted).
 - [One-epoch code pilot, high reasoning effort](../../evidence/round2/b-code/validation/b-code-e1-lr03-high-8192.json).
 - [Quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)
 - [Microsoft Foundry SFT](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning)
@@ -386,5 +386,5 @@ documents the original capture and cleanup entry points.
 - [Pinned evaluation contract](https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/00-foundations/01-evaluation-contract)
 - [Track A data](../../data/packs/a-code/README.md) and [Track B data](../../data/packs/b-code/README.md)
 - [Route evidence](../../evidence/CHECKS.md)
-- [Workshop evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)
+- Workshop evidence standard (internal build note omitted)
 - [Runtime accounting notes](../../evidence/lab01/runtime-accounting-notes.md)

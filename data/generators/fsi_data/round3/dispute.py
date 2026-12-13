@@ -1,4 +1,4 @@
-"""Round-3 card dispute packets (docs/ROUND3-SPEC.md section 1).
+"""Round-3 card dispute packets (the round-3 build specification (not published) section 1).
 
 One case is a packet of 3 to 6 documents: 1 to 3 cardholder contacts (call
 note, chat, email, letter, web form, app message or branch note), a statement

@@ -446,7 +446,7 @@ def refresh(root: Path = ROOT, key: str = "oss120b-user-v2") -> dict:
         "Refresh this incomplete index from the repository root after the owner saves a new job receipt:", "",
         "```powershell", f".\\.venv\\Scripts\\python.exe -m labs.lab02.preview_index --key {key}", "```", "",
         "The command refuses to overwrite a final comparison manifest.", "", "## Sources", "",
-        "- [Required evidence standard](../../../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
+        "- [Required evidence standard](../../../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
         "- [Serving and acceptance guide](../../../../docs/labs/lab02-preview.md)",
         "- [Baseline reuse audit](../baseline-reuse.json)",
         "- [Original preparation](../prepared-manifest.json)",

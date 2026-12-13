@@ -277,16 +277,16 @@ def test_monitor_retry_backoff_cannot_extend_the_original_deadline(stub):
 def test_agentbus_status_distinguishes_disable_from_cli_failure(monkeypatch,tmp_path,returncode,output,expected):
     (tmp_path/".agents/coord").mkdir(parents=True)
     monkeypatch.setattr(RUNNER,"ROOT",tmp_path)
-    monkeypatch.setattr(RUNNER,"agentbus_command",lambda:"agentbus-stub")
+    monkeypatch.setattr(RUNNER,"agentbus_command",lambda:"coordinator-stub")
     monkeypatch.setattr(RUNNER.subprocess,"run",lambda *a,**kw:SimpleNamespace(returncode=returncode,stdout=output))
     assert RUNNER.read_agentbus_status()["state"]==expected
 
 
-@pytest.mark.parametrize("failure",[OSError("CLI unavailable"),RUNNER.subprocess.TimeoutExpired("agentbus",10)])
+@pytest.mark.parametrize("failure",[OSError("CLI unavailable"),RUNNER.subprocess.TimeoutExpired("coordinator",10)])
 def test_agentbus_cli_exceptions_are_unknown_not_disabled(monkeypatch,tmp_path,failure):
     (tmp_path/".agents/coord").mkdir(parents=True)
     monkeypatch.setattr(RUNNER,"ROOT",tmp_path)
-    monkeypatch.setattr(RUNNER,"agentbus_command",lambda:"agentbus-stub")
+    monkeypatch.setattr(RUNNER,"agentbus_command",lambda:"coordinator-stub")
     def fail(*args,**kwargs):raise failure
     monkeypatch.setattr(RUNNER.subprocess,"run",fail)
     assert RUNNER.read_agentbus_status()=={"state":"unknown","error_type":type(failure).__name__}
@@ -297,7 +297,7 @@ def test_disable_confirmation_requires_two_consecutive_known_disabled_checks(stu
     stub.monkeypatch.setattr(RUNNER,"read_agentbus_status",lambda:{"state":next(statuses)})
     check=RUNNER.AgentBusDisableCheck(stub.settings,"test","ftjob-owned")
     assert [check() for _ in range(6)]==[False]*5+[True]
-    receipt=json.loads((RUNNER.EVIDENCE/"test-agentbus-checks.json").read_text())
+    receipt=json.loads((RUNNER.EVIDENCE/"test-coordinator-checks.json").read_text())
     assert len(receipt["observations"])==5
 
 
@@ -309,7 +309,7 @@ def test_one_failed_or_disabled_cli_check_does_not_cancel_monitor(stub,state):
     stub.monkeypatch.setattr(RUNNER,"read_agentbus_status",lambda:{"state":next(statuses)})
     assert RUNNER.monitor_live(stub.settings,stub.client,"ftjob-owned")["status"]=="succeeded"
     assert all(op=="get" for op,_ in calls)
-    assert (RUNNER.EVIDENCE/"monitor-agentbus-checks.json").exists()
+    assert (RUNNER.EVIDENCE/"monitor-coordinator-checks.json").exists()
 
 
 def watchdog_journal(stub, *, state=None, started=20000, deadline=30500, previous_attempt=0):
@@ -337,7 +337,7 @@ def test_confirmed_agentbus_disable_cancels_the_owned_job(stub,action):
     assert [op for op,_ in calls]==["get","cancel"]
     receipt=json.loads((RUNNER.EVIDENCE/"training-cap-cancel.json").read_text())
     assert "confirmed twice" in receipt["reason"]
-    checks=json.loads((RUNNER.EVIDENCE/f"{action}-agentbus-checks.json").read_text())
+    checks=json.loads((RUNNER.EVIDENCE/f"{action}-coordinator-checks.json").read_text())
     assert [row["consecutive_disabled"] for row in checks["observations"]]==[1,2]
 
 
@@ -355,7 +355,7 @@ def test_persistent_agentbus_cli_failure_still_enforces_the_deadline(stub,action
     assert result["status"]=="cancelled"
     assert [op for op,_ in calls]==["get","cancel"]
     assert 10500<=calls[-1][1]<=10505
-    assert (RUNNER.EVIDENCE/f"{action}-agentbus-checks.json").exists()
+    assert (RUNNER.EVIDENCE/f"{action}-coordinator-checks.json").exists()
 
 
 @pytest.mark.parametrize("failure",["missing_timestamp","interrupted"])
@@ -529,7 +529,7 @@ def test_stale_watchdog_ready_receipt_does_not_authorize_new_post(stub):
     clock=Clock(now=100)
     stub.monkeypatch.setattr(RUNNER,"time",clock)
     stub.monkeypatch.setenv("LOCALAPPDATA",str(stub.root/"none"))
-    stub.monkeypatch.setattr(RUNNER.shutil,"which",lambda name:"agentbus-stub")
+    stub.monkeypatch.setattr(RUNNER.shutil,"which",lambda name:"coordinator-stub")
     stub.monkeypatch.setattr(RUNNER.subprocess,"run",lambda *a,**kw:SimpleNamespace(stdout="registered J-stub"))
     folder=RUNNER.LOCAL/"submissions/test"
     folder.mkdir(parents=True)
@@ -596,7 +596,7 @@ def test_watchdog_exits_only_on_rejection_from_a_new_attempt(stub,status):
 def test_watchdog_start_records_prior_attempt_and_requires_active_readiness(stub,ready_state):
     clock=Clock()
     stub.monkeypatch.setattr(RUNNER,"time",clock)
-    stub.monkeypatch.setattr(RUNNER,"agentbus_command",lambda:"agentbus-stub")
+    stub.monkeypatch.setattr(RUNNER,"agentbus_command",lambda:"coordinator-stub")
     folder=RUNNER.LOCAL/"submissions/test"
     folder.mkdir(parents=True)
     (folder/"job.json").write_text(json.dumps({"status":"rejected","attempt":7}))

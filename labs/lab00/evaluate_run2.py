@@ -2,7 +2,7 @@
 
 Both models use one policy. Only the returned final content is scored. Service
 reasoning is diagnostic evidence, never a substitute for a missing answer.
-Run paid scoring through AgentBus; run ``report`` offline after base deletion.
+Run paid scoring through BuildCoordinator; run ``report`` offline after base deletion.
 """
 from __future__ import annotations
 

@@ -1,0 +1,163 @@
+"""Read-only, account-bracketed confirmation after Q48 exact DELETEs.
+
+Generic ARM NotFound is accepted only for the same paths that had successful
+identity GETs and accepted DELETEs, between successful exact parent GETs.
+"""
+from datetime import UTC, datetime
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from labs.lab00.run_cloud import enabled, save
+from fsi_ft.config import Settings
+from fsi_ft.deploy import ArmError, account_path, arm_request
+
+BASE = ROOT / "evidence/lab01/t35"
+SNAPSHOT = "evidence/lab01/t35/sources/t35-confirm-absence-20261213.py.txt"
+DEST = BASE / "absence-20261213.json"
+NAMES = ("fsi-lab01-a-extract-6a01", "fsi-lab02-a-code-6a01", "fsi-lab01-b-extract-6a01", "fsi-lab02-b-code-6a01")
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stamp():
+    return datetime.now(UTC).isoformat()
+
+
+def dt(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def parent_check(settings):
+    enabled(ROOT)
+    current = arm_request(settings, "GET", account_path(settings), timeout=180)
+    checks = {"id": current.get("id", "").casefold() == account_path(settings).casefold(),
+              "name": current.get("name") == settings.account_name,
+              "type": current.get("type", "").casefold() == "microsoft.cognitiveservices/accounts"}
+    if not all(checks.values()):
+        raise ValueError("Parent account identity mismatch")
+    return {"at": stamp(), "identity_checks": checks, "status": "present"}
+
+
+def missing_check(settings, name):
+    if name not in NAMES:
+        raise ValueError("Name outside allowlist")
+    enabled(ROOT)
+    try:
+        arm_request(settings, "GET", account_path(settings) + "/deployments/" + name, timeout=180)
+    except ArmError as error:
+        if error.error_code not in {"NotFound", "ResourceNotFound", "DeploymentNotFound"}:
+            raise
+        return {"at": stamp(), "error_code": error.error_code, "status": "missing_response",
+                "request_path_sha256": hashlib.sha256((account_path(settings) + "/deployments/" + name).encode()).hexdigest()}
+    raise ValueError("Deployment present; no mutation or absence claim")
+
+
+def main():
+    os.chdir(ROOT)
+    enabled(ROOT)
+    if DEST.exists():
+        raise ValueError("Never overwrite an absence observation")
+    settings = Settings.load()
+    if not os.environ.get("AZURE_CONFIG_DIR") or settings.azure_config_dir != os.environ["AZURE_CONFIG_DIR"]:
+        raise ValueError("Use only the injected project Azure CLI profile")
+    source_hash = sha(Path(__file__))
+    committed = subprocess.run(["git", "show", "HEAD:" + SNAPSHOT], cwd=ROOT, capture_output=True, check=True).stdout
+    if sha(ROOT / SNAPSHOT) != source_hash or hashlib.sha256(committed).hexdigest() != source_hash:
+        raise ValueError("Source differs from committed snapshot")
+    cleanup_path = BASE / "cleanup-20261213.json"
+    cleanup = json.loads(cleanup_path.read_text())
+    if not cleanup.get("completed_at") or tuple(i["name"] for i in cleanup["items"]) != NAMES:
+        raise ValueError("Wait for completed four-name mutation journal")
+    if cleanup["account_sha256"] != hashlib.sha256(settings.account_resource_id.encode()).hexdigest():
+        raise ValueError("Account differs from mutation journal")
+    for item in cleanup["items"]:
+        if not (item["delete_attempts"] == 1 and item.get("delete_response_at")
+                and "delete_response" in item and all(item["identity_checks"].values())):
+            raise ValueError("Expected exactly one accepted, identity-bound DELETE")
+    if not all(sha(ROOT / p) == h for p, h in cleanup["original_receipt_sha256"].items()):
+        raise ValueError("Original evidence changed")
+    # Raw etags are opaque control-plane identifiers, not needed by the proof.
+    # Keep original bytes locally and publish only their SHA-256 values.
+    archive = ROOT / "outputs/t35-cleanup-20261213-before-etag-hash.json"
+    raw = cleanup_path.read_bytes()
+    if archive.exists() and archive.read_bytes() != raw:
+        raise ValueError("Raw archive already exists with different bytes")
+    archive.write_bytes(raw)
+    normalization_paths = []
+    for index, item in enumerate(cleanup["items"]):
+        snapshot = item["predelete_snapshot"]
+        if "etag" in snapshot:
+            snapshot["etag_sha256"] = hashlib.sha256(snapshot.pop("etag").encode()).hexdigest()
+            normalization_paths.append({"path": f"items[{index}].predelete_snapshot.etag",
+                                        "replacement_sha256": snapshot["etag_sha256"]})
+    cleanup["publication_normalization"] = {
+        "at": stamp(), "raw_sha256": hashlib.sha256(raw).hexdigest(),
+        "raw_local_archive": str(archive.relative_to(ROOT)).replace("\\", "/"),
+        "change": "Only items[].predelete_snapshot.etag replaced with its SHA-256",
+        "paths": normalization_paths,
+        "source_snapshot": SNAPSHOT, "source_sha256": source_hash,
+    }
+    save(cleanup_path, cleanup, settings)
+    result = {
+        "task": "T35", "operation": "20261213-074509-resume-T35-codex:confirm-absence",
+        "started_at": stamp(), "source_snapshot": SNAPSHOT, "source_sha256": source_hash,
+        "cloud_methods": ["GET"], "cloud_mutations": 0,
+        "account_sha256": cleanup["account_sha256"],
+        "arm_api_version": settings.arm_api_version,
+        "inherited_profile_sha256": hashlib.sha256(settings.azure_config_dir.encode()).hexdigest(),
+        "cleanup_receipt": "evidence/lab01/t35/cleanup-20261213.json",
+        "cleanup_receipt_sha256": sha(cleanup_path), "items": [],
+        "confirmation_rule": "Two exact-name missing responses after identity-bound accepted DELETE, bracketed by successful GETs of the same parent account. No unrelated deployment inventory.",
+        "all_four_absent": False,
+    }
+    def persist():
+        save(DEST, result, settings)
+    result["parent_before"] = parent_check(settings)
+    persist()
+    for old in cleanup["items"]:
+        item = {"name": old["name"], "pack": old["pack"], "observations": []}
+        result["items"].append(item)
+        for _ in range(2):
+            item["observations"].append(missing_check(settings, item["name"]))
+            persist()
+        item["last_missing_at"] = item["observations"][-1]["at"]
+        persist()
+    result["parent_after"] = parent_check(settings)
+    result["all_four_absent"] = True
+    rate = cleanup["rate_usd_per_hour"]
+    for item, old in zip(result["items"], cleanup["items"], strict=True):
+        # Conservative accounting includes both the second check and parent proof.
+        end = dt(result["parent_after"]["at"])
+        item.update(status="deleted", absence_confirmed_at=end.isoformat(),
+                    created_at=old["created_at"], original_delete_by=old["original_delete_by"],
+                    amended_delete_by=old["amended_delete_by"], model_retained=old["retained_model"], model_owner="T78")
+        item["lifetime_hours"] = (end - dt(old["created_at"])).total_seconds() / 3600
+        item["hosting_estimate_usd"] = item["lifetime_hours"] * rate
+        item["original_deadline_overrun_hours"] = max(0, (end - dt(old["original_delete_by"])).total_seconds() / 3600)
+        item["original_deadline_overrun_estimate_usd"] = item["original_deadline_overrun_hours"] * rate
+        item["release_to_absence_hours"] = max(0, (end - dt(cleanup["release"]["at"])).total_seconds() / 3600)
+        item["release_to_absence_estimate_usd"] = item["release_to_absence_hours"] * rate
+        item["amended_deadline_overrun_hours"] = max(0, (end - dt(old["amended_delete_by"])).total_seconds() / 3600)
+    result.update(completed_at=stamp(), rate_usd_per_hour=rate, rate_receipt=cleanup["rate_receipt"],
+                  prior_hosting_allowance_usd=57.6,
+                  estimate_basis="Conservative continuous lifetime from original creation through the final parent confirmation. Includes read-only reconciliation time; actual billing unverified.")
+    for field in ("hosting_estimate_usd", "original_deadline_overrun_estimate_usd", "release_to_absence_estimate_usd"):
+        result[field] = sum(i[field] for i in result["items"])
+    result["unused_hosting_allowance_released_usd"] = max(0, 57.6 - result["hosting_estimate_usd"])
+    result["original_receipts_unchanged"] = all(sha(ROOT / p) == h for p, h in cleanup["original_receipt_sha256"].items())
+    persist()
+    print(json.dumps({k: result[k] for k in ("all_four_absent", "hosting_estimate_usd", "unused_hosting_allowance_released_usd", "original_receipts_unchanged")}), flush=True)
+    if not result["original_receipts_unchanged"]:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

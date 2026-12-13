@@ -21,8 +21,8 @@ The dedicated retained-deployment cleanup task remains responsible for tuned dep
 
 ## Recovering a notice failure
 
-Read the private pipeline journal and AgentBus notice history. If this job is
-guarding expiry, stop it with AgentBus before restarting; two pipelines must
+Read the private pipeline journal and saved notification receipts. If this
+process is guarding expiry, stop its local process before restarting; two pipelines must
 never write the same journal. Keep the same receipt, journal and task arguments.
 Add `--reconcile-notice T8=recorded` only when history proves that notice exists.
 Use `--reconcile-notice T8=absent` only when the failed attempt appended nothing.
@@ -74,7 +74,7 @@ request hash, call counts, step p95 values and the sequential scheduling rule.
 
 On refusal, the owner must promptly post a notice to T6 and T8 with the budget
 receipt and decide whether any independent work can still use the remaining
-window. If none can, stop the waiting batch or gate jobs through AgentBus and
+window. If none can, stop the waiting batch or gate processes and
 run owned early cleanup with the exact original receipt and deployment name.
 Record confirmed deletion and the spending reconciliation. Do not leave the
 GPU idle merely to wait for expiry. Do not extend the deadline or bypass the
@@ -102,7 +102,7 @@ cleanup, because a separate baseline writer may still be using that deployment.
 
 ## Sources
 
-- [Workshop plan](../../docs/PLAN.md)
-- [T6 implementation and evidence trace](../../docs/T6-IMPLEMENTATION.md)
+- Workshop plan (internal build note omitted)
+- T6 implementation and evidence trace (internal build note omitted)
 - [Pipeline implementation](pipeline.py)
 - [Managed lifecycle and owned cleanup](../lab00/managed_base.py)

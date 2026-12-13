@@ -1,6 +1,6 @@
 """Archive and remove only this run's exact input uploads and result files.
 
-The default is a read-only cloud plan. Run through an AgentBus durable job.
+The default is a read-only cloud plan. Run through an BuildCoordinator durable job.
 Models, checkpoints and job history are retained because this runner has no
 verified safe deletion API for those assets.
 """

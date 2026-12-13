@@ -88,7 +88,7 @@ def test_operator_reconciliation_is_saved_and_controls_retry(notice_state, monke
     resumed = saved(journal)
     reconciliation = resumed["notice_reconciliations"][-1]
     assert reconciliation == {"at": reconciliation["at"], "task": "T900", "previous": previous,
-                              "outcome": outcome, "basis": "operator checked AgentBus history"}
+                              "outcome": outcome, "basis": "operator checked BuildCoordinator history"}
     assert reconciliation["at"]
     assert resumed["notices"]["T900"] == ("recorded" if outcome == "recorded" else "failed")
     calls = []

@@ -1,7 +1,7 @@
 # Saved-answer comparisons
 
 Owner: T63, integrated into T6. This implements the optional service comparison
-in [PLAN section 7](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab).
+in PLAN section 7 (internal build note omitted).
 
 The adapter sends existing base and tuned answers to Microsoft Foundry's
 deterministic String Checker, using the same project-verified route as
@@ -27,7 +27,7 @@ Preparation is local:
 .venv\Scripts\python.exe -m labs.lab01.foundry_eval --pack a-extract
 ```
 
-After the parent records an allowance, run this through an AgentBus durable job.
+After the parent records an allowance, run this in a separate terminal that stays running, with a bounded runtime and saved receipts.
 The parent checks the spend ledger; this adapter does not enforce the allowance:
 
 ```powershell
@@ -84,7 +84,7 @@ intervals, realistic-set qualifications or serving caveats.
 
 ## Sources
 
-- [Workshop plan](../../docs/PLAN.md)
+- Workshop plan (internal build note omitted)
 - [Saved-response evaluation](https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-datasets)
 - [String Checker](https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders)
 - [Verified existing adapter](../lab03_trackb/foundry_eval.py)

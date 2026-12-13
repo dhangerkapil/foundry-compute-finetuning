@@ -85,13 +85,13 @@ are archival; use the saved results and screenshots after cleanup.
 | evalrun_c05816bbec5d4c618c61118eb1800ed9 | evaluation_run | 2026-12-11T12:15:58+00:00 | T9 | 2026-12-17T06:12:00Z | active |
 | evalrun_abcbb5772db046f4a1a22e9bf18c8d8f | evaluation_run | 2026-12-11T12:15:58+00:00 | T9 | 2026-12-17T06:12:00Z | active |
 | file-94a2b7eea97e4d10b4f9cb706eeedf78 | file | 2026-12-11T13:11:40+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
-| fsi-lab01-a-extract-6a01 | deployment | 2026-12-11T13:11:43.3012542Z | T35 | 2026-12-13T13:11:43.301254+00:00 | active (T78 consumer) |
+| fsi-lab01-a-extract-6a01 | deployment | 2026-12-11T13:11:43.3012542Z | T35 | 2026-12-13T13:11:43.301254+00:00 | deleted; confirmed 2026-12-13T12:57:01.164984+00:00 |
 | file-fcebcbdef7614fbc98d64bd22d5e2724 | file | 2026-12-11T13:15:05+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
-| fsi-lab02-a-code-6a01 | deployment | 2026-12-11T13:15:10.9020228Z | T35 | 2026-12-13T13:15:10.902022+00:00 | active (T78 consumer) |
+| fsi-lab02-a-code-6a01 | deployment | 2026-12-11T13:15:10.9020228Z | T35 | 2026-12-13T13:15:10.902022+00:00 | deleted; confirmed 2026-12-13T12:57:01.164984+00:00 |
 | file-9a6e196e7c384066a1b8ed0ddf6b80a8 | file | 2026-12-11T13:16:13+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
-| fsi-lab01-b-extract-6a01 | deployment | 2026-12-11T13:16:18.1176094Z | T35 | 2026-12-13T13:16:18.117609+00:00 | active (T78 consumer) |
+| fsi-lab01-b-extract-6a01 | deployment | 2026-12-11T13:16:18.1176094Z | T35 | 2026-12-13T13:16:18.117609+00:00 | deleted; confirmed 2026-12-13T12:57:01.164984+00:00 |
 | file-dfaf2fab0d114a5a98f5b9bced5068aa | file | 2026-12-11T13:24:19+00:00 | T6 | 2026-12-13T13:27:07+00:00 | active |
-| fsi-lab02-b-code-6a01 | deployment | 2026-12-11T13:25:22.2908018Z | T35 | 2026-12-13T13:25:22.290801+00:00 | active (T78 consumer) |
+| fsi-lab02-b-code-6a01 | deployment | 2026-12-11T13:25:22.2908018Z | T35 | 2026-12-13T13:25:22.290801+00:00 | deleted; confirmed 2026-12-13T12:57:01.164984+00:00 |
 | eval_6e2d94176b5c491bb46be60b36618908 | evaluation | 2026-12-11T14:11:50+00:00 | T6 | 2026-12-17T06:12:00Z | active |
 | evalrun_ad55f2943ffb4918ae37ce1ef74418f9 | evaluation_run | 2026-12-11T14:11:52+00:00 | T6 | 2026-12-17T06:12:00Z | active |
 | evalrun_9bd6a6a53383465aba19f68ba788e39a | evaluation_run | 2026-12-11T14:11:53+00:00 | T6 | 2026-12-17T06:12:00Z | active |
@@ -434,6 +434,9 @@ no deadline ([operation receipt](round2/worker-launch/t78-collector-20261212b.js
 
 ## T35 round-1 retention correction, 12 December 2026
 
+Historical checkpoint. The deployment claim was released later that evening;
+see [completed cleanup](#t35-completed-deployment-cleanup-13-december-2026).
+
 All four original Lab 1 and Lab 2 deployments were present in exact-name GETs
 at 22:13 to 22:14 UTC. All 44 identity checks passed, including account,
 creation, model, SKU and workshop tag. The 20 original deployment, readiness,
@@ -481,3 +484,56 @@ all local evidence and original receipts
 | ftjob-1418667cd2984c53b972db75bb7d26c3 | job | 2026-12-13T04:51:08+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
 | fsi-r2-a-extract-o20a | deployment | 2026-12-13T05:08:58+00:00 | T78 | 2026-12-13T07:08:58.086636+00:00 | deleted |
 | fsi-lab01-r3base-82b | managed_compute_deployment | 2026-12-13T08:55:00+00:00 | T82 | 2026-12-13T10:54:43.878782+00:00 | active |
+
+## T35 completed deployment cleanup, 13 December 2026
+
+All four original Lab 1 and Lab 2 deployments are **deleted**. J1034 verified
+24 current identity checks and accepted one exact DELETE per name. Its
+subsequent GETs returned generic `NotFound`, so it correctly stopped short of
+claiming absence. J1036 then obtained two exact missing responses per name,
+bracketed by successful identity checks on the same parent account. Confirmed
+absence was recorded at **2026-12-13T12:57:01.164984+00:00**. No unrelated deployment inventory or
+repeat DELETE was needed ([deletion journal](lab01/t35/cleanup-20261213.json),
+[absence proof](lab01/t35/absence-20261213.json)).
+
+Lead decision Q48 released the deployments at 12 December 22:49:17 UTC.
+The time-only wait failed to wake on that answer. T35 resumed at 13 December
+12:45 UTC and acted on the release. This delay is a lifecycle failure, not
+new consumer authorization. The original deadlines and the later bounded
+deadlines remain in the receipts; no deadline was renewed. The final
+[hosting reconciliation](SPEND.md#t35-completed-deployment-cleanup-13-december-2026)
+includes the release-to-confirmation interval.
+
+The four fine-tuned models remain retained for T78 under Q48. No model,
+training input, result file or local evidence was deleted. A future frozen
+evaluation must create a new consumer-owned deployment with a new name and
+delete-by time; T35 never recreates a missing deployment
+(consumer plan (internal build note omitted)).
+
+| Retained model ID | Owner | Disposition |
+|---|---|---|
+| `gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01` | T78 | Retained model artifact; original hosting deployment deleted; no model deletion authorized |
+| `gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01` | T78 | Retained model artifact; original hosting deployment deleted; no model deletion authorized |
+| `gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01` | T78 | Retained model artifact; original hosting deployment deleted; no model deletion authorized |
+| `gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01` | T78 | Retained model artifact; original hosting deployment deleted; no model deletion authorized |
+
+The 12 remote input/result files remain audit-retained under Q48. Their
+earliest audit-removal time, 13 December 13:27:07 UTC, is a minimum retention
+gate, not permission to delete them automatically. Q72 asks the lead to
+confirm this preservation disposition; no answer is inferred. The
+[independent local audit](lab01/t35/independent-audit-20261213.json) verified
+eight input hashes, four result hashes and four terminal training bindings.
+All 20 original receipt hashes remain unchanged. Any later artifact cleanup
+must be explicitly scoped and preserve the models and all local evidence.
+
+The cleanup and absence-runner sources were committed before their live
+operations. Seven destructive
+boundary tests and eleven separate absence-boundary checks passed. The
+delegated audit is supporting evidence, not a formal reviewer approval
+([sources](lab01/t35/sources/README.md),
+[absence checks](lab01/t35/absence-source-checks.json)).
+
+Sources: [original retention](lab01/terminal-retention.json),
+[deletion journal](lab01/t35/cleanup-20261213.json),
+[absence proof](lab01/t35/absence-20261213.json),
+[local hash audit](lab01/t35/independent-audit-20261213.json).

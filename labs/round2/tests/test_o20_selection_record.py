@@ -64,7 +64,7 @@ def test_q66_receipt_is_bound_by_exact_file_hash(world):
         m.check(record, root=root)
 
 
-@pytest.mark.parametrize("field,value", [("status", "open"), ("answered_by", "codex"), ("id", "Q64")])
+@pytest.mark.parametrize("field,value", [("status", "open"), ("answered_by", "agent_b"), ("id", "Q64")])
 def test_unanswered_or_different_authority_is_rejected(world, field, value):
     root, core, calls, kwargs = world
     path = root / "q66.json"

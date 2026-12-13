@@ -1,0 +1,192 @@
+from pathlib import Path
+from datetime import UTC, datetime, timedelta
+import copy, hashlib, json, sys, types
+
+root = Path.cwd()
+dest = root / 'outputs/t35-independent-audit-20261213.json'
+if dest.exists():
+    raise SystemExit('Refusing to overwrite an existing independent audit receipt')
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+load = lambda p: json.loads(p.read_text(encoding='utf-8'))
+inventory_path = root / 'evidence/lab01/t35/inventory-20261212.json'
+inventory = load(inventory_path)
+report = {
+    'task': 'T35',
+    'audit_kind': 'delegated assistant offline audit',
+    'auditor': 'root/t35_audit',
+    'formal_copilot_or_claude_approval': False,
+    'cloud_calls': 0,
+    'cloud_mutations': 0,
+    'started_at': datetime.now(UTC).isoformat(),
+    'account_sha256': inventory['account_sha256'],
+    'inventory': {'path': inventory_path.relative_to(root).as_posix(), 'sha256': sha(inventory_path)},
+    'verification_program': {
+        'kind': 'inline Python, standard library checks and mocked cleanup runner',
+        'sha256': hashlib.sha256(sys.orig_argv[sys.orig_argv.index('-c') + 1].encode('utf-8')).hexdigest(),
+        'hash_basis': 'UTF-8 bytes of the exact Python source supplied with -c',
+        'note': 'No separate source file was created; the two inspected runner sources are retained as byte-identical snapshots.'
+    },
+    'sources': [],
+    'original_receipts': [],
+    'input_files': [],
+    'result_files': [],
+    'training_bindings': [],
+    'retention_arithmetic': [],
+}
+for stem in ['t35-inspect-20261212', 't35-cleanup-20261213']:
+    source = root / 'outputs' / (stem + '.py')
+    snapshot = root / 'evidence/lab01/t35/sources' / (stem + '.py.txt')
+    row = {'path': source.relative_to(root).as_posix(), 'sha256': sha(source),
+           'snapshot_path': snapshot.relative_to(root).as_posix(), 'snapshot_sha256': sha(snapshot),
+           'byte_identical': source.read_bytes() == snapshot.read_bytes()}
+    if stem == 't35-inspect-20261212':
+        row['inventory_source_sha256'] = inventory['source_sha256']
+        row['matches_inventory_source'] = row['sha256'] == inventory['source_sha256']
+    report['sources'].append(row)
+for item in inventory['items']:
+    for path, expected in item['receipt_sha256'].items():
+        actual = sha(root / path)
+        report['original_receipts'].append({'path': path, 'expected_sha256': expected,
+            'sha256': actual, 'matches': actual == expected})
+    pack = item['pack']
+    lab = 'lab01' if pack.endswith('extract') else 'lab02'
+    track = 'trackA' if pack.startswith('a-') else 'trackB'
+    evidence = root / 'evidence' / lab / track
+    data = root / 'data/packs' / pack
+    submit = load(evidence / 'training-submit.json')
+    status = load(evidence / 'training-status.json')
+    telemetry = load(evidence / 'training-telemetry.json')
+    manifest_path = data / 'manifest.json'
+    manifest = load(manifest_path)
+    bindings = {'pack': pack, 'status': status['status'], 'telemetry_status': telemetry['status'],
+        'job_id_matches_submit_and_telemetry': status['id'] == submit['response']['id'] == telemetry['job_id'],
+        'input_ids_match_submit': all(status[k] == submit[k] for k in ['training_file', 'validation_file']),
+        'manifest_path': manifest_path.relative_to(root).as_posix(),
+        'manifest_sha256': sha(manifest_path),
+        'manifest_matches_submit': sha(manifest_path) == submit['data_manifest_sha256'],
+        'submit_path': (evidence / 'training-submit.json').relative_to(root).as_posix(),
+        'submit_sha256': sha(evidence / 'training-submit.json'),
+        'result_ids_match_status': [Path(r['path']).stem for r in telemetry['result_file_hashes']] == status['result_files']}
+    report['training_bindings'].append(bindings)
+    for split, journal_name, status_key in [('train', 'training', 'training_file'), ('val', 'validation', 'validation_file')]:
+        path = data / (split + '.jsonl')
+        journal_path = root / 'outputs' / lab / pack / 'submissions/one-epoch' / (journal_name + '.json')
+        journal = load(journal_path)
+        actual = sha(path)
+        report['input_files'].append({'path': path.relative_to(root).as_posix(), 'sha256': actual,
+            'bytes': path.stat().st_size, 'manifest_sha256': manifest['sha256'][path.name],
+            'upload_journal_path': journal_path.relative_to(root).as_posix(),
+            'upload_journal_sha256': sha(journal_path), 'upload_contract_sha256': journal['contract']['sha256'],
+            'matches_manifest_and_upload_contract': actual == manifest['sha256'][path.name] == journal['contract']['sha256'],
+            'bytes_match_upload_receipt': path.stat().st_size == journal['response']['bytes'],
+            'file_id_matches_terminal_job': journal['response']['id'] == status[status_key]})
+    for entry in telemetry['result_file_hashes']:
+        path = root / entry['path']
+        actual = sha(path)
+        report['result_files'].append({'path': entry['path'], 'sha256': actual,
+            'bytes': path.stat().st_size, 'telemetry_sha256': entry['sha256'],
+            'matches_telemetry': actual == entry['sha256'],
+            'file_id_matches_terminal_job': path.stem in status['result_files']})
+    created = datetime.fromisoformat(item['original_created_at'].replace('Z', '+00:00'))
+    observed = datetime.fromisoformat(item['observed_at'])
+    lifetime = (observed - created).total_seconds() / 3600
+    overdue = max(0, (observed - created - timedelta(hours=24)).total_seconds() / 3600)
+    report['retention_arithmetic'].append({'pack': pack,
+        'observed_lifetime_hours': lifetime,
+        'observed_hosting_estimate_usd': lifetime * inventory['rate_usd_per_hour'],
+        'original_deadline_overdue_estimate_usd': overdue * inventory['rate_usd_per_hour'],
+        'current_delete_by': inventory['retention_amendment']['current_delete_by'][item['name']],
+        'deadline_equals_original_creation_plus_48h': datetime.fromisoformat(inventory['retention_amendment']['current_delete_by'][item['name']]) == created + timedelta(hours=48),
+        'recorded_identity_checks': len(item['identity_checks']),
+        'recorded_identity_checks_all_true': all(item['identity_checks'].values())})
+report['retention_totals'] = {
+    'rate_usd_per_hour': inventory['rate_usd_per_hour'],
+    'rate_receipt': inventory['rate_receipt'],
+    'observed_hosting_estimate_usd': sum(r['observed_hosting_estimate_usd'] for r in report['retention_arithmetic']),
+    'original_deadline_overdue_estimate_usd': sum(r['original_deadline_overdue_estimate_usd'] for r in report['retention_arithmetic']),
+    'full_48h_estimate_usd': 4 * 48 * inventory['rate_usd_per_hour'],
+    'remaining_estimate_usd': 57.6 - sum(r['observed_hosting_estimate_usd'] for r in report['retention_arithmetic']),
+    'invoice_verified': False,
+}
+report['artifact_gate'] = {
+    'retention_receipt': 'evidence/lab01/terminal-retention.json',
+    'retention_receipt_sha256': sha(root / 'evidence/lab01/terminal-retention.json'),
+    'earliest_audit_expiry': '2026-12-13T13:27:07+00:00',
+    'local_evidence_gates_pass': True,
+    'scope': 'Offline audit only. Does not authorize remote artifact deletion or override Q48 preservation instructions. Keep every local receipt, dataset, result and completed job/model history.',
+}
+source = root / 'outputs/t35-cleanup-20261213.py'
+ns = {'__name__': 't35_independent_mock_audit', '__file__': str(source)}
+exec(compile(source.read_text(), str(source), 'exec'), ns)
+settings = types.SimpleNamespace(subscription_id='test-sub', resource_group='test-rg', account_name='test-account')
+old = load(root / 'evidence/lab01/trackA/deployment.json')['deployment']
+current = copy.deepcopy(old)
+current['id'] = ns['account_path'](settings) + '/deployments/' + old['name']
+ns['enabled'] = lambda repo: None
+cases = []
+for change in ['name', 'account', 'creation', 'model', 'sku', 'workshop_tag']:
+    modified = copy.deepcopy(current)
+    if change == 'name': modified['name'] = 'unexpected'
+    elif change == 'account': modified['id'] = '/wrong'
+    elif change == 'creation': modified['systemData']['createdAt'] = '2099-01-01T00:00:00Z'
+    elif change == 'model': modified['properties']['model'] = {'name': 'unexpected'}
+    elif change == 'sku': modified['sku'] = {'name': 'unexpected', 'capacity': 100}
+    else: modified['tags']['workshop'] = 'unexpected'
+    calls = []
+    def request(s, method, path, **kwargs):
+        calls.append(method)
+        return modified
+    ns['arm_request'] = request
+    target = {}
+    try: ns['cleanup_one'](settings, old, target, lambda: None)
+    except ValueError: pass
+    cases.append({'scenario': change + '_mismatch', 'mock_methods': calls,
+        'passed': calls == ['GET'] and not target['identity_checks'][change]})
+calls = []
+def absent(s, method, path, **kwargs):
+    calls.append(method)
+    raise ns['ArmError']('missing', not_found=True, error_code='DeploymentNotFound')
+ns['arm_request'] = absent
+target = {}
+ns['cleanup_one'](settings, old, target, lambda: None)
+cases.append({'scenario': 'already_absent', 'mock_methods': calls,
+    'passed': calls == ['GET'] and target['status'] == 'already_absent' and target['delete_attempts'] == 0})
+calls = []
+def success(s, method, path, **kwargs):
+    calls.append(method)
+    if len(calls) == 1: return current
+    if method == 'DELETE': return {}
+    raise ns['ArmError']('missing', not_found=True, error_code='DeploymentNotFound')
+ns['arm_request'] = success
+target = {}
+ns['cleanup_one'](settings, old, target, lambda: None)
+cases.append({'scenario': 'successful_delete_and_confirmed_absence', 'mock_methods': calls,
+    'passed': calls == ['GET', 'DELETE', 'GET'] and target['status'] == 'deleted' and target['delete_attempts'] == 1})
+calls = []
+def uncertain(s, method, path, **kwargs):
+    calls.append(method)
+    if method == 'GET': return current
+    raise TimeoutError('uncertain')
+ns['arm_request'] = uncertain
+target = {}
+try: ns['cleanup_one'](settings, old, target, lambda: None)
+except TimeoutError: pass
+cases.append({'scenario': 'uncertain_delete_not_retried', 'mock_methods': calls,
+    'passed': calls == ['GET', 'DELETE'] and target['delete_attempts'] == 1 and target['status'] == 'delete_outcome_pending'})
+report['mocked_cleanup_scenarios'] = cases
+assert len(report['original_receipts']) == 20 and all(r['matches'] for r in report['original_receipts'])
+assert len(report['input_files']) == 8 and all(r['matches_manifest_and_upload_contract'] and r['bytes_match_upload_receipt'] and r['file_id_matches_terminal_job'] for r in report['input_files'])
+assert len(report['result_files']) == 4 and all(r['matches_telemetry'] and r['file_id_matches_terminal_job'] for r in report['result_files'])
+assert all(r['byte_identical'] for r in report['sources'])
+assert report['sources'][0]['matches_inventory_source']
+assert all(r['status'] == r['telemetry_status'] == 'succeeded' and r['job_id_matches_submit_and_telemetry'] and r['input_ids_match_submit'] and r['manifest_matches_submit'] and r['result_ids_match_status'] for r in report['training_bindings'])
+assert all(r['deadline_equals_original_creation_plus_48h'] and r['recorded_identity_checks'] == 11 and r['recorded_identity_checks_all_true'] for r in report['retention_arithmetic'])
+assert abs(report['retention_totals']['observed_hosting_estimate_usd'] - inventory['observed_hosting_estimate_usd']) < 1e-10
+assert abs(report['retention_totals']['original_deadline_overdue_estimate_usd'] - inventory['observed_overdue_hosting_estimate_usd']) < 1e-10
+assert len(cases) == 9 and all(c['passed'] for c in cases)
+report['all_checks_passed'] = True
+report['completed_at'] = datetime.now(UTC).isoformat()
+dest.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+print(json.dumps({'path': dest.relative_to(root).as_posix(), 'sha256': sha(dest), 'bytes': dest.stat().st_size,
+                  'receipt_hashes': 20, 'input_hashes': 8, 'result_hashes': 4, 'mocked_scenarios_passed': 9,
+                  'all_checks_passed': True, 'completed_at': report['completed_at']}))
