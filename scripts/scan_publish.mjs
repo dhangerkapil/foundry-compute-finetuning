@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.docusaurus', '.venv']);
 const BINARY = /\.(png|jpe?g|gif|ico|woff2?|ttf|eot|pdf|parquet|pkl|bin)$/i;
@@ -74,6 +75,16 @@ const ID_LABEL = /(?:request ID|validation runs for)\s*$/i;
 const LINE_EXCEPTIONS = [
   { rel: /^LICENSE$/, id: 'internal-name', line: /^Copyright \(c\) 2026 Kapil Dhanger$/ },
 ];
+
+// Archived original sources whose exact bytes are evidence: the reconciliation code and its receipts
+// check their SHA-256, so they cannot be relabelled. Only these exact bytes may keep build-tool names
+// (internal-name only); any other content at these paths is scanned normally.
+export const HASH_BOUND = {
+  'evidence/round2/reconciliation/infer-before-pacing-fix.py': 'e6874fe968b22ad4d42fee77f4ec78d3e0690a66d42f8e124731c36305e5cd1b',
+  'evidence/round2/reconciliation/J664-b-code-r1-medium-4096/infer-after.py': '0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212',
+};
+export const hashBound = (rel, buf) => HASH_BOUND[rel] !== undefined
+  && crypto.createHash('sha256').update(buf).digest('hex') === HASH_BOUND[rel];
 
 function redact(id, value) {
   if (PRINTABLE.has(id)) return value.length > 80 ? `${value.slice(0, 77)}...` : value;
@@ -146,6 +157,12 @@ export function scanFile(rel, buf, rules, findings) {
   }
   if (UNSCANNABLE_ARCHIVE.test(name)) { findings.push({ rel, line: 0, id: 'unscannable-archive', match: name }); return; }
   if (BINARY.test(name)) return;
+  if (hashBound(rel, buf)) {
+    const kept = [];
+    scanText(rel, buf.toString('utf8'), rules, kept);
+    for (const f of kept) if (f.id !== 'internal-name') findings.push(f);
+    return;
+  }
   scanText(rel, buf.toString('utf8'), rules, findings);
 }
 
@@ -215,6 +232,8 @@ function selfTest() {
     { name: 'key body as concatenated rows flagged', rel: 'harness/tests/test_data.py', text: `KEY = ("${pemHeader}\\n"\n${(keyBody + keyBody).match(/.{1,32}/g).map((r) => `  "${r}\\n"`).join('\n')}\n)\n`, want: 'private-key-body' },
     { name: 'header-only literal followed by other cases still flagged', rel: 'harness/tests/test_data.py', text: `    "sk-" + "a" * 24,\n    "${pemHeader}",\n    '{"client_secret":"' + "x" * 24 + '"}',\n])\n`, want: 'private-key' },
     { name: 'bare GUID still flagged', rel: 'a.md', text: `Subscription ${testGuid}`, want: 'guid' },
+    { name: 'other bytes at a hash-bound path flagged', rel: 'evidence/round2/reconciliation/infer-before-pacing-fix.py', text: 'Invoke live work through an AgentBus durable job.', want: 'internal-name' },
+    { name: 'secret at a hash-bound path flagged', rel: 'evidence/round2/reconciliation/infer-before-pacing-fix.py', text: `{"api_key": "${fake}"}`, want: 'connection-secret' },
   ];
   let failed = 0;
   for (const c of cases) {
@@ -229,21 +248,24 @@ function selfTest() {
   console.log(`Scanner self-test passed: ${cases.length} cases, no value printed.`);
 }
 
-const args = process.argv.slice(2);
-if (args[0] === '--self-test') { selfTest(); process.exit(0); }
-const root = path.resolve(args[0] || '.');
-const extraAt = args.indexOf('--extra-terms');
-const extraTerms = extraAt >= 0 && fs.existsSync(args[extraAt + 1])
-  ? fs.readFileSync(args[extraAt + 1], 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'))
-  : [];
-const findings = [];
-walk(root, root, buildRules(extraTerms), findings);
-if (findings.length) {
-  const byRule = {};
-  for (const f of findings) byRule[f.id] = (byRule[f.id] || 0) + 1;
-  if (process.env.SCAN_REPORT) fs.writeFileSync(process.env.SCAN_REPORT, JSON.stringify(findings));
-  for (const f of findings.slice(0, 200)) console.error(`${f.rel}:${f.line}: [${f.id}] ${f.match}`);
-  console.error(`Confidentiality scan FAILED: ${findings.length} findings ${JSON.stringify(byRule)} under ${root}`);
-  process.exit(1);
+// Run only as a command, so other scripts can import the rules without starting a scan.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const args = process.argv.slice(2);
+  if (args[0] === '--self-test') { selfTest(); process.exit(0); }
+  const root = path.resolve(args[0] || '.');
+  const extraAt = args.indexOf('--extra-terms');
+  const extraTerms = extraAt >= 0 && fs.existsSync(args[extraAt + 1])
+    ? fs.readFileSync(args[extraAt + 1], 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'))
+    : [];
+  const findings = [];
+  walk(root, root, buildRules(extraTerms), findings);
+  if (findings.length) {
+    const byRule = {};
+    for (const f of findings) byRule[f.id] = (byRule[f.id] || 0) + 1;
+    if (process.env.SCAN_REPORT) fs.writeFileSync(process.env.SCAN_REPORT, JSON.stringify(findings));
+    for (const f of findings.slice(0, 200)) console.error(`${f.rel}:${f.line}: [${f.id}] ${f.match}`);
+    console.error(`Confidentiality scan FAILED: ${findings.length} findings ${JSON.stringify(byRule)} under ${root}`);
+    process.exit(1);
+  }
+  console.log(`Confidentiality scan passed under ${root}.`);
 }
-console.log(`Confidentiality scan passed under ${root}.`);

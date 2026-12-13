@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { HASH_BOUND, hashBound } from './scan_publish.mjs';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.docusaurus', '.venv', 'build']);
 const TEXT = /\.(md|mdx|txt|json|jsonl|py|ps1|sh|ipynb|html|csv|yml|yaml|toml|cfg|ini|js|mjs|ts|tsx|css)$/i;
@@ -64,6 +65,8 @@ function relabelStage(root) {
     if (rel === RECORD || KEEP.test(rel) || !TEXT.test(rel)) continue;
     const file = path.join(root, rel);
     const raw = fs.readFileSync(file);
+    // Archived originals whose exact bytes are evidence stay byte-identical.
+    if (hashBound(rel, raw)) continue;
     const { text, counts } = relabelText(raw.toString('utf8'));
     if (!Object.keys(counts).length) continue;
     const out = Buffer.from(text, 'utf8');
