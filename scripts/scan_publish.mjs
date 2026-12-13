@@ -132,13 +132,20 @@ export const GUIDE = /^(?:(?:docs|labs)\/.+|README)\.md$/i;
 export const BOUND_INPUTS = {
   'labs/lab03d_claims/appetite-guideline.md': 'model input: labs/lab03d_claims/appetite.py reads it and the Lab 3D manifests bind its SHA-256',
 };
-// Code/test agreement: a test that drives hash-cited (byte-identical) code and asserts its exact launch identity
-// (CLI path, agent name) would fail once relabelled. Only these exact files, pinned to their committed SHA-256,
-// keep their names, each with its reason; any edit changes the hash and the publisher refuses until re-listed.
+// Code/evidence agreement: uncited code that must keep its exact bytes for hash-cited evidence to verify.
+// A test that asserts the exact launch identity (CLI path, agent name) of hash-cited code would fail once
+// relabelled, and a documented rebuild step must reproduce a hash-cited output byte for byte. Only these
+// exact files, pinned to their committed SHA-256, keep their names, each with its reason; any edit changes
+// the hash and the publisher refuses until re-listed.
 export const AGREEMENT_TESTS = {
   'labs/round2/tests/test_worker_launch.py': {
     sha256: '6eae09350bfd334d49e0a655d407143a562bd6d3d12aed36981b5b84b0329b6d',
     reason: 'tests hash-cited labs/round2/worker_launch.py, whose exact job identity (CLI path, --as agent) it asserts',
+  },
+  'labs/round2/scoped_report.py': {
+    sha256: '7227b88d215758db39f3f5e41caa660f766cce64ebc74a87eb64a84c90ecdf45',
+    reason: 'the documented Lab 1 and Lab 2 rebuild step runs it to reproduce hash-cited evidence/round2/scorecard.md byte for byte; '
+      + 'its only names are build-plan link targets that the frozen scorecard carries too',
   },
 };
 export const agreementTest = (rel, buf) => AGREEMENT_TESTS[rel] !== undefined

@@ -44,9 +44,20 @@ export const RULES = [
 
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
+const PATH_RULES = RULES.filter((r) => r.id.endsWith('-path') || r.id === 'agent-instruction-file');
+// A Markdown link whose target is an unpublished build file is reduced to its text, so no link target is
+// rewritten into prose. The optional middle part covers a link split across two adjacent string literals
+// in code ("[text]" newline "(target)"), which keeps the code valid.
+const LINK = /\[([^\]\n]*)\](\s*["']\s*\n\s*["'])?\(\s*<?([^)\s>]+)>?\s*\)/g;
+
 export function relabelText(text) {
   const counts = {};
-  let out = text;
+  let out = text.replace(LINK, (whole, label, split, target) => {
+    const rule = PATH_RULES.find((r) => { r.re.lastIndex = 0; const hit = r.re.test(target); r.re.lastIndex = 0; return hit; });
+    if (!rule) return whole;
+    counts[rule.id] = (counts[rule.id] || 0) + 1;
+    return label + (split || '');
+  });
   for (const rule of RULES) {
     out = out.replace(rule.re, () => { counts[rule.id] = (counts[rule.id] || 0) + 1; return rule.to; });
   }

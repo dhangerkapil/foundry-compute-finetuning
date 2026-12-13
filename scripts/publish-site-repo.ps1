@@ -81,8 +81,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Relabel failed. Nothing was published.' }
 
 # The documented round-2 scorecard rebuild must work on the published tree itself: it checks every
 # report, plan, selection and presentation-manifest hash binding. Its output must equal the published
-# scorecard, byte for byte or after applying the recorded neutral relabel to both (the published report code is
-# relabelled; the frozen scorecard is not). The stage's own harness is imported, not the source repo's.
+# scorecard byte for byte (scoped_report.py is pinned in AGREEMENT_TESTS for this reason, so the relabel
+# never changes it). The stage's own harness is imported, not the source repo's.
 $rebuild = 'evidence/round2/.rebuild-check.md'
 Push-Location $Stage
 $savedPath = $env:PYTHONPATH; $savedNoPyc = $env:PYTHONDONTWRITEBYTECODE; $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -94,7 +94,7 @@ try {
     Write-Host "Rebuild check imports from the stage: $($imported -join '; ')"
     & $python -m labs.round2.scoped_report --bundle 'evidence/round2/o20-report-bundle.json' --output $rebuild
     if ($LASTEXITCODE -ne 0) { throw 'The documented round-2 scorecard rebuild failed on the published tree. Nothing was published.' }
-    & node --input-type=module -e "import fs from 'node:fs'; import { relabelText } from '$((Join-Path $PSScriptRoot 'relabel_publish.mjs').Replace('\','/') -replace '^([A-Za-z]):','file:///$1:')'; const raw = fs.readFileSync('$rebuild', 'utf8').split('$rebuild').join('evidence/round2/scorecard.md'); const b = fs.readFileSync('evidence/round2/scorecard.md', 'utf8'); if (raw === b) { console.log('Round-2 scorecard rebuilt from the published tree: byte-identical.'); process.exit(0); } if (relabelText(raw).text !== relabelText(b).text) { console.error('Rebuilt round-2 scorecard differs from the published one.'); process.exit(1); } console.log('Round-2 scorecard rebuilt from the published tree: identical after the recorded neutral relabel (the published report code is relabelled; the frozen scorecard is not).');"
+    & node --input-type=module -e "import fs from 'node:fs'; const raw = fs.readFileSync('$rebuild', 'utf8').split('$rebuild').join('evidence/round2/scorecard.md'); const b = fs.readFileSync('evidence/round2/scorecard.md', 'utf8'); if (raw !== b) { console.error('Rebuilt round-2 scorecard differs from the published one.'); process.exit(1); } console.log('Round-2 scorecard rebuilt from the published tree: byte-identical.');"
     if ($LASTEXITCODE -ne 0) { throw 'Rebuilt round-2 scorecard differs from the published one. Nothing was published.' }
 } finally {
     Remove-Item -LiteralPath $rebuild -Force -ErrorAction SilentlyContinue

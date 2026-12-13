@@ -259,7 +259,7 @@ def render(report, plan, selection, *, root, report_path, plan_path, selection_p
         "### What this measures", "",
         "Extraction turns financial documents into fields that can be checked. Coding proposes a label from a closed taxonomy. "
         "Both feed a human review workflow; these scores do not authorize a financial decision "
-        "([workshop use cases](../../the build plan (not published)#3-the-six-use-cases-and-their-labs)). "
+        "([workshop use cases](../../docs/PLAN.md#3-the-six-use-cases-and-their-labs)). "
         "The extraction primary metric is field F1, the balance of correct fields and missing or wrong fields. "
         "The coding primary metric is top-1 accuracy, the share of correct first labels "
         "([scoring implementation](../../labs/round2/evaluate.py)).", "",
@@ -278,7 +278,7 @@ def render(report, plan, selection, *, root, report_path, plan_path, selection_p
         "An interval including zero means **no significant difference**. A missing measurement is **unmeasured**, "
         "which says nothing about statistical significance. These are document bootstrap intervals with 2,000 draws; "
         "template correlation and small realistic samples limit their interpretation "
-        "([paired statistics](../../harness/fsi_ft/stats.py), [evidence standard](../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).", "",
+        "([paired statistics](../../harness/fsi_ft/stats.py), [evidence standard](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).", "",
         "The untuned model runs on Managed Compute and the tuned model runs serverless. "
         "Weight identity, runtime and quantization equivalence are **UNVERIFIED**. The observed difference does not isolate "
         "the effect of fine-tuning ([serving provenance](../CHECKS.md)).", "",
@@ -325,7 +325,7 @@ def render(report, plan, selection, *, root, report_path, plan_path, selection_p
     lines += ["The 20-item realistic sets are agent-written, not human gold. The sealed-v2 set is a separate "
         "100-item assessment. Missing results are not zero scores. The original four-pack, five-model comparison "
         "and two-sample confidence experiment remain outside this scoped scorecard "
-        "([original plan](../../an internal build note (not published))).", ""]
+        "([original plan](../../docs/T78-EVALUATION-PLAN.md)).", ""]
     if sensitivity is not None:
         lines += ["### Secondary sensitivity: strict extraction field F1", "",
             "This is computed after the capture freeze and is **never used for selection**. A schema-invalid record earns "
@@ -461,7 +461,7 @@ def render(report, plan, selection, *, root, report_path, plan_path, selection_p
         "- [Scoring definitions](../../labs/round2/evaluate.py)",
         "- [Secondary strict field-F1 implementation](../../labs/round2/scoped_sensitivity.py)",
         "- [Paired bootstrap implementation](../../harness/fsi_ft/stats.py)",
-        "- [Workshop evidence standard](../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
+        "- [Workshop evidence standard](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
         "- [Microsoft Foundry cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)", ""]
     return "\n".join(lines)
 
