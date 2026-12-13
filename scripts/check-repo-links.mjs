@@ -5,6 +5,7 @@
 // Exit 1 on any broken link.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const REPO = 'dhangerkapil/foundry-compute-finetuning';
 const SKIP = new Set(['.git', 'node_modules', '.docusaurus', '.venv', 'site']);
@@ -40,8 +41,22 @@ function existsExact(target) {
   return true;
 }
 
+// Files whose exact bytes a published receipt cites stay byte-identical (PUBLISHED-COPY.json: kept with
+// reason 'cited by evidence', or restored). Their links to unpublished build notes are reported, not failed,
+// and only while the file still has the recorded bytes.
+const frozen = new Map();
+try {
+  const rec = JSON.parse(fs.readFileSync(path.join(root, 'PUBLISHED-COPY.json'), 'utf8'));
+  for (const k of rec.kept || []) if (k.reason === 'cited by evidence') frozen.set(k.path, k.sha256);
+  for (const r of rec.restored || []) frozen.set(r.path, r.sha256);
+} catch { /* no record: nothing is frozen */ }
+const frozenLinks = [];
+const isFrozen = (rel, text) => frozen.has(rel)
+  && crypto.createHash('sha256').update(fs.readFileSync(path.join(root, rel))).digest('hex') === frozen.get(rel);
+
 for (const file of files(root, SKIP)) {
   if (!file.endsWith('.md')) continue;
+  const rel = path.relative(root, file).split(path.sep).join('/');
   const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
   for (const m of text.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
     const target = m[1];
@@ -50,9 +65,12 @@ for (const file of files(root, SKIP)) {
     if (!clean) continue;
     checked++;
     const resolved = path.resolve(path.dirname(file), clean);
-    if (!existsExact(resolved)) broken.push(`${path.relative(root, file).split(path.sep).join('/')}: ${target}`);
+    if (existsExact(resolved)) continue;
+    if (isFrozen(rel)) frozenLinks.push(`${rel}: ${target}`);
+    else broken.push(`${rel}: ${target}`);
   }
 }
+if (frozenLinks.length) console.log(`${frozenLinks.length} links in hash-cited frozen files point outside the published copy (kept byte-identical): ${frozenLinks.slice(0, 5).join('; ')}`);
 
 if (built) {
   const re = new RegExp(`https://github\\.com/${REPO.replace('/', '\\/')}/(?:blob|tree)/main/([^"'#?<>\\s)]+)`, 'g');

@@ -376,7 +376,7 @@ def build_pack(evidence_dir: str | Path, data_path: str | Path, output_dir: str 
         failures = {role: dict(Counter(str(row.get("error")) for row in receipt["rows"] if row.get("error"))) for role, receipt in receipts.items()}
         lines.append("Candidate execution errors remain in the denominator. Unsupported syntax and limit rejections are evaluator limitations, not proof that a finance algorithm is wrong. Error counts: `" + json.dumps(failures, sort_keys=True) + "`.")
     lines.append(f"Frozen test SHA-256: `{digest}`. The current expected evaluation contract, including prompt and grader hashes and exact options, and the input receipt hashes are in [manifest.json](manifest.json). Expected configuration is not execution evidence; completed evaluations are recorded separately when available.")
-    lines.append("## Sources\n\n- [Workshop evidence contract](../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)\n- [Microsoft Foundry cost management](" + SOURCE + ")\n- Local evaluation receipts and frozen test data named in the manifest.")
+    lines.append("## Sources\n\n- [Workshop evidence contract](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)\n- [Microsoft Foundry cost management](" + SOURCE + ")\n- Local evaluation receipts and frozen test data named in the manifest.")
     markdown = "\n\n".join(lines)
     _write(output / "scorecard.md", markdown)
     import mistune

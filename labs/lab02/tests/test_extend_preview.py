@@ -1,4 +1,4 @@
-"""No-cloud takeover tests use real journals and strict service/BuildCoordinator fakes."""
+"""No-cloud takeover tests use real journals and strict service/AgentBus fakes."""
 from copy import deepcopy
 import hashlib
 from types import SimpleNamespace
@@ -255,7 +255,7 @@ def test_unreported_compute_multiplier_preserves_exact_remaining_identity(setup)
 def test_pre_handoff_lookup_failure_leaves_original_owners_in_charge(setup):
     client = Client(setup)
     def unavailable(identifier):
-        raise RuntimeError("BuildCoordinator read unavailable")
+        raise RuntimeError("AgentBus read unavailable")
     with pytest.raises(RuntimeError, match="unavailable"):
         extension.watch(setup.settings, client, setup.folder, setup.path, clock=setup.clock,
                         sleep=setup.clock.sleep, lookup=unavailable, disabled=lambda: False)

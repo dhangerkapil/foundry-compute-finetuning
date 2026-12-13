@@ -29,4 +29,4 @@ until their recorded owners release them. See the
 - [Participant guide](../../docs/labs/lab02.md)
 - [Track A provenance](../../data/packs/a-code/README.md)
 - [Track B provenance](../../data/packs/b-code/README.md)
-- Workshop evidence standard (internal build note omitted)
+- [Workshop evidence standard](../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)

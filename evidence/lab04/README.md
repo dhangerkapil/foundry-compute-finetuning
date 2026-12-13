@@ -50,7 +50,7 @@ The lead accepted the conservative bound in Q33: cancellation is requested at
 service creation plus **170 minutes**, within an absolute **three-hour** limit.
 The remaining ten minutes are a confirmation margin. Queue or preemption time
 can consume this wall-clock allowance, leaving less actual training time; this
-is not a measurement of billed job-hours (accepted execution plan (internal build note omitted),
+is not a measurement of billed job-hours ([accepted execution plan](../../docs/T75-IMPLEMENTATION.md),
 [guard deadlines](t75-retry1/guard-watch.json)). If the cap ends the job without a usable
 model, tuned serving and its comparison remain unavailable. That outcome is not
 a completed comparison or completed training result. Q34 authorizes one corrected
@@ -73,7 +73,7 @@ observations, not a proven reason for the older feature rejection
 
 ## MAI-Code-2 switch
 
-The six-hour, GET-only BuildCoordinator monitor is registered and running with `always`
+The six-hour, GET-only AgentBus monitor is registered and running with `always`
 enabled ([registration](t75/access-monitor-registration.json)). The current
 [E7 probe](t75/mai-code-2-probe.json) and [secondary check](t75/secondary-access.json)
 find no MAI-Code-2-Flash catalog entry. MAI feature-registration changes also
@@ -92,5 +92,5 @@ successor base is deployable. Follow the concrete
 - [RFT guide](https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning)
 - [Cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
 - [Customer cost method](../../docs/labs/lab04-cost-model.md)
-- T75 plan and acceptance trace (internal build note omitted)
+- [T75 plan and acceptance trace](../../docs/T75-IMPLEMENTATION.md)
 - [Current scorecard](scorecard.md)

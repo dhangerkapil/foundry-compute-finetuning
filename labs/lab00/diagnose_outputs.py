@@ -1,6 +1,6 @@
 """Re-query only run 1's invalid outputs; preserve complete service responses.
 
-Run with an BuildCoordinator durable job. No training data or labels are sent beyond
+Run with an AgentBus durable job. No training data or labels are sent beyond
 the existing frozen classification prompt. Never use reasoning as a prediction.
 """
 import argparse

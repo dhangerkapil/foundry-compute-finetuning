@@ -1,7 +1,7 @@
 """Publish saved Track B ticket scores with a deterministic Foundry String Checker.
 
 Default: prepare and validate local datasets, without authentication or network.
-Root runs --execute through an BuildCoordinator durable job after recording its allowance.
+Root runs --execute through an AgentBus durable job after recording its allowance.
 No inference, model grader, deployment, upload or training is requested.
 
 Sources:

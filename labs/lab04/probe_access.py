@@ -4,7 +4,7 @@ Visibility, advertised SKUs and quota do not prove deployment admission. An
 existing Succeeded deployment is reported separately; no inference is invoked.
 MAI feature registrations are also read so an access-related registration
 change is visible even if the catalog and quota are unchanged. A generic
-feature name never proves model access. The optional BuildCoordinator notice is a
+feature name never proves model access. The optional AgentBus notice is a
 local coordination message, not a cloud write.
 """
 from __future__ import annotations
@@ -33,10 +33,10 @@ LOCAL = ROOT / "outputs/lab04/mai-code-2-access"
 
 
 def agentbus_command() -> str:
-    candidate = Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
-    command = str(candidate) if candidate.exists() else shutil.which("coordinator")
+    candidate = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(candidate) if candidate.exists() else shutil.which("agentbus")
     if not command:
-        raise RuntimeError("BuildCoordinator CLI is required for the scheduled probe")
+        raise RuntimeError("AgentBus CLI is required for the scheduled probe")
     return command
 
 
@@ -46,9 +46,9 @@ def ensure_enabled() -> str | None:
     result = subprocess.run([agentbus_command(), "is-enabled", str(ROOT)],
                             capture_output=True, text=True, timeout=15)
     if result.returncode == 1:
-        raise SystemExit("BuildCoordinator is disabled; probe skipped")
+        raise SystemExit("AgentBus is disabled; probe skipped")
     if result.returncode != 0:
-        raise RuntimeError("BuildCoordinator enabled state is unknown; probe skipped")
+        raise RuntimeError("AgentBus enabled state is unknown; probe skipped")
 
 
 def verify_primary_environment(settings) -> None:
@@ -258,15 +258,15 @@ def post_notice(result: dict) -> str | None:
                "Deployment admission is still UNVERIFIED; catalog and quota are not proof. ")
             + "Generic feature registrations do not prove model access. No cloud changes or inference calls were made. "
             + "Receipt: outputs/lab04/mai-code-2-access/latest.json")
-    response = subprocess.run([agentbus_command(), "tool", "post_notice", "--as", "agent_b",
+    response = subprocess.run([agentbus_command(), "tool", "post_notice", "--as", "codex",
                                "--arg", "task_id=T75", "--arg", "text=" + text],
                               capture_output=True, text=True, timeout=30)
     if response.returncode:
-        raise RuntimeError("BuildCoordinator notice failed; next probe will retry")
+        raise RuntimeError("AgentBus notice failed; next probe will retry")
     # A tool error can be returned as JSON with a successful process exit.
     body = json.loads(response.stdout)
     if isinstance(body, dict) and (body.get("error") or body.get("isError") or body.get("ok") is False):
-        raise RuntimeError("BuildCoordinator rejected notice; next probe will retry")
+        raise RuntimeError("AgentBus rejected notice; next probe will retry")
 
 
 def main(argv=None) -> int:

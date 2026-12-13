@@ -149,7 +149,7 @@ def test_disabled_during_polling_stops_stages_and_runs_cleanup(lab, monkeypatch)
     def enabled():
         checks[0] += 1
         if checks[0] > 2:
-            raise SystemExit("BuildCoordinator disabled")
+            raise SystemExit("AgentBus disabled")
     monkeypatch.setattr(complete, "enabled", enabled)
     assert invoke(lab)["status"] == "needs_reconciliation"
     assert lab.calls == ["get", "guard"]

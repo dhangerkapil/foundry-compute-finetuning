@@ -1,7 +1,7 @@
 param([ValidateSet('offline', 'fixture', 'readiness', 'smoke', 'notebook')][string]$Mode = 'offline')
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$agentbusPath = Join-Path $env:LOCALAPPDATA 'BuildCoordinator\bin\coordinator.cmd'
+$agentbusPath = Join-Path $env:LOCALAPPDATA 'AgentBus\bin\agentbus.cmd'
 & $agentbusPath is-enabled $repoRoot
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Set-Location -LiteralPath $repoRoot

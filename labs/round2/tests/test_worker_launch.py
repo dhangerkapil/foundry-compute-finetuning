@@ -29,7 +29,7 @@ class Bus:
             receipt = w._read(self.world.root / "outputs/round2/worker-launch/op-one.json")
             assert receipt["status"] == "dispatch_pending"
             jid = "J" + str(len(self.jobs) + 1)
-            self.jobs[jid] = {"job_id": jid, **args, "task": args["task_id"], "agent": "agent_b",
+            self.jobs[jid] = {"job_id": jid, **args, "task": args["task_id"], "agent": "codex",
                               "run": None, "status": "running", "process_alive": True}
             if self.fail_after_start:
                 raise TimeoutError("synthetic uncertain CLI response")
@@ -120,7 +120,7 @@ def test_duplicate_operation_names_are_never_adopted(world):
 
 
 @pytest.mark.parametrize("key,value", [
-    ("command", "unexpected command"), ("task", "T-other"), ("agent", "owner"),
+    ("command", "unexpected command"), ("task", "T-other"), ("agent", "kapil"),
     ("run", "run:owner"), ("timeout_minutes", 1), ("cwd", "unexpected-directory"),
 ])
 def test_adoption_requires_exact_task_agent_command_origin_and_cwd(world, key, value):
@@ -212,7 +212,7 @@ def test_queue_rejects_changed_a2_result_before_dispatch(world):
 
 
 def test_bus_cli_uses_supported_codex_tool_route_and_no_raw_output_in_error(world, tmp_path):
-    cli = tmp_path / "coordinator.cmd"
+    cli = tmp_path / "agentbus.cmd"
     cli.touch()
     calls = []
     def runner(command, **kwargs):
@@ -222,13 +222,13 @@ def test_bus_cli_uses_supported_codex_tool_route_and_no_raw_output_in_error(worl
     result = client("start_job", task_id="T78", name="fixture", command="fixed worker")
     assert result == {"job_id": "J1"}
     command, options = calls[0]
-    assert command[1:5] == ["tool", "start_job", "--as", "agent_b"]
+    assert command[1:5] == ["tool", "start_job", "--as", "codex"]
     assert "command=fixed worker" in command and options["timeout"] == 60
     assert options["stdin"] == subprocess.DEVNULL
 
 
 def test_bus_cli_does_not_expose_failed_command_output(world, tmp_path):
-    cli = tmp_path / "coordinator.cmd"
+    cli = tmp_path / "agentbus.cmd"
     cli.touch()
     def runner(command, **kwargs):
         return subprocess.CompletedProcess(command, 1, "sensitive stdout", "sensitive stderr")

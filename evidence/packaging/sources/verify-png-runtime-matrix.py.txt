@@ -33,10 +33,10 @@ RUNTIMES = ('windows-arm64-py312','windows-x64-py312','windows-arm64-py314','win
 ENCODING = 'png-pillow-pixels-v1'
 
 def enabled():
-    cli = Path(os.environ['LOCALAPPDATA']) / 'BuildCoordinator/bin/coordinator.cmd'
+    cli = Path(os.environ['LOCALAPPDATA']) / 'AgentBus/bin/agentbus.cmd'
     result = subprocess.run([str(cli), 'is-enabled', str(ROOT)], capture_output=True, timeout=30)
     if result.returncode:
-        raise RuntimeError('BuildCoordinator disabled; no next step started')
+        raise RuntimeError('AgentBus disabled; no next step started')
 
 def stamp():
     return datetime.now(UTC).isoformat()

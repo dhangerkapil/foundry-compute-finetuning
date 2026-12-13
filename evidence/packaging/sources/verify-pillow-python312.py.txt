@@ -1,6 +1,6 @@
 """Prepare fresh ARM64/x64 Python3.12 Pillow probes without changing inputs.
 
-Run once through an BuildCoordinator durable job. No cloud operations or original writes.
+Run once through an AgentBus durable job. No cloud operations or original writes.
 """
 from __future__ import annotations
 
@@ -65,10 +65,10 @@ def save(path,value):
 
 
 def enabled():
-    cli=Path(os.environ['LOCALAPPDATA'])/'BuildCoordinator/bin/coordinator.cmd'
+    cli=Path(os.environ['LOCALAPPDATA'])/'AgentBus/bin/agentbus.cmd'
     result=subprocess.run([str(cli),'is-enabled',str(ROOT)],capture_output=True,timeout=30)
     if result.returncode:
-        raise RuntimeError('BuildCoordinator disabled; no next step started')
+        raise RuntimeError('AgentBus disabled; no next step started')
     if sha(HELPER)!=HELPER_SHA:
         raise RuntimeError('Measurement helper changed from the frozen SHA256')
 

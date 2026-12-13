@@ -43,7 +43,7 @@ def main():
     forbidden = [settings.tenant_id, settings.subscription_id, settings.resource_group, settings.account_name,
                  settings.project_name, settings.project_endpoint, settings.openai_endpoint]
     paths = [*evidence.rglob("*"), *data.rglob("*"), * (ROOT / "labs/lab04").rglob("*"),
-             ROOT / "an internal build note (not published)", ROOT / "docs/labs/lab04.md",
+             ROOT / "docs/T5_IMPLEMENTATION.md", ROOT / "docs/labs/lab04.md",
              ROOT / "docs/facilitator/lab04-notes.md"]
     scanned = 0
     for path in paths:

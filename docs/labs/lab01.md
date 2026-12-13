@@ -55,7 +55,7 @@ record exact match, invalid output and invented fields; a training-loss
 curve alone is insufficient. A gain needs a paired 95% interval above
 zero, with realistic results beside synthetic scores.
 [Scoring implementation](../../labs/lab01/evaluate.py),
-evidence standard (internal build note omitted).
+[evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab).
 
 ### Round 2 results
 
@@ -123,9 +123,9 @@ Keep `EVAL_CONCURRENCY = 1` initially. This controls simultaneous requests,
 not model settings. The notebook accepts integers from 1 to 32; raise it only
 after checking the deployment's available request capacity
 ([quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota),
-observed E7 recovery (internal build note omitted)).
+[observed E7 recovery](../T6-IMPLEMENTATION.md#independent-pack-collection-11-december-2026-at-1345-utc)).
 Record planned paid operations in [SPEND.md](../../evidence/SPEND.md) and follow
-the workshop spend limits (internal build note omitted).
+the [workshop spend limits](../PLAN.md#9-environment-access-and-cost).
 
 Plan these amounts **per team, per pack** before enabling a paid step. They are
 conservative allowances for this exercise, not price quotes or invoice totals
@@ -153,11 +153,11 @@ twice. Recheck the allocation if the deployed GPU count differs.
 Before each submission, reconcile the current ledger's paid estimates and
 remaining allowances, then add the proposed team operation. This repository's
 soft cap is USD 1,500; obtain the required approval before exceeding it or before
-any single operation above USD 300 (raised on 11 December 2026, plan, section 9 (internal build note omitted)). Historical planning snapshots are not current
+any single operation above USD 300 (raised on 11 December 2026, [plan, section 9](../PLAN.md#9-environment-access-and-cost)). Historical planning snapshots are not current
 headroom. Each delivery must reserve team operations within its own budget;
 the notebook's per-run guard does not account for other teams
 ([current ledger](../../evidence/SPEND.md),
-budget rule (internal build note omitted)).
+[budget rule](../PLAN.md#9-environment-access-and-cost)).
 
 **You should see.** Your selected pack, its split sizes and whether each saved
 run is available. No endpoint, tenant, subscription or account value is printed.
@@ -203,7 +203,7 @@ gold answer; the evaluation runner sends only the system and user messages.
 **What just happened.** Training examples teach the mapping. Validation examples
 are held aside while training and selecting the acceptance rule. The **frozen
 test set** is reserved for the final comparison. Labels here come from code,
-not from a proprietary model (data plan (internal build note omitted)).
+not from a proprietary model ([data plan](../PLAN.md#8-data-plan)).
 
 **If it goes wrong.** Resolve the validation error before upload. Do not edit
 frozen test labels after looking at model answers. A schema-valid record can
@@ -249,7 +249,7 @@ baseline. Raw invalid or empty answers remain in the denominator.
 **What just happened.** You established the untuned result before training.
 `gpt-oss-120b` and the configured frontier model help judge whether a larger
 prompted model already solves the task. Their outputs are evaluation evidence
-only (workshop model rule (internal build note omitted)).
+only ([workshop model rule](../PLAN.md#0-decisions-already-made)).
 For standard forms, Microsoft Document Intelligence is an optional extra rung.
 It was **not run** for these evidence packs, so no Document Intelligence score
 or cost comparison is implied
@@ -266,7 +266,7 @@ Unresolved attempt reservations remain in the budget; do not erase the ledger
 to make room for retries. Follow any retry interval reported by the error; the
 E7 build exhausted retries with eight workers even after a capacity increase
 ([retry implementation](../../labs/lab01/evaluate.py),
-recorded recovery (internal build note omitted),
+[recorded recovery](../T6-IMPLEMENTATION.md#independent-pack-collection-11-december-2026-at-1345-utc),
 [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)).
 
 ### 4. Submit your own SFT job
@@ -376,7 +376,7 @@ under resampling of those pairs. An accuracy or F1 interval wholly above zero
 supports an observed improvement; one wholly below zero is a regression. If it
 includes zero, report **no significant difference**. Keep the serving and weight
 qualification beside the interval
-(evidence standard (internal build note omitted)).
+([evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
 
 **If it goes wrong.** Stop on incompatible data, prompts or inference options.
 Keep missing telemetry and prices visibly unavailable. If fewer than five wins
@@ -391,7 +391,7 @@ does not guarantee the same precision on new documents. If no rule meets the
 target, zero auto-acceptance is a valid result. Record assumed review minutes per
 document separately from measured model latency. Multiply accepted correct
 volume by that assumption, then account for correction and review work
-(operations requirement (internal build note omitted)).
+([operations requirement](../PLAN.md#6-lab-specifications)).
 
 Write one sentence choosing to keep prompting, investigate tuning, or investigate
 a regression. Cite both test sets, the interval and the cost. Keep the shared
@@ -413,7 +413,7 @@ a named owner for every retained model.
 
 **What just happened.** You separated extraction quality from the business
 decision. These lab models propose records; deterministic checks and people
-handle the workflow outcomes (workshop scope (internal build note omitted)).
+handle the workflow outcomes ([workshop scope](../PLAN.md#1-what-the-workshop-achieves)).
 
 **If it goes wrong.** Do not report an MVP saving from synthetic accuracy alone.
 Keep resources in the ledger until deletion is confirmed. Never remove a model
@@ -453,7 +453,7 @@ documents the original capture and cleanup entry points.
 
 - [Final round-2 scorecard](../../evidence/round2/scorecard.md), [scoped measurement guide](../../labs/round2/README.md) and [report renderer](../../labs/round2/scoped_report.py).
 
-- Round-2 experiment and measured validation evidence (internal build note omitted).
+- [Round-2 experiment and measured validation evidence](../T78-IMPLEMENTATION.md).
 - [Frozen round-2 recipe](../../evidence/round2/recipe.json).
 - [Quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)
 - [Document Intelligence model overview](https://learn.microsoft.com/azure/ai-services/document-intelligence/model-overview)
@@ -465,5 +465,5 @@ documents the original capture and cleanup entry points.
 - [Pinned evaluation contract](https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/00-foundations/01-evaluation-contract)
 - [Track A data](../../data/packs/a-extract/README.md) and [Track B data](../../data/packs/b-extract/README.md)
 - [Route evidence](../../evidence/CHECKS.md)
-- Workshop evidence standard (internal build note omitted)
+- [Workshop evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)
 - [Runtime accounting notes](../../evidence/lab01/runtime-accounting-notes.md)

@@ -188,10 +188,10 @@ def publish_notice(state, journal, notices, task, message):
         return
     if notices.get(task) in {"pending", "unknown"}:
         raise RuntimeError("Gate notice has an unknown send outcome; reconcile bus history before resuming")
-    cli = Path(os.environ["LOCALAPPDATA"]) / "BuildCoordinator/bin/coordinator.cmd"
+    cli = Path(os.environ["LOCALAPPDATA"]) / "AgentBus/bin/agentbus.cmd"
     notices[task] = "pending"
     save(journal, state)
-    command = [str(cli), "tool", "post_notice", "--as", "agent_b", "--arg", "task_id=" + task,
+    command = [str(cli), "tool", "post_notice", "--as", "codex", "--arg", "task_id=" + task,
                "--arg", "text=" + message]
     try:
         subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True, timeout=60)
@@ -199,7 +199,7 @@ def publish_notice(state, journal, notices, task, message):
         stderr = getattr(error, "stderr", None) or ""
         if isinstance(stderr, bytes):
             stderr = stderr.decode("utf-8", errors="replace")
-        # BuildCoordinator validates these before appending. Other failures may follow
+        # AgentBus validates these before appending. Other failures may follow
         # a successful append, so a nonzero exit alone does not prove absence.
         rejected = (isinstance(error, subprocess.CalledProcessError) and error.returncode == 2 and
                     re.search(r"^Not done: (?:unknown task\b|text (?:is too long|must not exceed)\b)",
@@ -227,7 +227,7 @@ def reconcile_notices(state, journal, decisions):
         if previous not in {"pending", "unknown", "failed"}:
             raise ValueError("Only a failed or uncertain gate notice can be reconciled")
         state.setdefault("notice_reconciliations", []).append({"at": stamp(), "task": task,
-            "previous": previous, "outcome": outcome, "basis": "operator checked BuildCoordinator history"})
+            "previous": previous, "outcome": outcome, "basis": "operator checked AgentBus history"})
         notices[task] = "recorded" if outcome == "recorded" else "failed"
         save(journal, state)
 
@@ -376,9 +376,9 @@ def release_compute_lease(state, journal, identity):
     receipt = {"resource": resource, "at": stamp(), "status": "pending"}
     state["lease_release"] = receipt
     save(journal, state)
-    cli = Path(os.environ["LOCALAPPDATA"]) / "BuildCoordinator/bin/coordinator.cmd"
+    cli = Path(os.environ["LOCALAPPDATA"]) / "AgentBus/bin/agentbus.cmd"
     try:
-        result = subprocess.run([str(cli), "tool", "release", "--as", "agent_b", "--arg", "resource=" + resource],
+        result = subprocess.run([str(cli), "tool", "release", "--as", "codex", "--arg", "resource=" + resource],
                                 cwd=ROOT, check=True, capture_output=True, text=True, timeout=60)
         receipt.update(status="release_command_succeeded", output=result.stdout)
     except (OSError, subprocess.SubprocessError) as error:
@@ -392,7 +392,7 @@ def guard_until_expiry(args, state, settings, identity, error, *, sleep=time.sle
     save(args.journal, state)
     lifecycle_notice(args, state, "pipeline_interrupted", "Pipeline paused after " + type(error).__name__ +
         " for " + identity["name"] + ". No SFT admitted. This job will enforce the original deadline " +
-        state["binding"]["delete_by"] + ". For earlier recovery, stop this job through BuildCoordinator, "
+        state["binding"]["delete_by"] + ". For earlier recovery, stop this job through AgentBus, "
         "reconcile uncertain notices against bus history, and resume the same journal; do not start a second pipeline.")
     while True:
         enabled()

@@ -1,4 +1,4 @@
-"""Idempotent T78 worker launch, invoked only by an BuildCoordinator command monitor.
+"""Idempotent T78 worker launch, invoked only by an AgentBus command monitor.
 
 The persistent watcher starts this short launcher. It starts a registered job
 through the supported CLI tool route, never directly through subprocess.Popen.
@@ -63,25 +63,25 @@ class BusCLI:
     def __init__(self, root=ROOT, *, runner=None, cli=None):
         self.root = Path(root)
         self.runner = runner or subprocess.run
-        self.cli = Path(cli) if cli else Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
+        self.cli = Path(cli) if cli else Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
         if not self.cli.is_file():
-            raise ValueError("Installed BuildCoordinator CLI is required for registered worker launch")
+            raise ValueError("Installed AgentBus CLI is required for registered worker launch")
 
     def __call__(self, tool, **arguments):
         if tool not in {"list_jobs", "job_status", "start_job"}:
             raise ValueError("Launcher permits only job inspection and registered job start")
-        command = [str(self.cli), "tool", tool, "--as", "agent_b", "--path", str(self.root)]
+        command = [str(self.cli), "tool", tool, "--as", "codex", "--path", str(self.root)]
         for key, value in arguments.items():
             command.extend(["--arg", f"{key}={value}"])
         result = self.runner(command, cwd=self.root, capture_output=True, text=True,
                              encoding="utf-8", timeout=60, stdin=subprocess.DEVNULL)
         if result.returncode:
             # CLI output can contain local settings. Retain only the error type.
-            raise LaunchNeedsReconciliation("BuildCoordinator CLI call did not return successfully")
+            raise LaunchNeedsReconciliation("AgentBus CLI call did not return successfully")
         try:
             return json.loads(result.stdout)
         except (TypeError, ValueError):
-            raise LaunchNeedsReconciliation("BuildCoordinator CLI returned no valid JSON receipt") from None
+            raise LaunchNeedsReconciliation("AgentBus CLI returned no valid JSON receipt") from None
 
 
 def binding(operation, worker, root):
@@ -137,7 +137,7 @@ def _job(bus, job_id, spec, root):
     observed = bus("job_status", job_id=job_id, tail_lines=1)
     if (not isinstance(observed, dict) or observed.get("job_id") != job_id
             or observed.get("task") != spec["task"] or observed.get("name") != spec["name"]
-            or observed.get("agent") != "agent_b" or observed.get("run") is not None
+            or observed.get("agent") != "codex" or observed.get("run") is not None
             or observed.get("command") != spec["command"]
             or Path(observed.get("cwd") or "").resolve() != root.resolve()
             or observed.get("timeout_minutes") != spec["timeout_minutes"]
@@ -181,7 +181,7 @@ def launch(operation, worker, *, root=ROOT, bus=None, environ=None, lock=None):
                 raise LaunchNeedsReconciliation("More than one job has this unique operation name")
             if matching:
                 candidate = matching[0]
-                if candidate.get("task") != "T78" or candidate.get("agent") != "agent_b":
+                if candidate.get("task") != "T78" or candidate.get("agent") != "codex":
                     raise LaunchNeedsReconciliation("Operation name belongs to a different task or agent")
                 observed = _job(bus, candidate.get("id"), spec, root)
                 if receipt.get("job") and receipt["job"]["job_id"] != observed["job_id"]:

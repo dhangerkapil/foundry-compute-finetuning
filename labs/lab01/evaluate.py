@@ -1,6 +1,6 @@
 """Frozen evaluation and paired evidence for both tracks of Labs 1 and 2.
 
-Live calls must run in an BuildCoordinator durable job. This module never trains,
+Live calls must run in an AgentBus durable job. This module never trains,
 creates deployments, or writes spend/resource ledgers. Its owner records the
 estimate before invoking ``run``. ``inspect`` and ``render`` are offline.
 """
@@ -896,7 +896,7 @@ def render_pack(args) -> dict:
     output = args.output_dir or evidence
     caveat = pairing_caveat(base, tuned)
     checks_link = repository_link("evidence/CHECKS.md", output)
-    plan_link = repository_link("the build plan (not published)", output, "#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab")
+    plan_link = repository_link("docs/PLAN.md", output, "#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab")
     cross_contract = (base["contract"]["serving"] != tuned["contract"]["serving"] or
                       base["contract"]["model_version"] != tuned["contract"]["base_model_version"])
     output.mkdir(parents=True, exist_ok=True)

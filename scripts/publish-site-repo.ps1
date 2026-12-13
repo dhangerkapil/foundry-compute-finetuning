@@ -73,9 +73,29 @@ foreach ($leftover in Get-ChildItem -LiteralPath $Stage -Recurse -Force -Directo
     Remove-Item -LiteralPath $leftover.FullName -Recurse -Force
 }
 # Build-history names (the coordination tool, the review agents, the owner, unpublished note paths) get
-# neutral labels, recorded per file with source and published SHA-256 in PUBLISHED-COPY.json.
-& node (Join-Path $PSScriptRoot 'relabel_publish.mjs') $Stage
+# neutral labels, recorded per file with source and published SHA-256 in PUBLISHED-COPY.json. Source code
+# and every file another published file cites by hash stay byte-identical, so frozen bindings still verify.
+& node (Join-Path $PSScriptRoot 'relabel_publish.mjs') $Stage --source $sourceRoot
 if ($LASTEXITCODE -ne 0) { throw 'Relabel failed. Nothing was published.' }
+
+# The documented round-2 scorecard rebuild must work on the published tree itself: it checks every
+# report, plan, selection and presentation-manifest hash binding. Its output must equal the published
+# scorecard (relabelled or not). The stage's own harness is imported, not the source repo's.
+$rebuild = 'evidence/round2/.rebuild-check.md'
+Push-Location $Stage
+$savedPath = $env:PYTHONPATH; $savedNoPyc = $env:PYTHONDONTWRITEBYTECODE; $env:PYTHONDONTWRITEBYTECODE = '1'
+$env:PYTHONPATH = "$(Join-Path $Stage 'harness');$Stage"
+try {
+    & $python -m labs.round2.scoped_report --bundle 'evidence/round2/o20-report-bundle.json' --output $rebuild
+    if ($LASTEXITCODE -ne 0) { throw 'The documented round-2 scorecard rebuild failed on the published tree. Nothing was published.' }
+    & node --input-type=module -e "import fs from 'node:fs'; import { relabelText } from '$((Join-Path $PSScriptRoot 'relabel_publish.mjs').Replace('\','/') -replace '^([A-Za-z]):','file:///$1:')'; const raw = fs.readFileSync('$rebuild', 'utf8').split('$rebuild').join('evidence/round2/scorecard.md'); const b = fs.readFileSync('evidence/round2/scorecard.md', 'utf8'); if (raw !== b && relabelText(raw).text !== b) { console.error('Rebuilt round-2 scorecard differs from the published one.'); process.exit(1); } console.log('Round-2 scorecard rebuilt from the published tree: identical.');"
+    if ($LASTEXITCODE -ne 0) { throw 'Rebuilt round-2 scorecard differs from the published one. Nothing was published.' }
+} finally {
+    Remove-Item -LiteralPath $rebuild -Force -ErrorAction SilentlyContinue
+    $env:PYTHONPATH = $savedPath; $env:PYTHONDONTWRITEBYTECODE = $savedNoPyc
+    Get-ChildItem -LiteralPath $Stage -Recurse -Directory -Force -Filter '__pycache__' | Remove-Item -Recurse -Force
+    Pop-Location
+}
 
 # Working-repo screenshots never ship (the exporter excludes them; this is the second gate).
 if (Test-Path (Join-Path $Stage 'evidence/site')) { throw 'evidence/site is in the stage. Nothing was published.' }

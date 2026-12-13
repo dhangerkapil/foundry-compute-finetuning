@@ -1,6 +1,6 @@
 """Allocate the closed T9 baseline lifetime and rescore its complete caches.
 
-Run as an BuildCoordinator durable job after confirmed deletion. No cloud operation is
+Run as an AgentBus durable job after confirmed deletion. No cloud operation is
 allowed: the scoring commands use --cache-only and retain every call byte.
 """
 from contextlib import redirect_stdout

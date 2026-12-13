@@ -2,7 +2,7 @@
 
 These notes cover Track A and Track B. Follow the participant guides for
 [Lab 1](../labs/lab01.md) and [Lab 2](../labs/lab02.md). The implementation plan
-and acceptance contract are PLAN sections 6 and 7 (internal build note omitted).
+and acceptance contract are [PLAN sections 6 and 7](../PLAN.md#6-lab-specifications).
 The workshop technical owner maintains the successful model and evaluation
 receipts before delivery.
 
@@ -26,7 +26,7 @@ Missing evidence means **INCOMPLETE**. A completed training job alone does not
 complete the lab. Do not announce an improvement before the frozen comparison
 and realistic-set result exist. The workshop accepts **no significant difference**
 and regressions as measured outcomes
-(evidence rule (internal build note omitted)).
+([evidence rule](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
 
 ## Prepare before the workshop
 
@@ -95,7 +95,7 @@ complete baseline used `mc6c`, recorded in `outputs/lab01/managed-base-v3.json`.
 That deployment and the earlier `mc6a` and `mc6b` attempts are deleted. Use the
 saved evidence for review mode; a new live exercise needs its own ready lifecycle
 and receipt ([final lifecycle](../../evidence/lab01/managed-base-v3-deployment.json),
-build trace (internal build note omitted)). For serverless
+[build trace](../T6-IMPLEMENTATION.md#training-admission-11-december-2026-at-1110-utc)). For serverless
 roles, use the actual model metadata, `--serving serverless` and
 `--incarnation <deployment-generation>`. A deployment name can be reused after
 deletion; its generation must therefore be part of the cache identity. Add
@@ -141,13 +141,13 @@ The fixed valid/non-UNKNOWN gate may accept nothing. Report that without lowerin
 the target after looking at test answers. Even 100 correct out of 100 is not a
 statistical guarantee of future 99% precision
 ([gate implementation](../../labs/lab01/evaluate.py),
-workshop evidence limits (internal build note omitted)).
+[workshop evidence limits](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
 
 
 The optional Lab 2 RFT demonstration is **INCOMPLETE** in this build. Its planned
 contract uses `gpt-oss-120b`, a deterministic exact-code grader and a Managed
 Compute adapter, compared with the base and SFT model
-(Lab 2 plan (internal build note omitted)). It is a
+([Lab 2 plan](../PLAN.md#lab-2-uc2-large-taxonomy-coding-90-minutes)). It is a
 separate preview workstream, not a result from these SFT notebooks. If it is not
 ready, say: "The RFT demonstration is not available in this delivery. We can
 explain its grader and serving contract, but we do not have a verified RFT
@@ -208,7 +208,7 @@ actual supported subsets, as listed in [Lab 2](../labs/lab02.md#4-score-the-tune
 | Training remains queued | Continue with the successful pre-trained artifact; preserve the participant receipt. |
 | No successful tuned artifact exists | Mark the before/after comparison incomplete. Teach the data and baseline steps without inventing a tuned score. |
 | Tuned output is empty or invalid | Keep it in the denominator. Read the saved diagnostics before designing a new experiment. |
-| HTTP 429 retries exhausted | Start with notebook `EVAL_CONCURRENCY = 1` or CLI `--concurrency 1`; lower a higher setting and resume the original run key/cache after any reported retry interval. The supported integer range is 1 to 32. Keep all unresolved attempt reservations and the frozen request unchanged; never erase the ledger to bypass its cap (E7 retry exhaustion (internal build note omitted), [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)). |
+| HTTP 429 retries exhausted | Start with notebook `EVAL_CONCURRENCY = 1` or CLI `--concurrency 1`; lower a higher setting and resume the original run key/cache after any reported retry interval. The supported integer range is 1 to 32. Keep all unresolved attempt reservations and the frozen request unchanged; never erase the ledger to bypass its cap ([E7 retry exhaustion](../T6-IMPLEMENTATION.md#independent-pack-collection-11-december-2026-at-1345-utc), [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)). |
 | Gate accepts zero cases | Report zero coverage and undefined accepted precision. Keep the predeclared 99% target. |
 | Missing telemetry or price | Label it unavailable. A schematic curve or fixture rate is not live evidence. |
 | Confidence interval spans zero | Report no significant difference, with cost and realistic-set results beside it. |
@@ -237,7 +237,7 @@ uploaded training inputs when their lifecycle allows it
 - [Managed Compute](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
 - [Deploy tuned models](https://learn.microsoft.com/azure/foundry/fine-tuning/deploy-fine-tuned-models)
 - [Cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
-- Workshop plan (internal build note omitted)
+- [Workshop plan](../PLAN.md)
 - [Route checks](../../evidence/CHECKS.md)
 - [Pack provenance](../../data/README.md)
 - [Lab 1 participant guide](../labs/lab01.md) and [Lab 2 participant guide](../labs/lab02.md)

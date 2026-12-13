@@ -139,7 +139,7 @@ def test_initial_unregistered_feature_observation_is_quiet():
 def test_disabled_agentbus_prevents_settings_or_cloud_access(monkeypatch, tmp_path):
     (tmp_path / ".agents/coord").mkdir(parents=True)
     monkeypatch.setattr(probe, "ROOT", tmp_path)
-    monkeypatch.setattr(probe, "agentbus_command", lambda: "coordinator")
+    monkeypatch.setattr(probe, "agentbus_command", lambda: "agentbus")
     monkeypatch.setattr(probe.subprocess, "run", lambda *a, **kw: SimpleNamespace(returncode=1))
     monkeypatch.setattr(probe, "run", lambda *a, **kw: pytest.fail("Azure access after disabled"))
     with pytest.raises(SystemExit, match="disabled"):

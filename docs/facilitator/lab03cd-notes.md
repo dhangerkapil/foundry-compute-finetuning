@@ -2,7 +2,7 @@
 
 Participant guides: [3C complaints and notices](../labs/lab03c.md) and
 [3D claims and submissions](../labs/lab03d.md). Run each for 60 minutes in
-the 120-minute workflow slot (agenda (internal build note omitted)).
+the 120-minute workflow slot ([agenda](../PLAN.md#5-agenda)).
 
 ## Evidence status and delivery gate
 
@@ -116,7 +116,7 @@ Report its result beside the synthetic result and show each sample size
    1 and 2 and give the new run a new name. Do not
    overwrite the measured `tuned` run or recreate the deleted baseline.
    Training stays outside the workshop slot
-   (delivery plan (internal build note omitted)).
+   ([delivery plan](../PLAN.md#9-environment-access-and-cost)).
 5. Restore the validated packaged base receipts before a build rerun, using
    the `--restore-run base` command below. For every later 3D tuned comparison,
    set `--appetite-source-run base`
@@ -188,7 +188,7 @@ committed T73 results.
 
 Repeat with the other lab for the second hour, or let each room go deeper
 while preserving equal Track A and Track B time
-(workshop plan (internal build note omitted)).
+([workshop plan](../PLAN.md#3-the-six-use-cases-and-their-labs)).
 
 ## Talk track: complaints and clocks
 
@@ -239,7 +239,7 @@ It must not promise refunds, outcomes or deadlines that were not verified.
 the claim is covered, anyone is liable or a payment is approved."
 Completeness is fixed code. A model can propose a peril or line of business;
 the downstream human decisions remain outside the exercise
-(scope (internal build note omitted)).
+([scope](../PLAN.md#lab-3-workflow-labs-120-minutes-two-per-track)).
 The frozen mapping is FNOL to peril and submission to line of business.
 FNOL has no line-of-business target in this pack; do not invent that result.
 
@@ -286,14 +286,14 @@ sampling noise out of the extractor/coder comparison. The
 reused 80 calls with no new inference. Reused token/latency figures describe
 a complete-workflow serving scenario, not another paid appetite run.
 Appetite never becomes a fine-tuning target
-(plan (internal build note omitted)).
+([plan](../PLAN.md#3-the-six-use-cases-and-their-labs)).
 
 ## Explain the scorecard without overselling it
 
 - A paired 95% interval entirely above zero supports an improvement on that
   measured metric. Entirely below zero is a regression. An interval that
   includes zero means "no significant difference"
-  (evidence standard (internal build note omitted)).
+  ([evidence standard](../PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
 - Serving-stack and model-version differences remain a caveat even with
   identical prompts and data ([baseline qualification](../../evidence/lab00/research.md)).
   This baseline uses catalog version 10 on Managed Compute; W5 training uses
@@ -357,7 +357,7 @@ For the separate paid build rerun only, the named resource owner deletes
 unneeded deployments after the final consumer finishes, records the receipt
 and reconciles spend. Retained resources need an owner, an explicit remaining
 consumer and an expiry
-(lifecycle rules (internal build note omitted)).
+([lifecycle rules](../PLAN.md#9-environment-access-and-cost)).
 
 The T9 baseline `fsi-lab03-base-mc9a` is already deleted. Confirmed lifetime
 hosting plus appetite tokens totals an estimated **USD 2.8107304914**; it is
@@ -367,11 +367,11 @@ The four historical evaluation definitions and eight evaluation runs are
 retained until **2026-12-17T06:12:00Z**. Their owner must
 delete only the receipt-recorded IDs, confirm absence and update the
 [resource register](../../evidence/RESOURCES.md). Follow the
-scoped evaluation cleanup instructions (internal build note omitted).
+[scoped evaluation cleanup instructions](../T9-IMPLEMENTATION.md#saved-response-evaluation-lifecycle).
 
 ## Sources
 
-- Workshop plan (internal build note omitted)
+- [Workshop plan](../PLAN.md)
 - [Lab 3C participant guide](../labs/lab03c.md)
 - [Lab 3D participant guide](../labs/lab03d.md)
 - [Track B extraction data](../../data/packs/b-extract/README.md)

@@ -44,7 +44,7 @@ function buildRules(extraTerms) {
 }
 
 // Rules whose matched text is safe to print (names of internal files and tools, never values).
-const PRINTABLE = new Set(['internal-name', 'internal-file', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
+const PRINTABLE = new Set(['internal-name', 'internal-file', 'internal-path', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
 
 // Placeholders and public addresses that are safe in docs.
 const ALLOWED = [
@@ -83,8 +83,55 @@ export const HASH_BOUND = {
   'evidence/round2/reconciliation/infer-before-pacing-fix.py': 'e6874fe968b22ad4d42fee77f4ec78d3e0690a66d42f8e124731c36305e5cd1b',
   'evidence/round2/reconciliation/J664-b-code-r1-medium-4096/infer-after.py': '0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212',
 };
-export const hashBound = (rel, buf) => HASH_BOUND[rel] !== undefined
+const staticBound = (rel, buf) => HASH_BOUND[rel] !== undefined
   && crypto.createHash('sha256').update(buf).digest('hex') === HASH_BOUND[rel];
+
+// Frozen evidence binds files by SHA-256 or by git blob SHA-1. A file whose exact digest is cited by
+// another file in the same tree is evidence and stays byte-identical. The scanner rebuilds this index
+// from the tree it scans, so the exception never depends on the relabel record.
+export const CITATION_RECORD = 'PUBLISHED-COPY.json';
+const HEX_TOKEN = /\b(?:[0-9a-f]{64}|[0-9a-f]{40})\b/g;
+const CITABLE = /\.(md|mdx|txt|json|jsonl|py|ps1|sh|ipynb|html|csv|yml|yaml|toml|cfg|ini|js|mjs|ts|tsx|css)(\.gz)?$/i;
+export const digests = (buf) => ({
+  sha256: crypto.createHash('sha256').update(buf).digest('hex'),
+  blob: crypto.createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])).digest('hex'),
+});
+export function citationIndex(root) {
+  const index = new Map();
+  const visit = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (SKIP_DIRS.has(entry.name) || entry.name === 'build') continue;
+      const full = path.join(dir, entry.name);
+      const rel = path.relative(root, full).split(path.sep).join('/');
+      if (entry.isDirectory()) { visit(full); continue; }
+      if (rel === CITATION_RECORD || !CITABLE.test(rel)) continue;
+      let buf = fs.readFileSync(full);
+      if (/\.gz$/i.test(rel)) { try { buf = zlib.gunzipSync(buf, { maxOutputLength: MAX_GUNZIP_BYTES }); } catch { continue; } }
+      for (const m of buf.toString('latin1').matchAll(HEX_TOKEN)) {
+        if (!index.has(m[0])) index.set(m[0], new Set());
+        index.get(m[0]).add(rel);
+      }
+    }
+  };
+  visit(root);
+  return index;
+}
+export function citedBy(rel, buf, index) {
+  if (!index) return [];
+  const d = digests(buf);
+  const by = new Set([...(index.get(d.sha256) || []), ...(index.get(d.blob) || [])]);
+  by.delete(rel);
+  return [...by].sort();
+}
+export const hashBound = (rel, buf, index) => staticBound(rel, buf) || citedBy(rel, buf, index).length > 0;
+
+// Source code is published byte-identical: relabelling strings or comments in code could change
+// behaviour, break code-to-test agreement or break a code hash a receipt binds. Build-tool names
+// that remain in code are allowed (internal-name only); every other rule still applies to code.
+export const CODE = /\.(py|ps1|sh|js|mjs|ts|tsx)$/i;
+
+// File and folder names are part of the published copy too. Underscores, dots and hyphens separate words.
+const INTERNAL_PATH = /(^|[/._-])(agentbus|codex|claude|kapil)([/._-]|$)/i;
 
 function redact(id, value) {
   if (PRINTABLE.has(id)) return value.length > 80 ? `${value.slice(0, 77)}...` : value;
@@ -140,27 +187,30 @@ export function scanText(rel, text, rules, findings) {
   });
 }
 
-export function scanFile(rel, buf, rules, findings) {
+export function scanFile(rel, buf, rules, findings, ctx = {}) {
   const name = rel.split('/').pop();
   if (/^(\.agents|\.claude|\.codex|\.vscode)(\/|$)/.test(rel) || ['AGENTS.md', 'CLAUDE.md', '.mcp.json', '.env'].includes(rel)) {
     findings.push({ rel, line: 0, id: 'forbidden-file', match: rel });
     return;
   }
+  if (!findings.__wrap && INTERNAL_PATH.test(rel)) findings.push({ rel, line: 0, id: 'internal-path', match: rel });
   if (/\.gz$/i.test(name)) {
     let inner;
     try { inner = zlib.gunzipSync(buf, { maxOutputLength: MAX_GUNZIP_BYTES }); } catch (e) {
       findings.push({ rel, line: 0, id: 'unreadable-archive', match: String(e.code || e.message).slice(0, 60) });
       return;
     }
-    scanFile(rel.replace(/\.gz$/i, ''), inner, rules, findings.__wrap ? findings : wrapFor(rel, findings));
+    const exempt = ctx.exempt || (ctx.published && (citedBy(rel, buf, ctx.index).length > 0 || citedBy(rel, inner, ctx.index).length > 0));
+    scanFile(rel.replace(/\.gz$/i, ''), inner, rules, findings.__wrap ? findings : wrapFor(rel, findings), { ...ctx, exempt });
     return;
   }
   if (UNSCANNABLE_ARCHIVE.test(name)) { findings.push({ rel, line: 0, id: 'unscannable-archive', match: name }); return; }
   if (BINARY.test(name)) return;
-  if (hashBound(rel, buf)) {
+  // Exceptions apply only to a published copy (a tree with the relabel record), never to the site build.
+  if (ctx.exempt || staticBound(rel, buf) || (ctx.published && (CODE.test(rel) || citedBy(rel, buf, ctx.index).length > 0))) {
     const kept = [];
     scanText(rel, buf.toString('utf8'), rules, kept);
-    for (const f of kept) if (f.id !== 'internal-name') findings.push(f);
+    for (const f of kept) if (f.id !== 'internal-name' && f.id !== 'internal-file') findings.push(f);
     return;
   }
   scanText(rel, buf.toString('utf8'), rules, findings);
@@ -174,13 +224,13 @@ function wrapFor(archiveRel, findings) {
   return proxy;
 }
 
-function walk(root, dir, rules, findings) {
+function walk(root, dir, rules, findings, ctx) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     const rel = path.relative(root, full).split(path.sep).join('/');
-    if (entry.isDirectory()) { walk(root, full, rules, findings); continue; }
-    scanFile(rel, fs.readFileSync(full), rules, findings);
+    if (entry.isDirectory()) { walk(root, full, rules, findings, ctx); continue; }
+    scanFile(rel, fs.readFileSync(full), rules, findings, ctx);
   }
 }
 
@@ -234,11 +284,25 @@ function selfTest() {
     { name: 'bare GUID still flagged', rel: 'a.md', text: `Subscription ${testGuid}`, want: 'guid' },
     { name: 'other bytes at a hash-bound path flagged', rel: 'evidence/round2/reconciliation/infer-before-pacing-fix.py', text: 'Invoke live work through an AgentBus durable job.', want: 'internal-name' },
     { name: 'secret at a hash-bound path flagged', rel: 'evidence/round2/reconciliation/infer-before-pacing-fix.py', text: `{"api_key": "${fake}"}`, want: 'connection-secret' },
+    { name: 'internal name in a file path flagged', rel: 'labs/lab00/tests/test_agentbus_gate.py', text: 'x = 1', want: 'internal-path' },
+    { name: 'internal name as a folder flagged', rel: 'notes/Codex/readme.md', text: 'x', want: 'internal-path' },
+    { name: 'name inside a longer word is not a path hit', rel: 'docs/claudette-notes.md', text: 'x', want: null },
+    { name: 'code keeps build-tool names in a published copy', rel: 'labs/x.py', text: 'raise RuntimeError("AgentBus is required")', ctx: { published: true, index: new Map() }, want: null },
+    { name: 'code names flagged outside a published copy (site build)', rel: 'assets/js/main.js', text: 'const s = "AgentBus";', want: 'internal-name' },
+    { name: 'secret in published code still flagged', rel: 'labs/x.py', text: `cfg = {'password': '${fake}'}`, ctx: { published: true, index: new Map() }, want: 'connection-secret' },
+    { name: 'cited evidence file keeps names', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/report.json', want: null },
+    { name: 'cited by git blob SHA-1 keeps names', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/report.json', blob: true, want: null },
+    { name: 'uncited evidence file flagged', rel: 'evidence/plan.json', text: '{"by": "codex"}', ctx: { published: true, index: new Map() }, want: 'internal-name' },
+    { name: 'self-citation does not count', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/plan.json', want: 'internal-name' },
+    { name: 'cited file still scanned for secrets', rel: 'evidence/plan.json', text: `{"api_key": "${fake}"}`, cite: 'evidence/report.json', want: 'connection-secret' },
   ];
   let failed = 0;
   for (const c of cases) {
     const found = [];
-    scanFile(c.rel, c.buf || Buffer.from(c.text), rules, found);
+    const buf = c.buf || Buffer.from(c.text);
+    let ctx = c.ctx || {};
+    if (c.cite) { const d = digests(buf); ctx = { published: true, index: new Map([[c.blob ? d.blob : d.sha256, new Set([c.cite])]]) }; }
+    scanFile(c.rel, buf, rules, found, ctx);
     const ids = found.map((f) => f.id);
     const ok = c.want ? ids.includes(c.want) : ids.length === 0;
     const leaked = found.some((f) => f.match.includes(fake) || f.match.includes(keyBody) || f.match.includes(ghTok) || /contosoprivate/i.test(f.match));
@@ -258,7 +322,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     ? fs.readFileSync(args[extraAt + 1], 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#'))
     : [];
   const findings = [];
-  walk(root, root, buildRules(extraTerms), findings);
+  const published = fs.existsSync(path.join(root, CITATION_RECORD));
+  walk(root, root, buildRules(extraTerms), findings, { published, index: published ? citationIndex(root) : null });
   if (findings.length) {
     const byRule = {};
     for (const f of findings) byRule[f.id] = (byRule[f.id] || 0) + 1;

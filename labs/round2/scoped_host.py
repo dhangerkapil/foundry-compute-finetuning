@@ -1,4 +1,4 @@
-"""Bounded O20 measurement hosting. Invoke run through an BuildCoordinator durable job."""
+"""Bounded O20 measurement hosting. Invoke run through an AgentBus durable job."""
 from __future__ import annotations
 
 import argparse

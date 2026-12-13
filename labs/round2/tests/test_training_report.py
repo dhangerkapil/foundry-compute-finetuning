@@ -147,13 +147,13 @@ def test_render_has_source_manifest_and_replays_exact_bytes_without_overwrite(wo
 
 @pytest.mark.parametrize("action", ["build", "render"])
 def test_cli_refuses_disabled_repository_before_reading_or_rendering(monkeypatch, action):
-    enabled = Mock(side_effect=RuntimeError("BuildCoordinator disabled"))
+    enabled = Mock(side_effect=RuntimeError("AgentBus disabled"))
     build = Mock(side_effect=AssertionError("Disabled CLI cannot read training evidence"))
     render = Mock(side_effect=AssertionError("Disabled CLI cannot render training evidence"))
     monkeypatch.setattr(report, "enabled", enabled)
     monkeypatch.setattr(report, "build", build)
     monkeypatch.setattr(report, "render", render)
-    with pytest.raises(RuntimeError, match="BuildCoordinator disabled"):
+    with pytest.raises(RuntimeError, match="AgentBus disabled"):
         report.main([action])
     enabled.assert_called_once_with()
     build.assert_not_called()

@@ -1,6 +1,6 @@
 """Measure one lossless boundary expansion without changing the completed export.
 
-Run through an BuildCoordinator durable job. This creates a diagnostic archive and
+Run through an AgentBus durable job. This creates a diagnostic archive and
 receipts only. Its projected size is not a new customer delivery or acceptance.
 """
 from __future__ import annotations
@@ -31,14 +31,14 @@ KEEP_PLAIN = {
 
 def enabled() -> None:
     """The project's stop switch is the first operation of every invocation."""
-    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
-    command = str(cli) if cli.is_file() else shutil.which("coordinator")
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.is_file() else shutil.which("agentbus")
     if not command:
-        raise RuntimeError("BuildCoordinator is-enabled check is unavailable")
+        raise RuntimeError("AgentBus is-enabled check is unavailable")
     result = subprocess.run([command, "is-enabled", str(ROOT)], cwd=ROOT,
                             capture_output=True, timeout=60)
     if result.returncode:
-        raise SystemExit("BuildCoordinator is disabled; measurement did not start")
+        raise SystemExit("AgentBus is disabled; measurement did not start")
 
 
 def sha(raw: bytes) -> str:

@@ -1,6 +1,6 @@
 """Resume the saved Lab 0 baseline, submit SFT once, then release its GPU.
 
-Run only as an BuildCoordinator durable job after any separate baseline evaluation ends.
+Run only as an AgentBus durable job after any separate baseline evaluation ends.
 This runner never creates a deployment or extends the original deletion deadline.
 It does not monitor training or deploy a tuned model. Existing submission journals
 remain authoritative, including unknown outcomes that require reconciliation.

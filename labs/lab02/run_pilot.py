@@ -3,7 +3,7 @@
 Only launch creates a job. A recorded or uncertain journal is never replayed.
 The guard owns status, telemetry and a single cancellation attempt. Budget and
 source verification happen before upload; fresh readiness precedes create.
-BuildCoordinator registration proves current liveness only. Before any future paid
+AgentBus registration proves current liveness only. Before any future paid
 launch, separately verify the guard survives its owner session ending.
 """
 from __future__ import annotations
@@ -181,7 +181,7 @@ def guard_status_matches(status, folder, job_id):
             or not any(tokens[i:i+3] == module for i in range(max(0, len(tokens)-2)))
             or tokens.count('--key') != 1 or tokens.index('--key')+1 >= len(tokens)
             or tokens[tokens.index('--key')+1] != folder.name):
-        raise ValueError('Recorded BuildCoordinator job is not this pilot guard')
+        raise ValueError('Recorded AgentBus job is not this pilot guard')
 
 
 def start_recovered_guard(folder, intent):
@@ -200,7 +200,7 @@ def recover(settings, client, folder, *, lookup=None, pid_alive=psutil.pid_exist
             starter=None, clock=time.time, sleep=time.sleep, monotonic=time.monotonic):
     """Adopt one recorded job after proving its old owner is dead; never create.
 
-    Both the BuildCoordinator wrapper and the recorded worker PID must be gone. PID
+    Both the AgentBus wrapper and the recorded worker PID must be gone. PID
     reuse conservatively refuses adoption. Deadlines remain creation-based.
     Failure after adopting the job invokes the same durable cancellation path.
     """
@@ -223,7 +223,7 @@ def recover(settings, client, folder, *, lookup=None, pid_alive=psutil.pid_exist
         guard_status_matches(status, folder, previous['job_id'])
         stopped = {'lost', 'stopped', 'done', 'failed', 'cancelled', 'canceled', 'timed_out'}
         if status.get('status') not in stopped or status.get('process_alive') is not False:
-            raise RuntimeError('Old BuildCoordinator guard is live or its death is unproven')
+            raise RuntimeError('Old AgentBus guard is live or its death is unproven')
         pids = [marker.get('pid')]
         ready_path = folder/'watchdog-ready.json'
         if ready_path.exists():
@@ -293,7 +293,7 @@ def recover(settings, client, folder, *, lookup=None, pid_alive=psutil.pid_exist
 
 
 def check_guard(folder, *, settings=None, now=None, lookup=None, pid_alive=psutil.pid_exists):
-    """Independent read-only health check for an BuildCoordinator recurring monitor."""
+    """Independent read-only health check for an AgentBus recurring monitor."""
     now = time.time() if now is None else now
     lookup = lookup or base.watchdog_status
     if settings is None:
@@ -326,7 +326,7 @@ def check_guard(folder, *, settings=None, now=None, lookup=None, pid_alive=psuti
     status = lookup(start['job_id'])
     guard_status_matches(status, folder, start['job_id'])
     if status.get('status') != 'running' or status.get('process_alive') is not True:
-        raise RuntimeError('BuildCoordinator guard is not running')
+        raise RuntimeError('AgentBus guard is not running')
     if identifier:
         receipt = base.load(evidence/'active-bound.json')
         expected = bound(journal['response'], intent, now=now)
@@ -446,7 +446,7 @@ def watch(settings, client, folder, *, clock=time.time, sleep=time.sleep, disabl
                 if clock() >= deadline or is_disabled:
                     stopping=True
                     result=guard.cancel_bounded(settings,client,state,receipt,evidence,
-                        'pilot cap or BuildCoordinator disabled',clock=clock,sleep=sleep)
+                        'pilot cap or AgentBus disabled',clock=clock,sleep=sleep)
                     break
                 try:
                     job=jobs.get_job(settings,receipt['job_id'],

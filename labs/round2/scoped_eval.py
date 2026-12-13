@@ -2,7 +2,7 @@
 
 This does not select models or create resources. A lead-approved scope receipt,
 validation selection, dataset manifests, code and live incarnation identities
-are frozen before the first held-out loader. Run capture through BuildCoordinator.
+are frozen before the first held-out loader. Run capture through AgentBus.
 """
 from __future__ import annotations
 

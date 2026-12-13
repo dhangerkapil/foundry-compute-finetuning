@@ -1,10 +1,10 @@
 """Untuned gpt-oss-20b on the round-3 VALIDATION split only (T82 realism check).
 
-This measures whether generator 1.0 tasks are realistically hard (the round-3 build specification (not published),
+This measures whether generator 1.0 tasks are realistically hard (docs/ROUND3-SPEC.md,
 acceptance check 5). It is not a target to tune against, and it never opens
 sealed-v2 or sealed-v3 items.
 
-Run only as an BuildCoordinator durable job, after labs.lab00.managed_base has the
+Run only as an AgentBus durable job, after labs.lab00.managed_base has the
 bounded Managed Compute deployment ready (the untuned base cannot be deployed
 serverless in this subscription; lead instruction O3):
 

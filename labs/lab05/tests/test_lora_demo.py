@@ -100,7 +100,7 @@ def clock(monkeypatch, tmp_path):
 
 
 def test_guard_keeps_polling_through_a_read_error_and_deletes_at_delete_by(clock):
-    # Agent-B's repro: target on the first GET, GET 503 on the second, target still present after.
+    # Codex's repro: target on the first GET, GET 503 on the second, target still present after.
     arm = FakeArm(lambda url, n: RuntimeError("GET 503 temporary service failure") if n == 2 else TARGET)
     receipt = demo.guard(arm, None)
     assert receipt["state"] == "deleted_by_guard"
@@ -159,7 +159,7 @@ def test_restarted_guard_never_moves_delete_by_later(clock):
 
 
 def test_restarted_guard_keeps_its_deadline_through_startup_read_errors(clock):
-    # Agent-B's repro: saved delete-by 19:17, every GET fails after the restart at 19:07.
+    # Codex's repro: saved delete-by 19:17, every GET fails after the restart at 19:07.
     earlier = SEEN + timedelta(minutes=10)
     (demo.EVIDENCE / "guard.json").write_text(json.dumps(
         {"state": "armed", "target": {"name": demo.TARGET}, "created_at": "2026-12-11T18:17:00+00:00",

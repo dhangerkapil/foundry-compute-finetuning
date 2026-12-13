@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recorded_at": "2026-12-12T04:30:00Z",
   "task": "T10",
-  "purpose": "Two Lab 0 files changed after receipts that bind their SHA-256. Both changes remove one build-team sentence that linked to the build agent instructions (not published), a file that is not in the repository, so the link failed in every fresh clone. The earlier receipts are left unchanged: they record what was validated at the time. This file records the old and new bytes and how the new bytes were checked.",
+  "purpose": "Two Lab 0 files changed after receipts that bind their SHA-256. Both changes remove one build-team sentence that linked to AGENTS.md, a file that is not in the repository, so the link failed in every fresh clone. The earlier receipts are left unchanged: they record what was validated at the time. This file records the old and new bytes and how the new bytes were checked.",
   "edits": [
     {
       "file": "docs/labs/lab00.md",
@@ -12,7 +12,7 @@
       ],
       "old_sha256": "4a95419d3b2b72abcec1778b0c42b1dfb61a0569a0ac0732bf4f7d13fee0703d",
       "new_sha256": "b230c72795fe9fc4c63d221949acb92336608aab3b1ae559829fa7e92de229d0",
-      "removed_text": "Agents running a long monitor must use an BuildCoordinator durable job, as required in [the build agent instructions (not published)](../../the build agent instructions (not published)).",
+      "removed_text": "Agents running a long monitor must use an AgentBus durable job, as required in [AGENTS.md](../../AGENTS.md).",
       "change": "Wording only: one sentence removed from the step 8 monitoring paragraph. No command, number, result or link to evidence changed.",
       "verification": "git diff 6c0df06~1 6c0df06 -- docs/labs/lab00.md replaces 2 lines with 1 (1 insertion, 2 deletions), all in that paragraph."
     },
@@ -23,11 +23,11 @@
         "evidence/lab00/notebook-validation.json (all three checks)",
         "evidence/lab00/review-fixes-validation.json",
         "evidence/lab00/visual-validation.json",
-        "an internal build note (not published)"
+        "docs/T3_IMPLEMENTATION.md"
       ],
       "old_sha256": "179bd09e350c92ec896b7dab82349c595483ea31bb6368958f697308e1765e90",
       "new_sha256": "586bc7c15ceedb01ae8166889fe62bcd056be6a9e93cc6329eb22f608c6e46e1",
-      "removed_text": " Agents use BuildCoordinator durable jobs for long monitoring, as required in [the build agent instructions (not published)](../../the build agent instructions (not published)).",
+      "removed_text": " Agents use AgentBus durable jobs for long monitoring, as required in [AGENTS.md](../../AGENTS.md).",
       "change": "Wording only: one sentence removed from markdown cell 16 (0-based; section 8). A byte replacement of that sentence; every other byte is unchanged.",
       "structure_check": {
         "cells_before": 27,
@@ -43,7 +43,7 @@
       },
       "execution_check": {
         "job_id": "J741",
-        "clone": "new clone of commit d2106f2 with Git for Windows defaults; the build agent instructions (not published) absent",
+        "clone": "new clone of commit d2106f2 with Git for Windows defaults; AGENTS.md absent",
         "notebook_sha256_in_clone": "586bc7c15ceedb01ae8166889fe62bcd056be6a9e93cc6329eb22f608c6e46e1",
         "mode": "default safe (review) mode, nbconvert --execute, no cloud calls",
         "python": "3.14.8",

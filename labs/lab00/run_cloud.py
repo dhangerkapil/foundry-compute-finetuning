@@ -1,4 +1,4 @@
-"""Resumable Lab 0 live operations. Invoke through BuildCoordinator durable jobs.
+"""Resumable Lab 0 live operations. Invoke through AgentBus durable jobs.
 
 Connection values come only from .env. Receipts omit connection identifiers.
 Cost estimates must be recorded in evidence/SPEND.md before a paid operation.
@@ -41,13 +41,13 @@ def enabled(root=None):
     root = Path(root) if root is not None else ROOT
     if not coordination_present(root):
         return "not_applicable"
-    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
-    command = str(cli) if cli.is_file() else shutil.which("coordinator")
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.is_file() else shutil.which("agentbus")
     if not command:
-        raise RuntimeError("BuildCoordinator project detected, but its stop-switch check is unavailable")
+        raise RuntimeError("AgentBus project detected, but its stop-switch check is unavailable")
     result = subprocess.run([command, "is-enabled", str(root)], capture_output=True, timeout=30)
     if result.returncode:
-        raise SystemExit("BuildCoordinator is disabled; no live operation started")
+        raise SystemExit("AgentBus is disabled; no live operation started")
     return "enabled"
 
 

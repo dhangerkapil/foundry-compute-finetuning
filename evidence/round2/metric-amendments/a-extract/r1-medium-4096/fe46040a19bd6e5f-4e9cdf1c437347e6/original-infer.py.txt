@@ -1,6 +1,6 @@
 """Resumable, first-attempt validation inference for T78.
 
-Invoke live work through an BuildCoordinator durable job. Every independent sample has
+Invoke live work through an AgentBus durable job. Every independent sample has
 one paid dispatch at most. An interrupted dispatch requires reconciliation;
 empty, invalid and failed responses are recorded, never sampled again.
 """

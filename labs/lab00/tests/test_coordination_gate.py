@@ -30,7 +30,7 @@ def repository(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("installed", [False, True])
 def test_customer_copy_ignores_machine_agentbus_without_project_state(repository, monkeypatch, installed):
-    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "coordinator" if installed else None)
+    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "agentbus" if installed else None)
     assert run_cloud.enabled() == "not_applicable"
     assert managed_base.enabled() is True
     assert mai.read_agentbus_status() == {"state": "not_applicable"}
@@ -45,9 +45,9 @@ def test_coordinated_source_refuses_missing_cli(repository):
     (repository / ".agents/coord").mkdir(parents=True)
     with pytest.raises(RuntimeError, match="stop-switch check is unavailable"):
         run_cloud.enabled()
-    with pytest.raises(RuntimeError, match="BuildCoordinator is required"):
+    with pytest.raises(RuntimeError, match="AgentBus is required"):
         managed_base.enabled()
-    with pytest.raises(RuntimeError, match="BuildCoordinator CLI is required"):
+    with pytest.raises(RuntimeError, match="AgentBus CLI is required"):
         probe_access.ensure_enabled()
     assert mai.read_agentbus_status()["state"] == "unknown"
     with pytest.raises(RuntimeError, match="disabled or unavailable"):
@@ -58,7 +58,7 @@ def test_coordinated_source_refuses_missing_cli(repository):
     (0, "enabled", "enabled"), (1, "not enabled", "disabled"), (2, "error", "unknown")])
 def test_coordinated_source_checks_its_own_stop_switch(repository, monkeypatch, code, output, expected):
     (repository / ".agents/coord").mkdir(parents=True)
-    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "coordinator")
+    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "agentbus")
     calls = []
 
     def run(argv, **kwargs):
@@ -77,13 +77,13 @@ def test_coordinated_source_checks_its_own_stop_switch(repository, monkeypatch, 
         probe_access.ensure_enabled()
     assert managed_base.enabled() is (code == 0)
     assert mai.read_agentbus_status()["state"] == expected
-    assert calls and all(argv == ["coordinator", "is-enabled", str(repository)] for argv in calls)
+    assert calls and all(argv == ["agentbus", "is-enabled", str(repository)] for argv in calls)
 
 
-@pytest.mark.parametrize("error", [OSError("missing"), subprocess.TimeoutExpired("coordinator", 30)])
+@pytest.mark.parametrize("error", [OSError("missing"), subprocess.TimeoutExpired("agentbus", 30)])
 def test_coordinated_source_fails_closed_when_cli_check_cannot_finish(repository, monkeypatch, error):
     (repository / ".agents/coord").mkdir(parents=True)
-    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "coordinator")
+    monkeypatch.setattr(run_cloud.shutil, "which", lambda name: "agentbus")
 
     def fail(*args, **kwargs):
         raise error

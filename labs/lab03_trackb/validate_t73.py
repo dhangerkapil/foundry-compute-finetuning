@@ -1,6 +1,6 @@
 """Validate the Track B participant path in a fresh, isolated repository venv.
 
-Run through an BuildCoordinator durable job. This copies only workshop source, round-1
+Run through an AgentBus durable job. This copies only workshop source, round-1
 data and saved evidence into outputs/t73-clean/<timestamp>/workspace. It never
 copies credentials, modifies the shared .venv or calls a model. Dependency
 installation can use the network. Every notebook kernel uses the fresh venv.

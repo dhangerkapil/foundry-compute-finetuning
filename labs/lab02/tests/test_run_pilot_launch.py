@@ -83,7 +83,7 @@ def admission(tmp_path, monkeypatch):
     monkeypatch.setattr(base, "REGISTRY", tmp_path / "resources.md")
     monkeypatch.setattr(base, "SPEND", tmp_path / "spend.md")
     monkeypatch.setattr(base, "require_enabled", lambda: None)
-    monkeypatch.setattr(base, "agentbus_command", lambda: "coordinator-fixture")
+    monkeypatch.setattr(base, "agentbus_command", lambda: "agentbus-fixture")
     # Any accidental real HTTP/socket route is a test failure.
     monkeypatch.setattr(socket.socket, "connect", lambda *a, **kw: (_ for _ in ()).throw(AssertionError("No network allowed")))
     settings = SimpleNamespace(project_endpoint="https://project.example.test", openai_endpoint="https://openai.example.test",
@@ -112,7 +112,7 @@ def admission(tmp_path, monkeypatch):
         env.monotonic += seconds
     monkeypatch.setattr(pilot, "time", SimpleNamespace(time=time.time, monotonic=lambda: env.monotonic, sleep=sleep))
     def durable_start(command, **kwargs):
-        assert command[:3] == ["coordinator-fixture", "job", "start"]
+        assert command[:3] == ["agentbus-fixture", "job", "start"]
         assert command[command.index("--task") + 1] == "T11"
         assert command[command.index("-m") + 1] == "labs.lab02.run_pilot"
         assert command[command.index("-m") + 2] == "watch"

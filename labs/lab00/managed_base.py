@@ -1,4 +1,4 @@
-"""Bounded gpt-oss-20b Managed Compute baseline. Run through an BuildCoordinator job.
+"""Bounded gpt-oss-20b Managed Compute baseline. Run through an AgentBus job.
 
 The ``run`` command creates or resumes exactly one owned deployment, records its
 receipt before polling, then deletes it at its original two-hour deadline. The
@@ -60,10 +60,10 @@ def enabled() -> bool:
         (ROOT / ".agents/coord").stat()
     except FileNotFoundError:
         return True
-    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
-    command = str(cli) if cli.is_file() else shutil.which("coordinator")
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.is_file() else shutil.which("agentbus")
     if not command:
-        raise RuntimeError("BuildCoordinator is required for this repository's live runner")
+        raise RuntimeError("AgentBus is required for this repository's live runner")
     return subprocess.run([command, "is-enabled", str(ROOT)], capture_output=True, timeout=30).returncode == 0
 
 
@@ -615,7 +615,7 @@ def main() -> None:
     global NAME, OWNER_TASK, PUBLIC_RECEIPT, MAX_ACCELERATORS
     # Every project live script checks enablement before beginning work.
     if not enabled():
-        raise SystemExit("BuildCoordinator is disabled; no operation started")
+        raise SystemExit("AgentBus is disabled; no operation started")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["body", "run", "status", "delete"])
     parser.add_argument("--receipt", type=Path, default=ROOT / "outputs/lab00/managed-base.json")
@@ -632,7 +632,7 @@ def main() -> None:
     if not re.fullmatch(r"fsi-lab\d{2}-[a-z0-9-]{1,40}", args.name):
         parser.error("--name must be a workshop deployment name")
     if not re.fullmatch(r"T[1-9][0-9]*", args.owner_task):
-        parser.error("--owner-task must be an BuildCoordinator task ID")
+        parser.error("--owner-task must be an AgentBus task ID")
     if args.name != NAME and args.public_receipt is None:
         parser.error("A custom --name requires its own explicit --public-receipt")
     public_receipt = (args.public_receipt or PUBLIC_RECEIPT or ROOT / "evidence/lab00/managed-base-deployment.json").resolve()
@@ -649,9 +649,9 @@ def main() -> None:
     try:
         if args.action == "run":
             if (ROOT / ".agents/coord").exists() and not os.environ.get("AGENTBUS_JOB_ID"):
-                # BuildCoordinator versions need not expose a job-id environment value;
+                # AgentBus versions need not expose a job-id environment value;
                 # require its documented job result path or parent registration.
-                print("Run only as a registered BuildCoordinator durable job; it must remain alive until cleanup.", flush=True)
+                print("Run only as a registered AgentBus durable job; it must remain alive until cleanup.", flush=True)
             elif not (ROOT / ".agents/coord").exists():
                 print("Keep this process running until deployment cleanup is confirmed.", flush=True)
             result = run_bounded(arm, args.receipt, args.registry,

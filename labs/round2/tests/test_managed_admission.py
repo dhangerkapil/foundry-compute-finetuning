@@ -1,4 +1,4 @@
-"""Invented lifecycle/BuildCoordinator fixtures; no cloud calls or workshop data reads."""
+"""Invented lifecycle/AgentBus fixtures; no cloud calls or workshop data reads."""
 from copy import deepcopy
 import json
 from types import SimpleNamespace
@@ -42,11 +42,11 @@ def world(tmp_path, monkeypatch):
     w.public = tmp_path / "evidence/round2/managed/receipt.json"
     w.registry = tmp_path / "evidence/RESOURCES.md"
     w.state_path = tmp_path / ".agents/coord/state.json"
-    w.holder = {"agent": "agent_b", "session": "run:fixture", "task": "T78",
+    w.holder = {"agent": "codex", "session": "run:fixture", "task": "T78",
                 "since": live._stamp(created - 60), "until": live._stamp(created + 9600), "purpose": "fixture"}
     w.state = {"resources": {live.GPU_RESOURCE: {"holder": w.holder}}}
-    w.sessions = [{"agent": "agent_b", "session": "run:fixture", "task": "T78", "pid": 1}]
-    w.job = {"job_id": "J1", "task": "T78", "agent": "agent_b", "status": "running", "process_alive": True,
+    w.sessions = [{"agent": "codex", "session": "run:fixture", "task": "T78", "pid": 1}]
+    w.job = {"job_id": "J1", "task": "T78", "agent": "codex", "status": "running", "process_alive": True,
              "ended": None, "started": live._stamp(created - 60), "timeout_minutes": 160, "cwd": str(tmp_path),
              "command": ".venv\\Scripts\\python.exe -m labs.lab00.managed_base run "
                 "--receipt outputs/round2/managed/receipt.json --public-receipt evidence/round2/managed/receipt.json "
@@ -105,7 +105,7 @@ def test_real_observation_schema_normalizes_without_writing(world):
 
 
 @pytest.mark.parametrize("field,value", [("status", "cancelled"), ("process_alive", False), ("task", "T9"),
-    ("agent", "agent_a"), ("timeout_minutes", 125), ("ended", "finished"), ("cwd", "")])
+    ("agent", "claude"), ("timeout_minutes", 125), ("ended", "finished"), ("cwd", "")])
 def test_cleanup_must_be_live_owned_and_cover_original_expiry(world, field, value):
     world.job[field] = value
     with pytest.raises(ValueError, match="cleanup|Cleanup"):
@@ -305,7 +305,7 @@ def test_agentbus_disablement_during_arm_check_prevents_admission(world, monkeyp
 
 
 def test_readonly_bus_permits_only_nonmutating_tools(tmp_path):
-    cli = tmp_path / "coordinator.cmd"
+    cli = tmp_path / "agentbus.cmd"
     cli.write_text("fixture", encoding="utf-8")
     calls = []
     def runner(command, **kwargs):

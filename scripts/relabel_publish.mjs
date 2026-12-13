@@ -1,16 +1,20 @@
 // Recorded neutral relabel for the published GitHub copy.
-// Usage: node scripts/relabel_publish.mjs <stage>
+// Usage: node scripts/relabel_publish.mjs <stage> [--source <repo>]
 // The build used an internal coordination tool, two AI review agents and a named owner. Their names
 // and internal build-note paths are build history, not workshop content. This pass replaces them with
-// neutral labels in every text file of the publish stage and writes PUBLISHED-COPY.json, which lists
-// each changed file with its source SHA-256 (the value evidence manifests bind) and its published
-// SHA-256, so every receipt stays verifiable. Replacements are identifier-safe and applied the same way
-// in code and tests, so behaviour is unchanged. Nothing else in a file changes.
+// neutral labels in the text files of the publish stage and writes PUBLISHED-COPY.json, which lists
+// each changed file with its source SHA-256 and its published SHA-256. Two kinds of file are never
+// changed, so every frozen binding still verifies against the published tree: source code (CODE), whose
+// strings and comments a relabel could change in behaviour or in a bound code hash, and any file whose
+// exact SHA-256 or git blob SHA-1 another file in the stage cites (a receipt, plan or manifest binds it).
+// Both are listed in the record under kept. File names carrying the internal names are renamed, unless
+// a file in the stage refers to that name (then the publish fails). Nothing else in a file changes.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { HASH_BOUND, hashBound } from './scan_publish.mjs';
+import { execFileSync } from 'node:child_process';
+import { CODE, citationIndex, citedBy, digests, hashBound } from './scan_publish.mjs';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.docusaurus', '.venv', 'build']);
 const TEXT = /\.(md|mdx|txt|json|jsonl|py|ps1|sh|ipynb|html|csv|yml|yaml|toml|cfg|ini|js|mjs|ts|tsx|css)$/i;
@@ -59,38 +63,91 @@ function walk(root, dir, files) {
   return files;
 }
 
-function relabelStage(root) {
+const PATH_LABELS = { agentbus: 'coordination', codex: 'agent_b', claude: 'agent_a', kapil: 'owner' };
+const PATH_NAME = /(^|[/._-])(agentbus|codex|claude|kapil)(?=[/._-]|$)/gi;
+
+function relabelStage(root, source) {
   const changed = [];
-  for (const rel of walk(root, root, []).sort()) {
+  const kept = [];
+  const renamed = [];
+  const restored = [];
+  // Built once from the untouched stage, so a citation is judged against the source bytes.
+  const index = citationIndex(root);
+  const files = walk(root, root, []).sort();
+  // The export rewrites some files (for example links to unpublished build notes). A file whose committed
+  // bytes another published file cites gets those exact bytes back, so the binding verifies here too.
+  if (source) {
+    const head = new Map();
+    for (const line of execFileSync('git', ['-C', source, 'ls-tree', '-r', 'HEAD'], { maxBuffer: 64 << 20 }).toString().split('\n')) {
+      const m = line.match(/^\d+ blob ([0-9a-f]{40})\t(.+)$/);
+      if (m) head.set(m[2], m[1]);
+    }
+    for (const rel of files) {
+      if (rel === RECORD || !head.has(rel) || !TEXT.test(rel)) continue;
+      const buf = fs.readFileSync(path.join(root, rel));
+      if (digests(buf).blob === head.get(rel)) continue;
+      const original = execFileSync('git', ['-C', source, 'cat-file', 'blob', head.get(rel)], { maxBuffer: 256 << 20 });
+      const by = citedBy(rel, original, index);
+      if (!by.length) continue;
+      fs.writeFileSync(path.join(root, rel), original);
+      restored.push({ path: rel, sha256: sha256(original), export_sha256: sha256(buf), cited_by: by });
+    }
+  }
+  // Renames are checked before anything is written, so a refused rename leaves the stage untouched.
+  // The publishing tools (KEEP) may name a path in their own checks and self-tests.
+  for (const rel of files) {
+    const to = rel.replace(PATH_NAME, (m, sep, name) => sep + PATH_LABELS[name.toLowerCase()]);
+    if (to === rel) continue;
+    const stem = path.posix.basename(rel).replace(/\.[^.]+$/, '');
+    const refs = files.filter((f) => f !== rel && !KEEP.test(f) && TEXT.test(f) && fs.readFileSync(path.join(root, f), 'latin1').includes(stem));
+    if (refs.length) throw new Error(`Cannot rename ${rel}: referenced by ${refs.slice(0, 3).join(', ')}`);
+    if (files.includes(to)) throw new Error(`Cannot rename ${rel}: ${to} exists`);
+    renamed.push({ from: rel, to });
+  }
+  for (const rel of files) {
     if (rel === RECORD || KEEP.test(rel) || !TEXT.test(rel)) continue;
     const file = path.join(root, rel);
     const raw = fs.readFileSync(file);
-    // Archived originals whose exact bytes are evidence stay byte-identical.
-    if (hashBound(rel, raw)) continue;
     const { text, counts } = relabelText(raw.toString('utf8'));
     if (!Object.keys(counts).length) continue;
+    if (CODE.test(rel) || hashBound(rel, raw, index)) {
+      kept.push({ path: rel, sha256: sha256(raw), reason: CODE.test(rel) ? 'source code' : 'cited by evidence', cited_by: citedBy(rel, raw, index), names: counts });
+      continue;
+    }
     const out = Buffer.from(text, 'utf8');
     fs.writeFileSync(file, out);
     changed.push({ path: rel, source_sha256: sha256(raw), published_sha256: sha256(out), replacements: counts });
+  }
+  for (const { from, to } of renamed) {
+    fs.mkdirSync(path.dirname(path.join(root, to)), { recursive: true });
+    fs.renameSync(path.join(root, from), path.join(root, to));
   }
   const record = {
     kind: 'published_copy_neutral_relabel',
     note: 'The build was coordinated by an internal tool and reviewed by two AI agents. In this published copy their names, '
       + "the build owner's name and the paths of unpublished build notes are replaced with neutral labels: "
-      + 'BuildCoordinator or coordinator for the coordination tool, Agent-A and Agent-B (agent_a, agent_b in code) for the two review agents, '
+      + 'BuildCoordinator or coordinator for the coordination tool, Agent-A and Agent-B (agent_a, agent_b in data fields) for the two review agents, '
       + "'the workshop owner' for the build owner, and '(not published)' for internal build-note paths. "
-      + 'Nothing else changed. Evidence manifests bind source_sha256; compare it with the value here to verify a receipt.',
+      + 'Nothing else changed. Source code, and every file whose exact SHA-256 or git blob SHA-1 another published file cites, '
+      + 'is byte-identical to the source, so frozen receipts verify against this tree; those files may still name the build tools '
+      + '(listed under kept). File names that carried those names are listed under renamed; no published file refers to them.',
     labels: [...new Map(RULES.map((r) => [r.id + r.to, { rule: r.id, label: r.to }])).values()],
     files: changed,
+    kept,
+    renamed,
+    restored,
   };
   fs.writeFileSync(path.join(root, RECORD), JSON.stringify(record, null, 2) + '\n');
-  return changed;
+  return { changed, kept, renamed, restored };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const stage = process.argv[2];
   if (!stage || !fs.existsSync(stage)) { console.error('Usage: node scripts/relabel_publish.mjs <stage>'); process.exit(2); }
-  const changed = relabelStage(path.resolve(stage));
+  const at = process.argv.indexOf('--source');
+  const { changed, kept, renamed, restored } = relabelStage(path.resolve(stage), at > 0 ? path.resolve(process.argv[at + 1]) : null);
   const total = changed.reduce((n, f) => n + Object.values(f.replacements).reduce((a, b) => a + b, 0), 0);
-  console.log(`Relabelled ${total} occurrences in ${changed.length} files; record: ${RECORD}`);
+  const code = kept.filter((k) => k.reason === 'source code').length;
+  console.log(`Relabelled ${total} occurrences in ${changed.length} files; kept ${kept.length} byte-identical `
+    + `(${code} source code, ${kept.length - code} cited by evidence); renamed ${renamed.length}; restored ${restored.length} cited files to their committed bytes; record: ${RECORD}`);
 }

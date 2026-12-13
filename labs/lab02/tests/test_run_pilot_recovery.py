@@ -163,7 +163,7 @@ def test_recovery_start_failure_cancels_existing_job_without_creating(prepared, 
     status = old_guard(prepared)
     client = Client(prepared)
     def no_start(*args):
-        raise RuntimeError('BuildCoordinator unavailable')
+        raise RuntimeError('AgentBus unavailable')
     with pytest.raises(RuntimeError, match='unavailable'):
         pilot.recover(prepared.settings, client, prepared.folder, lookup=lambda job_id: status,
             pid_alive=lambda pid: False, starter=no_start, clock=prepared.clock,

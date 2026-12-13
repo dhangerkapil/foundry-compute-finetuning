@@ -158,7 +158,7 @@ def source_list(run: dict, out: Path, lab: str) -> list[str]:
     return ["## Sources", "", f"- [Scored manifest]({link(run['path'] / 'manifest.json', out)})",
             f"- [Per-case snapshots]({link(run['path'] / 'cases.jsonl', out)})",
             f"- [Frozen data provenance]({link(ROOT / 'data/packs/b-extract/README.md', out)})",
-            f"- [Workshop evidence standard]({link(ROOT / 'the build plan (not published)', out)}#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
+            f"- [Workshop evidence standard]({link(ROOT / 'docs/PLAN.md', out)}#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
             f"- [Participant guide]({link(ROOT / ('docs/labs/lab0' + lab + '.md'), out)})",
             f"- [Dated price evidence]({link(ROOT / 'evidence/lab00/prices.json', out)})",
             "- [Microsoft Foundry cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)",

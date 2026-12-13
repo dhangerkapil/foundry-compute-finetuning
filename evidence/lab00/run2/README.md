@@ -37,7 +37,7 @@ audited cache; the frozen prompt, request body and output policy were unchanged.
 Unknown transport outcomes intentionally stop the runner and cannot be replayed
 automatically. Future runs that encounter one need a reviewed recovery protocol
 and retained partial evidence. No such condition occurred in this pair
-([runner](../../../labs/lab00/evaluate_run2.py), plan (internal build note omitted)).
+([runner](../../../labs/lab00/evaluate_run2.py), [plan](../../../docs/T72-PLAN.md)).
 
 ## Offline reproduction
 
@@ -52,7 +52,7 @@ The report command requires both saved runs and a confirmed deletion receipt.
 It does not call either model. The comparison checks all frozen inputs, scored
 responses and all 23 original run 1 hashes. Re-render and refresh validation
 receipts after regenerating the report. Live `base` and `tuned` commands make
-paid calls and require the project's BuildCoordinator lifecycle
+paid calls and require the project's AgentBus lifecycle
 ([participant guide](../../../docs/labs/lab00.md), [facilitator notes](../../../docs/facilitator/lab00-notes.md)).
 
 ## Sources

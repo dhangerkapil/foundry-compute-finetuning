@@ -34,7 +34,7 @@ assert next(x for x in manifest['sources'] if x['path'].endswith('/t21_verify_fi
 h=r['hosting']
 hours=(datetime.fromisoformat(h['confirmed_absent_at'])-datetime.fromisoformat(h['created_at'])).total_seconds()/3600
 assert abs(hours-h['lifetime_hours'])<1e-9 and round(hours*.3,8)==h['estimate_usd']
-docs=['an internal build note (not published)','docs/facilitator/RUNBOOK.md','docs/facilitator/lab00-notes.md','docs/images/lab00/README.md','evidence/lab00/README.md','evidence/lab00/retention-sources/README.md','evidence/RESOURCES.md','evidence/SPEND.md','evidence/CHECKS.md']
+docs=['docs/T3_IMPLEMENTATION.md','docs/facilitator/RUNBOOK.md','docs/facilitator/lab00-notes.md','docs/images/lab00/README.md','evidence/lab00/README.md','evidence/lab00/retention-sources/README.md','evidence/RESOURCES.md','evidence/SPEND.md','evidence/CHECKS.md']
 paths=docs+['evidence/lab00/retention-cleanup.json','evidence/lab00/retention-postcheck.json','evidence/lab00/retention-sources/manifest.json']+[x['path'] for x in manifest['sources']]
 s=Settings.load()
 secrets=[s.tenant_id,s.subscription_id,s.account_name,s.project_name,s.resource_group,urlparse(s.project_endpoint).hostname,urlparse(s.openai_endpoint).hostname]

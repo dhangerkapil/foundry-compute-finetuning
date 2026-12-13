@@ -9,7 +9,7 @@ Run from data/generators with the repo .venv. Files go to
 data/packs/<pack>/round3/{train,val}.jsonl, *.meta.jsonl and manifest.json.
 Rounds 1 and 2 and the sealed sets are never read or written here.
 
-Use-case modules (one per use case in the round-3 build specification (not published)) export
+Use-case modules (one per use case in docs/ROUND3-SPEC.md) export
 `GENERATORS: dict[(pack, subtask), fn(rng) -> item]` and
 `check(pack, subtask, item) -> list[str]`. An item is
 {"text", "target", "renderer", "meta"}; meta carries "noise_ops" (list),

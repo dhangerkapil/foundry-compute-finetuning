@@ -348,7 +348,7 @@ def examples(args) -> dict:
                       f"{'yes' if y['ticket_correct'] else 'no'} | |", ""]
     lines += ["## Sources", "",
               "- [Workshop plan, section 7: the evidence pack and examples.md]"
-              "(../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
+              "(../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
               f"- [Before scorecard]({args.before}/scorecard.md) and [after scorecard]({args.after}/scorecard.md)", ""]
     out = Path(args.out) if args.out else wf.ROOT / "evidence" / cfg["name"] / "examples.md"
     out.write_text("\n".join(lines), encoding="utf-8")

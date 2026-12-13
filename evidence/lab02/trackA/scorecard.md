@@ -70,7 +70,7 @@ delta can include a class with no test examples; read support in the
 
 ## Sources
 
-- Workshop evidence contract (internal build note omitted)
+- [Workshop evidence contract](../../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)
 - [Training telemetry limitations](https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown)
 - [Cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
 

@@ -27,14 +27,14 @@ MAX_FILTERED_BYTES = 512 * 1024 * 1024
 
 
 def enabled():
-    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
-    command = str(cli) if cli.is_file() else shutil.which("coordinator")
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.is_file() else shutil.which("agentbus")
     if not command:
-        raise RuntimeError("BuildCoordinator is-enabled is unavailable")
+        raise RuntimeError("AgentBus is-enabled is unavailable")
     result = subprocess.run([command, "is-enabled", str(ROOT)], cwd=ROOT,
                             capture_output=True, timeout=60)
     if result.returncode:
-        raise SystemExit("BuildCoordinator is disabled; PNG audit did not start")
+        raise SystemExit("AgentBus is disabled; PNG audit did not start")
 
 
 def sha(raw):

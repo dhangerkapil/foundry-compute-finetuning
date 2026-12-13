@@ -1,6 +1,6 @@
 """Render only the local run 2 report in a new tab on the leased project CDP browser.
 
-Acquire the project's BuildCoordinator browser lease first. This script never enumerates
+Acquire the project's AgentBus browser lease first. This script never enumerates
 or reads existing tabs, and closes only the tab it creates.
 """
 import argparse

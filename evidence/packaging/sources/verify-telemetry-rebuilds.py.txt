@@ -54,7 +54,7 @@ def dump(path, value):
 
 
 def enabled():
-    cli = Path(os.environ["LOCALAPPDATA"]) / "BuildCoordinator/bin/coordinator.cmd"
+    cli = Path(os.environ["LOCALAPPDATA"]) / "AgentBus/bin/agentbus.cmd"
     subprocess.run([str(cli), "is-enabled", str(ROOT)], cwd=ROOT, check=True, capture_output=True)
 
 

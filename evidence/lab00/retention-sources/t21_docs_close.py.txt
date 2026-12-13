@@ -7,7 +7,7 @@ def atomic(path,text):
     temporary.write_text(text,encoding='utf-8',newline='')
     os.replace(temporary,path)
 
-path=root/'an internal build note (not published)'
+path=root/'docs/T3_IMPLEMENTATION.md'
 text=path.read_text(encoding='utf-8')
 old="""T21 manages the tuned deployment's expiry at 2026-12-12 03:20:19 UTC. It is
 retained for T7 / Lab 5 and deleted at expiry unless a named consumer claims it.

@@ -1,6 +1,6 @@
 """Durable exact-job waiter and once-only finalizer; never submits training.
 
-Run as an BuildCoordinator durable job with an external timeout at creation + four hours.
+Run as an AgentBus durable job with an external timeout at creation + four hours.
 The independent training and deployment guards remain responsible for resource
 caps if this process is stopped during a blocking SDK operation.
 """

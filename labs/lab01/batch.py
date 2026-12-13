@@ -1,4 +1,4 @@
-"""Durable multi-pack execution. Every invocation first checks BuildCoordinator enabled.
+"""Durable multi-pack execution. Every invocation first checks AgentBus enabled.
 
 Baseline waits for the separately owned GPU lifecycle, then evaluates every pack
 and coding sweep without submitting training. The pipeline owns gated admission.

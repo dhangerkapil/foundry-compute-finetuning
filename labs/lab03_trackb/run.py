@@ -1,4 +1,4 @@
-"""Frozen Track B workflows. Live scoring must run in an BuildCoordinator durable job.
+"""Frozen Track B workflows. Live scoring must run in an AgentBus durable job.
 
 score --lab 3c|3d --run NAME --oracle checks rules without calling a model.
 Live score accepts extract/code deployments and price routes. Lab 3D also
@@ -602,7 +602,7 @@ def scorecard(manifest, summary):
     lines.extend(["", "The precision gate needs at least 30 eligible cases. Below that count it is not judged and every case goes to review.",
                   "Review minutes and perfect reviewer correction are assumptions.", *caveats, "",
                   "## Sources", "", "- [Frozen manifest](manifest.json)", "- [Per-case evidence](cases.jsonl)",
-                  "- [Workshop evidence standard](../../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
+                  "- [Workshop evidence standard](../../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)",
                   "- [Dated model prices](../../lab00/prices.json)", ""])
     return "\n".join(lines)
 

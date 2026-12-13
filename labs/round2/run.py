@@ -1,4 +1,4 @@
-"""Journalled T78 training. Run paid actions through BuildCoordinator durable jobs.
+"""Journalled T78 training. Run paid actions through AgentBus durable jobs.
 
 This module reads only training and validation. It never reads held-out items.
 Prepare binds all input bytes before upload. An uncertain POST is never replayed.
@@ -38,7 +38,7 @@ SAFETY_INTERVAL_SECONDS = 300
 SAFETY_FRESH_SECONDS = SAFETY_INTERVAL_SECONDS + SAFETY_CYCLE_SECONDS + 60
 COLLECT_MAX_RETRIES = 4
 COLLECT_RETRY_WINDOW_SECONDS = 10 * 60
-# BuildCoordinator caps each detached process at 24 hours. Keep a one-hour margin,
+# AgentBus caps each detached process at 24 hours. Keep a one-hour margin,
 # anchored to the existing guard's start rather than renewing it on reads.
 MAX_CONTINUOUS_SECONDS = 23 * 3600
 
@@ -251,7 +251,7 @@ def check_scheduled_guard(settings, *, required_seconds, now):
 
     This grants no authority to the safety monitor. The admission worker uses
     it only to prove an independent fixed window beyond the short live guard.
-    Config/state are read-only; changing monitor settings still uses BuildCoordinator.
+    Config/state are read-only; changing monitor settings still uses AgentBus.
     """
     coord = ROOT / ".agents/coord"
     if not (coord / "enabled").is_file():

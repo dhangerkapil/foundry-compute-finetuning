@@ -1,4 +1,4 @@
-"""Shared packet helpers for generator 1.0 (round 3), per the round-3 build specification (not published).
+"""Shared packet helpers for generator 1.0 (round 3), per docs/ROUND3-SPEC.md.
 
 A packet is an ordered list of documents in one user turn. Each document starts
 with the header line `=== Document k of n: <type>, <date>, <source> ===`, which

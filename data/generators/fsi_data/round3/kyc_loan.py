@@ -1,4 +1,4 @@
-"""Round-3 KYC and loan packets (b-extract/kyc_loan), per the round-3 build specification (not published) section 5.
+"""Round-3 KYC and loan packets (b-extract/kyc_loan), per docs/ROUND3-SPEC.md section 5.
 
 A packet holds 4 to 8 documents: an application summary, identity document
 scans (with OCR noise), pay stubs, a bank statement extract, and in some cases

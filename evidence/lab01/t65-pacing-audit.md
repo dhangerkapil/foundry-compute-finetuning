@@ -1,7 +1,7 @@
 # T65: independent tuned evaluation pacing audit
 
 Audited 11 December 2026. This is a read-only operational audit for T6, using
-the existing implementation plan (internal build note omitted). It made
+the existing [implementation plan](../../docs/T6-IMPLEMENTATION.md). It made
 no cloud or inference calls and changed no cache, budget or implementation
 file. The [validation receipt](t65-pacing-audit.json) binds the inspected
 source bytes, seven mocked dispatch checks and three frozen pack checks.
@@ -193,7 +193,7 @@ unchanged ([dispatch checks](t65-pacing-audit.json),
 [batch dispatcher](../../labs/lab01/batch.py),
 [atomic writer](../../labs/lab00/run_cloud.py)).
 
-BuildCoordinator reported J354 cancelled and no longer alive at 13:42:03 UTC.
+AgentBus reported J354 cancelled and no longer alive at 13:42:03 UTC.
 J355, J356 and J357 started at 13:42:17, 13:42:18 and 13:42:19 respectively,
 with coding concurrency 1 and extraction concurrency 2. The parent owns
 these jobs and keeps the finalizer stopped until every pack passes the full gate
@@ -301,4 +301,4 @@ not a final bill. Subsequent reconciliation belongs to T6/T64
 - [Frozen evaluator, caching, latency and retry policy](../../labs/lab01/evaluate.py)
 - [Batch dispatcher](../../labs/lab01/batch.py)
 - [Atomic JSON writer](../../labs/lab00/run_cloud.py)
-- T6 implementation plan (internal build note omitted)
+- [T6 implementation plan](../../docs/T6-IMPLEMENTATION.md)

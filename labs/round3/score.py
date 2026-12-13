@@ -1,4 +1,4 @@
-"""Offline scoring for round-3 packets (generator 1.0, the round-3 build specification (not published)).
+"""Offline scoring for round-3 packets (generator 1.0, docs/ROUND3-SPEC.md).
 
 Pure functions: no cloud calls and no item loading. A caller passes one parsed
 prediction and its gold target. Lists are compared as multisets, because the

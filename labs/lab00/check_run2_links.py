@@ -16,7 +16,7 @@ def main():
     mode.add_argument("--web-only", action="store_true")
     mode.add_argument("--offline", action="store_true")
     args = parser.parse_args()
-    paths = [ROOT / name for name in ("an internal build note (not published)", "docs/labs/lab00.md",
+    paths = [ROOT / name for name in ("docs/T72-PLAN.md", "docs/labs/lab00.md",
         "docs/facilitator/lab00-notes.md", "evidence/lab00/README.md",
         "evidence/lab00/diagnosis/README.md", "evidence/lab00/run1/README.md",
         "evidence/lab00/run2/README.md", "evidence/lab00/run-comparison.md",
