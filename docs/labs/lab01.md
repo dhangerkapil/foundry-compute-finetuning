@@ -24,7 +24,7 @@ Always show the realistic result beside the synthetic result
 ([Track A provenance](../../data/packs/a-extract/README.md),
 [Track B provenance](../../data/packs/b-extract/README.md)).
 
-**Serving qualification.** The recorded E7 route for untuned `gpt-oss-20b` is
+**Serving qualification.** The recorded route in our test subscription for untuned `gpt-oss-20b` is
 Managed Compute. The tuned model uses Global Standard serverless serving.
 The service exposes different version systems, and equality of the underlying
 weights, runtime and quantization is **UNVERIFIED**. A paired interval measures
@@ -123,7 +123,7 @@ Keep `EVAL_CONCURRENCY = 1` initially. This controls simultaneous requests,
 not model settings. The notebook accepts integers from 1 to 32; raise it only
 after checking the deployment's available request capacity
 ([quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota),
-observed E7 recovery (internal build note omitted)).
+recovery observed in the build environment (internal build note omitted)).
 Record planned paid operations in [SPEND.md](../../evidence/SPEND.md) and follow
 the workshop spend limits (internal build note omitted).
 
@@ -264,7 +264,7 @@ If HTTP 429 retries are exhausted, lower `EVAL_CONCURRENCY` (or CLI
 retry interval. Keep the prompt, model, options and frozen data unchanged.
 Unresolved attempt reservations remain in the budget; do not erase the ledger
 to make room for retries. Follow any retry interval reported by the error; the
-E7 build exhausted retries with eight workers even after a capacity increase
+The build environment exhausted retries with eight workers even after a capacity increase
 ([retry implementation](../../labs/lab01/evaluate.py),
 recorded recovery (internal build note omitted),
 [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)).

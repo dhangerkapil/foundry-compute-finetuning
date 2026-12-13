@@ -57,7 +57,7 @@ The realistic sets are small and agent-written, not human gold. Read them as war
 
 ## 4. Tuned results with confidence intervals
 
-"Paired difference" is tuned minus base, in points, on the same items. This compares the model you can run without fine-tuning with the model you run after fine-tuning. The evidence files record the serving and version difference behind that sentence ([Lab 1 scorecard](../../evidence/lab01/trackA/scorecard.md), [E7 checks](../../evidence/CHECKS.md)).
+"Paired difference" is tuned minus base, in points, on the same items. This compares the model you can run without fine-tuning with the model you run after fine-tuning. The evidence files record the serving and version difference behind that sentence ([Lab 1 scorecard](../../evidence/lab01/trackA/scorecard.md), [Build checks](../../evidence/CHECKS.md)).
 
 | Step | Metric | Base | Tuned | Paired difference (95% CI) | n | Verdict | Realistic: difference (95% CI) |
 |---|---|---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Three lessons from this table:
 | Item | Base | Tuned | Source |
 |---|---|---|---|
 | Model cost per 1,000 cases, busy time only | USD 1.70 (Managed Compute GPU time, no token charge) | USD 0.64 (tokens plus busy-time hosting) | [3A evidence](../../evidence/lab03a/README.md) |
-| Hosting while deployed | USD 3.95 per A100 GPU-hour (E7 portal estimate, UNVERIFIED against the public price page) | USD 0.30 per hour per tuned deployment, about USD 216 per 30-day month | [3A pricing notes](../../evidence/lab03a/README.md#priced-decision-for-each-step-measured), [deploy fine-tuned models](https://learn.microsoft.com/azure/foundry/fine-tuning/deploy-fine-tuned-models) |
+| Hosting while deployed | USD 3.95 per A100 GPU-hour (portal estimate from our test subscription, UNVERIFIED against the public price page) | USD 0.30 per hour per tuned deployment, about USD 216 per 30-day month | [3A pricing notes](../../evidence/lab03a/README.md#priced-decision-for-each-step-measured), [deploy fine-tuned models](https://learn.microsoft.com/azure/foundry/fine-tuning/deploy-fine-tuned-models) |
 | Training, one epoch on the Global tier | none | Extractor USD 3.97, coder USD 7.65 (service billing telemetry; invoice not yet reconciled) | [spend ledger](../../evidence/SPEND.md) |
 | Straight-through at 95% precision | 0% | 0% (gate precision 80.3% to 88.1%) | [3A evidence](../../evidence/lab03a/README.md) |
 | Wrong tickets a reviewer must correct (of 102) | 44 | 35 | [3A evidence](../../evidence/lab03a/README.md) |
@@ -137,7 +137,7 @@ Source: [3A priced decision](../../evidence/lab03a/README.md#priced-decision-for
 
 - [Lab 3A evidence and priced decision](../../evidence/lab03a/README.md)
 - [Lab 1 Track A scorecard](../../evidence/lab01/trackA/scorecard.md) and [Lab 2 Track A scorecard](../../evidence/lab02/trackA/scorecard.md)
-- [Spend ledger](../../evidence/SPEND.md) and [E7 checks](../../evidence/CHECKS.md)
+- [Spend ledger](../../evidence/SPEND.md) and [Build checks](../../evidence/CHECKS.md)
 - Workshop plan, Lab 3 and section 7 (internal build note omitted)
 - [12 CFR 1005.11 (Reg E)](https://www.consumerfinance.gov/rules-policy/regulations/1005/11/) and [12 CFR 1026.13 (Reg Z)](https://www.consumerfinance.gov/rules-policy/regulations/1026/13/)
 - [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm)

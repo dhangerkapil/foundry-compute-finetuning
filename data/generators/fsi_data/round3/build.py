@@ -2,7 +2,8 @@
 
     python -m fsi_data.round3.build --pack a-extract            # build one pack
     python -m fsi_data.round3.build --all                       # build every pack
-    python -m fsi_data.round3.build --all --check               # validate the written files
+    python -m fsi_data.round3.build --all --check               # build in memory and validate, write nothing
+    python -m fsi_data.round3.build --all --verify-written      # validate the files on disk against their manifest
     python -m fsi_data.round3.build --all --determinism         # rebuild in memory, compare hashes
 
 Run from data/generators with the repo .venv. Files go to
@@ -32,7 +33,7 @@ from .. import DEFAULT_SEED
 from ..common import PACK_DIR, PROMPT_DIR, SCHEMA_DIR, derive_rng, normalise_text, sha256_file, write_json, write_jsonl
 from .packet import HEADER_RE, split_documents
 
-GENERATOR_VERSION = "1.7.7"  # 5561 relabelled camper, recreational and utility trailer dealers with trailer cues (lead answer Q71; changes a-code MCC output only, so a-extract, b-code and b-extract stay as built by 1.7.6); 1.7.6 built by J1010-J1012 (passed draw 13); 1.7.6 = draw-12 fixes: closed-account prints stop at the closure, fixed packaged fees, bills keep their day, non-negative debt program account, no UK note in US files, card protection and other premiums at market level, no 'system error' line for a mis-sale, prints show the wire with its fee and currency and the company debits complained of, nothing chases a letter before the post room logs it, stolen cards reported and blocked in the first contact and never stacked with family use, WC loss-run status and paid tied to claim age, FNOL estimates price the damage named with the state tax rate; 1.7.5 built by J1002-J1004 (failed draw 12); 1.7.5 = draw-11 fixes: overdraft complaints get an overdrawn print with UK overdraft interest (no flat unarranged fee), one row per charge type, savings accounts carry no card, overdraft or credit report story and no salary line, no "pending for hours" cue, US biweekly payroll; a-code and a-extract output unchanged from 1.7.4; 1.7.4 built by J989, J990, J998 (failed draw 11); 1.7.4 = draw-10 fixes (US prepaid print and debt relief program record added after J989/J990 built the a-packs and b-extract, whose output they do not change): cashier point_of_sale, one claim per merchant, pre-matching settlement breaks, small-ticket MOTO, loss wording cap, business loan purposes, FNOL slot lines, collector dates, one cue per complaint code, one impact line, prints cover the problem; 1.7.3 built by J984 (failed draw 10); 1.7.2 built by J973 (never reviewed); 1.7.1 built by J946, J953 and an in-session b-code build (failed draw 9); 1.7.0 built by J915, J916 (a-packs, draw 8); 1.6.0 built by J909-J912 (failed draw 7); 1.5.0 built by J894, J895, J898, J899, reproducible at ca1ba2e (draw 6); 1.4.0 built by J874-J879 (failed draw 5), 1.3.0 built by J862-J866 (failed draw 4), 1.2.0 built by J818-J821 (failed draw 3), 1.1.0 = 488a5f6, 1.0.0 built 5d37607
+GENERATOR_VERSION = "1.7.8"  # review round 2 gold fixes, no new rng draws: a complaint subject that names the product grounds it (F527); code files always carry the product line (F528); each disputed transaction's rules clock starts at the contact that first names it (F529); an ATM receipt's date is a transaction_date claim (F530); a cardholder-forwarded email counts as a notice contact (F552); 1.7.7 built by J1023 (a-code only); 1.7.7 = 5561 relabelled camper, recreational and utility trailer dealers with trailer cues (lead answer Q71; changes a-code MCC output only, so a-extract, b-code and b-extract stay as built by 1.7.6); 1.7.6 built by J1010-J1012 (passed draw 13); 1.7.6 = draw-12 fixes: closed-account prints stop at the closure, fixed packaged fees, bills keep their day, non-negative debt program account, no UK note in US files, card protection and other premiums at market level, no 'system error' line for a mis-sale, prints show the wire with its fee and currency and the company debits complained of, nothing chases a letter before the post room logs it, stolen cards reported and blocked in the first contact and never stacked with family use, WC loss-run status and paid tied to claim age, FNOL estimates price the damage named with the state tax rate; 1.7.5 built by J1002-J1004 (failed draw 12); 1.7.5 = draw-11 fixes: overdraft complaints get an overdrawn print with UK overdraft interest (no flat unarranged fee), one row per charge type, savings accounts carry no card, overdraft or credit report story and no salary line, no "pending for hours" cue, US biweekly payroll; a-code and a-extract output unchanged from 1.7.4; 1.7.4 built by J989, J990, J998 (failed draw 11); 1.7.4 = draw-10 fixes (US prepaid print and debt relief program record added after J989/J990 built the a-packs and b-extract, whose output they do not change): cashier point_of_sale, one claim per merchant, pre-matching settlement breaks, small-ticket MOTO, loss wording cap, business loan purposes, FNOL slot lines, collector dates, one cue per complaint code, one impact line, prints cover the problem; 1.7.3 built by J984 (failed draw 10); 1.7.2 built by J973 (never reviewed); 1.7.1 built by J946, J953 and an in-session b-code build (failed draw 9); 1.7.0 built by J915, J916 (a-packs, draw 8); 1.6.0 built by J909-J912 (failed draw 7); 1.5.0 built by J894, J895, J898, J899, reproducible at ca1ba2e (draw 6); 1.4.0 built by J874-J879 (failed draw 5), 1.3.0 built by J862-J866 (failed draw 4), 1.2.0 built by J818-J821 (failed draw 3), 1.1.0 = 488a5f6, 1.0.0 built 5d37607
 MODULES = ("dispute", "settlement", "merchant", "complaint", "fnol", "kyc_loan", "submission")
 
 # Subtask shares per pack. Train size sits in the spec's 2,000 to 3,000 range;
@@ -260,13 +261,43 @@ def composition(rows: list[dict]) -> dict:
     return out
 
 
+def read_written(pack: str, out_dir: Path) -> tuple[dict, dict[str, list[dict]], list[str]]:
+    """The persisted splits as build rows, plus problems found while reading them:
+    file hashes and sizes against the manifest, and chat records that disagree
+    with their meta rows or with the current system prompt."""
+    manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
+    problems, built = [], {}
+    for name, want in manifest["sha256"].items():
+        if sha256_file(out_dir / name) != want:
+            problems.append(f"{name}: SHA-256 differs from the manifest")
+    for split, size in manifest["sizes"].items():
+        read = lambda p: [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+        chats, metas = read(out_dir / f"{split}.jsonl"), read(out_dir / f"{split}.meta.jsonl")
+        if not len(chats) == len(metas) == size:
+            problems.append(f"{split}: {len(chats)} chats and {len(metas)} meta rows, manifest says {size}")
+        rows = []
+        for chat, meta in zip(chats, metas):
+            system, user, assistant = (m["content"] for m in chat["messages"])
+            if json.loads(assistant) != meta["target"]:
+                problems.append(f"{split}: {meta['id']}: assistant target differs from meta target")
+            if system != system_prompt(pack, meta["subtask"]):
+                problems.append(f"{split}: {meta['id']}: system prompt differs from the current prompt file")
+            rows.append({**meta, "_text": user})
+        if digest_rows(rows) != manifest["digests"][split]:
+            problems.append(f"{split}: row digest differs from the manifest")
+        built[split] = rows
+    return manifest, built, problems
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--pack", action="append", choices=sorted(PACKS))
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--module", action="append", choices=MODULES, help="load only these use-case modules")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    ap.add_argument("--check", action="store_true", help="validate without writing")
+    ap.add_argument("--check", action="store_true", help="build in memory and validate, without writing")
+    ap.add_argument("--verify-written", action="store_true",
+                    help="validate the split files on disk (hashes, sizes, digests, schemas, checks); no build")
     ap.add_argument("--determinism", action="store_true", help="build twice in memory and compare digests")
     args = ap.parse_args(argv)
     packs = sorted(PACKS) if args.all else (args.pack or [])
@@ -277,6 +308,17 @@ def main(argv: list[str] | None = None) -> int:
     for pack in packs:
         missing = [s for s in PACKS[pack] if (pack, s) not in gens]
         if len(missing) == len(PACKS[pack]):
+            continue
+        if args.verify_written:
+            manifest, written, problems = read_written(pack, PACK_DIR / pack / "round3")
+            for split, rows in written.items():
+                problems += validate_rows(pack, rows, checks)
+                problems += [f"{split}: {p}" for p in balance(rows)]
+            for p in problems[:40]:
+                print(f"  {pack}: {p}")
+            print(f"{pack}: written generator {manifest['generator_version']},"
+                  f" {sum(len(v) for v in written.values())} items, {len(problems)} problems")
+            failed |= bool(problems)
             continue
         built = build_pack(pack, args.seed, gens)
         if args.determinism:

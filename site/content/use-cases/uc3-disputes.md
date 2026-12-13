@@ -41,7 +41,7 @@ Critical-field exact match, code accuracy, ticket correctness and straight-throu
 
 ### Time and cost
 
-Lab 3A takes 60 minutes. It reuses the Lab 1 and 2 models; cost is tuned inference plus base hosting at USD 3.95 per A100 hour (an E7 portal estimate, UNVERIFIED against the public pricing page) for the hours the shared host runs ([step 8](../labs/lab03a.md#8-price-each-step-and-decide)).
+Lab 3A takes 60 minutes. It reuses the Lab 1 and 2 models; cost is tuned inference plus base hosting at USD 3.95 per A100 hour (a portal estimate from our test subscription, UNVERIFIED against the public pricing page) for the hours the shared host runs ([step 8](../labs/lab03a.md#8-price-each-step-and-decide)).
 
 ## Do
 

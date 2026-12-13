@@ -2,7 +2,7 @@
 
 Specifications for the workshop diagrams in [diagrams/](diagrams/). The lead produced the current `.drawio`, `.png` and `.svg` files. Use these specs when a diagram needs to change, and keep every label consistent with the concept modules, which carry the citations.
 
-Facts verified on **10 December 2026** against Microsoft Learn and the E7 model catalog snapshot ([M2, verification note](../concepts/02-training-types-and-where-they-run.md), [catalog snapshot](../../evidence/t4-catalog-snapshot-eastus2.json)).
+Facts verified on **10 December 2026** against Microsoft Learn and the model catalog snapshot from our test subscription ([M2, verification note](../concepts/02-training-types-and-where-they-run.md), [catalog snapshot](../../evidence/t4-catalog-snapshot-eastus2.json)).
 
 ## Common rules
 
@@ -78,7 +78,7 @@ File: `diagrams/03-workshop-lab-architecture.*`. Used in the lab guides and the 
 1. **Participant laptop** (dashed, left): VS Code or Jupyter; Synthetic FSI data packs (JSONL); Python harness `fsi_ft`; Before/after evidence pack (local repo).
 2. **Microsoft Entra ID** (top right, outside the subscription).
 3. **Azure subscription** (right) containing:
-   - **Microsoft Foundry resource**, "one fine-tuning region, for example East US 2", containing a **Microsoft Foundry project** with: Files (training and validation JSONL); Fine-tuning jobs (Managed Training: SFT and RFT; training tier depends on the model); Fine-tuned model; Evaluations; Managed Compute (optional, dashed: dedicated GPUs, base model plus LoRA adapters, preview); and a **Deployments** group with two boxes: "Base model, no fine-tuning: Managed Compute" and "Fine-tuned model: serverless Global Standard". The base box says Managed Compute because the workshop default, untuned gpt-oss-20b, is listed only "via managed compute and Foundry Local", and E7 rejected it on Global Standard ([Foundry Models sold by Azure, gpt-oss](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss), [V1 check](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)). If a Developer deployment is shown at all, put it outside the group as a dashed grey "not used in this workshop" note: none of the workshop's tuned models supports it.
+   - **Microsoft Foundry resource**, "one fine-tuning region, for example East US 2", containing a **Microsoft Foundry project** with: Files (training and validation JSONL); Fine-tuning jobs (Managed Training: SFT and RFT; training tier depends on the model); Fine-tuned model; Evaluations; Managed Compute (optional, dashed: dedicated GPUs, base model plus LoRA adapters, preview); and a **Deployments** group with two boxes: "Base model, no fine-tuning: Managed Compute" and "Fine-tuned model: serverless Global Standard". The base box says Managed Compute because the workshop default, untuned gpt-oss-20b, is listed only "via managed compute and Foundry Local", and our test subscription rejected it on Global Standard ([Foundry Models sold by Azure, gpt-oss](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss), [V1 check](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)). If a Developer deployment is shown at all, put it outside the group as a dashed grey "not used in this workshop" note: none of the workshop's tuned models supports it.
    - **Facilitator project** with pre-trained models.
    - **Azure Cost Management** (spend tracking).
 
@@ -110,5 +110,5 @@ File: `diagrams/04-before-after-evidence-flow.*`. Used in [Reading the evidence]
 - [Microsoft Learn: fine-tuning overview](https://learn.microsoft.com/azure/foundry/fine-tuning/overview)
 - [Microsoft Learn: model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
 - [Microsoft Learn: Foundry Models sold by Azure, gpt-oss](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)
-- [E7 V1 check: untuned gpt-oss-20b route](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)
+- [Build check V1: untuned gpt-oss-20b route](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)
 - Workshop: [M2](../concepts/02-training-types-and-where-they-run.md) · [Reading the evidence](../concepts/04-reading-the-evidence.md) · plan, sections 4 and 7 (internal build note omitted)

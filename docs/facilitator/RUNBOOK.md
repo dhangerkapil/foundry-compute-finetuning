@@ -18,7 +18,7 @@ The agenda is in [docs/AGENDA.md](../AGENDA.md). Commands are for PowerShell at 
 
 1. **Nobody waits for training.** Models are trained 72 hours ahead. Participants submit their own small job to learn the steps, then score the pre-trained model (plan, section 2 (internal build note omitted)).
 2. **Claim an improvement only when the 95% interval of the paired difference excludes zero.** Otherwise say "no significant difference". Always put the realistic-set result beside the synthetic one ([reading the evidence](../concepts/04-reading-the-evidence.md)).
-3. **Say the serving difference once, plainly.** Untuned gpt-oss-20b cannot be deployed serverless in the build subscription, so it runs on Managed Compute ([E7 check V1](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)). Say: "This compares the model you can run without fine-tuning with the model you run after fine-tuning." Then move on.
+3. **Say the serving difference once, plainly.** Untuned gpt-oss-20b cannot be deployed serverless in the build subscription, so it runs on Managed Compute ([Build check V1](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)). Say: "This compares the model you can run without fine-tuning with the model you run after fine-tuning." Then move on.
 
 ## Before the event
 
@@ -63,7 +63,7 @@ The live before/after needs the untuned gpt-oss-20b on Managed Compute, which bi
 | Day 1 | Lab 0, Lab 1 and Lab 2 live scoring | 10:45, during M2 | 17:15, after the results wall |
 | Day 2 | Lab 3 live runs | 08:30 | 11:15, after Lab 3 |
 
-At the E7 portal estimate of USD 3.95 per A100 GPU-hour (UNVERIFIED against the public price page), the two windows cost about USD 40 ([3A pricing notes](../../evidence/lab03a/README.md#priced-decision-for-each-step-measured)). To create it: **Catalog**, `gpt-oss-20b`, **Deploy**, Managed Compute, the one-A100 template ([Lab 0 template screenshot](../images/lab00/03-managed-baseline-template.png), [deploy on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed)). To delete it: **Build**, **Models**, **Deployments**, select it, **Delete** ([delete the deployment](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed#delete-the-deployment)). Log both times in the resource ledger. If the base is not ready, every lab runs from its saved baseline.
+At the portal estimate from our test subscription of USD 3.95 per A100 GPU-hour (UNVERIFIED against the public price page), the two windows cost about USD 40 ([3A pricing notes](../../evidence/lab03a/README.md#priced-decision-for-each-step-measured)). To create it: **Catalog**, `gpt-oss-20b`, **Deploy**, Managed Compute, the one-A100 template ([Lab 0 template screenshot](../images/lab00/03-managed-baseline-template.png), [deploy on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed)). To delete it: **Build**, **Models**, **Deployments**, select it, **Delete** ([delete the deployment](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed#delete-the-deployment)). Log both times in the resource ledger. If the base is not ready, every lab runs from its saved baseline.
 
 ### T-1 day: verify everything
 
@@ -451,7 +451,7 @@ When round-2 results arrive, keep the same rules: put the round-1 result beside 
 
 - Workshop plan (internal build note omitted) and [agenda](../AGENDA.md)
 - Per-lab facilitator notes: [Lab 0](lab00-notes.md) · [Labs 1 and 2](lab01-lab02.md) · [Labs 3A and 3B](lab03ab-notes.md) · [Labs 3C and 3D](lab03cd-notes.md) · [Lab 4](lab04-notes.md) · [preview lanes](T11-PREVIEW.md)
-- Build evidence: [E7 checks](../../evidence/CHECKS.md) · [timings](../../evidence/TIMINGS.md) · [spend](../../evidence/SPEND.md) · [resources](../../evidence/RESOURCES.md)
+- Build evidence: [Build checks](../../evidence/CHECKS.md) · [timings](../../evidence/TIMINGS.md) · [spend](../../evidence/SPEND.md) · [resources](../../evidence/RESOURCES.md)
 - [Lab 0 retention cleanup](../../evidence/lab00/retention-cleanup.json)
 - Microsoft Learn: [fine-tuning overview](https://learn.microsoft.com/azure/foundry/fine-tuning/overview) · [RBAC for Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) · [quota how-to](https://learn.microsoft.com/azure/foundry/openai/how-to/quota) · [deploy fine-tuned models](https://learn.microsoft.com/azure/foundry/fine-tuning/deploy-fine-tuned-models) · [deploy on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed) · [Managed Compute overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview) · [cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management) · [RFT how-to](https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning) · [fine-tuning safety evaluation](https://learn.microsoft.com/azure/foundry/openai/how-to/fine-tuning-safety-evaluation)
 - [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm)

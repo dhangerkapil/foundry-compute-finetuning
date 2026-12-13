@@ -859,3 +859,76 @@ def test_a_stolen_card_is_reported_and_blocked_in_the_notice_and_never_stacked()
         notice = docs[it["target"]["notice_date"]["source_document"] - 1]
         assert "stolen" in notice and any(b in notice for b in blocks), notice[:400]
     assert stolen >= 15
+
+
+def _val_item(i):
+    # a-extract round-3 validation packets, built exactly as build.py draws them (attempt 0)
+    from fsi_data import DEFAULT_SEED
+    return dispute.gen_extract(derive_rng(DEFAULT_SEED, "r3", "a-extract", "dispute", "val", str(i), "0"))
+
+
+@pytest.mark.parametrize("i,date,doc", [(102, "2026-07-12", 5), (81, "2026-07-19", 4), (58, "2026-12-12", 5)])
+def test_earlier_cardholder_forward_is_the_notice(i, date, doc):
+    # F552 (a-extract-r3val-0025, 0176, 0225): the cardholder's own email forwarding a
+    # merchant reply to the bank came before the first contact document, so it is the notice.
+    it = _val_item(i)
+    t = it["target"]
+    assert t["notice_date"] == {"value": date, "source_document": doc}
+    assert t["notice_channel"] == {"value": "email", "source_document": doc}
+    assert it["meta"]["notice"] == {"date": date, "channel": "email"}
+    assert dispute.check("a-extract", "dispute", it) == []
+    # the 1.7.7 gold (the later contact document) is caught
+    t["notice_date"] = {"value": "2026-12-31", "source_document": 1}
+    assert any("is after customer contact document" in p for p in dispute.check("a-extract", "dispute", it))
+
+
+def test_later_added_transaction_clocks_start_at_its_own_contact():
+    # F529 (a-extract-r3val-0000): the March 1 chat raises only the Kettlebell charge; the
+    # March 14 web form adds the Lantern Street Diner charge, so its clocks start on March 14.
+    import datetime as dt
+    it = _val_item(96)
+    assert it["target"]["notice_date"]["value"] == "2026-03-01"
+    row = it["meta"]["rules"]["transactions"][0]
+    assert row["code"] == "DSP-AP-02" and row["notice_date"] == "2026-03-14"
+    assert row["provisional_credit_by"] == "2026-03-27" and row["resolve_by"] == "2026-06-12"
+    assert dispute.check("a-extract", "dispute", it) == []
+    # the 1.7.7 clocks, started at the case notice, are caught
+    del row["notice_date"]
+    row["provisional_credit_by"] = dispute.add_business_days(dt.date(2026, 3, 1), 10).isoformat()
+    row["resolve_by"] = (dt.date(2026, 3, 1) + dt.timedelta(days=90)).isoformat()
+    assert row["provisional_credit_by"] == "2026-03-13"
+    assert any("before the first contact naming it" in p for p in dispute.check("a-extract", "dispute", it))
+
+
+def test_rules_take_each_transactions_own_notice():
+    facts = {"card_rail": "credit", "locale": "US", "statement_date": "2026-03-05", "first_deposit_date": "UNKNOWN",
+             "notice_date": "2026-03-10",
+             "transactions": [{"code": "DSP-GS-01", "transaction_date": "2026-02-20", "transaction_type": "not_point_of_sale",
+                               "notice_date": "2026-03-10"},
+                              {"code": "DSP-GS-01", "transaction_date": "2026-02-22", "transaction_type": "not_point_of_sale",
+                               "notice_date": "2026-05-20"}]}
+    a, b = dispute.dispute_rules(facts)["transactions"]
+    assert "notice_date" not in a and a["acknowledge_by"] == "2026-04-09" and a["notice_timely"] == "yes"
+    assert b["notice_date"] == "2026-05-20" and b["acknowledge_by"] == "2026-06-19" and b["notice_timely"] == "no"
+
+
+def test_atm_receipt_date_is_gold():
+    # F530: an ATM receipt prints the withdrawal date; when no other document states it,
+    # the receipt is its source, never UNKNOWN.
+    import random
+    it = dispute.gen_extract(random.Random(1771))
+    tx = it["target"]["transactions"][1]
+    assert tx["transaction_date"] == {"value": "2026-03-03", "source_document": 6}
+    assert dispute.check("a-extract", "dispute", it) == []
+    tx["transaction_date"] = {"value": "UNKNOWN", "source_document": None}
+    assert any("proof document 6 prints" in p for p in dispute.check("a-extract", "dispute", it))
+
+
+def test_no_customer_contact_before_the_notice_and_clocks_follow_their_notice():
+    for it in extract_items():
+        notice = it["target"]["notice_date"]["value"]
+        for kind, date, source, body in _docs(it):
+            if kind in dispute.CONTACT_TYPES.values() or source.startswith("Cardholder email"):
+                assert _parse_day(date, it["meta"]["locale"]).isoformat() >= notice, (date, notice)
+        for row in it["meta"]["rules"]["transactions"]:
+            assert row.get("notice_date", notice) >= notice

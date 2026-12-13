@@ -19,3 +19,15 @@
 }
 .markdown table { display: block; overflow-x: auto; }
 .markdown img { max-width: 100%; height: auto; }
+
+/* Category cards: show the full title and up to three lines of the description instead of one truncated line. */
+a.card .theme-doc-card-title,
+a.card h2 .text--truncate {
+  white-space: normal;
+}
+a.card p.text--truncate {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}

@@ -34,7 +34,7 @@ Use `UNREPORTED` when the service does not report the served version; do not
 invent version `1`. A deleted build's lifecycle receipt cannot authorize a new
 live baseline. Start with one worker and preserve the same run key/cache when
 lowering dispatch concurrency after rate-limit errors
-(E7 recovery (internal build note omitted),
+(recovery in the build environment (internal build note omitted),
 [quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)).
 
 `run` is a paid operation. Run in a separate terminal that stays running, with a bounded runtime and saved receipts after the owner records its estimate. `--limit N` is a smoke run saved under a separate `-smoke` key. A full run defaults to `val,test,realistic`. Coding base and tuned runs need `--sweep`; comparators do not. Baseline and tuned runs use the same 4,096-token output limit. A run key refuses a different deployment, incarnation, prompt, data hash or request options. Cached answers and recognized error cases survive interruption.

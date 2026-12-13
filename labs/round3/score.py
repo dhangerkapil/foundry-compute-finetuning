@@ -1,4 +1,4 @@
-"""Offline scoring for round-3 packets (generator 1.0, the round-3 build specification (not published)).
+"""Offline scoring for round-3 packets (generator 1.0, docs/ROUND3-SPEC.md).
 
 Pure functions: no cloud calls and no item loading. A caller passes one parsed
 prediction and its gold target. Lists are compared as multisets, because the
@@ -68,7 +68,13 @@ def score_item(pred, gold: dict) -> dict:
     rows = {}
     for key, gv in gold.items():
         if isinstance(gv, list) and key != "code":
-            pv = pred.get(key) if isinstance(pred.get(key), list) else []
+            pv = pred.get(key)
+            if not out["parsed"] or not isinstance(pv, list):
+                # Invalid output, or the list is missing or not a list: no
+                # credit, even when the gold list is empty. Only an explicitly
+                # written empty list earns the empty-list match.
+                rows[key] = 0.0
+                continue
             enc = lambda xs: Counter(json.dumps(canon(x), sort_keys=True, ensure_ascii=False) for x in xs)
             rows[key] = _f1(enc(pv), enc(gv))[2]
     if rows:

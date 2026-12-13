@@ -1,0 +1,73 @@
+{
+  "task": "T83",
+  "candidate_id": "a-extract-e1-lr03",
+  "pack": "a-extract",
+  "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+  "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "model": "gpt-oss-20b",
+  "training_type": "global",
+  "input_hashes": {
+    "train.jsonl": "d46a9050500ca623e500c968b82dc485a6dd35ca6cbcb16b2c81540e503ce8c3",
+    "val.jsonl": "19c382f13e4ddb160d975ddb1d980ff0f33b90d6b159bda9515ab4594a20cb4d",
+    "train.meta.jsonl": "a7c5748f8e37a6f48f300eaeee4725c2e28fc391383696eb4d48b441afb9fe76",
+    "val.meta.jsonl": "e3e10c80284dc0cad2a61fb3a729931a917f13732dc306b2b1147d0982925e83",
+    "manifest.json": "57fcf023ae59ca0478f6d2b699129ef7f29ce80b332c800eb4cdcca6d4ad2f9e"
+  },
+  "schema_hashes": {
+    "data/schemas/round3/a-extract.dispute.schema.json": "115427f0bd3c377e477f4ebf74944f9801137660ed3e276339d0683fff874197",
+    "data/schemas/round3/a-extract.settlement.schema.json": "a362be9bbcec24ccf0d7e1f05eef2fb0d9133d4c86f53322354d10c660778250",
+    "data/schemas/round3/a-extract.descriptor.schema.json": "cfa2b6232457f5d32a97356ce5f96e064beec4f5844e3d3ab7de3f5f14a77535"
+  },
+  "hyperparameters": {
+    "n_epochs": 1,
+    "learning_rate_multiplier": 0.3
+  },
+  "training_file": "file-bc4dd04a1be8478aad0c61d721e03fcb",
+  "validation_file": "file-a802c836c3f042b399518a3d0f68caa0",
+  "suffix": "fsi-r3-a-extract-e1-lr03-83a1",
+  "estimated_training_usd": 67.306932,
+  "estimate_basis": "UTF-8 training-file bytes divided by 3, plus 50% margin; planning estimate, not measured tokens",
+  "created_at": "2026-12-13T17:15:36+00:00",
+  "response": {
+    "id": "ftjob-420f0f7f3858467ba26eab064603f208",
+    "created_at": 1797182138,
+    "error": null,
+    "fine_tuned_model": null,
+    "finished_at": null,
+    "hyperparameters": {
+      "batch_size": 32,
+      "learning_rate_multiplier": 0.3,
+      "n_epochs": 1
+    },
+    "model": "gpt-oss-20b-11",
+    "object": "fine_tuning.job",
+    "organization_id": null,
+    "result_files": null,
+    "seed": 293331783,
+    "status": "pending",
+    "trained_tokens": null,
+    "training_file": "file-bc4dd04a1be8478aad0c61d721e03fcb",
+    "validation_file": "file-a802c836c3f042b399518a3d0f68caa0",
+    "estimated_finish": 1797767465,
+    "integrations": null,
+    "metadata": {
+      "base_model": "gpt-oss-20b",
+      "model_version": "11"
+    },
+    "method": {
+      "type": "supervised",
+      "dpo": null,
+      "reinforcement": null,
+      "supervised": {
+        "hyperparameters": {
+          "batch_size": 32,
+          "learning_rate_multiplier": 0.3,
+          "n_epochs": 1
+        }
+      }
+    },
+    "suffix": "fsi-r3-a-extract-e1-lr03-83a1",
+    "trainingType": "globalStandard"
+  }
+}

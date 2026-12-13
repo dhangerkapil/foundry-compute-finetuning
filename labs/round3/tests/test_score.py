@@ -23,6 +23,20 @@ def test_unparsed_scores_zero():
     assert not s["parsed"] and s["record_exact"] == 0.0 and s["field_f1"] == 0.0
 
 
+def test_invalid_or_missing_lists_score_zero_rows():
+    # F531: an empty gold list must not reward unparsed, absent or wrong-type output.
+    for pred in (None, {}, {**GOLD, "consistency": "none"}, {**GOLD, "consistency": None}):
+        s = score_item(pred, GOLD)
+        assert s["rows_f1"]["consistency"] == 0.0, pred
+    for pred in (None, {}, {"name": GOLD["name"]}):
+        assert score_item(pred, GOLD)["rows_f1"]["transactions"] == 0.0
+
+
+def test_explicit_empty_list_matches_empty_gold():
+    s = score_item(GOLD, GOLD)
+    assert s["rows_f1"]["consistency"] == 1.0 and s["rows_f1"]["transactions"] == 1.0
+
+
 def test_codes():
     s = score_item({"code": ["B", "A"]}, {"code": ["A", "B"]})
     assert s["code_exact"] == 1.0 and s["primary_accuracy"] == 0.0 and s["code_set_f1"] == 1.0

@@ -301,7 +301,7 @@ the same request can reuse its receipt. See
 can process data outside the resource's region; this lab uses the public benchmark
 ([training types](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#training-types)).
 
-Portal structure observed in E7 on 10 December 2026: project home → **Training** →
+Portal structure observed in our test subscription on 10 December 2026: project home → **Training** →
 **Start training** → **Train a model**. The wizard has **Basic details**
 (**Customization method**, **Model**, **Training type**), **Datasets**,
 **Optional settings**, and a **Submit** button. This confirms the navigation, not admission

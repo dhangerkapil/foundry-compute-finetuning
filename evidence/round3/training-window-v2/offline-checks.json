@@ -1,0 +1,68 @@
+{
+  "task": "T83",
+  "scope": "Offline operational interruption, byte-preserving ledger, immutable terminal collection and successor guard checks",
+  "runs": [
+    {
+      "job_id": "J1100",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_evaluate.py labs/round3/tests/test_select.py labs/round3/tests/test_ledger.py -q",
+      "summary": "56 passed in 374.60s (0:06:14)",
+      "output_sha256": "3e951b998a69cfa348f325c3b68d08f41900607b108721083112806de106b646"
+    },
+    {
+      "job_id": "J1101",
+      "status": "failed",
+      "exit_code": 1,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_training_window.py labs/round3/tests/test_terminal_collection.py labs/round3/tests/test_recovery_select.py -q",
+      "summary": "94 passed, 41 errors in 22.00s",
+      "output_sha256": "5063f7399cc011f47825ad899c01210b211907e149e2763f4b11666758260e21"
+    },
+    {
+      "job_id": "J1102",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_ledger.py -q",
+      "summary": "15 passed in 0.54s",
+      "output_sha256": "d26795b10077ae50bd3980cb1790768a89a445c6e951f3b481c8578bff38f1f9"
+    },
+    {
+      "job_id": "J1103",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_training_window.py -q",
+      "summary": "43 passed in 71.79s (0:01:11)",
+      "output_sha256": "d805bb8481d859704a879a8f68951f3ea0a32e431baf23c6fa08e038712d5d8c"
+    }
+  ],
+  "source_sha256": {
+    "labs/round3/evaluate.py": "11bf85a721fd21d7d13f7eae26ce76f5503a745a2fd8bdb122ea47c441f69caf",
+    "labs/round3/select.py": "fcbb40afc32e7887c695eb54db4fbddbc90dde58e84ee8b571bebab1f56bc3fc",
+    "labs/round3/ledger.py": "6d187f12deee6472471231da96e9524d9125799eab66d1e847ca12b1cac8dc58",
+    "labs/round3/recovery_select.py": "455cc9a4d74694fc701067361b5c2c070407efd0029f9eef33ee704aefc50642",
+    "labs/round3/terminal_collection.py": "ac19802b49b7bfd7a0fd3a198ef7c43401a248ed7cb5690aa886536a770e5365",
+    "labs/round3/training_window.py": "28cdb61bf3e6c536f51e6a35a3bec95fcc3339fffa5026d52da8be4ad7836453",
+    "labs/round3/tests/test_evaluate.py": "2b92f457c24946e298a492c35496c25236da080fa69d1d8138b15a62b61af168",
+    "labs/round3/tests/test_select.py": "672c01f17dfe7f5968503fdb7e7839d888d25fd32c9060d84d0d7a42508884ad",
+    "labs/round3/tests/test_ledger.py": "91d81e112417caae49adf978dc7c3e0c8112e7a3876c1d7a0bebd23497a3cba0",
+    "labs/round3/tests/test_recovery_select.py": "447e1c7bb7562a8e3e506acd9dd121f133419b90e53e4d81a6399a546c8417d5",
+    "labs/round3/tests/test_terminal_collection.py": "0a174689469197c8f2c3444b991be90a16d9ec18c448a243c8bdc75b2d416d7f",
+    "labs/round3/tests/test_training_window.py": "8ded2ad3af4636dcf337e71edb42a9de326262ba40536b2c30146f3a29b04ce0"
+  },
+  "failed_run_disposition": {
+    "J1101": "94 tests passed, 41 guard fixture errors: Windows rejects fromtimestamp(-84800). Fixed fixture literal UTC date; final J1103 guard run passes43 including two additional expiry-lock drain/ownership tests."
+  },
+  "live_claims": {
+    "successor_guard_launched": false,
+    "deadline_extended": false,
+    "tuned_validation_run": false,
+    "heldout_items_read": false
+  },
+  "real_cached_receipts_checked": [
+    "a-extract-e1-lr03",
+    "a-extract-e2-lr03",
+    "a-extract-e3-lr03",
+    "a-code-e1-lr03"
+  ],
+  "cached_check": "check_existing metadata-only validation passed all4 existing original OOM summaries, terminal status, events-billed-token estimate and results hashes; no writes or cloud calls"
+}

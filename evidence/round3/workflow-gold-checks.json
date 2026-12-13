@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "workflow_validation_gold_contract_checks",
+  "at": "2026-12-13T18:07:12.247168+00:00",
+  "checks": [
+    {
+      "job_id": "J1089",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_workflow_gold.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 31,
+      "pytest_seconds": 6.88,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1089/job.json",
+        "sha256": "7af88222986d6e834d7fbd42871e07deeec003f430846db5f85d918322734cc7"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1089/output.log",
+        "sha256": "571e014aed4f20450cb965967da149a95ab8021aa3a6f82f8085b21fd41a5776"
+      }
+    },
+    {
+      "job_id": "J1090",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_workflow_gold.py labs/round3/tests/test_workflows.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 88,
+      "pytest_seconds": null,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1090/job.json",
+        "sha256": "539be696251af754681804dae3f2d2b7bb45533f3d640ea0004ce93bf3168255"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1090/output.log",
+        "sha256": "9de3561cf356328b4691ecd6952d230adc565f76aacbee6d0a08d77bf3096888"
+      }
+    },
+    {
+      "job_id": "J1092",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_workflow_gold.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 41,
+      "pytest_seconds": 6.27,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1092/job.json",
+        "sha256": "533f3739a3ac49359838a2f7cf564f5a73603bf782eae610c475347dd2be2c7d"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1092/output.log",
+        "sha256": "b0bb797de52cb2b3131d2f8b7cb6ec424f42940206b313e571a25bd13ae95c21"
+      }
+    }
+  ],
+  "final_check": "J1092",
+  "source_snapshot": [
+    {
+      "path": "labs/round3/workflow_gold.py",
+      "sha256": "a5756728ffbf906c47843c38345de8c7dfa63dc2348d2634120307d2d8f5cafb"
+    },
+    {
+      "path": "labs/round3/tests/test_workflow_gold.py",
+      "sha256": "3f629e11b96c385e696a23ef9ff0d28d560bb6ac2fb43c72fb2a94f4f67b9d8f"
+    }
+  ],
+  "actual_sidecars_loaded": false,
+  "heldout_items_opened": false,
+  "cloud_calls": 0,
+  "limits": [
+    "Fake validation fixtures only; no real reviewed sidecars or live workflow capture yet.",
+    "Final41 cases test bindings, reviews, complete coverage and schema routes. Real independent deterministic ticket oracle coverage is settlement3B.",
+    "Positive3A,3C-US,3C-UK,3D-FNOL and3D-submission routing fixtures stub the adapter and verify exact gold/context/schema arguments; they do not prove these complete rules.",
+    "J1090 is an intermediate integration run of the then-current gold33 and unchanged workflow55 tests, not88 additional distinct cases.",
+    "Committed real sidecars, independent review/hash receipts, ingress contexts, sequential capture driver and live calibration remain pending."
+  ],
+  "receipt_sha256": "2cf16c52c88082ff58722570f84a264563a2db436983877b0424fb9375e60ddd"
+}

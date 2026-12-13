@@ -9,7 +9,7 @@ decide whether tuning it is worth the money (workshop plan (internal build note 
 **Build status (11 December 2026): MEASURED, BASE AND TUNED.** The saved
 `base` run uses the untuned gpt-oss-20b on Managed Compute for both model
 steps, because the untuned model cannot be deployed serverless in this
-subscription ([E7 check V1](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)). So the comparison is
+subscription ([Build check V1](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)). So the comparison is
 the model you can run without fine-tuning against the model you run after
 fine-tuning. The saved `tuned` run uses the tuned extractor and coder from
 Labs 1 and 2, on the same frozen cases with the same prompts. On the
@@ -212,14 +212,14 @@ or data, the run stops and asks for a new `--run` name. The untuned
 gpt-oss-20b is not offered as serverless in the test subscription; it runs on
 Managed Compute, which bills by the GPU hour, so delete it as soon as scoring
 ends. Note its creation and deletion times: `<base-hosting-usd>` is those
-hours times USD 3.95 per A100 GPU-hour. That rate is the estimate the E7
-portal showed ([E7 portal check](../../evidence/CHECKS.md#portal-checks)); it is
+hours times USD 3.95 per A100 GPU-hour. That rate is the estimate the portal in our test subscription
+showed ([Portal check in our test subscription](../../evidence/CHECKS.md#portal-checks)); it is
 UNVERIFIED against the [pricing page](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/),
 which loads Managed Compute prices dynamically. Managed Compute bills
 accelerators times instances times hours times the hourly rate
 ([Learn: Managed Compute](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview))
 ([Learn: gpt-oss deployment options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss),
-[E7 check V1](../../evidence/CHECKS.md)).
+[Build check V1](../../evidence/CHECKS.md)).
 
 ### 4. Rules: apply the Reg E and Reg Z clocks
 
@@ -366,7 +366,7 @@ below zero, report a regression. If it includes zero, report "no significant
 difference", which is a valid result. Always read
 the realistic split beside the synthetic test split: synthetic text is
 templated and overstates accuracy ([pack limitation](../../data/packs/a-extract/README.md#known-limitation-templated-synthetic-text)).
-The interval resamples cases, not model answers. In the E7 build a second
+The interval resamples cases, not model answers. In the build environment a second
 run of the same untuned base moved critical-field extraction by about 8
 points, and that interval excluded zero
 ([repeat check](../../evidence/lab03a/README.md#repeat-check-base-mc6c-same-base-second-gpu-not-the-before)),
@@ -404,7 +404,7 @@ shows how much work that is. Tuned models also add an hourly hosting fee for ser
 deployments, so the saving must cover it at your volume
 ([deploy fine-tuned models](https://learn.microsoft.com/azure/foundry/fine-tuning/deploy-fine-tuned-models),
 [cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
-The table filled in from the E7 build, with the measured intervals and a
+The table filled in from the build environment, with the measured intervals and a
 decision for each step, is in the
 [evidence pack](../../evidence/lab03a/README.md#priced-decision-for-each-step-measured).
 Compare your decisions with it.
@@ -418,8 +418,7 @@ lifts the gate over the target or cuts review time.
 **If it goes wrong.** If a cost cell says `n/a (no price route given)`, pass
 `--extract-price` and `--code-price`, one serving route per step: `tuned` or
 `oss120b` (token rates from `evidence/lab00/prices.json`) or `managed-compute`
-(USD 3.95 per A100 GPU-hour, one GPU observed in Lab 0; the rate is the
-estimate the E7 portal showed, [E7 portal check](../../evidence/CHECKS.md#portal-checks),
+(USD 3.95 per A100 GPU-hour, one GPU observed in Lab 0; the rate is the estimate the portal in our test subscription showed, [Portal check in our test subscription](../../evidence/CHECKS.md#portal-checks),
 UNVERIFIED against the [pricing page](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/),
 which loads Managed Compute prices dynamically).
 If it says `unavailable`, a step runs on an hourly route (Managed Compute, or
@@ -470,6 +469,6 @@ is in `evidence/RESOURCES.md`.
 - [Microsoft Learn: fine-tuning cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
 - [Microsoft Learn: Managed Compute overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
 - [Microsoft Foundry Models pricing, Managed Compute section (prices load dynamically)](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)
-- [E7 portal check: Managed Compute A100 hourly estimate](../../evidence/CHECKS.md#portal-checks)
+- [Portal check in our test subscription: Managed Compute A100 hourly estimate](../../evidence/CHECKS.md#portal-checks)
 - [Azure OpenAI pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
 - [Track A extraction pack](../../data/packs/a-extract/README.md) and [dispute categories](../../data/taxonomies/dispute_categories.json)

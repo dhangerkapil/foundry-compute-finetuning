@@ -18,6 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import measure_complexity as mc  # noqa: E402
 
+MARK = "<!-- deviations: written by hand, kept when this file is regenerated -->"
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "evidence" / "round3"
 COLS = [("n", "n"), ("tokens_median", "Tokens median"), ("tokens_p90", "p90"), ("tokens_max", "max"),
@@ -74,7 +76,11 @@ def main() -> int:
         for split, subs in splits.items():
             for sub, s in subs.items():
                 lines.append(f"| {pack} | {split} | {sub} | " + " | ".join(mc.fmt(s.get(k)) for k, _ in COLS) + " |")
-    (OUT / "complexity.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    # The deviations section below MARK is written by hand from these tables (lead decision O25);
+    # regenerating keeps it, so update its figures when the measured values change.
+    old = (OUT / "complexity.md").read_text(encoding="utf-8") if (OUT / "complexity.md").exists() else ""
+    kept = "\n" + old[old.index(MARK):] if MARK in old else ""
+    (OUT / "complexity.md").write_text("\n".join(lines) + "\n" + kept, encoding="utf-8", newline="\n")
     print("\n".join(lines))
     return 0
 

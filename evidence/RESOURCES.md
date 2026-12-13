@@ -483,7 +483,7 @@ all local evidence and original receipts
 | file-d6b0e7b2aa3448debde351e70ef00635 | file | 2026-12-13T04:50:59+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
 | ftjob-1418667cd2984c53b972db75bb7d26c3 | job | 2026-12-13T04:51:08+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
 | fsi-r2-a-extract-o20a | deployment | 2026-12-13T05:08:58+00:00 | T78 | 2026-12-13T07:08:58.086636+00:00 | deleted |
-| fsi-lab01-r3base-82b | managed_compute_deployment | 2026-12-13T08:55:00+00:00 | T82 | 2026-12-13T10:54:43.878782+00:00 | active |
+| fsi-lab01-r3base-82b | managed_compute_deployment | 2026-12-13T08:55:00+00:00 | T82 | 2026-12-13T10:54:43.878782+00:00 | deleted |
 
 ## T35 completed deployment cleanup, 13 December 2026
 
@@ -537,3 +537,67 @@ Sources: [original retention](lab01/terminal-retention.json),
 [deletion journal](lab01/t35/cleanup-20261213.json),
 [absence proof](lab01/t35/absence-20261213.json),
 [local hash audit](lab01/t35/independent-audit-20261213.json).
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-bc4dd04a1be8478aad0c61d721e03fcb | file | 2026-12-13T17:15:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-a802c836c3f042b399518a3d0f68caa0 | file | 2026-12-13T17:15:30+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-420f0f7f3858467ba26eab064603f208 | job | 2026-12-13T17:15:40+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-da548fa00e9943d48d7a1810f61c93cd | job | 2026-12-13T17:16:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-7fbd617969ff4d8392df46599b467b86 | job | 2026-12-13T17:17:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| file-eec427875b1d4e1694c49f7d9e664021 | file | 2026-12-13T17:18:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-8cc029c91f65465fb253eafcf8f5b5bf | file | 2026-12-13T17:18:34+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-a6ac8ce7f561438cba436f0c7cf718be | job | 2026-12-13T17:18:43+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-f3472cef15424e05af7257a34268f92f | job | 2026-12-13T17:19:22+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-c20f69768785475ba071ad02634c8df6 | job | 2026-12-13T17:19:55+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| file-04da3113adaf4611bc3a34a53dd38544 | file | 2026-12-13T17:21:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-f45a50c089f643bca0d2c55fd483bf1d | file | 2026-12-13T17:21:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-8d7f15f929fb460c8ac694a8bc00d555 | job | 2026-12-13T17:21:36+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-34a6d308c642494dbec2e069fd2d2727 | job | 2026-12-13T17:22:41+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-c8bbb1925a2d4b2580614d3de54c0827 | job | 2026-12-13T17:23:33+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| file-b9a1558209054d24aa69e4d237030d30 | file | 2026-12-13T17:24:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-bc2a1d86c7bf4038be64d020b6d47392 | file | 2026-12-13T17:24:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-9215636e2993471397f20ac64562c66a | job | 2026-12-13T17:24:32+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-946ec73b183e4a52863e68c26e477746 | job | 2026-12-13T17:24:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-854c5a7b3b84426dbe7967212470b3b5 | job | 2026-12-13T17:25:12+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-3a0c8581ac9e4bea834d0199fb72f972 | file | 2026-12-13T17:53:32+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-52ee02efc0b545378bb0a4d3e544b87a | file | 2026-12-13T18:13:03+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-ac49ec2a9c96490fb55c455dd19ba612 | file | 2026-12-13T18:21:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-b283ab88e4464d959e166228e418dcc4 | file | 2026-12-13T18:21:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-6f2e601cea3c4ce5b72c6b83b5ebb9b3 | job | 2026-12-13T18:21:36+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-99c339127db74a79b6fd1241bc0da787 | job | 2026-12-13T18:22:14+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-cec16fd730224cb5b84b38b97de64ffb | job | 2026-12-13T18:23:03+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-3e1a4733789c411182bb56fef9b9f0ff | file | 2026-12-13T18:47:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-872c848ea1cb4401aaa5e97768192e5f | file | 2026-12-13T19:09:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+| --- | --- | --- | --- | --- | --- |
+| round3-training-secondary | AIServices account (S0) | 2026-12-13T20:08:42+00:00 | T83 | 2026-12-21T19:30:00+00:00 | active; project and training-list readiness verified |
+| round3-training-secondary-project | Foundry child project | 2026-12-13T21:49:43+00:00 | T83 | 2026-12-21T19:30:00+00:00 | active; remove with owned account |
+| round3-training-secondary-access | scoped data-role assignment | 2026-12-13T21:51:09+00:00 | T83 | 2026-12-21T19:30:00+00:00 | active; remove with owned account |
+
+Q80 secondary account alias only. Exact identity and cleanup target remain in the ignored `.env.round3-secondary`. [Provisioning and readiness receipt](round3/secondary-capacity/provisioning.json) confirms the account and child project succeeded, Entra-only access, scoped data access and a successful training-list GET at 2026-12-13 21:52 UTC. No training or serving deployment was created during provisioning. Delete the exact owned account after T83 releases it, by the date above.
+
+
+
+
+## T83 training artifacts
+
+These rows track result files and recovery admissions. Use the candidate admission or terminal receipt to identify its exact resource binding; original and additional recovery resources have distinct account hashes.
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-5be6cd725a8941f8b20e427ed12ee9f6 | file | 2026-12-13T20:02:15+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-a194dc24af5247b7a8fb12aa0330c8fa | file | 2026-12-13T20:03:31+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-90a0144b17f242248cc0915cbb53d255 | file | 2026-12-13T20:35:09+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-9713bd2287c64885acbc20b4a8e7d818 | file | 2026-12-13T20:54:02+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-61b63d3965e54da7a83487c36f456436 | file | 2026-12-13T21:29:07+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-6e961e98d99245b9ae3ca13e7f432fa7 | file | 2026-12-13T21:54:43+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-1c0c98c16c83474489bab738161230a3 | file | 2026-12-13T22:03:38+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-e220fe62d0aa40e386784ef922a022dd | file | 2026-12-13T22:03:49+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |

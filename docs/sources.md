@@ -46,7 +46,7 @@ Only public sources are used. Microsoft-internal material is not cited anywhere 
 - [Role-based access control for Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)
 - [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices) and the [MAI Models query for East US 2](https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27MAI%20Models%27%20and%20armRegionName%20eq%20%27eastus2%27)
 - [Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/)
-- [Microsoft Foundry Models pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/). Managed Compute prices load dynamically; the workshop's GPU-hour figure is an E7 portal estimate
+- [Microsoft Foundry Models pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/). Managed Compute prices load dynamically; the workshop's GPU-hour figure is a portal estimate from our test subscription
 
 ## Microsoft announcements
 
@@ -95,7 +95,7 @@ Only public sources are used. Microsoft-internal material is not cited anywhere 
 
 ## Workshop evidence (this repository)
 
-- [E7 model catalog snapshot, East US 2, 10 December 2026](../evidence/t4-catalog-snapshot-eastus2.json)
+- [Model catalog snapshot from our test subscription, East US 2, 10 December 2026](../evidence/t4-catalog-snapshot-eastus2.json)
 - [Verification log](../evidence/CHECKS.md)
 - [Fixture evidence pack (illustrative, no model claim)](../evidence/fixture/scorecard.md)
 - [Harness statistics](../harness/fsi_ft/stats.py)

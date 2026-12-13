@@ -195,9 +195,9 @@ see the actual outputs and errors behind the totals.
 
 **What just happened.** The base model read the complaint twice, once for
 extraction and once for coding. The tuned comparison uses those same frozen
-prompts and cases. In E7, the untuned gpt-oss-20b baseline used Managed
+prompts and cases. In our test subscription, the untuned gpt-oss-20b baseline used Managed
 Compute, because its serverless base route was unsupported
-([E7 V1 evidence](../../evidence/CHECKS.md),
+([Build check V1](../../evidence/CHECKS.md),
 [Learn: gpt-oss options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)).
 This shows the model you can run without fine-tuning compared with the model
 you run after fine-tuning. The saved
@@ -419,6 +419,6 @@ Three questions:
 - [Learn: gpt-oss deployment options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)
 - [Learn: Managed Compute](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
 - [Learn: fine-tuning cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
-- [E7 checks](../../evidence/CHECKS.md)
+- [Build checks](../../evidence/CHECKS.md)
 - [Lab 3C evidence](../../evidence/lab03c/README.md)
 - [FCA category verification receipt](../../evidence/lab03c/fca-source-verification.json)

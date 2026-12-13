@@ -35,7 +35,7 @@ and regressions as measured outcomes
 2. Validate each frozen pack with `python -m labs.lab01.live validate --pack
    <pack>`. Preserve the data, prompt, schema and taxonomy manifests. Training
    uses only `train.jsonl` and `val.jsonl`.
-3. Establish a bounded Managed Compute baseline lifecycle. The current E7 route
+3. Establish a bounded Managed Compute baseline lifecycle. The current route in our test subscription
    uses untuned `gpt-oss-20b` on Managed Compute, while tuned serving is Global
    Standard. The service version systems differ; base-weight identity and
    runtime/quantization equality remain **UNVERIFIED**
@@ -208,7 +208,7 @@ actual supported subsets, as listed in [Lab 2](../labs/lab02.md#4-score-the-tune
 | Training remains queued | Continue with the successful pre-trained artifact; preserve the participant receipt. |
 | No successful tuned artifact exists | Mark the before/after comparison incomplete. Teach the data and baseline steps without inventing a tuned score. |
 | Tuned output is empty or invalid | Keep it in the denominator. Read the saved diagnostics before designing a new experiment. |
-| HTTP 429 retries exhausted | Start with notebook `EVAL_CONCURRENCY = 1` or CLI `--concurrency 1`; lower a higher setting and resume the original run key/cache after any reported retry interval. The supported integer range is 1 to 32. Keep all unresolved attempt reservations and the frozen request unchanged; never erase the ledger to bypass its cap (E7 retry exhaustion (internal build note omitted), [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)). |
+| HTTP 429 retries exhausted | Start with notebook `EVAL_CONCURRENCY = 1` or CLI `--concurrency 1`; lower a higher setting and resume the original run key/cache after any reported retry interval. The supported integer range is 1 to 32. Keep all unresolved attempt reservations and the frozen request unchanged; never erase the ledger to bypass its cap (retry exhaustion in the build environment (internal build note omitted), [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)). |
 | Gate accepts zero cases | Report zero coverage and undefined accepted precision. Keep the predeclared 99% target. |
 | Missing telemetry or price | Label it unavailable. A schematic curve or fixture rate is not live evidence. |
 | Confidence interval spans zero | Report no significant difference, with cost and realistic-set results beside it. |

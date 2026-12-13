@@ -279,14 +279,20 @@ def dispute_rules(facts: dict) -> dict:
       cycles and never more than 90 days (c)(2); the 90-day bound is used.
       1026.12(c) quality claims have no 1026.13 clock.
     Unknown inputs give UNKNOWN, never a later deadline.
+    Each transaction's clocks start from its own notice: the earliest contact that
+    names it (tx notice_date), which is later than the case notice when a later
+    contact adds the transaction (F529). The row then records that notice_date.
     """
     rail, locale = facts.get("card_rail", UNKNOWN), facts.get("locale", "US")
-    statement, notice = _d(facts.get("statement_date")), _d(facts.get("notice_date"))
+    statement, case_notice = _d(facts.get("statement_date")), _d(facts.get("notice_date"))
     first_dep = _d(facts.get("first_deposit_date"))
     out = []
     for tx in facts.get("transactions", []):
+        notice = _d(tx.get("notice_date")) or case_notice
         reg, ref = regulation_for(tx.get("code"), rail, locale)
         row = {"code": tx.get("code"), "regulation": reg, "reg_ref": ref}
+        if notice != case_notice:
+            row["notice_date"] = notice.isoformat()
         if reg not in ("Reg E", "Reg Z"):
             out.append(row)
             continue
@@ -1624,15 +1630,21 @@ def generate_packet(rng: random.Random) -> dict:
                          ("Contact centre" if locale == "UK" else "Contact center")
                          if kind in ("call_note", "chat") else "Branch", body)
         contacts_docs.append((kc, docs_entry))
-    # notice: earliest contact; an earlier phone call the cardholder says they made counts
+    # notice: earliest contact; an earlier phone call the cardholder says they made counts.
+    # notice_date drives the rendered block date below; the gold notice is resolved after
+    # the merchant documents, because a cardholder's forwarding email to the bank is a
+    # contact too and can come first (F552).
     if earlier_call:
-        claims.add("notice_date", k_of[("contact", 0)], call_date.isoformat(), "notice")
-        claims.add("notice_channel", k_of[("contact", 0)], "phone", "notice")
         notice_date, notice_channel = call_date, "phone"
     else:
-        claims.add("notice_date", k_of[("contact", 0)], contact_dates[0].isoformat(), "notice")
-        claims.add("notice_channel", k_of[("contact", 0)], CHANNELS[kinds[0]], "notice")
         notice_date, notice_channel = contact_dates[0], CHANNELS[kinds[0]]
+    # (date, document, channel) of each customer-to-bank contact; a tie keeps the earlier entry
+    notices = [(notice_date, k_of[("contact", 0)], notice_channel)]
+    # the same per transaction: the contact that first names it, and later forwards of its reply (F529)
+    tx_notices = {ti: [(call_date, k_of[("contact", 0)], "phone")] if earlier_call and intro[ti] == 0 else []
+                  for ti in range(len(txs))}
+    for ti in range(len(txs)):
+        tx_notices[ti].append((contact_dates[intro[ti]], k_of[("contact", intro[ti])], CHANNELS[kinds[intro[ti]]]))
     # ---- merchant documents
     order_refs: dict = {}  # one order or receipt number per payment, however many replies quote it
     mdocs = {}
@@ -1655,6 +1667,7 @@ def generate_packet(rng: random.Random) -> dict:
                 body = _cardholder_forward(rng, body, f"{case['holder']['full']} <{case['email']}>", dstr, bank=True)
                 source = "Cardholder email"
                 noise.append("forwarded")
+                notices.append((md["date"] + _dt.timedelta(days=1), km, "email"))
             mdocs[km] = Doc("Bank letter", dstr, source, body, ["superseded"] if md["replaced"] else [])
             continue
         tx = txs[md["i"]]
@@ -1749,10 +1762,18 @@ def generate_packet(rng: random.Random) -> dict:
             body = _cardholder_forward(rng, body, f"{case['holder']['full']} <{case['email']}>", dstr)
             source = f"Cardholder email (forwarding {tx['brand']})"
             noise.append("forwarded")
+            # the cardholder's email to the bank is a contact about this charge (F552, F529)
+            fwd = (md["date"] + _dt.timedelta(days=1), km, "email")
+            notices.append(fwd)
+            tx_notices[md["i"]].append(fwd)
         mdocs[km] = Doc("Merchant reply", dstr, source, body,
                         ["superseded"] if md["replaced"] else [])
     if superseded:
         noise.append("superseded_document")
+    gold_notice = min(notices, key=lambda n: n[0])
+    claims.add("notice_date", gold_notice[1], gold_notice[0].isoformat(), "notice")
+    claims.add("notice_channel", gold_notice[1], gold_notice[2], "notice")
+    tx_notice = {ti: min(c, key=lambda n: n[0])[0] for ti, c in tx_notices.items()}
     # ---- proof
     proof_docs = {}
     if proof:
@@ -1783,6 +1804,9 @@ def generate_packet(rng: random.Random) -> dict:
             title = "ATM receipt"
             body = (f"{tx['brand'].upper()}\nDATE {fmt_date(tx['tdate'], 'us' if locale == 'US' else 'uk')}\n"
                     f"WITHDRAWAL REQUESTED {money_str(tx['value'])}\nCASH DISPENSED 0.00\nTRANSACTION INCOMPLETE")
+            # the receipt states the withdrawal's date and amount (F530); the statement still wins
+            claims.add(base + ".amount", kp, money_str(tx["value"]), "receipt")
+            claims.add(base + ".transaction_date", kp, tx["tdate"].isoformat(), "receipt")
         elif code in ("DSP-FR-01", "DSP-FR-02", "DSP-FR-03", "DSP-FR-05"):
             title = "Card status screen"
             dstr = say_date(rng, notice_date + _dt.timedelta(days=rng.randint(0, 2)), locale)
@@ -1914,7 +1938,8 @@ def generate_packet(rng: random.Random) -> dict:
     facts = {"card_rail": rail, "locale": locale, "statement_date": top["statement_date"]["value"],
              "first_deposit_date": top["first_deposit_date"]["value"], "notice_date": top["notice_date"]["value"],
              "transactions": [{"code": codes_in_order[p], "transaction_date": gold_txs[p]["transaction_date"]["value"],
-                               "transaction_type": gold_txs[p]["transaction_type"]["value"]}
+                               "transaction_type": gold_txs[p]["transaction_type"]["value"],
+                               "notice_date": tx_notice[order[p]].isoformat()}
                               for p in range(len(order))]}
     if len({d.date for d in docs}) >= 3:
         noise.append("mixed_date_formats")
@@ -1922,7 +1947,7 @@ def generate_packet(rng: random.Random) -> dict:
     meta = {"workflow": "3A", "locale": locale, "noise_ops": sorted(set(noise)), "layout": layout,
             "gold_class": CODE_ISSUE[codes_in_order[primary_pos]], "linked_codes": {"dispute_category": case_codes},
             "transaction_codes": codes_in_order, "case_codes": case_codes, "rules": dispute_rules(facts),
-            "documents": len(docs), "notice": {"date": notice_date.isoformat(), "channel": notice_channel}}
+            "documents": len(docs), "notice": {"date": gold_notice[0].isoformat(), "channel": gold_notice[2]}}
     return {"text": text, "target": target, "renderer": "packet", "meta": meta}
 
 
@@ -1945,12 +1970,87 @@ GENERATORS = {("a-extract", "dispute"): gen_extract, ("a-code", "dispute"): gen_
 # ------------------------------------------------------------------ checks
 
 DATE_FIELDS = ("statement_date", "account_opening_date", "first_deposit_date", "notice_date")
+_HEAD = re.compile(r"=== Document \d+ of \d+: (.*?), (.*), (.*?) ===")
+PROOF_TYPES = ("Receipt", "Order confirmation", "Booking confirmation", "ATM receipt")
+
+
+def _day(s: str, locale: str) -> _dt.date | None:
+    """A date as fmt_date or say_date writes it."""
+    for f in ("%Y-%m-%d", "%B %d, %Y", "%d %b %Y", "%b %d, %Y", "%d/%m/%Y" if locale == "UK" else "%m/%d/%Y"):
+        try:
+            return _dt.datetime.strptime(s.strip(), f).date()
+        except ValueError:
+            pass
+    return None
+
+
+def _check_notice_and_proofs(docs: list[str], target: dict, meta: dict) -> list[str]:
+    """F552: no customer-to-bank contact before notice_date. F529: each transaction's clocks
+    start at a contact that names it, never before. F530: a proof's printed date is gold."""
+    out = []
+    locale = meta["locale"]
+    heads = [_HEAD.match(body.splitlines()[0]) for body in docs]
+    day = [_day(h.group(2), locale) if h else None for h in heads]
+    contact = [bool(h) and (h.group(1) in CONTACT_TYPES.values() or h.group(3).startswith("Cardholder email"))
+               for h in heads]
+    notice = _d(target["notice_date"]["value"])
+    for k, body in enumerate(docs, start=1):
+        if contact[k - 1] and notice and day[k - 1] and day[k - 1] < notice:
+            out.append(f"notice_date {notice} is after customer contact document {k} ({day[k - 1]})")
+    rows = meta.get("rules", {}).get("transactions", [])
+    for p, (tx, row) in enumerate(zip(target["transactions"], rows)):
+        start = _d(row.get("notice_date")) or notice
+        if start is None or "resolve_by" not in row or row["resolve_by"] == UNKNOWN:
+            continue
+        k_in = tx["claimed_issue"]["source_document"]
+        if not k_in or not day[k_in - 1]:
+            continue
+        names = [day[k_in - 1]]
+        call = re.search(r"I already phoned you about this on (.+?) but", docs[k_in - 1])
+        if call and _day(call.group(1), locale):
+            names.append(_day(call.group(1), locale))   # an earlier call reported in the introducing contact
+        amt = tx["amount"]["value"]
+        for k, body in enumerate(docs, start=1):
+            if (amt != UNKNOWN and heads[k - 1] and heads[k - 1].group(3).startswith("Cardholder email (forwarding")
+                    and day[k - 1] and appears(amt, body, "amount")):
+                names.append(day[k - 1])
+        if start < min(names):
+            out.append(f"transactions[{p}]: clocks start {start}, before the first contact naming it ({min(names)})")
+        if start > day[k_in - 1]:
+            out.append(f"transactions[{p}]: clocks start {start}, after the contact that raises it")
+        if "acknowledge_by" in row and row["acknowledge_by"] != (start + _dt.timedelta(days=30)).isoformat():
+            out.append(f"transactions[{p}]: acknowledge_by does not follow its notice {start}")
+        if "provisional_credit_by" in row:
+            if row["provisional_credit_by"] != add_business_days(start, 20 if row["new_account"] == "yes" else 10).isoformat():
+                out.append(f"transactions[{p}]: provisional_credit_by does not follow its notice {start}")
+            if row["resolve_by"] not in ((start + _dt.timedelta(days=45)).isoformat(),
+                                         (start + _dt.timedelta(days=90)).isoformat()):
+                out.append(f"transactions[{p}]: resolve_by does not follow its notice {start}")
+    for k, body in enumerate(docs, start=1):
+        h = heads[k - 1]
+        if not h or h.group(1) not in PROOF_TYPES:
+            continue
+        dm = re.search(r"^(?:DATE|Date:) (.+)$", body, re.M)
+        am = re.search(r"^(?:WITHDRAWAL REQUESTED|Total:) (.+)$", body, re.M)
+        printed = _day(dm.group(1), locale) if dm else None
+        shown = re.search(r"\d[\d,]*\.\d{2}", am.group(1)) if am else None
+        if not printed or not shown:
+            continue
+        codes = meta.get("transaction_codes", [])
+        for p, tx in enumerate(target["transactions"]):
+            if p < len(codes) and codes[p] == "DSP-AP-02":
+                continue   # a cash receipt dates the cash payment, not the card charge
+            if (tx["amount"]["value"] != UNKNOWN and float(tx["amount"]["value"]) == float(shown.group(0).replace(",", ""))
+                    and tx["transaction_date"]["value"] == UNKNOWN):
+                out.append(f"transactions[{p}].transaction_date UNKNOWN but proof document {k} prints {printed}")
+    return out
 
 
 def _check_extract(text: str, target: dict, meta: dict) -> list[str]:
     out = []
     docs = split_documents(text)
     n = len(docs)
+    out += _check_notice_and_proofs(docs, target, meta)
     if not 3 <= n <= 6:
         out.append(f"{n} documents, expected 3 to 6")
     for f in DATE_FIELDS:

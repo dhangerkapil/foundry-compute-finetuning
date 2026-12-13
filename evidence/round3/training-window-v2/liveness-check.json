@@ -1,0 +1,50 @@
+{
+  "task": "T83",
+  "at": "2026-12-13T20:02:42.737Z",
+  "plan_sha256": "1582b3a7307d89f8126bbb0bb9b527e322923a35d56c9fd8f9f61e881bb194d1",
+  "delete_by": "2026-12-20T19:30:00+00:00",
+  "source_commit": "7bd6cb8e8bf0ae6e25206230ea11ade6be96f0b1",
+  "script_sha256": "3d2afb748a0c4f6d4b4754ef682d919463278160e0acad76d717e33acc827344",
+  "monitor": {
+    "id": "M5",
+    "name": "t83-window-liveness",
+    "every_minutes": 5,
+    "precheck": "always"
+  },
+  "checks": [
+    {
+      "outcome": "failed_before_launch",
+      "reason": "Windows PowerShell stripped quotes in inline Python; corrected to numeric lock result"
+    },
+    {
+      "outcome": "relaunch_admitted",
+      "job_id": "J1111",
+      "replaces_local_job": "J1105",
+      "prior_failure": "TimeoutExpired",
+      "same_absolute_horizon": true
+    },
+    {
+      "outcome": "no_duplicate_launch",
+      "observed_stdout": "Durable T83 owner remains registered: J1111"
+    }
+  ],
+  "latest_runtime_observation": {
+    "at": "2026-12-13T20:02:24+00:00",
+    "status": "collecting",
+    "collected_terminal": [
+      "a-code-e1-lr03",
+      "a-code-e3-lr03",
+      "a-extract-e1-lr03",
+      "a-extract-e2-lr03",
+      "a-extract-e3-lr03"
+    ],
+    "errors": [
+      {
+        "candidate_id": "a-code-e2-lr03",
+        "error_type": "RequestNotSentError"
+      }
+    ]
+  },
+  "cloud_training_resubmitted": false,
+  "deadline_renewed": false
+}

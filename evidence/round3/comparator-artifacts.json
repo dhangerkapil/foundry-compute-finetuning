@@ -1,0 +1,167 @@
+{
+  "task": "T83",
+  "purpose": "Artifact inventory only; no serving readiness, held-out result or gain is claimed",
+  "preregistration_reference": {
+    "path": "evidence/round3/preregistration.json",
+    "sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+    "commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85"
+  },
+  "packs": {
+    "a-extract": {
+      "round1": {
+        "status": "historical",
+        "model": "gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01",
+        "job_id": "ftjob-4d63dc794f604600bcf5871f126ac20a",
+        "reference": {
+          "path": "evidence/lab01/trackA/training-status.json",
+          "sha256": "56a6452bfdb5dbf6e54f4703e39dad29eb8a5a91b1985e7b64df91c4bbcc2ead",
+          "commit": "c7a95016646d45d901c1850c675296d4d42ec40b"
+        },
+        "paired": false,
+        "note": "Historical round-1 training artifact. New frozen comparisons must declare prompts and serving separately."
+      },
+      "round2": {
+        "status": "artifact_available",
+        "model": "gpt-oss-20b-11.ft-997672a2b1e443c58da05de6f7f658a0-fsi-r2-a-extract-e1-lr03-78a1",
+        "job_id": "ftjob-997672a2b1e443c58da05de6f7f658a0",
+        "reference": {
+          "path": "evidence/round2/o20-a-extract-selection.json",
+          "sha256": "7ecf5793fdc79e3f77890125073b08093be7875fe918c1a52ab13a282259ee90",
+          "commit": "7d7182643363e5f84f0b2e010f4e71c7e5d71aec"
+        },
+        "request_options": {
+          "reasoning_effort": "medium",
+          "max_completion_tokens": 8192,
+          "temperature": 1
+        },
+        "validation_gate": "failed",
+        "exploratory": true,
+        "note": "A-extract remains exploratory after failing its invalid-output gate."
+      },
+      "round3": {
+        "status": "pending_validation_selection",
+        "planned_epochs": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "a-code": {
+      "round1": {
+        "status": "historical",
+        "model": "gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01",
+        "job_id": "ftjob-19daead453bb447cb7eb132a94034f49",
+        "reference": {
+          "path": "evidence/lab02/trackA/training-status.json",
+          "sha256": "f5f38d0e4b65d08561818040b30ed5da91dfa1db4ed00a90cde92cca07ab9fbb",
+          "commit": "93c5ec5afd41758e1ab746ca0128f52c5fc0fda6"
+        },
+        "paired": false,
+        "note": "Historical round-1 training artifact. New frozen comparisons must declare prompts and serving separately."
+      },
+      "round2": {
+        "status": "unavailable",
+        "reason": "round 2: not run (T78 O20 trained a-extract and b-code only); Q74 confirms no retrospective job"
+      },
+      "round3": {
+        "status": "pending_validation_selection",
+        "planned_epochs": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "b-extract": {
+      "round1": {
+        "status": "historical",
+        "model": "gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01",
+        "job_id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+        "reference": {
+          "path": "evidence/lab01/trackB/training-status.json",
+          "sha256": "f238ab61188fde2a6787e4d2cb3bd3dc65ccf014195320004538ee71b93a87aa",
+          "commit": "c7a95016646d45d901c1850c675296d4d42ec40b"
+        },
+        "paired": false,
+        "note": "Historical round-1 training artifact. New frozen comparisons must declare prompts and serving separately."
+      },
+      "round2": {
+        "status": "unavailable",
+        "reason": "round 2: not run (T78 O20 trained a-extract and b-code only); Q74 confirms no retrospective job"
+      },
+      "round3": {
+        "status": "pending_validation_selection",
+        "planned_epochs": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "b-code": {
+      "round1": {
+        "status": "historical",
+        "model": "gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01",
+        "job_id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+        "reference": {
+          "path": "evidence/lab02/trackB/training-status.json",
+          "sha256": "950d300a9e40ca80191f8cc5455ee75be6d29e3bc5f510c6808ce423f3dc5b55",
+          "commit": "93c5ec5afd41758e1ab746ca0128f52c5fc0fda6"
+        },
+        "paired": false,
+        "note": "Historical round-1 training artifact. New frozen comparisons must declare prompts and serving separately."
+      },
+      "round2": {
+        "status": "artifact_available",
+        "model": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+        "job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+        "reference": {
+          "path": "evidence/round2/o20-b-code-selection.json",
+          "sha256": "7ee0c50c6f7a9008d769a3da986804a97491c9abd53743357c719729a1d13e72",
+          "commit": "6e550039a2d77ccc59d0720c590e13689c699c5d"
+        },
+        "request_options": {
+          "reasoning_effort": "high",
+          "max_completion_tokens": 8192,
+          "temperature": 1
+        },
+        "validation_gate": "passed",
+        "exploratory": false,
+        "note": "Selected by T78 validation only."
+      },
+      "round3": {
+        "status": "pending_validation_selection",
+        "planned_epochs": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "comparators": {
+    "base-managed": {
+      "model": "gpt-oss-20b",
+      "serving": "managed",
+      "live_identity": "pending frozen evaluation admission"
+    },
+    "oss120b": {
+      "model": "gpt-oss-120b",
+      "serving": "serverless",
+      "live_identity": "pending frozen evaluation admission"
+    },
+    "frontier": {
+      "model": "gpt-6-astra",
+      "model_version": "2026-09-03",
+      "serving": "serverless",
+      "price_reference": {
+        "path": "evidence/lab00/prices.json",
+        "sha256": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca",
+        "commit": "08bb0b74252dabb812938ae694bcb3de3e8749f3"
+      },
+      "live_identity": "pending frozen evaluation admission"
+    }
+  },
+  "heldout_items_opened": false
+}

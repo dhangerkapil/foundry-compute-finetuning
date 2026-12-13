@@ -384,7 +384,7 @@ scoped evaluation cleanup instructions (internal build note omitted).
 - [Learn: gpt-oss deployment options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)
 - [Learn: Managed Compute](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
 - [Learn: fine-tuning cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
-- [E7 checks](../../evidence/CHECKS.md)
+- [Build checks](../../evidence/CHECKS.md)
 - [FCA category verification receipt](../../evidence/lab03c/fca-source-verification.json)
 - [Lab 3C paired report](../../evidence/lab03c/scorecard.md)
 - [Lab 3D paired report](../../evidence/lab03d/scorecard.md)

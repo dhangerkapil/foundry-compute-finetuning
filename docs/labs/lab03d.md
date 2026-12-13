@@ -186,8 +186,8 @@ evaluation in `evidence/lab03d/base/`. Keep both data splits in the report.
 
 **What just happened.** Two model steps read each case. The submission
 appetite step read the fixed guideline and original submission text using
-an untuned model. In E7, the untuned gpt-oss-20b baseline used Managed Compute
-([E7 V1 evidence](../../evidence/CHECKS.md),
+an untuned model. In our test subscription, the untuned gpt-oss-20b baseline used Managed Compute
+([Build check V1](../../evidence/CHECKS.md),
 [Learn: gpt-oss options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)).
 This shows the model you can run without fine-tuning compared with the model
 you run after fine-tuning. Tuned and mixed comparisons reuse the exact saved
@@ -436,6 +436,6 @@ Three questions:
 - [Lines of business, original workshop taxonomy](../../data/taxonomies/lines_of_business.json)
 - [Learn: gpt-oss deployment options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)
 - [Learn: fine-tuning cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
-- [E7 checks](../../evidence/CHECKS.md)
+- [Build checks](../../evidence/CHECKS.md)
 - [Lab 3D evidence](../../evidence/lab03d/README.md)
 - [Lab 3D saved base cases](../../evidence/lab03d/base/cases.jsonl)

@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "scheduling forecast, not a model result or spend ledger",
+  "created_at": "2026-12-13T19:14:03+00:00",
+  "snapshot_at": "2026-12-13T19:11:54+00:00",
+  "snapshot_source": {
+    "path": "outputs/round3/training-status.json",
+    "sha256": "ddf2729d36751dd31b56a7acdd21402129cddc3e252a11af2c9083b7d0dbb8e3"
+  },
+  "max_simultaneous_training_jobs_per_resource": 3,
+  "quota_source": "https://learn.microsoft.com/azure/foundry/openai/quotas-limits",
+  "quota_verification": "Published limit cited by reviewer F581; live scheduling at the maximum is not guaranteed",
+  "original_candidates": [
+    {
+      "candidate_id": "a-code-e1-lr03",
+      "job_id": "ftjob-a6ac8ce7f561438cba436f0c7cf718be",
+      "status": "failed",
+      "intent_source": {
+        "path": "evidence/round3/training/a-code-e1-lr03/intent.json",
+        "sha256": "e346e81444aeba76acd60e88c12d8e178a0fa8192fe2ab3bfd4eb45e2430fdf9"
+      },
+      "planning_tokens": 17192787.0,
+      "counted_as_unfinished": false,
+      "terminal_source": {
+        "path": "evidence/round3/training/a-code-e1-lr03/status.json",
+        "sha256": "6a76b8eeb176101ba5d16352535dc5efe1df46bb75e9a5b29c584c974cc69673"
+      },
+      "terminal_error_code": "400",
+      "terminal_error": "Out Of Memory"
+    },
+    {
+      "candidate_id": "a-code-e2-lr03",
+      "job_id": "ftjob-f3472cef15424e05af7257a34268f92f",
+      "status": "running",
+      "intent_source": {
+        "path": "evidence/round3/training/a-code-e2-lr03/intent.json",
+        "sha256": "eddb09ffcefe635abe91e17ab6035d97a45d08b5ba6513f13fbcb1c5e0a25979"
+      },
+      "planning_tokens": 34385574.0,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "a-code-e3-lr03",
+      "job_id": "ftjob-c20f69768785475ba071ad02634c8df6",
+      "status": "running",
+      "intent_source": {
+        "path": "evidence/round3/training/a-code-e3-lr03/intent.json",
+        "sha256": "01a015b108d5353aecb7b72295849cfb2333df12fc0f44a2fde0cdd1cd6248b4"
+      },
+      "planning_tokens": 51578360.99999999,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "a-extract-e1-lr03",
+      "job_id": "ftjob-420f0f7f3858467ba26eab064603f208",
+      "status": "failed",
+      "intent_source": {
+        "path": "evidence/round3/training/a-extract-e1-lr03/intent.json",
+        "sha256": "a1a9cc8ebe75e7ef6d497cc2f9232a6f2787e4aadd9f1ad1968443c2f5535e40"
+      },
+      "planning_tokens": 18696370.0,
+      "counted_as_unfinished": false,
+      "terminal_source": {
+        "path": "evidence/round3/training/a-extract-e1-lr03/status.json",
+        "sha256": "51301ef4bdc11387e169c2561cfb3616aedd2b37b51ce25301a567a2b32acda5"
+      },
+      "terminal_error_code": "400",
+      "terminal_error": "Out Of Memory"
+    },
+    {
+      "candidate_id": "a-extract-e2-lr03",
+      "job_id": "ftjob-da548fa00e9943d48d7a1810f61c93cd",
+      "status": "failed",
+      "intent_source": {
+        "path": "evidence/round3/training/a-extract-e2-lr03/intent.json",
+        "sha256": "d22df55c30cd4a52bc8b85a40969767c720c77086f3b3a7fb79816a464784c9c"
+      },
+      "planning_tokens": 37392740.0,
+      "counted_as_unfinished": false,
+      "terminal_source": {
+        "path": "evidence/round3/training/a-extract-e2-lr03/status.json",
+        "sha256": "fb59dab59102ab2d83658822f03fafad98c622be088be3341f8d9e23335774fb"
+      },
+      "terminal_error_code": "400",
+      "terminal_error": "Out Of Memory"
+    },
+    {
+      "candidate_id": "a-extract-e3-lr03",
+      "job_id": "ftjob-7fbd617969ff4d8392df46599b467b86",
+      "status": "failed",
+      "intent_source": {
+        "path": "evidence/round3/training/a-extract-e3-lr03/intent.json",
+        "sha256": "9a009ba104c6bef12f8478c8efecfc60eb413331501f00de2a4297a52bb37b7f"
+      },
+      "planning_tokens": 56089110.0,
+      "counted_as_unfinished": false,
+      "terminal_source": {
+        "path": "evidence/round3/training/a-extract-e3-lr03/status.json",
+        "sha256": "b9c78ee3137a215d7a125259fd5b98c85404c7fda1b9f98653326f95df16250d"
+      },
+      "terminal_error_code": "400",
+      "terminal_error": "Out Of Memory"
+    },
+    {
+      "candidate_id": "b-code-e1-lr03",
+      "job_id": "ftjob-9215636e2993471397f20ac64562c66a",
+      "status": "pending",
+      "intent_source": {
+        "path": "evidence/round3/training/b-code-e1-lr03/intent.json",
+        "sha256": "1c7e5fcfa5a2b9e145ab8fa1776a2b92e0f1631fa8dc978324399607da1735fe"
+      },
+      "planning_tokens": 16070253.000000002,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "b-code-e2-lr03",
+      "job_id": "ftjob-946ec73b183e4a52863e68c26e477746",
+      "status": "pending",
+      "intent_source": {
+        "path": "evidence/round3/training/b-code-e2-lr03/intent.json",
+        "sha256": "5463b3d316a5a45b7d360f3b62187730e4edbd876ce4fc0f8f2e19b604e491ee"
+      },
+      "planning_tokens": 32140506.000000004,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "b-code-e3-lr03",
+      "job_id": "ftjob-854c5a7b3b84426dbe7967212470b3b5",
+      "status": "pending",
+      "intent_source": {
+        "path": "evidence/round3/training/b-code-e3-lr03/intent.json",
+        "sha256": "9c38f54d79da1f231e4100600af83815e3c53799bb33f3046233c0d83f41989d"
+      },
+      "planning_tokens": 48210758.99999999,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03",
+      "job_id": "ftjob-8d7f15f929fb460c8ac694a8bc00d555",
+      "status": "pending",
+      "intent_source": {
+        "path": "evidence/round3/training/b-extract-e1-lr03/intent.json",
+        "sha256": "23a2b11297c41d3cc62a2dc1bd6ab78b9990f282ca69e22fd55534c632000679"
+      },
+      "planning_tokens": 21175971.0,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "b-extract-e2-lr03",
+      "job_id": "ftjob-34a6d308c642494dbec2e069fd2d2727",
+      "status": "pending",
+      "intent_source": {
+        "path": "evidence/round3/training/b-extract-e2-lr03/intent.json",
+        "sha256": "fcbefa07fa9cbed10a24e8ce0f174654d761f4e12dfa1e3329a034f2f935f65a"
+      },
+      "planning_tokens": 42351942.0,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "b-extract-e3-lr03",
+      "job_id": "ftjob-c8bbb1925a2d4b2580614d3de54c0827",
+      "status": "pending",
+      "intent_source": {
+        "path": "evidence/round3/training/b-extract-e3-lr03/intent.json",
+        "sha256": "5246c3f502f5eb788398a1989cfee83211f37311a1f44e678fcd99edc1f05d91"
+      },
+      "planning_tokens": 63527913.0,
+      "counted_as_unfinished": true
+    }
+  ],
+  "recovery_candidates": [
+    {
+      "candidate_id": "a-extract-e1-lr03-bs1-r1",
+      "job_id": "ftjob-6f2e601cea3c4ce5b72c6b83b5ebb9b3",
+      "pack": "a-extract",
+      "status": "pending",
+      "batch_size": 1,
+      "admission_source": {
+        "path": "evidence/round3/recovery/bs1-r1/training/a-extract-e1-lr03-bs1-r1/submit.json",
+        "sha256": "189f7d18a6a362f32dbc26a4af02c9f9109285f8672420f43ec0fbca6232a5ef"
+      },
+      "planning_tokens": 18696370.0,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "job_id": "ftjob-99c339127db74a79b6fd1241bc0da787",
+      "pack": "a-extract",
+      "status": "pending",
+      "batch_size": 1,
+      "admission_source": {
+        "path": "evidence/round3/recovery/bs1-r1/training/a-extract-e2-lr03-bs1-r1/submit.json",
+        "sha256": "81ac5bb07b5241149e17bd974ae52448adb7d966ca590f7e68054cc93091dc3f"
+      },
+      "planning_tokens": 37392740.0,
+      "counted_as_unfinished": true
+    },
+    {
+      "candidate_id": "a-extract-e3-lr03-bs1-r1",
+      "job_id": "ftjob-cec16fd730224cb5b84b38b97de64ffb",
+      "pack": "a-extract",
+      "status": "pending",
+      "batch_size": 1,
+      "admission_source": {
+        "path": "evidence/round3/recovery/bs1-r1/training/a-extract-e3-lr03-bs1-r1/submit.json",
+        "sha256": "49c16949cc9baffddca3f8d140b5d422dbc6bd4c0b6ede4004ba078b8d0aabbd"
+      },
+      "planning_tokens": 56089110.0,
+      "counted_as_unfinished": true
+    }
+  ],
+  "round2_calibration_all_six_completed_jobs": [
+    {
+      "candidate_id": "a-extract-e1-lr03",
+      "status_source": {
+        "path": "evidence/round2/training/a-extract-e1-lr03/status.json",
+        "sha256": "99413b3db876c2363e5e9b855d7bfe01eeb3b8e44b718f304122815f8a8bd304"
+      },
+      "intent_source": {
+        "path": "evidence/round2/training/a-extract-e1-lr03/intent.json",
+        "sha256": "ab5f06747c205af405396de6f005c6444f6c526b64c4d81d1089807bef5395d1"
+      },
+      "training_tokens": 2582557,
+      "planning_tokens": 4459426.0,
+      "observed_to_planning_token_ratio": 0.5791231876030682,
+      "admission_to_terminal_hours": 1.4027777777777777,
+      "tokens_per_admission_to_terminal_hour": 1841030.7326732674
+    },
+    {
+      "candidate_id": "a-extract-e2-lr03",
+      "status_source": {
+        "path": "evidence/round2/training/a-extract-e2-lr03/status.json",
+        "sha256": "ecfe34225b0d443286e08af1ba329c1bb3384f236eee9e6e5fb0ced2f37f05c7"
+      },
+      "intent_source": {
+        "path": "evidence/round2/training/a-extract-e2-lr03/intent.json",
+        "sha256": "6f7f6099e50ba483700868d8c8ae7aae80e9767e8aaaa5f8a1c5e2ec52090e8d"
+      },
+      "training_tokens": 5165114,
+      "planning_tokens": 8918852.0,
+      "observed_to_planning_token_ratio": 0.5791231876030682,
+      "admission_to_terminal_hours": 0.935,
+      "tokens_per_admission_to_terminal_hour": 5524186.0962566845
+    },
+    {
+      "candidate_id": "a-extract-e3-lr03",
+      "status_source": {
+        "path": "evidence/round2/training/a-extract-e3-lr03/status.json",
+        "sha256": "a2c970288156684031e24573f1dbe20626fdf42e1327e348941f289a3b9c33c1"
+      },
+      "intent_source": {
+        "path": "evidence/round2/training/a-extract-e3-lr03/intent.json",
+        "sha256": "a7cb61791081109fcbd59bcd919389c36cafb949550f897ad8e2ac62ccf8c4d0"
+      },
+      "training_tokens": 7747671,
+      "planning_tokens": 13378278.0,
+      "observed_to_planning_token_ratio": 0.5791231876030682,
+      "admission_to_terminal_hours": 2.2333333333333334,
+      "tokens_per_admission_to_terminal_hour": 3469106.417910448
+    },
+    {
+      "candidate_id": "b-code-e1-lr03",
+      "status_source": {
+        "path": "evidence/round2/training/b-code-e1-lr03/status.json",
+        "sha256": "5e2dee6409a8e57f1f84518e3e3558cd9a38364beecfd7bbe4319788714f473f"
+      },
+      "intent_source": {
+        "path": "evidence/round2/training/b-code-e1-lr03/intent.json",
+        "sha256": "a2115aa4049ccc86e16c1366e2d18962f692976fd20acaf8598207197aef34f4"
+      },
+      "training_tokens": 4163862,
+      "planning_tokens": 7106407.0,
+      "observed_to_planning_token_ratio": 0.5859306960606112,
+      "admission_to_terminal_hours": 2.7713888888888887,
+      "tokens_per_admission_to_terminal_hour": 1502445.9456750527
+    },
+    {
+      "candidate_id": "b-code-e2-lr03",
+      "status_source": {
+        "path": "evidence/round2/training/b-code-e2-lr03/status.json",
+        "sha256": "b60e17979d368046fc5d6fd3d52cd70c1a95074e3459546827364961cc750cc4"
+      },
+      "intent_source": {
+        "path": "evidence/round2/training/b-code-e2-lr03/intent.json",
+        "sha256": "f49c6cfa75c57519f5da28d5fe154c95dc3ed73c6def15a97e306343bb4899f5"
+      },
+      "training_tokens": 8327724,
+      "planning_tokens": 14212814.0,
+      "observed_to_planning_token_ratio": 0.5859306960606112,
+      "admission_to_terminal_hours": 4.530555555555556,
+      "tokens_per_admission_to_terminal_hour": 1838124.2427958306
+    },
+    {
+      "candidate_id": "b-code-e3-lr03",
+      "status_source": {
+        "path": "evidence/round2/training/b-code-e3-lr03/status.json",
+        "sha256": "d37fd5cf035578de047f37cc14f779758900360b49921b155b89da134a03c6d6"
+      },
+      "intent_source": {
+        "path": "evidence/round2/training/b-code-e3-lr03/intent.json",
+        "sha256": "4ee41379f74cbd3ed12e69951a486e6a7fe44d80cb6777fe1ee759ab81f47393"
+      },
+      "training_tokens": 12491586,
+      "planning_tokens": 21319221.000000004,
+      "observed_to_planning_token_ratio": 0.5859306960606111,
+      "admission_to_terminal_hours": 3.8297222222222222,
+      "tokens_per_admission_to_terminal_hour": 3261747.269166606
+    }
+  ],
+  "method": {
+    "planning_token_conversion": "original intent estimated_training_usd / dated USD3.60 per million training tokens * 1,000,000",
+    "ratio": "Apply min and max observed trained_tokens / planning_tokens across all six round2 jobs. This transfer to realistic packets is UNVERIFIED.",
+    "rate": "Use min and max trained_tokens / ((finished_at-created_at)/3600) across all six round2 jobs; this includes queue/setup/validation, not pure training throughput.",
+    "remaining_work": "Count full tokens for every unfinished job; do not infer percent complete. Exclude terminal failed jobs from future compute but retain them in original_candidates.",
+    "scenarios": "(original projected tokens / batch32 rate + recovery projected tokens * slowdown / batch32 rate) / busy slots. This is fluid scheduling arithmetic, not a completion bound; jobs are indivisible and queues can idle."
+  },
+  "calibration": {
+    "observed_to_planning_token_ratio_range": [
+      0.5791231876030682,
+      0.5859306960606112
+    ],
+    "batch32_tokens_per_admission_to_terminal_hour_range": [
+      1502445.9456750527,
+      5524186.0962566845
+    ],
+    "batch1_throughput": "UNVERIFIED: no completed bs1-r1 job at this snapshot"
+  },
+  "unfinished_work": {
+    "original_jobs": 8,
+    "original_planning_tokens": 309441279.0,
+    "original_projected_actual_tokens_range": [
+      179204619.87045038,
+      181311143.9943558
+    ],
+    "recovery_jobs": 3,
+    "recovery_planning_tokens": 112178220.0,
+    "recovery_projected_actual_tokens_range": [
+      64965008.34603826,
+      65728662.52744038
+    ]
+  },
+  "current_admissions_scenarios": [
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 1,
+      "assumed_continuously_busy_slots": 3,
+      "remaining_hours_arithmetic_range": [
+        14.73336970441936,
+        54.80836259765308
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": true
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 1,
+      "assumed_continuously_busy_slots": 1,
+      "remaining_hours_arithmetic_range": [
+        44.20010911325808,
+        164.42508779295923
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": true
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 4,
+      "assumed_continuously_busy_slots": 3,
+      "remaining_hours_arithmetic_range": [
+        26.493474670843295,
+        98.55613450029436
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": true
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 4,
+      "assumed_continuously_busy_slots": 1,
+      "remaining_hours_arithmetic_range": [
+        79.48042401252988,
+        295.6684035008831
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": false
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 16,
+      "assumed_continuously_busy_slots": 3,
+      "remaining_hours_arithmetic_range": [
+        73.53389453653902,
+        273.5472221108595
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": false
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 16,
+      "assumed_continuously_busy_slots": 1,
+      "remaining_hours_arithmetic_range": [
+        220.60168360961706,
+        820.6416663325784
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": false
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 32,
+      "assumed_continuously_busy_slots": 3,
+      "remaining_hours_arithmetic_range": [
+        136.25445435746664,
+        506.8686722582797
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": false
+    },
+    {
+      "assumed_batch1_time_multiplier_vs_batch32": 32,
+      "assumed_continuously_busy_slots": 1,
+      "remaining_hours_arithmetic_range": [
+        408.76336307239995,
+        1520.606016774839
+      ],
+      "fits_24h_at_slower_bound": false,
+      "fits_7days_at_slower_bound": false
+    }
+  ],
+  "not_admitted_conditional_recovery": [
+    {
+      "pack": "a-code",
+      "batch1_admission_status": "not admitted in this snapshot",
+      "original_oom_observed": true,
+      "planning_tokens_full_e1_e2_e3_grid": 103156722.0,
+      "projected_actual_tokens_range": [
+        59740449.66732356,
+        60442689.92479096
+      ]
+    },
+    {
+      "pack": "b-extract",
+      "batch1_admission_status": "not admitted in this snapshot",
+      "original_oom_observed": false,
+      "planning_tokens_full_e1_e2_e3_grid": 127055826.0,
+      "projected_actual_tokens_range": [
+        73580974.95666079,
+        74445908.56673591
+      ]
+    },
+    {
+      "pack": "b-code",
+      "batch1_admission_status": "not admitted in this snapshot",
+      "original_oom_observed": false,
+      "planning_tokens_full_e1_e2_e3_grid": 96421518.0,
+      "projected_actual_tokens_range": [
+        55839936.857686624,
+        56496327.156960756
+      ]
+    }
+  ],
+  "window_proposal": {
+    "question": "Q80",
+    "status": "pending lead decision at preparation",
+    "proposed_fixed_horizon": "2026-12-20T19:30:00+00:00",
+    "duration_label": "seven-day operational bound; never automatic renewal or completion guarantee",
+    "existing_guards": "J1075/J1098 remain in force until verified successor handoff and M4 replacement"
+  },
+  "limitations": [
+    "No round3 tuned validation result has informed this forecast.",
+    "The slowdowns are explicit scenarios, not measured batch1 performance or probabilities.",
+    "Forecast excludes future conditional recovery grids, further OOMs, fallback LR0.1 grids, and held-out/workflow evaluation; those add work.",
+    "The seven-day horizon does not fit every scenario. A new prospective amendment is required before any later window.",
+    "Operationally cancelled candidates are incomplete; never convert them to failed epochs and rank the remainder.",
+    "Partial-training cancellation charges are UNVERIFIED; Learn only exempts queue time, failed jobs and jobs cancelled before training starts."
+  ],
+  "billing_source": "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management"
+}

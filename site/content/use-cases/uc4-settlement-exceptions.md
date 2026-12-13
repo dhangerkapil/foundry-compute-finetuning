@@ -41,7 +41,7 @@ Critical-field exact match, code accuracy, ticket correctness and schema validit
 
 ### Time and cost
 
-Lab 3B takes 60 minutes. Cost is tuned inference plus base hosting at USD 3.95 per A100 hour (an E7 portal estimate, UNVERIFIED against the public pricing page) for the hours the shared host runs ([step 8](../labs/lab03b.md#8-price-each-step-and-decide)).
+Lab 3B takes 60 minutes. Cost is tuned inference plus base hosting at USD 3.95 per A100 hour (a portal estimate from our test subscription, UNVERIFIED against the public pricing page) for the hours the shared host runs ([step 8](../labs/lab03b.md#8-price-each-step-and-decide)).
 
 ## Do
 

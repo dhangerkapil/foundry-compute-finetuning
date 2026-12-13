@@ -1191,10 +1191,15 @@ def _make(rng: random.Random, mode: str) -> dict:
                 (kd == "call_note" and rng.random() < 0.5)]
     ref_doc = ref_docs[0] if ref_docs else None
 
-    # Product: usually in the first contact.
+    # Product: usually in the first contact. Only an extraction file may leave it out: a coding file
+    # without it can leave the code's product family unsupported by the packet (F528, b-code 0269).
+    # The draw is kept for code files so every other file stays as built.
     product_doc: int | None = 0
-    if rng.random() < 0.04:
+    if rng.random() < 0.04 and mode == "extract":
         product_doc = None
+    # Set when the first email's subject names the product, which states it even when the
+    # body leaves it out (F527, b-extract 0269).
+    subject_names_product = False
 
     staff = person(rng)
     # One name per role in a file: the handler shares neither name with the customer (review round 16).
@@ -1484,6 +1489,8 @@ def _make(rng: random.Random, mode: str) -> dict:
                                    + (["Re: Your complaint"] if firm_wrote else ["Complaint - still waiting"]))
                         if i > 0 else rng.choice(["Complaint", "Formal complaint", f"Problem with my {product}",
                                                   "Complaint about my account"]))
+                if i == 0 and subj == f"Problem with my {product}":
+                    subject_names_product = True
                 signoff = rng.choice(["Regards,", "Thanks,", "Kind regards,", "Best,"])
                 phone_line = ""
                 if rng.random() < 0.4:
@@ -1671,6 +1678,9 @@ def _make(rng: random.Random, mode: str) -> dict:
     meta = {"workflow": WORKFLOW, "locale": locale, "noise_ops": sorted(set(noise)), "layout": kinds[0],
             "doc_kinds": kinds, "issue_count": len(issues)}
     if mode == "extract":
+        # UNKNOWN only when no document states the product: a subject that names it is document 1.
+        if product_doc is None and subject_names_product:
+            product_doc = 0
         target = {
             "complainant_name": sv(cust["full"], 1),
             "account_last4": out_last4,
@@ -2206,6 +2216,33 @@ def _unquoted(doc_text: str) -> str:
     return "\n".join(ln for ln in doc_text.splitlines() if not ln.lstrip().startswith(">"))
 
 
+# How a customer states the product (F527): the forms _make writes, for checking UNKNOWN products.
+_PRODUCT_STATED = ["Problem with my {p}", "writing about my {p}", "This is about my {p}", "it's about my {p}",
+                   "problem with my {p}", "help with my {p}", "Product: {p}"]
+# Names of a family beyond the code-item product words: what _student_product and _fit_product
+# write, and the opener of a file about accounts and reports in the customer's name (F528).
+_FAMILY_EXTRA = {"Student loan": ["income share agreement", "private student loan"],
+                 "Checking or savings account": ["checking account", "accounts and reports in my name",
+                                                 "accounts in my name"],
+                 "Credit card": ["credit card"]}
+
+
+def _ocr_canon(s: str) -> str:
+    """One form for a phrase and its scanned copy: folds the common.ocr_noise swaps, stray marks and breaks."""
+    s = s.lower().replace("rn", "m")
+    s = s.translate(str.maketrans({"0": "o", "1": "l", "5": "s", "|": "i", "8": "b", "e": "c",
+                                   ",": None, ".": None, "'": None, "`": None}))
+    return re.sub(r"\s+", " ", s)
+
+
+def _family_stated(text: str, code: str) -> bool:
+    """True when the packet names the product family of a code (F528)."""
+    parent = _BY_CODE[code]["parent"]
+    words = (_CFPB_PRODUCT_WORDS.get(parent) or _FCA_PRODUCT_WORDS.get(parent, [])) + _FAMILY_EXTRA.get(parent, [])
+    low = _ocr_canon(text)
+    return any(_ocr_canon(w) in low for w in words)
+
+
 def check(pack: str, subtask: str, item: dict) -> list[str]:
     text, target, meta = item["text"], item["target"], item["meta"]
     out = _locale_problems(text, meta["locale"])
@@ -2222,7 +2259,13 @@ def check(pack: str, subtask: str, item: dict) -> list[str]:
         for s in meta["issue_sentences"]:
             if s not in text:
                 out.append(f"issue sentence not in packet: {s[:50]}")
+        if not _family_stated(text, meta["codes_first_raised"][0]):
+            out.append(f"product family of {meta['codes_first_raised'][0]} not stated in the packet")
         return out
+    if target["product"]["value"] == UNKNOWN:
+        names = {p for prods in _EXTRACT_PRODUCTS.values() for p, _ in prods}
+        if any(f.format(p=p) in text for p in names for f in _PRODUCT_STATED):
+            out.append("product: UNKNOWN but a document states it")
     for key in ("complainant_name", "account_last4", "product", "firm_reference"):
         p = grounded(target[key]["value"], target[key]["source_document"], text)
         if p:

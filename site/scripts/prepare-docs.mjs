@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { neutralEnv } from './neutral-env.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -48,8 +49,7 @@ const PUBLISHED = {
 };
 
 // Scorecards published as results pages (one per lab and round that has landed).
-const PAIRED = 'Untuned base against fine-tuned model on the same frozen test set, with paired 95% confidence intervals';
-const PAIRED_OVERVIEW = 'This page reproduces the scorecard from the lab\'s evidence pack without editing it. It compares the model you can run without fine-tuning with the model you run after fine-tuning, on the same frozen test set and prompt. A paired 95% confidence interval that includes zero is reported as **no significant difference**. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) first if these tables are new to you.';
+const PAIRED_OVERVIEW = 'This page reproduces the scorecard from the lab\'s evidence pack. Build-environment names are replaced with neutral wording; nothing else is changed. It compares the model you can run without fine-tuning with the model you run after fine-tuning, on the same frozen test set and prompt. A paired 95% confidence interval that includes zero is reported as **no significant difference**. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) first if these tables are new to you.';
 const RESULTS = [
   { src: 'evidence/lab00/run2/scorecard.md', out: 'results/lab00.md', title: 'Lab 0 results: banking intents', lab: 'labs/lab00.md' },
   { src: 'evidence/lab01/trackA/scorecard.md', out: 'results/lab01-track-a.md', title: 'Lab 1 results: Track A extraction', lab: 'labs/lab01.md', round2: true },
@@ -60,7 +60,7 @@ const RESULTS = [
     src: 'evidence/round2/scorecard.md', out: 'results/round2-scoped.md', title: 'Round 2 results: Track A extraction and Track B coding', lab: 'labs/lab01.md',
     round: 'round 2, scoped to two packs: Track A extraction (Lab 1) and Track B coding (Lab 2). The other packs and round 3 are pending.',
     description: 'Scoped round-2 results for Track A extraction and Track B coding, beside round 1. Track A is exploratory after a failed validation gate; the tuning effect is not isolated.',
-    overview: 'This page reproduces the round-2 scorecard without editing it. It covers only two packs: Track A extraction (Lab 1) and Track B coding (Lab 2). Read three qualifications before the numbers. First, the Track A recipe failed its pre-registered validation gate for invalid outputs, so its results are **exploratory**. Second, the untuned model runs on Managed Compute and the tuned model runs serverless, so this compares the model you can run without fine-tuning with the model you run after fine-tuning; it does not isolate the effect of fine-tuning. Third, synthetic test sets were not measured in this round, and missing results are not zero scores. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) first if these tables are new to you.',
+    overview: 'This page reproduces the round-2 scorecard. Build-environment names are replaced with neutral wording; nothing else is changed. It covers only two packs: Track A extraction (Lab 1) and Track B coding (Lab 2). Read three qualifications before the numbers. First, the Track A recipe failed its pre-registered validation gate for invalid outputs, so its results are **exploratory**. Second, the untuned model runs on Managed Compute and the tuned model runs serverless, so this compares the model you can run without fine-tuning with the model you run after fine-tuning; it does not isolate the effect of fine-tuning. Third, synthetic test sets were not measured in this round, and missing results are not zero scores. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) first if these tables are new to you.',
   },
   // Labs 3A-3D publish the complete base-versus-tuned comparison; the single-run scorecards are linked as run details.
   { src: 'evidence/lab03a/README.md', out: 'results/lab03a.md', title: 'Lab 3A results: dispute intake', lab: 'labs/lab03a.md', runs: ['evidence/lab03a/base/scorecard.md', 'evidence/lab03a/tuned/scorecard.md'] },
@@ -70,9 +70,123 @@ const RESULTS = [
   {
     src: 'evidence/lab04/scorecard.md', out: 'results/lab04.md', title: 'Lab 4 results: MAI code repair', lab: 'labs/lab04.md',
     description: 'Tuned MAI code-repair results against a frontier reference, with individual Wilson intervals. No deployed base score, so no paired fine-tuning effect is claimed.',
-    overview: 'This page reproduces the Lab 4 scorecard without editing it. **It is not a base-versus-tuned comparison.** The untuned MAI base had no deployed score in this environment, so there is no paired test and no fine-tuning improvement claim. The deployed results compare the tuned model with a different frontier reference using individual Wilson 95% intervals, beside the service validation telemetry. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) for the difference between individual and paired intervals.',
+    overview: 'This page reproduces the Lab 4 scorecard. Build-environment names are replaced with neutral wording; nothing else is changed. **It is not a base-versus-tuned comparison.** The untuned MAI base had no deployed score in this environment, so there is no paired test and no fine-tuning improvement claim. The deployed results compare the tuned model with a different frontier reference using individual Wilson 95% intervals, beside the service validation telemetry. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) for the difference between individual and paired intervals.',
   },
 ];
+
+// Sidebar label and the bold summary block for each results page. Every decimal figure in a verdict must
+// appear in the scorecard (or a listed check file) to the precision shown; the build fails otherwise.
+// An improvement means the paired 95% interval excludes zero on that set; otherwise no significant difference.
+const SAME_MODEL = 'This compares the model you can run without fine-tuning with the model you run after fine-tuning, so it does not isolate the effect of fine-tuning on its own.';
+const RESULT_META = {
+  'results/lab00.md': {
+    label: 'Lab 0: Banking intents', pack: 'Lab 0 banking intents, run 2',
+    test: '300 frozen banking-intent items (public Banking77 subset). The set was inspected while diagnosing run 1, so it is not a new independent holdout.',
+    metric: 'Accuracy.',
+    verdict: 'First attempt: tuned minus base -14.67 points (-19.67 to -9.33), a significant **drop**, with 52 of 300 tuned answers invalid. With up to 5 attempts per item: +0.67 points (-2.67 to +4.00), **no significant difference**.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab01-track-a.md': {
+    label: 'Lab 1: Track A', pack: 'Track A extraction (a-extract), round 1',
+    test: 'Synthetic dispute and settlement documents, plus a small realistic set.',
+    metric: 'Record exact match; field F1 is reported beside it.',
+    verdict: 'Record exact match: synthetic +0.28 (0.21 to 0.35), an **improvement**; realistic +0.20 (0.00 to 0.40), **no significant difference**. Field F1: synthetic +0.014 (-0.003 to +0.029), no significant difference; realistic +0.04 (0.005 to 0.088), an improvement.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab01-track-b.md': {
+    label: 'Lab 1: Track B', pack: 'Track B extraction (b-extract), round 1',
+    test: 'Synthetic complaint, claims and onboarding documents, plus a small realistic set.',
+    metric: 'Record exact match; field F1 is reported beside it.',
+    verdict: 'Record exact match: synthetic +0.46 (0.40 to 0.52), an **improvement**; realistic 0.00 (-0.15 to +0.15), **no significant difference**. Field F1: synthetic +0.065 (0.056 to 0.074), an improvement; realistic +0.012 (-0.027 to +0.048), no significant difference.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab02-track-a.md': {
+    label: 'Lab 2: Track A', pack: 'Track A coding (a-code), round 1',
+    test: 'Synthetic dispute and exception texts with a closed label list, plus a small realistic set.',
+    metric: 'Accuracy.',
+    verdict: 'Accuracy: synthetic +0.20 (0.15 to 0.25), an **improvement**; realistic +0.05 (0.00 to 0.15), **no significant difference**.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab02-track-b.md': {
+    label: 'Lab 2: Track B', pack: 'Track B coding (b-code), round 1',
+    test: 'Synthetic complaint and claims texts with a closed label list, plus a small realistic set.',
+    metric: 'Accuracy.',
+    verdict: 'Accuracy: synthetic +0.14 (0.08 to 0.19), an **improvement**; realistic -0.15 (-0.30 to 0.00), **no significant difference**.',
+    comparison: SAME_MODEL,
+  },
+  'results/round2-scoped.md': {
+    label: 'Round 2: scoped results', pack: 'Track A extraction (a-extract) and Track B coding (b-code), round 2',
+    test: '20-item realistic sets and 100-item sealed sets for both packs; synthetic sets were not measured.',
+    metric: 'Field F1 (Track A); accuracy (Track B).',
+    verdict: 'Track A field F1, **exploratory**: realistic +0.046 (+0.003 to +0.095), an improvement; sealed +0.009 (-0.015 to +0.029), no significant difference. Track B accuracy: realistic -0.05 (-0.15 to 0.00), **no significant difference**; sealed +0.09 (+0.02 to +0.17), an **improvement**.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab03a.md': {
+    label: 'Lab 3A: Dispute intake', pack: 'Lab 3A dispute-intake workflow, round 1',
+    test: '102 synthetic dispute cases, plus 7 realistic cases.',
+    metric: 'Ticket correctness.',
+    verdict: 'Ticket correctness: synthetic +8.8 points (-1.0 to +18.6), **no significant difference**; realistic +14.3 points (0.0 to +42.9), no significant difference. Straight-through processing stayed at 0%.',
+    comparison: SAME_MODEL,
+    check: ['evidence/lab03a/compare-base-vs-tuned.json'],
+  },
+  'results/lab03b.md': {
+    label: 'Lab 3B: Settlement exceptions', pack: 'Lab 3B settlement-exception workflow, round 1',
+    test: '99 synthetic settlement messages, plus 7 realistic messages.',
+    metric: 'Ticket correctness.',
+    verdict: 'Ticket correctness: synthetic +15.2 points (+4.0 to +27.3), an **improvement**; realistic 0.0 points (-42.9 to +42.9), **no significant difference**. Schema-valid realistic answers fell from 6 of 7 to 4 of 7.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab03c.md': {
+    label: 'Lab 3C: Complaints', pack: 'Lab 3C complaint and notice workflow, round 1',
+    test: 'Synthetic complaint and regulatory-notice cases, plus a small realistic set.',
+    metric: 'Ticket exact reference agreement.',
+    verdict: 'Ticket agreement: synthetic +0.61 (+0.51 to +0.71), an **improvement**; realistic 0.00 (0.00 to 0.00), **no significant difference**. Realistic all-fields extraction -0.17 (-0.50 to 0.00), no significant difference.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab03d.md': {
+    label: 'Lab 3D: Claims', pack: 'Lab 3D claims and submission workflow, round 1',
+    test: 'Synthetic FNOL and commercial-submission cases, plus a small realistic set.',
+    metric: 'Ticket exact reference agreement.',
+    verdict: 'Ticket agreement: synthetic +0.37 (+0.29 to +0.46), an **improvement**; realistic 0.00 (-0.40 to +0.40), **no significant difference**.',
+    comparison: SAME_MODEL,
+  },
+  'results/lab04.md': {
+    label: 'Lab 4: MAI code repair', pack: 'Lab 4 MAI code repair, final tuned model',
+    test: '20 held-out finance code-repair tasks with unit tests.',
+    metric: 'pass@1, with individual Wilson 95% intervals.',
+    verdict: 'Tuned model 20 of 20 (83.9% to 100%), the same as the frontier reference. There is no deployed base score, so **no fine-tuning improvement is claimed**.',
+  },
+};
+const USE_CASE_LABELS = {
+  'use-cases/uc1-extraction.md': 'UC1: Extraction',
+  'use-cases/uc2-taxonomy-coding.md': 'UC2: Taxonomy coding',
+  'use-cases/uc3-disputes.md': 'UC3: Disputes',
+  'use-cases/uc4-settlement-exceptions.md': 'UC4: Settlement exceptions',
+  'use-cases/uc5-complaints.md': 'UC5: Complaints',
+  'use-cases/uc6-claims.md': 'UC6: Claims',
+};
+const NOTEBOOK_LABELS = { lab00: 'Lab 0', lab01: 'Lab 1', lab02: 'Lab 2', lab03a: 'Lab 3A', lab03b: 'Lab 3B', lab03c: 'Lab 3C', lab03d: 'Lab 3D', lab04: 'Lab 4', lab05: 'Lab 5', day03: 'Day 3' };
+
+// Sidebar label, card description and page title for each rendered notebook. The build fails if a notebook has no entry.
+// Titles use one style (lower case after the colon, as on the results pages) and replace the notebook's own H1.
+const NOTEBOOK_PAGES = {
+  'labs/lab00/lab00_evaluate_first.ipynb': ['Lab 0 notebook', 'Score the untuned and the fine-tuned gpt-oss-20b on the same 300 frozen banking-intent items, with saved outputs.', 'Lab 0: evaluate first'],
+  'labs/lab01/lab01_extraction.ipynb': ['Lab 1 notebook', 'Turn long financial documents into strict JSON records that say UNKNOWN instead of guessing, and score base against tuned.', 'Lab 1: document-to-data extraction'],
+  'labs/lab02/lab02_coding.ipynb': ['Lab 2 notebook', 'Code texts against a closed financial taxonomy and measure auto-coding at a 99% precision target.', 'Lab 2: large-taxonomy coding'],
+  'labs/lab02/lab02_preview_rft.ipynb': ['Lab 2 preview: RFT', 'Offline preview of reinforcement fine-tuning: prepare data, test the exact-code reward and inspect saved runs.', 'Lab 2 optional preview: exact-code RFT'],
+  'labs/lab03a_disputes/lab03a_dispute_intake.ipynb': ['Lab 3A notebook', 'Run the card-dispute intake workflow step by step on the base and tuned models, with Reg E and Reg Z clocks.', 'Lab 3A: dispute intake'],
+  'labs/lab03b_settlement/lab03b_settlement_intake.ipynb': ['Lab 3B notebook', 'Run the settlement-exception intake workflow from message to desk queue on the base and tuned models.', 'Lab 3B: settlement-exception intake'],
+  'labs/lab03c_complaints/lab03c.ipynb': ['Lab 3C notebook', 'Read saved base and tuned runs of the complaint and regulatory-notice workflow and rebuild mixed variants offline.', 'Lab 3C: complaint and regulatory-notice intake'],
+  'labs/lab03d_claims/lab03d.ipynb': ['Lab 3D notebook', 'Read saved base and tuned runs of the claims (FNOL) and submission workflow and rebuild mixed variants offline.', 'Lab 3D: claims and submission intake'],
+  'labs/lab04/lab04_mai_code_repair.ipynb': ['Lab 4 notebook', 'Read one bounded reinforcement fine-tuning experiment on an MAI code model: pass@1, grader reward and their limits.', 'Lab 4: MAI code repair'],
+  'labs/lab05/lab05_serving_choices.ipynb': ['Lab 5 notebook', 'Compare serving choices for a tuned model offline; cells that call Azure run only when you switch them on.', 'Lab 5: serving choices'],
+  'labs/preview/day03_programmed_training.ipynb': ['Day 3 preview notebook', 'Optional offline preview of grounded extraction: a tool contract and grader on synthetic notices.', 'Optional Day 3: grounded extraction, offline first'],
+};
+
+// One card description per notebook folder, for folders that hold more than one notebook.
+const NOTEBOOK_DIR_DESCRIPTIONS = {
+  lab02: 'Code texts against a closed financial taxonomy, plus an optional offline preview of reinforcement fine-tuning.',
+};
 
 // Notebooks rendered read-only under their lab, keyed by repo folder.
 const NOTEBOOK_DIRS = ['labs'];
@@ -81,7 +195,7 @@ const IMAGE_EXT = new Set(['.png', '.svg', '.jpg', '.jpeg', '.gif']);
 const posix = (p) => p.split(path.sep).join('/');
 const relFrom = (fromOut, to) => { const r = path.posix.relative(path.posix.dirname(fromOut), to); return r.startsWith('.') ? r : `./${r}`; };
 // Mirrors the customer export's exclusions so a working-copy build links only to files the export publishes.
-const INTERNAL = /^(docs\/PLAN\.md|docs\/ROUND3-SPEC\.md|docs\/WORKFLOW_AUTH_PLAN\.md|docs\/T\d+[-_][^/]*\.md|docs\/.*T\d+[-_][^/]*IMPLEMENTATION[^/]*\.md|docs\/facilitator\/FRESH-EYES\.md|AGENTS\.md|CLAUDE\.md|outputs(\/.*)?)$|(^|\/)\./;
+const INTERNAL = /^(docs\/PLAN\.md|docs\/ROUND3-SPEC\.md|docs\/WORKFLOW_AUTH_PLAN\.md|docs\/T\d+[-_][^/]*\.md|docs\/.*T\d+[-_][^/]*IMPLEMENTATION[^/]*\.md|docs\/facilitator\/FRESH-EYES\.md|(?!README\.md$)[^/]+\.md|outputs(\/.*)?)$|(^|\/)\./;
 const exists = (rel) => !INTERNAL.test(rel) && fs.existsSync(path.join(ROOT, rel));
 const isDir = (rel) => exists(rel) && fs.statSync(path.join(ROOT, rel)).isDirectory();
 const githubUrl = (rel, anchor = '') => `${REPO_URL}/${isDir(rel) ? 'tree' : 'blob'}/${BRANCH}/${rel.split('/').map(encodeURIComponent).join('/')}${anchor}`;
@@ -203,7 +317,8 @@ function rewriteLinks(body, fromRel, outRel) {
 function write(outRel, text) {
   const dest = path.join(OUT, outRel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, text.replace(/\r\n/g, '\n'));
+  // Every generated page carries neutral build-environment wording (see neutral-env.mjs).
+  fs.writeFileSync(dest, neutralEnv(text.replace(/\r\n/g, '\n')));
 }
 
 // Lab pages get a box that links each notebook of the lab, both rendered and as source.
@@ -218,7 +333,7 @@ function notebookBox(outRel) {
   const dirs = LAB_CODE[outRel];
   if (!dirs) return '';
   const own = notebooks.filter((nb) => dirs.some((d) => nb.startsWith(`${d}/`)));
-  const lines = own.map((nb) => `- **${path.posix.basename(nb)}**: [read it on this site](${relFrom(outRel, pageMap[nb])}) or [open the source notebook](${githubUrl(nb)})`);
+  const lines = own.map((nb) => `- **${NOTEBOOK_PAGES[nb]?.[0] || path.posix.basename(nb)}** (\`${path.posix.basename(nb)}\`): [read it on this site](${relFrom(outRel, pageMap[nb])}) or [open the source notebook](${githubUrl(nb)})`);
   const code = dirs.filter(isDir).map((d) => `- Lab code folder: [${d}](${githubUrl(d)})`);
   if (!lines.length && !code.length) return '';
   return `:::info[Notebooks and code for this lab]\n\n${[...lines, ...code].join('\n')}\n\n:::\n\n`;
@@ -234,7 +349,7 @@ function insertAfterH1(body, block) {
 
 // Per-lab page furniture: one-line card summary, the bold metadata block, 'Check your understanding' and 'Next'.
 // Cost figures are planning estimates from each guide's own dated cost section, not invoices.
-const RATES = 'Planning figures recorded 11 December 2026 in the [Lab 0 price research](repo:evidence/lab00/research.md) and the [spend log](repo:evidence/SPEND.md). The USD 3.95 A100 hour is an E7 portal estimate, UNVERIFIED against the public pricing page. Check current rates on [Microsoft Foundry Models pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)';
+const RATES = 'Planning figures recorded 11 December 2026 in the [Lab 0 price research](repo:evidence/lab00/research.md) and the [spend log](repo:evidence/SPEND.md). The USD 3.95 A100 hour is a portal estimate from our test subscription, UNVERIFIED against the public pricing page. Check current rates on [Microsoft Foundry Models pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)';
 const LAB_META = {
   'labs/lab00.md': {
     description: 'Measure an untuned gpt-oss-20b on banking intents, fine-tune it once, and score both on the same frozen test set.',
@@ -276,13 +391,13 @@ const LAB_META = {
       'What does coverage at 99% precision tell an operations manager?',
       'Why are training settings chosen on validation data and never on the frozen test set?',
     ],
-    next: ['Lab 2 optional preview: learn from an exact-code reward', 'lab02-preview.md'],
+    next: [['Track A', 'Lab 3A: dispute intake workflow', 'lab03a.md'], ['Track B', 'Lab 3C: complaint and regulatory-notice intake', 'lab03c.md']],
   },
   'labs/lab02-preview.md': {
     description: 'Optional: see how reinforcement fine-tuning learns from an exact-code reward, using saved runs and a local grader.',
     time: '30 minutes',
     cost: 'USD 0 for the saved exercise (no cloud calls). The facilitator rehearsal is priced in the [current rehearsal status](#current-rehearsal-status) section.',
-    prereqs: '[Lab 2](lab02.md) complete.',
+    prereqs: '[Lab 2](lab02.md) complete. Run it after Lab 5, or whenever the room has time.',
     build: 'Offline RFT files and an exact-code grader you can run locally.',
     evidence: 'A saved reward curve and the grader calibration; no tuned comparison is claimed until an adapter is served and scored.',
     questions: [
@@ -290,7 +405,7 @@ const LAB_META = {
       'Why is a rising reward curve not, by itself, evidence of a better model?',
       'What must exist before you compare an RFT model with the base?',
     ],
-    next: ['Lab 3A: dispute intake workflow', 'lab03a.md'],
+    next: ['Optional Day 3: grounded extraction with Programmed Training', 'day03-preview.md'],
   },
   'labs/lab03a.md': {
     description: 'Put the Track A extractor and coder inside a card-dispute workflow with Reg E and Reg Z clocks handled by rules.',
@@ -318,7 +433,7 @@ const LAB_META = {
       'Why does a drop in schema-valid answers on realistic messages matter more than a small accuracy change?',
       'Which step would you tune next, and what evidence would you need first?',
     ],
-    next: ['Lab 3C: complaint and regulatory-notice intake', 'lab03c.md'],
+    next: ['Lab 4: MAI fine-tuning for finance code repair', 'lab04.md'],
   },
   'labs/lab03c.md': {
     description: 'Put the Track B extractor and coder inside a complaint and regulatory-notice workflow with evidence quotes and clocks.',
@@ -388,7 +503,7 @@ const LAB_META = {
       'At roughly what monthly volume does a dedicated Managed Compute host beat serverless in the table?',
       'What changes in the break-even if you run the host only during working hours?',
     ],
-    next: ['Optional Day 3: grounded extraction with Programmed Training', 'day03-preview.md'],
+    next: ['Optional preview: learn from an exact-code reward', 'lab02-preview.md'],
   },
   'labs/day03-preview.md': {
     description: 'Optional: preview grounded extraction with Programmed Training, offline first, with a bounded facilitator-only cloud run.',
@@ -426,8 +541,90 @@ const CHAPTER_QUESTIONS = {
   ],
 };
 
+// Sidebar label, track and order for each lab: Lab 0 to Lab 5 first, then the optional previews.
+const LAB_EXTRA = {
+  'labs/lab00.md': ['Lab 0: Evaluate first', 'Both tracks (shared starting lab)'],
+  'labs/lab01.md': ['Lab 1: Extraction', 'Track A (payments and disputes) or Track B (insurance and onboarding); pick one'],
+  'labs/lab02.md': ['Lab 2: Taxonomy coding', 'Track A or Track B, the same track as Lab 1'],
+  'labs/lab03a.md': ['Lab 3A: Dispute intake', 'Track A'],
+  'labs/lab03b.md': ['Lab 3B: Settlement exceptions', 'Track A'],
+  'labs/lab03c.md': ['Lab 3C: Complaints and notices', 'Track B'],
+  'labs/lab03d.md': ['Lab 3D: Claims and submissions', 'Track B'],
+  'labs/lab04.md': ['Lab 4: MAI code repair', 'Both tracks (shared)'],
+  'labs/lab04-cost-model.md': ['Lab 4: RFT cost model', 'Both tracks (shared)'],
+  'labs/lab05.md': ['Lab 5: Serving choices', 'Both tracks (shared)'],
+  'labs/lab02-preview.md': ['Preview: RFT exact-code reward', 'Both tracks, optional'],
+  'labs/day03-preview.md': ['Preview: Programmed Training', 'Both tracks, optional (Day 3)'],
+};
+for (const [rel, [label, track]] of Object.entries(LAB_EXTRA)) Object.assign(LAB_META[rel], { label, track, position: Object.keys(LAB_EXTRA).indexOf(rel) + 1 });
+
+// Every other guide page: a short sidebar label, a card description, and the bold block under its H1.
+// Concepts: Reading time (computed from the page), Who it's for, You'll be able to.
+// Get started, facilitator and reference pages: Who it's for, When to use it.
+const FACILITATOR = 'Facilitators and lab helpers.';
+const PAGE_META = {
+  'get-started/agenda.md': { label: 'Agenda', position: 1, description: 'Four ways to run the workshop: two full days, an optional Day 3, a one-day cut and a two-hour executive briefing.', who: 'Organisers, facilitators and participants planning their time.', when: 'When you choose a format and book the room, and on the day to keep time.' },
+  'get-started/setup.md': { label: 'Setup and readiness', position: 2, description: 'Module 0: check your Microsoft Foundry project, roles and region, build the Python environment and run the offline readiness checks.', who: 'Every participant, and the facilitator who prepares the shared project.', when: '60 to 90 minutes before the event, and again if a readiness check fails.' },
+  'get-started/cost-and-cleanup.md': { label: 'Cost and clean-up', position: 3, who: 'Facilitators and budget owners.', when: 'Before the event to set a budget, and after it to delete what you created.' },
+  'get-started/environments.md': { label: 'Environments', position: 4, who: 'Facilitators and platform teams preparing the Microsoft Foundry project.', when: 'Before the event, to see how your subscription may differ from the build environment.' },
+  'concepts/01-when-to-fine-tune.md': { label: '1. When to fine-tune', description: 'Climb the ladder from prompting to fine-tuning only when a measured gap remains, with FSI value measures and worked examples.', who: 'Everyone, including business and risk readers. No fine-tuning experience needed.', able: 'decide whether a workflow step needs fine-tuning at all, and name the measured gap that justifies it.' },
+  'concepts/02-training-types-and-where-they-run.md': { label: '2. Training types', description: 'SFT, DPO and RFT; Global, Data Zone and Developer training tiers; deployment options; and which model lanes support what.', who: 'Engineers and architects; business readers can skim the decision tree.', able: 'pick a training technique, tier and deployment option for a model, and check it against the current catalog.' },
+  'concepts/03-governance-and-risk.md': { label: '3. Governance and risk', description: 'Model-risk evidence mapped to SR 11-7, data residency, licences, safety evaluation, lifecycle and regulatory hooks for fine-tuned models.', who: 'Risk, compliance and model-validation readers, and the engineers who give them evidence.', able: 'list the evidence a model-risk reviewer needs for a fine-tuned model and plan for model retirement.' },
+  'concepts/04-reading-the-evidence.md': { label: '4. Reading the evidence', description: 'How to read a before/after scorecard: the one comparison that matters, paired 95% confidence intervals, and why synthetic scores overstate.', who: 'Everyone who reads a results page.', able: 'read a scorecard top to bottom and say "improvement" or "no significant difference" correctly.' },
+  'concepts/real-world-complexity.md': { label: 'Real-world complexity', description: 'Why each workshop use case is a genuine financial services task, and how the workshop data compares with real documents, messages and code.', who: 'Business sponsors and architects judging whether the labs reflect real work.', able: 'explain where the workshop data matches real FSI work and where it is simpler.' },
+  'concepts/glossary.md': { label: 'Glossary', who: 'Anyone new to fine-tuning or to the statistics used here.', able: 'look up any term used in the labs and results pages in plain English.' },
+  'facilitator/runbook.md': { label: 'Runbook', position: 1, description: 'Everything a facilitator needs to deliver the workshop: rules for the room, preparation, the run of show for each day and clean-up.', who: FACILITATOR, when: 'From a week before the event until clean-up is confirmed.' },
+  'facilitator/troubleshooting.md': { label: 'Troubleshooting', position: 2, description: 'Errors seen in the build and in the room, grouped by sign-in, quota, deployment, training, evaluation and local machine, with fixes.', who: 'Facilitators and participants.', when: 'When something fails in the room.' },
+  'facilitator/lab00-notes.md': { label: 'Lab 0 notes', position: 3, description: 'Preparing and running Lab 0: the Managed Compute baseline, a no-cloud fallback, and how to teach an honest "no significant difference".', who: FACILITATOR, when: 'Before and during Lab 0.' },
+  'facilitator/lab01-lab02.md': { label: 'Lab 1 and 2 notes', position: 4, description: 'Preparing both tracks for Labs 1 and 2, the build commands, the teaching sequence and known data limitations to say aloud.', who: FACILITATOR, when: 'Before and during Labs 1 and 2.' },
+  'facilitator/lab03ab-notes.md': { label: 'Lab 3A and 3B notes', position: 5, description: 'Run of show, talk track and failure handling for the Track A workflow labs: disputes and settlement exceptions.', who: FACILITATOR, when: 'Before and during Labs 3A and 3B.' },
+  'facilitator/lab03cd-notes.md': { label: 'Lab 3C and 3D notes', position: 6, description: 'Run of show, talk track and failure handling for the Track B workflow labs: complaints and notices, claims and submissions.', who: FACILITATOR, when: 'Before and during Labs 3C and 3D.' },
+  'facilitator/lab04-notes.md': { label: 'Lab 4 notes', position: 7, description: 'Preparing and teaching Lab 4, MAI code repair with reinforcement fine-tuning, and explaining what its evidence cannot claim.', who: FACILITATOR, when: 'Before and during Lab 4.' },
+  'facilitator/capstone-decision-record.md': { label: 'Capstone decision record', position: 8, description: 'The template each team fills in for one workflow: baseline ladder, tuned results, cost per accepted record, risks and a 12-week MVP plan.', who: 'Participant teams, with a facilitator.', when: 'In the closing capstone session.' },
+  'facilitator/capstone-worked-example.md': { label: 'Capstone worked example', position: 9, description: 'The capstone decision record filled in from the workshop\'s own Track A dispute-intake evidence.', who: 'Facilitators, and teams who want a model answer.', when: 'Before the capstone, to show what a complete record looks like.' },
+  'reference/sources.md': { label: 'Sources', position: 1, description: 'Every external source cited in the concept modules and diagrams, grouped by type: Microsoft Learn, announcements, regulation, statistics and licences.', who: 'Anyone checking a claim.', when: 'When you need the primary source behind a statement on these pages.' },
+  'reference/prices-and-limits.md': { label: 'Prices and limits', position: 2, who: 'Budget owners and facilitators.', when: 'Before you estimate a run, to find the dated rate or limit and its source.' },
+  'reference/harness-api.md': { label: 'Harness API', position: 3, description: 'The request shapes the workshop harness sends to Microsoft Foundry for files, fine-tuning jobs, deployments, monitoring and clean-up.', who: 'Engineers extending or debugging the harness.', when: 'When a lab call fails, or when you adapt the harness to your own project.' },
+  'reference/harness-cli.md': { label: 'Harness CLI', position: 4, description: 'The fsi_ft command line: readiness checks, data contracts, metrics, evidence packs, recovery and clean-up.', who: 'Engineers running the labs from a terminal.', when: 'When you run a lab step outside its notebook.' },
+  'reference/faq.md': { label: 'FAQ', position: 5, description: 'Short answers on customer data, whether the workshop builds a live system, when an improvement is claimed, and cross-serving comparisons.', who: 'Anyone with a quick question.', when: 'Before you ask a facilitator.' },
+};
+const readingTime = (body) => `${Math.max(1, Math.round(plain(body).split(/\s+/).length / 200))} minutes`;
+function pageBlock(m, body, level) {
+  if (!m || (!m.who && !m.able)) return '';
+  // A concept guide that lists its own outcomes ("**You will be able to:**") keeps that list instead.
+  const ownOutcomes = /^\*\*You will be able to:\*\*/m.test(body);
+  const lines = m.able
+    ? [`**Reading time:** ${readingTime(body)}  `, `**Who it's for:** ${m.who}  `, ...(level ? [`**Level:** ${level}  `] : []), ...(ownOutcomes ? [] : [`**You'll be able to:** ${m.able}`])]
+    : [`**Who it's for:** ${m.who}  `, `**When to use it:** ${m.when}`];
+  return `${lines.join('\n').replace(/ {2}$/, '')}\n\n`;
+}
+
+// Authored pages (site/content): set label, order and description in their front matter, and add the
+// block under the H1, joined to an existing bold block (Time, Prerequisites) when the page has one.
+function addPageFields(text, rel) {
+  const m = PAGE_META[rel] || (USE_CASE_LABELS[rel] && { label: USE_CASE_LABELS[rel] });
+  if (!m) return text;
+  const { fm, body } = stripFrontMatter(text);
+  const fields = { sidebar_label: m.label, sidebar_position: m.position, description: m.description };
+  let head = fm;
+  for (const [k, v] of Object.entries(fields)) {
+    if (v === undefined) continue;
+    const line = `${k}: ${typeof v === 'number' ? v : JSON.stringify(String(v))}`;
+    head = new RegExp(`^${k}:.*$`, 'm').test(head) ? head.replace(new RegExp(`^${k}:.*$`, 'm'), line) : `${head}\n${line}`;
+  }
+  let out = body;
+  const block = pageBlock(m, body).trimEnd();
+  if (block) {
+    const h1 = out.match(/^# .*\n+/m);
+    const at = h1.index + h1[0].length;
+    out = /^\*\*/.test(out.slice(at)) ? `${out.slice(0, at)}${block}  \n${out.slice(at)}` : `${out.slice(0, at)}${block}\n\n${out.slice(at)}`;
+  }
+  return `---\n${head.replace(/^\n+/, '')}\n---\n\n${out.replace(/^\n+/, '')}`;
+}
+
 function metaBlock(m) {
   return [
+    `**Track:** ${m.track}  `,
     `**Time:** ${m.time}  `,
     `**Estimated cost:** ${m.cost}  `,
     `**Prerequisites:** ${m.prereqs}  `,
@@ -439,7 +636,9 @@ function metaBlock(m) {
 
 function endBlock(questions, next) {
   const q = questions && questions.length ? `## Check your understanding\n\n${questions.map((x, n) => `${n + 1}. ${x}`).join('\n')}\n\n` : '';
-  return `${q}## Next\n\n[${next[0]}](${next[1]})\n\n`;
+  // A track-aware Next is a list of [track, label, link].
+  const link = Array.isArray(next[0]) ? next.map(([t, l, h]) => `${t}: [${l}](${h})`).join('. ') + '.' : `[${next[0]}](${next[1]})`;
+  return `${q}## Next\n\n${link}\n\n`;
 }
 
 // Insert before the final Sources section (or append).
@@ -488,13 +687,17 @@ function publishMarkdown(srcRel, outRel, position) {
   // Covers 'Allow 30 minutes.' and longer forms such as 'Allow 60 minutes (half of ...; ...).'.
   if (meta) source = source.replace(/^(# .*\n+)Allow \d+ minutes\b(?:\s*\([^)]*\))?[^.\n]*\.\s*/m, '$1');
   if (outRel.startsWith('concepts/')) source = source.replace(/^(## (?:\d+\. )?)Self-check\s*$/m, '$1Check your understanding');
+  // A concept guide's opening "Level 100. Session M1 ..." line moves into the bold block as its Level field.
+  let level;
+  if (PAGE_META[outRel]?.able) source = source.replace(/^(# .*\n+)Level (\d[^\n]*)\n+/m, (all, h, rest) => { level = rest.trim(); return h; });
   let text = rewriteLinks(source, srcRel, outRel);
   if (meta) text = insertBeforeSources(text, furniture(endBlock(meta.questions, meta.next), outRel));
   else if (CHAPTER_NEXT[outRel]) text = insertBeforeSources(text, furniture(endBlock(/Check your understanding/.test(source) ? null : CHAPTER_QUESTIONS[outRel], CHAPTER_NEXT[outRel]), outRel));
   // Labs: metadata block, notebook box, then Overview (the guide's opening text).
-  text = insertAfterH1(text, (meta ? furniture(metaBlock(meta), outRel) + '\n' : '') + notebookBox(outRel) + (meta && !/^## Overview\s*$/m.test(source) ? '## Overview\n\n' : ''));
+  const page = PAGE_META[outRel];
+  text = insertAfterH1(text, (meta ? furniture(metaBlock(meta), outRel) + '\n' : '') + pageBlock(page, body, level) + notebookBox(outRel) + (meta && !/^## Overview\s*$/m.test(source) ? '## Overview\n\n' : ''));
   const h1 = body.match(/^# (.+)$/m);
-  const fields = { ...(h1 ? { title: h1[1].replace(/[*`]/g, '').trim() } : {}), sidebar_position: position, description: meta?.description || describe(body), custom_edit_url: githubUrl(srcRel) };
+  const fields = { ...(h1 ? { title: h1[1].replace(/[*`]/g, '').trim() } : {}), sidebar_label: meta?.label || page?.label, sidebar_position: meta?.position || page?.position || position, description: meta?.description || page?.description || describe(body), custom_edit_url: githubUrl(srcRel) };
   const head = fm ? `---\n${fm}\n${Object.entries(fields).filter(([k]) => !new RegExp(`^${k}:`, 'm').test(fm)).map(([k, v]) => `${k}: ${typeof v === 'number' ? v : JSON.stringify(String(v))}`).join('\n')}\n---\n\n` : frontMatter(fields);
   write(outRel, head + text);
 }
@@ -542,17 +745,33 @@ function renderNotebook(nbRel, position) {
       }
     }
   }
-  const body = parts.join('\n\n');
-  const h1 = body.match(/^# (.+)$/m);
-  const title = h1 ? plain(h1[1]) : path.posix.basename(nbRel);
-  const header = `:::note[Read-only rendering]\n\nThis page shows the notebook \`${nbRel}\` with its saved outputs. To run it, [open the source notebook](${githubUrl(nbRel)}) in your clone of the repository.\n\n:::\n\n`;
+  const body0 = parts.join('\n\n');
+  const [label, description, fixedTitle] = NOTEBOOK_PAGES[nbRel] || [];
+  if (!label || !fixedTitle) furnitureErrors.push(`${nbRel}: no complete NOTEBOOK_PAGES entry (sidebar label, description and title)`);
+  const h1 = body0.match(/^# (.+)$/m);
+  const title = fixedTitle || (h1 ? plain(h1[1]) : path.posix.basename(nbRel));
+  const body = h1 ? body0.replace(/^# .+$/m, `# ${title}`) : body0;
+  const header = `:::note[Read-only rendering]\n\nThis page shows the notebook \`${nbRel}\` with its saved outputs. Build-environment names are replaced with neutral wording; nothing else is changed. To run it, [open the source notebook](${githubUrl(nbRel)}) in your clone of the repository.\n\n:::\n\n`;
   const text = h1 ? insertAfterH1(body, header) : `# ${title}\n\n${header}${body}`;
-  write(outRel, frontMatter({ title, sidebar_label: path.posix.basename(nbRel), sidebar_position: position, description: describe(body) || `Read-only rendering of ${path.posix.basename(nbRel)} with saved outputs.`, custom_edit_url: githubUrl(nbRel) }) + text + '\n');
+  write(outRel, frontMatter({ title, sidebar_label: label || path.posix.basename(nbRel), sidebar_position: position, description: description || describe(body), custom_edit_url: githubUrl(nbRel) }) + text + '\n');
+}
+
+// Every decimal figure in a verdict must match a number in the scorecard or its check files, at the
+// precision shown (as a fraction or in points), so a headline cannot drift from the scorecard below it.
+function checkVerdictFigures(r, rm, raw) {
+  const texts = [raw, ...(rm.check || []).map((p) => fs.readFileSync(path.join(ROOT, p), 'utf8'))];
+  const source = texts.join('\n').match(/[-+]?\d+\.\d+(?:e-?\d+)?/gi)?.map(Number) || [];
+  for (const tok of rm.verdict.match(/[-+]?\d+\.\d+/g) || []) {
+    const d = tok.split('.')[1].length;
+    const n = Number(tok);
+    const tol = 0.5 * 10 ** -d + 1e-9;
+    if (!source.some((v) => Math.abs(v - n) <= tol || Math.abs(v * 100 - n) <= tol)) furnitureErrors.push(`${r.out}: verdict figure ${tok} is not in ${r.src}`);
+  }
 }
 
 function publishResult(r, position) {
   if (!exists(r.src)) {
-    write(r.out, frontMatter({ title: r.title, sidebar_position: position, description: 'Results are pending for this lab.' }) +
+    write(r.out, frontMatter({ title: r.title, sidebar_label: RESULT_META[r.out]?.label, sidebar_position: position, description: 'Results are pending for this lab.' }) +
       `# ${r.title}\n\n:::caution[Pending]\n\nThe scorecard for this lab has not landed yet. This page fills in when it does.\n\n:::\n`);
     return;
   }
@@ -560,10 +779,18 @@ function publishResult(r, position) {
   const body = rewriteLinks(raw, r.src, r.out).replace(/^# .*\n/, '').replace(/^(#{2,5}) /gm, '#$1 ');
   const lab = relFrom(r.out, r.lab);
   const generated = raw.match(/Generated (\S+)\./);
+  const rm = RESULT_META[r.out];
+  if (!rm) { furnitureErrors.push(`${r.out}: no RESULT_META entry (Pack, Test set, Primary metric, Verdict)`); return; }
+  checkVerdictFigures(r, rm, raw);
   const intro = [
     `# ${r.title}`,
     '',
-    `**Lab guide:** [${r.lab.replace('labs/', '').replace('.md', '')}](${lab})  `,
+    `**Pack:** [${rm.pack}](${githubUrl(path.posix.dirname(r.src))})  `,
+    `**Test set:** ${rm.test}  `,
+    `**Primary metric:** ${rm.metric}  `,
+    `**Verdict:** ${rm.verdict}  `,
+    ...(rm.comparison ? [`**Comparison:** ${rm.comparison}  `] : []),
+    `**Lab guide:** [${LAB_META[r.lab]?.label || r.lab.replace('labs/', '').replace('.md', '')}](${lab})  `,
     `**Scorecard source:** [${r.src}](${githubUrl(r.src)})  `,
     `**Scorecard generated:** ${generated ? generated[1] : 'see the source file'}  `,
     `**Round:** ${r.round || (r.round2 ? 'round 1 (the published evidence pack). Round 2 has landed for this track: see [Round 2 results](round2-scoped.md). Round 3 is pending.' : 'round 1 (the published evidence pack). Round 2 and round 3 results are pending and are added here when their frozen evaluations finish.')}`,
@@ -576,13 +803,13 @@ function publishResult(r, position) {
     '## Scorecard',
     '',
   ].join('\n');
-  write(r.out, frontMatter({ title: r.title, sidebar_position: position, description: r.description || `${PAIRED}: ${r.title.split(': ')[1]}.`, custom_edit_url: githubUrl(r.src) }) + intro + body);
+  write(r.out, frontMatter({ title: r.title, sidebar_label: rm.label, sidebar_position: position, description: r.description || plain(rm.verdict), custom_edit_url: githubUrl(r.src) }) + intro + body);
 }
 
 function category(dir, label, position, description, extra = {}) {
   const dest = path.join(OUT, dir, '_category_.json');
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, JSON.stringify({ label, position, link: { type: 'generated-index', description, ...extra } }, null, 2));
+  fs.writeFileSync(dest, JSON.stringify({ label, position, description, link: { type: 'generated-index', description, ...extra } }, null, 2));
 }
 
 // Build.
@@ -601,8 +828,8 @@ category('reference', 'Reference', 9, 'Sources, prices and limits, the harness A
 // Authored site pages (home, get-started extras, use cases, reference extras) live in site/content.
 for (const file of walk(AUTHORED, (f) => f.endsWith('.md'))) {
   const rel = posix(path.relative(AUTHORED, file));
-  const raw = fs.readFileSync(file, 'utf8');
-  write(rel, rewriteLinks(raw, `site/content/${rel}`, rel));
+  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  write(rel, addPageFields(rewriteLinks(raw, `site/content/${rel}`, rel), rel));
 }
 
 let i = 0;
@@ -615,16 +842,24 @@ notebooks.forEach((nb, n) => {
   if (!nbDirs.has(dir)) {
     nbDirs.add(dir);
     const name = dir.split('/').pop();
-    category(dir, name.replace(/_/g, ' '), nbDirs.size, `Notebooks in ${dir.replace('notebooks/', 'labs/')}.`);
+    const key = name.split('_')[0];
+    category(dir, NOTEBOOK_LABELS[key] ? `${NOTEBOOK_LABELS[key]} notebooks` : `${name[0].toUpperCase()}${name.slice(1).replace(/_/g, ' ')} notebooks`, nbDirs.size, NOTEBOOK_DIR_DESCRIPTIONS[key] || notebooks.filter((x) => path.posix.dirname(pageMap[x]) === dir).map((x) => NOTEBOOK_PAGES[x]?.[1] || '').join(' ') || `Notebooks in ${dir.replace('notebooks/', 'labs/')}.`);
   }
   renderNotebook(nb, n + 1);
 });
 
 // Fail the build when a lab, use-case or concept chapter page lacks its required parts.
 const REQUIRED = [
-  { dir: 'labs', parts: [/^\*\*Time:\*\*/m, /^\*\*Estimated cost:\*\*/m, /^\*\*Prerequisites:\*\*/m, /^\*\*What you build:\*\*/m, /^\*\*Evidence you produce:\*\*/m, /^## Overview\s*$/m, /^## (?:\d+\. )?Check your understanding\s*$/m, /^## Next\s*$/m, /^description: .{20,}/m] },
+  { dir: 'labs', parts: [/^\*\*Track:\*\*/m, /^\*\*Time:\*\*/m, /^\*\*Estimated cost:\*\*/m, /^\*\*Prerequisites:\*\*/m, /^\*\*What you build:\*\*/m, /^\*\*Evidence you produce:\*\*/m, /^## Overview\s*$/m, /^## (?:\d+\. )?Check your understanding\s*$/m, /^## Next\s*$/m, /^description: .{20,}/m] },
   { dir: 'use-cases', parts: [/^\*\*Track:\*\*/m, /^\*\*Business problem:\*\*/m, /^\*\*Measured result:\*\*/m, /^\*\*Effort:\*\*/m, /^\*\*Data you need:\*\*/m, /^\*\*Model and training lane:\*\*/m, /^## Overview\s*$/m, /^## Learn\s*$/m, /^## Do\s*$/m, /^## Check your understanding\s*$/m, /^## Next\s*$/m] },
-  { dir: 'concepts', parts: [/^## (?:\d+\. )?Check your understanding\s*$/m, /^## Next\s*$/m] },
+  { dir: 'concepts', parts: [/^\*\*Reading time:\*\*/m, /^\*\*Who it's for:\*\*/m, /^\*\*(?:You'll|You will) be able to:\*\*/m, /^## (?:\d+\. )?Check your understanding\s*$/m, /^## Next\s*$/m] },
+];
+// Every page: a short sidebar label and a card description; each page type: its bold block under the H1.
+const BLOCKS = [
+  { dir: 'results', parts: [/^\*\*Pack:\*\*/m, /^\*\*Test set:\*\*/m, /^\*\*Primary metric:\*\*/m, /^\*\*Verdict:\*\*/m] },
+  { dir: 'get-started', parts: [/^\*\*Who it's for:\*\*/m, /^\*\*When to use it:\*\*/m] },
+  { dir: 'facilitator', parts: [/^\*\*Who it's for:\*\*/m, /^\*\*When to use it:\*\*/m] },
+  { dir: 'reference', parts: [/^\*\*Who it's for:\*\*/m, /^\*\*When to use it:\*\*/m] },
 ];
 const structureErrors = [...furnitureErrors];
 for (const { outRel, target } of furnitureLinks) {
@@ -642,7 +877,7 @@ for (const { dir, parts } of REQUIRED) {
     const text = fs.readFileSync(f, 'utf8');
     const rel = posix(path.relative(OUT, f));
     for (const re of parts) if (!re.test(text)) structureErrors.push(`${rel}: missing ${re.source}`);
-    if (!/^## Next\s*\n\s*\n\[[^\]]+\]\([^)\s]+\)/m.test(text)) structureErrors.push(`${rel}: '## Next' has no link`);
+    if (!/^## Next\s*\n\s*\n(?:Track [AB]: )?\[[^\]]+\]\([^)\s]+\)/m.test(text)) structureErrors.push(`${rel}: '## Next' has no link`);
     // Learn before Do: a lab explains the topic with a diagram before its first numbered step,
     // and every hands-on step keeps the four-part template.
     if (dir === 'labs') {
@@ -657,6 +892,20 @@ for (const { dir, parts } of REQUIRED) {
       structureErrors.push(`${rel}: no hands-on exercise with the four-part template`);
     }
   }
+}
+for (const { dir, parts } of BLOCKS) {
+  for (const f of walk(path.join(OUT, dir), (x) => x.endsWith('.md'))) {
+    const text = fs.readFileSync(f, 'utf8');
+    for (const re of parts) if (!re.test(text)) structureErrors.push(`${posix(path.relative(OUT, f))}: missing ${re.source}`);
+  }
+}
+for (const f of walk(OUT, (x) => x.endsWith('.md'))) {
+  const { fm } = stripFrontMatter(fs.readFileSync(f, 'utf8'));
+  const rel = posix(path.relative(OUT, f));
+  const label = fm.match(/^sidebar_label: "?(.*?)"?$/m);
+  if (!label) structureErrors.push(`${rel}: no sidebar_label`);
+  else if (label[1].length > 32) structureErrors.push(`${rel}: sidebar_label longer than 32 characters`);
+  if (!/^description: .{20,}/m.test(fm)) structureErrors.push(`${rel}: no description of 20 characters or more`);
 }
 if (structureErrors.length) {
   for (const e of structureErrors) console.error(`prepare-docs: ${e}`);

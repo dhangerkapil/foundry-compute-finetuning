@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "implementation_verification_receipt",
+  "recorded_at": "2026-12-13T18:00:19.785572+00:00",
+  "status": "listed_offline_checks_passed_live_evaluation_pending",
+  "scope": "The eight named final durable checks and three retained failed development checks. This is not a claim that every T83 run or acceptance criterion is complete.",
+  "authority": "Independently read BuildCoordinator job_status, the matching project job.json and output.log, current sources, the validation-contract receipt and the first failed training receipts. No task claim, git commit or cloud operation was made to assemble this file.",
+  "summary": {
+    "final_durable_checks": 8,
+    "final_pytest_jobs": 7,
+    "final_pytest_cases_passed": 242,
+    "final_pytest_cases_failed": 0,
+    "actual_validation_contract_cases_checked": 1200,
+    "retained_failed_development_jobs": 3,
+    "model_quality_or_gain_claim": false,
+    "workflow_straight_through_claim": false,
+    "task_complete_claim": false
+  },
+  "final_checks": [
+    {
+      "job_id": "J1069",
+      "name": "t83-validation-lineage-tests",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_evaluate.py -q",
+      "started_at": "2026-12-13T17:16:09+00:00",
+      "ended_at": "2026-12-13T17:24:09+00:00",
+      "runner_elapsed_seconds": 479,
+      "timeout_minutes": 15,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1069/job.json",
+        "sha256": "929c8757f6439dfa8ef0c6a6b01a4fc05acc4dae4dcb109bb5200499570d9a98"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1069/output.log",
+        "sha256": "8d019206bd2da1620b4c76e7dbc810dffcf2e0e01a0d047ad1e8dfd5f7ecd224"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_evaluate.py"
+      ],
+      "exercises": "Validation scoring, candidate lineage, complete candidate selection and paired statistics",
+      "passed": 25,
+      "failed": 0,
+      "pytest_elapsed_seconds": 471.17,
+      "result_text": "25 passed in 471.17s (0:07:51)",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1070",
+      "name": "t83-host-and-capture-final-tests",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_host.py labs/round3/tests/test_capture.py -q",
+      "started_at": "2026-12-13T17:21:00+00:00",
+      "ended_at": "2026-12-13T17:21:54+00:00",
+      "runner_elapsed_seconds": 53,
+      "timeout_minutes": 10,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1070/job.json",
+        "sha256": "2aad6228621f2bb15195e7edf8e3215da0a885dbd875517d021192a4f1a5c333"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1070/output.log",
+        "sha256": "4b6fc383b302934aea1cc257492c843783a12d2ebc697a38aee7e9491a5dd4b7"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_host.py",
+        "labs/round3/tests/test_capture.py"
+      ],
+      "exercises": "Bounded host lifecycle, ownership checks, pacing forecasts and first-answer journals",
+      "passed": 40,
+      "failed": 0,
+      "pytest_elapsed_seconds": 33.61,
+      "result_text": "40 passed in 33.61s",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1074",
+      "name": "t83-final-guard-tests",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_guard.py -q",
+      "started_at": "2026-12-13T17:26:54+00:00",
+      "ended_at": "2026-12-13T17:27:19+00:00",
+      "runner_elapsed_seconds": 24,
+      "timeout_minutes": 5,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1074/job.json",
+        "sha256": "e58709b1b476f372bb9c1b63b36490616f28b913bf39595efbb96a7434e7ae56"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1074/output.log",
+        "sha256": "7a9c6b5edf8d6b59be65a655361fb375e5bf850bd13d8031338c24d93631e8d7"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_guard.py"
+      ],
+      "exercises": "Frozen twelve-job scope and bounded expiry guard",
+      "passed": 9,
+      "failed": 0,
+      "pytest_elapsed_seconds": 15.94,
+      "result_text": "9 passed in 15.94s",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1076",
+      "name": "t83-selection-publication-tests",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_select.py -q",
+      "started_at": "2026-12-13T17:30:18+00:00",
+      "ended_at": "2026-12-13T17:30:41+00:00",
+      "runner_elapsed_seconds": 23,
+      "timeout_minutes": 5,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1076/job.json",
+        "sha256": "49f4e81d24a5f2c6cea185e351aeef2a65577e9fc03023ac8d944731540dec1d"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1076/output.log",
+        "sha256": "575b40c9a1d0e78b4f3523de2312fb56900ac436c11f859886ca3c8f2ca4924b"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_select.py"
+      ],
+      "exercises": "Immutable validation selection publication and incomplete-capture rejection",
+      "passed": 6,
+      "failed": 0,
+      "pytest_elapsed_seconds": 13.64,
+      "result_text": "6 passed in 13.64s",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1082",
+      "name": "t83-workflow-heldout-gate-integration",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_workflows.py labs/round3/tests/test_heldout.py labs/round3/tests/test_heldout_capture.py -q",
+      "started_at": "2026-12-13T17:45:24+00:00",
+      "ended_at": "2026-12-13T17:49:19+00:00",
+      "runner_elapsed_seconds": 235,
+      "timeout_minutes": 10,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1082/job.json",
+        "sha256": "d7edc034189e4439e4bb4143f5d9932a8dafc67ed3bca408bfc2f54562e8468d"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1082/output.log",
+        "sha256": "02549d587f8bba09a17a5687826a7572a17a928bb37d6268f427134ab19fcfe0"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_workflows.py",
+        "labs/round3/tests/test_heldout.py",
+        "labs/round3/tests/test_heldout_capture.py"
+      ],
+      "exercises": "Workflow scoring and gate proofs, held-out admission and pattern capture/report integration",
+      "passed": 102,
+      "failed": 0,
+      "pytest_elapsed_seconds": 227.52,
+      "result_text": "102 passed in 227.52s (0:03:47)",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1084",
+      "name": "t83-final-validation-lifecycle-tests",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_validate_one.py -q",
+      "started_at": "2026-12-13T17:48:58+00:00",
+      "ended_at": "2026-12-13T17:54:21+00:00",
+      "runner_elapsed_seconds": 322,
+      "timeout_minutes": 15,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1084/job.json",
+        "sha256": "4d7a5d7c7a04d752230c36d0858e7432a5238fd515105367422e81e5234891b6"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1084/output.log",
+        "sha256": "49112c287bf8d064de6dc4e823ab2de283fdc1450f915a55f4831cf1e470cf45"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_validate_one.py"
+      ],
+      "exercises": "Bounded validation orchestration, full raw sample proofs, candidate reconstruction and cleanup reporting",
+      "passed": 34,
+      "failed": 0,
+      "pytest_elapsed_seconds": 315.86,
+      "result_text": "34 passed in 315.86s (0:05:15)",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1085",
+      "name": "t83-validation-queue-direct-host-tests",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_validation_queue.py -q",
+      "started_at": "2026-12-13T17:51:30+00:00",
+      "ended_at": "2026-12-13T17:52:17+00:00",
+      "runner_elapsed_seconds": 47,
+      "timeout_minutes": 8,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1085/job.json",
+        "sha256": "a13496ef1b2129aebcfa64e58df6976ec2eb7946b13f55ae9df3c64c29157bf8"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1085/output.log",
+        "sha256": "fab35188e15c470b309b1b1959b293cd204806fd69a79206bb9fcd83933a9551"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_fixture_tests",
+      "test_files": [
+        "labs/round3/tests/test_validation_queue.py"
+      ],
+      "exercises": "Bounded queue, direct-host occupancy, uncertain-launch handling and no automatic replay",
+      "passed": 26,
+      "failed": 0,
+      "pytest_elapsed_seconds": 37.79,
+      "result_text": "26 passed in 37.79s",
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1086",
+      "name": "t83-real-validation-contracts",
+      "status": "done",
+      "exit_code": 0,
+      "command": ".venv\\Scripts\\python.exe -m outputs.round3.check_validation_contracts",
+      "started_at": "2026-12-13T17:53:45+00:00",
+      "ended_at": "2026-12-13T17:54:55+00:00",
+      "runner_elapsed_seconds": 69,
+      "timeout_minutes": 8,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1086/job.json",
+        "sha256": "de2172044334e1b426a359c8ea31f15ab7cc5a490645ee23f7f3ff7ae05113eb"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1086/output.log",
+        "sha256": "1d3d158a6815655c631a65735a53de1a8dd14b227c97b82118b48b89fb8a1aa5"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_actual_validation_contract_check",
+      "cloud_calls": 0,
+      "model_inferences": 0,
+      "heldout_items_opened": false,
+      "observations": [
+        {
+          "pack": "a-extract",
+          "n": 300,
+          "status": "passed"
+        },
+        {
+          "pack": "a-code",
+          "n": 300,
+          "status": "passed"
+        },
+        {
+          "pack": "b-extract",
+          "n": 300,
+          "status": "passed"
+        },
+        {
+          "pack": "b-code",
+          "n": 300,
+          "status": "passed"
+        }
+      ],
+      "actual_validation_cases": 1200,
+      "check_script": {
+        "path": "outputs/round3/check_validation_contracts.py",
+        "sha256": "6e0f9a4407cf1176d26e39664690603958924bb05bc6e2c6da3284916d39dbed"
+      },
+      "published_receipt": {
+        "path": "evidence/round3/validation-contract-check.json",
+        "sha256": "94ab38d7fbb84adb29aab3467eb9a22b515d94b0b4c3f9add62ca950818510dd"
+      },
+      "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+      "proves": "The four actual validation splits have 300 bound records each, schemas match the training admissions, and the capacity-100 planning forecast fits the declared window.",
+      "does_not_prove": "No live quota, tuned response, hosted inference, model quality, paired gain or workflow result was measured.",
+      "forecast_basis": "Assumed quota: 100 requests and 100000 tokens per 60 seconds; forecast is not a live ARM quota measurement or runtime guarantee.",
+      "source_hashes": {
+        "labs/round3/evaluate.py": "64e3e902ab37f01190da6e07359c7000b34f00eddcf10769e1d941277aec30f0",
+        "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+        "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+        "labs/round3/host.py": "a7de5d0ec5b8eb0af43b74a0e6cc8e7103c95d16346d21bc28aba941f13edf7a"
+      },
+      "reproduction_script": {
+        "path": "labs/round3/check_validation_contracts.py",
+        "sha256": "6e0f9a4407cf1176d26e39664690603958924bb05bc6e2c6da3284916d39dbed",
+        "matches_executed_script_bytes": true
+      }
+    }
+  ],
+  "retained_failed_development_checks": [
+    {
+      "job_id": "J1071",
+      "name": "t83-batch-expiry-guard-tests",
+      "status": "failed",
+      "exit_code": 1,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_guard.py -q",
+      "started_at": "2026-12-13T17:21:24+00:00",
+      "ended_at": "2026-12-13T17:22:13+00:00",
+      "runner_elapsed_seconds": 48,
+      "timeout_minutes": 10,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1071/job.json",
+        "sha256": "9170b75bc8d54772e2ffb6c09f079c3b14cb2eb1cff9c4e04438134b81954939"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1071/output.log",
+        "sha256": "d025f42ff26251dfeab7635a5bc0d84975fb4ccc5934a5451fd831f4ee8a85d8"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_development_check",
+      "passed": 8,
+      "failed": 1,
+      "superseded_by": "J1074",
+      "observation": "The pre-final scope-change expiry test failed with 'Failed: unfrozen expiry'. No more specific root cause is asserted here.",
+      "disposition": "Retained development failure. The final guard suite passed all nine tests in J1074.",
+      "pytest_elapsed_seconds": 38.18,
+      "result_text": "1 failed, 8 passed in 38.18s",
+      "failed_tests": [
+        "labs/round3/tests/test_guard.py::test_changed_scope_never_reaches_expiry_action"
+      ],
+      "retained": true,
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1078",
+      "name": "t83-validation-lifecycle-tests",
+      "status": "failed",
+      "exit_code": 1,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_validate_one.py -q",
+      "started_at": "2026-12-13T17:35:56+00:00",
+      "ended_at": "2026-12-13T17:37:45+00:00",
+      "runner_elapsed_seconds": 109,
+      "timeout_minutes": 8,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1078/job.json",
+        "sha256": "84e4a4eb360628fa8005538b1f88a78b1b58384c445a8252916fa3c30238af85"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1078/output.log",
+        "sha256": "89537cd3c528e972864417e5cb9b55794aa0305f385ddb188f713234150f6b89"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_development_check",
+      "passed": 25,
+      "failed": 1,
+      "superseded_by": "J1084",
+      "observation": "The cleanup-timeout test expected owner_joined false but received true; confirmed_absent stayed false and status stayed cleanup_unconfirmed.",
+      "disposition": "Retained development failure. The fixture's timed five-second release was replaced by a test-controlled event. J1084 passed the final lifecycle suite.",
+      "pytest_elapsed_seconds": 97.56,
+      "result_text": "1 failed, 25 passed in 97.56s (0:01:37)",
+      "failed_tests": [
+        "labs/round3/tests/test_validate_one.py::test_cleanup_timeout_is_never_reported_as_absence"
+      ],
+      "retained": true,
+      "live_cloud_behavior_proven": false
+    },
+    {
+      "job_id": "J1080",
+      "name": "t83-validation-raw-proof-tests",
+      "status": "failed",
+      "exit_code": 1,
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_validate_one.py -q",
+      "started_at": "2026-12-13T17:41:34+00:00",
+      "ended_at": "2026-12-13T17:45:59+00:00",
+      "runner_elapsed_seconds": 264,
+      "timeout_minutes": 12,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1080/job.json",
+        "sha256": "15926c99c13a612096246ed4c13a7232a88280b31dfb0f664211afc75ccaa384"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1080/output.log",
+        "sha256": "ae05c886987bd84b2b39834daa50de237160f978122a31938d140e7d4c77276e"
+      },
+      "source_log_availability": "Project-local BuildCoordinator files; exact result text is retained in this receipt",
+      "evidence_type": "offline_development_check",
+      "passed": 30,
+      "failed": 4,
+      "superseded_by": "J1084",
+      "observation": "Four lifecycle tests failed because sample zero was reported failed where the fixture expected completion.",
+      "disposition": "Retained development failure. The fixture was corrected to use high reasoning effort for coding packs and medium for extraction packs, as the real registration validator requires. Production capture rules were unchanged by that fixture correction. J1084 passed all 34 final lifecycle tests.",
+      "pytest_elapsed_seconds": 229.83,
+      "result_text": "4 failed, 30 passed in 229.83s (0:03:49)",
+      "failed_tests": [
+        "labs/round3/tests/test_validate_one.py::test_both_samples_then_stop_confirmed_cleanup_and_bound_receipt",
+        "labs/round3/tests/test_validate_one.py::test_capture_failure_requests_stop_and_never_retries[1]",
+        "labs/round3/tests/test_validate_one.py::test_existing_lifecycle_is_never_reopened",
+        "labs/round3/tests/test_validate_one.py::test_sample_one_cannot_relabel_a_sample_zero_answer"
+      ],
+      "retained": true,
+      "live_cloud_behavior_proven": false
+    }
+  ],
+  "source_snapshot": {
+    "git_head": "e87a7bf0ec5da847a9051e64467857f1a2cf875e",
+    "files": [
+      {
+        "path": "labs/round3/train.py",
+        "sha256": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+        "matches_git_head": true,
+        "last_commit": "87bae4cec15faefc2272bf6929f6a129de21a8ca"
+      },
+      {
+        "path": "labs/round3/score.py",
+        "sha256": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+        "matches_git_head": true,
+        "last_commit": "cf0b760f9757374f15a0bfe7f3b61b4fa00613f3"
+      },
+      {
+        "path": "labs/round3/evaluate.py",
+        "sha256": "64e3e902ab37f01190da6e07359c7000b34f00eddcf10769e1d941277aec30f0",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/host.py",
+        "sha256": "a7de5d0ec5b8eb0af43b74a0e6cc8e7103c95d16346d21bc28aba941f13edf7a",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/capture.py",
+        "sha256": "99e96471ed109e31c6c09b65d45c1183497e9c55265fedbbcc513031fa835683",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/guard.py",
+        "sha256": "43a8cd13fc1a1610b875d1fb0e0ed688062a6fe0c90a6d2232740d2f18c94aac",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/select.py",
+        "sha256": "c994c25aa41ec72b3c2eebe13d06773b4077d9ad153bbdaf7465aac8a0a8706a",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/workflows.py",
+        "sha256": "93de96480d1faab8f9d8c0d32fb901fde8602c6957a4ee989b667992510066c8",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/heldout.py",
+        "sha256": "110fb0e2a595eb4461e3b09f2cf437db21009a7b2f4091eadefd5ecce012583a",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/heldout_capture.py",
+        "sha256": "221299f2c6ae1e4bc8b071e09c81c419e2facb85715f83cd5a07a211ad34bb70",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/validate_one.py",
+        "sha256": "d674615e31a985aa04f4090d7d09a987f74fac8c94113ad8feb65d4423625266",
+        "matches_git_head": true,
+        "last_commit": "f648263871ca2fca7e7e5df41d60456a7f1aa4cf"
+      },
+      {
+        "path": "labs/round3/validation_queue.py",
+        "sha256": "5245c63b38ae821064ab6ee5241f82b11680f44d373596420b9beea135fc8ddb",
+        "matches_git_head": true,
+        "last_commit": "f648263871ca2fca7e7e5df41d60456a7f1aa4cf"
+      },
+      {
+        "path": "labs/round3/tests/test_capture.py",
+        "sha256": "991679cdacd175ee5ad674c61b3e968be8c69834207bd0a15818bb8f4fca7f81",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/tests/test_evaluate.py",
+        "sha256": "f474fa12ec23564be47269cf9f2833584f769eeedda171fd7c0ffcf960af2924",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/tests/test_guard.py",
+        "sha256": "5a377b1eb2d7f2ca1db08a77ae12c87bf0f5eeb39b3853c161bd9544630cb542",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/tests/test_heldout.py",
+        "sha256": "0e88699ddc1f7c2a01edde799422e450eb5f917be6561c97a8bc485cd315df59",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/tests/test_heldout_capture.py",
+        "sha256": "ef35757b93f223e686258b104b1e8078f5acdd7ab5b40aef0f854279fb14cd4b",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/tests/test_host.py",
+        "sha256": "36aeebd37500b2bcf349e811b094e21bbaf0b1dbb186c314be56bba44a89f012",
+        "matches_git_head": true,
+        "last_commit": "508d45aacfb95b6c1b485aa5be349f9f1adf87f3"
+      },
+      {
+        "path": "labs/round3/tests/test_select.py",
+        "sha256": "0c00868478583bc6806bd784701c44675d7e5e77bc046be88739681cd5c9056e",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "labs/round3/tests/test_validate_one.py",
+        "sha256": "1608b1f35219a5a9c116d84c54b48457cd558d707c687359782a739fa4267238",
+        "matches_git_head": true,
+        "last_commit": "f648263871ca2fca7e7e5df41d60456a7f1aa4cf"
+      },
+      {
+        "path": "labs/round3/tests/test_validation_queue.py",
+        "sha256": "fc42a00ce38accf69568e07dc859aa672a58f578188f352a68cdab3f5a994d0e",
+        "matches_git_head": true,
+        "last_commit": "f648263871ca2fca7e7e5df41d60456a7f1aa4cf"
+      },
+      {
+        "path": "labs/round3/tests/test_workflows.py",
+        "sha256": "c9e35511c394aae4791fec8145820785489e575a828833282f5ba4bc9aa5418f",
+        "matches_git_head": true,
+        "last_commit": "a4bc2e668a7bf8632105695b0e0298bdda0a68c6"
+      },
+      {
+        "path": "harness/fsi_ft/evaluate.py",
+        "sha256": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+        "matches_git_head": true,
+        "last_commit": "ba9aa6b5cea357e9f6bb2147c978d476daa702bc"
+      },
+      {
+        "path": "harness/fsi_ft/stats.py",
+        "sha256": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+        "matches_git_head": true,
+        "last_commit": "24a469e8e47712b0a7ccc0d0ba44aa5d98f4a4f9"
+      }
+    ],
+    "binding_limit": "These are the inspected committed source bytes at receipt creation. BuildCoordinator test receipts do not contain test-time source hashes; this snapshot does not retroactively assert byte identity for every earlier test run. J1086 separately binds its four implementation sources in its published receipt."
+  },
+  "live_training_observation": {
+    "evidence_type": "recorded_live_service_training_failure",
+    "candidate_id": "a-extract-e1-lr03",
+    "job_id": "ftjob-420f0f7f3858467ba26eab064603f208",
+    "status": "failed",
+    "model": "gpt-oss-20b-11",
+    "service_reported_hyperparameters": {
+      "batch_size": 32,
+      "learning_rate_multiplier": 0.3,
+      "n_epochs": 1
+    },
+    "service_error": {
+      "code": "400",
+      "message": "Out Of Memory! Please try: 1. Running the experiment on a VM with higher GPU memory or 2. Decreasing the training batch size.",
+      "param": null
+    },
+    "fine_tuned_model": null,
+    "trained_tokens": null,
+    "status_reference": {
+      "path": "evidence/round3/training/a-extract-e1-lr03/status.json",
+      "sha256": "51301ef4bdc11387e169c2561cfb3616aedd2b37b51ce25301a567a2b32acda5"
+    },
+    "summary_reference": {
+      "path": "evidence/round3/training/a-extract-e1-lr03/summary.json",
+      "sha256": "2f6bb1744bcf716b75c2c3fdeb32fd124bac228804abc090125fc22a5c3bd8b3"
+    },
+    "summary_collected_at": "2026-12-13T17:53:32+00:00",
+    "billed_training_tokens": 0,
+    "cost_estimate_usd": 0.0,
+    "cost_basis": "Dated token rate; service telemetry, not an invoice",
+    "implication": "The first epoch-1 A-extract job failed with service-reported batch size 32 and produced no tuned model. Its failure is retained and cannot count as validation or held-out improvement.",
+    "billing_limit": "The zero token estimate is the saved service telemetry estimate, not a Cost Management invoice or proof of zero total workshop spend.",
+    "recovery": "Any later recovery attempt must retain this failed run and bind its own prospective settings. Recovery work and other training jobs are outside this receipt's live assessment."
+  },
+  "pending_and_limits": [
+    {
+      "area": "All-role held-out cloud capture",
+      "status": "pending",
+      "detail": "The tested heldout_capture runtime currently reuses only a still-live round3.host incarnation and its original deadline. It cannot recreate a closed validation host. Managed baseline, live round-1, round-2 and comparator lifecycle adapters, plus fresh selected-model held-out hosting, remain unimplemented in this driver."
+    },
+    {
+      "area": "Round-1 and round-2 comparison coverage",
+      "status": "explicit_partial_coverage",
+      "detail": "Historical round-1 references remain explicitly unpaired. Round-2 A-code and B-extract were not trained; their cells remain unavailable rather than being filled with another round's models."
+    },
+    {
+      "area": "End-to-end workflow evidence",
+      "status": "pending",
+      "detail": "Pure workflow adapters, gate construction and provenance checks pass offline fixtures. This receipt does not prove a live workflow capture adapter, approved joint-gold coverage, complete role/split captures, end-to-end gains or straight-through at fixed precision."
+    },
+    {
+      "area": "Validation orchestration live behavior",
+      "status": "offline_verified_only",
+      "detail": "Lifecycle and queue tests use fixtures and mocked cloud/process boundaries. They do not prove successful hosting, captures or deletion in the mapped cloud environment. A bounded join can report cleanup_unconfirmed; such a receipt requires reconciliation and never proves deletion."
+    },
+    {
+      "area": "Pacing and quota",
+      "status": "planning_estimate_only",
+      "detail": "J1086 forecasts use a declared capacity-100 quota assumption. Live identity/quota checks and remaining-window admission still apply before each real capture; the forecast is not a completion guarantee."
+    },
+    {
+      "area": "Measurement honesty",
+      "status": "no_gain_claim",
+      "detail": "No result here selects an epoch on held-out data, demonstrates a paired improvement, or substitutes fixture scores for real model quality. Every held-out cell still needs its committed plan and complete first-answer proof."
+    },
+    {
+      "area": "Held-out access in this receipt",
+      "status": "none",
+      "detail": "The assembler reads job logs, source code and metadata receipts only. It opens no sealed-v3, sealed-v2 or frozen-test item file and makes no service request."
+    }
+  ],
+  "approval_limit": "This file records implementation evidence. It is not an BuildCoordinator review verdict, consensus, approval or task-completion receipt.",
+  "prepared_by": "agent_b helper; this is evidence collation, not an independent code approval",
+  "finalized_at": "2026-12-13T18:01:04.425436+00:00",
+  "receipt_sha256": "155f58816e7b6ad4814edab05bcfb04af9c2e18b4c743a75abb836d841a3cee6"
+}

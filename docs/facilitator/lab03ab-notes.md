@@ -8,7 +8,7 @@ and [3B](../../evidence/lab03b/README.md).
 
 ## Current build state (11 December 2026)
 
-- **Measured, base and tuned.** Both labs ran end to end in E7 on the
+- **Measured, base and tuned.** Both labs ran end to end in our test subscription on the
   untuned gpt-oss-20b (Managed Compute, run `base`) and on the tuned Track A
   extractor and coder (Global Standard, run `tuned`), plus two mixed runs that
   tune one step at a time. On synthetic test cases the tuned extractor is an
@@ -45,7 +45,7 @@ and [3B](../../evidence/lab03b/README.md).
    ahead, and deploy them (plan section 9 (internal build note omitted)).
 2. Deploy the untuned gpt-oss-20b base. In the test subscription it is not
    offered as serverless and runs on Managed Compute, billed by the hour
-   ([E7 check V1](../../evidence/CHECKS.md),
+   ([Build check V1](../../evidence/CHECKS.md),
    [Learn: gpt-oss options](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)).
    Record it in your resource ledger (in the build, `evidence/RESOURCES.md`)
    with a delete-by time, and plan to delete it the same day.
@@ -115,7 +115,7 @@ and [3B](../../evidence/lab03b/README.md).
 | `DeploymentNotFound` | Wrong name, or the deployment was deleted | Check the names you handed out; demo the saved evidence instead |
 | `Runs must cover the same cases` | Runs used different `--splits` | Rerun with the default splits |
 | Cost cells show `n/a` | No price route | Pass `--extract-price` and `--code-price`: `managed-compute` for the untuned base, `tuned` for tuned deployments |
-| Cost cells show `unavailable` | Hourly route and no `--hosting-usd` | Pass the measured hosting cost: deployment hours times USD 3.95 per A100 GPU-hour (Managed Compute; the E7 portal estimate, [E7 portal check](../../evidence/CHECKS.md#portal-checks), UNVERIFIED against the dynamically loaded [pricing page](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)) or USD 0.30 per hour (tuned hosting) |
+| Cost cells show `unavailable` | Hourly route and no `--hosting-usd` | Pass the measured hosting cost: deployment hours times USD 3.95 per A100 GPU-hour (Managed Compute; the portal estimate from our test subscription, [Portal check in our test subscription](../../evidence/CHECKS.md#portal-checks), UNVERIFIED against the dynamically loaded [pricing page](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)) or USD 0.30 per hour (tuned hosting) |
 | `different request ... Use a new --run name` | Deployment, prompt or data changed for an existing run | Use a new `--run` name; the cache only serves identical requests |
 | `Runs are not comparable` | The two runs used different data, prompts or scoring code | Rescore both runs with the same commit |
 | `examples`: `differs from the file it was scored on`, `differs from the case it was scored on` or `no case and answer snapshots` | Data changed after scoring, or the run was scored by an older runner | Rescore the run with the same command; its answers come from the cache, so no model is called |
@@ -145,4 +145,4 @@ records in `evidence/RESOURCES.md`.
 - [Microsoft Learn: models sold directly by Azure, gpt-oss](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)
 - [Microsoft Learn: Managed Compute overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
 - [Microsoft Foundry Models pricing, Managed Compute section (prices load dynamically)](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/)
-- [E7 portal check: Managed Compute A100 hourly estimate](../../evidence/CHECKS.md#portal-checks)
+- [Portal check in our test subscription: Managed Compute A100 hourly estimate](../../evidence/CHECKS.md#portal-checks)

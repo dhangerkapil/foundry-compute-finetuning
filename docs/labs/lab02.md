@@ -29,7 +29,7 @@ The public sources provide category definitions, not customer text:
 [CFPB database](https://www.consumerfinance.gov/data-research/consumer-complaints/),
 [FCA PS25/19](https://www.fca.org.uk/publication/policy/ps25-19.pdf).
 
-**Serving qualification.** The E7 untuned `gpt-oss-20b` baseline uses Managed
+**Serving qualification.** In our test subscription, the untuned `gpt-oss-20b` baseline uses Managed
 Compute; the tuned model uses Global Standard serverless. Exact base-weight,
 runtime and quantization equivalence remain **UNVERIFIED**. Paired intervals
 measure the observed difference across those routes, not training alone
@@ -128,7 +128,7 @@ Start live evaluation with `EVAL_CONCURRENCY = 1`. It controls simultaneous
 requests and accepts integers from 1 to 32. A larger value needs sufficient
 deployment request capacity; it does not change the frozen model request
 ([quota and rate limits](https://learn.microsoft.com/azure/foundry/openai/how-to/quota),
-observed E7 retry exhaustion (internal build note omitted)).
+retry exhaustion observed in the build environment (internal build note omitted)).
 Inspect five training examples, their system prompts and `{"code": "..."}`
 answers. Read the `UNKNOWN` rule. Validate the pack:
 
@@ -193,7 +193,7 @@ For exhausted HTTP 429 retries, lower `EVAL_CONCURRENCY` or `--concurrency`
 and resume the original run key/cache after the service's retry interval.
 Keep unresolved attempt reservations and the original prompt, model, options
 and data ([Lab 1 recovery](lab01.md#3-measure-the-baseline-ladder),
-E7 recovery evidence (internal build note omitted),
+recovery evidence from the build environment (internal build note omitted),
 [quota guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/quota)).
 
 ### 3. Train once on the full label set

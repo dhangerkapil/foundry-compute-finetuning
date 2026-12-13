@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.docusaurus', '.venv']);
 const BINARY = /\.(png|jpe?g|gif|ico|woff2?|ttf|eot|pdf|parquet|pkl|bin)$/i;
@@ -37,14 +37,20 @@ function buildRules(extraTerms) {
     { id: 'jwt', re: /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g },
     { id: 'openai-style-key', re: /\bsk-[A-Za-z0-9]{32,}\b/g },
     { id: 'foundry-endpoint', re: /https:\/\/[a-z0-9-]+\.(?:openai\.azure\.com|cognitiveservices\.azure\.com|services\.ai\.azure\.com)/gi },
-    { id: 'internal-name', re: /\b(?:AgentBus|agentbus|CLAUDE\.md|AGENTS\.md|\.mcp\.json|Codex|codex|Claude|Kapil|kapil)\b/g },
+    { id: 'internal-name', re: /\b(?:AgentBus|CLAUDE\.md|AGENTS\.md|\.mcp\.json|Codex|Claude|Kapil)\b/gi },
     { id: 'internal-file', re: /\bdocs\/(?:PLAN|ROUND3-SPEC|WORKFLOW_AUTH_PLAN)\.md\b|\bdocs\/T\d+[-_][A-Za-z0-9-]+\.md\b|FRESH-EYES\.md/g },
+    // Build-environment names (customer pages only, see CUSTOMER_PAGE): customers read "our test subscription".
+    // Case-insensitive; tenant and account names stay in the git-ignored terms file, never in this source.
+    { id: 'internal-env', re: /\bE7\b|\bmsft-nonprod\b|\bnon-?prod\b|\.azure-e7\b/gi },
     ...extraTerms.map((t) => ({ id: 'private-term', re: new RegExp(`\\b${escape(t)}\\b`, 'gi') })),
   ];
 }
 
 // Rules whose matched text is safe to print (names of internal files and tools, never values).
-const PRINTABLE = new Set(['internal-name', 'internal-file', 'internal-path', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
+const PRINTABLE = new Set(['internal-name', 'internal-file', 'internal-env', 'internal-path', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
+// Pages a customer reads: the guides, the participant notebooks, the setup and harness READMEs, authored site pages, and a site
+// build's HTML and search index. Evidence keeps its recorded wording (much of it is hash-bound).
+export const CUSTOMER_PAGE = /^(?:(?:docs|labs)\/.+\.md|labs\/.+\.ipynb|README\.md|setup\/README\.md|harness\/README\.md|site\/content\/.+\.md)$|^(?!evidence\/).*\.html$|(?:^|\/)search-index[^/]*\.json$/i;
 
 // Placeholders and public addresses that are safe in docs.
 const ALLOWED = [
@@ -196,6 +202,7 @@ export function scanText(rel, text, rules, findings) {
   text.split(/\r?\n/).forEach((line, i) => {
     for (const rule of rules) {
       if (WHOLE_TEXT.has(rule.id)) continue;
+      if (rule.id === 'internal-env' && (!CUSTOMER_PAGE.test(rel) || rel === 'site/scripts/neutral-env.mjs')) continue;
       if (rule.id === 'internal-name' && /^scripts\/(scan_publish\.mjs|relabel_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|publish-site-repo\.ps1|tests\/test_(customer_copy|validate_customer_copy)\.py)$/.test(rel)) continue;
       if (rule.id === 'internal-file' && /^(scripts\/(scan_publish\.mjs|customer_copy\.py|validate_customer_copy\.py|tests\/test_(customer_copy|validate_customer_copy)\.py)|site\/scripts\/prepare-docs\.mjs)$/.test(rel)) continue;
       if (LINE_EXCEPTIONS.some((x) => x.id === rule.id && x.rel.test(rel) && x.line.test(line.trim()))) continue;
@@ -233,6 +240,7 @@ export function scanFile(rel, buf, rules, findings, ctx = {}) {
   if (ctx.exempt || staticBound(rel, buf) || (ctx.published && (hashBound(rel, buf, ctx.index) || agreementTest(rel, buf)))) {
     const kept = [];
     scanText(rel, buf.toString('utf8'), rules, kept);
+    // A hash-bound customer page (a notebook cited by a receipt) still fails on a build-environment name.
     for (const f of kept) if (f.id !== 'internal-name' && f.id !== 'internal-file') findings.push(f);
     return;
   }
@@ -270,6 +278,14 @@ function selfTest() {
   const azureHost = ['openai', 'azure', 'com'].join('.');
   const rules = buildRules(['contosoprivate']);
   const cases = [
+    { name: 'build environment name in a guide flagged', rel: 'docs/labs/lab01.md', text: 'Run 1 used the E7 subscription.', want: 'internal-env' },
+    { name: 'non-prod tenant in an authored page flagged', rel: 'site/content/intro.md', text: 'Built in msft-nonprod tenant.', want: 'internal-env' },
+    { name: 'build environment name in built HTML flagged', rel: 'docs/labs/lab01/index.html', text: '<p>our E7 run</p>', want: 'internal-env' },
+    { name: 'build environment name in a participant notebook flagged', rel: 'labs/lab01/lab01_extraction.ipynb', text: '"source": ["The E7 base route"]', want: 'internal-env' },
+    { name: 'mixed-case non-prod in a guide flagged', rel: 'docs/labs/a.md', text: 'Run 1 used the Non-prod subscription.', want: 'internal-env' },
+    { name: 'lower-case e7 in a guide flagged', rel: 'docs/labs/a.md', text: 'The e7 catalog.', want: 'internal-env' },
+    { name: 'build environment name in evidence kept', rel: 'evidence/lab01/run.json', text: '{"env": "E7"}', want: null },
+    { name: 'e7 inside an identifier is not a name', rel: 'docs/labs/lab01.md', text: 'See run-e7a1 and 0xE7F.', want: null },
     { name: 'quoted JSON api_key', rel: 'a.json', text: `{"api_key": "${fake}"}`, want: 'connection-secret' },
     { name: 'quoted JSON client_secret', rel: 'a.json', text: `{"client_secret":"${fake}"}`, want: 'connection-secret' },
     { name: 'escaped JSON in notebook', rel: 'a.ipynb', text: `"source": ["cfg = \\"{\\\\\\"apiKey\\\\\\": \\\\\\"${fake}\\\\\\"}\\""]`, want: 'connection-secret' },
@@ -317,6 +333,7 @@ function selfTest() {
     { name: 'listed bound model input keeps names', rel: 'labs/lab03d_claims/appetite-guideline.md', text: 'See docs/PLAN.md.', cite: 'evidence/lab03d/manifest.json', want: null },
     { name: 'listed agreement test with other bytes flagged', rel: 'labs/round2/tests/test_worker_launch.py', text: 'agent = "codex"', ctx: { published: true, index: new Map() }, want: 'internal-name' },
     { name: 'code names flagged outside a published copy (site build)', rel: 'assets/js/main.js', text: 'const s = "AgentBus";', want: 'internal-name' },
+    { name: 'lower-case reviewer name flagged on a site page', rel: 'docs/results/lab03a.md', text: 'before commit, claude recomputed every hash', want: 'internal-name' },
     { name: 'secret in published code still flagged', rel: 'labs/x.py', text: `cfg = {'password': '${fake}'}`, ctx: { published: true, index: new Map() }, want: 'connection-secret' },
     { name: 'cited evidence file keeps names', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/report.json', want: null },
     { name: 'cited by git blob SHA-1 keeps names', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/report.json', blob: true, want: null },
@@ -336,8 +353,22 @@ function selfTest() {
     const leaked = found.some((f) => f.match.includes(fake) || f.match.includes(keyBody) || f.match.includes(ghTok) || /contosoprivate/i.test(f.match));
     if (!ok || leaked) { failed++; console.error(`self-test FAIL: ${c.name} -> ${JSON.stringify(ids)}${leaked ? ' (value leaked in diagnostics)' : ''}`); }
   }
-  if (failed) { console.error(`Scanner self-test FAILED: ${failed} of ${cases.length}`); process.exit(1); }
-  console.log(`Scanner self-test passed: ${cases.length} cases, no value printed.`);
+  // Preflight: the publishing tools ship byte-identical (relabel KEEP), so a rule change must not flag them.
+  const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const keepFiles = ['LICENSE', 'scripts/scan_publish.mjs', 'scripts/relabel_publish.mjs', 'scripts/customer_copy.py',
+    'scripts/validate_customer_copy.py', 'scripts/publish-site-repo.ps1', 'scripts/tests/test_customer_copy.py',
+    'scripts/tests/test_validate_customer_copy.py', 'site/scripts/prepare-docs.mjs'];
+  let kept = 0;
+  for (const rel of keepFiles) {
+    const full = path.join(repo, rel);
+    if (!fs.existsSync(full)) continue;
+    kept++;
+    const found = [];
+    scanFile(rel, fs.readFileSync(full), buildRules([]), found, {});
+    if (found.length) { failed++; console.error(`self-test FAIL: published tool ${rel} -> ${JSON.stringify(found.map((f) => `${f.line}:${f.id}`))}`); }
+  }
+  if (failed) { console.error(`Scanner self-test FAILED: ${failed} of ${cases.length + kept}`); process.exit(1); }
+  console.log(`Scanner self-test passed: ${cases.length} cases and ${kept} published tool files, no value printed.`);
 }
 
 // Run only as a command, so other scripts can import the rules without starting a scan.

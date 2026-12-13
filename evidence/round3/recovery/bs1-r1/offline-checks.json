@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "recovery_contract_offline_checks",
+  "at": "2026-12-13T18:06:44.561511+00:00",
+  "checks": [
+    {
+      "job_id": "J1087",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_cancel_original.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 16,
+      "pytest_seconds": 7.97,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1087/job.json",
+        "sha256": "4ad8627cec531ddf7798793e5db136e7e54331931b0d6775257af2609990a553"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1087/output.log",
+        "sha256": "1361088cde1df965ae673dcfb6acbbd2dfa60ae68425e1ad58f5b850f37ceb64"
+      }
+    },
+    {
+      "job_id": "J1088",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_cancel_original.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 17,
+      "pytest_seconds": 27.01,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1088/job.json",
+        "sha256": "c9cba29b30265b453a493aa945fe83bfdc12952a468c84102ca6023cfda34be6"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1088/output.log",
+        "sha256": "55015e3973b29d7c14b358fb4e1be388f6db24cba5afa1419bb57ca51cc81b1a"
+      }
+    },
+    {
+      "job_id": "J1091",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_recover_train.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 22,
+      "pytest_seconds": 25.55,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1091/job.json",
+        "sha256": "d05cfe31e6c20b356c8bb0c9792336a657f480c7a9ae2c06130b4dc1e2afd9d8"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1091/output.log",
+        "sha256": "b29e61bc4b134f29cc9e11671e5475e197f01db63c15adee5fb3a1d5775a8fde"
+      }
+    }
+  ],
+  "source_snapshot": [
+    {
+      "path": "labs/round3/cancel_original.py",
+      "sha256": "44714dbe369210f334dffb588221f814aaeeef9afc243a39ab7b80b248e6b056"
+    },
+    {
+      "path": "labs/round3/tests/test_cancel_original.py",
+      "sha256": "f8e36344b9b11b24a2354f81a3c36f7a7fd6c36137b19bf49cfbaac633d951f0"
+    },
+    {
+      "path": "labs/round3/recover_train.py",
+      "sha256": "20574ebf98f4858c4ab101e4bdff1d1c0dd9573c3a7cc2729169efc3692400ec"
+    },
+    {
+      "path": "labs/round3/tests/test_recover_train.py",
+      "sha256": "c125a09586de66b923d4a8498d7f23fc1f8496802d6234b9e3253a90e80c5c9d"
+    }
+  ],
+  "cloud_calls": 0,
+  "live_cancel_executed": false,
+  "recovery_training_submitted": false,
+  "limits": [
+    "Fixture evidence only; these tests do not prove live cancellation or smaller-batch training.",
+    "J1088 supersedes J1087 after monotonic deadline rollback hardening. Final suites contain 17 cancellation and 22 pilot-contract tests.",
+    "Cancellation requires a separately committed exact-scope lead decision with an immutable window.",
+    "The recovery module implements offline checks only; no upload, training admission, collection or recovery guard entrypoint exists.",
+    "No pilot amendment has been recorded because Q79 remains unanswered at this checkpoint.",
+    "Source snapshot records inspected bytes; job receipts do not retrospectively prove test-time source identity."
+  ],
+  "receipt_sha256": "90fcb0587f34431073ce588e707570ffa4f8d9d9bd474970886b57235cc5e06a"
+}

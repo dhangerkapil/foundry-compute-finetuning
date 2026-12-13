@@ -100,7 +100,7 @@ Confirm that retained shared deployments have an owner and a current delete-by
 date. Recheck prices before delivery; a cost estimate is not an invoice
 ([cost guidance](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)).
 
-Portal navigation observed in E7 on 10 December 2026: project home → **Training** →
+Portal navigation observed in our test subscription on 10 December 2026: project home → **Training** →
 **Start training** → **Train a model**. Its steps are **Basic details**, **Datasets**
 and **Optional settings**, followed by the **Submit** button. Basic details contains **Customization method**,
 **Model** and **Training type** ([browser receipt](../../evidence/CHECKS.md#portal-checks)).
@@ -392,7 +392,7 @@ infer admission from catalog presence. The workshop default stays `gpt-oss-20b`;
 check current lifecycle restrictions in the
 [retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule).
 
-The E7 probe on 10 December 2026 was accepted and immediately returned
+The probe in our test subscription on 10 December 2026 was accepted and immediately returned
 `cancelled` after the cancellation request. This confirms admission for the
 mapped subscription only. Its `trained_tokens` field is null, so it does not
 establish zero billed tokens ([exact responses](../../evidence/lab00/v2-v2.json)).

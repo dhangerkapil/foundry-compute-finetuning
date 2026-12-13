@@ -1037,3 +1037,74 @@ def test_extraction_files_carry_no_uncoded_service_failure():
             assert not _re.search(r"call after call|nobody rang me as promised|would call me back the same day",
                                   it["text"], _re.I), i
         assert not c.check("b-extract", "complaint", it)
+
+
+# F528: committed b-code-r3val-0269 (generator 1.7.6), trimmed to its first two documents: the
+# product line was left out, so nothing in the packet names credit reporting, yet the gold is CFPB-CR-001.
+_BCODE_0269 = """=== Document 1 of 2: Email, January 20, 2026, Complaints mailbox ===
+From: Arlo Trialby <arlo.trialby@example.com>
+To: complaints@exampleford.example.com
+Date: January 20, 2026
+Subject: Complaint about my account
+
+My old address is still on my file. When I raised this, your staff said I would need to put my complaint in writing. Because of this I had to leave work early twice to deal with this.
+
+I am asking for an apology and a payment for the time this has cost me.
+
+Thanks,
+Arlo Trialby
+(612) 555-0166
+
+=== Document 2 of 2: Email, January 29, 2026, Complaints mailbox ===
+From: Arlo Trialby <arlo.trialby@example.com>
+To: complaints@exampleford.example.com
+Date: 01/29/2026
+Subject: Complaint - still waiting
+
+I have had no proper answer since January 20, 2026, so I am writing again.
+
+Best,
+Arlo Trialby
+"""
+_BCODE_0269_META = {"workflow": "3C", "locale": "US", "noise_ops": ["tone"], "layout": "email",
+                    "doc_kinds": ["email", "follow_up"], "issue_count": 1, "gold_class": "CFPB-CR",
+                    "issue_sentences": ["My old address is still on my file."], "issue_details": [""],
+                    "primary_stated": False, "primary_index": 0, "codes_first_raised": ["CFPB-CR-001"]}
+
+
+def test_code_files_always_state_the_product_family():
+    """F528 (b-code val 0269): a coding file never leaves out the product, so its code's product family
+    is stated in the packet; check() rejects the committed 1.7.6 packet that left it out."""
+    from fsi_data.common import derive_rng
+    item = {"text": _BCODE_0269, "target": {"code": ["CFPB-CR-001"]}, "meta": _BCODE_0269_META}
+    assert any("product family of CFPB-CR-001 not stated" in p for p in c.check("b-code", "complaint_us", item))
+    fixed = dict(item, text=_BCODE_0269.replace("My old address", "I am writing about my credit report.\n\nMy old address"))
+    assert c.check("b-code", "complaint_us", fixed) == []
+    for sub in ("complaint_us", "complaint_uk"):
+        for i in range(400):
+            it = c.GENERATORS[("b-code", sub)](derive_rng(331, "family", sub, str(i)))
+            assert c.check("b-code", sub, it) == [], (sub, i, c.check("b-code", sub, it))
+
+
+def test_subject_naming_the_product_is_extracted():
+    """F527 (b-extract val 0269, train 0151, 1818, 2100): the body leaves the product out, but the first
+    email's subject says "Problem with my <product>", so the product is that value from document 1."""
+    from fsi_data.common import derive_rng
+    from fsi_data.round3.packet import split_documents as _split
+    named, unknown, subject_item = 0, 0, None
+    for i in range(3000):
+        it = c.GENERATORS[("b-extract", "complaint")](derive_rng(337, "subject", str(i)))
+        first = _split(it["text"])[0]
+        prod = it["target"]["product"]
+        if "Subject: Problem with my " in first:
+            named += 1
+            subject_item = subject_item or it
+            assert prod["source_document"] == 1 and f"Subject: Problem with my {prod['value']}" in first, i
+        if prod["value"] == "UNKNOWN":
+            unknown += 1
+            assert "Problem with my " not in it["text"], i
+        assert c.check("b-extract", "complaint", it) == [], (i, c.check("b-extract", "complaint", it))
+    assert named > 50 and unknown > 20, (named, unknown)
+    # check() rejects an UNKNOWN product beside a subject that names it (the committed 1.7.6 defect).
+    bad = dict(subject_item, target=dict(subject_item["target"], product={"value": "UNKNOWN", "source_document": None}))
+    assert "product: UNKNOWN but a document states it" in c.check("b-extract", "complaint", bad)
