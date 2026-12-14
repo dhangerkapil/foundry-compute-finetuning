@@ -36,7 +36,9 @@ from . import capture, evaluate, host, train
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_RUNTIME = 250 * 60
-CLEANUP_WAIT = host.CLEANUP_MARGIN + 120
+# Reserve owner shutdown and cleanup inside MAX_RUNTIME, including a live
+# lookup already in flight. This is an allowance, not proof of absence.
+CLEANUP_WAIT = 15 * 60
 PROCESS_STOP_WAIT = 10
 FINALIZATION_MARGIN = 30
 SOURCES = (*capture.SOURCES, "labs/round3/train.py", "labs/round3/validate_one.py")

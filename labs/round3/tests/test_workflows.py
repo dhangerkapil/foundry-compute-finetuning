@@ -116,8 +116,8 @@ def sidecar(case, *, case_id="fixture-1"):
                        "reviewer": "fixture-reviewer", "review_receipt_sha256": "b" * 64}}
 
 
-def capture_proof(case, *, case_id="fixture-1", split="round3/val", role="base"):
-    prompt = "Classify this linked workflow packet using the closed coding schema."
+def capture_proof(case, *, case_id="fixture-1", split="round3/val", role="base", code_prompt=None):
+    prompt = code_prompt or "Classify this linked workflow packet using the closed coding schema."
     options = {"max_completion_tokens": 8192}
     contract = w.workflow_contract(lab=case["lab"], subtask=case["subtask"],
         extract_schema=case["extract_schema"], code_schema=case["code_schema"], code_system_prompt=prompt, code_options=options)
@@ -581,3 +581,78 @@ def test_artifact_options_binding_survives_rehosting_but_not_model_or_option_cha
     assert w.artifact_options_binding(identity, options) != original
     identity["model"]["name"] = "tuned-artifact"
     assert w.artifact_options_binding(identity, {**options, "reasoning_effort": "high"}) != original
+
+
+def complaint_binding_case(jurisdiction):
+    case = complaint_case()
+    case["context"]["jurisdiction"] = jurisdiction
+    if jurisdiction == "UK":
+        case["code_schema"] = schemas("b-extract.complaint", "b-code.complaint_uk")["code_schema"]
+        case["coding"] = {"code": ["FCA-PCA-01"]}
+    return case
+
+
+def complaint_binding_row(case, case_id, *, split="round3/val", code_prompt=None):
+    """Replay real proof bindings without inventing independent ticket gold."""
+    prediction = w.adapt(**case)
+    prompt = code_prompt or "Classify the complaint using the " + case["context"].get("jurisdiction", "UNKNOWN") + " taxonomy."
+    proof = capture_proof(case, case_id=case_id, split=split, code_prompt=prompt)
+    return w.score_case(case_id=case_id, source_sha256=SOURCE, split=split, role="base",
+        prediction=prediction, repeat=deepcopy(prediction), extract_schema=case["extract_schema"],
+        code_schema=case["code_schema"], capture_proof=proof)
+
+
+def test_mixed_complaint_jurisdictions_keep_distinct_schema_and_request_bindings():
+    rows = [complaint_binding_row(complaint_binding_case(j), "validation-" + j) for j in ("US", "UK")]
+    gate = w.freeze_gate(rows, expected_ids=[row["case_id"] for row in rows], role="base")
+    assert [row["jurisdiction"] for row in rows] == ["US", "UK"]
+    assert set(gate["schema_bindings"]) == set(gate["workflow_contract_bindings"]) == {"complaint_us", "complaint_uk"}
+    assert gate["schema_bindings"]["complaint_us"]["code_schema_sha256"] != gate["schema_bindings"]["complaint_uk"]["code_schema_sha256"]
+    assert gate["workflow_contract_bindings"]["complaint_us"] != gate["workflow_contract_bindings"]["complaint_uk"]
+    heldout = [complaint_binding_row(complaint_binding_case(j), "heldout-" + j, split="sealed-v3") for j in ("US", "UK")]
+    report = w.summarize(heldout, gate=gate, role="base")
+    assert report["n"] == 2 and report["accepted_n"] == 0
+    assert not report["complete"]  # These are binding fixtures, with no independent gold or measured gain.
+
+
+@pytest.mark.parametrize("change", ["code_schema", "extract_schema", "code_prompt"])
+def test_complaint_variant_cannot_hide_changed_schema_or_prompt_during_calibration(change):
+    case = complaint_binding_case("US")
+    first = complaint_binding_row(case, "us-first")
+    prompt = None
+    if change == "code_prompt":
+        prompt = "A different US coding instruction."
+    else:
+        case[change]["description"] = "A changed frozen schema."
+    second = complaint_binding_row(case, "us-second", code_prompt=prompt)
+    with pytest.raises(ValueError, match="request contract changed within an ingress variant"):
+        w.freeze_gate([first, second], expected_ids=["us-first", "us-second"], role="base")
+
+
+@pytest.mark.parametrize("change", ["schema_swap", "prompt_swap", "uncalibrated_jurisdiction"])
+def test_heldout_complaint_variant_cannot_substitute_another_calibrated_contract(change):
+    us = complaint_binding_row(complaint_binding_case("US"), "us-val")
+    uk = complaint_binding_row(complaint_binding_case("UK"), "uk-val")
+    validation = [us] if change == "uncalibrated_jurisdiction" else [us, uk]
+    gate = w.freeze_gate(validation, expected_ids=[row["case_id"] for row in validation], role="base")
+    case, prompt = complaint_binding_case("UK"), None
+    if change == "schema_swap":
+        case.update(code_schema=complaint_case()["code_schema"], coding=complaint_case()["coding"])
+    elif change == "prompt_swap":
+        prompt = "Classify the complaint using the US taxonomy."
+    row = complaint_binding_row(case, "heldout-uk", split="sealed-v3", code_prompt=prompt)
+    with pytest.raises(ValueError, match="not calibrated"):
+        w.summarize([row], gate=gate, role="base")
+
+
+def test_complaint_gate_requires_explicit_ingress_jurisdiction_even_for_invalid_answer():
+    case = complaint_binding_case("UK")
+    case["coding"] = {"code": []}
+    prediction = w.adapt(**case)
+    assert prediction["jurisdiction"] == "UK" and "jurisdiction" not in prediction["ticket"]
+    row = complaint_binding_row(case, "invalid-uk")
+    assert set(w.freeze_gate([row], expected_ids=["invalid-uk"], role="base")["schema_bindings"]) == {"complaint_uk"}
+    del case["context"]["jurisdiction"]
+    row = complaint_binding_row(case, "missing-jurisdiction")
+    with pytest.raises(ValueError, match="explicit US or UK ingress jurisdiction"):
+        w.freeze_gate([row], expected_ids=["missing-jurisdiction"], role="base")

@@ -1,0 +1,995 @@
+{
+  "at": "2026-12-14T06:36:34+00:00",
+  "job": {
+    "id": "ftjob-1418667cd2984c53b972db75bb7d26c3",
+    "created_at": 1797137465,
+    "error": null,
+    "fine_tuned_model": null,
+    "finished_at": 1797229117,
+    "hyperparameters": null,
+    "model": "MAI-Code-1.1-Flash-2026-09-15",
+    "object": "fine_tuning.job",
+    "organization_id": null,
+    "result_files": [
+      "file-c3a715e39842483695d8e33e310b24b7"
+    ],
+    "seed": 956002718,
+    "status": "cancelled",
+    "trained_tokens": null,
+    "training_file": "file-7d5f2a66b6bd4fad9b5dd646e44a9f8a",
+    "validation_file": "file-d6b0e7b2aa3448debde351e70ef00635",
+    "estimated_finish": 1797205745,
+    "integrations": null,
+    "metadata": {
+      "base_model": "MAI-Code-1.1-Flash",
+      "model_version": "2026-09-15"
+    },
+    "method": {
+      "type": "reinforcement",
+      "dpo": null,
+      "reinforcement": {
+        "grader": {
+          "input": null,
+          "name": null,
+          "operation": null,
+          "reference": null,
+          "type": "python",
+          "image_tag": "2025-05-08",
+          "source": "\"\"\"Repository-level hidden tests in a bounded interpreter, never Python exec/eval.\n\nRevision 2.0.0 (T79). A candidate returns only the files it changed; the\ngrader overlays them on the task's buggy repository, loads modules through a\nsmall allowlisted Python subset and runs every hidden test. This is not a\ngeneral Python sandbox. Unsupported syntax is reported separately and counts\nas an unsuccessful repair.\n\"\"\"\nimport ast\nimport copy\nimport datetime\nimport decimal\nimport difflib\nimport math\nimport operator\n\nGRADER_REVISION = \"2.0.0\"\nSTEPS_PER_TEST = 200000\nVALUE_UNITS_PER_TEST = 1000000\nMAX_FILE_CHARS = 30000\nMAX_REPO_CHARS = 90000\nMAX_REPO_NODES = 30000\n\nROUNDING = {\n    \"ROUND_HALF_UP\": decimal.ROUND_HALF_UP, \"ROUND_HALF_EVEN\": decimal.ROUND_HALF_EVEN,\n    \"ROUND_HALF_DOWN\": decimal.ROUND_HALF_DOWN, \"ROUND_DOWN\": decimal.ROUND_DOWN,\n    \"ROUND_UP\": decimal.ROUND_UP, \"ROUND_FLOOR\": decimal.ROUND_FLOOR,\n    \"ROUND_CEILING\": decimal.ROUND_CEILING,\n}\nSTDLIB = {\n    \"datetime\": {\"date\": datetime.date, \"timedelta\": datetime.timedelta},\n    \"decimal\": dict(ROUNDING, Decimal=decimal.Decimal),\n    \"math\": {\"floor\": math.floor, \"ceil\": math.ceil, \"isclose\": math.isclose},\n}\nALLOWED_NODES = (\n    ast.Module, ast.Expr, ast.Import, ast.ImportFrom, ast.alias, ast.FunctionDef,\n    ast.arguments, ast.arg, ast.Return, ast.Assign, ast.AugAssign, ast.If, ast.For,\n    ast.While, ast.Break, ast.Continue, ast.Pass, ast.Name, ast.Load, ast.Store,\n    ast.Constant, ast.List, ast.Tuple, ast.Set, ast.Dict, ast.BinOp, ast.UnaryOp,\n    ast.BoolOp, ast.Compare, ast.IfExp, ast.Subscript, ast.Slice, ast.Attribute,\n    ast.Call, ast.keyword, ast.ListComp, ast.SetComp, ast.DictComp,\n    ast.GeneratorExp, ast.comprehension, ast.JoinedStr, ast.FormattedValue,\n    ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow,\n    ast.USub, ast.UAdd, ast.Not, ast.And, ast.Or, ast.Eq, ast.NotEq, ast.Lt,\n    ast.LtE, ast.Gt, ast.GtE, ast.In, ast.NotIn, ast.Is, ast.IsNot,\n)\nRUNTIME_ERRORS = (ArithmeticError, TypeError, ValueError, KeyError, IndexError, AttributeError)\n\n\nclass UnsupportedSyntax(Exception):\n    pass\n\n\nclass BudgetExceeded(Exception):\n    pass\n\n\nclass Returned(Exception):\n    def __init__(self, value):\n        self.value = value\n\n\nclass LoopBreak(Exception):\n    pass\n\n\nclass LoopContinue(Exception):\n    pass\n\n\nclass SafeCall:\n    def __init__(self, function):\n        self.function = function\n\n\nclass Function:\n    def __init__(self, node, scope):\n        self.node, self.scope = node, scope\n\n\nclass RepoModule:\n    def __init__(self, name, scope):\n        self.name, self.scope = name, scope\n\n\ndef validate_tree(tree):\n    \"\"\"Allowlist AST check, without compiling candidate code.\"\"\"\n    def visit(node, loop_depth):\n        if not isinstance(node, ALLOWED_NODES):\n            raise UnsupportedSyntax(\"syntax unsupported: \" + type(node).__name__)\n        if isinstance(node, ast.FunctionDef):\n            args = node.args\n            if node.decorator_list or args.vararg or args.kwarg or args.kwonlyargs or args.posonlyargs:\n                raise UnsupportedSyntax(\"decorators, variadic and keyword-only parameters unsupported\")\n            if node.returns is not None or any(a.annotation is not None for a in args.args):\n                raise UnsupportedSyntax(\"annotations unsupported\")\n            names = [a.arg for a in args.args]\n            if len(names) != len(set(names)):\n                raise UnsupportedSyntax(\"duplicate parameter name\")\n            loop_depth = 0\n        if isinstance(node, (ast.Break, ast.Continue)) and not loop_depth:\n            raise UnsupportedSyntax(\"loop control outside a loop\")\n        if isinstance(node, ast.Name) and node.id.startswith(\"__\"):\n            raise UnsupportedSyntax(\"dunder names unsupported\")\n        if isinstance(node, ast.Attribute) and node.attr.startswith(\"_\"):\n            raise UnsupportedSyntax(\"private attributes unsupported\")\n        if isinstance(node, ast.Call):\n            names = [k.arg for k in node.keywords]\n            if None in names or len(names) != len(set(names)):\n                raise UnsupportedSyntax(\"keyword unpacking or duplicate keyword\")\n        if isinstance(node, ast.FormattedValue) and node.conversion not in (-1, 115):\n            raise UnsupportedSyntax(\"f-string conversion unsupported\")\n        for child in ast.iter_child_nodes(node):\n            inner = loop_depth + 1 if isinstance(node, (ast.For, ast.While)) and child in node.body else loop_depth\n            visit(child, inner)\n    visit(tree, 0)\n\n\nclass Repository:\n    \"\"\"Parsed, validated source files. Modules load afresh for every test.\"\"\"\n    def __init__(self, files):\n        if not isinstance(files, dict) or not files:\n            raise UnsupportedSyntax(\"repository must be a non-empty mapping\")\n        self.trees = {}\n        total, nodes = 0, 0\n        for path, source in files.items():\n            if not path.endswith(\".py\"):\n                continue\n            if not isinstance(source, str) or len(source) > MAX_FILE_CHARS:\n                raise UnsupportedSyntax(\"file too large: \" + path)\n            total += len(source)\n            tree = ast.parse(source)\n            nodes += len(list(ast.walk(tree)))\n            validate_tree(tree)\n            self.trees[path[:-3].replace(\"/\", \".\")] = tree\n        if total > MAX_REPO_CHARS or nodes > MAX_REPO_NODES:\n            raise UnsupportedSyntax(\"repository too large\")\n\n\nclass Interpreter:\n    \"\"\"No access to Python globals, files, networking, object introspection or exec.\"\"\"\n    def __init__(self, repository):\n        self.repo = repository\n        self.steps = STEPS_PER_TEST\n        self.value_units = VALUE_UNITS_PER_TEST\n        self.depth = 0\n        self.modules = {}\n        self.loading = set()\n        self.builtins = {k: SafeCall(v) for k, v in {\n            \"abs\": abs, \"min\": min, \"max\": max, \"sum\": sum, \"len\": len,\n            \"int\": int, \"float\": float, \"str\": str, \"bool\": bool,\n            \"round\": round, \"ord\": ord, \"chr\": chr, \"divmod\": divmod,\n            \"sorted\": sorted, \"reversed\": lambda x: list(reversed(x)),\n            \"enumerate\": lambda x, start=0: list(enumerate(x, start)),\n            \"zip\": lambda *xs: list(zip(*xs)), \"all\": all, \"any\": any,\n            \"range\": self.safe_range, \"list\": list, \"tuple\": tuple,\n            \"set\": set, \"dict\": dict, \"isinstance\": isinstance,\n        }.items()}\n\n    # Module loading -----------------------------------------------------\n    def module(self, name):\n        if name in self.modules:\n            return self.modules[name]\n        if name not in self.repo.trees:\n            raise UnsupportedSyntax(\"module not found: \" + name)\n        if name in self.loading:\n            raise UnsupportedSyntax(\"circular import: \" + name)\n        self.loading.add(name)\n        scope = dict(self.builtins)\n        for node in self.repo.trees[name].body:\n            self.tick()\n            if isinstance(node, (ast.Import, ast.ImportFrom)):\n                self.import_node(node, scope)\n            elif isinstance(node, ast.FunctionDef):\n                scope[node.name] = Function(node, scope)\n            elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):\n                continue\n            elif isinstance(node, ast.Assign):\n                value = self.expr(node.value, scope)\n                for target in node.targets:\n                    self.assign(target, value, scope)\n            else:\n                raise UnsupportedSyntax(\"module may contain imports, constants and functions only\")\n        self.loading.discard(name)\n        self.modules[name] = scope\n        return scope\n\n    def import_node(self, node, scope):\n        if isinstance(node, ast.ImportFrom):\n            if node.level:\n                raise UnsupportedSyntax(\"relative imports unsupported\")\n            if node.module in STDLIB:\n                for alias in node.names:\n                    if alias.name not in STDLIB[node.module]:\n                        raise UnsupportedSyntax(\"imported name not allowed\")\n                    value = STDLIB[node.module][alias.name]\n                    scope[alias.asname or alias.name] = SafeCall(value) if callable(value) else value\n                return\n            source = self.module(node.module)\n            for alias in node.names:\n                if alias.name == \"*\" or alias.name not in source or alias.name in self.builtins and source[alias.name] is self.builtins[alias.name]:\n                    raise UnsupportedSyntax(\"imported name unavailable: \" + alias.name)\n                scope[alias.asname or alias.name] = source[alias.name]\n            return\n        for alias in node.names:\n            if alias.name in STDLIB:\n                scope[alias.asname or alias.name] = (\"module\", alias.name)\n            elif alias.asname:\n                scope[alias.asname] = RepoModule(alias.name, self.module(alias.name))\n            else:\n                raise UnsupportedSyntax(\"use 'import package.module as name' or 'from ... import'\")\n\n    # Budgets ------------------------------------------------------------\n    def tick(self):\n        self.steps -= 1\n        if self.steps < 0:\n            raise BudgetExceeded(\"execution step budget exceeded\")\n\n    def safe_range(self, *args):\n        value = range(*args)\n        if len(value) > 20000:\n            raise BudgetExceeded(\"range too large\")\n        return value\n\n    def bound(self, value):\n        pending = [(value, 0)]\n        units = 0\n        while pending:\n            part, depth = pending.pop()\n            if depth > 24:\n                raise BudgetExceeded(\"value nesting too deep\")\n            cost = max(1, len(part)) if isinstance(part, (str, bytes, range)) else 1\n            units += cost\n            self.value_units -= cost\n            if self.value_units < 0:\n                raise BudgetExceeded(\"value traversal budget exceeded\")\n            if units > 50000:\n                raise BudgetExceeded(\"expanded value too large\")\n            if isinstance(part, (list, tuple, set)):\n                if len(part) > 10000:\n                    raise BudgetExceeded(\"container too large\")\n                pending.extend((x, depth + 1) for x in part)\n            elif isinstance(part, dict):\n                if len(part) > 5000:\n                    raise BudgetExceeded(\"mapping too large\")\n                pending.extend((x, depth + 1) for pair in part.items() for x in pair)\n        if isinstance(value, (str, bytes, list, tuple, dict, set, range)) and len(value) > 20000:\n            raise BudgetExceeded(\"value too large\")\n        if isinstance(value, int) and value.bit_length() > 2048:\n            raise BudgetExceeded(\"integer too large\")\n        if isinstance(value, float) and not math.isfinite(value):\n            raise BudgetExceeded(\"nonfinite number\")\n        if isinstance(value, decimal.Decimal) and (not value.is_finite() or abs(value.adjusted()) > 300):\n            raise BudgetExceeded(\"decimal outside bounds\")\n        return value\n\n    # Calls --------------------------------------------------------------\n    def call(self, function, args, kwargs):\n        self.tick()\n        for value in list(args) + list(kwargs.values()):\n            self.bound(value)\n        if isinstance(function, SafeCall):\n            if function.function is isinstance:\n                return self.isinstance_check(args, kwargs)\n            if any(isinstance(v, (SafeCall, Function, RepoModule)) for v in list(args) + list(kwargs.values())):\n                raise UnsupportedSyntax(\"callable arguments to builtins are unsupported\")\n            if function.function in (str, int, float, decimal.Decimal) and any(isinstance(v, str) and len(v) > 4000 for v in args):\n                raise BudgetExceeded(\"numeric/text conversion too large\")\n            return self.bound(function.function(*args, **kwargs))\n        if not isinstance(function, Function):\n            raise UnsupportedSyntax(\"call target not supported\")\n        self.depth += 1\n        if self.depth > 60:\n            raise BudgetExceeded(\"call depth exceeded\")\n        try:\n            node = function.node\n            names = [a.arg for a in node.args.args]\n            if len(args) > len(names) or set(kwargs) - set(names):\n                raise TypeError(\"arguments do not match function\")\n            scope = function.scope.copy()\n            defaults = node.args.defaults\n            for name, expression in zip(names[len(names) - len(defaults):], defaults):\n                scope[name] = self.expr(expression, function.scope)\n            for name, value in zip(names, args):\n                if name in kwargs:\n                    raise TypeError(\"duplicate argument\")\n                scope[name] = value\n            scope.update(kwargs)\n            if any(name not in scope for name in names):\n                raise TypeError(\"missing argument\")\n            try:\n                self.block(node.body, scope)\n            except Returned as result:\n                return self.bound(result.value)\n            return None\n        finally:\n            self.depth -= 1\n\n    def isinstance_check(self, args, kwargs):\n        types = {str: str, int: int, float: float, bool: bool, list: list, dict: dict,\n                 tuple: tuple, decimal.Decimal: decimal.Decimal}\n        if kwargs or len(args) != 2:\n            raise TypeError(\"isinstance takes two arguments\")\n        wanted = args[1] if isinstance(args[1], tuple) else (args[1],)\n        resolved = []\n        for item in wanted:\n            if not isinstance(item, SafeCall) or item.function not in types:\n                raise UnsupportedSyntax(\"isinstance type unsupported\")\n            resolved.append(types[item.function])\n        return isinstance(args[0], tuple(resolved))\n\n    def attribute(self, value, name):\n        if name.startswith(\"_\"):\n            raise UnsupportedSyntax(\"private attribute\")\n        if isinstance(value, RepoModule):\n            if name not in value.scope:\n                raise UnsupportedSyntax(\"module member unavailable: \" + name)\n            return value.scope[name]\n        if isinstance(value, SafeCall) and value.function is datetime.date and name in (\"fromisoformat\", \"fromordinal\"):\n            return SafeCall(datetime.date.fromisoformat if name == \"fromisoformat\" else datetime.date.fromordinal)\n        if isinstance(value, tuple) and len(value) == 2 and value[0] == \"module\":\n            exports = STDLIB[value[1]]\n            if name not in exports:\n                raise UnsupportedSyntax(\"module member not supported\")\n            result = exports[name]\n            return SafeCall(result) if callable(result) else result\n        kind = type(value)\n        # Explicit dispatch: the managed Python grader rejects getattr.\n        if kind is str:\n            exports = {\"strip\": value.strip, \"lstrip\": value.lstrip, \"rstrip\": value.rstrip,\n                       \"replace\": value.replace, \"upper\": value.upper, \"lower\": value.lower,\n                       \"isdigit\": value.isdigit, \"isalpha\": value.isalpha, \"isalnum\": value.isalnum,\n                       \"isupper\": value.isupper, \"islower\": value.islower, \"isspace\": value.isspace,\n                       \"join\": value.join, \"startswith\": value.startswith, \"endswith\": value.endswith,\n                       \"split\": value.split, \"splitlines\": value.splitlines, \"zfill\": value.zfill,\n                       \"ljust\": value.ljust, \"rjust\": value.rjust, \"find\": value.find,\n                       \"count\": value.count, \"partition\": value.partition}\n        elif kind is list:\n            exports = {\"append\": value.append, \"extend\": value.extend, \"insert\": value.insert,\n                       \"pop\": value.pop, \"count\": value.count, \"index\": value.index,\n                       \"sort\": value.sort, \"copy\": value.copy, \"remove\": value.remove}\n        elif kind is dict:\n            exports = {\"get\": value.get, \"items\": value.items, \"keys\": value.keys,\n                       \"values\": value.values, \"setdefault\": value.setdefault, \"pop\": value.pop,\n                       \"update\": value.update, \"copy\": value.copy}\n        elif kind is set:\n            exports = {\"add\": value.add, \"discard\": value.discard}\n        elif kind is datetime.date:\n            exports = {\"year\": value.year, \"month\": value.month, \"day\": value.day,\n                       \"weekday\": value.weekday, \"isoformat\": value.isoformat,\n                       \"toordinal\": value.toordinal, \"replace\": value.replace}\n        elif kind is datetime.timedelta:\n            exports = {\"days\": value.days}\n        elif kind is decimal.Decimal:\n            exports = {\"quantize\": value.quantize, \"scaleb\": value.scaleb, \"copy_abs\": value.copy_abs}\n        else:\n            raise UnsupportedSyntax(\"attribute not supported: \" + name)\n        if name not in exports:\n            raise UnsupportedSyntax(\"attribute not supported: \" + name)\n        result = exports[name]\n        if not callable(result):\n            return result\n\n        def guarded(*args, **kwargs):\n            if name == \"scaleb\" and args and abs(args[0]) > 100:\n                raise BudgetExceeded(\"scale too large\")\n            if name in (\"zfill\", \"ljust\", \"rjust\") and args and isinstance(args[0], int) and args[0] > 10000:\n                raise BudgetExceeded(\"padding too large\")\n            if name == \"replace\" and len(args) > 1 and len(value) * max(1, len(args[1])) > 20000:\n                raise BudgetExceeded(\"replacement too large\")\n            if name == \"join\" and args and sum(len(str(x)) for x in args[0]) + len(value) * len(args[0]) > 20000:\n                raise BudgetExceeded(\"joined string too large\")\n            answer = result(*args, **kwargs)\n            self.bound(value)\n            if name in (\"items\", \"keys\", \"values\"):\n                answer = list(answer)\n            return self.bound(answer)\n        return SafeCall(guarded)\n\n    # Statements and expressions -----------------------------------------\n    def assign(self, target, value, scope):\n        self.tick()\n        if isinstance(target, ast.Name):\n            scope[target.id] = self.bound(value)\n        elif isinstance(target, (ast.Tuple, ast.List)):\n            value = list(value)\n            if len(target.elts) != len(value):\n                raise ValueError(\"unpack length mismatch\")\n            for item, part in zip(target.elts, value):\n                self.assign(item, part, scope)\n        elif isinstance(target, ast.Subscript):\n            container = self.expr(target.value, scope)\n            if not isinstance(container, (list, dict)):\n                raise UnsupportedSyntax(\"assignment target unsupported\")\n            container[self.expr(target.slice, scope)] = value\n            self.bound(container)\n        else:\n            raise UnsupportedSyntax(\"assignment target unsupported\")\n\n    def binary(self, op, left, right):\n        if isinstance(op, ast.Mult):\n            for seq, count in ((left, right), (right, left)):\n                if isinstance(seq, (str, list, tuple)) and isinstance(count, int) and len(seq) * max(0, count) > 20000:\n                    raise BudgetExceeded(\"repetition too large\")\n        if isinstance(op, ast.Pow) and (not isinstance(right, (int, float, decimal.Decimal)) or abs(right) > 400 or abs(left) > 1e12):\n            raise BudgetExceeded(\"power too large\")\n        operators = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,\n                     ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,\n                     ast.Mod: operator.mod, ast.Pow: operator.pow}\n        if isinstance(left, str) and isinstance(op, ast.Mod):\n            raise UnsupportedSyntax(\"string formatting unsupported\")\n        return self.bound(operators[type(op)](left, right))\n\n    def formatted(self, node, scope):\n        value = self.expr(node.value, scope)\n        spec = \"\"\n        if node.format_spec is not None:\n            for part in node.format_spec.values:\n                if not isinstance(part, ast.Constant):\n                    raise UnsupportedSyntax(\"dynamic format spec unsupported\")\n                spec += part.value\n        digits = \"\"\n        for char in spec + \" \":\n            if char.isdigit():\n                digits += char\n            else:\n                if digits and int(digits) > 1000:\n                    raise BudgetExceeded(\"format width too large\")\n                digits = \"\"\n        if isinstance(value, (SafeCall, Function, RepoModule)):\n            raise UnsupportedSyntax(\"formatting callables unsupported\")\n        return format(value, spec)\n\n    def expr(self, node, scope):\n        self.tick()\n        if isinstance(node, ast.Constant):\n            if isinstance(node.value, (str, int, float, bool)) or node.value is None:\n                return self.bound(node.value)\n            raise UnsupportedSyntax(\"constant unsupported\")\n        if isinstance(node, ast.Name):\n            if node.id not in scope:\n                raise UnsupportedSyntax(\"name unavailable: \" + node.id)\n            return scope[node.id]\n        if isinstance(node, (ast.List, ast.Tuple, ast.Set)):\n            values = [self.expr(x, scope) for x in node.elts]\n            return self.bound({ast.List: list, ast.Tuple: tuple, ast.Set: set}[type(node)](values))\n        if isinstance(node, ast.Dict):\n            if any(k is None for k in node.keys):\n                raise UnsupportedSyntax(\"mapping unpack unsupported\")\n            return self.bound({self.expr(k, scope): self.expr(v, scope) for k, v in zip(node.keys, node.values)})\n        if isinstance(node, ast.BinOp):\n            return self.binary(node.op, self.expr(node.left, scope), self.expr(node.right, scope))\n        if isinstance(node, ast.UnaryOp):\n            operators = {ast.USub: operator.neg, ast.UAdd: operator.pos, ast.Not: operator.not_}\n            return self.bound(operators[type(node.op)](self.expr(node.operand, scope)))\n        if isinstance(node, ast.BoolOp):\n            value = None\n            for part in node.values:\n                value = self.expr(part, scope)\n                if isinstance(node.op, ast.And) and not value or isinstance(node.op, ast.Or) and value:\n                    break\n            return value\n        if isinstance(node, ast.Compare):\n            operators = {ast.Eq: operator.eq, ast.NotEq: operator.ne, ast.Lt: operator.lt,\n                         ast.LtE: operator.le, ast.Gt: operator.gt, ast.GtE: operator.ge,\n                         ast.In: lambda a, b: a in b, ast.NotIn: lambda a, b: a not in b,\n                         ast.Is: operator.is_, ast.IsNot: operator.is_not}\n            left = self.expr(node.left, scope)\n            for op, other in zip(node.ops, node.comparators):\n                right = self.expr(other, scope)\n                if not operators[type(op)](left, right):\n                    return False\n                left = right\n            return True\n        if isinstance(node, ast.IfExp):\n            return self.expr(node.body if self.expr(node.test, scope) else node.orelse, scope)\n        if isinstance(node, ast.Subscript):\n            return self.bound(self.expr(node.value, scope)[self.expr(node.slice, scope)])\n        if isinstance(node, ast.Slice):\n            return slice(*(self.expr(x, scope) if x else None for x in (node.lower, node.upper, node.step)))\n        if isinstance(node, ast.Attribute):\n            return self.attribute(self.expr(node.value, scope), node.attr)\n        if isinstance(node, ast.Call):\n            if any(isinstance(x, ast.Starred) for x in node.args):\n                raise UnsupportedSyntax(\"star arguments unsupported\")\n            return self.call(self.expr(node.func, scope), [self.expr(x, scope) for x in node.args],\n                             {x.arg: self.expr(x.value, scope) for x in node.keywords})\n        if isinstance(node, ast.JoinedStr):\n            parts = []\n            for part in node.values:\n                parts.append(part.value if isinstance(part, ast.Constant) else self.formatted(part, scope))\n            return self.bound(\"\".join(parts))\n        if isinstance(node, (ast.ListComp, ast.SetComp, ast.GeneratorExp, ast.DictComp)):\n            output = []\n\n            def walk(index, local):\n                if index == len(node.generators):\n                    output.append((self.expr(node.key, local), self.expr(node.value, local)) if isinstance(node, ast.DictComp) else self.expr(node.elt, local))\n                    self.bound(output)\n                    return\n                gen = node.generators[index]\n                if gen.is_async:\n                    raise UnsupportedSyntax(\"async unsupported\")\n                for value in self.expr(gen.iter, local):\n                    self.tick()\n                    inner = local.copy()\n                    self.assign(gen.target, value, inner)\n                    if all(self.expr(cond, inner) for cond in gen.ifs):\n                        walk(index + 1, inner)\n            walk(0, scope.copy())\n            return dict(output) if isinstance(node, ast.DictComp) else set(output) if isinstance(node, ast.SetComp) else output\n        raise UnsupportedSyntax(\"expression unsupported: \" + type(node).__name__)\n\n    def block(self, nodes, scope):\n        for node in nodes:\n            self.tick()\n            if isinstance(node, ast.Return):\n                raise Returned(self.expr(node.value, scope) if node.value else None)\n            elif isinstance(node, ast.Assign):\n                value = self.expr(node.value, scope)\n                for target in node.targets:\n                    self.assign(target, value, scope)\n            elif isinstance(node, ast.AugAssign):\n                self.assign(node.target, self.binary(node.op, self.expr(node.target, scope), self.expr(node.value, scope)), scope)\n            elif isinstance(node, ast.Expr):\n                self.expr(node.value, scope)\n            elif isinstance(node, ast.If):\n                self.block(node.body if self.expr(node.test, scope) else node.orelse, scope)\n            elif isinstance(node, (ast.For, ast.While)):\n                exhausted = True\n                iterator = iter(self.expr(node.iter, scope)) if isinstance(node, ast.For) else None\n                while True:\n                    self.tick()\n                    if iterator is None:\n                        if not self.expr(node.test, scope):\n                            break\n                    else:\n                        try:\n                            item = next(iterator)\n                        except StopIteration:\n                            break\n                        self.assign(node.target, item, scope)\n                    try:\n                        self.block(node.body, scope)\n                    except LoopContinue:\n                        continue\n                    except LoopBreak:\n                        exhausted = False\n                        break\n                if exhausted:\n                    self.block(node.orelse, scope)\n            elif isinstance(node, ast.Break):\n                raise LoopBreak()\n            elif isinstance(node, ast.Continue):\n                raise LoopContinue()\n            elif isinstance(node, (ast.Import, ast.ImportFrom)):\n                self.import_node(node, scope)\n            elif isinstance(node, ast.FunctionDef):\n                scope[node.name] = Function(node, scope)\n            elif isinstance(node, ast.Pass):\n                continue\n            else:\n                raise UnsupportedSyntax(\"statement unsupported: \" + type(node).__name__)\n\n    def run(self, call, args, kwargs):\n        module_name, _, function_name = call.rpartition(\".\")\n        scope = self.module(module_name)\n        function = scope.get(function_name)\n        if not isinstance(function, Function):\n            raise UnsupportedSyntax(\"function under test missing: \" + call)\n        return self.call(function, copy.deepcopy(args), copy.deepcopy(kwargs or {}))\n\n\ndef equivalent(actual, expected):\n    if isinstance(expected, bool) or expected is None:\n        return actual is expected\n    if isinstance(expected, (int, float)):\n        return isinstance(actual, (int, float)) and not isinstance(actual, bool) and math.isclose(float(actual), float(expected), rel_tol=1e-9, abs_tol=1e-9)\n    if isinstance(expected, list):\n        return isinstance(actual, (list, tuple)) and len(actual) == len(expected) and all(equivalent(a, b) for a, b in zip(actual, expected))\n    if isinstance(expected, dict):\n        return isinstance(actual, dict) and set(actual.keys()) == set(expected.keys()) and all(equivalent(actual[k], v) for k, v in expected.items())\n    return type(actual) is type(expected) and actual == expected\n\n\ndef run_suite(files, tests):\n    \"\"\"Run every hidden test against one repository. Returns per-test outcomes.\"\"\"\n    repository = Repository(files)\n    outcomes = []\n    for test in tests:\n        try:\n            actual = Interpreter(repository).run(test[\"call\"], test.get(\"args\", []), test.get(\"kwargs\"))\n            outcomes.append(\"pass\" if equivalent(actual, test[\"expected\"]) else \"fail\")\n        except RUNTIME_ERRORS as exc:\n            outcomes.append(\"error:\" + type(exc).__name__)\n    return outcomes\n\n\ndef parse_files(text, allowed_paths):\n    \"\"\"Read '### FILE: path' headers, each followed by one fenced Python block.\"\"\"\n    lines = (text or \"\").splitlines()\n    files, index = {}, 0\n    while index < len(lines):\n        line = lines[index].strip()\n        if line.startswith(\"### FILE:\"):\n            path = line[len(\"### FILE:\"):].strip().strip(\"`\")\n            index += 1\n            while index < len(lines) and not lines[index].strip():\n                index += 1\n            if index >= len(lines) or lines[index].strip() not in (\"```\", \"```python\", \"```py\"):\n                raise UnsupportedSyntax(\"expected a fenced code block after \" + path)\n            index += 1\n            body = []\n            while index < len(lines) and lines[index].strip() != \"```\":\n                body.append(lines[index])\n                index += 1\n            if index >= len(lines):\n                raise UnsupportedSyntax(\"unterminated code block for \" + path)\n            if path not in allowed_paths:\n                raise UnsupportedSyntax(\"file not in repository: \" + path)\n            if path in files:\n                raise UnsupportedSyntax(\"file returned twice: \" + path)\n            files[path] = \"\\n\".join(body) + \"\\n\"\n        index += 1\n    return files\n\n\ndef changed_lines(before, after):\n    a, b = before.strip().splitlines(), after.strip().splitlines()\n    return sum(max(j - i, l - k) for tag, i, j, k, l in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes() if tag != \"equal\")\n\n\ndef evaluate(text, item):\n    result = {\"passed\": 0, \"total\": 0, \"pass_at_1\": False, \"reward\": 0.0, \"error\": None,\n              \"outcome\": \"incorrect\", \"files_changed\": 0, \"grader_revision\": GRADER_REVISION}\n    try:\n        buggy = item[\"repo_files\"]\n        tests = item[\"hidden_tests\"]\n        result[\"total\"] = len(tests)\n        changes = parse_files(text, [p for p in buggy if p.endswith(\".py\")])\n        if not changes:\n            result.update(outcome=\"no_files\", error=\"no '### FILE:' blocks found\")\n            return result\n        merged = dict(buggy)\n        merged.update(changes)\n        result[\"files_changed\"] = sum(1 for p in changes if changes[p].strip() != buggy[p].strip())\n        outcomes = run_suite(merged, tests)\n        result[\"passed\"] = outcomes.count(\"pass\")\n        errors = [o for o in outcomes if o.startswith(\"error:\")]\n        result[\"error\"] = errors[0][6:] if errors else None\n        result[\"pass_at_1\"] = bool(tests) and result[\"passed\"] == len(tests)\n        result[\"outcome\"] = \"passed\" if result[\"pass_at_1\"] else \"runtime_error\" if errors else \"incorrect\"\n        total_lines = sum(len(buggy[p].strip().splitlines()) for p in buggy if p.endswith(\".py\"))\n        edited = sum(changed_lines(buggy[p], changes[p]) for p in changes)\n        allowance = int(item.get(\"reference_changed_lines\", 1))\n        penalty = 0.05 * min(1.0, max(0, edited - allowance) / max(1, total_lines))\n        result[\"edit_penalty\"] = round(penalty, 8)\n        # Partial test success is diagnostic only; reward needs every hidden test.\n        result[\"reward\"] = round(1.0 - penalty, 8) if result[\"pass_at_1\"] else 0.0\n    except (UnsupportedSyntax, SyntaxError, LoopBreak, LoopContinue, BudgetExceeded, RecursionError) as exc:\n        result.update(outcome=\"unsupported_syntax\" if isinstance(exc, (UnsupportedSyntax, SyntaxError, LoopBreak, LoopContinue)) else \"execution_limit\",\n                      error=str(exc)[:180] or type(exc).__name__, reward=0.0, pass_at_1=False)\n    except Exception as exc:\n        result.update(outcome=\"grader_error\", error=type(exc).__name__ + \": \" + str(exc)[:150], reward=0.0, pass_at_1=False)\n    return result\n\n\ndef grade(sample, item):\n    return evaluate(sample.get(\"output_text\", \"\"), item)[\"reward\"]\n\n",
+          "pass_threshold": 0.5
+        },
+        "hyperparameters": {
+          "batch_size": 4,
+          "compute_multiplier": 1.0,
+          "eval_interval": 1,
+          "eval_samples": 1,
+          "learning_rate_multiplier": 1.0,
+          "n_epochs": 1,
+          "reasoning_effort": "medium"
+        }
+      },
+      "supervised": null
+    },
+    "suffix": "fsi-lab04-t79-main1",
+    "trainingType": "developerTier",
+    "eval": "eval_6b1e2ead26dc819184cc0e5a444f2715"
+  },
+  "billed_events": [],
+  "attempt_starts": [
+    1797138636,
+    1797192300
+  ],
+  "reward_events": [
+    {
+      "step": 0,
+      "full_valid_mean_reward": 0.44974723975,
+      "train_mean_reward": null,
+      "created_at": 1797141180,
+      "attempt": 1
+    },
+    {
+      "step": 1,
+      "full_valid_mean_reward": 0.39970119475000004,
+      "train_mean_reward": 0.8962277745482121,
+      "created_at": 1797142953,
+      "attempt": 1
+    },
+    {
+      "step": 2,
+      "full_valid_mean_reward": 0.474651193,
+      "train_mean_reward": 0.8799986204081987,
+      "created_at": 1797144702,
+      "attempt": 1
+    },
+    {
+      "step": 3,
+      "full_valid_mean_reward": 0.47470654324999995,
+      "train_mean_reward": 0.7720810239484996,
+      "created_at": 1797146340,
+      "attempt": 1
+    },
+    {
+      "step": 4,
+      "full_valid_mean_reward": 0.44954963025000005,
+      "train_mean_reward": 0.903846958980605,
+      "created_at": 1797148547,
+      "attempt": 1
+    },
+    {
+      "step": 5,
+      "full_valid_mean_reward": 0.449554415,
+      "train_mean_reward": 0.7420525592625632,
+      "created_at": 1797150394,
+      "attempt": 1
+    },
+    {
+      "step": 6,
+      "full_valid_mean_reward": 0.39970981975000003,
+      "train_mean_reward": 0.9074901149459138,
+      "created_at": 1797152328,
+      "attempt": 1
+    },
+    {
+      "step": 7,
+      "full_valid_mean_reward": 0.42473107800000004,
+      "train_mean_reward": 0.8045652251097795,
+      "created_at": 1797154501,
+      "attempt": 1
+    },
+    {
+      "step": 8,
+      "full_valid_mean_reward": 0.47448844875,
+      "train_mean_reward": 0.8363107642768807,
+      "created_at": 1797156648,
+      "attempt": 1
+    },
+    {
+      "step": 9,
+      "full_valid_mean_reward": 0.49946413524999994,
+      "train_mean_reward": 0.7305912518006858,
+      "created_at": 1797158734,
+      "attempt": 1
+    },
+    {
+      "step": 10,
+      "full_valid_mean_reward": 0.39958261025,
+      "train_mean_reward": 0.8447385850482751,
+      "created_at": 1797160990,
+      "attempt": 1
+    },
+    {
+      "step": 11,
+      "full_valid_mean_reward": 0.42473275525,
+      "train_mean_reward": 0.5301288204284842,
+      "created_at": 1797163221,
+      "attempt": 1
+    },
+    {
+      "step": 12,
+      "full_valid_mean_reward": 0.5244234027499999,
+      "train_mean_reward": 0.7300778785476297,
+      "created_at": 1797165711,
+      "attempt": 1
+    },
+    {
+      "step": 13,
+      "full_valid_mean_reward": 0.4993781299999999,
+      "train_mean_reward": 0.9014385133140796,
+      "created_at": 1797168147,
+      "attempt": 1
+    },
+    {
+      "step": 14,
+      "full_valid_mean_reward": 0.4994476464999999,
+      "train_mean_reward": 0.9497751104720632,
+      "created_at": 1797171000,
+      "attempt": 1
+    },
+    {
+      "step": 15,
+      "full_valid_mean_reward": 0.59934946475,
+      "train_mean_reward": 0.9554726643399432,
+      "created_at": 1797174119,
+      "attempt": 1
+    },
+    {
+      "step": 16,
+      "full_valid_mean_reward": 0.5742543292500001,
+      "train_mean_reward": 0.8043613002451724,
+      "created_at": 1797177367,
+      "attempt": 1
+    },
+    {
+      "step": 17,
+      "full_valid_mean_reward": 0.6490559047500001,
+      "train_mean_reward": 0.9533281605198889,
+      "created_at": 1797181736,
+      "attempt": 1
+    },
+    {
+      "step": 18,
+      "full_valid_mean_reward": 0.5744444419999999,
+      "train_mean_reward": 0.962540341950965,
+      "created_at": 1797185110,
+      "attempt": 1
+    },
+    {
+      "step": 19,
+      "full_valid_mean_reward": 0.5742577025,
+      "train_mean_reward": 0.8985559611959544,
+      "created_at": 1797188420,
+      "attempt": 1
+    },
+    {
+      "step": 20,
+      "full_valid_mean_reward": 0.5489993895000002,
+      "train_mean_reward": 0.9861542076761124,
+      "created_at": 1797190153,
+      "attempt": 1
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "ftchkpt-99c0dc1901674cc0ab5f967b16905594",
+      "created_at": 1797190153,
+      "fine_tuned_model_checkpoint": "MAI-Code-1.1-Flash-2026-09-15.ft-1418667cd2984c53b972db75bb7d26c3-fsi-lab04-t79-main1",
+      "fine_tuning_job_id": "ftjob-1418667cd2984c53b972db75bb7d26c3",
+      "metrics": {
+        "full_valid_loss": null,
+        "full_valid_mean_token_accuracy": null,
+        "step": 20.0,
+        "train_loss": 2.3030217562336475e-05,
+        "train_mean_token_accuracy": null,
+        "valid_loss": null,
+        "valid_mean_token_accuracy": null,
+        "train_mean_reward": 0.9861542076761124,
+        "full_valid_mean_reward": 0.5489993895000002,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 16781.058064516128,
+        "usages/samples/train_reasoning_tokens_mean": 15510.690322580645,
+        "usages/samples/valid_reasoning_tokens_mean": 15519.772727272728,
+        "usages/samples/train_reasoning_tokens_count": 155,
+        "usages/samples/valid_reasoning_tokens_count": 44
+      },
+      "object": "fine_tuning.job.checkpoint",
+      "step_number": 20
+    }
+  ],
+  "events": [
+    {
+      "id": "ftevent-14e0c072028541a2865ab5b2d30f60cf",
+      "created_at": 1797192300,
+      "level": "info",
+      "message": "Training started (retry 1).",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-07ae602d04254ddca449ae061a0ea4fa",
+      "created_at": 1797191888,
+      "level": "info",
+      "message": "Preprocessing started (retry 1).",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-db6fe54fc46e40a59e63e14e16743822",
+      "created_at": 1797191476,
+      "level": "warning",
+      "message": "Retrying after failed attempt 1",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-586ffd2784af48bd937b46662c493ecd",
+      "created_at": 1797191464,
+      "level": "error",
+      "message": "Job failed. (attempt 1)",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-c08df594f5eeae2c08df594f5eeae2c0",
+      "created_at": 1797190153,
+      "level": "info",
+      "message": "Step 20: training mean reward=0.9861542076761124",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 20,
+        "train_mean_reward": 0.9861542076761124,
+        "full_valid_mean_reward": 0.5489993895000002,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 16781.058064516128,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 15510.690322580645,
+            "valid_reasoning_tokens_mean": 15519.772727272728,
+            "train_reasoning_tokens_count": 155,
+            "valid_reasoning_tokens_count": 44
+          }
+        },
+        "sampling_duration": 23.60128498375416,
+        "training_duration": 0.36559636018331126,
+        "eval_duration": 28.817255503342796,
+        "total_duration": 52.784136847280266,
+        "reasoning_tokens_mean": 15510.690322580645,
+        "valid_reasoning_tokens_mean": 15519.772727272728
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-608df594b55c51b608df594b55c51b60",
+      "created_at": 1797188420,
+      "level": "info",
+      "message": "Step 19: training mean reward=0.8985559611959544",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 19,
+        "train_mean_reward": 0.8985559611959544,
+        "full_valid_mean_reward": 0.5742577025,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 17693.03361344538,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 16338.121848739496,
+            "valid_reasoning_tokens_mean": 15808.075,
+            "train_reasoning_tokens_count": 238,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 26.138626672172297,
+        "training_duration": 0.3622176093832726,
+        "eval_duration": 27.143864567484705,
+        "total_duration": 53.64470884904028,
+        "reasoning_tokens_mean": 16338.121848739496,
+        "valid_reasoning_tokens_mean": 15808.075
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-e08df5943a09f5fe08df5943a09f5fe0",
+      "created_at": 1797185110,
+      "level": "info",
+      "message": "Step 18: training mean reward=0.962540341950965",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 18,
+        "train_mean_reward": 0.962540341950965,
+        "full_valid_mean_reward": 0.5744444419999999,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 17339.60209424084,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 14875.805128205127,
+            "valid_reasoning_tokens_mean": 14828.975,
+            "train_reasoning_tokens_count": 195,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 43.97421209566916,
+        "training_duration": 0.3681794676334296,
+        "eval_duration": 26.413858073515197,
+        "total_duration": 70.75624963681778,
+        "reasoning_tokens_mean": 14875.805128205127,
+        "valid_reasoning_tokens_mean": 14828.975
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-c08df593bc5d3e2c08df593bc5d3e2c0",
+      "created_at": 1797181736,
+      "level": "info",
+      "message": "Step 17: training mean reward=0.9533281605198889",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 17,
+        "train_mean_reward": 0.9533281605198889,
+        "full_valid_mean_reward": 0.6490559047500001,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 15625.95890410959,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 13894.205479452055,
+            "valid_reasoning_tokens_mean": 15042.375,
+            "train_reasoning_tokens_count": 219,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 28.015050796667733,
+        "training_duration": 0.36811752136660897,
+        "eval_duration": 25.122021747535715,
+        "total_duration": 53.50519006557006,
+        "reasoning_tokens_mean": 13894.205479452055,
+        "valid_reasoning_tokens_mean": 15042.375
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-e08df593199cd54e08df593199cd54e0",
+      "created_at": 1797177367,
+      "level": "info",
+      "message": "Step 16: training mean reward=0.8043613002451724",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 16,
+        "train_mean_reward": 0.8043613002451724,
+        "full_valid_mean_reward": 0.5742543292500001,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 15259.72440944882,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 13532.858267716536,
+            "valid_reasoning_tokens_mean": 13629.6,
+            "train_reasoning_tokens_count": 254,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 24.356923160267375,
+        "training_duration": 0.36746847784997955,
+        "eval_duration": 23.500557787095506,
+        "total_duration": 48.22494942521286,
+        "reasoning_tokens_mean": 13532.858267716536,
+        "valid_reasoning_tokens_mean": 13629.6
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-008df592a0998b1008df592a0998b100",
+      "created_at": 1797174119,
+      "level": "info",
+      "message": "Step 15: training mean reward=0.9554726643399432",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 15,
+        "train_mean_reward": 0.9554726643399432,
+        "full_valid_mean_reward": 0.59934946475,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 14721.89108910891,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 12879.524752475247,
+            "valid_reasoning_tokens_mean": 12880.85,
+            "train_reasoning_tokens_count": 202,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 22.468845469287285,
+        "training_duration": 0.36956239274998853,
+        "eval_duration": 23.1878200863488,
+        "total_duration": 46.02622794838608,
+        "reasoning_tokens_mean": 12879.524752475247,
+        "valid_reasoning_tokens_mean": 12880.85
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-008df5922c6b43a008df5922c6b43a00",
+      "created_at": 1797171000,
+      "level": "info",
+      "message": "Step 14: training mean reward=0.9497751104720632",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 14,
+        "train_mean_reward": 0.9497751104720632,
+        "full_valid_mean_reward": 0.4994476464999999,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 12376.662857142857,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 10297.68,
+            "valid_reasoning_tokens_mean": 11780.875,
+            "train_reasoning_tokens_count": 175,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 17.142078171670438,
+        "training_duration": 0.36826519709999656,
+        "eval_duration": 21.765381203902265,
+        "total_duration": 39.2757245726727,
+        "reasoning_tokens_mean": 10297.68,
+        "valid_reasoning_tokens_mean": 11780.875
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-508df591c21fb3f508df591c21fb3f50",
+      "created_at": 1797168147,
+      "level": "info",
+      "message": "Step 13: training mean reward=0.9014385133140796",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 13,
+        "train_mean_reward": 0.9014385133140796,
+        "full_valid_mean_reward": 0.4993781299999999,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 12596.938271604939,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 10965.526748971193,
+            "valid_reasoning_tokens_mean": 10887.375,
+            "train_reasoning_tokens_count": 243,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 21.13775280630216,
+        "training_duration": 0.3641197431999899,
+        "eval_duration": 20.488472708469878,
+        "total_duration": 41.99034525797203,
+        "reasoning_tokens_mean": 10965.526748971193,
+        "valid_reasoning_tokens_mean": 10887.375
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-508df5916761b8f508df5916761b8f50",
+      "created_at": 1797165711,
+      "level": "info",
+      "message": "Step 12: training mean reward=0.7300778785476297",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 12,
+        "train_mean_reward": 0.7300778785476297,
+        "full_valid_mean_reward": 0.5244234027499999,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 11130.092050209205,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 9191.81589958159,
+            "valid_reasoning_tokens_mean": 9952.3,
+            "train_reasoning_tokens_count": 239,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 16.9091208853138,
+        "training_duration": 0.3674242155666434,
+        "eval_duration": 18.12807737470915,
+        "total_duration": 35.40462247558959,
+        "reasoning_tokens_mean": 9191.81589958159,
+        "valid_reasoning_tokens_mean": 9952.3
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-a08df5910a99f06a08df5910a99f06a0",
+      "created_at": 1797163221,
+      "level": "info",
+      "message": "Step 11: training mean reward=0.5301288204284842",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 11,
+        "train_mean_reward": 0.5301288204284842,
+        "full_valid_mean_reward": 0.42473275525,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 10856.277551020408,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 9617.551020408164,
+            "valid_reasoning_tokens_mean": 9120.05,
+            "train_reasoning_tokens_count": 245,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 18.62975938760986,
+        "training_duration": 0.6499241397833733,
+        "eval_duration": 17.286127227793138,
+        "total_duration": 36.56581075518637,
+        "reasoning_tokens_mean": 9617.551020408164,
+        "valid_reasoning_tokens_mean": 9120.05
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-208df590b780ab6208df590b780ab620",
+      "created_at": 1797160990,
+      "level": "info",
+      "message": "Step 10: training mean reward=0.8447385850482751",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 10,
+        "train_mean_reward": 0.8447385850482751,
+        "full_valid_mean_reward": 0.39958261025,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 10067.501792114695,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 8098.541218637993,
+            "valid_reasoning_tokens_mean": 8410.4,
+            "train_reasoning_tokens_count": 279,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 15.78766013806065,
+        "training_duration": 0.36344844968334655,
+        "eval_duration": 16.826837120795002,
+        "total_duration": 32.977945708538996,
+        "reasoning_tokens_mean": 8098.541218637993,
+        "valid_reasoning_tokens_mean": 8410.4
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-a08df5906375171a08df5906375171a0",
+      "created_at": 1797158734,
+      "level": "info",
+      "message": "Step 9: training mean reward=0.7305912518006858",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 9,
+        "train_mean_reward": 0.7305912518006858,
+        "full_valid_mean_reward": 0.49946413524999994,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 10397.921052631578,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 8451.298245614034,
+            "valid_reasoning_tokens_mean": 7879.2,
+            "train_reasoning_tokens_count": 228,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 17.263856859194735,
+        "training_duration": 0.3672466211499947,
+        "eval_duration": 15.166049133675793,
+        "total_duration": 32.797152614020526,
+        "reasoning_tokens_mean": 8451.298245614034,
+        "valid_reasoning_tokens_mean": 7879.2
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-908df59015bf211908df59015bf21190",
+      "created_at": 1797156648,
+      "level": "info",
+      "message": "Step 8: training mean reward=0.8363107642768807",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 8,
+        "train_mean_reward": 0.8363107642768807,
+        "full_valid_mean_reward": 0.47448844875,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 9855.333333333334,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 7868.312865497076,
+            "valid_reasoning_tokens_mean": 7516.275,
+            "train_reasoning_tokens_count": 342,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 18.93913200854634,
+        "training_duration": 0.3652775447999981,
+        "eval_duration": 15.175974445355434,
+        "total_duration": 34.480383998701775,
+        "reasoning_tokens_mean": 7868.312865497076,
+        "valid_reasoning_tokens_mean": 7516.275
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-708df58fc5c8fca708df58fc5c8fca70",
+      "created_at": 1797154501,
+      "level": "info",
+      "message": "Step 7: training mean reward=0.8045652251097795",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 7,
+        "train_mean_reward": 0.8045652251097795,
+        "full_valid_mean_reward": 0.42473107800000004,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 9297.38202247191,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 7632.7340823970035,
+            "valid_reasoning_tokens_mean": 7082.225,
+            "train_reasoning_tokens_count": 267,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 15.067056301732858,
+        "training_duration": 0.36136228890003014,
+        "eval_duration": 13.600300821072112,
+        "total_duration": 29.028719411705,
+        "reasoning_tokens_mean": 7632.7340823970035,
+        "valid_reasoning_tokens_mean": 7082.225
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-408df58f74d27cc408df58f74d27cc40",
+      "created_at": 1797152328,
+      "level": "info",
+      "message": "Step 6: training mean reward=0.9074901149459138",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 6,
+        "train_mean_reward": 0.9074901149459138,
+        "full_valid_mean_reward": 0.39970981975000003,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 8089.402843601896,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 6640.274881516588,
+            "valid_reasoning_tokens_mean": 6730.55,
+            "train_reasoning_tokens_count": 211,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 13.111169095958273,
+        "training_duration": 0.3648613596999591,
+        "eval_duration": 14.226013980650654,
+        "total_duration": 27.702044436308885,
+        "reasoning_tokens_mean": 6640.274881516588,
+        "valid_reasoning_tokens_mean": 6730.55
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-508df58f2cc5d34508df58f2cc5d3450",
+      "created_at": 1797150394,
+      "level": "info",
+      "message": "Step 5: training mean reward=0.7420525592625632",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 5,
+        "train_mean_reward": 0.7420525592625632,
+        "full_valid_mean_reward": 0.449554415,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 7901.794354838709,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 6704.225806451613,
+            "valid_reasoning_tokens_mean": 6388.8,
+            "train_reasoning_tokens_count": 248,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 14.535606097616256,
+        "training_duration": 0.3646580822333514,
+        "eval_duration": 14.364591481753935,
+        "total_duration": 29.26485566160354,
+        "reasoning_tokens_mean": 6704.225806451613,
+        "valid_reasoning_tokens_mean": 6388.8
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-908df58ee7f7e15908df58ee7f7e1590",
+      "created_at": 1797148547,
+      "level": "info",
+      "message": "Step 4: training mean reward=0.903846958980605",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 4,
+        "train_mean_reward": 0.903846958980605,
+        "full_valid_mean_reward": 0.44954963025000005,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 8647.238095238095,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 6348.730158730159,
+            "valid_reasoning_tokens_mean": 6023.7,
+            "train_reasoning_tokens_count": 252,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 12.957076406385749,
+        "training_duration": 0.3628476774166605,
+        "eval_duration": 14.224355423947175,
+        "total_duration": 27.544279507749586,
+        "reasoning_tokens_mean": 6348.730158730159,
+        "valid_reasoning_tokens_mean": 6023.7
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-608df58e95c44d9608df58e95c44d960",
+      "created_at": 1797146340,
+      "level": "info",
+      "message": "Step 3: training mean reward=0.7720810239484996",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 3,
+        "train_mean_reward": 0.7720810239484996,
+        "full_valid_mean_reward": 0.47470654324999995,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 7405.52,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 5941.112727272727,
+            "valid_reasoning_tokens_mean": 5987.25,
+            "train_reasoning_tokens_count": 275,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 12.817133947244535,
+        "training_duration": 0.3700523477000388,
+        "eval_duration": 12.51663746163249,
+        "total_duration": 25.703823756577062,
+        "reasoning_tokens_mean": 5941.112727272727,
+        "valid_reasoning_tokens_mean": 5987.25
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-408df58e58b8b0a408df58e58b8b0a40",
+      "created_at": 1797144702,
+      "level": "info",
+      "message": "Step 2: training mean reward=0.8799986204081987",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 2,
+        "train_mean_reward": 0.8799986204081987,
+        "full_valid_mean_reward": 0.474651193,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 8159.101045296167,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 5749.745644599303,
+            "valid_reasoning_tokens_mean": 5778.275,
+            "train_reasoning_tokens_count": 287,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 14.190254048071802,
+        "training_duration": 0.36723537548332386,
+        "eval_duration": 12.285272198915482,
+        "total_duration": 26.842761622470608,
+        "reasoning_tokens_mean": 5749.745644599303,
+        "valid_reasoning_tokens_mean": 5778.275
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-c08df58e1796926c08df58e1796926c0",
+      "created_at": 1797142953,
+      "level": "info",
+      "message": "Step 1: training mean reward=0.8962277745482121",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 1,
+        "train_mean_reward": 0.8962277745482121,
+        "full_valid_mean_reward": 0.39970119475000004,
+        "full_valid_mean_parse_error": 0,
+        "completion_tokens_mean": 7504.557446808511,
+        "usage": {
+          "samples": {
+            "train_reasoning_tokens_mean": 6137.795744680851,
+            "valid_reasoning_tokens_mean": 5869.075,
+            "train_reasoning_tokens_count": 235,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "sampling_duration": 15.77510617164274,
+        "training_duration": 0.3941587131333108,
+        "eval_duration": 13.051915588323027,
+        "total_duration": 29.22118047309908,
+        "reasoning_tokens_mean": 6137.795744680851,
+        "valid_reasoning_tokens_mean": 5869.075
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-7ac081123f824e518371142e85acec4f",
+      "created_at": 1797141237,
+      "level": "info",
+      "message": "Created results file: file-c3a715e39842483695d8e33e310b24b7",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-c08df58dd582adac08df58dd582adac0",
+      "created_at": 1797141180,
+      "level": "info",
+      "message": "Step 0: training mean reward=",
+      "object": "fine_tuning.job.event",
+      "data": {
+        "step": 0,
+        "full_valid_mean_reward": 0.44974723975,
+        "full_valid_mean_parse_error": 0,
+        "usage": {
+          "samples": {
+            "valid_reasoning_tokens_mean": 6020.925,
+            "valid_reasoning_tokens_count": 40
+          }
+        },
+        "eval_duration": 14.995260062006613,
+        "total_duration": 14.995260062006613,
+        "valid_reasoning_tokens_mean": 6020.925
+      },
+      "type": "metrics"
+    },
+    {
+      "id": "ftevent-f0bd635104a04c9e92541e5e2db5d06a",
+      "created_at": 1797140142,
+      "level": "info",
+      "message": "Created Eval=eval_6b1e2ead26dc819184cc0e5a444f2715 to evaluate outputs on the validation dataset during finetuning.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-f0bd635104a04c9e92541e5e2db5d06a",
+      "created_at": 1797140142,
+      "level": "info",
+      "message": "Created Eval=eval_6b1e2ead26dc819184cc0e5a444f2715 to evaluate outputs on the validation dataset during finetuning.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-00f8953c3962420b80365041599aaf7d",
+      "created_at": 1797138636,
+      "level": "info",
+      "message": "Training started.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-8d4dc8c3f0f54e9da5c24396a2855e5c",
+      "created_at": 1797138400,
+      "level": "info",
+      "message": "Job queued, waiting for GPUs.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-c609866fec8a4abf84280e6bafe6cc45",
+      "created_at": 1797137987,
+      "level": "info",
+      "message": "Finetuning started.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-34b477c623cc40558b7515399fe821a0",
+      "created_at": 1797137987,
+      "level": "info",
+      "message": "Data Import started.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-b2affeb9848a4ffaba5b75b2d8ddb41f",
+      "created_at": 1797137946,
+      "level": "info",
+      "message": "Job started.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-57b858be41e440868d514f1211b85d44",
+      "created_at": 1797137932,
+      "level": "info",
+      "message": "Preprocessing completed for file validation file.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-657a9a70cca545908290bff8e4b5adf0",
+      "created_at": 1797137811,
+      "level": "info",
+      "message": "Preprocessing running for file validation file.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-9728b0d0f32c4488b879601824741b55",
+      "created_at": 1797137692,
+      "level": "info",
+      "message": "Preprocessing completed for file training file.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-d8588c9ba799407daef47894ade60377",
+      "created_at": 1797137571,
+      "level": "info",
+      "message": "Preprocessing running for file training file.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    },
+    {
+      "id": "ftevent-8e5546678e584910a80f7d35b71dbe1d",
+      "created_at": 1797137465,
+      "level": "info",
+      "message": "Job enqueued. Waiting for jobs ahead to complete.",
+      "object": "fine_tuning.job.event",
+      "data": null,
+      "type": "message"
+    }
+  ]
+}

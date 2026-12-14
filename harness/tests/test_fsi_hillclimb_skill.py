@@ -1,0 +1,120 @@
+import importlib.util
+import json
+import shutil
+import subprocess
+import uuid
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+SKILL = REPO / "harness" / "skills" / "fsi-hillclimb"
+G7_REFUSAL = "Billable execution requires --execute --approve-billable"
+
+
+def load_climb():
+    spec = importlib.util.spec_from_file_location("fsi_hillclimb_climb", SKILL / "scripts" / "climb.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture
+def repo_output():
+    path = REPO / "outputs" / "pytest-fsi-hillclimb" / uuid.uuid4().hex
+    yield path
+    shutil.rmtree(path, ignore_errors=True)
+
+
+@pytest.mark.parametrize("flag", ["--execute", "--approve-billable"])
+def test_dry_run_rejects_billable_flags(tmp_path, flag):
+    with pytest.raises(SystemExit) as stop:
+        load_climb().main(["dry-run", "--output", str(tmp_path / "out"), "--yes", flag])
+    assert stop.value.code == 2
+    assert not (tmp_path / "out").exists()
+
+
+def test_plan_marks_cost_and_pending_status(capsys):
+    assert load_climb().main(["plan", "--use-case", "uc2-b"]) == 0
+    text = capsys.readouterr().out
+    for rung in ("P0", "R0", "R1", "R2", "R3", "R4", "R5", "FINAL"):
+        assert f"\n{rung} " in text
+    assert text.count("[BILLABLE: G7") == 4
+    assert "LIVE CLIMB BLOCKED" in text and "hillclimb-policy" in text and "climb.py train" in text
+
+
+def test_dry_run_refuses_output_outside_repository(tmp_path):
+    with pytest.raises(SystemExit, match="inside the repository"):
+        load_climb().main(["dry-run", "--root", str(REPO), "--output", str(tmp_path / "out"), "--yes"])
+    assert not (tmp_path / "out").exists()
+
+
+def test_dry_run_without_approval_stops_before_any_step(repo_output, monkeypatch):
+    monkeypatch.setattr("sys.stdin.isatty", lambda: False)
+    assert load_climb().main(["dry-run", "--root", str(REPO), "--output", str(repo_output)]) == 1
+    summary = json.loads((repo_output / "dry-run-summary.json").read_text(encoding="utf-8"))
+    assert summary["steps"] == [] and "needs a human approval" in summary["stopped"]
+
+
+def test_full_dry_run_then_guarded_training(repo_output, monkeypatch):
+    climb = load_climb()
+    assert climb.main(["dry-run", "--root", str(REPO), "--output", str(repo_output), "--yes"]) == 0
+    summary = json.loads((repo_output / "dry-run-summary.json").read_text(encoding="utf-8"))
+    status = {s["step"]: s["status"] for s in summary["steps"]}
+    assert [status[s] for s in ("S0", "S1", "S2", "R0", "R1")] == ["passed"] * 3 + ["recorded"] * 2
+    assert status["R2"] == "stopped at G7 (expected)"
+    assert next(s for s in summary["steps"] if s["step"] == "R2")["refusal"] == G7_REFUSAL
+    ledger = repo_output / "ledger"
+    assert (ledger / "gates.md").read_text(encoding="utf-8").startswith("> **SIMULATED")
+
+    hillclimb, splits, _ = climb.load_harness(REPO)
+    contract_path = REPO / "data" / "packs" / "b-code" / "hillclimb" / "contract.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    promoted = {"model": "SIMULATED-dry-run-base", "version": "none", "prompt_hash": "1" * 64,
+                "reasoning_setting": "low", "adapter_id": None, "job_id": None,
+                "hyperparameters": {}, "grader_version": "exact-code-v1"}
+    hillclimb.evaluate_baseline({"attempt_id": "SIMULATED-r2-headroom", "split_contract": str(contract_path),
+                                 "evaluation_policy": str(repo_output / "policy" / "evaluation-policy.json"),
+                                 "incumbent": climb.simulated_arm(splits, contract, REPO, promoted, "accuracy", 0.62)},
+                                ledger, root=REPO)
+    calls = []
+
+    def fake_submit(cmd, **kwargs):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, stdout='{"id": "ftjob-test", "status": "pending"}\n', stderr="")
+
+    receipt = climb.guarded_training(hillclimb, REPO, ledger, attempt_id="r2-sft", rung="sft", execute=True,
+                                     approve_billable=True, harness_args=["--", "--training-file", "t.jsonl"],
+                                     runner=fake_submit)
+    assert receipt["decision"] == "training_submitted" and receipt["training_job_id"] == "ftjob-test"
+    assert calls[0][3:] == ["sft", "submit", "--training-file", "t.jsonl", "--execute", "--approve-billable"]
+
+
+def test_install_copies_skill_and_refuses_overwrite(tmp_path):
+    (tmp_path / ".git").mkdir()
+    climb = load_climb()
+    assert climb.main(["install", "--target", str(tmp_path)]) == 0
+    installed = tmp_path / ".github" / "skills" / "fsi-hillclimb"
+    assert {"SKILL.md", "LICENSE", "NOTICE.md"} <= {p.name for p in installed.iterdir()}
+    with pytest.raises(SystemExit, match="exists"):
+        climb.main(["install", "--target", str(tmp_path)])
+
+
+def test_install_accepts_delivered_folder_without_git(tmp_path):
+    (tmp_path / "harness" / "fsi_ft").mkdir(parents=True)
+    (tmp_path / "harness" / "fsi_ft" / "hillclimb.py").write_text("", encoding="utf-8")
+    assert load_climb().main(["install", "--target", str(tmp_path)]) == 0
+
+
+def test_install_force_from_installed_copy_refuses_and_keeps_it(tmp_path):
+    (tmp_path / ".git").mkdir()
+    load_climb().main(["install", "--target", str(tmp_path)])
+    installed = tmp_path / ".github" / "skills" / "fsi-hillclimb"
+    spec = importlib.util.spec_from_file_location("installed_climb", installed / "scripts" / "climb.py")
+    copy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(copy)
+    with pytest.raises(SystemExit, match="Refusing to install over"):
+        copy.main(["install", "--target", str(tmp_path), "--force"])
+    assert (installed / "SKILL.md").is_file()
+
+

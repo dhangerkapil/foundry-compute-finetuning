@@ -1,11 +1,9 @@
 """First-answer pattern capture and offline reports for a committed held-out plan.
 
 Run capture through an AgentBus durable job. This command creates no host,
-extends no deadline, and never selects a model. The supported lifecycle is
-``round3.host``: its original durable owner must still own the exact live
-incarnation. A closed validation host cannot be recreated by this driver.
-Managed, round-1, round-2 and comparator lifecycle adapters remain pending;
-their capture fails before the evaluation-only dataset loader is called.
+extends no deadline, and never selects a model. A durable owner and exact
+live incarnation are required for validation hosts, fresh measurement hosts
+and the Managed Compute baseline. A closed host cannot be recreated here.
 
 The report command reads saved evidence only. Missing, partial, historical
 and unavailable cells stay explicit; pattern results make no workflow claim.
@@ -75,8 +73,26 @@ def admitted(reference, pack, split, role, *, root=ROOT):
 
 
 def lifecycle_identity(settings, model, pack, role, *, root=ROOT):
-    """Reuse the current round-3 owner's liveness, lineage and ARM checks."""
+    """Require the declared owner's liveness, lineage and exact ARM identity."""
     descriptor = model.get("lifecycle", {})
+    if descriptor.get("kind") == "round3.managed":
+        from . import managed_transport
+        return managed_transport.lifecycle_identity(settings, model, pack, role, root=root)
+    if descriptor.get("kind") == "round3.measurement_host":
+        from . import measurement_host
+        operation_id = descriptor.get("operation_id")
+        _, public = measurement_host.paths(operation_id, root=root)
+        reference = descriptor.get("intent_reference", {})
+        if reference.get("path") != (public / "intent.json").relative_to(root).as_posix():
+            raise ValueError("Measurement lifecycle needs its exact immutable intent")
+        intent = heldout._reference(root, reference)
+        if (model.get("serving") != "serverless" or intent.get("task") != "T83"
+                or intent.get("operation_id") != operation_id or intent.get("pack") != pack
+                or intent.get("role") != role or intent.get("name") != model["identity"]["deployment"]
+                or intent.get("model", {}).get("name") != model["identity"]["model"]["name"]
+                or intent.get("delete_by") != model.get("delete_by")):
+            raise ValueError("Measurement lifecycle differs from its declared model role")
+        return measurement_host.identity(settings, operation_id, root=root)
     cid = descriptor.get("candidate_id")
     if descriptor.get("kind") != "round3.host" or role != "round3":
         raise ValueError("No supported durable lifecycle adapter for this capture role")
@@ -180,8 +196,13 @@ def expected_contract(record, capture_plan):
 def record_spend(plan, pack, split, role, records, *, root=ROOT):
     """One planning estimate per paid cell, separate from its owner's hosting."""
     model = plan["packs"][pack]["models"][role]
+    if model["serving"] == "managed":
+        if model.get("lifecycle", {}).get("kind") != "round3.managed":
+            raise ValueError("Managed Compute requires its dedicated hosting lifecycle receipt")
+        from . import managed_transport
+        return managed_transport.record_hosting_estimate(model, root=root)
     if model["serving"] != "serverless":
-        raise ValueError("Managed Compute requires dedicated hosting accounting, not a token price")
+        raise ValueError("Unknown hosting accounting route")
     key, rate = infer.price_for(model["identity"], price_file=root / "evidence/lab00/prices.json")
     input_estimate = sum(len(json.dumps(r["messages"], ensure_ascii=False).encode()) / 2 for r in records)
     output_estimate = len(records) * plan["packs"][pack]["options"]["max_completion_tokens"]
@@ -202,6 +223,8 @@ def record_spend(plan, pack, split, role, records, *, root=ROOT):
 
 
 def usage_cost(responses, rate):
+    if rate is None:
+        return None
     if any(type(response.get(k)) is not int or response[k] < 0
            for response in responses for k in ("prompt_tokens", "completion_tokens")):
         return None
@@ -222,16 +245,20 @@ def capture(reference, pack, split, role, *, root=ROOT, settings=None, client=No
             # is deleted. This path makes no live call and loads no dataset.
             return verify_saved(reference, read(public / "result.json"), root=root)
         settings = settings or Settings.load(root / ".env")
+        model = plan["packs"][pack]["models"][role]
+        managed_route = model.get("lifecycle", {}).get("kind") == "round3.managed"
         snapshot = metadata_snapshot(plan, root=root)
         offline_complete = False
+        saved_pending_count = None
         record_path = local / "records.json"
         if record_path.is_file() and (local / "plan.json").is_file():
             records = read(record_path)
             cp = cell_plan(plan, reference, pack, split, role, records)
             if read(local / "plan.json") != cp or read(public / "capture-plan.json") != cp:
                 raise ValueError("Saved evaluation records differ from their frozen bindings")
-            offline_complete = all((local / "responses" / (canonical_hash(expected_contract(r, cp)) + ".json")).is_file()
-                                   for r in records)
+            saved_pending_count = sum(not (local / "responses" / (canonical_hash(expected_contract(r, cp)) + ".json")).is_file()
+                                      for r in records)
+            offline_complete = saved_pending_count == 0
         if offline_complete:
             # A crash after the last answer must not require a new live host.
             # Every subsequent sample_once call can only reuse a saved answer.
@@ -239,6 +266,10 @@ def capture(reference, pack, split, role, *, root=ROOT, settings=None, client=No
         else:
             identity = runtime_check(reference, plan, pack, split, role, settings, root=root,
                 identity_reader=identity_reader, enable_check=enable_check, snapshot=snapshot)
+            if managed_route:
+                from . import managed_owner
+                managed_owner.capture_preflight(model, saved_pending_count if saved_pending_count is not None else heldout.SPLITS[split], root=root,
+                                                dispatcher_concurrency=1)
             # Static, freeze and live-owner checks precede the first item byte.
             records = heldout.load_records(reference, pack, split, role=role, root=root)
             cp = cell_plan(plan, reference, pack, split, role, records)
@@ -249,10 +280,15 @@ def capture(reference, pack, split, role, *, root=ROOT, settings=None, client=No
         remaining = datetime.fromisoformat(plan["packs"][pack]["models"][role]["delete_by"]).timestamp()
         pending = [r for r in records if not (local / "responses" / (canonical_hash(expected_contract(r, cp)) + ".json")).exists()]
         if pending:
-            forecast = host.pacing_preflight(pending, identity["rate_limits"], samples=1,
-                options=cp["options"], available_seconds=max(0., remaining - host.CLEANUP_MARGIN - time.time()))
-            if not forecast["fits_remaining_window"]:
-                raise ValueError("Remaining first answers do not fit the immutable hosting window")
+            if managed_route:
+                from . import managed_owner
+                forecast = managed_owner.capture_preflight(model, len(pending), root=root,
+                                                           dispatcher_concurrency=1)
+            else:
+                forecast = host.pacing_preflight(pending, identity["rate_limits"], samples=1,
+                    options=cp["options"], available_seconds=max(0., remaining - host.CLEANUP_MARGIN - time.time()))
+                if not forecast["fits_remaining_window"]:
+                    raise ValueError("Remaining first answers do not fit the immutable hosting window")
             # Mutable operational preflights stay ignored; they never renew a host.
             train.save(local / "preflight.json", forecast)
         cost = (read(local / "price.json") if (local / "price.json").is_file()
@@ -263,20 +299,27 @@ def capture(reference, pack, split, role, *, root=ROOT, settings=None, client=No
             credential = SerialTokenCredential(ScopedCliCredential(settings), settings.tenant_id, TOKEN_SCOPE)
             credential.get_token(TOKEN_SCOPE, tenant_id=settings.tenant_id)
             client = stack.enter_context(make_client(settings, timeout=120, max_retries=0, credential=credential))
-        pacer = infer.QuotaPacer(identity["rate_limits"], local / "pacing.json") if pending else None
+        pacer = infer.QuotaPacer(identity["rate_limits"], local / "pacing.json") if pending and not managed_route else None
 
         def before():
             # Each pending dispatch is paced and then checks liveness again.
             runtime_check(reference, plan, pack, split, role, settings, root=root,
                           identity_reader=identity_reader, enable_check=enable_check, snapshot=snapshot)
 
+        def dispatch(contract):
+            if managed_route:
+                from . import managed_transport
+                return managed_transport.capture_once(client, contract)
+            return infer._capture(client, contract)
+
         rows = []
         for record in records:
             def paced_before():
-                pacer.acquire({"messages": record["messages"], "options": cp["options"]})
+                if pacer is not None:
+                    pacer.acquire({"messages": record["messages"], "options": cp["options"]})
                 before()
             raw, path = validation_capture.sample_once(record, 0, cp, local,
-                before_call=paced_before, call=lambda contract: infer._capture(client, contract))
+                before_call=paced_before, call=dispatch)
             public_safe(raw, settings)
             target = public / "responses" / path.name
             evaluate.write_candidate(target, raw)
@@ -295,7 +338,8 @@ def capture(reference, pack, split, role, *, root=ROOT, settings=None, client=No
                                 "sha256": hash_file(public / "price.json")},
             "price_key": cost["price_key"], "planning_estimate_usd": cost["planning_estimate_usd"],
             "cost_estimate_usd": usage_cost([r["response"] for r in rows], cost["rate"]),
-            "cost_basis": "Saved service tokens and dated rates, not an invoice; null when any usage is missing"}
+            "cost_basis": ("Shared dedicated GPU hosting snapshot; no per-cell token cost or allocation; not an invoice"
+                if managed_route else "Saved service tokens and dated rates, not an invoice; null when any usage is missing")}
         result["result_sha256"] = canonical_hash(result)
         public_safe(result, settings)
         evaluate.write_candidate(public / "result.json", result)
@@ -345,6 +389,10 @@ def verify_saved(reference, result, *, root=ROOT):
     if result["summary"] != evaluate.summarize(rows):
         raise ValueError("Saved summary differs from its exact first answers")
     cost = archive_reference(root, result.get("price_reference", {}), (public / "price.json").relative_to(root).as_posix())
+    if model.get("lifecycle", {}).get("kind") == "round3.managed":
+        from . import managed_transport
+        if cost != managed_transport.cost_snapshot(model, root=root):
+            raise ValueError("Managed hosting snapshot differs from its immutable incarnation receipt")
     if (result.get("price_key") != cost["price_key"]
             or result.get("planning_estimate_usd") != cost["planning_estimate_usd"]
             or result.get("cost_estimate_usd") != usage_cost([r["response"] for r in rows], cost["rate"])):
@@ -404,6 +452,7 @@ def main():
     parser.add_argument("--pack", choices=evaluate.PACKS)
     parser.add_argument("--split", choices=heldout.SPLITS)
     parser.add_argument("--role", choices=heldout.ROLES)
+    parser.add_argument("--env-file", default=".env")
     parser.add_argument("--output", help="Repository-relative JSON report destination, written once")
     args = parser.parse_args()
     reference = {"path": args.plan, "sha256": args.plan_sha256}
@@ -411,7 +460,8 @@ def main():
         if args.action == "capture":
             if not all((args.pack, args.split, args.role)):
                 raise ValueError("Capture needs pack, split and role")
-            value = capture(reference, args.pack, args.split, args.role)
+            settings = Settings.load(validation_capture.env_file_path(args.env_file, root=ROOT))
+            value = capture(reference, args.pack, args.split, args.role, settings=settings)
             print(json.dumps({k: v for k, v in value.items() if k not in {"rows", "summary"}}), flush=True)
         else:
             if not args.output or not args.output.startswith("evidence/round3/heldout/") or not args.output.endswith(".json"):

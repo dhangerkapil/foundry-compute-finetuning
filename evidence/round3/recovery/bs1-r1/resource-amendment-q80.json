@@ -90,5 +90,5 @@
     "labs/round2/scoped_host.py": "915c1901c07f9e525e328bb6ebdd61a5a0c18a28"
   },
   "policy": "Original terminal OOM only; full e1/e2/e3 per recovered pack; e1 across eligible packs before e2, then e3. Original jobs stay untouched. Validation-only epoch choice.",
-  "lifecycle": "At most 23h guard slices with unchanged final horizon; cancellation starts 30min before it with token/source-check headroom. After it, at most15min of GET-only terminal receipts; no POST, new training or deadline renewal. Owner relaunch tracked by BuildCoordinator."
+  "lifecycle": "At most 23h guard slices with unchanged final horizon; cancellation starts 30min before it with token/source-check headroom. After it, at most15min of GET-only terminal receipts; no POST, new training or deadline renewal. Owner relaunch tracked by AgentBus."
 }

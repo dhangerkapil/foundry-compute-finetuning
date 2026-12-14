@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "validation-pre-admission-no-dispatch-reconciliation",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "created_at": "2026-12-14T01:13:05.290153+00:00",
+  "failed_lifecycle": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+    "sha256": "10a2f33196ad2104690f2fd641ffaa79f1c7deb789e1be6ce705417ab86a2aa2"
+  },
+  "durable_job": {
+    "job_id": "J1163",
+    "status": "failed",
+    "exit_code": 1,
+    "ended_at": "2026-12-14T00:59:38+00:00",
+    "process_alive": false,
+    "evidence_basis": "AgentBus job_status independently read; lifecycle owner_joined true; host and lifecycle nonblocking lock probes both succeeded."
+  },
+  "target": {
+    "resource_role": "round3-secondary",
+    "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+    "deployment_name": "fsi-r3-a-code-e1-bs1-83v1",
+    "account_hash_matches_training_lineage": true,
+    "inherited_mapped_profile_matches": true
+  },
+  "absence": {
+    "status": "confirmed_absent",
+    "observed_at": "2026-12-14T01:11:07.441737+00:00",
+    "method": "GET",
+    "source_receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-get-budget-diagnostic.json",
+      "sha256": "915ca30ebd7972e2cb07d27281a533b9275033460938094571ee7111c57f31ad"
+    },
+    "diagnostic_job": "J1167",
+    "allocated_seconds": 90,
+    "elapsed_seconds": 63.418871,
+    "calls": [
+      {
+        "method": "GET",
+        "allocated_seconds": 89.99997499998426,
+        "returncode": 1,
+        "error_code": "NotFound",
+        "elapsed_seconds": 34.058604
+      },
+      {
+        "method": "GET",
+        "allocated_seconds": 55.94039969998994,
+        "returncode": 0,
+        "error_code": null,
+        "elapsed_seconds": 29.358279
+      }
+    ]
+  },
+  "independent_verification": {
+    "reviewer": "codex scoped verifier",
+    "source_checks": [
+      {
+        "path": "labs/round3/capture.py",
+        "sha256": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+        "implementation_commit": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/evaluate.py",
+        "sha256": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+        "implementation_commit": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/score.py",
+        "sha256": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+        "implementation_commit": "cf0b760f9757374f15a0bfe7f3b61b4fa00613f3",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/host.py",
+        "sha256": "36d3d0aa6c4dcc89431490473418dd1126c247329bdd20da61621f3dbd03797b",
+        "implementation_commit": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round2/infer.py",
+        "sha256": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+        "implementation_commit": "66d2f8d8da68d71b0d6654d6086a422fb8a7a393",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "harness/fsi_ft/clients.py",
+        "sha256": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+        "implementation_commit": "5c02eac51ba091f77c09d19e57e0fe4be857c59b",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/candidate_lineage.py",
+        "sha256": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+        "implementation_commit": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/recovery_validation.py",
+        "sha256": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+        "implementation_commit": "d8b734745f7ee8c0aa3ddba19d7fe5aae066585a",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/resource_recovery.py",
+        "sha256": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+        "implementation_commit": "f637e8f9f8233586634ecb4ec1807e2d2b825bd8",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/train.py",
+        "sha256": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+        "implementation_commit": "87bae4cec15faefc2272bf6929f6a129de21a8ca",
+        "committed_bytes_match_failed_lifecycle": true
+      },
+      {
+        "path": "labs/round3/validate_one.py",
+        "sha256": "8b7913abc91a7ad9fd1a4b55e8c524720a97f43cfcd5dc917aca7801a9e32776",
+        "implementation_commit": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+        "committed_bytes_match_failed_lifecycle": true
+      }
+    ],
+    "source_basis": "Historical source hashes are retained exactly as executed. Each is checked against its recorded implementation commit, not replaced by the concurrent timeout correction.",
+    "source_ordering": [
+      "host.run initial exact-name GET precedes immutable intent, local planned state, accounting and PUT.",
+      "validate_one.run wait_ready precedes either run_capture; both samples remain not_started.",
+      "finish_host writes stop.json even on a pre-intent failure, then joins the owning host thread."
+    ],
+    "inventory": {
+      "evidence/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1": [],
+      "outputs/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1": [
+        "host.lock",
+        "stop.json"
+      ],
+      "outputs/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1": [
+        "lifecycle.lock"
+      ],
+      "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1": [
+        "lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "lifecycle/7f28b465a10b4b07a2b7515d50537867-get-budget-diagnostic.json",
+        "lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "lifecycle/J1160-absence-get.json",
+        "lifecycle/J1163-rearm.json",
+        "lifecycle/J1165-get-diagnostic-preflight-failure.json"
+      ]
+    },
+    "public_host_intent_present": false,
+    "local_host_state_present": false,
+    "inference_request_journals_present": false,
+    "samples_started": 0,
+    "host_owner_joined": true,
+    "host_owner_lock_free": true,
+    "lifecycle_owner_lock_free": true
+  },
+  "conclusion": {
+    "hosting_put_dispatched": false,
+    "inference_dispatched": false,
+    "basis": "Verified historical committed source ordering, no mandatory intent or state artifacts, no sample or request journal, terminated job, free owner locks, and exact-target absence."
+  },
+  "failure_cause": {
+    "observed": "Host TimeoutExpired before hosting intent; readiness RuntimeError; no sample started.",
+    "diagnosed": "The unchanged lookup timed out under a 30-second total budget. A 90-second budget confirmed exact absence after a 34.058604-second exact GET and a 29.358279-second parent inventory. The mapped profile and account matched.",
+    "limitation": "This measured comparison supports a larger bounded read budget; it does not prove every later request will finish within 90 seconds."
+  },
+  "stop_marker": {
+    "source": {
+      "path": "outputs/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1/stop.json",
+      "sha256": "8e43fea203597c10c048b614d5540edd463cbf13a80c52722b30ab03bc58cf6b"
+    },
+    "content": {
+      "task": "T83",
+      "at": "2026-12-14T00:59:31.856717+00:00",
+      "reason": "validation_job_finished"
+    },
+    "archived": false
+  },
+  "rearm": {
+    "performed": false,
+    "classification": "First hosting admission after a pre-intent failure, with no lifetime renewal or answer replay.",
+    "stop_archive_disposition": "Eligible for the root to archive only after the final no-owner/no-new-artifact recheck; this verifier did not move the marker.",
+    "required_actions": [
+      "Preserve the failed lifecycle, both diagnostic outcomes and this reconciliation.",
+      "Verify and commit the bounded GET-budget correction before new validation preflight; retain the old hashes in failed evidence.",
+      "Reconfirm no live host or lifecycle owner and no new intent, state, or request journal.",
+      "Archive only this exact stop.json outside the candidate hosting directory, preserving its bytes and SHA-256; retain both lock files.",
+      "Run normal validate_one preflight for the same candidate, mapped secondary settings and registered lineage with committed sources.",
+      "Launch through the mapped CLI durable-job route without setting AZURE_CONFIG_DIR. Any new intent or request journal requires its own reconciliation."
+    ]
+  },
+  "confidentiality": {
+    "scanner": "scripts/customer_copy.py:confidentiality_check",
+    "status": "passed",
+    "input_receipts_scanned": 3
+  }
+}

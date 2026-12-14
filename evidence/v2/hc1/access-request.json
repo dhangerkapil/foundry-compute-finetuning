@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-14T06:29:03Z",
+  "steps": [
+    {
+      "at": "2026-12-14T06:29:03Z",
+      "url_path": "/catalog/models",
+      "what_was_seen": "Opened a new tab (own window) over CDP. Page title 'Model Catalog | Microsoft Foundry' but body text empty after 15 s; renderer then stopped answering CDP (Runtime.evaluate, Page.enable timed out at 60 s) with ~0.4 s CPU total, i.e. the page was frozen, not busy. Page.captureScreenshot also hung. Tab closed and reopened; same freeze after ~25 s."
+    },
+    {
+      "at": "2026-12-14T06:31:14Z",
+      "url_path": "/catalog/models",
+      "what_was_seen": "Third attempt with Page/Inspector events enabled from a browser-level session: frameNavigated fired, then the renderer stopped answering Runtime.evaluate within 2 s. No JavaScript dialog event and no crash event. Same tab navigated to about:blank answered at once, so the browser and CDP are healthy and the freeze is specific to the ai.azure.com page in this profile (likely an occluded/locked-screen window blocking the SPA's renderer). Screenshots not possible (Page.captureScreenshot hangs)."
+    },
+    {
+      "at": "2026-12-14T06:31:21Z",
+      "url_path": "about:blank",
+      "what_was_seen": "Own tab closed via /json/close. Existing tabs were not touched."
+    },
+    {
+      "at": "2026-12-14T06:44:00+00:00",
+      "url_path": "https://ai.azure.com/catalog/models/MAI-Code-1.1-Flash",
+      "what_was_seen": "Retry over plain CDP in one new tab (closed afterwards): the page rendered this time (title 'MAI-Code-1.1-Flash | Model Catalog | Microsoft Foundry', 490 characters of text, stable for 60 s), but as the signed-out public catalog: the header shows 'Sign in' and the body says 'No Data Available. We couldn't find any data to display here.' The automation profile has no live Foundry portal session, so the model card, its fine-tune wizard and any request flow are not reachable until the profile signs in to the portal."
+    },
+    {
+      "at": "2026-12-14T06:48:00+00:00",
+      "url_path": "https://ai.azure.com/ then login.microsoftonline.com/<redacted>/oauth2/v2.0/authorize",
+      "what_was_seen": "In one new tab (closed afterwards), ai.azure.com showed 'Your session seems to have expired... Sign in again'. Selecting 'Sign in again' went to the Microsoft Entra sign-in page for the admin account, which asked for the password ('Enter password') and stayed there for 64 s. There was no silent single sign-on. No credentials were typed."
+    }
+  ],
+  "endpoint_grader_request_path": "not found (not checked: portal page froze before rendering; the model card and fine-tune wizard grader step could not be inspected)",
+  "byo_weights_request_path": "not found (not checked: portal page froze before rendering; the Managed Compute deployment flow could not be inspected)",
+  "submitted": [],
+  "conclusion": "Not submitted. The automation profile's Foundry portal session has expired, and re-signing in needs the admin account's password (the Entra page stops at 'Enter password'), which no agent holds. Earlier attempts froze before rendering. Next step: someone with the password signs the automation profile in to ai.azure.com; then an agent opens the MAI-Code-1.1-Flash card and the fine-tune wizard's grader step and submits any request flow it shows. Nothing was submitted to anyone."
+}

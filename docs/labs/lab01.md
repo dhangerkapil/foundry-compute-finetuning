@@ -280,7 +280,7 @@ command-line use, create that UTF-8 JSON file at the journal path first. The
 equivalent Track A command is:
 
 ```powershell
-.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-extract/train.jsonl --validation-file data/packs/a-extract/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab01-a-extract-team01 --owner-task LAB01-TEAM01 --journal-dir outputs/submissions/lab01-a-extract-team01 --hyperparameters outputs/submissions/lab01-a-extract-team01/hyperparameters.json
+.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-extract/train.jsonl --validation-file data/packs/a-extract/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab01-a-extract-team01 --owner-task LAB01-TEAM01 --journal-dir outputs/submissions/lab01-a-extract-team01 --hyperparameters outputs/submissions/lab01-a-extract-team01/hyperparameters.json --execute --approve-billable
 ```
 
 Replace every `team01` with your existing team identifier and every `a-extract`

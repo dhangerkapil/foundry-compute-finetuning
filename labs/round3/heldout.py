@@ -21,8 +21,9 @@ from labs.round3 import evaluate
 ROOT = Path(__file__).resolve().parents[2]
 SPLITS = {"sealed-v3": 100, "frozen-round1-test": 300}
 ROLES = ("base-managed", "round1", "round2", "round3", "oss120b", "frontier")
-SOURCES = (*evaluate.CAPTURE_SOURCES, "labs/round3/heldout.py", "labs/round3/heldout_capture.py", "harness/fsi_ft/stats.py",
-           "harness/fsi_ft/evaluate.py")
+SOURCES = (*evaluate.CAPTURE_SOURCES, "labs/round3/heldout.py", "labs/round3/heldout_recovery.py", "labs/round3/heldout_capture.py", "harness/fsi_ft/stats.py",
+           "harness/fsi_ft/evaluate.py", "labs/round3/measurement_host.py",
+           "labs/round3/managed_transport.py", "labs/round3/managed_owner.py")
 WORKFLOW_PACKS = {"3A": ("a-extract", "a-code"), "3B": ("a-extract", "a-code"),
                   "3C": ("b-extract", "b-code"), "3D": ("b-extract", "b-code")}
 STATISTICS = {"confidence": 0.95, "resamples": 2000, "seed": 42,
@@ -62,6 +63,9 @@ def _reference(root, reference, *, prefix="evidence/round3/"):
 
 def _selection(reference, packs, *, root, rebuild):
     selected = _reference(root, reference)
+    if selected.get("kind") in {"round3-recovery-selection", "round3-heldout-selection-bundle"}:
+        from . import heldout_recovery
+        return heldout_recovery.load_selection(reference, packs, root=root, rebuild=rebuild)
     spec = evaluate.registration(root=root)
     prereg_sha = evaluate._registration_reference(spec, root)
     if (selected.get("selection_sha256") != canonical_hash({k: v for k, v in selected.items() if k != "selection_sha256"})

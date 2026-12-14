@@ -1,6 +1,6 @@
 {
   "kind": "published_copy_neutral_relabel",
-  "note": "The build was coordinated by an internal tool and reviewed by two AI agents. In this published copy their names, the build owner's name and the paths of unpublished build notes are replaced with neutral labels: BuildCoordinator or coordinator for the coordination tool, Agent-A and Agent-B (agent_a, agent_b in data fields) for the two review agents, 'the workshop owner' for the build owner, and '(not published)' for internal build-note paths. Nothing else changed. Every file whose exact SHA-256 or git blob SHA-1 another published file cites is byte-identical to the source, so frozen receipts verify against this tree; those files may still name the build tools (listed under kept, and under restored when the export had rewritten them). Customer guides are the exception: they are published cleaned, and a guide whose committed bytes a build receipt cites is listed under rebound with its committed and published SHA-256. File names that carried those names are listed under renamed; no published file refers to them.",
+  "note": "The build was coordinated by an internal tool and reviewed by two AI agents. In this published copy their names, the build owner's name and the paths of unpublished build notes are replaced with neutral labels: BuildCoordinator or coordinator for the coordination tool, Agent-A and Agent-B (agent_a, agent_b in data fields) for the two review agents, 'the workshop owner' for the build owner, and '(not published)' for internal build-note paths. Nothing else changed. Every file whose exact SHA-256 or git blob SHA-1 another published file cites is byte-identical to the source, so frozen receipts verify against this tree; those files may still name the build tools (listed under kept, and under restored when the export had rewritten them). Customer guides are the exception: they are published cleaned, and a guide whose committed bytes a build receipt cites is listed under rebound with its committed and published SHA-256. A relabelled file that the customer export had already rewritten (for example a reviewed code identifier rewrite) also lists committed_sha256, the SHA-256 of its committed source; its source_sha256 is then the export output. File names that carried those names are listed under renamed; no published file refers to them.",
   "labels": [
     {
       "rule": "build-plan-path",
@@ -66,7 +66,9 @@
       "published_sha256": "70562d1250d6502840ae5faecdb926d0ea17b08ca203f001f74eaf55a0ffc9ae",
       "replacements": {
         "build-plan-path": 1
-      }
+      },
+      "committed_sha256": "acdc418893efa7ec0bd841c21ed14872f512b651bd41151079e6310d9af87692",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "data/README.md",
@@ -74,71 +76,9 @@
       "published_sha256": "af3031f5f677f9caf0ac86f1a10d4722f3e965585db2d80f25e4613a325449e2",
       "replacements": {
         "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/__init__.py",
-      "source_sha256": "032c0b74d8f9397ec7e159979e9a0a7d03dfd826f97264f88cb26800bcfc246c",
-      "published_sha256": "b415b0f366374f882dad77bc4f03c71b1433af2f500cded632edb37522145d08",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/build.py",
-      "source_sha256": "70c956bbc2d73ee51c665767eddb0aa07b4e61daeb077bbf4b688fff0c591621",
-      "published_sha256": "a655d8095783afc59a3316185ffd565f4471e4f3e8fcea78fc197271c9ffff01",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/complaint.py",
-      "source_sha256": "14def5d71e296b96370850f62c07d3325fe0e19cc24472fba3b95aa75f0b8566",
-      "published_sha256": "26460af7f0e62aba2f7538393d5f8ab5510e302141e9dfb6697d8b5dcc171af7",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/dispute.py",
-      "source_sha256": "38554f24dc030cf794b0567a38dfde36b0fefd636f76036f972a02644d95fc23",
-      "published_sha256": "f4f019570f6e486421f9991369d460e07eaabc8c701441ef130b490305ccd4c8",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/fnol.py",
-      "source_sha256": "d6d034c6f270a46c1e4b2a15141b76cd803bc3950b19e838efbb71054d60aa88",
-      "published_sha256": "26243050da4d5d35c2f6785795e240d8450bf6d6e03f75cf37fb53c6a19f2ee7",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/kyc_loan.py",
-      "source_sha256": "ca18c3e52a38242cbbea089ab164727a4d02abead4ffcb7a593a243726787f8c",
-      "published_sha256": "d477c710e4cc339476a19d8f401cc60782ee5fc68b2a82c3e0e3c1e71f2a3a41",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/packet.py",
-      "source_sha256": "cd46da0fe05f49a1f098a6b2c2bf5ccd3d3e0804af2f05ca9883bd83e4547e68",
-      "published_sha256": "3351ff2660f88d2891a3d80b56f22ee3e3b6ceef419f60323f12c06d30f5d632",
-      "replacements": {
-        "build-spec-path": 1
-      }
-    },
-    {
-      "path": "data/generators/fsi_data/round3/submission.py",
-      "source_sha256": "301af6ec2e3a0a495a268af2e6b37480050bd9a5f1c785c8152851b00c946755",
-      "published_sha256": "ca50d9a39ae79e039260ccd80f7313e2530a5f84efe1f8c716eda92e46ca9914",
-      "replacements": {
-        "build-spec-path": 1
-      }
+      },
+      "committed_sha256": "643ce9197bf6dc48eef97edd50f8d52e79915fbacd9acb44c6a793388d0d9772",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "data/packs/SEALED-V3-COMPOSITION.md",
@@ -146,7 +86,9 @@
       "published_sha256": "def5b3516a7fad27aec5c7dbe06c94d74ca98c51608758cb94e51ea43ef85fd2",
       "replacements": {
         "build-spec-path": 1
-      }
+      },
+      "committed_sha256": "767a02f42de4c420f80ecba7f5cf61949360a23f2323f1c3bc41631876b29c90",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "data/packs/a-extract/sealed-v3/README.md",
@@ -154,7 +96,9 @@
       "published_sha256": "6c24bd60db5844d1a8c81b6b23a4773680a73d479281a4d06839b4fb9a031de6",
       "replacements": {
         "build-spec-path": 1
-      }
+      },
+      "committed_sha256": "9d7db1c7b772b011ede0bffb1f9ac143f36cfe96194e5919d10706211b4ba101",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "data/packs/b-code/sealed-v3/README.md",
@@ -162,7 +106,9 @@
       "published_sha256": "09ac82ad943f2b5b1e36af45a837fe94a0b88db09ba531dd92d160c504436026",
       "replacements": {
         "build-spec-path": 2
-      }
+      },
+      "committed_sha256": "1d754376130390ee6793e6af2d4dddeec9994e2eedfd2ff13cd16cf814eb1b24",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "data/packs/b-extract/sealed-v3/README.md",
@@ -170,34 +116,42 @@
       "published_sha256": "4c30026ad56dfbb097f7d5a59c9d4fd5a5614438a0f0147fe77a64870a09cd39",
       "replacements": {
         "build-spec-path": 1
-      }
+      },
+      "committed_sha256": "b4aad3d37060296c273a80886a3f8c99dc281090276ec0fdb94e9b520350e07c",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/CHECKS.md",
-      "source_sha256": "4a3c23d8703bc8819fe4f967dfbb7fe52a167ac50f57c304c914605de1dcc817",
-      "published_sha256": "061aa5b2688f5a420de84e97e15b6bbd830be6837e6fb5e468e4b07083107b0c",
+      "source_sha256": "2d65d8b3c55f67698e9e16cc126601c96540cc24bd16c91b6404e28f67d12ab2",
+      "published_sha256": "f153d6a6273647743b376391eb0eb57c8d98b1173ffa5fcb76e35ec7b59bd648",
       "replacements": {
         "agent-instruction-file": 2,
         "coordination-tool": 4,
         "review-agent": 4
-      }
+      },
+      "committed_sha256": "7f15895b2301b4af55055da918fef3278f5e69639f6f1d053cb45f4c6c77bce7",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/RESOURCES.md",
-      "source_sha256": "e1603f9285c66f95818134949b7e8a97aa25828c09fdbc9154178844e7c4e950",
-      "published_sha256": "1c7a473af76f9833615daf16dc348e32c95fb0962d546297bc26b857cb3bf685",
+      "source_sha256": "5a770e12bcb6199c64f54b998c408a76c7078b8b497a9b4ec17166a9563cd380",
+      "published_sha256": "9f75bb01e7c7aabb350c1ee0d1e8018828106c336e43f6841b592444825abd89",
       "replacements": {
         "coordination-tool": 3,
         "review-agent": 1
-      }
+      },
+      "committed_sha256": "16e9e8ceb49f75198317a1fee0c8f64923270ed7e62fc59e5f159bf3cbaec4f1",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/SPEND.md",
-      "source_sha256": "f553a0479fdb0a65ebc5d535abee2c076eca751a5c2a1c5bb01409bd6283fa01",
-      "published_sha256": "8a98598f6dbbb77922c69adc4916be8e8562dee34da6151bac76eca4f6b9e680",
+      "source_sha256": "6b0e7fb2aea3227941cb9f834cbba06e810f765f1665a3100ded33d2472c0f79",
+      "published_sha256": "f15630469fe55d30bd8403b16f314a1f141a6950c3899ae3b30c63efc08ba2ff",
       "replacements": {
         "coordination-tool": 13
-      }
+      },
+      "committed_sha256": "4950233597839a5485b35de31ebe8563e4c768c51d99791bab1771039d13d58c",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/TIMINGS.md",
@@ -213,7 +167,9 @@
       "published_sha256": "c8716d73efa2599cc4282976dcd388bcd366055a8147e78e38d9e0e61a4c29f7",
       "replacements": {
         "build-plan-path": 1
-      }
+      },
+      "committed_sha256": "ed46a31f524cfafc8490e07d9d2c1122c341df40cbf8c0b62fc4b1e0fee9b1a9",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/lab00/oss120b-retention-t13.json",
@@ -262,7 +218,9 @@
       "replacements": {
         "review-agent": 5,
         "build-owner": 1
-      }
+      },
+      "committed_sha256": "afb480fb82b4e4b7a98ad489b8a7b1538b62e897d1cb2beac6d56c8ed57a43e9",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/lab03a/README.md",
@@ -270,7 +228,9 @@
       "published_sha256": "7b5eaf16df3f77d36f83d4a52cf1fae927e93757507347a4be354a2ed25b10d5",
       "replacements": {
         "review-agent": 2
-      }
+      },
+      "committed_sha256": "0adf69f1cb198ce40af3fcdeb34ed180cc0ed5c272e74d970f24154dd58c3a2b",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/lab03b/README.md",
@@ -278,7 +238,9 @@
       "published_sha256": "43fc7d296018980f1fe86cb7b37e7ef387fcc3a71f9afb27bd66d2be0cf952dd",
       "replacements": {
         "review-agent": 2
-      }
+      },
+      "committed_sha256": "3a4bcf06b95fd9977d33c0f21d875f45c2efdaa4773862794324d4c98498272d",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/lab03c/base-repeat/scorecard.html",
@@ -443,11 +405,23 @@
     },
     {
       "path": "evidence/lab04/t79/README.md",
-      "source_sha256": "128b0e52050c7cd030674362d6dcc810d51d7704e45773fe189ceba995307398",
-      "published_sha256": "72235be00d509343e13f0031fe2bd8b0ea99cd9da5df795c7767c637483f82fe",
+      "source_sha256": "bd89f9a946e9b48eb41b9e8abe596b5d130826bace3d3e06c08bbbd424fd5fd3",
+      "published_sha256": "3cf4ca82ce9bd743cc7a95b8cfd6d5868159fcd1a69412e1faaab35a85170d13",
       "replacements": {
         "coordination-tool": 1
-      }
+      },
+      "committed_sha256": "125dc96deaabbb3ee802ebea89d94de34d066db6b42d136c8610cd016e1acbf4",
+      "source_is": "customer export output (rewritten from the committed file)"
+    },
+    {
+      "path": "evidence/lab04/t79/main1-preregistration.md",
+      "source_sha256": "979c5de13fcee11335081d88f36da8f7583656c15eeb43c35134042a0aae3c92",
+      "published_sha256": "14245131754949df22a47aaf0a82057cf44f63cabb415104872de5bdcbdc37bc",
+      "replacements": {
+        "coordination-tool": 2
+      },
+      "committed_sha256": "ee901893d340b206110e710a3a992dd7399377b8c117a8e8cefb74620458a45d",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "evidence/round2/committed-verification.json",
@@ -931,19 +905,59 @@
       }
     },
     {
-      "path": "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json",
-      "source_sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
-      "published_sha256": "eed632030fc53933df6d437818d55c607312ffdd042d5e4f4606bf36ee92d045",
-      "replacements": {
-        "coordination-tool": 1
-      }
-    },
-    {
       "path": "evidence/t4-catalog-snapshot-eastus2.json",
       "source_sha256": "dc65921935d6d1df77a62b432424b6c33e430f8961cf78521bfd1a5231fe8bff",
       "published_sha256": "e3a1db8073db353c91fcef1cbe5490652950a032a032fefb528a8a16a142662c",
       "replacements": {
         "review-agent": 12
+      }
+    },
+    {
+      "path": "harness/fsi_ft/evidence.py",
+      "source_sha256": "91882fc2a81cbf29aebdfc72f1e46a2105b9c4cbc1fb4eb89cd120164cb245f3",
+      "published_sha256": "aa318764339a7bf10af2dfd1a5a43c46f9c423189efdcee90b6126e8788d3cb9",
+      "replacements": {
+        "build-plan-path": 2
+      }
+    },
+    {
+      "path": "harness/skills/fsi-hillclimb/README.md",
+      "source_sha256": "2bba8a2d88851859bfe37ca93a0d3b0c2aba6cfefc35fc064e544db8661ffa97",
+      "published_sha256": "4b185ac2ea27d911ae02ca9e205f6c6d6a6b990559f4b5c2023ea9d3e65c57ef",
+      "replacements": {
+        "build-plan-path": 1
+      }
+    },
+    {
+      "path": "harness/skills/fsi-hillclimb/SKILL.md",
+      "source_sha256": "d821d19b23284b52eb21a58f49b8f62d19b37cbae92d947165e27a5727476afa",
+      "published_sha256": "4f7f3e614d16ddec5d8ccc8e7d38b4445f0cf9b15970933d35871cfaeb766217",
+      "replacements": {
+        "build-plan-path": 1
+      }
+    },
+    {
+      "path": "harness/skills/fsi-hillclimb/references/ladder-and-gates.md",
+      "source_sha256": "a7de82363756859b0408c446ac409a7aeed6a31e7731e652e55cc0529e3cbb68",
+      "published_sha256": "227244942f94f75d490a4df70b9fa67ab14340a2814c79d41ef365fa5a3abf03",
+      "replacements": {
+        "build-plan-path": 1
+      }
+    },
+    {
+      "path": "harness/skills/fsi-hillclimb/references/mai-lane.md",
+      "source_sha256": "470d0802c56563918e45a3b83e5816c5d95ceb9e7cd59eae00a8e1100d6c398c",
+      "published_sha256": "25128d3c560351cee66eca7e917b3747700a31397e4eea7ef28f321fdc7c8636",
+      "replacements": {
+        "build-plan-path": 1
+      }
+    },
+    {
+      "path": "harness/skills/fsi-hillclimb/references/model-lane.md",
+      "source_sha256": "c434a9ef79671a9832990c483e9a2ed9a3e89ecee0d7c75cea2de829ed483b74",
+      "published_sha256": "9ceed920c2159e686136c1e842a16881bc74a9389689cacbaa6a43d988c81e30",
+      "replacements": {
+        "build-plan-path": 1
       }
     },
     {
@@ -1110,6 +1124,35 @@
       }
     },
     {
+      "path": "labs/lab04/r2/chain_r2.py",
+      "source_sha256": "3ba3291c2944e6a6b346250bdc9ea458f6663ce32310d5862e29e1cd345f1c8a",
+      "published_sha256": "d5f238a06a4807bca83a53d9b05ef3f60fd4ca701509eae7bd5cee3f8f9de4be",
+      "replacements": {
+        "coordination-tool": 12,
+        "review-agent": 2
+      },
+      "committed_sha256": "012057fcf37a2b0773f0eaacfe102eea103fbac32d0f6c2124acb338113666bd",
+      "source_is": "customer export output (rewritten from the committed file)"
+    },
+    {
+      "path": "labs/lab04/r2/tests/test_attempts.py",
+      "source_sha256": "53869f532e295b62e80823342c792ba71c294a62f53358405a5f362cbe14a41c",
+      "published_sha256": "3fb6a8cda238f286edc896628ef47cf574cd71d2a07de62aab48f00f615dad4a",
+      "replacements": {
+        "coordination-tool": 1
+      }
+    },
+    {
+      "path": "labs/lab04/r2/tests/test_chain_recovery.py",
+      "source_sha256": "298967f0c0e8e4e627d34b0e183867577964420f44e7e0bf61b4f4a216cdbfb8",
+      "published_sha256": "35ca43ebfb9dcffdf0e6cf9906a04e689b7a670f0d28a9b759a344afd07c5eec",
+      "replacements": {
+        "coordination-tool": 3
+      },
+      "committed_sha256": "1164c07b3af8dae46275d02e9fd310192d2847d3d1dd0a36a6af59ef6c842f3b",
+      "source_is": "customer export output (rewritten from the committed file)"
+    },
+    {
       "path": "labs/lab04/render_t75.py",
       "source_sha256": "5052127125469c34c6b90452fe35b3963adcee4222e1553100c73c8b5b69c578",
       "published_sha256": "05df5b0bcf2065e8ae22c0a2f6bdd549bc54d6a1419ad0a9d12a1c33b64395f5",
@@ -1123,14 +1166,6 @@
       "published_sha256": "14d297dbd437931d96af50002789746b2ef2df8ad7a33f8b93b7a6fcd592c908",
       "replacements": {
         "coordination-tool": 1
-      }
-    },
-    {
-      "path": "labs/lab04/run_cloud.py",
-      "source_sha256": "d755de9886effe68fa25c8f8d337f9d154c12173bd8eabdd3be6e69966bcb95f",
-      "published_sha256": "ca05324a9e448bc3fb9fa266a0eaeaafc3be0c589201cbc0f75cf841cbbd10d0",
-      "replacements": {
-        "coordination-tool": 12
       }
     },
     {
@@ -1172,6 +1207,17 @@
       "replacements": {
         "review-agent": 1
       }
+    },
+    {
+      "path": "labs/lab05/hc1_spike.py",
+      "source_sha256": "c387dadce500926156293c3b331cdaefe8cc9373e3ddd06db2868cbd97f466a6",
+      "published_sha256": "8ff2b2bd21bc42690e43b8b31f96ee8604ef02dd7da5a0c439a20535d8c7456a",
+      "replacements": {
+        "coordination-tool": 2,
+        "review-agent": 1
+      },
+      "committed_sha256": "4b71a6d2639d17538331266dd743bac338d2053e3cd8d62539df844faa071892",
+      "source_is": "customer export output (rewritten from the committed file)"
     },
     {
       "path": "labs/lab05/tests/test_lora_demo.py",
@@ -1281,22 +1327,6 @@
       }
     },
     {
-      "path": "labs/round3/capture.py",
-      "source_sha256": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
-      "published_sha256": "b736218dc66894b1acf924e6caf7f1ddeceb1c319715aa68fc6a7b44c17a2836",
-      "replacements": {
-        "coordination-tool": 1
-      }
-    },
-    {
-      "path": "labs/round3/host.py",
-      "source_sha256": "36d3d0aa6c4dcc89431490473418dd1126c247329bdd20da61621f3dbd03797b",
-      "published_sha256": "f88c7864bd75abeb99d6fbbf0c7c28aaf4c6aec1e1af8569b245f66e31872c2f",
-      "replacements": {
-        "coordination-tool": 1
-      }
-    },
-    {
       "path": "labs/round3/provision_secondary.py",
       "source_sha256": "e90fbee504207c1f8e78147413c3946fee27325b58b414c34185c69fd8969f37",
       "published_sha256": "6b43266985085aecebc1ccc4f24395cba0bc86aba02e124fe2fdfb893891ed39",
@@ -1337,6 +1367,14 @@
       }
     },
     {
+      "path": "scripts/t83_pinned_monitor.py",
+      "source_sha256": "b58f09abd0564eab0b1d1dce328771eebb5cf1abaaeeac37eb1bb4306ec3420b",
+      "published_sha256": "728521536512985622d3f5484bd47b7af9a71abf8c056dd7d08ec5be8d0653c3",
+      "replacements": {
+        "coordination-tool": 2
+      }
+    },
+    {
       "path": "scripts/t83_resource_liveness.py",
       "source_sha256": "04afec45c71fd84969b9960d1c2787041e675c8c3a0038eaf62cc70fa8ae8519",
       "published_sha256": "95d926d4de887de088aff1a824a2453abfd0fbbc8e26affc582cd10ae1de10e4",
@@ -1371,6 +1409,118 @@
     }
   ],
   "kept": [
+    {
+      "path": "data/generators/fsi_data/round3/__init__.py",
+      "sha256": "032c0b74d8f9397ec7e159979e9a0a7d03dfd826f97264f88cb26800bcfc246c",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/build.py",
+      "sha256": "70c956bbc2d73ee51c665767eddb0aa07b4e61daeb077bbf4b688fff0c591621",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/complaint.py",
+      "sha256": "14def5d71e296b96370850f62c07d3325fe0e19cc24472fba3b95aa75f0b8566",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/dispute.py",
+      "sha256": "38554f24dc030cf794b0567a38dfde36b0fefd636f76036f972a02644d95fc23",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/fnol.py",
+      "sha256": "d6d034c6f270a46c1e4b2a15141b76cd803bc3950b19e838efbb71054d60aa88",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/kyc_loan.py",
+      "sha256": "ca18c3e52a38242cbbea089ab164727a4d02abead4ffcb7a593a243726787f8c",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/packet.py",
+      "sha256": "cd46da0fe05f49a1f098a6b2c2bf5ccd3d3e0804af2f05ca9883bd83e4547e68",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
+    {
+      "path": "data/generators/fsi_data/round3/submission.py",
+      "sha256": "301af6ec2e3a0a495a268af2e6b37480050bd9a5f1c785c8152851b00c946755",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "data/packs/a-code/hillclimb/contract.json",
+        "data/packs/a-extract/hillclimb/contract.json",
+        "data/packs/b-code/hillclimb/contract.json",
+        "data/packs/b-extract/hillclimb/contract.json"
+      ],
+      "names": {
+        "build-spec-path": 1
+      }
+    },
     {
       "path": "evidence/fixture/scorecard.html",
       "sha256": "f71ace595052ae43b34e7c3da96ffb88b5c5fceb3f9459373437f712a3a2f282",
@@ -1892,7 +2042,9 @@
         "evidence/lab01/final-delivery-validation.json",
         "evidence/lab01/final-visual-inspection.json",
         "evidence/round2/o20-report-bundle.manifest.json",
-        "evidence/round2/scorecard.md"
+        "evidence/round2/scorecard.md",
+        "evidence/v2/hc3/a-extract/gates.md",
+        "evidence/v2/hc3/a-extract/ledger.jsonl"
       ],
       "names": {
         "build-plan-path": 1
@@ -1972,7 +2124,9 @@
         "evidence/lab01/notebook-validation.json",
         "evidence/lab02/trackB/generic500-sensitivity.json",
         "evidence/round2/o20-report-bundle.manifest.json",
-        "evidence/round2/scorecard.md"
+        "evidence/round2/scorecard.md",
+        "evidence/v2/hc3/b-code/gates.md",
+        "evidence/v2/hc3/b-code/ledger.jsonl"
       ],
       "names": {
         "build-plan-path": 1
@@ -2147,7 +2301,9 @@
         "evidence/round2/o20-b-code-selection.json",
         "evidence/round2/o20-selection.json",
         "evidence/round2/pilot-accounting-20261212.json",
-        "evidence/round2/serving/b-code-e2-lr03/validation.json"
+        "evidence/round2/serving/b-code-e2-lr03/validation.json",
+        "evidence/v2/hc3/b-code/gates.md",
+        "evidence/v2/hc3/b-code/ledger.jsonl"
       ],
       "names": {
         "review-agent": 1
@@ -2278,6 +2434,36 @@
         "evidence/round2/worker-launch/t78-queue-20261212c.json",
         "evidence/round2/worker-launch/t78-serving-20261212a.json",
         "evidence/round2/worker-launch/t78-serving-20261212b.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/spec.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/35d8db8355a5414ea0a95d13e90ab551.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/ef904349d34340c588e54cce845760cd.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/verification/continuation-latency-planning.json",
+        "evidence/round3/workflows/live-driver-checks.json",
+        "evidence/round3/workflows/sealed-driver-checks.json",
         "labs/round2/reconcile_overnight.py",
         "scripts/scan_publish.mjs"
       ],
@@ -2314,7 +2500,9 @@
         "evidence/round2/o20-report-bundle.manifest.json",
         "evidence/round2/scoped/t78-o20-20261213-a/completion/finish_a_measurement.py.txt",
         "evidence/round2/scoped/t78-o20-20261213-a/completion/launch.json",
-        "evidence/round2/scorecard.md"
+        "evidence/round2/scorecard.md",
+        "evidence/v2/hc3/a-extract/gates.md",
+        "evidence/v2/hc3/a-extract/ledger.jsonl"
       ],
       "names": {
         "build-note-path": 2
@@ -2328,7 +2516,9 @@
         "evidence/round2/committed-verification.json",
         "evidence/round2/o20-report-bundle.manifest.json",
         "evidence/round2/reconciliation/F486/git-byte-audit.json",
-        "evidence/round2/scorecard.md"
+        "evidence/round2/scorecard.md",
+        "evidence/v2/hc3/b-code/gates.md",
+        "evidence/v2/hc3/b-code/ledger.jsonl"
       ],
       "names": {
         "build-note-path": 2
@@ -2348,14 +2538,83 @@
       }
     },
     {
-      "path": "harness/fsi_ft/evidence.py",
-      "sha256": "096d5ad9f458d232e3e3788e75027d8b3f5a85ab37dd1100a953609269bda848",
+      "path": "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json",
+      "sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
       "reason": "cited by evidence",
       "cited_by": [
-        "evidence/packaging/amendment-rebuild-verification.json"
+        "evidence/round3/measurement-readiness/verification.json",
+        "evidence/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1/state.json",
+        "evidence/round3/recovery/bs1-r1/hosting/b-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/hosting/b-code-e1-lr03-bs1-r1/state.json",
+        "evidence/round3/recovery/bs1-r1/hosting/b-extract-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/hosting/b-extract-e1-lr03-bs1-r1/state.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/uploads/a-code/intent.json",
+        "evidence/round3/recovery/bs1-r1/uploads/a-code/train.json",
+        "evidence/round3/recovery/bs1-r1/uploads/a-code/val.json",
+        "evidence/round3/recovery/bs1-r1/uploads/b-code/intent.json",
+        "evidence/round3/recovery/bs1-r1/uploads/b-code/train.json",
+        "evidence/round3/recovery/bs1-r1/uploads/b-code/val.json",
+        "evidence/round3/recovery/bs1-r1/uploads/b-extract/intent.json",
+        "evidence/round3/recovery/bs1-r1/uploads/b-extract/train.json",
+        "evidence/round3/recovery/bs1-r1/uploads/b-extract/val.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/J1200-initial-host-state.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json"
       ],
       "names": {
-        "build-plan-path": 2
+        "coordination-tool": 1
+      }
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+      "sha256": "8d4045165623d33a4d913629b0bd6775cb63229a6b3f699f7dc1e4e874ca037e",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/J1163-rearm.json"
+      ],
+      "names": {
+        "coordination-tool": 2,
+        "review-agent": 1
+      }
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+      "sha256": "7d0df98ee7a01b17e800e2e53f27adab0bd4ec37881f5281d3e98430c0fc4adc",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/J1163-rearm-after-lookup-fix.json"
+      ],
+      "names": {
+        "coordination-tool": 1,
+        "review-agent": 1
       }
     },
     {
@@ -2377,7 +2636,8 @@
         "evidence/round2/committed-verification.json",
         "evidence/round2/reconciliation/F486/git-byte-audit.json",
         "evidence/round2/scoped/t78-o20-20261213-a/plan.json",
-        "evidence/round2/scoped/t78-o20-20261213-b/plan.json"
+        "evidence/round2/scoped/t78-o20-20261213-b/plan.json",
+        "evidence/round3/workflows/live-driver-checks.json"
       ],
       "names": {
         "coordination-tool": 9
@@ -2400,7 +2660,8 @@
       "reason": "cited by evidence",
       "cited_by": [
         "evidence/packaging/amendment-rebuild-verification.json",
-        "evidence/packaging/telemetry-rebuild-verification.json"
+        "evidence/packaging/telemetry-rebuild-verification.json",
+        "evidence/round3/workflows/live-driver-checks.json"
       ],
       "names": {
         "coordination-tool": 6
@@ -2429,7 +2690,8 @@
         "evidence/round2/o20-a-strict-sensitivity.json",
         "evidence/round2/reconciliation/F486/git-byte-audit.json",
         "evidence/round2/scoped/t78-o20-20261213-a/plan.json",
-        "evidence/round2/scoped/t78-o20-20261213-b/plan.json"
+        "evidence/round2/scoped/t78-o20-20261213-b/plan.json",
+        "evidence/round3/workflows/live-driver-checks.json"
       ],
       "names": {
         "build-plan-path": 1,
@@ -2591,6 +2853,17 @@
       }
     },
     {
+      "path": "labs/lab04/run_cloud.py",
+      "sha256": "d755de9886effe68fa25c8f8d337f9d154c12173bd8eabdd3be6e69966bcb95f",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "evidence/round3/workflows/live-driver-checks.json"
+      ],
+      "names": {
+        "coordination-tool": 12
+      }
+    },
+    {
       "path": "labs/lab04/validate_local.py",
       "sha256": "d69457055227e5d9a4138d4cef5d8f2946256cdae7207730df0c7e7635a76dfd",
       "reason": "cited by evidence",
@@ -2636,6 +2909,36 @@
         "evidence/round2/worker-launch/t78-queue-20261212c.json",
         "evidence/round2/worker-launch/t78-serving-20261212a.json",
         "evidence/round2/worker-launch/t78-serving-20261212b.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/spec.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/35d8db8355a5414ea0a95d13e90ab551.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/ef904349d34340c588e54cce845760cd.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/verification/continuation-latency-planning.json",
+        "evidence/round3/workflows/live-driver-checks.json",
+        "evidence/round3/workflows/sealed-driver-checks.json",
         "labs/round2/reconcile_overnight.py",
         "scripts/scan_publish.mjs"
       ],
@@ -2662,7 +2965,8 @@
         "evidence/round2/committed-verification.json",
         "evidence/round2/reconciliation/F486/git-byte-audit.json",
         "evidence/round2/scoped/t78-o20-20261213-a/plan.json",
-        "evidence/round2/scoped/t78-o20-20261213-b/plan.json"
+        "evidence/round2/scoped/t78-o20-20261213-b/plan.json",
+        "evidence/round3/workflows/live-driver-checks.json"
       ],
       "names": {
         "coordination-tool": 1
@@ -2679,7 +2983,28 @@
         "evidence/round2/scoped/t78-o20-20261213-b/plan.json",
         "evidence/round3/recovery/bs1-r1/guard/a-extract/plan.json",
         "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json",
-        "evidence/round3/training-window-v2/plan.json"
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/attempts/a-extract-e3-attempt2/retry-plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json",
+        "evidence/round3/training-window-v2/plan.json",
+        "evidence/round3/workflows/live-driver-checks.json"
       ],
       "names": {
         "coordination-tool": 1
@@ -2741,12 +3066,55 @@
       }
     },
     {
+      "path": "labs/round3/capture.py",
+      "sha256": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/spec.json",
+        "evidence/round3/measurement-readiness/verification.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/35d8db8355a5414ea0a95d13e90ab551.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/ef904349d34340c588e54cce845760cd.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/verification/continuation-latency-planning.json",
+        "evidence/round3/workflows/live-driver-checks.json",
+        "evidence/round3/workflows/sealed-driver-checks.json"
+      ],
+      "names": {
+        "coordination-tool": 1
+      }
+    },
+    {
       "path": "labs/round3/guard.py",
       "sha256": "43a8cd13fc1a1610b875d1fb0e0ed688062a6fe0c90a6d2232740d2f18c94aac",
       "reason": "cited by evidence",
       "cited_by": [
         "evidence/round3/implementation-checks.json",
         "evidence/round3/recovery/bs1-r1/guard/a-extract/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/attempts/a-extract-e3-attempt2/retry-plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json",
         "evidence/round3/training-window-v2/plan.json"
       ],
       "names": {
@@ -2755,10 +3123,59 @@
     },
     {
       "path": "labs/round3/heldout_capture.py",
-      "sha256": "221299f2c6ae1e4bc8b071e09c81c419e2facb85715f83cd5a07a211ad34bb70",
+      "sha256": "c323677eb84ca0f7615d13c47f4d6fa55a07807cc4883f603de543e1f51f7378",
       "reason": "cited by evidence",
       "cited_by": [
-        "evidence/round3/implementation-checks.json"
+        "evidence/round3/measurement-readiness/verification.json",
+        "evidence/round3/workflows/live-driver-checks.json",
+        "evidence/round3/workflows/sealed-driver-checks.json"
+      ],
+      "names": {
+        "coordination-tool": 1
+      }
+    },
+    {
+      "path": "labs/round3/host.py",
+      "sha256": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/spec.json",
+        "evidence/round3/measurement-readiness/validation-lifecycle-checks.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/35d8db8355a5414ea0a95d13e90ab551.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/ef904349d34340c588e54cce845760cd.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json"
+      ],
+      "names": {
+        "coordination-tool": 1
+      }
+    },
+    {
+      "path": "labs/round3/managed_owner.py",
+      "sha256": "0ab19c6577a467ca6455164b90492dbf40ba33181294526500c79120f3b2c921",
+      "reason": "cited by evidence",
+      "cited_by": [
+        "evidence/round3/measurement-readiness/verification.json",
+        "evidence/round3/workflows/live-driver-checks.json",
+        "evidence/round3/workflows/sealed-driver-checks.json"
       ],
       "names": {
         "coordination-tool": 1
@@ -2769,7 +3186,42 @@
       "sha256": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
       "reason": "cited by evidence",
       "cited_by": [
-        "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json"
+        "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/spec.json",
+        "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/attempts/a-extract-e3-attempt2/retry-plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json"
       ],
       "names": {
         "coordination-tool": 1
@@ -2781,8 +3233,39 @@
       "reason": "cited by evidence",
       "cited_by": [
         "evidence/round3/implementation-checks.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-code-e1-resume2/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume1/spec.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/intent.json",
+        "evidence/round3/measurement-hosts/a-extract-e1-resume2/spec.json",
+        "evidence/round3/measurement-readiness/verification.json",
         "evidence/round3/preregistration.json",
-        "evidence/round3/validation-contract-check.json"
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume1/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume2/registration.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/35d8db8355a5414ea0a95d13e90ab551.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/ef904349d34340c588e54cce845760cd.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/plan.json",
+        "evidence/round3/validation-contract-check.json",
+        "evidence/round3/verification/selector-checks-20261214T0644Z.json",
+        "evidence/round3/workflows/live-driver-checks.json",
+        "evidence/round3/workflows/sealed-driver-checks.json"
       ],
       "names": {
         "build-spec-path": 1
@@ -2818,6 +3301,37 @@
         "evidence/round3/implementation-checks.json",
         "evidence/round3/recovery/bs1-r1/guard/a-extract/plan.json",
         "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/intent.json",
+        "evidence/round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/submit.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/3e323003a72d46cda7eb55b5fde1a488.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/35d8db8355a5414ea0a95d13e90ab551.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/attempts/a-extract-e3-attempt2/retry-plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/ef904349d34340c588e54cce845760cd.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/0a77d83e76264781866edd2b0261e9f7.json",
+        "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/435bb0a625e94cc783be173f6ffbe1d4.json",
         "evidence/round3/training-window-v2/plan.json",
         "evidence/round3/validation-contract-check.json"
       ],
@@ -2830,6 +3344,8 @@
       "sha256": "28cdb61bf3e6c536f51e6a35a3bec95fcc3339fffa5026d52da8be4ad7836453",
       "reason": "cited by evidence",
       "cited_by": [
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/attempts/a-extract-e3-attempt2/retry-plan.json",
+        "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json",
         "evidence/round3/training-window-v2/offline-checks.json",
         "evidence/round3/training-window-v2/plan.json"
       ],
@@ -2973,7 +3489,9 @@
         "evidence/lab01/final-delivery-validation.json",
         "evidence/lab01/final-visual-inspection.json",
         "evidence/round2/o20-report-bundle.manifest.json",
-        "evidence/round2/scorecard.md"
+        "evidence/round2/scorecard.md",
+        "evidence/v2/hc3/a-extract/gates.md",
+        "evidence/v2/hc3/a-extract/ledger.jsonl"
       ]
     },
     {
@@ -3005,7 +3523,9 @@
         "evidence/lab01/notebook-validation.json",
         "evidence/lab02/trackB/generic500-sensitivity.json",
         "evidence/round2/o20-report-bundle.manifest.json",
-        "evidence/round2/scorecard.md"
+        "evidence/round2/scorecard.md",
+        "evidence/v2/hc3/b-code/gates.md",
+        "evidence/v2/hc3/b-code/ledger.jsonl"
       ]
     },
     {

@@ -1,0 +1,35 @@
+{
+  "id": "uc2-b",
+  "title": "UC2 Track B: complaint product and issue, line of business and peril coding",
+  "lane": "model",
+  "pack": "b-code",
+  "split_contract": "data/packs/b-code/hillclimb/contract.json",
+  "policy": {
+    "metric": "accuracy",
+    "minimum_gain": 0,
+    "pass_threshold": 1,
+    "agent": false,
+    "sla": {
+      "max_cost_per_accepted_usd": 0.05,
+      "max_latency_p95_seconds": 10
+    },
+    "escalation_flags": {
+      "applicable": false,
+      "reason": "This closed-label coding task has no escalation-flag labels; escalation is measured in the Lab 3 workflow agents."
+    }
+  },
+  "development_dataset_type": "synthetic",
+  "sealed_final_dataset_type": "realistic",
+  "schema_limitation": "The contract records that optimizer, train, validation and sealed_final use the round-3 schema (gold 'code' is a list, inputs are 2,000 to 3,000 character packets) while the historical development split uses the legacy schema (gold 'code' is one string, inputs of a few hundred characters). Gates read development, so a prompt or adapter tuned to emit code lists would be gated on a different input and answer format. Before R0, the live scorer must declare and freeze its outcome mapping (for example: set equality, where a legacy string equals a one-item list) as a versioned grader (the package grader_version names it) and record it in the ledger note. Until it does, the live UC2-B climb is blocked. The offline dry run is unaffected because its scores are simulated.",
+  "policy_note": "The SLA limits are workshop placeholders. Replace them with your use case's agreed limits before you freeze the policy.",
+  "serving": {
+    "base_model": "gpt-oss-120b",
+    "target_template": "openai--gpt-oss-120b--lora-64k-nvidia-2xh100",
+    "base_call": "model = <target deployment name>",
+    "adapter_call": "model = <adapter deployment name>",
+    "adapter_slots": {"sft": 5, "rft": 7}
+  },
+  "rungs": ["R0", "R1", "R2", "R3", "R4", "R5", "FINAL"]
+}
+
+

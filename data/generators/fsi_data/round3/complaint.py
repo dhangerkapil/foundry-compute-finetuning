@@ -1,4 +1,4 @@
-"""Round-3 complaint files (the round-3 build specification (not published) section 3): Labs 1B, 2B and 3C.
+"""Round-3 complaint files (docs/ROUND3-SPEC.md section 3): Labs 1B, 2B and 3C.
 
 One complaint file is a packet of 2 to 5 documents: the customer's first
 contact, then follow-ups (emails or letters that may quote the earlier

@@ -1,6 +1,6 @@
 """Bounded validation hosts for the twelve pre-registered T83 candidates.
 
-Run ``run`` only as an BuildCoordinator durable job. The host publishes an ignored
+Run ``run`` only as an AgentBus durable job. The host publishes an ignored
 ready receipt for a separate validation worker, then waits for ``request-stop``
 or its immutable four-hour expiry. First readiness must arrive within fifteen
 minutes. Its finally block deletes only the exact
@@ -43,6 +43,7 @@ LIFETIME = 4 * 3600
 CLEANUP_MARGIN = 300
 READINESS_TIMEOUT = 15 * 60
 HEARTBEAT_MAX_AGE = 90
+LOOKUP_TIMEOUT = 90
 HOSTING_USD_PER_HOUR = .30
 TAG = "fsi-ft-t83-host-intent"
 CLOSED = {"deleted", "already_absent", "never_created"}
@@ -308,8 +309,11 @@ def inherited(settings):
 
 
 def get(settings, name, runner=None):
+    # A generic child 404 requires a complete parent inventory. Both CLI
+    # calls share this budget; the former 30 seconds failed before admission.
+    # Identity and readiness still recheck their original deadlines after GET.
     try:
-        return deploy.get_deployment(inherited(settings), name, runner=runner, timeout=30)
+        return deploy.get_deployment(inherited(settings), name, runner=runner, timeout=LOOKUP_TIMEOUT)
     except deploy.ArmError as error:
         if not error.not_found:
             raise
@@ -483,6 +487,9 @@ def run(settings, cid, *, runner=None, sleep=time.sleep):
                 enabled(ROOT)
                 if get(settings, intent["name"], runner) is not None:
                     raise ValueError("Hosting name appeared before PUT; refusing to replace it")
+                if ((local / "stop.json").exists()
+                        or time.time() >= intent["delete_by_epoch"] - CLEANUP_MARGIN):
+                    raise ValueError("Hosting stopped or expired during pre-PUT lookup")
                 state.update(status="put_pending", put_dispatched=True,
                              put_dispatched_at=date(time.time()), heartbeat_epoch=time.time())
                 persist(settings, cid, state)

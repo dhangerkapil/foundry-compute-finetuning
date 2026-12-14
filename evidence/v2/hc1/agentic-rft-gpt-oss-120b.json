@@ -1,0 +1,166 @@
+{
+  "accepted_jobs": 0,
+  "cleanup": {
+    "openai/train": "deleted",
+    "openai/val": "deleted",
+    "unrecorded_jobs": [
+      {
+        "id": "ftjob-2a35c4b6a10c41979ba288781d08f78f",
+        "route": "openai",
+        "status": "cancelled"
+      }
+    ]
+  },
+  "finished_at": "2026-12-14T06:04:39+00:00",
+  "grader_url": "https://example.com/fsi-hc1-grader",
+  "grader_validate": {
+    "openai": {
+      "response": {
+        "grader": {
+          "input": null,
+          "name": "fsi_endpoint_grader",
+          "operation": null,
+          "reference": null,
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "methods": {
+    "agentic": {
+      "reinforcement": {
+        "grader": {
+          "name": "fsi_endpoint_grader",
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    },
+    "endpoint_only": {
+      "reinforcement": {
+        "grader": {
+          "name": "fsi_endpoint_grader",
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        }
+      },
+      "type": "reinforcement"
+    },
+    "tools_only": {
+      "reinforcement": {
+        "grader": {
+          "input": "{{sample.output_text}}",
+          "name": "exact",
+          "operation": "eq",
+          "reference": "{{item.reference_answer}}",
+          "type": "string_check"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    }
+  },
+  "rows": {
+    "train": 10,
+    "validation": 10
+  },
+  "started_at": "2026-12-14T06:02:53+00:00",
+  "still_running": [],
+  "submissions": [
+    {
+      "accepted": false,
+      "error": {
+        "body": {
+          "code": "invalidPayload",
+          "message": "Grader of type endpoint is not supported. Supported grader types: text_similarity, string_check, score_model, python, multi"
+        },
+        "code": "invalidPayload",
+        "message": "Error code: 400 - {'error': {'code': 'invalidPayload', 'message': 'Grader of type endpoint is not supported. Supported grader types: text_similarity, string_check, score_model, python, multi'}}",
+        "status_code": 400,
+        "type": "BadRequestError"
+      },
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "openai",
+      "submitted_at": "2026-12-14T06:04:36+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "agentic"
+    },
+    {
+      "accepted": false,
+      "error": {
+        "body": {
+          "code": "invalidPayload",
+          "message": "The Authorization header must contain a Bearer token with valid oid and tid claims."
+        },
+        "code": "invalidPayload",
+        "message": "Error code: 400 - {'error': {'code': 'invalidPayload', 'message': 'The Authorization header must contain a Bearer token with valid oid and tid claims.'}}",
+        "status_code": 400,
+        "type": "BadRequestError"
+      },
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "openai",
+      "submitted_at": "2026-12-14T06:04:38+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "tools_only"
+    },
+    {
+      "accepted": false,
+      "error": {
+        "body": {
+          "code": "invalidPayload",
+          "message": "Grader of type endpoint is not supported. Supported grader types: text_similarity, string_check, score_model, python, multi"
+        },
+        "code": "invalidPayload",
+        "message": "Error code: 400 - {'error': {'code': 'invalidPayload', 'message': 'Grader of type endpoint is not supported. Supported grader types: text_similarity, string_check, score_model, python, multi'}}",
+        "status_code": 400,
+        "type": "BadRequestError"
+      },
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "openai",
+      "submitted_at": "2026-12-14T06:04:38+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "endpoint_only"
+    }
+  ],
+  "suffix": "hc1-agentic-87",
+  "tool_url": "https://example.com/fsi-hc1-tool",
+  "uploads": {
+    "openai/train": {
+      "id": "file-166ed6d7d0bd4cf99d9f7d5233888388",
+      "status": "processed"
+    },
+    "openai/val": {
+      "id": "file-829294d918704300b44347d6f3ed6368",
+      "status": "processed"
+    }
+  },
+  "watch_seconds": 240
+}

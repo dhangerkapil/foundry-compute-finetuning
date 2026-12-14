@@ -43,6 +43,8 @@ def render(run, folder=None, out=None):
     regrade_path = folder / "regrade.json"
     regrade = json.loads(regrade_path.read_text(encoding="utf-8")) if regrade_path.exists() else None
     s, n = card["service"], card["items"]
+    if not s.get("primary", True):
+        raise SystemExit("scorecard is descriptive only (job " + str(s.get("job_status")) + "); no before/after page is rendered")
     boot, mc = s["paired_bootstrap"], s["mcnemar"]
     last = "Step " + str(s["final_step"])
     lines = [

@@ -59,6 +59,8 @@ def parser():
         submit.add_argument("--hyperparameters", help="Path to a JSON object")
         submit.add_argument("--suffix")
         submit.add_argument("--owner-task", default="manual")
+        submit.add_argument("--execute", action="store_true", help="Enable a billable training submission")
+        submit.add_argument("--approve-billable", action="store_true", help="Explicit facilitator approval of billable work")
         if technique == "rft":
             submit.add_argument("--grader", required=True, help="Path to grader JSON")
         for action in ("status", "events", "checkpoints", "cancel", "results"):
@@ -90,6 +92,16 @@ def parser():
     evidence = sub.add_parser("evidence", help="Build a before/after evidence pack offline")
     evidence.add_argument("--config", required=True)
     evidence.add_argument("--output", required=True)
+    hillclimb = sub.add_parser("hillclimb", help="Evaluate one frozen development attempt offline")
+    hillclimb.add_argument("--config", required=True)
+    hillclimb.add_argument("--output", required=True)
+    hillclimb.add_argument("--root", default=".", help="Root for paths in the frozen five-split contract")
+    hillclimb.add_argument("--stage", choices=("baseline", "attempt"), default="attempt")
+    policy = sub.add_parser("hillclimb-policy", help="Freeze evaluation policy before measuring candidates")
+    policy.add_argument("--contract", required=True)
+    policy.add_argument("--config", required=True, help="Explicit metric, SLA, thresholds and flag applicability JSON")
+    policy.add_argument("--output", required=True)
+    policy.add_argument("--root", default=".")
     cleanup = sub.add_parser("cleanup", help="List cleanup actions; dry run unless --execute")
     cleanup.add_argument("--registry", default="evidence/RESOURCES.md")
     cleanup.add_argument("--execute", action="store_true")
@@ -108,6 +120,19 @@ def main(argv=None):
             from .evidence import build_evidence
             _save(build_evidence(args.config, args.output))
             return 0
+        if args.command == "hillclimb-policy":
+            from .splits import freeze_evaluation_policy
+            policy = json.loads(Path(args.config).read_text(encoding="utf-8"))
+            _save(freeze_evaluation_policy(args.contract, root=args.root, output=args.output, policy=policy))
+            return 0
+        if args.command == "hillclimb":
+            from .hillclimb import evaluate_attempt, evaluate_baseline
+            evaluate = evaluate_baseline if args.stage == "baseline" else evaluate_attempt
+            _save(evaluate(args.config, args.output, root=args.root))
+            return 0
+        if args.command in ("sft", "rft") and args.action == "submit":
+            from .gates import require_billable
+            require_billable(execute=args.execute, approve_billable=args.approve_billable)
         settings = Settings.load(args.env_file)
         if args.command == "check-env":
             from .readiness import check_environment

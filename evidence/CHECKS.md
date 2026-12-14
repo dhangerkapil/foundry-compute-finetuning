@@ -1243,3 +1243,187 @@ Sources:
 - [Operation source archive](lab00/retention-sources/README.md)
 - [OpenAI run-delete response type](https://github.com/openai/openai-python/blob/main/src/openai/types/evals/run_delete_response.py)
 - [OpenAI run-delete operation](https://github.com/openai/openai-python/blob/main/src/openai/resources/evals/runs/runs.py#L282)
+
+## Round-3 packet training observations, 14 December 2026 UTC
+
+The round-2 batch size of 32 did not complete the realistic round-3 packet
+grid. All twelve original candidates ended with an out-of-memory failure,
+including the last [B-code epoch-2](round3/training/b-code-e2-lr03/summary.json)
+and [epoch-3](round3/training/b-code-e3-lr03/summary.json) attempts. Every
+original receipt remains in the [training archive](round3/training/).
+The approved [recovery amendment](round3/recovery/bs1-r1/amendment.json)
+changes the batch size to 1 and keeps the registered data, learning rate
+and validation-only epoch choice. This is an observed outcome for these
+packets and jobs, not a general batch-size limit.
+
+Two epoch-1 recoveries have succeeded: [A-code](round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/summary.json)
+and [A-extract](round3/recovery/bs1-r1/training/a-extract-e1-lr03-bs1-r1/summary.json).
+Their service-token estimates are USD 36.426694 and USD 38.591986,
+respectively. These replace their initial training estimates in
+[SPEND.md](SPEND.md); they are not invoices. Other candidates remain pending
+or running, and no selected round-3 model or held-out gain exists yet.
+
+The A-code service summary reports 1,873.3814 seconds of training runtime,
+0.16 steps per second and 1.281 samples per second. The observed interval
+from the training-start event to terminal status is 5,511 seconds. The
+[throughput receipt](round3/recovery/bs1-r1/throughput-20261214.json)
+preserves both observations and the unexplained difference. Its linear
+epoch projections are conditional scenarios. Queue time and a whole-grid
+completion time remain unknown.
+
+Sources:
+
+- [Original training archive](round3/training/)
+- [Recovery amendment](round3/recovery/bs1-r1/amendment.json)
+- [A-code terminal summary](round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/summary.json)
+- [A-extract terminal summary](round3/recovery/bs1-r1/training/a-extract-e1-lr03-bs1-r1/summary.json)
+- [Timing and conditional forecast](round3/recovery/bs1-r1/throughput-20261214.json)
+- [Microsoft Foundry cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
+
+
+## Round-3 interrupted validation and isolated source, 14 December 2026
+
+The two validation lifecycles stopped after 73 A-code and 76 A-extract first
+answers. All 149 request intents have matching saved answers; none was
+repeated. Both serving deployments were confirmed absent. Their observed
+hosting estimates are USD 0.1460 and USD 0.1518, respectively, using the
+[dated rate](lab00/prices.json). These are estimates, not invoices.
+[A-code receipt](round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/J1170-reconciliation.json),
+[A-extract receipt](round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/J1170-reconciliation.json).
+
+The A-code lifecycle and both training collectors rejected changed shared
+source bytes after optional RFT seed support was added in commit `417867e`.
+The A-extract cause remains **UNVERIFIED**; its exception record does not
+prove that attribution. The [correction receipt](round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/J1170-cause-correction.json)
+states the limitation without replacing any original evidence.
+
+The recovery uses an isolated checkout of the source already bound by the
+training plans, starting at `00789e0`. Every bound hash must match before
+restarting a collector. The admitted jobs, registered data, model recipe
+and fixed training horizon remain unchanged. This checkout is temporary;
+remove it after its durable owners finish. Completion of the remaining
+validation requests, epoch selection and all held-out comparisons is pending.
+
+Sources:
+
+- [Training source and fixed horizon](round3/training-window-v2/plan.json).
+- [Additional-resource source and fixed horizon](round3/recovery/bs1-r1/resource-amendment-q80.json).
+- [Validation and cleanup reconciliation](round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/J1170-reconciliation.json).
+- [Cause correction](round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/J1170-cause-correction.json).
+
+## Round-3 continuation checks and two more successful candidates
+
+A-extract epoch 2 and B-code epoch 1 succeeded. Their terminal receipts
+settle the training estimates at USD 77.183971 and USD 37.958242,
+respectively. These are service-based estimates, not invoices.
+[A-extract summary](round3/recovery/bs1-r1/training/a-extract-e2-lr03-bs1-r1/summary.json),
+[B-code summary](round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/summary.json).
+Their bounded validation hosts are ready and have returned their first
+answers. Each has a fixed deletion deadline around 08:04 UTC on 14 December
+and an estimated hosting maximum of USD 1.20.
+[A-extract host](round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/intent.json),
+[B-code host](round3/recovery/bs1-r1/hosting/b-code-e1-lr03-bs1-r1/intent.json),
+[dated rate](lab00/prices.json).
+
+J1198 passed 119 continuation and host checks in 950.05 seconds. Its five
+source and test hashes were unchanged, including the complete 600-ordinal
+capture and rebuild fixture. [Exact verification](round3/verification/J1198-q86-continuation-and-host-checks.json).
+This is implementation evidence. It does not prove a model gain or a
+completed live continuation. The final selector suite remains pending.
+
+The two committed continuation registrations retain all 149 earlier
+answers and assign only the 527 and 524 missing ordinals. Before issuing
+a fresh host specification, the forecast must include deployment identity
+checks. The recorded response-only nearest-rank p95 is 13.14894 seconds
+for A-code and 13.95244 seconds for A-extract; it excludes those checks.
+The draft two-second assumption was rejected. Q87 remains pending.
+[Latency scope and all source hashes](round3/verification/continuation-latency-planning.json).
+
+Sources:
+
+- [A-code continuation registration](round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/continuations/a-code-e1-resume1/registration.json).
+- [A-extract continuation registration](round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/continuations/a-extract-e1-resume1/registration.json).
+- [No-dispatch launcher failure](round3/verification/J1196-prelaunch-diagnostic.json).
+
+### T83 bounded update, 14 December 2026 at 04:28 UTC
+
+B-extract epoch 1 succeeded at 04:19:42 UTC, the fifth successful recovery.
+Its [terminal summary](round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/summary.json)
+and exact source/result hashes were reconciled without repeating admission.
+
+A-extract epoch 2 validation failed after 16 first answers. The
+[reconciliation](round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1200-reconciliation.json)
+preserves all 16 intents and responses, records no unresolved intent or
+sample-one request, and marks the cause UNVERIFIED. The initial failed
+cleanup state is preserved separately. J1203 then confirmed deletion at
+04:28:50 UTC. B-code epoch 1 remains in J1200's bounded lifecycle.
+
+Q87 now authorizes a 103-second planning latency and an 18-hour maximum
+for validation continuations, inside the original Q80 horizon. The patch
+has not passed its focused tests: J1202 was cancelled for the cleanup slot.
+J1199's selector suite also remains unfinished. No continuation has run,
+and no new epoch choice, held-out score or gain is claimed.
+
+### T83 cleanup and continuation checks, 14 December 2026 at 05:21 UTC
+
+J1200 B-code epoch 1 ended after 91 saved first answers. Every intent has
+one matching response; sample one never started. The exception class was
+TimeoutExpired, with its underlying cause UNVERIFIED. Its failed cleanup
+state is preserved beside the unchanged response journals. J1213 confirmed
+exact deployment deletion and absence at 05:19:17 UTC.
+[Preserved capture](round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/J1200-reconciliation.json),
+[cleanup receipt](round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/J1213-cleanup.json).
+Both J1200 hosts are now absent. Their combined 107 saved answers and the
+149 earlier J1170 answers remain unchanged, with no replay or scoring.
+
+J1204 passed 13 focused lifetime checks with unchanged source hashes.
+The explicit validation-only maximum is 18 hours; other roles and the
+default retain four hours. Q87's 103-second latency remains a planning
+assumption, with no new host or capture at this checkpoint.
+[Exact offline verification](round3/verification/J1204-q87-validation-lifetime-checks.json).
+J1199 timed out and J1211 was cancelled before testing; neither is a full
+selector pass. Full validation, model choices and held-out results remain
+pending. These checks support no model-quality claim.
+
+Sources:
+
+- [B-code interrupted validation](round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/J1200-reconciliation.json).
+- [Exact cleanup](round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/J1213-cleanup.json).
+- [Q87 check receipt](round3/verification/J1204-q87-validation-lifetime-checks.json).
+
+## T87: V2 HC-1 platform checks that differ from the plan (14 December 2026)
+
+HC-1 checked the V2 platform facts live in the E7 build project (East US 2).
+The full dated table is in PLAN V2.6 (internal build note omitted). These results
+differ from the plan or the research, and the lead has been told on the bus:
+
+- Untuned gpt-oss-120b deploys on serverless Global Standard here, so the
+  120b lane has a serverless base option ([receipt](v2/hc1/serverless-gpt-oss-120b.json)).
+- The endpoint grader is refused for MAI-Code-1.1-Flash ("not supported in
+  this region or subscription") and is not a supported grader type for
+  gpt-oss-120b. RFT with tools and a `string_check` grader is accepted on
+  both models; for gpt-oss-120b only on the project route
+  ([MAI](v2/hc1/agentic-rft.json), [gpt-oss-120b](v2/hc1/agentic-rft-gpt-oss-120b-project.json)).
+- Tags in the SDK target body are not kept, and adapters take no tags, so
+  owner and delete-by live in RESOURCES.md ([create](v2/hc1/create.json)).
+- The project `models` API accepts only the `https://ai.azure.com/.default`
+  scope ([registry](v2/hc1/registry.json)).
+- The adapter-registration quirk was not reproduced: this project never ran a
+  portal-submitted job, and API jobs registered adapters ([jobs](v2/hc1/jobs.json)).
+- MAI-Code-1.1-Flash catalog dates are inference 9 Feb 2027 and fine-tuning
+  9 Dec 2027; MAI-Code-2-Flash is not in either catalog ([MAI](v2/hc1/mai-catalog.json)).
+- Training meters sit under the Retail product `FT Models`, and Data Zone
+  meters exist for the preview open-weight models; a Data Zone training job
+  is untested ([meters](v2/hc1/training_prices.json)).
+- Agent Optimizer's job API answers in East US 2, but no optimization job has
+  run: the project has no hosted agent and no optimizer-supported model
+  ([optimizer](v2/hc1/agent-optimizer.json)).
+
+These checks make no model-quality claim. The adapters were partial RFT
+checkpoints used only to test serving.
+
+Sources:
+
+- [Deploy LoRA adapters on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute).
+- [Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview).
+- [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices).

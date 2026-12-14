@@ -128,3 +128,19 @@ bounded interpreter for a stated Python subset, never `exec` or `eval`.
 - The interpreter supports a Python subset only; the prompt states it.
 - 40 test tasks give wide intervals. Treat results as a smoke test, not an
   MVP decision.
+- Known defect in the `recon` reference, found in review after the freeze
+  (13 Dec 2026). When a candidate's FX rate is missing, `converted_minor()`
+  returns `None` (SPEC 3.4), but `match_line()` passes that `None` to the
+  tolerance and partial-match steps, so `reconcile()` raises `TypeError`
+  instead of returning a result. For example, a USD line against a EUR ledger
+  entry with an empty rate table. SPEC section 6 does not say what a missing
+  rate means for matching. No hidden test reaches this path: every test
+  passes on the reference, so no task's pass or fail depends on it: a model
+  that also fixes it keeps the same pass@1. Its reward can still fall a
+  little, because the grader's edit penalty charges for changed lines beyond
+  the reference allowance (one extra filter line on a training task scored
+  0.99986 instead of 1.0, still a pass). Frozen test sets never change after a result, so the frozen
+  generator 1.3.0 pack and the `main1` run stay unchanged. The fix (treat a
+  candidate with no rate as not convertible, say so in SPEC 6.3, and add a
+  specification-based test) goes into the next generator version, before
+  the pack is reused for MAI-Code-2-Flash.

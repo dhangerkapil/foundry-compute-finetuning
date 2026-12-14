@@ -26,6 +26,36 @@ SOURCES = ("labs/round3/recovery_select.py", "labs/round3/evaluate.py",
            "labs/round3/candidate_lineage.py", "labs/round3/score.py", "harness/fsi_ft/stats.py")
 IDENTITY_FIELDS = ("id", "training_file", "validation_file", "created_at", "suffix")
 RESOURCE_KIND = "round3-recovery-resource-q80"
+CONTINUATION_SOURCE = "labs/round3/validation_resume.py"
+CONTINUATION_KEYS = ("continuation_reference", "continuation_segment_reference")
+
+
+def _continuation_references(candidate):
+    """A continuation is an explicit pair, never a fallback for absent proof."""
+    present = {key for key in CONTINUATION_KEYS if key in candidate}
+    if not present:
+        return None
+    if present != set(CONTINUATION_KEYS) or candidate.get("status") != "complete":
+        raise ValueError("Only a complete candidate may supply both continuation references")
+    registration, segment = (candidate[key] for key in CONTINUATION_KEYS)
+    for reference in (registration, segment):
+        if (not isinstance(reference, dict) or set(reference) != {"path", "sha256"}
+                or not isinstance(reference["path"], str)
+                or re.fullmatch(r"[a-f0-9]{64}", str(reference["sha256"])) is None):
+            raise ValueError("Continuation references need exact paths and file hashes")
+    prefix = "evidence/round3/recovery/bs1-r1/validation/" + str(candidate.get("candidate_id")) + "/continuations/"
+    match = re.fullmatch(re.escape(prefix) + r"([a-z0-9][a-z0-9-]{2,38})/registration\.json", registration["path"])
+    if not match or segment["path"] != prefix + match[1] + "/segment-plan.json":
+        raise ValueError("Continuation references must belong to this candidate and the same operation")
+    return registration, segment
+
+
+def _continuation_sources(candidates, root):
+    continued = [_continuation_references(candidate) for candidate in candidates]
+    if not any(reference is not None for reference in continued):
+        return {}
+    raw = recovery._committed(root, CONTINUATION_SOURCE)
+    return {CONTINUATION_SOURCE: hashlib.sha256(raw).hexdigest()}
 
 
 def _adapter(contract):
@@ -234,6 +264,7 @@ def select_candidates(candidates, pack, *, root=ROOT, records=None, resamples=20
     if (len(candidates) != 3 or len({c.get("candidate_id") for c in candidates}) != 3
             or {c.get("candidate_id") for c in candidates} != set(contract["candidate_ids"])):
         raise ValueError("Only the complete recovery-only epoch grid may be selected")
+    continuation_sources = _continuation_sources(candidates, root)
     records = evaluate.load_validation(pack, spec, root=root) if records is None else records
     if len(records) != 300 or len({r["id"] for r in records}) != 300:
         raise ValueError("Recovery selection needs all 300 registered validation cases")
@@ -273,11 +304,16 @@ def select_candidates(candidates, pack, *, root=ROOT, records=None, resamples=20
             if rows:
                 raise ValueError("Failed recovery training cannot claim validation answers")
             ordered_records = []
-        rebuilt = evaluate.build_candidate(pack=pack, epochs=candidate["epochs"], candidate_id=cid,
-            job_id=candidate["job_id"], model=candidate["model"], records=ordered_records,
-            responses=[r["response"] for r in rows], raw_references=[r["raw_reference"] for r in rows],
-            preregistration=spec, root=root, status=candidate["status"], failure=candidate.get("failure"),
-            capture_plan_reference=candidate.get("capture_plan_reference"), failure_reference=candidate.get("failure_reference"))
+        continuation = _continuation_references(candidate)
+        if continuation is not None:
+            from . import validation_resume
+            rebuilt = validation_resume.build_candidate(*continuation, root=root)
+        else:
+            rebuilt = evaluate.build_candidate(pack=pack, epochs=candidate["epochs"], candidate_id=cid,
+                job_id=candidate["job_id"], model=candidate["model"], records=ordered_records,
+                responses=[r["response"] for r in rows], raw_references=[r["raw_reference"] for r in rows],
+                preregistration=spec, root=root, status=candidate["status"], failure=candidate.get("failure"),
+                capture_plan_reference=candidate.get("capture_plan_reference"), failure_reference=candidate.get("failure_reference"))
         if rebuilt != candidate:
             raise ValueError("Recovery candidate does not reproduce from bound raw first answers")
         verified.append(rebuilt)
@@ -299,11 +335,15 @@ def select_candidates(candidates, pack, *, root=ROOT, records=None, resamples=20
     choice = evaluate.rank_verified_candidates(verified, reports, primary=primary, second=second,
         request_options=spec["request_options"][pack], resamples=resamples, seed=seed)
     choice.update(batch_size=1, selection_pool="bs1-r1-only", original_outcomes=pool["originals"])
+    if any(hashlib.sha256(recovery._committed(root, name)).hexdigest() != sha
+            for name, sha in continuation_sources.items()):
+        raise ValueError("Continuation verification implementation changed during selection")
     output = {"schema_version": 1, "kind": "round3-recovery-selection", "task": "T83", "split": "round3/val",
         "preregistration_sha256": prereg_sha, "preregistration_content_sha256": canonical_hash(spec),
         "amendment_sha256": contract["amendment_sha256"], "recovery_contract_sha256": contract["contract_sha256"],
         "terminal_pool_sha256": pool["pool_sha256"], "terminal_receipts": bundle["receipt_sha256"],
-        "source_sha256": bundle["source_sha256"], "data_references": {pack: evaluate._data_reference(records)},
+        "source_sha256": {**bundle["source_sha256"], **continuation_sources},
+        "data_references": {pack: evaluate._data_reference(records)},
         "selections": {pack: choice}, "candidate_references": [{"candidate_id": c["candidate_id"], "sha256": c["candidate_sha256"]} for c in verified],
         "heldout_eligible": choice["status"] == "selected",
         "heldout_requirement": "Commit this selection, calibrate applicable validation gates, then commit the separate evaluation freeze."}
@@ -324,7 +364,10 @@ def publish(pack, *, root=ROOT, enable_check=None):
     bundle = load_terminal_pool(pack, root=root)
     source_hashes.update(bundle["source_sha256"])
     candidates = [candidate_for(pack, epoch, root=root, terminal_bundle=bundle) for epoch in (1, 2, 3)]
+    source_hashes.update(_continuation_sources(candidates, root))
     selection = select_candidates(candidates, pack, root=root)
+    if selection["source_sha256"] != source_hashes:
+        raise ValueError("Published selection and its implementation snapshot differ")
     if any(hashlib.sha256(recovery._committed(root, name)).hexdigest() != sha for name, sha in source_hashes.items()):
         raise ValueError("Recovery selection implementation changed during publication")
     if load_terminal_pool(pack, root=root)["pool"] != bundle["pool"]:

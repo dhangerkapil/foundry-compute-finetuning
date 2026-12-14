@@ -172,7 +172,7 @@ def _cli_args(tmp_path, technique="sft", *, validation=False):
     train = tmp_path / "train.jsonl"
     write_jsonl(train, [sft_record("Training input", "A")] if technique == "sft" else
                 [rft_record("Training input", {"reference_answer": "A"})])
-    args = [technique, "submit", "--training-file", str(train)]
+    args = [technique, "submit", "--training-file", str(train), "--execute", "--approve-billable"]
     if validation:
         val = tmp_path / "validation.jsonl"
         write_jsonl(val, [sft_record("Held-out input", "B")])

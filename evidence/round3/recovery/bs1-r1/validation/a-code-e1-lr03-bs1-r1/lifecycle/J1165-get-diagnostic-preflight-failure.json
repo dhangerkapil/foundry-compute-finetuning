@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "kind": "deployment-get-diagnostic-preflight-failure",
+  "job_id": "J1165",
+  "job_name": "t83-get-budget-readonly-diagnostic",
+  "launcher": "MCP start_job",
+  "started_at": "2026-12-14T01:04:43+00:00",
+  "finished_at": "2026-12-14T01:06:16+00:00",
+  "job_elapsed_seconds": 93,
+  "job_exit_code": 1,
+  "status": "failed",
+  "error_type": "ValueError",
+  "phase": "local_preflight",
+  "deployment_get_operations_started": 0,
+  "cloud_mutations": 0,
+  "timing_measurements": [],
+  "job_output_sha256": "d3aa0dcf7b41a346dbb1a03cb97b550d305ced136c39d4f2d649bd1bbac31c5c",
+  "job_output": [
+    {
+      "status": "failed",
+      "error_type": "ValueError"
+    }
+  ],
+  "precise_preflight_cause": "UNVERIFIED: the failed helper did not log individual profile, account and source predicates",
+  "basis": "The completed job logged only the sanitized top-level ValueError. Each 30/90-second operation catches its own errors and emits a timing row; neither operation was reached.",
+  "follow_up": "J1167 uses the mapped CLI launcher without changing the inherited profile and records local preflight predicates.",
+  "confidentiality": {
+    "scanner": "scripts/customer_copy.py:confidentiality_check",
+    "status": "passed"
+  }
+}

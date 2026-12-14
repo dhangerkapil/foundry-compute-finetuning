@@ -480,6 +480,11 @@ def adapt(*, lab, subtask, extraction, coding, context, extract_schema, code_sch
         "extract_errors": ext_errors, "code_errors": code_errors, "ticket": ticket,
         "abstentions": sorted(set(abstentions)), "rules_allow_release": ticket["stp"],
         "appetite_output": deepcopy(appetite_output)}
+    if lab == "3C":
+        # Bind the separate ingress jurisdiction even when an invalid answer
+        # leaves the ticket without one. US and UK share an extraction subtask
+        # but use different frozen coder schemas and request contracts.
+        result["jurisdiction"] = context.get("jurisdiction", UNKNOWN)
     result["prediction_sha256"] = canonical_hash(result)
     return result
 
@@ -601,7 +606,7 @@ def agreement_gate(first, second, *, provenance=None):
            for row in (first, second)):
         return False
     keys = ("lab", "subtask", "input_sha256", "context_sha256", "extract_schema_sha256", "code_schema_sha256",
-            "extracted", "coded", "ticket", "appetite_output")
+            "extracted", "coded", "ticket", "appetite_output", "jurisdiction")
     return (all(first.get(key) == second.get(key) for key in keys)
             and all(row.get("extract_valid") and row.get("code_valid") and row.get("rules_allow_release")
                     and not row.get("abstentions") and known(row.get("extracted")) and known(row.get("coded"))
@@ -643,6 +648,8 @@ def score_case(*, case_id, source_sha256, split, role, prediction, repeat, extra
         raise ValueError("Workflow prediction changed after adaptation")
     row = {key: prediction[key] for key in ("lab", "subtask", "input_sha256", "context_sha256", "prediction_sha256",
                                            "extract_schema_sha256", "code_schema_sha256")}
+    if prediction["lab"] == "3C":
+        row["jurisdiction"] = prediction["jurisdiction"]
     provenance = _capture_provenance(capture_proof, (prediction, repeat), case_id=case_id, source_sha256=source_sha256,
         split=split, role=role, extract_schema=extract_schema, code_schema=code_schema)
     row.update(case_id=case_id, source_sha256=source_sha256, split=split, role=role,
@@ -687,13 +694,23 @@ def _rows(rows):
         raise ValueError("Workflow row changed after bound scoring")
 
 
+def _binding_key(row):
+    """Scope complaint contracts by explicit ingress, never by model output."""
+    if row["lab"] != "3C":
+        return row["subtask"]
+    if row["subtask"] != "complaint" or row.get("jurisdiction") not in {"US", "UK"}:
+        raise ValueError("Complaint gate binding requires explicit US or UK ingress jurisdiction")
+    return "complaint_" + row["jurisdiction"].lower()
+
+
 def _schema_bindings(rows):
     bindings = {}
     for row in rows:
+        key = _binding_key(row)
         binding = {key: row[key] for key in ("extract_schema_sha256", "code_schema_sha256")}
-        if row["subtask"] in bindings and bindings[row["subtask"]] != binding:
-            raise ValueError("Workflow rows contain different schemas for the same subtask")
-        bindings[row["subtask"]] = binding
+        if key in bindings and bindings[key] != binding:
+            raise ValueError("Workflow rows contain different schemas for the same ingress variant")
+        bindings[key] = binding
     return bindings
 
 
@@ -718,10 +735,10 @@ def _shared_bindings(rows):
                 if pack in models and models[pack] != binding:
                     raise ValueError("Workflow model artifact/options changed within a role")
                 models[pack] = binding
-            subtask, contract = row["subtask"], row["workflow_contract_sha256"]
-            if subtask in contracts and contracts[subtask] != contract:
-                raise ValueError("Workflow request contract changed within a subtask")
-            contracts[subtask] = contract
+            key, contract = _binding_key(row), row["workflow_contract_sha256"]
+            if key in contracts and contracts[key] != contract:
+                raise ValueError("Workflow request contract changed within an ingress variant")
+            contracts[key] = contract
     return models, contracts
 
 

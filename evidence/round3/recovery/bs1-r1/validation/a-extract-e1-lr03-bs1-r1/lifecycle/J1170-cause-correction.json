@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "interrupted-validation-cause-correction",
+  "candidate_id": "a-extract-e1-lr03-bs1-r1",
+  "corrects": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e1-lr03-bs1-r1/lifecycle/J1170-reconciliation.json",
+    "sha256": "09e463d7a9d85d031cc0af1c42488386b92fd4ec2d3be5e1d8d1a985f00d5198"
+  },
+  "cause": "UNVERIFIED",
+  "explanation": "The recorded sample0 exception is ValueError, without its message or traceback. The changed shared jobs.py source is in the A-code and collector checks, but not in this A-extract capture's checked source tuple. The first reconciliation overstated the evidence by attributing both interrupted candidates to that source change.",
+  "known_source_change": {
+    "path": "harness/fsi_ft/jobs.py",
+    "commit": "417867e51fdd56091b2dbef959903e8c53fa9454",
+    "proved_scope": "A-code validation and the two training collectors"
+  },
+  "alternative_not_proved": "A slow bounded deployment lookup may outlast the host heartbeat freshness allowance. Saved terminal metadata does not establish the heartbeat age at the failing request check.",
+  "unchanged_facts": {
+    "sample0_saved_first_answers": 76,
+    "unresolved_intents": 0,
+    "confirmed_absent_at": "2026-12-14T02:03:30.368038+00:00",
+    "answers_repeated": 0
+  },
+  "policy": "Keep all raw answers and original receipts unchanged. A continuation must bind this limitation and capture only missing case/sample ordinals."
+}

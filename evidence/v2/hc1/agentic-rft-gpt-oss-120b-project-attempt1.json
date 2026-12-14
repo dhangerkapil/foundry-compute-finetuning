@@ -1,0 +1,118 @@
+{
+  "accepted_jobs": 0,
+  "cleanup": {
+    "project/train": "deleted",
+    "unrecorded_jobs": [
+      {
+        "id": "ftjob-2a35c4b6a10c41979ba288781d08f78f",
+        "route": "project",
+        "status": "cancelled"
+      }
+    ]
+  },
+  "finished_at": "2026-12-14T06:11:16+00:00",
+  "grader_url": "https://example.com/fsi-hc1-grader",
+  "grader_validate": {
+    "project": {
+      "response": {
+        "grader": {
+          "input": null,
+          "name": "fsi_endpoint_grader",
+          "operation": null,
+          "reference": null,
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "methods": {
+    "agentic": {
+      "reinforcement": {
+        "grader": {
+          "name": "fsi_endpoint_grader",
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    },
+    "tools_only": {
+      "reinforcement": {
+        "grader": {
+          "input": "{{sample.output_text}}",
+          "name": "exact",
+          "operation": "eq",
+          "reference": "{{item.reference_answer}}",
+          "type": "string_check"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    }
+  },
+  "rows": {
+    "train": 10,
+    "validation": 10
+  },
+  "started_at": "2026-12-14T06:09:46+00:00",
+  "still_running": [],
+  "submissions": [
+    {
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "project",
+      "skipped": "upload failed",
+      "submitted_at": "2026-12-14T06:11:07+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "tools_only"
+    },
+    {
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "project",
+      "skipped": "upload failed",
+      "submitted_at": "2026-12-14T06:11:08+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "agentic"
+    }
+  ],
+  "suffix": "hc1-agentic-87",
+  "tool_url": "https://example.com/fsi-hc1-tool",
+  "uploads": {
+    "project/train": {
+      "id": "file-c1d2e435450342dd9ca6406f53c137f9",
+      "status": "processed"
+    },
+    "project/val": {
+      "error": {
+        "body": null,
+        "code": null,
+        "message": "Error code: 500",
+        "status_code": 500,
+        "type": "InternalServerError"
+      }
+    }
+  },
+  "watch_seconds": 240
+}

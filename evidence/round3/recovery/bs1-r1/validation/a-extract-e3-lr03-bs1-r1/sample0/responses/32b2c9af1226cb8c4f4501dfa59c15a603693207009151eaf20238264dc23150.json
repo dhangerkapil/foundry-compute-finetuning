@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "0497cde477cac053f9997b3d7ba32b032d4cca712078a18c64bfb943c55c091f",
+    "record_id": "a-extract-r3val-0068",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "d7e673303249b6e1de4c4f7524c83ed7f83341f87d38390c2f34fc2b764ffd1d",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: MKTPL*MPAY*MOCKRIDGE STAM mockridgestampcoin.example\nAmount: 72.26\nDate: 2026-04-09"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-a-extract-e3-bs1-83v1",
+    "identity_sha256": "c7649e369e350a6ee3c7ca6c212b9f591f40d84aa9153e3721eeaaa9aa0944a3"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Mockridge Stam\", \"aggregator\": \"MKTPL\", \"city\": \"UNKNOWN\", \"state\": \"UNKNOWN\", \"country\": \"UNKNOWN\", \"phone\": \"UNKNOWN\", \"url\": \"mockridgestampcoin.example\", \"store_number\": \"UNKNOWN\", \"channel\": \"online\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 3.004889100033324,
+    "prompt_tokens": 689,
+    "completion_tokens": 376,
+    "total_tokens": 1065,
+    "finish_reason": "stop",
+    "request_id": "04afc0a2-9046-4f59-9579-4a37de7f72a1",
+    "response_id": "chatcmpl-04afc0a2-9046-4f59-9579-4a37de7f72a1",
+    "model_reported": "rp-641ffac1d27f47965f8e5cec79161f47-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have raw descriptor: \"MKTPL*MPAY*MOCKRIDGE STAM mockridgestampcoin.example\". This indicates aggregator? The format is \"MKTPL*MPAY*MOCKRIDGE STAM mockridgestampcoin.example\".\n\nAggregator prefix before asterisk: \"MKTPL\". So aggregator = \"MKTPL\". Then next part \"MPAY\" maybe merchant name? Or maybe \"MPAY*MOCKRIDGE STAM mockridgestampcoin.example\". Merchant name likely \"MOCKRIDGE STAM\"? There is also URL: \"mockridgestampcoin.example\". That's a URL. So channel = online if a URL, WWW or ONLINE appears. The document says online wins over recurring. Agg_type aggregated, because aggregator prefix present.\n\nNow we extract merchant_name: after the aggregator and *: \"MOCKRIDGE STAM\". Then after that, there's the URL. So merchant_name likely \"MOCKRIDGE STAM\" (Title Case, without aggregator prefix). Remove aggregator prefix already considered. So merchant_name = \"Mockridge Stam\".\n\nRemove store number? None.\n\nCity? None.\n\nState? None.\n\nCountry? None.\n\nPhone? None.\n\nURL: \"mockridgestampcoin.example\".\n\nstore_number: \"UNKNOWN\".\n\nchannel: online because URL present.\n\ndescriptor_type: aggregated.\n\nAny other fields? aggregator: \"MKTPL\".\n\nOk.\n\nReturn JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "32b2c9af1226cb8c4f4501dfa59c15a603693207009151eaf20238264dc23150",
+    "sample_index": 0
+  },
+  "response_sha256": "8a112c06f21c47e87b486894aedabd1e54c8084dcf64ab5a1a5ce4e327654439"
+}

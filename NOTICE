@@ -43,6 +43,26 @@ and independent cleanup integration. No upstream training examples are copied.
 labs/preview/day03_programmed_training.ipynb demonstrates the local adaptation's
 tools and grader with scripted fixtures, not recorded model outputs.
 
+harness/fsi_ft/ledger.py adapts the serializable experiment manifest and
+atomic-write pattern (strict JSON, a same-directory temporary file, fsync and
+replace) from the same MIT-licensed pinned source:
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/shared/experiment_manifest.py
+Changes add an append-only hash chain, a Markdown projection, complete package
+identity and a once-only sealed-final lock with durable start and completion.
+The gate calculations and five-split implementation are original code following
+this workshop's approved specification. No ab-testing-agent code is included.
+The five-split journey, calibration and sealed-final workflow are informed by
+ShoppingBench's mai-agent-hillclimb skill (Apache-2.0), with no source copied:
+https://github.com/AliciaFrame/shoppingbench-foundry/tree/a6d2cf7aa5af910944c9f71acb72ba805766aa9a/.github/skills/mai-agent-hillclimb
+
+harness/skills/fsi-hillclimb is a modified adaptation of that same
+mai-agent-hillclimb skill (Apache-2.0) at the same pinned commit. It keeps the
+skill layout and reworded gate principles, replaces the journey with this
+workshop's R0 to R5 ladder, five splits, gates G1 to G7 and ledger, and adds a
+model lane, a UC2 Track B use case, an offline dry run and an install command.
+No upstream scripts or assets are included. The Apache-2.0 licence text and the
+upstream NOTICE are in harness/skills/fsi-hillclimb/LICENSE and NOTICE.md.
+
 The upstream license follows, as required for adapted portions:
 
 MIT License

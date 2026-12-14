@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { neutralEnv } from './neutral-env.mjs';
+import { HUB_TABS, HUB_PAGES } from './hub-meta.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -912,6 +913,98 @@ if (structureErrors.length) {
   console.error(`prepare-docs: ${structureErrors.length} required page parts missing.`);
   process.exit(1);
 }
+
+// Workshop hub (src/pages/index.js). The board's cards come from the generated pages' front matter:
+// hub fields (scripts/hub-meta.mjs) are written into each page's front matter here, and the board is
+// read back from it, so a card always shows the page's own title, description and time. A page in a
+// board tab with no hub metadata fails the build. The agenda strip is checked against docs/AGENDA.md
+// and the results strip is read from the round-2 scorecard, so the front page never drifts.
+const hubErrors = [];
+const fmValue = (fm, key) => {
+  const m = fm.match(new RegExp(`^${key}: (.*)$`, 'm'));
+  if (!m) return undefined;
+  try { return JSON.parse(m[1].trim()); } catch { return m[1].trim().replace(/^['"]|['"]$/g, ''); }
+};
+const docUrl = (rel, fm) => fmValue(fm, 'slug') || `/${rel.replace(/\.md$/, '')}`;
+const readDoc = (rel) => stripFrontMatter(fs.readFileSync(path.join(OUT, rel), 'utf8'));
+const boardTabOf = {};
+for (const tab of HUB_TABS) {
+  for (const rel of tab.pages || []) boardTabOf[rel] = tab;
+  for (const d of tab.dirs) for (const f of walk(path.join(OUT, d), (x) => x.endsWith('.md'))) boardTabOf[posix(path.relative(OUT, f))] = tab;
+}
+for (const rel of Object.keys(HUB_PAGES)) if (!boardTabOf[rel]) hubErrors.push(`hub board: ${rel} has metadata but no page in a board tab`);
+const usd = (s) => s.match(/USD \d+(?:[.,]\d+)*/g) || [];
+for (const [rel, tab] of Object.entries(boardTabOf)) {
+  if (!fs.existsSync(path.join(OUT, rel))) { hubErrors.push(`hub board: ${rel} is not a built page`); continue; }
+  const m = HUB_PAGES[rel];
+  if (!m) { hubErrors.push(`hub board: ${rel} has no hub metadata in scripts/hub-meta.mjs (effort, track)`); continue; }
+  if (!['L', 'M', 'H'].includes(m.effort)) hubErrors.push(`hub board: ${rel} effort must be L, M or H`);
+  if (!['A', 'B', 'both'].includes(m.track)) hubErrors.push(`hub board: ${rel} track must be A, B or both`);
+  if (tab.groups && !tab.groups.includes(m.group)) hubErrors.push(`hub board: ${rel} group must be one of ${tab.groups.join(', ')}`);
+  if (tab.id === 'labs') {
+    if (!m.cost) hubErrors.push(`hub board: ${rel} has no short cost`);
+    else for (const f of usd(m.cost)) if (!usd(LAB_META[rel]?.cost || '').includes(f)) hubErrors.push(`hub board: ${rel} cost '${f}' is not in the lab's Estimated cost`);
+  }
+  for (const n of m.notebooks || []) if (!fs.existsSync(path.join(OUT, n))) hubErrors.push(`hub board: ${rel} notebook ${n} is not a built page`);
+  const { fm, body } = readDoc(rel);
+  const time = m.time || LAB_META[rel]?.time || `${readingTime(body).replace(/^1 minutes$/, '1 minute')} read`;
+  const fields = { hub_tab: tab.id, hub_group: m.group, hub_effort: m.effort, hub_track: m.track, hub_time: time, hub_cost: m.cost, hub_notebooks: (m.notebooks || []).join(',') };
+  const add = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(String(v))}`).join('\n');
+  fs.writeFileSync(path.join(OUT, rel), `---\n${fm}\n${add}\n---\n${body}`);
+}
+const board = HUB_TABS.map((tab) => ({ id: tab.id, label: tab.label, blurb: tab.blurb, category: tab.category, groups: tab.groups || null, cards: [] }));
+for (const rel of Object.keys(boardTabOf).filter((r) => HUB_PAGES[r] && fs.existsSync(path.join(OUT, r)))) {
+  const { fm } = readDoc(rel);
+  const card = {
+    id: rel.replace(/\.md$/, ''), title: fmValue(fm, 'sidebar_label') || fmValue(fm, 'title'), description: fmValue(fm, 'description'), url: docUrl(rel, fm),
+    time: fmValue(fm, 'hub_time'), cost: fmValue(fm, 'hub_cost') || null, effort: fmValue(fm, 'hub_effort'), track: fmValue(fm, 'hub_track'), group: fmValue(fm, 'hub_group') || null,
+    notebooks: (fmValue(fm, 'hub_notebooks') || '').split(',').filter(Boolean).map((n) => { const nfm = readDoc(n).fm; return { title: fmValue(nfm, 'sidebar_label'), url: docUrl(n, nfm) }; }),
+    order: (boardTabOf[rel].pages || []).includes(rel) ? 0 : Number(fmValue(fm, 'sidebar_position') || 99),
+  };
+  for (const k of ['title', 'description', 'time', 'effort', 'track']) if (!card[k]) hubErrors.push(`hub board: ${rel} front matter has no ${k}`);
+  board.find((t) => t.id === fmValue(fm, 'hub_tab')).cards.push(card);
+}
+for (const t of board) t.cards.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+// Section links of the former root Home page (now /overview), forwarded by the hub.
+const legacyAnchors = (readDoc('intro.md').body.match(/^#{2,3} .+$/gm) || []).map((h) => h.replace(/^#+ /, '').toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-'));
+
+const hub = JSON.parse(fs.readFileSync(path.join(SITE, 'src/data/hub.json'), 'utf8'));
+const agendaLines = fs.readFileSync(path.join(ROOT, 'docs/AGENDA.md'), 'utf8').split(/\r?\n/);
+for (const day of hub.agenda) {
+  for (const s of day.sessions) {
+    const line = agendaLines.find((l) => l.startsWith(`| ${s.time} |`) && l.includes(s.match));
+    if (!line) hubErrors.push(`hub agenda: ${day.day} ${s.time} '${s.match}' is not in docs/AGENDA.md`);
+    else if (s.href && !line.includes(s.href)) hubErrors.push(`hub agenda: ${day.day} ${s.time} link ${s.href} is not the material docs/AGENDA.md gives`);
+    if (s.to && !fs.existsSync(path.join(OUT, `${s.to.split('#')[0].replace(/^\//, '')}.md`)) && !s.to.startsWith('/category/')) hubErrors.push(`hub agenda: ${s.to} is not a built page`);
+  }
+}
+function scorecardRow(text, heading, set) {
+  const start = text.indexOf(heading);
+  if (start < 0) return null;
+  const end = text.indexOf('\n#### ', start + heading.length);
+  const section = text.slice(start, end < 0 ? undefined : end);
+  const row = section.split(/\r?\n/).find((l) => l.startsWith(`| ${set} |`));
+  if (!row) return null;
+  const cells = row.split('|').slice(1, -1).map((c) => c.trim());
+  const num = (c) => Number((c || '').split('<br/>')[0]);
+  const invalid = (c) => { const m = (c || '').match(/invalid ([\d.]+)%/); return m ? Number(m[1]) : 0; };
+  const ci = cells[6].match(/^([+-]?[\d.]+) \[([+-]?[\d.]+), ([+-]?[\d.]+)\]$/);
+  if (!ci || Number.isNaN(num(cells[4])) || Number.isNaN(num(cells[5]))) return null;
+  return { n: Number(cells[1]), base: num(cells[4]), tuned: num(cells[5]), baseInvalid: invalid(cells[4]), tunedInvalid: invalid(cells[5]), diff: Number(ci[1]), lo: Number(ci[2]), hi: Number(ci[3]), assessment: cells[7], significant: Number(ci[2]) > 0 || Number(ci[3]) < 0 };
+}
+const r2 = fs.readFileSync(path.join(ROOT, 'evidence/round2/scorecard.md'), 'utf8');
+const hubResults = {};
+for (const [key, heading] of [['aExtract', '#### a-extract: field_f1'], ['bCode', '#### b-code: accuracy']]) {
+  hubResults[key] = { sealed: scorecardRow(r2, heading, 'Sealed v2'), realistic: scorecardRow(r2, heading, 'Realistic') };
+  if (!hubResults[key].sealed || !hubResults[key].realistic) hubErrors.push(`hub results: could not read ${heading} rows from evidence/round2/scorecard.md`);
+}
+if (hubErrors.length) {
+  for (const e of hubErrors) console.error(`prepare-docs: ${e}`);
+  process.exit(1);
+}
+fs.mkdirSync(path.join(SITE, 'src/data/generated'), { recursive: true });
+fs.writeFileSync(path.join(SITE, 'src/data/generated/hub-results.json'), JSON.stringify(hubResults, null, 2) + '\n');
+fs.writeFileSync(path.join(SITE, 'src/data/generated/hub-board.json'), JSON.stringify({ tabs: board, legacyAnchors }, null, 2) + '\n');
 
 const byTarget = {};
 for (const w of warnings) { const k = w.replace(/^.*?: /, '').replace(/#.*? kept/, ' kept'); byTarget[k] = (byTarget[k] || 0) + 1; }

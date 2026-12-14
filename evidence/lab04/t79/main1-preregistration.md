@@ -67,6 +67,74 @@ O8 forbids any choice based on it.
 7. **Every run is reported**, including a run with no gain or a cost-stopped
    run.
 
+## Amendment 1: guard horizon after an infrastructure retry (13 Dec, 23:26 UTC)
+
+Prospective amendment, made before any held-out result exists. Lead
+instruction O31. The text above is unchanged.
+
+- **What happened.** Attempt 1 trained steps 1 to 20, then the service
+  reported "Job failed. (attempt 1)" at 19:51 UTC with no error detail. It
+  retried by itself: "Preprocessing started (retry 1)" at 19:58 and "Training
+  started (retry 1)" at 20:05 UTC ([retry receipt](main1/retry.json)).
+- **What changes.** Only the cost guard's horizon: from 26 hours after the
+  watcher started (about 07:01 UTC on 14 Dec) to 52 hours after submission,
+  an absolute deadline of 2026-12-15T08:51:05Z. Watcher job J1152 runs
+  `run_r2.py watch --run main1 --deadline 2026-12-15T08:51:05Z`
+  ([guard receipt](main1/watch-guard.json)). Spend has no limit (O19,
+  O30).
+- **Why.** The 26-hour guard would probably cancel the retry before it
+  finishes, and a cancelled job has no deployable model (rule 3).
+- **What does not change.** The final step is still the evaluated model.
+  No reward is read for any decision. The guard is still a cost and safety
+  stop only, and rules 1 to 7 stand.
+- **Watcher hand-off.** The job runner ends any job after 24 hours, so the watcher
+  hands off after 22 hours (`--handoff-minutes 1320`, exit 3, no cancel) and a
+  new watcher continues with the same deadline. The BuildCoordinator monitor
+  `t79-main1-chain` starts that watcher within 10 minutes of a hand-off
+  (`labs/lab04/r2/chain_r2.py tick`). The old watcher J951 had the
+  same 24-hour job limit, so it would have stopped at about 05:01 UTC on 14 Dec,
+  before its own 26-hour cap. The new deadline is absolute, so a restart
+  cannot move it.
+- **Billing.** Whether the failed attempt billed training hours is recorded
+  from the service's billing events when the job ends.
+
+## Amendment 2: stalled retry, resubmitted as `main2` (14 Dec, 06:30 UTC)
+
+Prospective amendment, made before any held-out result exists. Lead
+decision O32 (14 Dec, 00:40 UTC). The text above is unchanged.
+
+- **The stall rule.** O32 set it before the check: no step event from the
+  retry by 06:00 UTC on 14 Dec (10 hours after "Training started (retry 1)")
+  means the retry is stalled. The time-based check ran in the
+  `t79-main1-chain` monitor at 06:09 UTC: status running, 38 events, no step
+  event since the retry started ([check](main1/o32-check.json)). It read
+  pace only, never a reward.
+- **What happened.** `main1` (`ftjob-1418667cd2984c53b972db75bb7d26c3`) was
+  cancelled at 06:18:36 UTC ([cancel receipt](main1/cancel.json)). It has no
+  deployable model (rule 3). Its Step 0 and step 1 to 20 rewards from
+  attempt 1 are descriptive only and choose nothing.
+- **`main2`.** The identical recipe, resubmitted at 06:21:41 UTC as
+  `ftjob-c174e6c485c24513876ac8aa07a75220`
+  ([request](main2/training-request.json), [submit](main2/training-submit.json)).
+  `run_r2.py submit --same-as main1` refuses before any upload unless the
+  model, hyperparameters, grader source, pass threshold and the prepared
+  files' row counts and hashes equal main1's. They do (train
+  `3675ba06...`, validation from the frozen `test.jsonl` `3c4537ba...`;
+  [preparation](main2/preparation.json)). The seed is main1's, 956002718,
+  and the service kept it.
+- **What changes.** Only two things. The training tier is Global
+  (GlobalStandard) instead of Developer: O32 prefers Global or Standard
+  capacity when MAI-Code-1.1-Flash RFT is offered there, and the service
+  accepted the Global request. The cost guard is 30 hours from submission,
+  an absolute deadline of 2026-12-15T12:21:41Z (O32 rule 2): watcher J1240,
+  finish job J1241 and the BuildCoordinator monitor `t79-main2-chain` (M9), which
+  carries the run across the 24-hour job limit as in Amendment 1.
+- **What does not change.** `main2`'s final step is the evaluated model.
+  No reward is read for any decision. Rules 1 to 7 stand, with `main2` in
+  place of `main1`; the pace record is `main2/progress.json`.
+- **Reporting.** Both main1 attempts and `main2` are reported (rule 7), with
+  the billing events the service reports for each.
+
 ## Sources
 
 - [RFT guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning)

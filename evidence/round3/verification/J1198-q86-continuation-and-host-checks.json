@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "offline-implementation-verification",
+  "job_id": "J1198",
+  "scope": "continuation-and-host",
+  "status": "passed",
+  "tests_passed": 119,
+  "seconds": 950.05,
+  "started_at": "2026-12-14T03:55:16.381433+00:00",
+  "finished_at": "2026-12-14T04:11:45.295800+00:00",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "labs/round3/tests/test_validation_resume.py",
+    "labs/round3/tests/test_measurement_validation_host.py",
+    "labs/round3/tests/test_measurement_host.py",
+    "-vv",
+    "-o",
+    "faulthandler_timeout=60"
+  ],
+  "source_hashes_before": {
+    "labs/round3/validation_resume.py": "31501adc1054dc736ab6fbe13c020e48032f4c56d58ff43f41a5189fa030cc22",
+    "labs/round3/measurement_host.py": "dcd39c9ddcd1cab9d3c17b4b68a1067688b95e8828150ac76efb43d362aebe21",
+    "labs/round3/tests/test_validation_resume.py": "1d24a0c0a22fc9305d21b300c3444ef27c567e8bbeeecb00f9a1864e3a0e6af3",
+    "labs/round3/tests/test_measurement_validation_host.py": "04bc712c3780bc3bf5b44050d8ad2be536c0195e0beae0dc780ca84592fd09f5",
+    "labs/round3/tests/test_measurement_host.py": "cf2d28d07abc78873ed274ee4b4c5e424eee179bb3b84d47d2c118a844ab229f"
+  },
+  "source_hashes_after": {
+    "labs/round3/validation_resume.py": "31501adc1054dc736ab6fbe13c020e48032f4c56d58ff43f41a5189fa030cc22",
+    "labs/round3/measurement_host.py": "dcd39c9ddcd1cab9d3c17b4b68a1067688b95e8828150ac76efb43d362aebe21",
+    "labs/round3/tests/test_validation_resume.py": "1d24a0c0a22fc9305d21b300c3444ef27c567e8bbeeecb00f9a1864e3a0e6af3",
+    "labs/round3/tests/test_measurement_validation_host.py": "04bc712c3780bc3bf5b44050d8ad2be536c0195e0beae0dc780ca84592fd09f5",
+    "labs/round3/tests/test_measurement_host.py": "cf2d28d07abc78873ed274ee4b4c5e424eee179bb3b84d47d2c118a844ab229f"
+  },
+  "sources_unchanged": true,
+  "exit_code": 0,
+  "original_log_sha256": "a6ba443e052d7715e7625fcd32f7e8c3f102723f5b94d1c93e7defd4c755bdcc",
+  "live_model_behavior_tested": false,
+  "held_out_items_read": false,
+  "prior_incomplete_attempts": {
+    "J1184": "cancelled; incomplete",
+    "J1187": "cancelled; incomplete",
+    "J1190": "cancelled; incomplete",
+    "J1194": "cancelled; incomplete",
+    "J1195": "runner timeout; incomplete"
+  },
+  "interpretation": "Offline implementation checks only. No model gain, epoch selection, live cleanup, or completed T83 claim.",
+  "complete_capture_fixture": {
+    "cases": 300,
+    "sample_indices": [
+      0,
+      1
+    ],
+    "total_ordinals": 600,
+    "original_answers_retained": 3,
+    "new_dispatches": 597,
+    "concurrency": 4,
+    "live_cloud_calls": 0,
+    "two_deployment_incarnations": true,
+    "second_capture_refused": true
+  }
+}

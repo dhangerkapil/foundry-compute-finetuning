@@ -1,0 +1,54 @@
+{
+  "after": {
+    "name": "fsi-hc1-lora-87a",
+    "properties": {
+      "acceleratorType": "H100_80GB",
+      "acceleratorsPerInstance": 2,
+      "capabilities": {
+        "agentsV2": "true"
+      },
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "provisioningState": "Creating",
+      "totalAccelerators": 2,
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "provisioningState": "Creating",
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "systemData": {
+      "createdAt": "2026-12-14T04:24:54.0828224Z",
+      "createdBy": "<redacted-email>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-14T04:24:54.0828224Z",
+      "lastModifiedBy": "<redacted-email>",
+      "lastModifiedByType": "User"
+    },
+    "tags": null
+  },
+  "api_version": "2026-11-15-preview",
+  "body": {
+    "properties": {
+      "acceleratorType": "H100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "tags": {
+      "owner-task": "T87",
+      "workshop": "fsi-ft"
+    }
+  },
+  "initial_status": "InProgress",
+  "mode": "create",
+  "requested_at": "2026-12-14T04:24:22+00:00",
+  "sdk": "azure-mgmt-cognitiveservices 15.1.0b1",
+  "state": "submitted",
+  "target": "fsi-hc1-lora-87a"
+}

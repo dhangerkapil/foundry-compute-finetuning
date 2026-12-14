@@ -582,8 +582,9 @@ that solves some tasks but not all, so training has room to help
 ([T79 evidence](../../evidence/lab04/t79/README.md)). It took four
 generator versions to get there: the base model's score on the calibration
 tasks went from 0.874 to 0.749, 0.749 and finally 0.549 (11 of 20 tasks),
-inside the 0.3 to 0.6 target. The tasks were then frozen, and the training
-run started on 13 December 2026. Its result goes here when it is scored.
+inside the 0.3 to 0.6 target. The tasks were then frozen, and the first
+training run started on 13 December 2026. The run that is evaluated started
+on 14 December (see below). Its result goes here when it is scored.
 
 Round 2 also shows a planning point. Harder tasks make the model think much
 longer: its answers use about 15 times as many reasoning tokens as round 1.
@@ -594,6 +595,22 @@ in round 1 to about 14 to 19 hours, so the run's cost limit was raised to
 [Microsoft pricing](https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/)). Check the job's estimated finish
 before you set a time limit: a job stopped early leaves no model to deploy
 ([run rules](../../evidence/lab04/t79/main1-preregistration.md)).
+
+Leave room for a retry, too. Near the end of its first attempt, the round 2
+run failed with no error detail, and the service retried it by itself
+([retry receipt](../../evidence/lab04/t79/main1/retry.json)). The time limit
+was then extended to 52 hours after submission, before any test result
+existed, and nothing else changed. The retry then logged no training step for
+10 hours. Under a stall rule set in advance, the run was cancelled
+([stall check](../../evidence/lab04/t79/main1/o32-check.json),
+[cancel receipt](../../evidence/lab04/t79/main1/cancel.json)), and the
+identical recipe, with the same seed, was resubmitted on the Global training
+tier ([T79 evidence](../../evidence/lab04/t79/README.md#main-run-main2),
+[training tiers](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#supported-models)).
+The cancelled run left no model, so its first attempt is recorded as
+descriptive only and makes no claim
+([descriptive record](../../evidence/lab04/t79/main1/scorecard.json)).
+Whether a retry resumes from a checkpoint or starts again is UNVERIFIED here.
 
 ## The MAI landscape to discuss
 

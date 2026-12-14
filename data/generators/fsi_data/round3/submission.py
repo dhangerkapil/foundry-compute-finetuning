@@ -1,4 +1,4 @@
-"""Round-3 commercial property submissions (the round-3 build specification (not published), section 4).
+"""Round-3 commercial property submissions (docs/ROUND3-SPEC.md, section 4).
 
 One packet per case: a broker covering email, a schedule of values (SOV), one
 or two loss runs listed per claim, usually a prior coverage summary, and in

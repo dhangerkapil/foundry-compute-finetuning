@@ -205,7 +205,7 @@ the same team identifier. The cell writes `{"n_epochs": 1}` to the journal's
 After the baseline is complete, submit training and validation only:
 
 ```powershell
-.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-code/train.jsonl --validation-file data/packs/a-code/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab02-a-code-team01 --owner-task LAB02-TEAM01 --journal-dir outputs/submissions/lab02-a-code-team01 --hyperparameters outputs/submissions/lab02-a-code-team01/hyperparameters.json
+.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-code/train.jsonl --validation-file data/packs/a-code/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab02-a-code-team01 --owner-task LAB02-TEAM01 --journal-dir outputs/submissions/lab02-a-code-team01 --hyperparameters outputs/submissions/lab02-a-code-team01/hyperparameters.json --execute --approve-billable
 ```
 
 Use your existing team name and Track B pack when appropriate. This command pins

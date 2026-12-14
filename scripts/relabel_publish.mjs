@@ -91,6 +91,9 @@ function relabelStage(root, source) {
   // bytes another published file cites gets those exact bytes back, so the binding verifies here too.
   // Customer guides are never restored: they keep the cleaned text and are recorded under rebound.
   const committed = new Map();
+  // Committed SHA-256 of every text file the export rewrote (stage bytes differ from HEAD), so a relabelled
+  // file's record names its committed source as well as the exporter output it was relabelled from.
+  const exported = new Map();
   if (source) {
     const head = new Map();
     for (const line of execFileSync('git', ['-C', source, 'ls-tree', '-r', 'HEAD'], { maxBuffer: 64 << 20 }).toString().split('\n')) {
@@ -102,6 +105,7 @@ function relabelStage(root, source) {
       const buf = fs.readFileSync(path.join(root, rel));
       if (digests(buf).blob === head.get(rel)) continue;
       const original = execFileSync('git', ['-C', source, 'cat-file', 'blob', head.get(rel)], { maxBuffer: 256 << 20 });
+      exported.set(rel, sha256(original));
       const by = citedBy(rel, original, index);
       if (!by.length) continue;
       if (!freezable(rel)) { committed.set(rel, { sha256: sha256(original), cited_by: by }); continue; }
@@ -141,7 +145,8 @@ function relabelStage(root, source) {
     }
     const out = Buffer.from(text, 'utf8');
     fs.writeFileSync(file, out);
-    changed.push({ path: rel, source_sha256: sha256(raw), published_sha256: sha256(out), replacements: counts });
+    changed.push({ path: rel, source_sha256: sha256(raw), published_sha256: sha256(out), replacements: counts,
+      ...(exported.has(rel) ? { committed_sha256: exported.get(rel), source_is: 'customer export output (rewritten from the committed file)' } : {}) });
     if (cite) rebound.push({ path: rel, committed_sha256: cite.sha256, published_sha256: sha256(out), cited_by: cite.cited_by });
   }
   for (const { from, to } of renamed) {
@@ -158,7 +163,9 @@ function relabelStage(root, source) {
       + 'is byte-identical to the source, so frozen receipts verify against this tree; those files may still name the build tools '
       + '(listed under kept, and under restored when the export had rewritten them). Customer guides are the exception: '
       + 'they are published cleaned, and a guide whose committed bytes a build receipt cites is listed under rebound '
-      + 'with its committed and published SHA-256. File names that carried those names are listed under renamed; no published file refers to them.',
+      + 'with its committed and published SHA-256. A relabelled file that the customer export had already rewritten '
+      + '(for example a reviewed code identifier rewrite) also lists committed_sha256, the SHA-256 of its committed source; '
+      + 'its source_sha256 is then the export output. File names that carried those names are listed under renamed; no published file refers to them.',
     labels: [...new Map(RULES.map((r) => [r.id + r.to, { rule: r.id, label: r.to }])).values()],
     files: changed,
     kept,

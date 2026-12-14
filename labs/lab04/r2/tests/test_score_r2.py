@@ -27,11 +27,20 @@ def pack(tmp_path, frozen=True, n=6):
 
 
 def write_service(evidence, base, final):
-    steps = {"Step 0": {"items": [{"task_id": k, "score": v} for k, v in base.items()]},
-             "Step 3": {"items": [{"task_id": k, "score": v} for k, v in final.items()]}}
-    (evidence / "main1" / "per-task.json").write_text(json.dumps({"steps": steps}), encoding="utf-8")
-    (evidence / "main1" / "collect.json").write_text(json.dumps({"reward_events": [
-        {"step": 0, "full_valid_mean_reward": 0.4}, {"step": 3, "full_valid_mean_reward": 0.6}]}), encoding="utf-8")
+    def step(run_id, scores):
+        return {"run_id": run_id, "attempt": 1, "status": "completed", "result_counts": {"errored": 0},
+                "items": [{"task_id": k, "score": v, "status": "pass" if v >= 0.5 else "fail"} for k, v in scores.items()]}
+    steps = {"Step 0": step("r0", base), "Step 3": step("r3", final)}
+    job = {"id": "ftjob-1", "eval": "eval-1", "status": "succeeded", "fine_tuned_model": "ft-model"}
+    (evidence / "main1" / "training-submit.json").write_text(json.dumps({"response": {"id": "ftjob-1"}}), encoding="utf-8")
+    (evidence / "main1" / "per-task.json").write_text(json.dumps(
+        {"job": "ftjob-1", "eval": "eval-1", "job_status": "succeeded", "fine_tuned_model": "ft-model",
+         "attempt_starts": [100], "attempt": 1, "step0_attempt": 1, "ambiguous_steps": [], "steps": steps}),
+        encoding="utf-8")
+    (evidence / "main1" / "collect.json").write_text(json.dumps({
+        "job": job, "attempt_starts": [100], "reward_events": [
+            {"step": 0, "full_valid_mean_reward": 0.4, "attempt": 1},
+            {"step": 3, "full_valid_mean_reward": 0.6, "attempt": 1}]}), encoding="utf-8")
 
 
 def test_report_pairs_step0_and_final_per_task(tmp_path, monkeypatch):
@@ -55,7 +64,7 @@ def test_report_refuses_missing_task_and_unfrozen_split(tmp_path, monkeypatch):
     monkeypatch.setattr(s, "DATA", data)
     monkeypatch.setattr(s, "EVIDENCE", evidence)
     write_service(evidence, {"t0": 1.0}, {"t0": 1.0})
-    with pytest.raises(SystemExit, match="lack a service result"):
+    with pytest.raises(SystemExit, match="exactly once"):
         s.report(Namespace(run="main1", tuned="tuned-main1", frontier="frontier"))
     data2, _, _ = pack(tmp_path / "b", frozen=False)
     monkeypatch.setattr(s, "DATA", data2)

@@ -1262,7 +1262,10 @@ T79 probe RFT job `probe4` (generator 1.3.0, 83 training tasks, the 20-task cali
 T79 difficulty signals on the generator 1.3.0 calibration split (20 tasks): gpt-oss-120b and gpt-6-astra on the existing deployments, BuildCoordinator job J892, **settled USD 5.154328**: gpt-oss-120b used 122,028 input and 62,656 output tokens (USD 0.055898), gpt-6-astra 120,748 input and 77,819 output tokens (USD 5.098430), at the rates of the preliminary probe ([oss120b](lab04/t79/calibration-oss120b-g130.json), [frontier](lab04/t79/calibration-frontier-g130.json)); MAI-Thinking-1 on the short-lived deployment `fsi-lab04-maithink-79d`, created and deleted (02:47:49 UTC) by BuildCoordinator job J893, **settled USD 1.444280**: 120,748 input (USD 0.241496) and 150,348 output tokens (USD 1.202784) at USD 2 and USD 8 per million ([receipt](lab04/t79/calibration-maithinking-g130.json), [deletion](lab04/t79/signals/fsi-lab04-maithink-79d-delete.json)).
 
 <!-- T79 main RFT run main1 -->
-T79 main RFT run `main1` (MAI-Code-1.1-Flash, Developer tier, 1 epoch, 83 training tasks, the frozen 40-task test split as the validation file, `ftjob-1418667cd2984c53b972db75bb7d26c3`, submitted 04:51:08 UTC on 13 December 2026): **estimate USD 760** (19.0 job-hours, the service's own estimated finish for this job, at USD 40 per Developer job-hour as in [T75 pricing](lab04/t75-retry1/pricing.json)); the 26 job-hour cost guard bounds it at about USD 1,040 (lead decisions Q55 and Q56, [pre-registration](lab04/t79/main1-preregistration.md)). Settled from the service's billed-hours event, or 'Job started' to end, when the job ends.
+T79 main RFT run `main1` (MAI-Code-1.1-Flash, Developer tier, 1 epoch, 83 training tasks, the frozen 40-task test split as the validation file, `ftjob-1418667cd2984c53b972db75bb7d26c3`, submitted 04:51:08 UTC on 13 December 2026): **estimate USD 760** (19.0 job-hours, the service's own estimated finish for this job, at USD 40 per Developer job-hour as in [T75 pricing](lab04/t75-retry1/pricing.json)); the 26 job-hour cost guard bounds it at about USD 1,040 (lead decisions Q55 and Q56, [pre-registration](lab04/t79/main1-preregistration.md)). **Settled estimate USD 1,013.01**: cancelled under the O32 stall rule at 06:18:37 UTC on 14 December 2026, 25.325 h after 'Job started' (04:59:06 UTC on 13 December) at USD 40 per Developer job-hour. Attempt 1 ran 14.866 h (USD 594.64) to 'Job failed. (attempt 1)' at 19:51:04 UTC; the service's retry ran 10.459 h with no training step. The service reported no billed-hours event, so whether the failed attempt or the stalled retry billed is UNVERIFIED; this is the upper bound ([collect](lab04/t79/main1/collect.json), [cancel](lab04/t79/main1/cancel.json)).
+
+<!-- T79 main RFT run main2 -->
+T79 main RFT run `main2` (O32 resubmission of main1's identical recipe and seed 956002718 after main1's service retry stalled; main1 was cancelled at 06:18:36 UTC on 14 December 2026, [receipt](lab04/t79/main1/cancel.json); its own line above is settled from the service's billing events once collected). MAI-Code-1.1-Flash, Global training tier, 1 epoch, 83 training tasks, the frozen 40-task test split as the validation file, `ftjob-c174e6c485c24513876ac8aa07a75220`, submitted 06:21:41 UTC on 14 December 2026: **estimate USD 1,520** (19.0 job-hours as for main1, at USD 80 per Global RFT hour, meter 'MAI code flash 11 RFT Gl Unit' in the [dated price list](v2/hc1/training_prices.json)); the 30-hour cost guard (O32 rule 2) bounds it at about USD 2,400. No spend limit applies (O19, O30). Settled from the service's billed-hours event, or 'Job started' to end, when the job ends.
 
 <!-- T79 frontier reference on the frozen test split -->
 T79 frontier reference `gpt-6-astra` on the frozen 40-task test split (pre-registered reference, scored while main1 trains; no decision depends on it), on the existing shared deployment (no new resource), BuildCoordinator job J1014 started 13 December 2026: **settled USD 10.284180** (estimate was USD 10.40): 241,508 input and 157,382 output tokens at USD 10 and USD 50 per million as in the preliminary probe, 40 answers and no request errors ([receipt](lab04/t79/test-frontier.json)).
@@ -1455,20 +1458,131 @@ Sources: [rate receipt](lab00/prices.json),
 - 2026-12-13T17:24:31+00:00: T83 `b-code-e1-lr03` SFT, estimated USD 57.852911. UTF-8 training-file bytes divided by 3, plus 50% margin; planning estimate, not measured tokens. 1 epochs, USD 3.60/million training tokens ([dated pricing basis](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)). [Operation intent](round3/training/b-code-e1-lr03/intent.json). Reconcile against terminal telemetry; this is not an invoice. Terminal receipt: `failed`, 0 reported training tokens; settled estimate USD 0.000000, replacing the earlier estimate. [Terminal summary](round3/training/b-code-e1-lr03/summary.json). Service telemetry, not an invoice.
 
 <!-- T83 training b-code-e2-lr03 -->
-- 2026-12-13T17:24:49+00:00: T83 `b-code-e2-lr03` SFT, estimated USD 115.705822. UTF-8 training-file bytes divided by 3, plus 50% margin; planning estimate, not measured tokens. 2 epochs, USD 3.60/million training tokens ([dated pricing basis](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)). [Operation intent](round3/training/b-code-e2-lr03/intent.json). Reconcile against terminal telemetry; this is not an invoice.
+- 2026-12-13T17:24:49+00:00: T83 `b-code-e2-lr03` SFT, estimated USD 115.705822. UTF-8 training-file bytes divided by 3, plus 50% margin; planning estimate, not measured tokens. 2 epochs, USD 3.60/million training tokens ([dated pricing basis](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)). [Operation intent](round3/training/b-code-e2-lr03/intent.json). Reconcile against terminal telemetry; this is not an invoice. Terminal receipt: `failed`, 0 reported training tokens; settled estimate USD 0.000000, replacing the earlier estimate. [Terminal summary](round3/training/b-code-e2-lr03/summary.json). Service telemetry, not an invoice.
 
 <!-- T83 training b-code-e3-lr03 -->
-- 2026-12-13T17:25:10+00:00: T83 `b-code-e3-lr03` SFT, estimated USD 173.558732. UTF-8 training-file bytes divided by 3, plus 50% margin; planning estimate, not measured tokens. 3 epochs, USD 3.60/million training tokens ([dated pricing basis](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)). [Operation intent](round3/training/b-code-e3-lr03/intent.json). Reconcile against terminal telemetry; this is not an invoice.
+- 2026-12-13T17:25:10+00:00: T83 `b-code-e3-lr03` SFT, estimated USD 173.558732. UTF-8 training-file bytes divided by 3, plus 50% margin; planning estimate, not measured tokens. 3 epochs, USD 3.60/million training tokens ([dated pricing basis](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)). [Operation intent](round3/training/b-code-e3-lr03/intent.json). Reconcile against terminal telemetry; this is not an invoice. Terminal receipt: `failed`, 0 reported training tokens; settled estimate USD 0.000000, replacing the earlier estimate. [Terminal summary](round3/training/b-code-e3-lr03/summary.json). Service telemetry, not an invoice.
 
 
 <!-- T83 bs1-r1 amendment -->
 T83 Q79 batch-size-one recovery plan: the A-extract epoch1/2/3 grid has an estimated USD 403.841592 training envelope. Conditional recovery for all four packs would total USD 1579.724230; other packs qualify only after an original terminal out-of-memory failure. These planning totals are not paid operations or additional reservations. Each actual operation receives its own estimate and terminal reconciliation below. The unchanged UTF-8 byte estimate and [dated token-rate basis](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) are detailed in the [prospective amendment](round3/recovery/bs1-r1/amendment.json). No recovery request has been sent at this entry.
 
 <!-- T83 recovery bs1-r1 a-extract-e1-lr03-bs1-r1 -->
-- 2026-12-13T18:21:34+00:00 (admitted): Recovery `a-extract-e1-lr03-bs1-r1`: USD 67.306932 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-extract-e1-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+- 2026-12-13T18:21:34+00:00 (admitted): Recovery `a-extract-e1-lr03-bs1-r1`: USD 67.306932 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-extract-e1-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 10719996 reported training tokens; settled estimate USD 38.591986, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/a-extract-e1-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
 
 <!-- T83 recovery bs1-r1 a-extract-e2-lr03-bs1-r1 -->
-- 2026-12-13T18:22:12+00:00 (admitted): Recovery `a-extract-e2-lr03-bs1-r1`: USD 134.613864 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-extract-e2-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+- 2026-12-13T18:22:12+00:00 (admitted): Recovery `a-extract-e2-lr03-bs1-r1`: USD 134.613864 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-extract-e2-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 21439992 reported training tokens; settled estimate USD 77.183971, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/a-extract-e2-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
 
 <!-- T83 recovery bs1-r1 a-extract-e3-lr03-bs1-r1 -->
-- 2026-12-13T18:23:01+00:00 (admitted): Recovery `a-extract-e3-lr03-bs1-r1`: USD 201.920796 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-extract-e3-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+- 2026-12-13T18:23:01+00:00 (admitted): Recovery `a-extract-e3-lr03-bs1-r1`: USD 201.920796 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-extract-e3-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 32159988 reported training tokens; settled estimate USD 115.775957, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/a-extract-e3-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
+
+<!-- T83 recovery bs1-r1 a-code-e1-lr03-bs1-r1 -->
+- 2026-12-13T22:04:53+00:00 (admitted): Recovery `a-code-e1-lr03-bs1-r1`: USD 61.894033 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 10118526 reported training tokens; settled estimate USD 36.426694, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
+
+<!-- T83 recovery bs1-r1 b-code-e1-lr03-bs1-r1 -->
+- 2026-12-13T22:11:50+00:00 (admitted): Recovery `b-code-e1-lr03-bs1-r1`: USD 57.852911 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 10543956 reported training tokens; settled estimate USD 37.958242, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
+
+<!-- T83 recovery bs1-r1 b-extract-e1-lr03-bs1-r1 -->
+- 2026-12-13T22:24:20+00:00 (admitted): Recovery `b-extract-e1-lr03-bs1-r1`: USD 76.233496 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 12038903 reported training tokens; settled estimate USD 43.340051, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/b-extract-e1-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
+
+<!-- T83 recovery bs1-r1 a-code-e2-lr03-bs1-r1 -->
+- 2026-12-14T00:22:02+00:00 (admitted): Recovery `a-code-e2-lr03-bs1-r1`: USD 123.788066 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 20237052 reported training tokens; settled estimate USD 72.853387, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/a-code-e2-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
+
+<!-- T83 recovery bs1-r1 b-extract-e2-lr03-bs1-r1 -->
+- 2026-12-14T00:20:36+00:00 (admitted): Recovery `b-extract-e2-lr03-bs1-r1`: USD 152.466991 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/). Terminal receipt: `succeeded`, 24077806 reported training tokens; settled estimate USD 86.680102, replacing the earlier estimate. [Terminal summary](round3/recovery/bs1-r1/training/b-extract-e2-lr03-bs1-r1/summary.json). Service telemetry, not an invoice.
+
+<!-- T83 recovery bs1-r1 b-code-e2-lr03-bs1-r1 -->
+- 2026-12-14T00:23:02+00:00 (admitted): Recovery `b-code-e2-lr03-bs1-r1`: USD 115.705822 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+
+<!-- T83 recovery bs1-r1 a-code-e3-lr03-bs1-r1 -->
+- 2026-12-14T00:25:23+00:00 (admitted): Recovery `a-code-e3-lr03-bs1-r1`: USD 185.682100 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+
+<!-- T83 recovery bs1-r1 b-extract-e3-lr03-bs1-r1 -->
+- 2026-12-14T00:26:15+00:00 (admitted): Recovery `b-extract-e3-lr03-bs1-r1`: USD 228.700487 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/b-extract-e3-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+
+<!-- T83 recovery bs1-r1 b-code-e3-lr03-bs1-r1 -->
+- 2026-12-14T00:27:19+00:00 (admitted): Recovery `b-code-e3-lr03-bs1-r1`: USD 173.558732 training estimate, batch size 1, LR 0.3; planning bytes estimate, not an invoice. [Operation intent](round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json). [Dated training rate](https://azure.microsoft.com/en-us/pricing/details/azure-openai/).
+
+
+<!-- T83 validation hosting a-extract-e1-lr03-bs1-r1 -->
+Validation host `fsi-r3-a-extract-e1-bs1-83v1`: estimate up to USD 1.20 at USD 0.30/hour, owner T83, delete by 2026-12-14T05:31:56.119694+00:00. Inference is logged separately. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+
+<!-- T83 validation hosting a-code-e1-lr03-bs1-r1 -->
+Validation host `fsi-r3-a-code-e1-bs1-83v1`: estimate up to USD 1.20 at USD 0.30/hour, owner T83, delete by 2026-12-14T05:32:09.748719+00:00. Inference is logged separately. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+<!-- T83 validation a-code-e1-lr03-bs1-r1 sample0 -->
+- 2026-12-14T01:37:17+00:00: T83 `a-code-e1-lr03-bs1-r1` validation sample 0, 300 first requests, USD 0.887888 planning estimate. Input bytes/2; maximum output budget; hosting accounted separately. [Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt.
+
+<!-- T83 validation a-extract-e1-lr03-bs1-r1 sample0 -->
+- 2026-12-14T01:37:53+00:00: T83 `a-extract-e1-lr03-bs1-r1` validation sample 0, 300 first requests, USD 0.882259 planning estimate. Input bytes/2; maximum output budget; hosting accounted separately. [Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt.
+
+
+<!-- T83 validation hosting settled a-code-e1-lr03-bs1-r1 -->
+`fsi-r3-a-code-e1-bs1-83v1` deleted at 2026-12-14T02:02:31.998770+00:00; observed hosting window 0.4865 hours, USD 0.1460 estimated. The unused estimate is released; this is not an invoice. [Cleanup receipt](round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1/state.json).
+
+
+<!-- T83 validation hosting settled a-extract-e1-lr03-bs1-r1 -->
+`fsi-r3-a-extract-e1-bs1-83v1` deleted at 2026-12-14T02:03:30.368038+00:00; observed hosting window 0.5060 hours, USD 0.1518 estimated. The unused estimate is released; this is not an invoice. [Cleanup receipt](round3/recovery/bs1-r1/hosting/a-extract-e1-lr03-bs1-r1/state.json).
+
+
+<!-- T83 validation hosting a-extract-e2-lr03-bs1-r1 -->
+Validation host `fsi-r3-a-extract-e2-bs1-83v1`: estimate up to USD 1.20 at USD 0.30/hour, owner T83, delete by 2026-12-14T08:04:05.071562+00:00. Inference is logged separately. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+
+<!-- T83 validation hosting b-code-e1-lr03-bs1-r1 -->
+Validation host `fsi-r3-b-code-e1-bs1-83v1`: estimate up to USD 1.20 at USD 0.30/hour, owner T83, delete by 2026-12-14T08:04:09.799417+00:00. Inference is logged separately. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+
+<!-- T87 HC-1 LoRA target -->
+T87 HC-1 spike: one gpt-oss-120b LoRA target `fsi-hc1-lora-87a` on 2 x H100_80GB GlobalManagedCompute, estimate up to USD 30 (2 GPUs x USD 7.91/GPU-hour x at most about 1.9 hours, guard delete-by at creation + 100 minutes plus cleanup). Adapter deployments add no separate GPU charge ([adapter billing](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview#billing-quota-and-limits)). Owner T87, logged 2026-12-14T04:23:43+00:00. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+<!-- T83 validation a-extract-e2-lr03-bs1-r1 sample0 -->
+- 2026-12-14T04:09:43+00:00: T83 `a-extract-e2-lr03-bs1-r1` validation sample 0, 300 planned first requests, USD 0.882259 planning estimate. Input bytes/2; maximum output budget; hosting accounted separately. [Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt. Capture interrupted after 16 saved first answers; sample one did not start. This is the original full-sample planning estimate, not an executed-request count. [Interrupted capture](round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1200-reconciliation.json).
+
+
+<!-- T83 validation hosting settled a-extract-e2-lr03-bs1-r1 -->
+`fsi-r3-a-extract-e2-bs1-83v1` deleted at 2026-12-14T04:28:50.562177+00:00; observed hosting window 0.3878 hours, USD 0.1163 estimated. The unused estimate is released; this is not an invoice. [Cleanup receipt](round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/state.json).
+
+<!-- T87 HC-1 serverless gpt-oss-120b check -->
+T87 HC-1: create untuned gpt-oss-120b on serverless Global Standard, one short call, delete. Estimate under USD 0.01 (pay per token, one call). Owner T87, logged 2026-12-14T04:50:33+00:00. Estimate, not an invoice.
+
+<!-- T87 HC-1 LoRA target settled -->
+T87 HC-1: `fsi-hc1-lora-87a` and both adapters are deleted; the target was confirmed absent at 2026-12-14T05:31:59Z. Observed hosting window 04:24:54Z to 05:31:59Z: 1.12 hours x 2 GPUs x USD 7.91/GPU-hour = USD 17.69 estimated. The unused USD 12.31 of the USD 30 estimate is released. Estimate, not an invoice. [Deletion receipt](v2/hc1/run.json).
+
+<!-- T87 HC-1 agentic RFT probes -->
+T87 HC-1 agentic RFT access probes, 2026-12-14T05:57Z to 06:23Z: two tool-using RFT jobs were accepted and cancelled before any training step (`ftjob-2a35c4b6a10c41979ba288781d08f78f`, MAI-Code-1.1-Flash Developer, cancelled 06:01:47Z; `ftjob-523c3b0871ad4632a27a7f508b57981a`, gpt-oss-120b Global, cancelled 06:22:51Z). Six other submissions were rejected with HTTP 400 and created nothing. RFT bills training hours (USD 40/hour MAI Developer, USD 80/hour gpt-oss-120b Global, [dated meters](v2/hc1/training_prices.json)). No training started, so the estimate is USD 0, with an upper bound of USD 10 if the preprocessing minutes were billed. The Agent Optimizer checks (list, estimate, one rejected create) are free. Estimate, not an invoice. [Probe receipts](v2/hc1/).
+
+
+<!-- T83 validation b-code-e1-lr03-bs1-r1 sample0 -->
+- 2026-12-14T04:09:35+00:00: T83 `b-code-e1-lr03-bs1-r1` validation sample 0, 300 first requests, USD 0.875770 planning estimate. Input bytes/2; maximum output budget; hosting accounted separately. [Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt. Capture interrupted after 91 saved first answers; sample one did not start. This is the original full-sample planning estimate, not an executed-request count. [Interrupted capture](round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/lifecycle/J1200-reconciliation.json).
+
+
+<!-- T83 validation hosting settled b-code-e1-lr03-bs1-r1 -->
+`fsi-r3-b-code-e1-bs1-83v1` deleted at 2026-12-14T05:19:17.958039+00:00; observed hosting window 1.2267 hours, USD 0.3680 estimated. The unused estimate is released; this is not an invoice. [Cleanup receipt](round3/recovery/bs1-r1/hosting/b-code-e1-lr03-bs1-r1/state.json).
+
+<!-- T83 validation hosting b-extract-e1-lr03-bs1-r1 -->
+Validation host `fsi-r3-b-extract-e1-bs1-83v1`: estimate up to USD 1.20 at USD 0.30/hour, owner T83, delete by 2026-12-14T11:06:10.847372+00:00. Inference is logged separately. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+
+<!-- T83 validation b-extract-e1-lr03-bs1-r1 sample0 -->
+- 2026-12-14T07:14:57+00:00: T83 `b-extract-e1-lr03-bs1-r1` validation sample 0, 300 first requests, USD 0.887002 planning estimate. Input bytes/2; maximum output budget; hosting accounted separately. [Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt. Capture stopped after 51 saved first answers; sample 1 did not start. The 300 requests above are the original planning count, not the executed count. Saved service usage: 184128 input and 122869 output tokens, USD 0.049750 estimated at the dated rate. The unused planning estimate is released; this is not an invoice. [Interrupted capture](round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/lifecycle/J1248-reconciliation.json).
+
+
+<!-- T83 validation hosting settled b-extract-e1-lr03-bs1-r1 -->
+`fsi-r3-b-extract-e1-bs1-83v1` deleted at 2026-12-14T07:33:21.794736+00:00; observed hosting window 0.4157 hours, USD 0.1247 estimated. The unused estimate is released; this is not an invoice. [Cleanup receipt](round3/recovery/bs1-r1/hosting/b-extract-e1-lr03-bs1-r1/state.json).
+
+<!-- T83 validation hosting a-extract-e3-lr03-bs1-r1 -->
+Validation host `fsi-r3-a-extract-e3-bs1-83v1`: estimate up to USD 1.20 at USD 0.30/hour, owner T83, delete by 2026-12-14T12:51:47.251358+00:00. Inference is logged separately. Estimate, not an invoice. [Dated rate](lab00/prices.json).
+
+<!-- T83 measurement hosting a-code-e1-resume2 -->
+- T83 `fsi-r3-measure-a-code-e1-resume2` (validation, a-code): hosting estimate USD 5.400000; delete by 2026-12-15T03:24:55.168433+00:00. [Dated rate](lab00/prices.json). Inference logged separately; not an invoice.
+
+<!-- T83 measurement hosting a-extract-e1-resume2 -->
+- T83 `fsi-r3-measure-a-extract-e1-resume2` (validation, a-extract): hosting estimate USD 5.400000; delete by 2026-12-15T03:25:00.620053+00:00. [Dated rate](lab00/prices.json). Inference logged separately; not an invoice.
+
+<!-- T83 validation a-extract-e3-lr03-bs1-r1 sample0 -->
+- 2026-12-14T08:59:35+00:00: T83 `a-extract-e3-lr03-bs1-r1` validation sample 0, 300 first requests, USD 0.882259 planning estimate. Input bytes/2; maximum output budget; hosting accounted separately. [Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt. Q93 attempt 2 stopped after 181 saved first answers; sample 1 did not start. The 300 requests above are the original planning count, not the executed count. Saved service usage: 635527 input and 279772 output tokens; USD 0.128418 estimated at the dated rate. The unused planning estimate is released; this is not an invoice. The retained diagnostic identifies a 90-second Azure CLI GET identity-check timeout; the underlying delay is UNVERIFIED. No third attempt is authorized. [Interrupted capture](round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/J1261-reconciliation.json).
+
+<!-- T83 validation hosting settled a-extract-e3-lr03-bs1-r1 -->
+`fsi-r3-a-extract-e3-bs1-83v1` deleted at 2026-12-14T09:49:23.319582+00:00; observed hosting window 0.9435 hours, USD 0.2831 estimated. The unused estimate is released; this is not an invoice. [Cleanup receipt](round3/recovery/bs1-r1/hosting/a-extract-e3-lr03-bs1-r1/state.json).

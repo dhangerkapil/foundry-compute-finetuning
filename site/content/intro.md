@@ -1,7 +1,7 @@
 ---
-slug: /
+slug: /overview
 sidebar_position: 1
-sidebar_label: Home
+sidebar_label: Overview
 title: FSI fine-tuning workshop on Microsoft Foundry
 description: A hands-on workshop that shows which steps of a financial services workflow are worth fine-tuning in Microsoft Foundry, with before/after evidence.
 ---

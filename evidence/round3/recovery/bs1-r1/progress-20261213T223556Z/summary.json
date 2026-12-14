@@ -1,0 +1,130 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1328,
+      "kind": "job_status",
+      "path": "evidence/round3/recovery/bs1-r1/progress-20261213T223556Z/a-code-e1-lr03-bs1-r1-status.json",
+      "sha256": "d7195142fc5d89cc00154e40fa41cad297866caa9f0166d92d6e0b6a318cb6c1",
+      "source_ignored_path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/a-code-e1-lr03-bs1-r1-status.json",
+      "source_sha256": "d7195142fc5d89cc00154e40fa41cad297866caa9f0166d92d6e0b6a318cb6c1"
+    },
+    {
+      "bytes": 2550,
+      "kind": "job_events",
+      "path": "evidence/round3/recovery/bs1-r1/progress-20261213T223556Z/a-code-e1-lr03-bs1-r1-events.json",
+      "sha256": "e51f8857ebbf6de69e58a3b3df6fed4d5933a042d697ae709c6f43a53a33cedd",
+      "source_ignored_path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/a-code-e1-lr03-bs1-r1-events.json",
+      "source_sha256": "e51f8857ebbf6de69e58a3b3df6fed4d5933a042d697ae709c6f43a53a33cedd"
+    },
+    {
+      "bytes": 1279,
+      "kind": "job_status",
+      "path": "evidence/round3/recovery/bs1-r1/progress-20261213T223556Z/b-code-e1-lr03-bs1-r1-status.json",
+      "sha256": "b61109fd3a089e59b6fb06873686043bb115d94a0ee4924d72a075fc9718d94a",
+      "source_ignored_path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/b-code-e1-lr03-bs1-r1-status.json",
+      "source_sha256": "b61109fd3a089e59b6fb06873686043bb115d94a0ee4924d72a075fc9718d94a"
+    },
+    {
+      "bytes": 1022,
+      "kind": "job_events",
+      "path": "evidence/round3/recovery/bs1-r1/progress-20261213T223556Z/b-code-e1-lr03-bs1-r1-events.json",
+      "sha256": "1106312ed7c2c103204d12591a3f74b54b20a5dc83b69ee29fc6c33625f65bb6",
+      "source_ignored_path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/b-code-e1-lr03-bs1-r1-events.json",
+      "source_sha256": "1106312ed7c2c103204d12591a3f74b54b20a5dc83b69ee29fc6c33625f65bb6"
+    },
+    {
+      "bytes": 224,
+      "kind": "service_result_csv",
+      "path": "evidence/round3/recovery/bs1-r1/progress-20261213T223556Z/file-13c0a9dd05f44ac0944ab1642abb3a4f.csv",
+      "sha256": "f039e87f55f5a018c057ff0d609ffb27ba574bbff64f82a0a5e063cdbd6e467b",
+      "source_ignored_path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/a-code-e1-lr03-bs1-r1/file-13c0a9dd05f44ac0944ab1642abb3a4f.csv",
+      "source_sha256": "f039e87f55f5a018c057ff0d609ffb27ba574bbff64f82a0a5e063cdbd6e467b"
+    }
+  ],
+  "checkpoint_error_provenance": {
+    "note": "Both existing sanitized local observation receipts recorded BadRequestError from the checkpoint endpoint; no checkpoint response body or server diagnostic was retained.",
+    "source_ignored_receipts": [
+      {
+        "path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/a-code-e1-lr03-bs1-r1.json",
+        "sha256": "cbb13680bc0e4a91ff425c55efec12708ec94733f5fae6387c83aeddef9a282a"
+      },
+      {
+        "path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z/b-code-e1-lr03-bs1-r1.json",
+        "sha256": "7d1dcac0c9a5ce3fc8c82f33c10a5d478adbfffd5b9ba47342985b6417f49117"
+      }
+    ]
+  },
+  "followup_basis": "O29: two hours after the observed finetuning-start event; recheck actual training progress before making a completion forecast.",
+  "followup_due_utc": "2026-12-14T00:09:56+00:00",
+  "jobs": {
+    "a-code-e1-lr03-bs1-r1": {
+      "checkpoint_endpoint_result": "BadRequestError",
+      "checkpoints_available": false,
+      "event_count": 9,
+      "finetuning_start_event_id": "ftevent-547fdf63c0d54fc6b01e9408113480be",
+      "finetuning_started_at": "2026-12-13T22:09:56+00:00",
+      "job_id": "ftjob-1026c384267144db9190a04bdb853376",
+      "measured_finish_utc": null,
+      "measured_throughput_steps_per_second": null,
+      "observed_at": "2026-12-13T22:35:54.013903+00:00",
+      "status_observed": "running",
+      "training_success_observed": false
+    },
+    "b-code-e1-lr03-bs1-r1": {
+      "checkpoint_endpoint_result": "BadRequestError",
+      "checkpoints_available": false,
+      "event_count": 3,
+      "finetuning_start_event_id": null,
+      "finetuning_started_at": null,
+      "job_id": "ftjob-36e6eb9ce3dd4e9d8fa25ecb76c29c10",
+      "measured_finish_utc": null,
+      "measured_throughput_steps_per_second": null,
+      "observed_at": "2026-12-13T22:35:59.130221+00:00",
+      "status_observed": "pending",
+      "training_success_observed": false
+    }
+  },
+  "kind": "interim-training-progress-observation",
+  "measured_finish_utc": null,
+  "measured_throughput_steps_per_second": null,
+  "preserved_at": "2026-12-13T22:48:06.486241+00:00",
+  "provenance": {
+    "note": "Ignored source paths identify the local observation origin only. Every public evidence reference below resolves to a copied file in this directory.",
+    "source_snapshot_ignored_path": "outputs/T83/secondary-telemetry/20261213T223439.464270Z"
+  },
+  "result_file_observation": {
+    "candidate_id": "a-code-e1-lr03-bs1-r1",
+    "columns": [
+      "step",
+      "checkpoint_save_step",
+      "epoch",
+      "grad_norm",
+      "learning_rate",
+      "train_loss",
+      "total_flos",
+      "avg_train_loss",
+      "train_runtime",
+      "train_samples_per_second",
+      "train_steps_per_second",
+      "eval_loss",
+      "eval_runtime",
+      "eval_samples_per_second",
+      "eval_steps_per_second"
+    ],
+    "data_rows": 0,
+    "delivery_lag_seconds": null,
+    "download_completed_at": "2026-12-13T22:35:56.731992+00:00",
+    "file_id": "file-13c0a9dd05f44ac0944ab1642abb3a4f",
+    "interpretation": "The result file is header-only. No measured progress or completion forecast is available. A header-only delivery does not prove that training has stalled.",
+    "numeric_metric_rows": 0,
+    "service_timestamps_available": false,
+    "step_rows": 0
+  },
+  "schema_version": 1,
+  "scope": "Service status, event telemetry and result-file header only. This is an interim observation, not a final training outcome.",
+  "service_estimated_finish_is_measured": false,
+  "snapshot_label": "20261213T223556Z",
+  "task": "T83",
+  "training_outcome": "pending",
+  "training_success_observed": false
+}

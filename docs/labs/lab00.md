@@ -292,7 +292,7 @@ such as the number of **epochs**, or passes through the training data
 The equivalent command is:
 
 ```powershell
-.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/lab00/train.jsonl --validation-file data/lab00/validation.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab00-intents-team01 --owner-task LAB00-TEAM01 --journal-dir outputs/submissions/lab00-team01
+.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/lab00/train.jsonl --validation-file data/lab00/validation.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab00-intents-team01 --owner-task LAB00-TEAM01 --journal-dir outputs/submissions/lab00-team01 --execute --approve-billable
 ```
 
 Use your own team identifier. The notebook and CLI save journals so repeating

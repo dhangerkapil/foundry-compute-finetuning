@@ -550,6 +550,34 @@ def test_customer_directives_change_only_prose_and_have_hash_receipts(source, tm
     assert guide.read_bytes() == original
 
 
+def test_build_tool_identifier_rewrite_records_hashes_and_fails_when_stale(source, tmp_path):
+    relative = "labs/lab04/r2/chain_r2.py"
+    original = (b'AGENTBUS = Path("x") / "agentbus.cmd"\n'
+                b'def bus():\n    return [str(AGENTBUS), "tool"]\nMY_AGENTBUS_X = 1\n')
+    path = source / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(original)
+    subprocess.run(["git", "-C", str(source), "add", relative], check=True)
+    destination, report = export(source, tmp_path)
+    copy.restore_copy(destination, allow_over_budget=True)
+    delivered = (destination / relative).read_bytes()
+    assert b"AGENTBUS =" not in delivered and b"str(AGENTBUS)" not in delivered
+    assert b"COORDINATOR_CLI = " in delivered and b"str(COORDINATOR_CLI)" in delivered
+    assert b"MY_AGENTBUS_X" in delivered
+    receipt = report["transformations"][relative]
+    assert receipt["kind"] == "customer_code_identifiers"
+    assert receipt["source_sha256"] == copy.sha256(original)
+    assert receipt["delivered_sha256"] == copy.sha256(delivered)
+    assert receipt["code_changes"] == [{"rule": "build_tool_identifier", "before": "AGENTBUS",
+                                        "after": "COORDINATOR_CLI", "count": 2}]
+    assert copy.customer_code("labs/other.py", original) == (original, [])
+    test_file = b'monkeypatch.setattr(chain_r2, "AGENTBUS", wrapper)\n'
+    rewritten, changes = copy.customer_code("labs/lab04/r2/tests/test_chain_recovery.py", test_file)
+    assert rewritten == b'monkeypatch.setattr(chain_r2, "COORDINATOR_CLI", wrapper)\n' and changes[0]["count"] == 1
+    with pytest.raises(ValueError, match="Stale customer code rewrite"):
+        copy.customer_code(relative, b"print('no constant')\n")
+
+
 def test_unrecognized_coordination_directives_fail_and_attributions_cannot_expand(monkeypatch):
     with pytest.raises(ValueError, match="Unresolved customer coordination directive"):
         copy.customer_coordination("docs/labs/new.md", b"Run AgentBus to proceed.")

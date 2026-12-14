@@ -1,0 +1,67 @@
+{
+  "task": "T83",
+  "operation_id": "a-extract-e3-attempt2",
+  "attempt": 2,
+  "candidate_id": "a-extract-e3-lr03-bs1-r1",
+  "decision": "Q93",
+  "started_at": "2026-12-14T08:42:25.676277+00:00",
+  "checked_at": "2026-12-14T08:43:29.022618+00:00",
+  "original_failure": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b.json",
+    "sha256": "876698fa40a406fdaf428544ae63237281d1c44d9800b4d7f053f06f55f089bc"
+  },
+  "original_absence": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/lifecycle/0805530af4494471ad3d65e25d6a961b-absence-check.json",
+    "sha256": "b6c3ce19d97c364ceac386a90dc60c3d7aefcc59a38c1ef1ff63a8ddcae31d6c"
+  },
+  "archived_stop": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/attempts/a-extract-e3-attempt2/old-stop.json",
+    "sha256": "4133d61a676a9aa21277778ac3a8edcbafb5a8ee08f764ca7eb6008d25ad89de"
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "resource_scope": "exact_deployment",
+      "resource_name": "fsi-r3-a-extract-e3-bs1-83v1",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "resource_url_sha256": "a93492cd4ab09cb189c07be82a6033a3d6543237c5045292625cda154ecab6f5",
+      "returncode": 1,
+      "error_code": "NotFound"
+    },
+    {
+      "method": "GET",
+      "resource_scope": "parent_deployment_inventory",
+      "resource_name": "fsi-r3-a-extract-e3-bs1-83v1",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "resource_url_sha256": "33ba3bca67327b63f9a0c956b0629f75d8288965e9cf1febe242d503cb6a9058",
+      "returncode": 0,
+      "error_code": null
+    }
+  ],
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "resource_name": "fsi-r3-a-extract-e3-bs1-83v1",
+  "confirmed_absent": true,
+  "no_live_owner": true,
+  "no_host_intent_request_or_answer": true,
+  "source_hashes": {
+    "labs/round3/training_window.py": "28cdb61bf3e6c536f51e6a35a3bec95fcc3339fffa5026d52da8be4ad7836453",
+    "labs/round3/terminal_collection.py": "ac19802b49b7bfd7a0fd3a198ef7c43401a248ed7cb5690aa886536a770e5365",
+    "labs/round3/ledger.py": "6d187f12deee6472471231da96e9524d9125799eab66d1e847ca12b1cac8dc58",
+    "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+    "labs/round3/recover_grid.py": "98c998c98d6b598e368f9203a45895ffce861b84cdcb42bee2abaf2bed3f4a3b",
+    "labs/round3/recovery_guard.py": "a93526965a3494b3d6aeb6c5340671566cfdf70f2e52042a4c65104b3d45eb81",
+    "labs/round3/guard.py": "43a8cd13fc1a1610b875d1fb0e0ed688062a6fe0c90a6d2232740d2f18c94aac",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "harness/fsi_ft/cleanup.py": "417ac6fd31d448a37bca130e1a3ecc42845e3dc93dbc7bbdd50b5e428390213a",
+    "labs/round2/model_identity.py": "1cc81a30c42c72bef869803096aa40c1b1f9ca3a4c4fa00c4b01bacd47868598",
+    "labs/round2/scoped_host.py": "9951cace97a6b5ae0e753dea600a89a9d1dfb36c32eb994afddf55f4eedd425f",
+    "labs/round3/resource_recovery.py": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+    "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b"
+  },
+  "validator_sha256": "978777340a7a2e02b0e5d7bff2d6959b64ca6b388b36e8191b398cd8ba0fb7cc",
+  "automatic_retry": false,
+  "max_runtime_seconds": 15000,
+  "host_lifetime_seconds": 14400,
+  "original_failure_cause": "UNVERIFIED",
+  "cloud_mutations": 0
+}

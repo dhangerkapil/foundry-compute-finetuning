@@ -1,4 +1,4 @@
-"""Build the paired before/after pack specified in docs/PLAN.md section 7."""
+"""Build the paired before/after pack specified in the build plan (not published) section 7."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import json
 import math
 import os
 from pathlib import Path
+import tempfile
 from typing import Any, Mapping
 from urllib.parse import urlsplit
 
@@ -29,7 +30,7 @@ _CROSS_SERVING_WARNING = (
     "This observed cross-serving difference does not isolate the effect of fine-tuning."
 )
 _SOURCES = [
-    ("Workshop evidence contract", "docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab"),
+    ("Workshop evidence contract", "the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab"),
     ("Training telemetry is supporting evidence", "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown"),
     ("Microsoft Foundry cost management", "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management"),
 ]
@@ -569,6 +570,130 @@ def _plots(base: dict, tuned: dict, metrics: dict, intervals: dict, config: dict
     return files
 
 
+def _journal_snapshot(path: Path) -> tuple[bytes, list[dict]]:
+    """Verify one byte capture, so appending writers cannot mix two snapshots."""
+    from .ledger import ExperimentLedger
+    raw = path.read_bytes()
+    with tempfile.TemporaryDirectory(prefix=".hillclimb-source-") as temporary:
+        captured = ExperimentLedger(temporary)
+        captured.path.write_bytes(raw)
+        return raw, captured.read()
+
+
+def _journal_reference(raw: bytes, events: list[dict]) -> dict:
+    return {"path": "source-ledger.jsonl", "sha256": hashlib.sha256(raw).hexdigest(),
+            "event_count": len(events)}
+
+
+def _archived_journal(directory: Path) -> tuple[bytes, list[dict]] | None:
+    """Read a hash-bound archive, retaining original lineage across re-exports."""
+    marker = directory / "ledger-snapshot.json"
+    archive = directory / "source-ledger.jsonl"
+    reference = None
+    if marker.exists():
+        snapshot = json.loads(marker.read_bytes())
+        if not isinstance(snapshot, dict):
+            raise ValueError("Invalid evidence snapshot marker")
+        reference = snapshot.get("source_ledger")
+    if reference is None:
+        if archive.exists() or archive.is_symlink():
+            raise ValueError("Archived source ledger has no snapshot binding")
+        return None
+    if not isinstance(reference, dict) or reference.get("path") != archive.name:
+        raise ValueError("Invalid archived source ledger reference")
+    if not archive.resolve().is_relative_to(directory.resolve()):
+        raise ValueError("Archived source ledger must stay inside its evidence directory")
+    if not archive.is_file():
+        raise ValueError("Archived source ledger is missing")
+    raw, events = _journal_snapshot(archive)
+    if reference != _journal_reference(raw, events):
+        raise ValueError("Archived source ledger binding mismatch")
+    return raw, events
+
+
+def _hillclimb_snapshot(config: Mapping, directory: Path, output: Path) -> tuple[dict[str, bytes], int] | None:
+    """Validate and stage optional V2 artifacts before touching an old pack."""
+    if "hillclimb_attempts" not in config and "hillclimb_ledger" not in config:
+        if _archived_journal(output) is not None:
+            raise ValueError("Preserve archived source ledger history; a source ledger is required")
+        return None
+    if "hillclimb_attempts" in config and "hillclimb_ledger" in config:
+        raise ValueError("Provide hillclimb_attempts or hillclimb_ledger, not both")
+    from .ledger import ExperimentLedger
+    from .hillclimb_reports import render_hillclimb
+    source_raw = None
+    if "hillclimb_ledger" in config:
+        source = ExperimentLedger(directory / config["hillclimb_ledger"])
+        source_directory = source.directory
+        if source_directory.resolve() == output.resolve():
+            raise ValueError("Export into a separate directory from the authoritative source ledger")
+        archived = _archived_journal(source_directory)
+        source_raw, source_events = archived if archived is not None else _journal_snapshot(source.path)
+        attempts = [event for event in source_events if event["event"] == "attempt"]
+    else:
+        attempts, source_events = config["hillclimb_attempts"], []
+        source_directory = directory
+    if not isinstance(attempts, list) or not attempts or any(not isinstance(row, dict) for row in attempts):
+        raise ValueError("V2 evidence requires at least one recorded attempt object")
+    reserved = {"event", "event_id", "sequence", "previous_hash", "event_hash",
+                "schema_version", "recorded_at_utc", "package_hash"}
+    previous_ledger = ExperimentLedger(output)
+    old_events = previous_ledger.read()
+    if old_events and not (output / "ledger-snapshot.json").exists():
+        raise ValueError("Export into a separate directory; an authoritative development ledger already exists here")
+    if any(row["event"] != "attempt" for row in old_events):
+        raise ValueError("Export into a separate directory; do not overwrite an authoritative sealed journal")
+    old_archive = _archived_journal(output)
+    if old_archive is not None and (source_raw is None or not source_raw.startswith(old_archive[0])):
+        raise ValueError("Preserve archived source ledger history; it cannot be removed, truncated or replaced")
+    existing = {row["attempt_id"]: row for row in old_events}
+    incoming_ids = [row.get("attempt_id") for row in attempts]
+    if any(not isinstance(value, str) or not value for value in incoming_ids) or len(set(incoming_ids)) != len(incoming_ids):
+        raise ValueError("Evidence attempts require unique explicit attempt_id values")
+    if set(existing) - set(incoming_ids):
+        raise ValueError("Output ledger contains attempts absent from this evidence configuration")
+    payloads = [{key: value for key, value in attempt.items() if key not in reserved} for attempt in attempts]
+    measurement_files = {}
+    for payload in payloads:
+        previous = existing.get(payload["attempt_id"])
+        if previous is not None and {key: value for key, value in previous.items() if key not in reserved} != payload:
+            raise ValueError("An existing evidence attempt changed; preserve its original ledger")
+        if payload.get("measurement_source"):
+            reference = payload["measurement_source"]
+            digest = reference.get("sha256", "")
+            name = reference.get("path")
+            if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest) or name != f"measurements/{digest}.json":
+                raise ValueError("Invalid measurement snapshot reference")
+            measurement = source_directory / name
+            if not measurement.resolve().is_relative_to(source_directory.resolve()):
+                raise ValueError("Measurement snapshot must stay inside its source ledger")
+            content = measurement.read_bytes()
+            if hashlib.sha256(content).hexdigest() != digest:
+                raise ValueError("Measurement snapshot hash mismatch")
+            measurement_files[name] = content
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # A sibling has the same relative-link depth as the final output folder.
+    with tempfile.TemporaryDirectory(prefix=".hillclimb-stage-", dir=output.parent) as temporary:
+        stage = Path(temporary)
+        if previous_ledger.path.exists():
+            (stage / "ledger.jsonl").write_bytes(previous_ledger.path.read_bytes())
+        ledger = ExperimentLedger(stage)
+        for payload in payloads:
+            if payload["attempt_id"] not in existing:
+                ledger.append(payload)
+        ledger.rebuild_markdown()
+        render_hillclimb(ledger.attempts(), stage, events=source_events)
+        names = ("ledger.jsonl", "ledger.md", "hillclimb.png", "pareto.png", "gates.md")
+        files = {name: (stage / name).read_bytes() for name in names}
+        snapshot = {"sealed_authority": False, "purpose": "read-only evidence projection"}
+        if source_raw is not None:
+            snapshot["source_ledger"] = _journal_reference(source_raw, source_events)
+            files["source-ledger.jsonl"] = source_raw
+        files["ledger-snapshot.json"] = (json.dumps(snapshot, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+        files.update(measurement_files)
+        return files, len(ledger.attempts())
+
+
 def build_evidence(config: str | Path | Mapping, output_dir: str | Path) -> dict:
     """Build a pack from saved run_evaluation results, without network calls.
 
@@ -586,6 +711,10 @@ def build_evidence(config: str | Path | Mapping, output_dir: str | Path) -> dict
     Optional run.telemetry.dedicated_gpu_cost keeps GPU lifetime estimates
     separate. A final amount requires a matching local deletion receipt; it
     never supplies a token price or participates in break-even arithmetic.
+    Optional hillclimb_attempts (a list of complete ledger attempt objects) or
+    hillclimb_ledger (a ledger directory relative to this config) adds the V2
+    ledger, hillclimb.png, pareto.png and gates.md. Historical scores are never
+    automatically treated as V2 gate passes.
     Paths inside a config file are relative to that file. Synthetic live runs
     require paired realistic results; fixture packs may show them unavailable.
     """
@@ -595,6 +724,7 @@ def build_evidence(config: str | Path | Mapping, output_dir: str | Path) -> dict
         config = read_json(config_path)
     else:
         directory, config = Path.cwd(), dict(config)
+    hillclimb_snapshot = _hillclimb_snapshot(config, directory, Path(output_dir).resolve())
     base, tuned = _read(config["base"], directory), _read(config["tuned"], directory)
     pairing_caveat = _validate_pair(base, tuned, pairing_caveat=config.get("pairing_caveat"))
     fixture = bool(config.get("fixture", False))
@@ -861,6 +991,18 @@ def build_evidence(config: str | Path | Mapping, output_dir: str | Path) -> dict
         manifest["mcnemar"] = mcnemar([r["gold"] == r["prediction"] for r in base["rows"]],
                                       [r["gold"] == r["prediction"] for r in tuned["rows"]])
     artifact_names = ["scorecard.md", "scorecard.html", "examples.md", "cost_latency.md"] + chart_files
+    if hillclimb_snapshot is not None:
+        files, count = hillclimb_snapshot
+        for name, content in files.items():
+            (output / name).parent.mkdir(parents=True, exist_ok=True)
+            (output / name).write_bytes(content)
+        additions = list(files)
+        artifact_names += additions
+        manifest["hillclimb"] = {"attempts": count, "artifacts": additions,
+                                 "sealed_authority": False}
+        snapshot = json.loads(files["ledger-snapshot.json"])
+        if "source_ledger" in snapshot:
+            manifest["hillclimb"]["source_ledger"] = snapshot["source_ledger"]
     manifest["artifacts_sha256"] = {name: hashlib.sha256((output / name).read_bytes()).hexdigest()
                                    for name in sorted(artifact_names)}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")

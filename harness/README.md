@@ -33,20 +33,28 @@ before they wait for processing. Set `--owner-task` to your lab ID, such as `LAB
 |---|---|
 | `check-env [--model gpt-oss-20b] [--output report.json]` | Read-only authentication, project, deployments, catalog and quota inventory |
 | `deploy-base --name NAME --model-version VERSION [--model MODEL] [--sku SKU] [--owner-task TASK]` | Create and wait for a base or tuned deployment |
-| `sft submit --training-file train.jsonl --validation-file val.jsonl [--model MODEL] [--training-type global] [--hyperparameters params.json] [--suffix NAME] [--owner-task TASK] [--journal-dir DIRECTORY]` | Validate, check split leakage, upload and submit SFT |
-| `rft submit --training-file train.jsonl --model MODEL --grader grader.json [--validation-file val.jsonl] [--training-type developer] [--journal-dir DIRECTORY]` | Submit RFT using a model-compatible grader |
+| `sft submit --training-file train.jsonl --validation-file val.jsonl --execute --approve-billable [--model MODEL] [--training-type global] [--hyperparameters params.json] [--suffix NAME] [--owner-task TASK] [--journal-dir DIRECTORY]` | Validate, check split leakage, upload and submit SFT |
+| `rft submit --training-file train.jsonl --model MODEL --grader grader.json --execute --approve-billable [--validation-file val.jsonl] [--training-type developer] [--journal-dir DIRECTORY]` | Submit RFT using a model-compatible grader |
 | `sft status JOB_ID [--wait --timeout 3600]` | Read status or wait with a timeout; also available under `rft` |
 | `sft events JOB_ID` / `sft checkpoints JOB_ID` | Read training telemetry and checkpoints |
 | `sft results JOB_ID --output outputs/results` | Download result files |
 | `sft cancel JOB_ID` | Request cancellation; check the returned status |
 | `eval ...` | Evaluate a frozen test set; full example below |
 | `evidence --config CONFIG --output DIRECTORY` | Build all before/after artifacts offline |
+| `hillclimb --config CONFIG --output DIRECTORY [--root .]` | Verify frozen development measurements, evaluate gates and append an experiment ledger offline |
+| `hillclimb-policy --contract CONTRACT --config POLICY --output DIRECTORY [--root .]` | Freeze metadata slices, metric, thresholds, SLA and escalation applicability before measuring candidates |
+| `hillclimb --stage baseline --config CONFIG --output DIRECTORY [--root .]` | Record baseline or current-incumbent headroom before training, without a candidate |
 | `cleanup [--name NAME] [--execute]` | Preview recorded cleanup actions; explicit execute enables deletion |
 
 `--env-file PATH` is a global option and goes before the subcommand. Names created
 by this workshop follow `fsi-<lab>-<purpose>-<short-id>`. Deployment SKUs and training
 types are distinct parameters. Supported combinations vary by model; verify them
 against the [documented contracts and sources](../docs/HARNESS_API.md).
+
+Training submission requires both billable flags before authentication or upload.
+The facilitator supplies approval for a workshop delivery. See the
+[hill-climb API guide](../docs/HILLCLIMB_API.md) for the five splits, gate definitions,
+ledger, sealed-final lock and historical chart commands.
 
 Example deployment command, after replacing the catalog version:
 
@@ -157,7 +165,7 @@ outcome and is never automatically repeated. Reconcile pending receipts using th
 To keep an experiment's upload and job receipts together, use `--journal-dir`:
 
 ```powershell
-python -m fsi_ft sft submit --training-file outputs/train.jsonl --validation-file outputs/validation.jsonl --owner-task LAB0 --journal-dir outputs/submissions/lab0-run-01
+python -m fsi_ft sft submit --training-file outputs/train.jsonl --validation-file outputs/validation.jsonl --owner-task LAB0 --journal-dir outputs/submissions/lab0-run-01 --execute --approve-billable
 ```
 
 Repeat that exact command to resume. After checking the previous job's state and
@@ -183,6 +191,24 @@ all recorded jobs are terminal, including jobs excluded by a `--name` filter.
 If cancellation is still pending, run cleanup again after checking job status.
 Managed Compute requires a separate checked lab recipe; the extension points
 raise `NotImplementedError` ([Managed Compute guide](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed)).
+
+## Hill-climb companion skill
+
+[`skills/fsi-hillclimb`](skills/fsi-hillclimb/SKILL.md) is an agent skill that
+walks a hill climb (R0 to R5 and a sealed final) on this harness, one approved
+step at a time. Its only billable action is `climb.py train`, which wraps the
+harness submit in `run_training` and needs `--execute --approve-billable`. The
+Managed Compute and hosted-agent lanes are marked pending until HC-2 and HC-6
+ship. Install it where your coding agent discovers skills, then rehearse offline
+with simulated scores:
+
+```powershell
+python harness/skills/fsi-hillclimb/scripts/climb.py install --target .
+python harness/skills/fsi-hillclimb/scripts/climb.py dry-run --use-case uc2-b --output outputs/hillclimb/uc2-b-dry-run
+```
+
+See the skill's [install guide](skills/fsi-hillclimb/README.md) and
+[hill-climb API](../docs/HILLCLIMB_API.md).
 
 ## Sources
 

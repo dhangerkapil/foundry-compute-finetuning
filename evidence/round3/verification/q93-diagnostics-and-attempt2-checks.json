@@ -1,0 +1,66 @@
+{
+  "task": "T83",
+  "kind": "Q93-diagnostics-and-one-use-attempt2-offline-checks",
+  "recorded_at": "2026-12-14T08:33:04.875263+00:00",
+  "tests": [
+    {
+      "job": "J1254",
+      "passed": 16,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "36da219be8685448738fbe7f615519af29983a1f98b42e811260a4aee4247f5a",
+      "test_names": [
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[live_owner]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[host_intent]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[host_state]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[local_plan]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[public_plan]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[sample0_intent]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_refuses_any_previous_work[sample1_answer]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_no_work_requires_exclusive_lifecycle_lock",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_checks_committed_archive_before_one_bounded_child_and_restores_stop[0]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_checks_committed_archive_before_one_bounded_child_and_restores_stop[1]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_launch_exception_restores_stop_without_repeating",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_refuses_before_stop_removal_when_prerequisite_fails[uncommitted_plan]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_refuses_before_stop_removal_when_prerequisite_fails[uncommitted_archive]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_refuses_before_stop_removal_when_prerequisite_fails[changed_stop]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_run_refuses_before_stop_removal_when_prerequisite_fails[already_invoked]",
+        "scripts.tests.test_t83_retry_aextract_e3::test_prepare_uses_only_get_and_names_exact_absent_resource"
+      ]
+    },
+    {
+      "job": "J1255",
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "bedfccb4570829622c8114ab62653c1902c0fd2b43ea6e3922807c06e108bc9b",
+      "test_names": [
+        "scripts.tests.test_t83_diagnostics::test_full_failure_redacts_identifiers_and_secrets",
+        "scripts.tests.test_t83_diagnostics::test_observer_keeps_frozen_return_and_thread_diagnostics"
+      ]
+    }
+  ],
+  "source_hashes": {
+    "scripts/t83_diagnostics.py": "7d642d9ce3d9f8b9725b2b8d4f88d917546ed47a0bda1426b872fa5a46731b6d",
+    "scripts/t83_observer/sitecustomize.py": "d77363c7117ec8c83f11ea390fd126f599f7ce36ce7d4ea1f4275037b0f846d2",
+    "scripts/t83_retry_aextract_e3.py": "e728f2735c0a124df0221886ae77d30e8f2be64488fe8ae3033f7a3f0fa3e07f",
+    "scripts/tests/test_t83_diagnostics.py": "cc8b3097b29875d205aec709113dba94db2308e452f809de85a50691a8c43b80",
+    "scripts/tests/test_t83_retry_aextract_e3.py": "0741dd43a48101a654cac8b88d2136841f2cce8955f888d16d77460bac6fe833"
+  },
+  "earlier_attempt": {
+    "job": "J1252",
+    "passed": 2,
+    "disposition": "Repeated after case-insensitive secret redaction was added; J1255 checks final bytes."
+  },
+  "cloud_calls": 0,
+  "held_out_items_read": false,
+  "validator_changed": false,
+  "retry_launched": false,
+  "gate_helper_reuse": "Uses the existing enabled() stop-switch helper; no private CLI path is duplicated in the new wrapper.",
+  "final_verification": {
+    "job": "J1256",
+    "status": "passed",
+    "passed": 18,
+    "xml_sha256": "740c5a32c51f5311f67b9a590080bc6e364a9bee793068b4c41000a250728b04"
+  }
+}

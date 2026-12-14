@@ -172,7 +172,8 @@ def upload_file(settings: Any, path: str | Path, *, client: Any = None,
 
 def _submit(settings: Any, *, model: str, training_file: str, validation_file: str | None,
             training_type: str, method: dict[str, Any], suffix: str | None,
-            client: Any, journal_path: str | Path | None, on_created: Any = None) -> dict[str, Any]:
+            client: Any, journal_path: str | Path | None, on_created: Any = None,
+            seed: int | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "model": _id(model, "model"), "training_file": _id(training_file, "training_file"),
         "method": method, "extra_body": {"trainingType": _training_type(training_type)},
@@ -185,6 +186,11 @@ def _submit(settings: Any, *, model: str, training_file: str, validation_file: s
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", suffix):
             raise ValueError("suffix must contain 1 to 64 letters, digits, underscores or hyphens")
         payload["suffix"] = suffix
+    if seed is not None:
+        # The service's reproducibility seed; a resubmitted recipe passes the earlier job's seed.
+        if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**31 - 1:
+            raise ValueError("seed must be an integer from 0 to 2147483647")
+        payload["seed"] = seed
     sdk = _client(settings, client).with_options(max_retries=0)
     result = _one_post(settings, {**payload, "api_version": API_VERSION},
                        lambda: sdk.fine_tuning.jobs.create(**payload), journal_path, "job")
@@ -209,7 +215,7 @@ def submit_rft(settings: Any, training_file: str, *, model: str, grader: dict[st
                hyperparameters: dict[str, Any] | None = None, suffix: str | None = None,
                response_format: dict[str, Any] | None = None,
                client: Any = None, journal_path: str | Path | None = None,
-               on_created: Any = None) -> dict[str, Any]:
+               on_created: Any = None, seed: int | None = None) -> dict[str, Any]:
     if not isinstance(grader, dict) or not grader.get("type"):
         raise ValueError("grader must be a JSON object with a type; verify model compatibility first")
     reinforcement: dict[str, Any] = {"grader": grader}
@@ -219,7 +225,7 @@ def submit_rft(settings: Any, training_file: str, *, model: str, grader: dict[st
         reinforcement["response_format"] = response_format
     return _submit(settings, model=model, training_file=training_file, validation_file=validation_file,
                    training_type=training_type, method={"type": "reinforcement", "reinforcement": reinforcement},
-                   suffix=suffix, client=client, journal_path=journal_path, on_created=on_created)
+                   suffix=suffix, client=client, journal_path=journal_path, on_created=on_created, seed=seed)
 
 
 def get_job(settings: Any, job_id: str, *, client: Any = None) -> dict[str, Any]:

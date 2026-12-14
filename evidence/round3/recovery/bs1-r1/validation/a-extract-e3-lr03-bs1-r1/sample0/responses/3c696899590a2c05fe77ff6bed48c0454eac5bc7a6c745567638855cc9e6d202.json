@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "0497cde477cac053f9997b3d7ba32b032d4cca712078a18c64bfb943c55c091f",
+    "record_id": "a-extract-r3val-0143",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "8c92d5590705bd52e6743cd0342bf184c98dff05386284ffe3e4f0a035ec4f8f",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date        | Description                                        | Amount\n------------+----------------------------------------------------+-------\n10 Sep 2026 | FIXTURESON HOBBY STORE STORE 5597 PLACEHOLDER S CO | 59.82 "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-a-extract-e3-bs1-83v1",
+    "identity_sha256": "c7649e369e350a6ee3c7ca6c212b9f591f40d84aa9153e3721eeaaa9aa0944a3"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Fixtureson Hobby Store\", \"aggregator\": \"none\", \"city\": \"PLACEHOLDER S\", \"state\": \"CO\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"5597\", \"channel\": \"in_store\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 2.024415099993348,
+    "prompt_tokens": 692,
+    "completion_tokens": 466,
+    "total_tokens": 1158,
+    "finish_reason": "stop",
+    "request_id": "a91dc956-94cf-41d2-a161-63e6c0d9b43f",
+    "response_id": "chatcmpl-a91dc956-94cf-41d2-a161-63e6c0d9b43f",
+    "model_reported": "rp-641ffac1d27f47965f8e5cec79161f47-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have a raw card transaction descriptor: \"FIXTURESON HOBBY STORE STORE 5597 PLACEHOLDER S CO\". Amount 59.82.\n\nWe need to parse details.\n\nMerchant_name: Should be Title Case without aggregator prefix, store number, location, phone or URL. The descriptor has: \"FIXTURESON HOBBY STORE STORE 5597 PLACEHOLDER S CO\". Title Case for the name would be \"Fixtureson Hobby Store\". We drop \"STORE 5597\" as store number. We keep location, which is \"PLACEHOLDER S CO\". That presumably means Placeholders S, CO. That is city: \"PLACEHOLDER S\"? Maybe the city is \"PLACEHOLDER S\". There is a space before CO. So city unknown? The city is \"PLACEHOLDER S\". Is that correct? We see \"PLACEHOLDER S CO\" meaning Placeholders S, CO. This is a city and state. The state is CO. So city: \"PLACEHOLDER S\", state: \"CO\", country: \"US\" because a 2-letter state code.\n\nAggregator: None, because no asterisk prefix.\n\nPhone: Not present.\n\nURL: No URL.\n\nStore_number: digits after # or STORE. We have \"STORE 5597\". So store_number: \"5597\".\n\nChannel: in_store because it has a store number and location. There's no mention of online or recurring. So channel: \"in_store\".\n\nDescriptor_type: direct (no aggregator prefix, ATM not indicated). So direct.\n\nWe must verify the merchant name: \"Fixtureson Hobby Store\". Title Case without aggregator prefix, store number, location, phone or URL. That matches: we keep name only. The descriptor also includes \"STORE 5597\", just removed.\n\nThus JSON.\n\nCheck if the city could be \"PLACEHOLDER S\". Yes.\n\nReturn JSON.\n\n",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "3c696899590a2c05fe77ff6bed48c0454eac5bc7a6c745567638855cc9e6d202",
+    "sample_index": 0
+  },
+  "response_sha256": "a793220385dbde0b8a6707c9b9f7f9c2e2f9aab9a939ea90630489a1f0cb9b45"
+}

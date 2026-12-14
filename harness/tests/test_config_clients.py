@@ -331,7 +331,8 @@ def test_sft_cli_checks_split_paths_before_upload(settings, monkeypatch, tmp_pat
     submit = Mock(return_value={"id": "fixture-job"})
     monkeypatch.setattr(jobs, "upload_file", upload)
     monkeypatch.setattr(jobs, "submit_sft", submit)
-    assert main(["sft", "submit", "--training-file", str(train), "--validation-file", str(validation)]) == 0
+    assert main(["sft", "submit", "--training-file", str(train), "--validation-file", str(validation),
+                 "--execute", "--approve-billable"]) == 0
     assert upload.call_count == 2
     assert submit.call_args.kwargs["validation_file"] == "validation-file"
 
@@ -347,5 +348,6 @@ def test_sft_cli_rejects_leakage_before_any_upload(settings, monkeypatch, tmp_pa
     monkeypatch.setattr(Settings, "load", lambda _path: settings)
     upload = Mock()
     monkeypatch.setattr(jobs, "upload_file", upload)
-    assert main(["sft", "submit", "--training-file", str(train), "--validation-file", str(validation)]) == 2
+    assert main(["sft", "submit", "--training-file", str(train), "--validation-file", str(validation),
+                 "--execute", "--approve-billable"]) == 2
     upload.assert_not_called()

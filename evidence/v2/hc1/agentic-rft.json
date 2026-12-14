@@ -1,0 +1,261 @@
+{
+  "accepted_jobs": 1,
+  "cleanup": {
+    "list_openai": {
+      "body": {
+        "code": "404",
+        "message": "Resource not found"
+      },
+      "code": "404",
+      "message": "Error code: 404 - {'error': {'code': '404', 'message': 'Resource not found'}}",
+      "status_code": 404,
+      "type": "NotFoundError"
+    },
+    "list_project": {
+      "body": null,
+      "code": null,
+      "message": "'FineTuningJob' object has no attribute 'user_provided_suffix'",
+      "status_code": null,
+      "type": "AttributeError"
+    },
+    "project/train": "deleted",
+    "project/val": "deleted"
+  },
+  "finished_at": "2026-12-14T06:01:50+00:00",
+  "grader_url": "https://example.com/fsi-hc1-grader",
+  "grader_validate": {
+    "openai": {
+      "error": {
+        "body": {
+          "code": "404",
+          "message": "Resource not found"
+        },
+        "code": "404",
+        "message": "Error code: 404 - {'error': {'code': '404', 'message': 'Resource not found'}}",
+        "status_code": 404,
+        "type": "NotFoundError"
+      },
+      "status": "error"
+    },
+    "project": {
+      "response": {
+        "grader": {
+          "input": null,
+          "name": "fsi_endpoint_grader",
+          "operation": null,
+          "reference": null,
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "methods": {
+    "agentic": {
+      "reinforcement": {
+        "grader": {
+          "name": "fsi_endpoint_grader",
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    },
+    "endpoint_only": {
+      "reinforcement": {
+        "grader": {
+          "name": "fsi_endpoint_grader",
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        }
+      },
+      "type": "reinforcement"
+    },
+    "tools_only": {
+      "reinforcement": {
+        "grader": {
+          "input": "{{sample.output_text}}",
+          "name": "exact",
+          "operation": "eq",
+          "reference": "{{item.reference_answer}}",
+          "type": "string_check"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    }
+  },
+  "rows": {
+    "train": 10,
+    "validation": 10
+  },
+  "started_at": "2026-12-14T05:56:47+00:00",
+  "still_running": [],
+  "submissions": [
+    {
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "openai",
+      "skipped": "upload failed",
+      "submitted_at": "2026-12-14T05:57:34+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "agentic"
+    },
+    {
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "openai",
+      "skipped": "upload failed",
+      "submitted_at": "2026-12-14T05:57:34+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "tools_only"
+    },
+    {
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "openai",
+      "skipped": "upload failed",
+      "submitted_at": "2026-12-14T05:57:34+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "endpoint_only"
+    },
+    {
+      "accepted": false,
+      "error": {
+        "body": {
+          "code": "invalidPayload",
+          "message": "Endpoint grader is not supported in this region or subscription."
+        },
+        "code": "invalidPayload",
+        "message": "Error code: 400 - {'error': {'code': 'invalidPayload', 'message': 'Endpoint grader is not supported in this region or subscription.'}}",
+        "status_code": 400,
+        "type": "BadRequestError"
+      },
+      "model": "MAI-Code-1.1-Flash-2026-09-15",
+      "model_label": "MAI-Code-1.1-Flash",
+      "route": "project",
+      "submitted_at": "2026-12-14T05:57:34+00:00",
+      "trainingType": "developerTier",
+      "variant": "agentic"
+    },
+    {
+      "accepted": true,
+      "cancel_requested_at": "2026-12-14T06:01:47+00:00",
+      "events": [
+        {
+          "created_at": 1797228053,
+          "level": "info",
+          "message": "Preprocessing completed for file validation file."
+        },
+        {
+          "created_at": 1797228052,
+          "level": "info",
+          "message": "Preprocessing running for file validation file."
+        },
+        {
+          "created_at": 1797227933,
+          "level": "info",
+          "message": "Preprocessing completed for file training file."
+        },
+        {
+          "created_at": 1797227932,
+          "level": "info",
+          "message": "Preprocessing running for file training file."
+        },
+        {
+          "created_at": 1797227854,
+          "level": "info",
+          "message": "Job enqueued. Waiting for jobs ahead to complete."
+        }
+      ],
+      "final_status": "cancelled",
+      "job_id": "ftjob-2a35c4b6a10c41979ba288781d08f78f",
+      "model": "MAI-Code-1.1-Flash-2026-09-15",
+      "model_label": "MAI-Code-1.1-Flash",
+      "route": "project",
+      "status": "running",
+      "submitted_at": "2026-12-14T05:57:36+00:00",
+      "trainingType": "developerTier",
+      "variant": "tools_only"
+    },
+    {
+      "accepted": false,
+      "error": {
+        "body": {
+          "code": "invalidPayload",
+          "message": "Endpoint grader is not supported in this region or subscription."
+        },
+        "code": "invalidPayload",
+        "message": "Error code: 400 - {'error': {'code': 'invalidPayload', 'message': 'Endpoint grader is not supported in this region or subscription.'}}",
+        "status_code": 400,
+        "type": "BadRequestError"
+      },
+      "model": "MAI-Code-1.1-Flash-2026-09-15",
+      "model_label": "MAI-Code-1.1-Flash",
+      "route": "project",
+      "submitted_at": "2026-12-14T05:57:37+00:00",
+      "trainingType": "developerTier",
+      "variant": "endpoint_only"
+    }
+  ],
+  "suffix": "hc1-agentic-87",
+  "tool_url": "https://example.com/fsi-hc1-tool",
+  "uploads": {
+    "openai/train": {
+      "error": {
+        "body": {
+          "code": "404",
+          "message": "Resource not found"
+        },
+        "code": "404",
+        "message": "Error code: 404 - {'error': {'code': '404', 'message': 'Resource not found'}}",
+        "status_code": 404,
+        "type": "NotFoundError"
+      }
+    },
+    "openai/val": {
+      "error": {
+        "body": {
+          "code": "404",
+          "message": "Resource not found"
+        },
+        "code": "404",
+        "message": "Error code: 404 - {'error': {'code': '404', 'message': 'Resource not found'}}",
+        "status_code": 404,
+        "type": "NotFoundError"
+      }
+    },
+    "project/train": {
+      "id": "file-9c5836282818488fbcd84a8882ad1ac1",
+      "status": "processed"
+    },
+    "project/val": {
+      "id": "file-491dbad6c68f4f2991c028c6cb802d0d",
+      "status": "processed"
+    }
+  },
+  "watch_seconds": 240
+}

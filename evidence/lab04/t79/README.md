@@ -106,7 +106,7 @@ committed ([pre-registration](main1-preregistration.md), commit c2e6f8c):
 Developer tier, 1 epoch, 83 training tasks, and the frozen 40-task test split
 as the validation file ([request](main1/training-request.json),
 [response](main1/training-submit.json)). The service's own estimated finish
-was 19.0 hours after submission; the cost guard cancels at 26 job-hours. The
+was 19.0 hours after submission; the cost guard was set to cancel at 26 job-hours, later extended to 52 hours after submission (see below). The
 final step is the evaluated model, whatever the validation curve shows.
 
 Pace at 08:26 UTC ([progress](main1/progress.json)): training started at
@@ -114,6 +114,51 @@ Pace at 08:26 UTC ([progress](main1/progress.json)): training started at
 minutes each. At 33 minutes a step on average, 11 steps take about 6.6
 training hours, far inside the guard. The step count is an assumption: T75
 trained 40 rows in 5 steps at batch size 4, so 83 rows give about 11.
+That assumption was wrong: attempt 1 reached step 20 at 19:29 UTC.
+
+Attempt 1 then failed at 19:51 UTC with no error detail, and the service
+retried by itself: preprocessing (retry 1) at 19:58 and training (retry 1)
+at 20:05 UTC ([retry receipt](main1/retry.json)). The lead extended the cost
+guard to 52 hours after submission, an absolute deadline of
+2026-12-15T08:51:05Z, before any held-out result existed (O31,
+[amendment 1](main1-preregistration.md)). Nothing else changed: the final
+step is still the evaluated model, and no reward is read for any decision.
+Whether the failed attempt billed training hours is recorded when the job
+ends.
+
+The retry then logged no step event at all. Under the lead's stall rule
+(O32, set at 00:40 UTC on 14 Dec), no step event by 06:00 UTC means the
+retry is stalled. The check at 06:09 UTC found the job still running with no
+step since the retry started ([check](main1/o32-check.json)), so main1 was
+cancelled at 06:18:36 UTC ([cancel receipt](main1/cancel.json)). It has no
+deployable model. Its attempt-1 rewards are descriptive only.
+
+The descriptive record ([scorecard](main1/scorecard.json)) uses attempt 1's
+own service evaluations, because the retry reached no step. On the 40 frozen
+test tasks, Step 0 passed 18 (45%, Wilson 95% interval 30.7% to 60.2%, mean
+reward 0.450) and Step 20 passed 22 (55%, 39.8% to 69.3%, mean reward
+0.549). This is not a before/after result: attempt 1 left no model to deploy,
+so no paired interval is reported and no claim is made. main2 is the
+evaluated run.
+
+## Main run `main2`
+
+The identical recipe, resubmitted at 06:21:41 UTC on 14 December 2026 as
+`ftjob-c174e6c485c24513876ac8aa07a75220`
+([request](main2/training-request.json), [response](main2/training-submit.json),
+[amendment 2](main1-preregistration.md)). `run_r2.py submit --same-as main1`
+checks before any upload that the model, hyperparameters, grader, pass
+threshold and the prepared files' hashes equal main1's, and reuses main1's
+seed (956002718, kept by the service). Only two things differ. The training
+tier is Global, which O32 prefers for capacity and the service accepted. The
+cost guard is 30 hours from submission, to 2026-12-15T12:21:41Z
+([guard](main2/watch-guard.json)). main2's final step is the evaluated model.
+
+Pace at 09:37 UTC ([progress](main2/progress.json)): training started at
+06:57 UTC, the Step 0 evaluation ended at 07:57, and steps 1 to 3 took 28 to
+31 minutes each. The projection is about 13.6 training hours for 21 steps,
+finishing about 20:34 UTC on 14 December, inside the guard. This is pace
+only; no reward is read for any decision.
 
 The pre-registered frontier reference was scored on the frozen test split
 while main1 trained; no decision depends on it. `gpt-6-astra` passed 33 of
@@ -181,6 +226,9 @@ outputs are evaluation evidence only, never training data (O1 rule 6).
 | `replay/<run>/` | Uploaded task rows and the service's saved answers, for offline replay |
 | `replay/manifest.json`, `replay-check.json` | Hashes, sources and replay commands; the offline replay result |
 | `main1/progress.json` | Main run pace: minutes per step and projected training hours |
+| `main1/o32-check.json`, `main1/cancel.json` | The O32 stall check (pace only) and main1's cancel receipt |
+| `main1/scorecard.json` | main1's descriptive service record: attempt 1's Step 0 and Step 20 on the frozen test tasks, no claim |
+| `main2/progress.json`, `main2/watch-guard.json` | main2's pace and its 30-hour guard deadline |
 | `test-<key>.json` | Deployed pass@1 on the frozen test split, with every answer's outcome |
 | `calibration-<model>-<generator>.json` | Difficulty signals on the calibration split, with every answer's outcome |
 | `spend.json` | Cost estimates per operation; the ledger is [SPEND.md](../../SPEND.md) |

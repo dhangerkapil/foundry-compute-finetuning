@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "0497cde477cac053f9997b3d7ba32b032d4cca712078a18c64bfb943c55c091f",
+    "record_id": "a-extract-r3val-0122",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "cdd49406354d0482b39b19003f5c218eb7483900d2a5c141bb191bf2db3f7f99",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                                                          | Amount\n-----------+--------------------------------------------------------------------------------------+-------\n06/14/2026 | ASHGROVE-TEST BUSINESS SC RECURRING ASHGROVETESTBUSINESSSCHOOL.EXAMPLE 3125550109 MN | 154.58"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-a-extract-e3-bs1-83v1",
+    "identity_sha256": "c7649e369e350a6ee3c7ca6c212b9f591f40d84aa9153e3721eeaaa9aa0944a3"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Ashgrove-Test Business Sc\", \"aggregator\": \"none\", \"city\": \"UNKNOWN\", \"state\": \"MN\", \"country\": \"US\", \"phone\": \"312-555-0109\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"recurring\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 2.853487100044731,
+    "prompt_tokens": 705,
+    "completion_tokens": 333,
+    "total_tokens": 1038,
+    "finish_reason": "stop",
+    "request_id": "d512d3d4-7ff2-4034-81bb-079676e091d5",
+    "response_id": "chatcmpl-d512d3d4-7ff2-4034-81bb-079676e091d5",
+    "model_reported": "rp-641ffac1d27f47965f8e5cec79161f47-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We need to parse \"ASHGROVE-TEST BUSINESS SC RECURRING ASHGROVETESTBUSINESSSCHOOL.EXAMPLE 3125550109 MN\"\n\nIt includes an aggregator prefix? It says \"ASHGROVE-TEST BUSINESS SC\". Usually aggregator prefix is before the asterisk, like SP*, but here it's \"ASHGROVE-TEST BUSINESS SC\". Not clear if it's aggregator or merchant name. It's not an asterisk though. The descriptor is \"ASHGROVE-TEST BUSINESS SC RECURRING ASHGROVETESTBUSINESSSCHOOL.EXAMPLE 3125550109 MN\"\n\nThus maybe merchant_name: \"Ashgrove-Test Business SC\". Aggregator: none. City: UNKNOWN. State: MN. Country: US. Phone: 312-555-0109. URL: UNKNOWN. Store_number: UNKNOWN. Channel: recurring (since RECURRING appears). descriptor_type: direct (no aggregator). Make sure Title Case merchant_name: \"Ashgrove-Test Business Sc\"? Title Case means each word first letter uppercase, but \"SC\" likely stands for \"Sc\". So \"Ashgrove-Test Business Sc\". We'll keep as is. JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "fcc95d9eb8656e14fa0f5f4be7725b0fb9105137423101a25c9cde66564f6445",
+    "sample_index": 0
+  },
+  "response_sha256": "262b462edd94057410c9365e8355190e8caec549d6bebf0b572d138b35f5a0fe"
+}

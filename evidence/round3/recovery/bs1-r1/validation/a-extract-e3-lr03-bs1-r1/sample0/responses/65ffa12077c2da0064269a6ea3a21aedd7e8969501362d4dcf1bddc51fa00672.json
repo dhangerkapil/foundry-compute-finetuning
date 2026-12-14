@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "0497cde477cac053f9997b3d7ba32b032d4cca712078a18c64bfb943c55c091f",
+    "record_id": "a-extract-r3val-0160",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "d7a5a30de74bc0d4052fe9474ebe1be07dbd3d50cbc85d508c24cf19f45773ff",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date        | Description                                           | Amount  \n------------+-------------------------------------------------------+---------\n9 Sep 2026  | PREVIOUS BALANCE                                      | 2,671.73\n26 Sep 2026 | PAYMENT - THANK YOU                                   | -330.71 \n29 Sep 2026 | SAMPLEFIELD SKILLS TRAINI STUBBSVILLE GA REF 23419408 | 140.86  \n1 Oct 2026  | INTEREST CHARGE PURCHASES                             | 11.61   "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-a-extract-e3-bs1-83v1",
+    "identity_sha256": "c7649e369e350a6ee3c7ca6c212b9f591f40d84aa9153e3721eeaaa9aa0944a3"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Samplefield Skills Trai\", \"aggregator\": \"none\", \"city\": \"Stubbsville\", \"state\": \"GA\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"in_store\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 3.8599043000140227,
+    "prompt_tokens": 749,
+    "completion_tokens": 574,
+    "total_tokens": 1323,
+    "finish_reason": "stop",
+    "request_id": "ae46d339-cce1-42f9-accf-527f08df1619",
+    "response_id": "chatcmpl-ae46d339-cce1-42f9-accf-527f08df1619",
+    "model_reported": "rp-641ffac1d27f47965f8e5cec79161f47-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have a raw card transaction descriptor: \"SAMPLEFIELD SKILLS TRAINI STUBBSVILLE GA REF 23419408\" and amount 140.86. The tasks: parse merchant_name, aggregator, city, state, country, phone, url, store_number, channel, descriptor_type.\n\nWe have description: \"SAMPLEFIELD SKILLS TRAINI STUBBSVILLE GA REF 23419408\". So merchant_name: \"Samplefield Skills Trai\"? Wait. \"SAMPLEFIELD SKILLS TRAINI\". Likely truncated: \"SAMPLEFIELD SKILLS TRAIN I\" maybe \"Samplefield Skills Training\"? The descriptor may be \"SAMPLEFIELD SKILLS TRAINI\" maybe \"SAMPLEFIELD SKILLS TRAINI...\" truncated. Might be \"SAMPLEFIELD SKILLS TRAIN I\". Usually comment: \"SAMPLEFIELD SKILLS TRAINI STUBBSVILLE GA REF 23419408\". So merchant_name likely \"Samplefield Skills Trai\" (maybe \"Samplefield Skills Training\"). Without aggregator prefix. There's no prefix like \"SP\" etc. So aggregator: \"none\". City: \"Stubbsville\"? Actually \"STUBBSVILLE\" spelled incorrectly: \"Stubbsville\" (maybe \"Stubbsville\"?). The state: GA. Country: US (GA is US state). phone: unknown. url: unknown. store_number: unknown. channel: in_store likely because we have store number? There's no store number, but there is city and state. \"in_store\" because transaction location given, no URL. descriptor_type: direct (no aggregated). So output JSON: merchant_name: \"Samplefield Skills Trai\" or \"Samplefield Skills Trai\"? Wait we need Title Case without aggregator prefix, store number, location, phone, or URL. So from descriptor: \"SAMPLEFIELD SKILLS TRAINI\" - keep as Title Case. Should be \"Samplefield Skills Traini\"? But probably \"Samplefield Skills Trai\"? Let's preserve exactly what is written: \"SAMPLEFIELD SKILLS TRAINI\". So Title Case: \"Samplefield Skills Trai\". City: \"Stubbsville\". Then state: \"GA\". Country: \"US\". phone: \"UNKNOWN\". store_number: \"UNKNOWN\". channel: \"in_store\". descriptor_type: \"direct\".\n\nLet's produce JSON.\n\nBut check for aggregator prefix: none. So aggregator: \"none\". Good.\n\nReturn JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "65ffa12077c2da0064269a6ea3a21aedd7e8969501362d4dcf1bddc51fa00672",
+    "sample_index": 0
+  },
+  "response_sha256": "0faa266e2880472c199cec11ec8059b533b6f3e75cd1106d5c8925adc6119829"
+}

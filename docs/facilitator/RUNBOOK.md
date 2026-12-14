@@ -45,7 +45,7 @@ Use the **portable route** below in any delivery project. It needs only Module 0
    .\.venv\Scripts\python.exe -m labs.lab01.live validate --pack a-extract
    New-Item -ItemType Directory -Force outputs/submissions/prep-a-extract | Out-Null
    Set-Content outputs/submissions/prep-a-extract/hyperparameters.json '{"n_epochs": 1}'
-   .\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-extract/train.jsonl --validation-file data/packs/a-extract/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab01-a-extract-prep --owner-task PREP-A-EXTRACT --journal-dir outputs/submissions/prep-a-extract --hyperparameters outputs/submissions/prep-a-extract/hyperparameters.json
+   .\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-extract/train.jsonl --validation-file data/packs/a-extract/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab01-a-extract-prep --owner-task PREP-A-EXTRACT --journal-dir outputs/submissions/prep-a-extract --hyperparameters outputs/submissions/prep-a-extract/hyperparameters.json --execute --approve-billable
    .\.venv\Scripts\python.exe -m fsi_ft sft status '<job-id>'
    ```
 
@@ -176,7 +176,7 @@ Every notebook starts with no cloud calls. Labs 3C and 3D run offline checks and
 
 ```powershell
 # Submit their own job (paid: the Lab 0 job cost about USD 4.54 in the build)
-.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/lab00/train.jsonl --validation-file data/lab00/validation.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab00-intents-team01 --owner-task LAB00-TEAM01 --journal-dir outputs/submissions/lab00-team01
+.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/lab00/train.jsonl --validation-file data/lab00/validation.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab00-intents-team01 --owner-task LAB00-TEAM01 --journal-dir outputs/submissions/lab00-team01 --execute --approve-billable
 
 # Read status, events and checkpoints (read only)
 .\.venv\Scripts\python.exe -m fsi_ft sft status '<your-job-id>'
@@ -221,7 +221,7 @@ Participants in review mode created nothing and skip this. **Keep the Managed Co
 
 ```powershell
 .\.venv\Scripts\python.exe -m labs.lab01.live validate --pack a-extract
-.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-extract/train.jsonl --validation-file data/packs/a-extract/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab01-a-extract-team01 --owner-task LAB01-TEAM01 --journal-dir outputs/submissions/lab01-a-extract-team01 --hyperparameters outputs/submissions/lab01-a-extract-team01/hyperparameters.json
+.\.venv\Scripts\python.exe -m fsi_ft sft submit --training-file data/packs/a-extract/train.jsonl --validation-file data/packs/a-extract/val.jsonl --model gpt-oss-20b --training-type global --suffix fsi-lab01-a-extract-team01 --owner-task LAB01-TEAM01 --journal-dir outputs/submissions/lab01-a-extract-team01 --hyperparameters outputs/submissions/lab01-a-extract-team01/hyperparameters.json --execute --approve-billable
 ```
 
 The notebook's submit cell writes `hyperparameters.json` first. Run that cell before the command, or create the file with `{"n_epochs": 1}` ([Lab 1 guide](../labs/lab01.md#4-submit-your-own-sft-job)). Track B uses `b-extract`. The notebook builds the participant's evidence pack under `outputs/`.

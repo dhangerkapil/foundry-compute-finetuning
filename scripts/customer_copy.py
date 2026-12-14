@@ -73,6 +73,14 @@ ATTRIBUTION_LINE_HASHES = {
     "docs/images/lab05/README.md": {"a9d005bc61af7d3c15f60275f328e31654f882f317f85368341a287c3f5bc85f"},
 }
 INTERNAL_ROLE_TEXT = re.compile(r"\b(?:kapil|codex|claude)\b|\bcopilot lead\b", re.IGNORECASE)
+# Reviewed per-file identifier rewrites for build-only source that no published file cites by hash.
+# The publish relabel neutralises mixed- and lower-case build-tool names; these upper-case constants
+# would otherwise reach the fail-closed scan. Each rule must match, and no listed identifier may remain.
+CODE_IDENTIFIER_REWRITES = {
+    "labs/lab04/r2/chain_r2.py": {"AGENTBUS": "COORDINATOR_CLI"},
+    "labs/lab04/r2/tests/test_chain_recovery.py": {"AGENTBUS": "COORDINATOR_CLI"},
+    "labs/lab05/hc1_spike.py": {"AGENTBUS": "COORDINATOR_CLI"},
+}
 FRESH_EYES_DELIVERY_NOTE = (
     "\n> **Customer-copy update, 12 December 2026.** The historical findings below describe the earlier build. "
     "The scheduling-tool instructions have been removed from the exported participant guides. "
@@ -514,6 +522,21 @@ def customer_coordination(relative: str, raw: bytes) -> tuple[bytes, list[dict]]
                 cell["source"] = transformed.splitlines(keepends=True) if isinstance(source, list) else transformed
         result = (json.dumps(notebook, indent=1, ensure_ascii=False) + "\n").encode("utf-8") if changes else raw
     return result, [{"rule": rule, "count": count} for rule, count in sorted(changes.items())]
+
+
+def customer_code(relative: str, raw: bytes) -> tuple[bytes, list[dict]]:
+    """Apply a reviewed identifier rewrite to listed build-only source files."""
+    rules = CODE_IDENTIFIER_REWRITES.get(relative)
+    if not rules:
+        return raw, []
+    text, changes = raw.decode("utf-8"), []
+    for before, after in rules.items():
+        pattern = re.compile(rf"\b{re.escape(before)}\b")
+        text, count = pattern.subn(after, text)
+        if not count:
+            raise ValueError(f"Stale customer code rewrite {before!r}: {relative}")
+        changes.append({"rule": "build_tool_identifier", "before": before, "after": after, "count": count})
+    return text.encode("utf-8"), changes
 
 
 def redact_machine_metadata(relative: str, raw: bytes) -> tuple[bytes, list[str]]:
@@ -1152,6 +1175,9 @@ def prepare_delivery(originals: dict[str, bytes], excluded: dict[str, str]) -> t
         intermediate, coordination_changes = customer_coordination(relative, intermediate)
         if coordination_changes and kind != "customer_plan":
             kind = "customer_data_readme" if relative.startswith("data/") else "customer_coordination_prose"
+        intermediate, code_changes = customer_code(relative, intermediate)
+        if code_changes:
+            kind = "customer_code_identifiers"
         raw, removed = omit_internal_links(relative, intermediate, excluded)
         delivered[relative] = raw
         if raw != original:
@@ -1165,6 +1191,8 @@ def prepare_delivery(originals: dict[str, bytes], excluded: dict[str, str]) -> t
                 transformations[relative]["named_roles_rewritten"] = "Set author, independent reviewer and training-data author; sealing and agent-written/not-human-gold limits retained."
             if coordination_changes:
                 transformations[relative]["coordination_changes"] = coordination_changes
+            if code_changes:
+                transformations[relative]["code_changes"] = code_changes
             if redacted_fields:
                 transformations[relative]["redacted_fields"] = redacted_fields
                 transformations[relative]["original_copy_omitted_reason"] = "Contains private local machine paths; original remains only in the source repository. Model observations are unchanged."

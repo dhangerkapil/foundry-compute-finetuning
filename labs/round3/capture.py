@@ -1,6 +1,6 @@
 """First-answer validation capture for one bounded T83 serverless candidate.
 
-Run through an BuildCoordinator durable job after ``labs.round3.host run`` is ready.
+Run through an AgentBus durable job after ``labs.round3.host run`` is ready.
 This command cannot load sealed or frozen test cases. Every sample has one
 immutable dispatch intent. An unresolved intent blocks replay of the cell.
 """

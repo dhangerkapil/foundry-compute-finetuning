@@ -1,0 +1,3314 @@
+{
+  "checked_at": "2026-12-14T04:42:49+00:00",
+  "count": 31,
+  "models": [
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "format": "Alibaba",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Alibaba.qwen3-32b.1",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-alibaba/models/qwen3-32b/versions/1",
+      "name": "qwen3-32b",
+      "publisher": "Alibaba",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "d885e65f-40e7-51c2-91e9-56024b2886fb",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.Qwen3-32B-finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "84ed8d84-12a7-5b9c-9a4c-719b83649141",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "e220ed77-a726-510c-a20c-920f637231b9",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "3681da68-d690-56af-b1fc-c7232c7f0a05",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.Qwen3-32B-finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.Qwen3-32B-finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2024-10-01T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2025-10-28T13:17:33.9367873Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.1",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-openai-oss/models/gpt-oss-120b/versions/1",
+      "name": "gpt-oss-120b",
+      "publisher": "OpenAI",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2025-08-05T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2025-08-05T00:00:00Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.2",
+      "isDefaultVersion": false,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-openai-oss/models/gpt-oss-120b/versions/2",
+      "name": "gpt-oss-120b",
+      "publisher": "OpenAI",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2025-08-05T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2025-08-05T00:00:00Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "2"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.3",
+      "isDefaultVersion": false,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-openai-oss/models/gpt-oss-120b/versions/3",
+      "name": "gpt-oss-120b",
+      "publisher": "OpenAI",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2025-08-05T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2025-08-05T00:00:00Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "3"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.4",
+      "isDefaultVersion": false,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-openai-oss/models/gpt-oss-120b/versions/4",
+      "name": "gpt-oss-120b",
+      "publisher": "OpenAI",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2025-08-05T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2025-08-05T00:00:00Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "4"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b.11",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-openai-oss/models/gpt-oss-20b/versions/11",
+      "name": "gpt-oss-20b",
+      "publisher": "OpenAI",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2024-10-01T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2025-04-16T04:45:33.9367873Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "11"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "Alibaba",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Alibaba.qwen3.6-35b-a3b.1",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-alibaba/models/qwen3.6-35b-a3b/versions/1",
+      "name": "qwen3.6-35b-a3b",
+      "publisher": "Alibaba",
+      "skus": [],
+      "systemData": {
+        "createdAt": "2026-08-12T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2026-08-12T00:00:00Z",
+        "lastModifiedBy": "Microsoft",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "Alibaba",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Alibaba.qwen3.8-27b.1",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-alibaba/models/qwen3.8-27b/versions/1",
+      "name": "qwen3.8-27b",
+      "publisher": "Alibaba",
+      "skus": [],
+      "systemData": {
+        "createdAt": "2026-09-04T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2026-09-04T00:00:00Z",
+        "lastModifiedBy": "Microsoft",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "format": "Meta",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Meta.Muse-Glimmer-30B.1",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "GenerallyAvailable",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azureml-meta/models/Muse-Glimmer-30B/versions/1",
+      "name": "Muse-Glimmer-30B",
+      "publisher": "Meta",
+      "skus": [],
+      "systemData": {
+        "createdAt": "2026-09-04T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2026-09-04T00:00:00Z",
+        "lastModifiedBy": "Microsoft",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "capabilities": {
+        "agentsV2": "true",
+        "chatCompletion": "true"
+      },
+      "deprecation": {
+        "inference": "2027-03-02T00:00:00Z"
+      },
+      "format": "Microsoft",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Microsoft.MAI-Thinking-1.2026-06-01",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "Preview",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azure-mai/models/MAI-Thinking-1/versions/2026-06-01",
+      "name": "MAI-Thinking-1",
+      "publisher": "Microsoft",
+      "skus": [
+        {
+          "capacity": {
+            "default": 10,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-03-02T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.MAI-Thinking-1"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-06-01T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2026-08-04T00:00:00Z",
+        "lastModifiedBy": "MaaSModelConverter",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "2026-06-01"
+    },
+    {
+      "capabilities": {
+        "FineTuneTokensMaxValue": "2000000000",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "agentsV2": "true",
+        "blossomFineTune": "true",
+        "chatCompletion": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "responses": "true"
+      },
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "finetuneCapabilities": {
+        "FineTuneTokensMaxValue": "2000000000",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "agentsV2": "true",
+        "blossomFineTune": "true",
+        "chatCompletion": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "responses": "true"
+      },
+      "format": "Microsoft",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Microsoft.MAI-Code-1.1-Flash.2026-09-15",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "Preview",
+      "maxCapacity": 3,
+      "modelCatalogAssetId": "azureml://registries/azure-mai/models/mai-code-1.1-flash/versions/2026-09-15",
+      "name": "MAI-Code-1.1-Flash",
+      "publisher": "Microsoft",
+      "skus": [
+        {
+          "capacity": {
+            "default": 10,
+            "maximum": 1000000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "CachedContextToken",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576",
+              "unit": "1M Tokens"
+            }
+          ],
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 250
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-09-10T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2026-09-10T00:00:00Z",
+        "lastModifiedBy": "Microsoft",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "2026-09-15"
+    },
+    {
+      "capabilities": {
+        "assistants": "false",
+        "audio": "true",
+        "chatCompletion": "false",
+        "realtimeTranscription": "true"
+      },
+      "deprecation": {
+        "inference": "2027-03-31T00:00:00Z"
+      },
+      "description": "MAI-Transcribe-2-Streaming-2026-08-06",
+      "format": "Microsoft",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Microsoft.MAI-Transcribe-2-Streaming.2026-08-06",
+      "isDefaultVersion": true,
+      "isMarketplaceRequired": false,
+      "lifecycleStatus": "Preview",
+      "maxCapacity": 3000,
+      "modelCatalogAssetId": "azureml://registries/azure-mai/models/MAI-Transcribe-2-Streaming/versions/2026-08-06",
+      "name": "MAI-Transcribe-2-Streaming",
+      "publisher": "Microsoft",
+      "skus": [
+        {
+          "capacity": {
+            "default": 10,
+            "maximum": 30000
+          },
+          "costs": [],
+          "deprecationDate": "2027-03-31T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.MAI-Transcribe-2-Streaming"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-08-06T00:00:00Z",
+        "createdBy": "Microsoft",
+        "createdByType": "Application",
+        "lastModifiedAt": "2026-08-06T00:00:00Z",
+        "lastModifiedBy": "Microsoft",
+        "lastModifiedByType": "Application"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "2026-08-06"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-95c693a9b1ce4e969a2004f371869fa8-fsi-lab00-sft-b77a.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-95c693a9b1ce4e969a2004f371869fa8-fsi-lab00-sft-b77a",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T00:03:45Z",
+        "lastModifiedAt": "2026-12-12T22:25:40Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T11:09:14Z",
+        "lastModifiedAt": "2026-12-11T13:11:44Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T11:09:37Z",
+        "lastModifiedAt": "2026-12-11T14:09:37Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T11:09:55Z",
+        "lastModifiedAt": "2026-12-11T13:16:18Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T11:10:15Z",
+        "lastModifiedAt": "2026-12-11T14:09:39Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "Microsoft",
+        "name": "MAI-Code-1.1-Flash",
+        "version": "2026-09-15"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "2000000000",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "agentsV2": "true",
+        "blossomFineTune": "true",
+        "chatCompletion": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "responses": "true"
+      },
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "format": "Microsoft",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Microsoft.MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1.1",
+      "maxCapacity": 3,
+      "name": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 10,
+            "maximum": 1000000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "CachedContextToken",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576",
+              "unit": "1M Tokens"
+            }
+          ],
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 250
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T21:12:02Z",
+        "lastModifiedAt": "2026-12-12T00:10:54Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "Microsoft",
+        "name": "MAI-Code-1.1-Flash",
+        "version": "2026-09-15"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "2000000000",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "agentsV2": "true",
+        "blossomFineTune": "true",
+        "chatCompletion": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "responses": "true"
+      },
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "format": "Microsoft",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Microsoft.MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1-ckpt-step-4.1",
+      "maxCapacity": 3,
+      "name": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1:ckpt-step-4",
+      "skus": [
+        {
+          "capacity": {
+            "default": 10,
+            "maximum": 1000000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "CachedContextToken",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576",
+              "unit": "1M Tokens"
+            }
+          ],
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 250
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T21:08:31Z",
+        "lastModifiedAt": "2026-12-12T00:10:54Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "Microsoft",
+        "name": "MAI-Code-1.1-Flash",
+        "version": "2026-09-15"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "2000000000",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "agentsV2": "true",
+        "blossomFineTune": "true",
+        "chatCompletion": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "responses": "true"
+      },
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "format": "Microsoft",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/Microsoft.MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1-ckpt-step-2.1",
+      "maxCapacity": 3,
+      "name": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1:ckpt-step-2",
+      "skus": [
+        {
+          "capacity": {
+            "default": 10,
+            "maximum": 1000000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf",
+              "unit": "1M Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "CachedContextToken",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576",
+              "unit": "1M Tokens"
+            }
+          ],
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 250
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "lifecycleStatus": "Preview",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T20:58:58Z",
+        "lastModifiedAt": "2026-12-12T00:10:54Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-997672a2b1e443c58da05de6f7f658a0-fsi-r2-a-extract-e1-lr03-78a1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-997672a2b1e443c58da05de6f7f658a0-fsi-r2-a-extract-e1-lr03-78a1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-12T00:20:04Z",
+        "lastModifiedAt": "2026-12-13T05:09:04Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-5a6bc7bf8c7241229f5ccb4a73fb7a59-fsi-r2-a-extract-e2-lr03-78a1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-5a6bc7bf8c7241229f5ccb4a73fb7a59-fsi-r2-a-extract-e2-lr03-78a1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-12T00:22:52Z",
+        "lastModifiedAt": "2026-12-12T01:18:58Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-f3fc7ad4360b4e7b8a25c8ca9ba41fc9-fsi-r2-a-extract-e3-lr03-78a1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-f3fc7ad4360b4e7b8a25c8ca9ba41fc9-fsi-r2-a-extract-e3-lr03-78a1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-12T00:23:20Z",
+        "lastModifiedAt": "2026-12-13T04:09:45Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-73f8b2f55e0f4097a34ff620e52a8537-fsi-r2-b-code-e1-lr03-78a1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-12T00:25:28Z",
+        "lastModifiedAt": "2026-12-13T04:13:29Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-a0a5ea2c53df484788f06950d6d5a005-fsi-r2-b-code-e2-lr03-78a1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-a0a5ea2c53df484788f06950d6d5a005-fsi-r2-b-code-e2-lr03-78a1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-12T00:27:56Z",
+        "lastModifiedAt": "2026-12-12T05:53:23Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-1d4a320648e4448cb208370d0aa8312f-fsi-r2-b-code-e3-lr03-78a1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-1d4a320648e4448cb208370d0aa8312f-fsi-r2-b-code-e3-lr03-78a1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-12T00:29:50Z",
+        "lastModifiedAt": "2026-12-12T07:01:57Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-6f2e601cea3c4ce5b72c6b83b5ebb9b3-fsi-r3-a-extract-e1-lr03-bs1-83r1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-6f2e601cea3c4ce5b72c6b83b5ebb9b3-fsi-r3-a-extract-e1-lr03-bs1-83r1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-13T18:21:34Z",
+        "lastModifiedAt": "2026-12-14T01:33:09Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "area": "US",
+        "chatCompletion": "true",
+        "datazoneFineTune": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2099-06-03T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-20b-11.ft-99c339127db74a79b6fd1241bc0da787-fsi-r3-a-extract-e2-lr03-bs1-83r1.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-20b-11.ft-99c339127db74a79b6fd1241bc0da787-fsi-r3-a-extract-e2-lr03-bs1-83r1",
+      "skus": [
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "249ad3f0-7862-55e6-a449-0120ae5ced14",
+              "unit": "1 Hour"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "costs": [
+            {
+              "meterId": "",
+              "name": "Hosting",
+              "offeringId": "ce3b726b-3dd2-50a8-b617-8298d2ed5242",
+              "unit": "1 Hour"
+            },
+            {
+              "meterId": "",
+              "name": "NoCachedContextToken",
+              "offeringId": "4c1d2ce9-a351-5b92-a417-364fa483ab17",
+              "unit": "1K Tokens"
+            },
+            {
+              "meterId": "",
+              "name": "GeneratedToken",
+              "offeringId": "452760bf-6814-5b9d-bebb-a66805ed74db",
+              "unit": "1K Tokens"
+            }
+          ],
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune"
+        },
+        {
+          "capacity": {
+            "default": 50,
+            "maximum": 1000
+          },
+          "deprecationDate": "2099-06-03T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "Finetune",
+          "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-13T18:22:12Z",
+        "lastModifiedAt": "2026-12-14T04:05:35Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-120b",
+        "version": "1"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.ft-model_381d4bf8-lm-ckpt-step-5.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-120b.ft-model_381d4bf8-lm:ckpt-step-5",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T16:39:47.83984Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-120b",
+        "version": "1"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.ft-model_381d4bf8-lm-ckpt-step-10.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-120b.ft-model_381d4bf8-lm:ckpt-step-10",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T17:10:55.680437Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    },
+    {
+      "baseModel": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-120b",
+        "version": "1"
+      },
+      "capabilities": {
+        "FineTuneTokensMaxValue": "3000000000",
+        "agentsV2": "true",
+        "area": "US",
+        "chatCompletion": "true",
+        "globalFineTune": "true"
+      },
+      "deprecation": {
+        "fineTune": "2099-06-03T00:00:00Z",
+        "inference": "2027-09-15T00:00:00Z"
+      },
+      "format": "OpenAI-OSS",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/models/OpenAI-OSS.gpt-oss-120b.ft-model_381d4bf8-lm.1",
+      "maxCapacity": 3,
+      "name": "gpt-oss-120b.ft-model_381d4bf8-lm",
+      "skus": [
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "GlobalStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DataZoneStandard",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.DataZoneStandard.gpt-oss-120b"
+        },
+        {
+          "capacity": {
+            "default": 500,
+            "maximum": 1000000
+          },
+          "deprecationDate": "2027-09-15T00:00:00Z",
+          "lifecycleStatus": "GenerallyAvailable",
+          "name": "DeveloperTier",
+          "rateLimits": [
+            {
+              "count": 1,
+              "key": "request",
+              "renewalPeriod": 60
+            },
+            {
+              "count": 1000,
+              "key": "token",
+              "renewalPeriod": 60
+            }
+          ],
+          "scope": "All",
+          "usageName": "AIServices.GlobalStandard.gpt-oss-120b"
+        }
+      ],
+      "systemData": {
+        "createdAt": "2026-12-11T17:10:55.680437Z"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/models",
+      "version": "1"
+    }
+  ],
+  "mutations": 0,
+  "paid_operations": 0
+}

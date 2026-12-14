@@ -1,4 +1,4 @@
-"""Bounded, resumable MAI lab operations. Run long actions via BuildCoordinator jobs."""
+"""Bounded, resumable MAI lab operations. Run long actions via AgentBus jobs."""
 from __future__ import annotations
 
 import argparse
@@ -28,15 +28,15 @@ MAX_STATUS_FAILURES = 5
 
 
 def agentbus_command():
-    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "BuildCoordinator/bin/coordinator.cmd"
-    command = str(cli) if cli.exists() else shutil.which("coordinator")
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.exists() else shutil.which("agentbus")
     if not command:
-        raise RuntimeError("BuildCoordinator CLI is required for this project's live runner")
+        raise RuntimeError("AgentBus CLI is required for this project's live runner")
     return command
 
 
 def read_agentbus_status():
-    """A CLI failure is unknown, never proof that BuildCoordinator was disabled."""
+    """A CLI failure is unknown, never proof that AgentBus was disabled."""
     if not coordination_present(ROOT):
         return {"state": "not_applicable"}
     try:
@@ -67,7 +67,7 @@ class AgentBusDisableCheck:
         self.consecutive = self.consecutive + 1 if status["state"] == "disabled" else 0
         if status["state"] not in {"enabled", "not_applicable"}:
             self.observations.append({"at": stamp(), **status, "consecutive_disabled": self.consecutive})
-            save(EVIDENCE / f"{self.key}-coordinator-checks.json",
+            save(EVIDENCE / f"{self.key}-agentbus-checks.json",
                  {"job_id": self.job_id, "observations": self.observations}, self.settings)
         return self.consecutive >= 2
 
@@ -287,7 +287,7 @@ def _submit_live(settings, credential, args):
 
 
 def start_watchdog(folder, route):
-    """Start an independent BuildCoordinator durable canceller BEFORE the paid POST."""
+    """Start an independent AgentBus durable canceller BEFORE the paid POST."""
     command = agentbus_command()
     intent = folder / "watchdog-intent.json"
     ready = folder / "watchdog-ready.json"
@@ -372,7 +372,7 @@ def watchdog_live(settings, credential, journal, route):
                     if time.time() - intent["started"] >= 600:
                         return {"status": "no submission appeared"}
                     if disabled():
-                        return {"status": "BuildCoordinator disabled before submission"}
+                        return {"status": "AgentBus disabled before submission"}
                     watching()
                     time.sleep(10)
                     continue
@@ -396,7 +396,7 @@ def watchdog_live(settings, credential, journal, route):
                             return cancellation(settings, client, job_id, "independent three-hour watchdog (five-minute safety margin)")
                         disabled.job_id = job_id
                         if disabled():
-                            return cancellation(settings, client, job_id, "BuildCoordinator disable confirmed twice; close paid job before exit")
+                            return cancellation(settings, client, job_id, "AgentBus disable confirmed twice; close paid job before exit")
                         job = jobs.get_job(settings, job_id, client=client)
                         if job.get("status") in jobs.TERMINAL_STATES:
                             return job
@@ -440,7 +440,7 @@ def _monitor_live(settings, client, job_id):
         if deadline is not None and time.time() >= deadline:
             job = cancellation(settings, client, job_id, "three-hour monitor cap (five-minute safety margin)")
         elif disabled():
-            job = cancellation(settings, client, job_id, "BuildCoordinator disable confirmed twice; close paid job before exit")
+            job = cancellation(settings, client, job_id, "AgentBus disable confirmed twice; close paid job before exit")
         else:
             try:
                 job = jobs.get_job(settings, job_id, client=client)
@@ -573,7 +573,7 @@ def main():
     if args.action not in {"monitor", "watchdog"}:
         enabled()
     # Recovery actions must reach their confirmed-disable/cancellation path,
-    # even when BuildCoordinator was turned off before this process started.
+    # even when AgentBus was turned off before this process started.
     settings = Settings.load()
     if settings.azure_config_dir:
         os.environ["AZURE_CONFIG_DIR"] = settings.azure_config_dir

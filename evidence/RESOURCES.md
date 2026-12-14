@@ -479,9 +479,9 @@ all local evidence and original receipts
 | fsi-r2-a-extract-e3-78a1 | deployment | 2026-12-13T04:09:23+00:00 | T78 | 2026-12-13T06:09:23.867792+00:00 | deleted |
 | fsi-lab00-r2-base-o20a | managed_compute_deployment | 2026-12-13T04:13:10+00:00 | T78 | 2026-12-13T06:13:10.430705+00:00 | deleted |
 | fsi-r2-b-code-o20a | deployment | 2026-12-13T04:13:28.6946698Z | T78 | 2026-12-13T06:13:19.830307+00:00 | deleted |
-| file-7d5f2a66b6bd4fad9b5dd646e44a9f8a | file | 2026-12-13T04:50:51+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
-| file-d6b0e7b2aa3448debde351e70ef00635 | file | 2026-12-13T04:50:59+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
-| ftjob-1418667cd2984c53b972db75bb7d26c3 | job | 2026-12-13T04:51:08+00:00 | T79 | 2026-12-14T20:50:42+00:00 | active |
+| file-7d5f2a66b6bd4fad9b5dd646e44a9f8a | file | 2026-12-13T04:50:51+00:00 | T79 | 2026-12-14T20:50:42+00:00 | deleted |
+| file-d6b0e7b2aa3448debde351e70ef00635 | file | 2026-12-13T04:50:59+00:00 | T79 | 2026-12-14T20:50:42+00:00 | deleted |
+| ftjob-1418667cd2984c53b972db75bb7d26c3 | job | 2026-12-13T04:51:08+00:00 | T79 | 2026-12-14T20:50:42+00:00 | cancelled 2026-12-14T06:18:36Z (O32 stall rule; [receipt](lab04/t79/main1/cancel.json)) |
 | fsi-r2-a-extract-o20a | deployment | 2026-12-13T05:08:58+00:00 | T78 | 2026-12-13T07:08:58.086636+00:00 | deleted |
 | fsi-lab01-r3base-82b | managed_compute_deployment | 2026-12-13T08:55:00+00:00 | T82 | 2026-12-13T10:54:43.878782+00:00 | deleted |
 
@@ -559,15 +559,15 @@ Sources: [original retention](lab01/terminal-retention.json),
 | file-b9a1558209054d24aa69e4d237030d30 | file | 2026-12-13T17:24:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-bc2a1d86c7bf4038be64d020b6d47392 | file | 2026-12-13T17:24:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | ftjob-9215636e2993471397f20ac64562c66a | job | 2026-12-13T17:24:32+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
-| ftjob-946ec73b183e4a52863e68c26e477746 | job | 2026-12-13T17:24:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-854c5a7b3b84426dbe7967212470b3b5 | job | 2026-12-13T17:25:12+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-946ec73b183e4a52863e68c26e477746 | job | 2026-12-13T17:24:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-854c5a7b3b84426dbe7967212470b3b5 | job | 2026-12-13T17:25:12+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 | file-3a0c8581ac9e4bea834d0199fb72f972 | file | 2026-12-13T17:53:32+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-52ee02efc0b545378bb0a4d3e544b87a | file | 2026-12-13T18:13:03+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-ac49ec2a9c96490fb55c455dd19ba612 | file | 2026-12-13T18:21:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-b283ab88e4464d959e166228e418dcc4 | file | 2026-12-13T18:21:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-6f2e601cea3c4ce5b72c6b83b5ebb9b3 | job | 2026-12-13T18:21:36+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-99c339127db74a79b6fd1241bc0da787 | job | 2026-12-13T18:22:14+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-cec16fd730224cb5b84b38b97de64ffb | job | 2026-12-13T18:23:03+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-6f2e601cea3c4ce5b72c6b83b5ebb9b3 | job | 2026-12-13T18:21:36+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-99c339127db74a79b6fd1241bc0da787 | job | 2026-12-13T18:22:14+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-cec16fd730224cb5b84b38b97de64ffb | job | 2026-12-13T18:23:03+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 | file-3e1a4733789c411182bb56fef9b9f0ff | file | 2026-12-13T18:47:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-872c848ea1cb4401aaa5e97768192e5f | file | 2026-12-13T19:09:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 
@@ -601,3 +601,87 @@ These rows track result files and recovery admissions. Use the candidate admissi
 | file-6e961e98d99245b9ae3ca13e7f432fa7 | file | 2026-12-13T21:54:43+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-1c0c98c16c83474489bab738161230a3 | file | 2026-12-13T22:03:38+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-e220fe62d0aa40e386784ef922a022dd | file | 2026-12-13T22:03:49+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-1026c384267144db9190a04bdb853376 | job | 2026-12-13T22:04:56+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| file-56c0aaae9fe8478ebe98b9a5a2d79d9b | file | 2026-12-13T22:09:55+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-741fdbb998584acba314d62ce0966fc8 | file | 2026-12-13T22:10:15+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-36e6eb9ce3dd4e9d8fa25ecb76c29c10 | job | 2026-12-13T22:11:53+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| file-1d6f6d03f4b34eeeb158f2714fd27075 | file | 2026-12-13T22:23:10+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-f9f764080ca947718328456ce20886b4 | file | 2026-12-13T22:23:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-060b93a593a44297a33dfa1cb2e31370 | job | 2026-12-13T22:24:22+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| file-f0e7501028ef44b789c4ce41858408da | file | 2026-12-14T04:21:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-060b93a593a44297a33dfa1cb2e31370-fsi-r3-b-extract-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T04:21:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-511396b5c0994c39b0eef4ae01b52afd | file | 2026-12-13T22:48:09+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-8339d7a3e54545b19b2e1e81a70cd33d | file | 2026-12-13T22:48:36+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-13c0a9dd05f44ac0944ab1642abb3a4f | file | 2026-12-13T22:52:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| gpt-oss-20b-11.ft-1026c384267144db9190a04bdb853376-fsi-r3-a-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-13T23:42:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-da47d7615c52452a856fbba1780f2b7f | job | 2026-12-14T00:20:38+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-471bb9edbbad4fcfbbc29d3d6ba2421b | job | 2026-12-14T00:22:06+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-7d1d06e77214445aa171d41d9f2a4767 | job | 2026-12-14T00:23:05+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-94d9ec30dc5840d4a275ce12347f2b0c | job | 2026-12-14T00:25:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-c290f0f8bd2f4135b53fdb8b0ef8af79 | job | 2026-12-14T00:26:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-6b0572dc4c9c4cbe9025de05fef0aff2 | job | 2026-12-14T00:27:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-b2c00c4cb8134c428f2266b943112092 | file | 2026-12-14T00:42:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-6f2e601cea3c4ce5b72c6b83b5ebb9b3-fsi-r3-a-extract-e1-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T00:42:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| fsi-r3-a-extract-e1-bs1-83v1 | deployment | 2026-12-14T01:31:56+00:00 | T83 | 2026-12-14T05:31:56.119694+00:00 | deleted |
+| fsi-r3-a-code-e1-bs1-83v1 | deployment | 2026-12-14T01:32:09+00:00 | T83 | 2026-12-14T05:32:09.748719+00:00 | deleted |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-4ca9afa84601453296bdf16f70139329 | file | 2026-12-14T03:38:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-99c339127db74a79b6fd1241bc0da787-fsi-r3-a-extract-e2-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T03:38:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| file-2e163f641c104707a8bfafdc40407cd2 | file | 2026-12-14T03:42:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-36e6eb9ce3dd4e9d8fa25ecb76c29c10-fsi-r3-b-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T03:42:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| fsi-r3-a-extract-e2-bs1-83v1 | deployment | 2026-12-14T04:04:05+00:00 | T83 | 2026-12-14T08:04:05.071562+00:00 | deleted |
+| fsi-r3-b-code-e1-bs1-83v1 | deployment | 2026-12-14T04:04:09+00:00 | T83 | 2026-12-14T08:04:09.799417+00:00 | deleted |
+| file-1ddfc83e1013420fbed115c5386e9ba4 | file | 2026-12-14T08:17:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-da47d7615c52452a856fbba1780f2b7f-fsi-r3-b-extract-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T08:17:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-0702b42418b3447ab200dd15076fd3c7 | file | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-471bb9edbbad4fcfbbc29d3d6ba2421b-fsi-r3-a-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+
+## T87: V2 HC-1 verification spike, 14 December 2026
+
+Logged 2026-12-14T04:23:43+00:00 before creation. The target is created with the Python SDK
+(azure-mgmt-cognitiveservices 15.1.0b1), one adapter with the SDK and one with the preview
+Azure CLI. Adapter sources are T41's retained registered LoRA models (no new training job).
+A durable guard deletes adapters first, then the target, at target creation + 100 minutes
+([HC-1 evidence](v2/hc1/)).
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-hc1-lora-87a | managed_compute_deployment (LoRA target, 2 x H100, GlobalManagedCompute; requested tag workshop=fsi-ft was not kept by the service) | 2026-12-14T04:24:54Z | T87 | 2026-12-14T06:04:54Z (creation + 100 min; guard monitor M8) | deleted, absence confirmed 2026-12-14T05:31:59Z by run job J1205 ([receipt](v2/hc1/run.json)) |
+| fsi-hc1-sdk-87a | adapter_deployment (source `model_381d4bf8-10`, SDK; adapters take no tags) | 2026-12-14T04:48:08Z | T87 | with its target; deleted first | deleted, absence confirmed 2026-12-14T05:30:11Z by run job J1205 |
+| fsi-hc1-cli-87a | adapter_deployment (source `model_381d4bf8-5`, Azure CLI; adapters take no tags) | 2026-12-14T04:49:44Z (requested) | T87 | with its target; deleted first | deleted, absence confirmed 2026-12-14T05:28:54Z by run job J1205 |
+| fsi-hc1-oss120-gs-87a | deployment (untuned gpt-oss-120b, serverless GlobalStandard, capacity 1; availability check) | 2026-12-14T04:51:19Z | T87 | immediately after one call | deleted, absence confirmed 2026-12-14T04:52:11Z ([receipt](v2/hc1/serverless-gpt-oss-120b.json)) |
+| ftjob-2a35c4b6a10c41979ba288781d08f78f | fine-tuning job (MAI-Code-1.1-Flash RFT with tools and a string_check grader, Developer tier; access probe, run job J1235) | 2026-12-14T05:57:36Z | T87 | cancel before training | cancelled 2026-12-14T06:01:47Z, final state confirmed ([receipt](v2/hc1/agentic-rft.json)) |
+| ftjob-523c3b0871ad4632a27a7f508b57981a | fine-tuning job (gpt-oss-120b RFT with tools and a string_check grader, Global, project route; access probe, run job J1238) | 2026-12-14T06:18:37Z | T87 | cancel before training | cancelled 2026-12-14T06:22:51Z, final state confirmed ([receipt](v2/hc1/agentic-rft-gpt-oss-120b-project.json)) |
+| hc1-agentic-87-train.jsonl, hc1-agentic-87-val.jsonl | uploaded fine-tuning files (10 + 10 synthetic rows, one pair per probe run) | 2026-12-14T05:57Z to 06:18Z | T87 | end of each probe run | deleted by each run; a validation upload at about 06:11Z returned HTTP 500, and a final listing at 06:27Z found no hc1-agentic-87 file left on either route |
+| file-04edefef411d4deb90f6c1ed73091f39 | file | 2026-12-14T06:21:34+00:00 | T79 | 2026-12-15T14:20:38+00:00 | active |
+| file-ef8e5d3826e346aab86e80184982fb9e | file | 2026-12-14T06:21:43+00:00 | T79 | 2026-12-15T14:20:38+00:00 | active |
+| ftjob-c174e6c485c24513876ac8aa07a75220 | job | 2026-12-14T06:21:44+00:00 | T79 | 2026-12-15T14:20:38+00:00 | active |
+| file-fcf7351d2b8a46099fc41187f2e5eb06 | file | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-cec16fd730224cb5b84b38b97de64ffb-fsi-r3-a-extract-e3-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| fsi-r3-b-extract-e1-bs1-83v1 | deployment | 2026-12-14T07:06:10+00:00 | T83 | 2026-12-14T11:06:10.847372+00:00 | deleted |
+
+
+## T83 validation hosting
+
+| name | type | created | owner task | delete by | status |
+|---|---|---|---|---|---|
+| fsi-r3-a-extract-e3-bs1-83v1 | deployment | 2026-12-14T08:51:47+00:00 | T83 | 2026-12-14T12:51:47.251358+00:00 | deleted |
+| fsi-r3-measure-a-code-e1-resume2 | deployment | 2026-12-14T09:24:55+00:00 | T83 | 2026-12-15T03:24:55.168433+00:00 | active |
+| fsi-r3-measure-a-extract-e1-resume2 | deployment | 2026-12-14T09:25:01+00:00 | T83 | 2026-12-15T03:25:00.620053+00:00 | active |

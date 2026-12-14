@@ -48,7 +48,10 @@ def save(path, value):
     for pattern in SECRET_PATTERNS:
         text = re.sub(pattern, r"\1[REDACTED]", text)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text + "\n", encoding="utf-8")
+    # Atomic: a stopped process leaves the old receipt or none, never a torn one (F619).
+    part = path.with_name(path.name + ".part")
+    part.write_text(text + "\n", encoding="utf-8")
+    os.replace(part, path)
 
 
 def as_dict(value):
@@ -119,7 +122,30 @@ def prepare(folder, local, validation):
     return value
 
 
-def submit(settings, folder, local, run, epochs, lr, owner_hours, model=TRAINING_MODEL):
+def same_recipe(earlier, request, seed):
+    """The seed for an identical resubmission of an earlier run (O32), or exit before any upload.
+
+    Everything but the training tier must match the earlier run's request:
+    model, hyperparameters, grader, threshold and the prepared files' hashes.
+    The seed is the one the service reported for the earlier job.
+    """
+    before = json.loads((EVIDENCE / earlier / "training-request.json").read_text(encoding="utf-8"))
+    used = json.loads((EVIDENCE / earlier / "training-submit.json").read_text(encoding="utf-8"))["response"].get("seed")
+    if not isinstance(used, int) or isinstance(used, bool):
+        raise SystemExit(earlier + " has no recorded seed; pass --seed")
+    if seed is not None and seed != used:
+        raise SystemExit("--seed " + str(seed) + " differs from " + earlier + "'s seed " + str(used))
+    prepared = {k: {"rows": v["rows"], "sha256": v["sha256"]} for k, v in before["preparation"].items()}
+    differs = [k for k in ("model", "hyperparameters", "grader_source_sha256", "pass_threshold") if before[k] != request[k]]
+    if prepared != {k: {"rows": v["rows"], "sha256": v["sha256"]} for k, v in request["preparation"].items()}:
+        differs.append("preparation")
+    if differs:
+        raise SystemExit("Not the same recipe as " + earlier + ": " + ", ".join(differs) + " differ")
+    return used
+
+
+def submit(settings, folder, local, run, epochs, lr, owner_hours, model=TRAINING_MODEL, training_type="developer",
+           seed=None, same_as=None):
     from fsi_ft import jobs
     from fsi_ft.cleanup import record_resource
     preparation = json.loads((folder / "preparation.json").read_text(encoding="utf-8"))
@@ -131,6 +157,10 @@ def submit(settings, folder, local, run, epochs, lr, owner_hours, model=TRAINING
     hp = {"n_epochs": epochs, "batch_size": 4, "learning_rate_multiplier": lr, "compute_multiplier": 1.0,
           "eval_interval": 1, "eval_samples": 1}
     delete_by = (datetime.now(UTC) + timedelta(hours=owner_hours)).isoformat(timespec="seconds")
+    recipe = {"model": model, "hyperparameters": hp, "grader_source_sha256": sha_bytes(grader()["source"].encode("utf-8")),
+              "pass_threshold": 0.5, "preparation": preparation["prepared"]}
+    if same_as:
+        seed = same_recipe(same_as, recipe, seed)
 
     def registered(kind):
         return lambda value: record_resource(value["id"], kind, owner_task="T79", delete_by=delete_by)
@@ -142,16 +172,30 @@ def submit(settings, folder, local, run, epochs, lr, owner_hours, model=TRAINING
                                     journal_path=local / "upload-train.journal.json")
         validation = jobs.upload_file(settings, local / "validation.jsonl", client=client, on_created=registered("file"),
                                       journal_path=local / "upload-validation.journal.json")
-        request = {"at": stamp(), "run": run, "model": model, "training_type": "developer",
-                   "hyperparameters": hp, "training_file": training["id"], "validation_file": validation["id"],
-                   "grader_source_sha256": sha_bytes(grader()["source"].encode("utf-8")), "pass_threshold": 0.5,
-                   "preparation": preparation["prepared"]}
+        request = {"at": stamp(), "run": run, "training_type": training_type, "training_file": training["id"],
+                   "validation_file": validation["id"], "seed": seed, "same_recipe_as": same_as, **recipe}
         save(folder / "training-request.json", request)
         result = jobs.submit_rft(settings, training["id"], model=model, grader=grader(),
-                                 validation_file=validation["id"], training_type="developer", hyperparameters=hp,
-                                 suffix="fsi-lab04-t79-" + run, client=client, on_created=registered("job"))
-        save(folder / "training-submit.json", {"at": stamp(), "response": result})
-    return {"id": result["id"], "status": result.get("status")}
+                                 validation_file=validation["id"], training_type=training_type, hyperparameters=hp,
+                                 suffix="fsi-lab04-t79-" + run, client=client, on_created=registered("job"), seed=seed)
+        # The POST cannot be undone, so a seed the service did not keep is recorded, not hidden.
+        save(folder / "training-submit.json", {"at": stamp(), "response": result, "seed_requested": seed,
+                                               "seed_kept": None if seed is None else result.get("seed") == seed})
+    return {"id": result["id"], "status": result.get("status"), "seed": result.get("seed")}
+
+
+TRAINING_STARTED = re.compile(r"Training started( \(retry \d+\))?\.")
+
+
+def attempt_starts(events):
+    """created_at of each attempt's start. A retried job logs
+    "Training started (retry N)." for each new attempt."""
+    return sorted(e["created_at"] for e in events if TRAINING_STARTED.fullmatch(e.get("message") or ""))
+
+
+def attempt_of(created_at, starts):
+    """1-based attempt that an event or eval run belongs to (0 before any start)."""
+    return sum(1 for s in starts if s <= (created_at or 0))
 
 
 def step_zero(events):
@@ -162,10 +206,20 @@ def step_zero(events):
     return None
 
 
-def watch(settings, folder, cancel_after_step0, cap_minutes, poll_seconds, local=None):
+def watch(settings, folder, cancel_after_step0, cap_minutes, poll_seconds, local=None, deadline=None,
+          handoff_minutes=None):
     from fsi_ft import jobs
     job_id = json.loads((folder / "training-submit.json").read_text(encoding="utf-8"))["response"]["id"]
     started = time.time()
+    if deadline:
+        # An absolute guard end (for example 52 h from submission, O31): a
+        # restarted watcher keeps the same horizon instead of a fresh cap.
+        end = datetime.fromisoformat(deadline.replace("Z", "+00:00"))
+        if end.tzinfo is None:
+            raise SystemExit("--deadline needs a UTC offset, for example 2026-12-15T08:51:08Z")
+        cap_minutes = (end.timestamp() - started) / 60
+        save(folder / "watch-guard.json", {"at": stamp(), "job": job_id, "deadline": end.isoformat(timespec="seconds"),
+                                           "cap_minutes_from_watch_start": round(cap_minutes, 1)})
     errors = []
     written = None
 
@@ -191,9 +245,18 @@ def watch(settings, folder, cancel_after_step0, cap_minutes, poll_seconds, local
                 if (time.time() - started) / 60 > cap_minutes:
                     cancel(client, "watch cap reached")
                     return {"cancelled": True, "reason": "cap"}
+                if handoff_minutes and (time.time() - started) / 60 > handoff_minutes:
+                    value = {"at": stamp(), "job": job_id, "status": None, "handoff": True,
+                             "last_error": errors[-1]["error"],
+                             "note": "watch window ended while the job could not be read; "
+                                     "start a new watcher with the same --deadline"}
+                    save(folder / "watch-handoff.json", value)
+                    return value
                 time.sleep(poll_seconds)
                 continue
             snapshot = {"at": stamp(), "status": job.get("status"), "events": len(events)}
+            if job.get("error"):  # the service's reason for a failed job, for the lead (O31 rule 5)
+                snapshot["error"] = job["error"]
             # Every poll goes to the git-ignored local folder; the tracked
             # receipt changes only when the job's state changes, so a long
             # run does not keep rewriting tracked evidence (O15).
@@ -212,6 +275,13 @@ def watch(settings, folder, cancel_after_step0, cap_minutes, poll_seconds, local
             if (time.time() - started) / 60 > cap_minutes:
                 cancel(client, "watch cap reached")
                 return {"cancelled": True, "reason": "cap"}
+            # The job runner ends a job after 24 h, so a guard longer than that is
+            # handed to a new watcher with the same --deadline; never a cancel.
+            if handoff_minutes and (time.time() - started) / 60 > handoff_minutes:
+                value = {"at": stamp(), "job": job_id, "status": job.get("status"), "handoff": True,
+                         "note": "watch window ended before the job did; start a new watcher with the same --deadline"}
+                save(folder / "watch-handoff.json", value)
+                return value
             time.sleep(poll_seconds)
 
 
@@ -226,10 +296,13 @@ def collect(settings, folder):
         except Exception as exc:
             checkpoints = {"error": type(exc).__name__ + ": " + str(exc)[:200]}
     billed = [e.get("message") for e in events if "billed" in (e.get("message") or "").lower()]
+    starts = attempt_starts(events)
     rewards = [{"step": (e.get("data") or {}).get("step"), "full_valid_mean_reward": (e.get("data") or {}).get("full_valid_mean_reward"),
-                "train_mean_reward": (e.get("data") or {}).get("train_mean_reward")}
+                "train_mean_reward": (e.get("data") or {}).get("train_mean_reward"),
+                "created_at": e.get("created_at"), "attempt": attempt_of(e.get("created_at"), starts)}
                for e in events if (e.get("data") or {}).get("step") is not None]
-    value = {"at": stamp(), "job": job, "billed_events": billed, "reward_events": sorted(rewards, key=lambda r: r["step"]),
+    value = {"at": stamp(), "job": job, "billed_events": billed, "attempt_starts": starts,
+             "reward_events": sorted(rewards, key=lambda r: (r["attempt"], r["step"])),
              "checkpoints": checkpoints, "events": events}
     save(folder / "collect.json", value)
     return {"status": job.get("status"), "billed_events": billed, "rewards": value["reward_events"][:6]}
@@ -239,7 +312,15 @@ def per_task(settings, folder):
     """Per-task validation results from the eval the service links to the job.
 
     Each validation step is an eval run named "Step N"; its output items carry
-    the uploaded row (so the task id) and the grader score. Read-only.
+    the uploaded row (so the task id) and the grader score. A retried job
+    repeats the names, so every run is kept in "runs" with its attempt, and
+    "steps" holds only the last attempt's runs (the attempt that produced the
+    job's outcome). The last attempt comes from the job's training history,
+    never from the eval runs, so a retry that has not evaluated yet leaves
+    "steps" without a final step instead of falling back to the failed
+    attempt. If that attempt has no Step 0 (it resumed), Step 0 comes from
+    the latest earlier attempt: it is the base model before any update
+    either way. Read-only.
     """
     from fsi_ft import jobs
     job_id = json.loads((folder / "training-submit.json").read_text(encoding="utf-8"))["response"]["id"]
@@ -250,20 +331,39 @@ def per_task(settings, folder):
             value = {"at": stamp(), "job": job_id, "eval": None, "note": "job exposes no linked eval"}
             save(folder / "per-task.json", value)
             return value
-        runs = [as_dict(r) for r in client.evals.runs.list(eval_id, limit=100)]
-        steps = {}
-        for run in runs:
+        starts = attempt_starts(jobs.list_events(settings, job_id, client=client))
+        runs = []
+        for run in (as_dict(r) for r in client.evals.runs.list(eval_id, limit=100)):
             items = [as_dict(i) for i in client.evals.runs.output_items.list(run["id"], eval_id=eval_id, limit=100)]
-            steps[run.get("name")] = {
-                "run_id": run["id"], "status": run.get("status"), "result_counts": run.get("result_counts"),
+            runs.append({
+                "name": run.get("name"), "run_id": run["id"], "created_at": run.get("created_at"),
+                "attempt": attempt_of(run.get("created_at"), starts),
+                "status": run.get("status"), "result_counts": run.get("result_counts"),
                 "items": sorted([{"task_id": (i.get("datasource_item") or {}).get("id"),
                                   "row": i.get("datasource_item_id"), "status": i.get("status"),
                                   "score": ((i.get("results") or [{}])[0]).get("score")} for i in items],
-                                key=lambda x: x["row"] if x["row"] is not None else -1)}
-    value = {"at": stamp(), "job": job_id, "eval": eval_id, "steps": steps,
-             "note": "Service validation results per task and step; step 0 precedes any training update."}
+                                key=lambda x: x["row"] if x["row"] is not None else -1)})
+    runs.sort(key=lambda r: (r["created_at"] or 0, r["run_id"]))
+    attempt = len(starts)
+    current = [r for r in runs if r["attempt"] == attempt]
+    names = [r["name"] for r in current]
+    ambiguous = sorted({n for n in names if names.count(n) > 1})
+    step0_attempt = attempt
+    if "Step 0" not in names:
+        earlier = [r for r in runs if r["name"] == "Step 0" and r["attempt"] < attempt]
+        if earlier:
+            current = [earlier[-1]] + current
+            step0_attempt = earlier[-1]["attempt"]
+    keep = ("run_id", "created_at", "attempt", "status", "result_counts", "items")
+    steps = {r["name"]: {k: r[k] for k in keep} for r in current}
+    value = {"at": stamp(), "job": job_id, "eval": eval_id, "job_status": job.get("status"),
+             "fine_tuned_model": job.get("fine_tuned_model"), "attempt_starts": starts, "attempt": attempt,
+             "step0_attempt": step0_attempt, "ambiguous_steps": ambiguous, "steps": steps, "runs": runs,
+             "note": "Service validation results per task and step; step 0 precedes any training update. "
+                     "'steps' is the last attempt; 'runs' keeps every eval run of every attempt."}
     save(folder / "per-task.json", value)
-    return {"eval": eval_id, "steps": {k: v["result_counts"] for k, v in steps.items()}}
+    return {"eval": eval_id, "attempt": attempt, "ambiguous_steps": ambiguous,
+            "steps": {k: v["result_counts"] for k, v in steps.items()}}
 
 
 def main():
@@ -276,9 +376,17 @@ def main():
     parser.add_argument("--owner-hours", type=float, default=6)
     parser.add_argument("--cancel-after-step0", action="store_true")
     parser.add_argument("--cap-minutes", type=float, default=90)
+    parser.add_argument("--deadline", help="watch only: absolute UTC end of the cost guard (ISO 8601); replaces --cap-minutes")
+    parser.add_argument("--handoff-minutes", type=float,
+                        help="watch only: stop watching (exit 3, no cancel) after this many minutes if the job still runs")
     parser.add_argument("--poll-seconds", type=float, default=60)
     parser.add_argument("--model", default=TRAINING_MODEL,
                         help="base model to train (submit only), for example a MAI-Code-2-Flash version once admitted")
+    parser.add_argument("--training-type", choices=["developer", "global", "standard", "datazone"], default="developer",
+                        help="submit only: training tier (O32 prefers global or standard capacity when offered)")
+    parser.add_argument("--seed", type=int, help="submit only: the service's reproducibility seed")
+    parser.add_argument("--same-as", help="submit only: resubmit this earlier run's recipe and seed, for example main1; "
+                                          "refuses before any upload unless model, hyperparameters, grader and data match")
     args = parser.parse_args()
     os.chdir(ROOT)
     from fsi_ft.config import Settings
@@ -292,9 +400,14 @@ def main():
     elif args.action == "prepare":
         value = prepare(folder, local, args.validation)
     elif args.action == "submit":
-        value = submit(settings, folder, local, args.run, args.epochs, args.lr, args.owner_hours, args.model)
+        value = submit(settings, folder, local, args.run, args.epochs, args.lr, args.owner_hours, args.model,
+                       args.training_type, args.seed, args.same_as)
     elif args.action == "watch":
-        value = watch(settings, folder, args.cancel_after_step0, args.cap_minutes, args.poll_seconds, local)
+        value = watch(settings, folder, args.cancel_after_step0, args.cap_minutes, args.poll_seconds, local, args.deadline,
+                      args.handoff_minutes)
+        if value.get("handoff"):
+            print(json.dumps(value, indent=2, default=str))
+            sys.exit(3)
     elif args.action == "per-task":
         value = per_task(settings, folder)
     else:

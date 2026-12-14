@@ -88,6 +88,11 @@ def step_no(name):
     return int(name.split()[-1])
 
 
+def same_run(saved, selected):
+    """True when every saved answer row names the selected (eval, run)."""
+    return bool(saved) and all((o.get("eval_id"), o.get("run_id")) == selected for o in saved)
+
+
 def build(run, client_box):
     folder = EVIDENCE / run
     prep = json.loads((folder / "preparation.json").read_text(encoding="utf-8"))
@@ -115,20 +120,28 @@ def build(run, client_box):
     steps = sorted({s for r in todo for s in r["steps"]}, key=step_no)
     outputs = {}
     for name in steps:
-        if not (bundle / step_file(name)).exists():
+        selected = (per_task["eval"], per_task["steps"][name]["run_id"])
+        path = bundle / step_file(name)
+        if path.exists() and not same_run(load_outputs(bundle, name), selected):
+            # Saved from another eval run (for example an earlier attempt's
+            # "Step N"): keep it under its own run ID and fetch the selected run.
+            old = load_outputs(bundle, name)[0]["run_id"]
+            path.replace(bundle / (path.stem + "." + str(old) + path.suffix))
+        if not path.exists():
             if client_box.get("client") is None:
                 from fsi_ft.config import Settings
                 import run_r2
                 client_box["cm"] = run_r2.clients(Settings.load())
                 client_box["client"] = client_box["cm"].__enter__()
-            save_outputs(run, name, fetch_outputs(client_box["client"], per_task["eval"],
-                                                  per_task["steps"][name]["run_id"]))
+            save_outputs(run, name, fetch_outputs(client_box["client"], *selected))
         saved = load_outputs(bundle, name)
         expected = {(i["task_id"], i["score"]) for i in per_task["steps"][name]["items"]}
         got = {(o["task_id"], o["service_score"]) for o in saved}
-        outputs[step_file(name)] = {"sha256": sha256((bundle / step_file(name)).read_bytes()), "items": len(saved),
-                                    "run_id": per_task["steps"][name]["run_id"],
-                                    "matches_per_task_json": expected == got and len(saved) == len(expected)}
+        outputs[step_file(name)] = {"sha256": sha256(path.read_bytes()), "items": len(saved),
+                                    "eval_id": selected[0], "run_id": selected[1],
+                                    "rows_name_selected_run": same_run(saved, selected),
+                                    "matches_per_task_json": (expected == got and len(saved) == len(expected)
+                                                              and same_run(saved, selected))}
     entry = {"job": per_task["job"], "eval": per_task["eval"], "source_commit": commit,
              "source_method": ("build_pack.py from " + commit + " run in a temporary copy" if method == "rebuild"
                                else "git show " + commit + ":" + PACK + source),
@@ -224,8 +237,17 @@ def main():
     check_path.write_text(json.dumps(check, indent=2) + "\n", encoding="utf-8", newline="\n")
     manifest["confidentiality"] = confidentiality(sorted(p for p in REPLAY.rglob("*") if p.is_file()))
     path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps({k: check[k] for k in ("all_equal_except_at", "no_mismatches", "committed_reports_unchanged")}
-                     | {"confidentiality": manifest["confidentiality"]["passed"]}, indent=2))
+    sources = [manifest["runs"][run] for run in args.runs.split(",")]
+    gates = {k: check[k] for k in ("all_equal_except_at", "no_mismatches", "committed_reports_unchanged")} | {
+        "confidentiality": manifest["confidentiality"]["passed"],
+        "rows_match_preparation": all(s.get("rows_match_preparation", True) for s in sources),
+        "outputs_match_per_task": all(o.get("matches_per_task_json", True)
+                                      for s in sources for o in (s.get("outputs") or {}).values()
+                                      if isinstance(o, dict))}
+    print(json.dumps(gates, indent=2))
+    # The receipts above stay for diagnosis; callers get a failing exit code.
+    if not all(gates.values()):
+        raise SystemExit("replay bundle check failed: " + ", ".join(k for k, v in gates.items() if not v))
 
 
 if __name__ == "__main__":
