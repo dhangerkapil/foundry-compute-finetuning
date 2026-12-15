@@ -124,7 +124,7 @@ Every notebook starts with no cloud calls. Labs 3C and 3D run offline checks and
 
 **What to say:** "By the end of tomorrow, each team leaves with a priced decision for one of its own workflows. 'Prompting is enough' is a valid answer. We prove every claim with a before/after comparison on the same test set."
 
-**What to point at:** the [lab architecture diagram](../images/diagrams/03-workshop-lab-architecture.png) and the agenda. Ask each team to choose **Track A** (payments and capital markets) or **Track B** (banking and insurance), and the Observer, Builder or Engineer path ([agenda](../AGENDA.md#who-should-come)).
+**What to point at:** the [lab architecture diagram](../images/diagrams/03-workshop-lab-architecture.png) and the agenda. Ask each team to choose an example track, **Track A** (payments and capital markets) or **Track B** (banking and insurance), and the Observer, Builder or Engineer path ([agenda](../AGENDA.md#who-should-come)).
 
 **Pre-check:** every participant finished Module 0. Ask for a show of hands for `ok: true` from `setup/check_env.py`. Pair anyone without it with a neighbour; fix roles at the break using the [troubleshooting appendix](TROUBLESHOOTING.md#1-sign-in-and-roles).
 

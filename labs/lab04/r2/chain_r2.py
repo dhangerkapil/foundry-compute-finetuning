@@ -17,22 +17,31 @@ absolute deadline 52 h after submission (O31). Two pieces close the gap:
         watcher runs it after the job ends.
 
     chain_r2.py tick --run main1 --deadline 2026-12-15T08:51:05Z
-        A 10-minute BuildCoordinator monitor, outside the job runner. It deletes a
-        tuned deployment that outlives its finish job or its delete-by, starts
+        A 10-minute BuildCoordinator monitor, outside the job runner. It releases a
+        deployment (the tuned one, or a parity or calibration diagnostic) that
+        outlives its runner or its delete-by, deleting only what the run owns
+        (finish_r2.release, F759, F760), starts
         the next watcher (same --deadline) and finish job when a watcher
         hands off, and starts a new finish job after exit 5 or 6. It records
         the pace (progress_r2.py --once) and, with --stall-at, the O32 check:
         a retry with no step event by then is stalled, so it writes
         <run>/o32-check.json once, tells the lead and sends T79 back to its
-        owner to cancel and resubmit. A finish job that ends without a result
-        is re-run (after a fresh collect when collect.json is missing or the
-        collection failed; at once, after the same watcher, when it was
-        stopped while that watcher still runs) at most twice, then the lead
-        and owner are told.
+        owner to cancel and resubmit. A finish job starts only once the job
+        it waits for has ended: a finish job left waiting for hours was
+        stopped from outside twice (J1241, J1274; rc 1, empty log), so the
+        tick does the waiting. One stopped while that job still runs had only
+        waited, so it goes back to pending and is not a re-run. A finish job
+        that ends without a result is re-run (after a fresh collect when
+        collect.json is missing or the collection failed) at most twice, then
+        the lead and owner are told.
         Every bus message is retried on later ticks until BuildCoordinator
         acknowledges it (F621). Its state lives in the git-ignored
         outputs/lab04-r2/<run>/chain.json (O15), written atomically; an
         unreadable state is rebuilt from the job registry (F620).
+
+    chain_r2.py sweep --run main2
+        Only the tick's release step, for a monitor that guards a diagnostic
+        runner (finish_r2.py parity, calibration_parity.py) when no tick runs.
 """
 import argparse
 import json
@@ -61,6 +70,8 @@ PACE_TIMEOUT_SECONDS = 300  # one progress_r2.py --once read, including sign-in
 MAX_RECOVERIES = 2  # finish jobs re-run per run before the owner is called back
 TERMINAL = ("succeeded", "failed", "cancelled")
 REGRADE = ("--split", "test", "--steps", "first,last", "--pack-commit", "2731c3f")
+sys.path.insert(0, str(HERE))
+import finish_r2  # noqa: E402  (receipts and lifecycles only; it imports no Azure client at load)
 
 
 def stamp():
@@ -98,9 +109,14 @@ def save(path, value):
 
 
 def registry(kind, run):
-    """This run's T79 watch, finish or collect jobs, oldest first, read from the job registry."""
+    """This run's T79 jobs of one kind, oldest first, read from the job registry:
+    watch, finish or collect, or the runner of a diagnostic deployment (parity,
+    parity-calibrated or calibration, with --run anywhere in its arguments)."""
     pattern = {"watch": r"run_r2\.py watch --run ", "finish": r"chain_r2\.py finish --run ",
-               "collect": r"chain_r2\.py collect --run "}[kind] + re.escape(run) + r"(\s|;|$)"
+               "collect": r"chain_r2\.py collect --run ",
+               "parity": r"finish_r2\.py parity(?=\s)(.*\s)?--run[\s=]",
+               "parity-calibrated": r"finish_r2\.py parity-calibrated(?=\s)(.*\s)?--run[\s=]",
+               "calibration": r"calibration_parity\.py(?=\s)(.*\s)?--run[\s=]"}[kind] + re.escape(run) + r"(\s|;|$)"
     found = [v for v in (receipt(p) for p in JOBS.glob("J*/job.json"))
              if v and v.get("task") == "T79" and re.search(pattern, v.get("command") or "")
              and (kind != "collect" or "run_r2.py watch" not in v["command"])]  # a watcher collects too
@@ -265,6 +281,30 @@ def recovered(args, state_path):
     return state
 
 
+def sweep(run, finish_job=None, note=print):
+    """1. Cleanup that survives a runner ending mid-score, or between the
+    deployment PUT and its receipt: every lifecycle's intent is written before
+    the PUT (the tuned deployment and the parity, calibrated-parity and
+    calibration diagnostics, F760). A torn or unreadable later receipt never
+    hides a readable intent, and an unreadable deletion receipt counts as no
+    deletion. Whether a runner still runs is read from the job registry, so
+    lost state never hides one and never stops this cleanup (F620). The
+    release itself is finish_r2.py delete, which deletes only what the run
+    owns (F759)."""
+    for lifecycle, kind in (("tuned", "finish"), ("parity", "parity"), ("parity-calibrated", "parity-calibrated"),
+                            ("calibration", "calibration")):
+        latest = finish_r2.pending(finish_r2.lifecycle_paths(run, lifecycle, root=EVIDENCE))
+        if latest is None:
+            continue
+        running = (any(j.get("status") in RUNNING for j in registry(kind, run))
+                   or (kind == "finish" and bool(finish_job) and job(finish_job).get("status") in RUNNING))
+        overdue = datetime.now(UTC) >= datetime.fromisoformat(latest["delete_by"])
+        if not running or overdue:
+            rc = python(str(HERE / "finish_r2.py"), "delete", "--run", run, "--lifecycle", lifecycle)
+            note("released " + latest["name"] + " (" + lifecycle + "; runner running: " + str(running)
+                 + ", past delete-by: " + str(overdue) + ", rc " + str(rc) + ")")
+
+
 def tick(args):
     state_path = LOCAL / args.run / "chain.json"
     state = recovered(args, state_path)
@@ -274,25 +314,7 @@ def tick(args):
         state["log"] = (state["log"] + [stamp() + " " + text])[-40:]
         print(text, flush=True)
 
-    # 1. Cleanup that survives a finish job ending mid-score, or between the
-    # deployment PUT and its receipt: the intent is written before the PUT.
-    # A torn or unreadable later receipt never hides a readable intent, and
-    # an unreadable deletion receipt counts as no deletion. Whether a finish
-    # job still runs is read from the job registry too, so lost state never
-    # hides one and never stops this cleanup (F620).
-    found = [r for r in (receipt(folder / "deployment-intent.json"), receipt(folder / "deployment-create.json"))
-             if r and r.get("at") and r.get("name") and r.get("delete_by")]
-    if found:
-        created = max(found, key=lambda r: r["at"])
-        deleted = receipt(folder / "deployment-delete.json") or {}
-        if deleted.get("at", "") < created["at"] or deleted.get("status") not in ("deleted", "already_absent"):
-            finish_running = (job(state["finish"]).get("status") in RUNNING
-                              or any(j.get("status") in RUNNING for j in registry("finish", args.run)))
-            overdue = datetime.now(UTC) >= datetime.fromisoformat(created["delete_by"])
-            if not finish_running or overdue:
-                rc = python(str(HERE / "finish_r2.py"), "delete", "--run", args.run)
-                note("deleted " + created["name"] + " (finish job " + state["finish"] + " running: "
-                     + str(finish_running) + ", past delete-by: " + str(overdue) + ", rc " + str(rc) + ")")
+    sweep(args.run, state["finish"], note)
     # 2. Successors.
     watcher, finisher = job(state["watch"]), job(state["finish"])
     last_status = (receipt(folder / "watch.json") or {}).get("status")
@@ -313,17 +335,26 @@ def tick(args):
         # 2b. A finish job that ended without a result (F619), once the
         # training job has ended: re-collect first when collect.json is
         # missing or the collection failed, then a new finish job. A finish
-        # job stopped from outside while its watcher still runs (J1241) is
-        # replaced at once and waits on that watcher, which collects itself,
-        # so no second collect starts beside it. At most MAX_RECOVERIES
-        # times; after that, and for a watcher that stopped while the job
-        # still ran, the lead and the owner are told.
+        # job stopped from outside while its watcher or collect job still
+        # runs (J1241, J1274) had only waited: it goes back to pending, not
+        # counted as a re-run, and step 2c starts the next one after that
+        # job. At most MAX_RECOVERIES re-runs; after that, and for a watcher
+        # that stopped while the job still ran, the lead and the owner are told.
         rc = finisher.get("rc")
         watching = watcher.get("status") in RUNNING
+        waiting_on = next((j for j in (state.get("collect"), state["watch"]) if j and job(j).get("status") in RUNNING),
+                          None)
         if (state["finish"] != "pending" and finisher and finisher.get("status") not in RUNNING
                 and rc not in (0, 4, 5, 6) and state["finish"] not in state["recoveries"]):
             ended = "finish job " + state["finish"] + " ended " + str(finisher.get("status")) + " rc " + str(rc)
-            if last_status not in TERMINAL and not watching:
+            if waiting_on:
+                state.setdefault("replaced", []).append(state["finish"])
+                queue(state, "waited " + state["finish"], "T79 " + args.run + " chain: " + ended + " while "
+                      + waiting_on + " still runs; it had only waited, so the next finish job starts once "
+                      + waiting_on + " ends (not a re-run)", False)
+                note(ended + " while " + waiting_on + " runs; finish pending, not a re-run")
+                state["finish"] = "pending"
+            elif last_status not in TERMINAL and not watching:
                 if not lost and watcher.get("rc") != 3:
                     state["recoveries"].append(state["finish"])
                     queue(state, "stopped " + state["finish"], "T79 " + args.run + " chain stopped: " + ended
@@ -338,7 +369,7 @@ def tick(args):
                       + "/output.log", True)
                 note(ended + "; re-run limit reached, owner called back")
             else:
-                if not watching and (receipt(folder / "collect.json") is None or rc in (7, 8)):
+                if receipt(folder / "collect.json") is None or rc in (7, 8):
                     new_collect = start_job("T79 " + args.run + " collect (chain_r2, after " + state["finish"] + ")",
                                             collect_command(args.run))
                     state["collect"] = new_collect
@@ -347,13 +378,23 @@ def tick(args):
                 state["finish"] = "pending"
                 queue(state, "re-run " + state["recoveries"][-1], "T79 " + args.run + " chain: " + ended
                       + "; re-running it (" + str(len(state["recoveries"])) + " of " + str(MAX_RECOVERIES) + ")", False)
+        # 2c. The next finish job, once the job it follows has ended. A job
+        # started this tick may not show as running yet; wait for it anyway.
+        # It still gets --after, so it reads that job's exit code (4, 7).
         if state["finish"] == "pending" or (finisher.get("status") not in RUNNING and finisher.get("rc") in (5, 6)):
-            # A job started this tick may not show as running yet; wait for it anyway.
-            after = new_watch or new_collect or next((j for j in (state.get("collect"), state["watch"])
-                                                      if j and job(j).get("status") in RUNNING), None)
-            new_finish = start_job("T79 " + args.run + " finish (chain_r2)", finish_command(args.run, after))
-            note("started finish job " + new_finish + (" after " + after if after else ""))
-            state["finish"] = new_finish
+            state["finish"] = "pending"
+            busy = new_watch or new_collect or next((j for j in (state.get("collect"), state["watch"])
+                                                     if j and job(j).get("status") in RUNNING), None)
+            if busy:
+                if state.get("finish_waits_for") != busy:
+                    note("the next finish job starts once " + busy + " ends")
+                    state["finish_waits_for"] = busy
+            else:
+                after = state.get("collect") or state["watch"]
+                new_finish = start_job("T79 " + args.run + " finish (chain_r2)", finish_command(args.run, after))
+                note("started finish job " + new_finish + " after " + after)
+                state["finish"] = new_finish
+                state.pop("finish_waits_for", None)
     except RuntimeError as exc:  # for example the repo's job cap; the next tick retries
         note("could not start a job yet: " + str(exc))
     # 3. Pace (O31.4; replaces the J1154 poller, Q83) and the O32 stall check.
@@ -444,7 +485,7 @@ def tick(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", choices=["finish", "tick", "collect"])
+    parser.add_argument("action", choices=["finish", "tick", "collect", "sweep"])
     parser.add_argument("--run", default="main1")
     parser.add_argument("--after", help="finish: the watch job to wait for")
     parser.add_argument("--owner-hours", type=float, default=8)
@@ -458,7 +499,8 @@ def main():
     os.chdir(ROOT)
     if args.action == "tick" and not args.deadline:
         parser.error("tick needs --deadline")
-    sys.exit({"finish": finish, "tick": tick, "collect": collect}[args.action](args))
+    sys.exit({"finish": finish, "tick": tick, "collect": collect,
+              "sweep": lambda a: sweep(a.run) or 0}[args.action](args))
 
 
 if __name__ == "__main__":

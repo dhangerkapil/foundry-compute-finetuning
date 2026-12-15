@@ -56,6 +56,16 @@ const frozenLinks = [];
 const isFrozen = (rel) => (rel.startsWith('evidence/') || BOUND_INPUTS[rel] !== undefined) && frozen.has(rel)
   && crypto.createHash('sha256').update(fs.readFileSync(path.join(root, rel))).digest('hex') === frozen.get(rel);
 
+// Hash-cited receipts (evidence/v2/hc4/r1-90f/byte-manifest.json) that are published untouched, so the
+// relabel record does not list them, and that carry one link written one level too shallow. Only that link,
+// only at these paths and only with these exact bytes is reported instead of failed.
+const FROZEN_LINKS = {
+  'evidence/v2/hc4/r1-90f/b-code/gates.md': { sha256: 'fa7d3df3a5fc26a5b0f8bae25ad54837865a051b301539c5fc72fbee4d182274', targets: ['../../../../harness/fsi_ft/hillclimb_reports.py'] },
+  'evidence/v2/hc4/r1-90f/banking77/gates.md': { sha256: '7738d98df541aa1a4e4171f23f81e8a914e482ac77f95074eea29ad42d2fda8f', targets: ['../../../../harness/fsi_ft/hillclimb_reports.py'] },
+};
+const frozenLink = (rel, target) => FROZEN_LINKS[rel] !== undefined && FROZEN_LINKS[rel].targets.includes(target)
+  && crypto.createHash('sha256').update(fs.readFileSync(path.join(root, rel))).digest('hex') === FROZEN_LINKS[rel].sha256;
+
 for (const file of files(root, SKIP)) {
   if (!file.endsWith('.md')) continue;
   const rel = path.relative(root, file).split(path.sep).join('/');
@@ -68,7 +78,7 @@ for (const file of files(root, SKIP)) {
     checked++;
     const resolved = path.resolve(path.dirname(file), clean);
     if (existsExact(resolved)) continue;
-    if (isFrozen(rel)) frozenLinks.push(`${rel}: ${target}`);
+    if (isFrozen(rel) || frozenLink(rel, target)) frozenLinks.push(`${rel}: ${target}`);
     else broken.push(`${rel}: ${target}`);
   }
 }

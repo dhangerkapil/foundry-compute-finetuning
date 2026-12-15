@@ -1,0 +1,53 @@
+{
+  "admission_authority": false,
+  "cloud_mutations": 0,
+  "finished_at": "2026-12-15T16:01:06.171549+00:00",
+  "full_live_admission_sequence_fit_established": false,
+  "limitations": [
+    "Dated connectivity and complete-queue observation only; fresh leased admission still required.",
+    "The diagnostic wrapper adds elapsed-time fields to the saved return. Removing only those diagnostic additions reproduces the original sealed snapshot. The wrapper itself is not an admission snapshot.",
+    "Combined timing cannot substitute for source-bound separate rehearsal phases."
+  ],
+  "observed_elapsed_seconds": 16.80933700001333,
+  "original_queue_snapshot_sha256": "1f044a15405e8e75dd5799622f7af959fb7ea64413e8bdfb78d663d9ce8adb1c",
+  "original_snapshot_reproduced": true,
+  "queues": {
+    "primary": {
+      "active": 0,
+      "complete": true,
+      "jobs": 56,
+      "opaque_method_counts": {
+        "other": 14,
+        "rl_environment": 1
+      },
+      "page_counts": [
+        56
+      ],
+      "status_counts": {
+        "cancelled": 11,
+        "failed": 14,
+        "succeeded": 31
+      }
+    },
+    "secondary": {
+      "active": 0,
+      "complete": true,
+      "jobs": 9,
+      "opaque_method_counts": {},
+      "page_counts": [
+        9
+      ],
+      "status_counts": {
+        "succeeded": 9
+      }
+    }
+  },
+  "raw_observation_sha256": "d16d09f7187be8acd0381f6d8419ba7ba927323e10ae8a26fc08fbc451f9e67d",
+  "schema_version": 1,
+  "source_job_id": "J1735",
+  "source_sha256": "46fcaa41493e545a2b252cb200ba363703a853c72375270f46906eface33f6b5",
+  "started_at": "2026-12-15T16:00:50.080176+00:00",
+  "status": "complete_read_only",
+  "task": "T90",
+  "timing_scope": "Combined actual transport setup, mapped authentication and complete queues; not individual stage timings or admission authority."
+}

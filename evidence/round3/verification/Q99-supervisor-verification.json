@@ -1,0 +1,120 @@
+{
+  "task": "T83",
+  "decision": "Q99",
+  "kind": "prospective-supervisor-diagnostic-verification",
+  "verified_at": "2026-12-14T16:00:52.717167+00:00",
+  "internal_source_commit": "9500023c4ca0ee87b9f5682e897d46d40eb6e7bc",
+  "internal_source_sha256": {
+    "outputs/T83/continue_validation_group.py": "97835fb1445442ccc68387484cef8a37d1339d958dcf3d98ef4e8601526d35b5",
+    "outputs/T83/continue_validation_q96_once.py": "81274ca6297807344fd53a4f563e8a242ab037b22f3b78bf0132f8562b78fb80",
+    "outputs/T83/continue_validation_group_v2.py": "fe8761a7c363bd6483971636daa7925a5d9554000ee62524a7498a4295ec5c77",
+    "outputs/T83/test_continuation_group_v2.py": "01606bc944cdb93a1e1876e38c01e8dd3b3d71f09e81947de05a1f04d5c7de90",
+    "outputs/T83/continue_validation_diagnostic_once.py": "256dedd1e9312cda4332e5e9d5b1a5e4cfa807da412e21f2216fd07e5ef45e16",
+    "outputs/T83/test_q99_diagnostics.py": "ebfadaf1d28e550a1fcdbb45e150026669438862308bd1bfe625a1dd8070ff15"
+  },
+  "internal_sources_committed": true,
+  "existing_export_rule_excludes_internal_sources": true,
+  "customer_export_rule_changed": false,
+  "public_helpers": {
+    "path": "evidence/round3/verification/J1342-supervisor-v2-helpers.py",
+    "sha256": "c5981feab64437ef65ec08a0694f30eb755b2678532dfbfd78e3ac28eba98782"
+  },
+  "public_tests": {
+    "path": "evidence/round3/verification/J1342-supervisor-v2-tests.py",
+    "sha256": "c6c54addb4a9e816e4e5489880e356bf88cb4f33b54b94a3d88ecfbe1ef8e263"
+  },
+  "exact_function_source_sha256": {
+    "atomic_state_write": "5c0e735c20b6e813ac160f21a9d3207fa59ad326b90d0ac990ed543dc881072e",
+    "failure_diagnostic": "96019797bd694a7ca0c1c5d10098462be9f775f9943710222567ea575ff28d45",
+    "safe_diagnostic": "2e229a0cfa2d582212385bd98179db6b2f4869d696da83cc56b1d34f71cfe931",
+    "persist_state": "7fb8a9ce07e6b4c4142f113656f8df9e8e11d9e543744ac847977eb8d7da68f6",
+    "cleanup_guard_deadline": "bf55e14743b355ccf6e85aade5355ef968d5cc0102398009e4f546a46232d565"
+  },
+  "exact_test_class_source_sha256": {
+    "StatePublicationTests": "6adeab3a0519d9c9d2a0d933ef6d4fb38e60d1bf470fef5e9ba682f4e4e83c57",
+    "DiagnosticTests": "e83f22380de5311466a9f0733b2cb04fd678d8103385412ea2f79c004719c4f9",
+    "GuardJoinTests": "4cfae3027554868fa06d03ebeb6d9c8f52d40b6160c7f88e276820c107cd18c8"
+  },
+  "runs": [
+    {
+      "job_id": "J1363",
+      "tests_passed": 20,
+      "failures": 0,
+      "errors": 0,
+      "ended_at": "2026-12-14T15:57:03+00:00",
+      "output": {
+        "path": "evidence/round3/verification/Q99-supervisor-test-output.txt",
+        "sha256": "e89722bce536c125e9a4038a22361adb0ad228ebb56244400a46b40b76f723ba"
+      }
+    },
+    {
+      "job_id": "J1366",
+      "tests_passed": 16,
+      "failures": 0,
+      "errors": 0,
+      "ended_at": "2026-12-14T15:59:08+00:00",
+      "output": {
+        "path": "evidence/round3/verification/Q99-diagnostic-child-test-output.txt",
+        "sha256": "2c6539f5adbf6de4736953f9053a5bc51eae6c9b4de940c4531a594284ebcba1"
+      }
+    },
+    {
+      "job_id": "J1358",
+      "tests_passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "ended_at": "2026-12-14T15:54:04+00:00",
+      "output": {
+        "path": "evidence/round3/verification/Q99-public-helpers-test-output.txt",
+        "sha256": "b0315493ec9c220ce0e75bd9d0c79964b0cf66446cfc0f07a67016c43d1c2be7"
+      }
+    }
+  ],
+  "public_tests_overlap_supervisor_tests": true,
+  "public_tests_exclude": [
+    "test_original_launcher_bytes_are_preserved",
+    "test_launch_and_source_checks_and_budget_functions_are_unchanged"
+  ],
+  "checks": [
+    "real Windows open-destination sharing violation recovered by local-only replacement retry",
+    "replacement retry bounded by eight attempts, two seconds and existing supervisor horizon",
+    "unreadable or malformed launched-guard receipt uses existing finite outer cleanup horizon",
+    "exact four-pair diagnostic child allowlist and receipt identity",
+    "post-settings unhandled errors preserve original exception without repeating work",
+    "sanitized diagnostics preserve type, errno, winerror, paths or URL and traceback without locals",
+    "old launcher and Q96 source bytes preserved; launch and budget functions unchanged"
+  ],
+  "scope_limits": [
+    "J1342 original PermissionError cause is UNVERIFIED.",
+    "No live cloud lifecycle or inference was executed by these tests.",
+    "Exceptions already swallowed by frozen libraries cannot be recovered by a wrapper.",
+    "Child failures before settings load retain the outer type-only fallback.",
+    "The 18 public helper tests are repeated cases, not 18 additional independent tests."
+  ],
+  "development_test_runs_reported": [
+    {
+      "job_id": "J1351",
+      "passed": 16,
+      "wrapper_sha256": "1979764293eb4f90e9785faee7c1abf9449c8aed60018a7aee8fd85a85e763bf"
+    },
+    {
+      "job_id": "J1353",
+      "passed": 19,
+      "wrapper_sha256": "daed1698afe0abd72705cc50e10199ff38d152af5750c72695d00fa57450d670"
+    },
+    {
+      "job_id": "J1355",
+      "passed": 20,
+      "wrapper_sha256": "ee0ab5897f07d11cf558e4530335880797f0e83c6b0af02bbc706e5b476569ab"
+    },
+    {
+      "job_id": "J1362",
+      "passed": 14,
+      "wrapper_sha256": "90aae8f111d6e5e93f448c4d99008f791c0c94a258446110cfb4a1ee4197e3fc"
+    }
+  ],
+  "cloud_calls": 0,
+  "model_requests_retried": 0,
+  "bound_source_or_spec_changed": false,
+  "new_operation_admitted": false
+}

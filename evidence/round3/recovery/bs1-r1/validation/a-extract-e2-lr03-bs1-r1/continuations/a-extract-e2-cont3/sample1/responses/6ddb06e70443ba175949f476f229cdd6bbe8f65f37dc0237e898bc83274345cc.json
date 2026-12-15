@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "66704eb541e6de2a3b7b62411cb7426f76f9eaddb240da0ac2f015e8dff7b9f2",
+    "record_id": "a-extract-r3val-0287",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "ca072c093532515ec0ac94f27324fa09405327d6d80682ca1d9d735048045abb",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                         | Amount\n-----------+-----------------------------------------------------+-------\n05/03/2026 | SANDBOXER COSMETICS STORE STORE 568 FIXTURE CITY AZ | 88.40 "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e2-cont3",
+    "identity_sha256": "b9e5c47d70273c326ac31c1d1bad5facde07120aa9dac7e8ce4e1ae32e1c1e83"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Sandboxer Cosmetics\", \"aggregator\": \"none\", \"city\": \"Fixture\", \"state\": \"AZ\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"568\", \"channel\": \"in_store\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 8.311567900003865,
+    "prompt_tokens": 692,
+    "completion_tokens": 284,
+    "total_tokens": 976,
+    "finish_reason": "stop",
+    "request_id": "e87f0a58-5a84-4522-bbb4-f3d9a638909c",
+    "response_id": "chatcmpl-e87f0a58-5a84-4522-bbb4-f3d9a638909c",
+    "model_reported": "rp-d3244dc587e3a30f027b3329b70fb142-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We need to parse description: \"SANDBOXER COSMETICS STORE STORE 568 FIXTURE CITY AZ\". There's no aggregator prefix (no *). So aggregator: \"none\". Merchant name: Title Case, without aggregator prefix, store number, location, phone or URL. So \"Sandboxer Cosmetics\" maybe? There's \"COSMETICS STORE\" - possibly \"Sandboxer Cosmetics\" before \"STORE\"? Actually description: \"SANDBOXER COSMETICS STORE STORE 568 FIXTURE CITY AZ\". So merchant name likely \"Sandboxer Cosmetics\". Store number: digits after # or STORE. So \"568\". City: \"Fixture\". State: \"AZ\" which is a US state code => state \"AZ\", country \"US\". Phone: not provided. URL: not provided. Channel: in_store (since store number, city and state provided). descriptor_type: aggregated? No aggregator, so \"direct\". Also note to remove \"STORE\" etc. So merchant_name: \"Sandboxer Cosmetics\".\n\nReturn JSON accordingly.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "6ddb06e70443ba175949f476f229cdd6bbe8f65f37dc0237e898bc83274345cc",
+    "sample_index": 1
+  },
+  "response_sha256": "2000490c75eaf9b6d6728a34ae809c5e12d15aba6f4434ae699cd3a45fdd4479"
+}

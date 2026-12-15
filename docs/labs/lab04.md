@@ -564,15 +564,69 @@ review; it does not prove deployment or authorize repeating T75's paid job.
 
 ## Round 2 results
 
-> **Round 2 results: not yet available.** In round 1, the tuned model and the
-> frontier reference both passed all 20 frozen tasks, which leaves no room to
-> show a difference. A second round with harder finance code-repair tasks is
-> planned. When its results are approved, they go here, beside the round-1
-> results above, which stay unchanged. Until then, use only the round-1 results
+> **Round 2 result: no significant difference.** On 40 frozen, harder
+> code-repair tasks, the base model passed 17 and the tuned model passed 16.
+> The paired 95% interval of the difference is -12.5 to +5.0 percentage
+> points, which includes zero. This result is pending review. The round-1
+> results above stay unchanged beside it
 > ([round-1 report](../../evidence/lab04/scorecard.md),
-> [facilitator runbook](../facilitator/RUNBOOK.md#round-2-results)).
+> [T79 evidence](../../evidence/lab04/t79/README.md#result-on-the-frozen-test-split)).
 
-Round 2 is in progress. It uses five small finance codebases (payment
+| Round 2, 40 frozen test tasks | Passed | pass@1 (Wilson 95%) |
+|---|---|---|
+| Base MAI-Code-1.1-Flash, before training (service Step 0) | 17 | 42.5% (28.5% to 57.8%) |
+| Tuned, after one epoch of RFT (service final step) | 16 | 40.0% (26.4% to 55.4%) |
+| Frontier reference `gpt-6-astra`, deployed | 33 | 82.5% (68.1% to 91.3%) |
+
+Both MAI rows come from the training service's own evaluation of the same 40
+tasks, with the same grader, before and after training. Validation data is
+evaluated, not trained on
+([RFT guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning)).
+The comparison pairs each task's before and after answers. That is the
+pre-registered primary result
+([run rules](../../evidence/lab04/t79/main1-preregistration.md)).
+
+The tuned model was also deployed and scored, and it passed only 1 of 40. Do
+not read that as a regression. In 39 of 40 answers the deployed model used
+all 16,000 output tokens on reasoning and returned no answer text. Training
+had sampled at reasoning effort `medium`, using about 4,800 reasoning tokens
+per answer. The scoring call sent no reasoning effort, so the deployment used
+its own default and did not finish reasoning within the limit
+([diagnosis](../../evidence/lab04/t79/main2/deployed-diagnosis.json)).
+
+A small diagnosis on 5 calibration tasks, with its rule written down before
+the first call, showed how to call this tuned model
+([pre-registration](../../evidence/lab04/t79/main2/parity/calibration-preregistration.md),
+[receipt](../../evidence/lab04/t79/main2/parity/calibration-diagnosis.json)):
+
+- **Send the system prompt with role `developer`.** The training upload
+  turned the system message into a `developer` message, so call the tuned
+  model the same way.
+- **Set the reasoning effort explicitly.** At effort `medium`, 9 of 10 calls
+  ran out of tokens while reasoning. At effort `low`, all 10 answered.
+- **Check `finish_reason` before you trust a low score.** `length` with an
+  empty answer means the model ran out of tokens while reasoning, not that
+  it made a wrong repair.
+
+Five tasks are too few to measure a pass rate, so this is calling guidance,
+not a result. On the 40 test tasks, effort `medium` alone still ran out of
+tokens on 36 answers (3 of 40 passed). One labelled rescoring with role
+`developer` and effort `low` then answered every task and passed 20 of 40
+(50.0%, Wilson 95% interval 35.2% to 64.8%)
+([scorecard](../../evidence/lab04/t79/main2/parity/scorecard-calibrated.json)).
+That is close to the 16 of 40 the training service measured for the same
+model. It is not a gain over the base: the setting was chosen after a test
+score was seen, and it differs from the service's own settings. The primary
+result stays "no significant difference". Why deployed calls at `medium`
+reason for longer than the training service's own answers is UNVERIFIED.
+
+Together, the two rounds teach one point. In round 1, the base already solved
+the tasks, so RFT had nothing to add and the reward fell. In round 2, the base
+had room to improve (42.5%), and one epoch of this recipe still did not
+improve it. A gain is the outcome to measure, not a promise. Every run is
+reported.
+
+Round 2 uses five small finance codebases (payment
 translation, payment validation, interest accrual, reconciliation and
 securities settlement). Each task is a release that broke two to four things,
 and the incident ticket does not report every defect
@@ -584,7 +638,9 @@ generator versions to get there: the base model's score on the calibration
 tasks went from 0.874 to 0.749, 0.749 and finally 0.549 (11 of 20 tasks),
 inside the 0.3 to 0.6 target. The tasks were then frozen, and the first
 training run started on 13 December 2026. The run that is evaluated started
-on 14 December (see below). Its result goes here when it is scored.
+on 14 December (see below). It trained for 11.25 billed hours on the Global
+tier, about USD 900 at USD 80 per hour
+([spend record](../../evidence/SPEND.md)).
 
 Round 2 also shows a planning point. Harder tasks make the model think much
 longer: its answers use about 15 times as many reasoning tokens as round 1.
@@ -611,6 +667,25 @@ The cancelled run left no model, so its first attempt is recorded as
 descriptive only and makes no claim
 ([descriptive record](../../evidence/lab04/t79/main1/scorecard.json)).
 Whether a retry resumes from a checkpoint or starts again is UNVERIFIED here.
+
+## Next: the MAI agent hill-climb
+
+The workshop's MAI models section packages this lab in two pages, each with an
+offline notebook:
+
+- [MAI-2: Fine-tune MAI-Code-1.1-Flash with RFT](../mai/mai-02-fine-tune-mai-code-with-rft.md)
+  replays this lab's before/after from the committed evidence.
+- [MAI-3: MAI agent hill-climb](../mai/mai-03-mai-agent-hill-climb.md) puts
+  the tuned model in a tool-using repair agent with a `run_tests` tool, and
+  climbs one gated step at a time: a baseline with 3 rollouts, Agent Optimizer,
+  then RFT only if gate 1 passes, and one sealed check at the end.
+
+MAI-3's results are pending. So far the agent has run a descriptive calibration
+on the 20 calibration tasks, 3 rollouts each: a failure rate of 0.45, inside the
+25 to 50 percent band that RFT needs
+([serving record](../../evidence/v2/hc6/serving.md#calibration-descriptive-validation-only)).
+The formal baseline runs on this lab's 40 frozen test tasks, which become
+MAI-3's development split.
 
 ## The MAI landscape to discuss
 

@@ -1,0 +1,77 @@
+{
+  "arm_list": {
+    "adapterDeployments 2026-09-15-preview": {
+      "names": [],
+      "status": 200
+    },
+    "adapterDeployments 2026-11-01": {
+      "names": [],
+      "status": 200
+    },
+    "adapterDeployments 2026-11-15-preview": {
+      "names": [],
+      "status": 200
+    },
+    "managedComputeDeployments 2026-09-15-preview": {
+      "names": [
+        "fsi-hc2-lora-88a"
+      ],
+      "status": 200
+    },
+    "managedComputeDeployments 2026-11-01": {
+      "names": [
+        "fsi-hc2-lora-88a"
+      ],
+      "status": 200
+    },
+    "managedComputeDeployments 2026-11-15-preview": {
+      "names": [
+        "fsi-hc2-lora-88a"
+      ],
+      "status": 200
+    }
+  },
+  "checked_at": "2026-12-14T15:12:25+00:00",
+  "content_safety": {
+    "text:analyze": {
+      "api_version": "2024-09-01",
+      "auth": "Entra, https://cognitiveservices.azure.com/.default",
+      "body": {
+        "blocklistsMatch": [],
+        "categoriesAnalysis": [
+          {
+            "category": "Hate",
+            "severity": 0
+          },
+          {
+            "category": "SelfHarm",
+            "severity": 0
+          },
+          {
+            "category": "Sexual",
+            "severity": 0
+          },
+          {
+            "category": "Violence",
+            "severity": 0
+          }
+        ]
+      },
+      "endpoint": "account endpoint (AZURE_OPENAI_ENDPOINT host)",
+      "status": 200
+    },
+    "text:shieldPrompt": {
+      "api_version": "2024-09-01",
+      "auth": "Entra, https://cognitiveservices.azure.com/.default",
+      "body": {
+        "documentsAnalysis": [],
+        "userPromptAnalysis": {
+          "attackDetected": false
+        }
+      },
+      "endpoint": "account endpoint (AZURE_OPENAI_ENDPOINT host)",
+      "status": 200
+    }
+  },
+  "mutations": 0
+}

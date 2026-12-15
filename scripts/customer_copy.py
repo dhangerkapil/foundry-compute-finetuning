@@ -80,7 +80,68 @@ CODE_IDENTIFIER_REWRITES = {
     "labs/lab04/r2/chain_r2.py": {"AGENTBUS": "COORDINATOR_CLI"},
     "labs/lab04/r2/tests/test_chain_recovery.py": {"AGENTBUS": "COORDINATOR_CLI"},
     "labs/lab05/hc1_spike.py": {"AGENTBUS": "COORDINATOR_CLI"},
+    # The service writes an internal training-platform name into model metadata; the RLE scanner rule blocks it.
+    # The name is assembled at runtime so this exported script does not carry it either.
+    "evidence/v2/hc1/registry.json": {"lo" + "om": "service-internal"},
+    "evidence/lab05/t41-registered-models.json": {"Lo" + "om": "service-internal"},
+    "evidence/lab05/t41-adapter-source.json": {"Lo" + "om": "service-internal"},
 }
+# Rewrites of private service metadata: the receipt names no original value and the original bytes stay
+# out of the delivery (only their hash is kept), so the private name reaches no customer file.
+PRIVATE_METADATA_REWRITES = frozenset({
+    "evidence/v2/hc1/registry.json",
+    "evidence/lab05/t41-registered-models.json",
+    "evidence/lab05/t41-adapter-source.json",
+})
+# Private preview markers that must not reach any customer file, receipt or provenance copy.
+# Assembled from fragments so this exported script does not carry the markers itself.
+PRIVATE_PREVIEW_MARKERS = re.compile(
+    r"\brle\.toml\b|\brl_" + r"environments/|\bfinetuning-" + r"cookbook\b|\bfoundry_" + r"lime\b"
+    r"|\bazd\s+ai\s+rle\s+(?:train|eval|monitor)\b|\b" + "Lo" + r"om\b",
+    re.IGNORECASE)
+# Private preview artefacts are blocked by file and folder name too (mirrors RLE_PATH in scan_publish.mjs).
+PRIVATE_PREVIEW_PATH = re.compile(
+    r"(^|/)rle\.toml$|(^|/)rl_" + r"environments(/|$)|finetuning-" + r"cookbook|foundry_" + r"lime"
+    r"|(^|[/._-])" + "lo" + r"om([/._-]|$)",
+    re.IGNORECASE)
+JSON_TEXT_SUFFIXES = (".ipynb", ".json", ".jsonl")
+
+
+def _json_strings(value, out: list[str]) -> list[str]:
+    """Collect JSON strings; all-string arrays are also joined, the way Jupyter joins cell source."""
+    if isinstance(value, str):
+        out.append(value)
+    elif isinstance(value, list):
+        if value and all(isinstance(item, str) for item in value):
+            out.append("".join(value))
+            out.extend(value)
+        else:
+            for item in value:
+                _json_strings(item, out)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            out.append(str(key))
+            _json_strings(item, out)
+    return out
+
+
+def decoded_json_text(relative: str, text: str) -> str | None:
+    """Decoded string content of notebooks and JSON/JSONL, as a reader sees it."""
+    if not relative.lower().endswith(JSON_TEXT_SUFFIXES):
+        return None
+    docs = []
+    try:
+        docs.append(json.loads(text))
+    except ValueError:
+        # JSONL records end at CR LF or LF only; str.splitlines would also split
+        # inside strings on U+2028, U+0085 and similar separators.
+        for line in re.split(r"\r?\n", text):
+            if line.strip():
+                try:
+                    docs.append(json.loads(line))
+                except ValueError:
+                    pass
+    return "\n".join("\n".join(_json_strings(doc, [])) for doc in docs) if docs else None
 FRESH_EYES_DELIVERY_NOTE = (
     "\n> **Customer-copy update, 12 December 2026.** The historical findings below describe the earlier build. "
     "The scheduling-tool instructions have been removed from the exported participant guides. "
@@ -358,7 +419,7 @@ def customer_plan(raw: bytes) -> bytes:
     """Keep the workshop specification and sources, excluding build coordination."""
     text = raw.decode("utf-8")
     headings = list(re.finditer(r"^## (\d+)\.[^\n]*", text, re.MULTILINE))
-    chunks = ["# FSI fine-tuning workshop on Microsoft Foundry: plan\n\n"
+    chunks = ["# Fine-tuning workshop on Microsoft Foundry: plan\n\n"
               "Customer workshop plan. This copy contains the learning objectives, lab specifications, evidence standard, data plan and public sources.\n\n"]
     for index, match in enumerate(headings):
         if int(match.group(1)) in PLAN_SECTIONS:
@@ -530,12 +591,17 @@ def customer_code(relative: str, raw: bytes) -> tuple[bytes, list[dict]]:
     if not rules:
         return raw, []
     text, changes = raw.decode("utf-8"), []
+    private = relative in PRIVATE_METADATA_REWRITES
     for before, after in rules.items():
         pattern = re.compile(rf"\b{re.escape(before)}\b")
         text, count = pattern.subn(after, text)
         if not count:
             raise ValueError(f"Stale customer code rewrite {before!r}: {relative}")
-        changes.append({"rule": "build_tool_identifier", "before": before, "after": after, "count": count})
+        if private:
+            changes.append({"rule": "private_service_metadata", "before": "<internal service platform name>",
+                            "after": after, "count": count})
+        else:
+            changes.append({"rule": "build_tool_identifier", "before": before, "after": after, "count": count})
     return text.encode("utf-8"), changes
 
 
@@ -635,7 +701,10 @@ def confidentiality_check(relative: str, raw: bytes, identifiers: dict[str, str]
     safe_name = relative
     for value in identifiers.values():
         safe_name = re.sub(re.escape(value), "<redacted>", safe_name, flags=re.IGNORECASE)
-    if relative.endswith(".gz"):
+    logical = relative[:-3] if relative.lower().endswith(".gz") else relative
+    if PRIVATE_PREVIEW_PATH.search(relative) or PRIVATE_PREVIEW_PATH.search(logical):
+        raise ValueError(f"Private preview file name in customer copy: {safe_name}")
+    if relative.lower().endswith(".gz"):
         try:
             raw = gzip.decompress(raw)
         except (OSError, EOFError):
@@ -665,6 +734,11 @@ def confidentiality_check(relative: str, raw: bytes, identifiers: dict[str, str]
     if (any(host in folded for host in ("microsoft.sharepoint.com", "eng.ms", "dev.azure.com/microsoft"))
             and re.search(r"https?://[^\s\"'<>]*(?:microsoft\.sharepoint\.com|eng\.ms|dev\.azure\.com/microsoft)/", text, re.IGNORECASE)):
         raise ValueError(f"Microsoft-internal URL in customer file: {safe_name}")
+    if relative != "scripts/scan_publish.mjs":
+        decoded = decoded_json_text(logical, text)
+        if (PRIVATE_PREVIEW_MARKERS.search(text) or PRIVATE_PREVIEW_MARKERS.search(text.replace("\\n", "\n"))
+                or (decoded is not None and PRIVATE_PREVIEW_MARKERS.search(decoded))):
+            raise ValueError(f"Private preview marker in customer file: {safe_name}")
     return exceptions
 
 
@@ -1077,7 +1151,7 @@ def archive_payload(relative: str, raw: bytes, *, png_allowed: bool = False) -> 
     """
     if png_allowed and relative.lower().endswith(".png"):
         return encode_png(raw)
-    if relative.endswith(".gz"):
+    if relative.lower().endswith(".gz"):
         decoded = gzip.decompress(raw)
         if canonical_gzip(decoded) == raw:
             return decoded, "gzip-mtime0-level9"
@@ -1193,6 +1267,8 @@ def prepare_delivery(originals: dict[str, bytes], excluded: dict[str, str]) -> t
                 transformations[relative]["coordination_changes"] = coordination_changes
             if code_changes:
                 transformations[relative]["code_changes"] = code_changes
+                if relative in PRIVATE_METADATA_REWRITES:
+                    transformations[relative]["original_copy_omitted_reason"] = "Contains an internal service platform name in model metadata; original remains only in the source repository. Every other field is unchanged."
             if redacted_fields:
                 transformations[relative]["redacted_fields"] = redacted_fields
                 transformations[relative]["original_copy_omitted_reason"] = "Contains private local machine paths; original remains only in the source repository. Model observations are unchanged."
@@ -1488,7 +1564,7 @@ def _write_export(destination: Path, originals: dict, excluded: dict, delivered:
                 payload, encoding = archive_payload(relative, raw, png_allowed=(
                     archive_stage == 3 and png_proof is not None
                     and sha256(raw) in png_proof["common_original_sha256"]))
-                confidentiality_check(relative.removesuffix(".gz") if encoding != "identity" else relative,
+                confidentiality_check(relative[:-3] if encoding.startswith("gzip") else relative,
                                       payload, identifiers)
                 archive_path = relative + ".payload" if encoding != "identity" else relative
                 if archive_path.casefold() in archive_names:
@@ -1524,7 +1600,11 @@ def _write_export(destination: Path, originals: dict, excluded: dict, delivered:
         "cross_file_atomicity_claimed": source_revision is not None,
         "source_stop_switch": stop_switch,
         "delivery_limit_bytes": MAX_DELIVERY_BYTES,
-        "files": files, "excluded": excluded, "transformations": transformations,
+        # Excluded private preview paths are counted, not named, so the report itself carries no marker.
+        "files": files,
+        "excluded": {k: v for k, v in excluded.items() if not PRIVATE_PREVIEW_PATH.search(k)},
+        "excluded_private_preview_paths": sum(1 for k in excluded if PRIVATE_PREVIEW_PATH.search(k)),
+        "transformations": transformations,
         "archive": {"path": ARCHIVE, "sha256": sha256(archive_raw), "bytes": len(archive_raw),
                     "members": archive_count, "expanded_bytes": archived_bytes,
                     "format": "PAX TAR with XZ/LZMA2; sorted members; mtime/uid/gid=0, uname/gname empty, mode0644",

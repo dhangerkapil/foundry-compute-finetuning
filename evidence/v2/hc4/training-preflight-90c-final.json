@@ -1,0 +1,255 @@
+{
+  "absent_runtime_paths": [
+    "armed.json",
+    "journal",
+    "accepted-identity.json",
+    "driver-submit-claim.json",
+    "guard-ready.json",
+    "prearm-submit-ready.json"
+  ],
+  "adapter_created": false,
+  "attempt_label": "final authorized slot-1 launch failed unarmed",
+  "billing_api_queried": false,
+  "cleanup": {
+    "basis": "Original locked retirement says cloud admission was impossible; no arm, submit claim, journal or accepted identity exists.",
+    "cloud_cleanup_performed": false,
+    "cloud_cleanup_required": false,
+    "limitation": "This is pre-admission retirement evidence, not a live cloud cleanup proof or a new cloud inventory.",
+    "original_processes_observed_absent": true,
+    "prearm_retirement_recorded": true,
+    "watchdog_cleanup_confirmed": false
+  },
+  "cloud_operations": 0,
+  "decision_reference": [
+    "O49",
+    "Q152"
+  ],
+  "diagnostic_limit": "The retained stderr contains error types only. No traceback identifies the exact failing call or proves the causal sequence.",
+  "guard": {
+    "ended_at": "2026-12-15T20:38:32+00:00",
+    "exit_code": 1,
+    "job_id": "J1800",
+    "readiness": {
+      "at": "2026-12-15T20:38:27.821026+00:00",
+      "attempt_id": "training-90c-slot1",
+      "cloud_operations": 0,
+      "launch_sha256": "bad97d1f9b478253774ba9e1b9a3c31a8555f544a7fa849e404435892eba3b62",
+      "process": {
+        "pid": 163824,
+        "started_at": "2026-12-15T20:18:55.507713+00:00"
+      },
+      "proof_is_process_local": true,
+      "proof_scope": [
+        "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5"
+      ],
+      "receipt_sha256": "e8a506bdf21e80d9ad1d530dfdf6946321879608d7d23c70a7874bc20574c409",
+      "registration_sha256": "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5",
+      "role": "guard",
+      "timings": [
+        {
+          "registration_sha256": "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5",
+          "seconds": 1146.9733197999885
+        }
+      ],
+      "window_sha256": "1efba05302717b3c7ff0207493b94d6902613fe8676c3fadb0e0e09448740276"
+    },
+    "stderr_error_type": "ValueError",
+    "watchdog": {
+      "at": "2026-12-15T20:38:31.520504+00:00",
+      "attempt_id": "training-90c-slot1",
+      "child_pid": 163824,
+      "cleanup_confirmed": false,
+      "exit_code": 1,
+      "reason": "child_exited",
+      "receipt_sha256": "f9d01d25b501b755c244c484826c591c318a391d6301f3bc330b88dd9a82dd26",
+      "registration_sha256": "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5",
+      "separate_guard_preserved": false
+    }
+  },
+  "job_status_source": "Original coordinator job_status observations on 15 December 2026; wrapper EXIT=1 retained separately.",
+  "model_quality_measured": false,
+  "original_receipts_preserved": true,
+  "original_source_changed": false,
+  "overall_cutoff": "2026-12-17T17:00:00+00:00",
+  "paid_operation_estimate_usd": 0,
+  "preflight_window": {
+    "attempt_id": "training-90c-slot1",
+    "deadline": "2026-12-15T21:17:31.912721+00:00",
+    "plan_sha256": "949f90b69b23384d1e6ce70e339662b5a6eaa79fbaf01cc9461cc7767d63f6d8",
+    "receipt_sha256": "1efba05302717b3c7ff0207493b94d6902613fe8676c3fadb0e0e09448740276",
+    "registration_sha256": "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5",
+    "started_at": "2026-12-15T20:17:31.912721+00:00"
+  },
+  "process_observation": {
+    "checked_pids": [
+      24708,
+      163824,
+      434536,
+      154696,
+      137792,
+      441980
+    ],
+    "observed_at": "2026-12-15T21:01:40.0740937+00:00",
+    "present": []
+  },
+  "reason": "Submit worker exited with JournalBusy before readiness; guard exited with ValueError. Q152 permits no further fix or retry.",
+  "recorded_at": "2026-12-15T21:01:41.171892+00:00",
+  "remaining_slot_dependency": {
+    "lead_disposition_question": "Q158",
+    "reason": "Unchanged launch.py requires slot1 accepted-identity.json before opening slot5; the file is absent.",
+    "slot": 5,
+    "state": "blocked_existing_path"
+  },
+  "replay_authorized": false,
+  "retirement": {
+    "at": "2026-12-15T20:38:29.779688+00:00",
+    "attempt_id": "training-90c-slot1",
+    "cloud_admission_possible": false,
+    "reason": "prearm_child_exited",
+    "receipt_sha256": "fff366872fdec3a8b4605a7ef8dff9ea13dcdf440b39889999cd8bb47fe75ae1",
+    "registration_sha256": "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5",
+    "window_sha256": "1efba05302717b3c7ff0207493b94d6902613fe8676c3fadb0e0e09448740276"
+  },
+  "schema_version": 1,
+  "scope": "Slot-1 terminal disposition only; no trained adapter or final paired result.",
+  "slot": 1,
+  "source_evidence": [
+    {
+      "bytes": 1,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/control/mutation.lock",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "bytes": 358,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard-claim.json",
+      "sha256": "27c4db6ae5c57a0647cff7046b1206756e18efb62303c76885c9463976aa21d8"
+    },
+    {
+      "bytes": 743,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard-launch.json",
+      "sha256": "165d7574209a2bea74d4927a79bef3c19e7bb405d1cbb83431bbb3d91ab3efd3"
+    },
+    {
+      "bytes": 870,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard-ready.json",
+      "sha256": "3291200abff676ca469622efe5173552602ff831943a553043fd18df8ed8e336"
+    },
+    {
+      "bytes": 358,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard-supervisor-claim.json",
+      "sha256": "a0dfdda8de6706fa753e5c0b3f174cdd77ab6f194ab3a5b4c3d9ce8c27f9ded6"
+    },
+    {
+      "bytes": 402,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard-watchdog-result.json",
+      "sha256": "584022fccba2efd8926d3c39b3568d4cf29fd101c8cda5c2425c0ef1e5ad7c9d"
+    },
+    {
+      "bytes": 84,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard.stderr.log",
+      "sha256": "03251791ea68599d8f2377190c1b3ecb9db64d4cc806120ffa63b0e5868feb10"
+    },
+    {
+      "bytes": 0,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-guard.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 783,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-plan.json",
+      "sha256": "8d946d4df4e5a2cb726e9e9f18965d5930fee3739d6641ae7f519137601d2e7f"
+    },
+    {
+      "bytes": 425,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-retired.json",
+      "sha256": "61e25cc2eddb221bef27a5345a6196e1ebd75c0d894ddbb4d74a062cde351401"
+    },
+    {
+      "bytes": 358,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-submit-claim.json",
+      "sha256": "7d76c37b7ea22ce6075c547d46c519009f7217a2bf013ebd3839c4497a5ed3e9"
+    },
+    {
+      "bytes": 818,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-submit-launch.json",
+      "sha256": "21ea5a231fab249f1275abb5bb7c757e5f72fe1616f30db4c918ae58e397691b"
+    },
+    {
+      "bytes": 358,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-submit-supervisor-claim.json",
+      "sha256": "4cb761aa656f91f8fd2a5740ad10bbe5bf75aabbe4262ce86318d256ea9b76da"
+    },
+    {
+      "bytes": 401,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-submit-watchdog-result.json",
+      "sha256": "50b5728855e42609ed2326d8bf0349d38853f7f6007f0fdc517c63c2345f2d8f"
+    },
+    {
+      "bytes": 85,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-submit.stderr.log",
+      "sha256": "f42f13f9e2a2df5cfc569c51babf8aec91130154e622caae23fb1659791432d1"
+    },
+    {
+      "bytes": 0,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-submit.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 409,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/prearm-window.json",
+      "sha256": "7fbf2c2b34619405ce3a4ba3370eaec099f0b24c44bd6f18a87f1f6445ce29a9"
+    },
+    {
+      "bytes": 10119,
+      "path": "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime/registration.json",
+      "sha256": "528d0886ba6ca10146f6363de7b3d2b05f13b85a5078e4da8b59f748af4d2411"
+    },
+    {
+      "bytes": 17,
+      "path": "outputs/t90-resume/live-launch90c-draft/slot1-guard.log",
+      "sha256": "21acf4a5fa0510cce1038fc4b30ffbdbf3b6e21ad7349c1444687d691938b7b6"
+    },
+    {
+      "bytes": 17,
+      "path": "outputs/t90-resume/live-launch90c-draft/slot1-submit.log",
+      "sha256": "21acf4a5fa0510cce1038fc4b30ffbdbf3b6e21ad7349c1444687d691938b7b6"
+    },
+    {
+      "bytes": 7135,
+      "path": "outputs/t90-resume/live-launch90c-draft/launch.py",
+      "sha256": "5943e80998f4b2afdee7fe89163ee01295f706266a1b8a80b790eafd0c59eebe"
+    },
+    {
+      "bytes": 3518,
+      "path": "outputs/t90-resume/live-launch90c-draft/launch-plan.json",
+      "sha256": "29c416729dbe115806f31e53b0f989c6ccaf8feeefe0b36dcfeb66b73241cb63"
+    },
+    {
+      "bytes": 181,
+      "path": "outputs/t90-resume/q152-final-closeout/process-observation.json",
+      "sha256": "32163f18203544e3ca50eb7b284cb2b6792c7debcc9a3373118df683d55fc4af"
+    }
+  ],
+  "status": "not_completed_timeboxed",
+  "submit": {
+    "ended_at": "2026-12-15T20:38:31+00:00",
+    "exit_code": 1,
+    "job_id": "J1801",
+    "readiness_written": false,
+    "stderr_error_type": "JournalBusy",
+    "watchdog": {
+      "at": "2026-12-15T20:38:29.821307+00:00",
+      "attempt_id": "training-90c-slot1",
+      "child_pid": 137792,
+      "cleanup_confirmed": false,
+      "exit_code": 1,
+      "reason": "child_exited",
+      "receipt_sha256": "7d4f68e51f52d254ca1ada3cffc40d9f3c88003cbb511fef580f7dd090dafcef",
+      "registration_sha256": "db10ff52c6738a8c9a69a79b287a3b6e8f4896f2e42096087537231ba15992c5",
+      "separate_guard_preserved": true
+    }
+  },
+  "task": "T90",
+  "training_job_submitted": false,
+  "uploads": 0
+}

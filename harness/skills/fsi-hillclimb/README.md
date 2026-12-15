@@ -85,8 +85,9 @@ the G1 and G7 receipt is written before the first upload.
 
 ### Time and cost
 
-- Dry run: about 10 to 20 seconds on the authoring machine (measured; contract
-  hashing included). No cost.
+- Dry run: about 30 seconds on the authoring machine (measured: the two
+  clean-clone runs recorded in `evidence/v2/hc8/README.md` took 28 and 26
+  seconds, contract hashing included). No cost.
 - Training and hosting costs depend on the model and run length: see
   [fine-tuning cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
   and the [Managed Compute overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview).
@@ -193,13 +194,25 @@ python harness\skills\fsi-hillclimb\scripts\climb.py train --ledger <ledger-dir>
 **You should see.** A JSON object with `training_receipt_id` and `job_id`.
 
 **What just happened.** `run_training` checked G7 and a passing G1, wrote the
-receipt to the ledger, then submitted the job through the harness and bound
-its ID to the receipt. Put both values in the attempt config so
+receipt to the ledger, then `bind_training_inputs` checked that
+`--training-file` and `--validation-file` are byte-identical (SHA-256) to the
+contract's frozen `train` and `validation` splits recorded in that receipt.
+Only then did it submit the job through the harness and bind its ID to the
+receipt. For RFT, the frozen train split must already be in RFT format: the
+skill does not convert files, so freeze an RFT-format contract instead. Put both values in the attempt config so
 `python -m fsi_ft hillclimb` accepts the tuned candidate.
 
 **If it goes wrong.**
 - "Billable execution requires --execute --approve-billable": add both flags
   after the approver says yes.
+- "... is not the ledger's frozen train split" (or validation): you passed a
+  different file, such as the development or sealed file. Pass the exact paths
+  from the split contract. Nothing was uploaded; the ledger records
+  `training_failed`, so use a new `--attempt-id` for the retry.
+- "... abbreviates a training file option" or "must be given exactly once":
+  write `--training-file` and `--validation-file` in full, once each. The check
+  reads the files with the same parser the harness uses, so a shortened or
+  repeated option cannot swap in another file. Use a new `--attempt-id`.
 - "A recorded passing G1 for this incumbent and training rung is required":
   record a baseline for the current incumbent first (for RFT, with `"rft": true`).
 - "fsi_ft sft submit failed": read the error, check the journal folder, and

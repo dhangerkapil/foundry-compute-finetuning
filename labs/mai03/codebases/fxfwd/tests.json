@@ -1,0 +1,702 @@
+[
+ {
+  "id": "pair-001",
+  "call": "fxfwd.dates.parse_pair",
+  "args": [
+   "EUR/USD"
+  ],
+  "kwargs": {},
+  "expected": [
+   "EUR",
+   "USD"
+  ],
+  "spec": "SPEC 2.1 slash form"
+ },
+ {
+  "id": "pair-003",
+  "call": "fxfwd.dates.parse_pair",
+  "args": [
+   "EURCHF"
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 2.1 currency not booked"
+ },
+ {
+  "id": "cal-001",
+  "call": "fxfwd.calendars.is_business_day",
+  "args": [
+   "2025-07-01",
+   [
+    "CATO"
+   ]
+  ],
+  "kwargs": {},
+  "expected": false,
+  "spec": "SPEC 3.4 Canada Day"
+ },
+ {
+  "id": "cal-002",
+  "call": "fxfwd.calendars.calendars_for",
+  "args": [
+   [
+    "EUR",
+    "GBP"
+   ],
+   true
+  ],
+  "kwargs": {},
+  "expected": [
+   "TARGET2",
+   "GBLO",
+   "USNY"
+  ],
+  "spec": "SPEC 3.3 USNY appended"
+ },
+ {
+  "id": "lag-001",
+  "call": "fxfwd.dates.spot_lag",
+  "args": [
+   "USD/CAD"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 4.1 T+1 pair"
+ },
+ {
+  "id": "lag-002",
+  "call": "fxfwd.dates.spot_lag",
+  "args": [
+   "CADUSD"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 4.1 either order"
+ },
+ {
+  "id": "spot-001",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "EURUSD",
+   "2025-06-13"
+  ],
+  "kwargs": {},
+  "expected": "2025-06-17",
+  "spec": "SPEC 4.4 Friday trade settles Tuesday"
+ },
+ {
+  "id": "spot-002",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "EURUSD",
+   "2025-07-03"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-07",
+  "spec": "SPEC 4.4 US holiday counts"
+ },
+ {
+  "id": "spot-003",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "EURUSD",
+   "2025-11-25"
+  ],
+  "kwargs": {},
+  "expected": "2025-11-28",
+  "spec": "SPEC 4.4 spot on Thanksgiving moves"
+ },
+ {
+  "id": "spot-004",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "EURUSD",
+   "2025-12-24"
+  ],
+  "kwargs": {},
+  "expected": "2025-12-30",
+  "spec": "SPEC 4.2 TARGET2 Christmas closures"
+ },
+ {
+  "id": "spot-005",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "EURGBP",
+   "2025-01-16"
+  ],
+  "kwargs": {},
+  "expected": "2025-01-21",
+  "spec": "SPEC 4.3 cross spot not on a USNY holiday"
+ },
+ {
+  "id": "spot-006",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "EURGBP",
+   "2025-05-23"
+  ],
+  "kwargs": {},
+  "expected": "2025-05-28",
+  "spec": "SPEC 4.2 cross counts both calendars"
+ },
+ {
+  "id": "spot-007",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "USDJPY",
+   "2025-05-01"
+  ],
+  "kwargs": {},
+  "expected": "2025-05-07",
+  "spec": "SPEC 4.2 JPTO Golden Week"
+ },
+ {
+  "id": "spot-008",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "USDCAD",
+   "2025-06-27"
+  ],
+  "kwargs": {},
+  "expected": "2025-06-30",
+  "spec": "SPEC 4.1 T+1 Friday"
+ },
+ {
+  "id": "spot-009",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "USD/CAD",
+   "2025-06-30"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-02",
+  "spec": "SPEC 4.2 CATO Canada Day"
+ },
+ {
+  "id": "spot-010",
+  "call": "fxfwd.dates.spot_date",
+  "args": [
+   "USDCAD",
+   "2025-07-03"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-07",
+  "spec": "SPEC 4.3 T+1 spot on 4 July moves"
+ },
+ {
+  "id": "vd-001",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-05-28",
+   "2M"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-31",
+  "spec": "SPEC 5.3 end of month from 30 May"
+ },
+ {
+  "id": "vd-002",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-07-28",
+   "1M"
+  ],
+  "kwargs": {},
+  "expected": "2025-08-29",
+  "spec": "SPEC 5.3 modified following back"
+ },
+ {
+  "id": "vd-003",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-01-28",
+   "1M"
+  ],
+  "kwargs": {},
+  "expected": "2025-02-28",
+  "spec": "SPEC 5.2 capped at February"
+ },
+ {
+  "id": "vd-004",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-01-28",
+   "3M"
+  ],
+  "kwargs": {},
+  "expected": "2025-04-30",
+  "spec": "SPEC 5.2 day 30 kept in April"
+ },
+ {
+  "id": "vd-006",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-08-27",
+   "1M"
+  ],
+  "kwargs": {},
+  "expected": "2025-09-30",
+  "spec": "SPEC 5.2 end of month, Sunday month end"
+ },
+ {
+  "id": "vd-007",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-03-13",
+   "2M"
+  ],
+  "kwargs": {},
+  "expected": "2025-05-19",
+  "spec": "SPEC 5.2 modified following forward"
+ },
+ {
+  "id": "vd-008",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-02-26",
+   "3M"
+  ],
+  "kwargs": {},
+  "expected": "2025-05-30",
+  "spec": "SPEC 5.2 months count from spot"
+ },
+ {
+  "id": "vd-009",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-06-11",
+   "SN"
+  ],
+  "kwargs": {},
+  "expected": "2025-06-16",
+  "spec": "SPEC 5.1 SN after Friday spot"
+ },
+ {
+  "id": "vd-010",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURGBP",
+   "2025-07-01",
+   "SN"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-07",
+  "spec": "SPEC 5.1 SN joint with USNY"
+ },
+ {
+  "id": "vd-011",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-07-03",
+   "ON"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-07",
+  "spec": "SPEC 5.1 ON over 4 July"
+ },
+ {
+  "id": "vd-013",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "EURUSD",
+   "2025-06-10",
+   "1W"
+  ],
+  "kwargs": {},
+  "expected": "2025-06-20",
+  "spec": "SPEC 5.1 week on Juneteenth moves"
+ },
+ {
+  "id": "vd-016",
+  "call": "fxfwd.dates.value_date",
+  "args": [
+   "USDCAD",
+   "2025-06-27",
+   "1M"
+  ],
+  "kwargs": {},
+  "expected": "2025-07-31",
+  "spec": "SPEC 5.2 end of month, T+1 pair"
+ },
+ {
+  "id": "pip-001",
+  "call": "fxfwd.points.pip_factor",
+  "args": [
+   "USDJPY"
+  ],
+  "kwargs": {},
+  "expected": 100,
+  "spec": "SPEC 6.1 JPY quote"
+ },
+ {
+  "id": "out-001",
+  "call": "fxfwd.points.outright",
+  "args": [
+   "EURUSD",
+   "1.08525",
+   "-12.5"
+  ],
+  "kwargs": {},
+  "expected": "1.084000",
+  "spec": "SPEC 6.2 negative points"
+ },
+ {
+  "id": "out-002",
+  "call": "fxfwd.points.outright",
+  "args": [
+   "USDJPY",
+   "151.235",
+   "-45.67"
+  ],
+  "kwargs": {},
+  "expected": "150.7783",
+  "spec": "SPEC 6.2 JPY pips and 4 decimals"
+ },
+ {
+  "id": "out-004",
+  "call": "fxfwd.points.outright",
+  "args": [
+   "EURUSD",
+   "1.0852",
+   "0.125"
+  ],
+  "kwargs": {},
+  "expected": "1.085213",
+  "spec": "SPEC 6.2 half up at 6 decimals"
+ },
+ {
+  "id": "pts-001",
+  "call": "fxfwd.points.points_between",
+  "args": [
+   "USDJPY",
+   "151.235",
+   "150.7783"
+  ],
+  "kwargs": {},
+  "expected": "-45.67",
+  "spec": "SPEC 6.3 JPY points"
+ },
+ {
+  "id": "side-001",
+  "call": "fxfwd.points.forward_side",
+  "args": [
+   "-0.5"
+  ],
+  "kwargs": {},
+  "expected": "DISCOUNT",
+  "spec": "SPEC 6.4 negative"
+ },
+ {
+  "id": "quote-001",
+  "call": "fxfwd.points.parse_points",
+  "args": [
+   "12.5/11.0"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "bid": "-12.5",
+   "ask": "-11.0"
+  },
+  "spec": "SPEC 6.5 unsigned discount"
+ },
+ {
+  "id": "quote-002",
+  "call": "fxfwd.points.parse_points",
+  "args": [
+   "11.0/12.5"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "bid": "11.0",
+   "ask": "12.5"
+  },
+  "spec": "SPEC 6.5 unsigned premium"
+ },
+ {
+  "id": "quote-003",
+  "call": "fxfwd.points.parse_points",
+  "args": [
+   "-11.0/-12.5"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "errors": [
+    "CROSSED"
+   ]
+  },
+  "spec": "SPEC 6.5 signed crossed"
+ },
+ {
+  "id": "interp-001",
+  "call": "fxfwd.points.interpolate_points",
+  "args": [
+   "EURUSD",
+   "2025-06-11",
+   "2025-06-16",
+   [
+    [
+     "1W",
+     "-7"
+    ],
+    [
+     "1M",
+     "-30"
+    ],
+    [
+     "3M",
+     "-95"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": "-3.00",
+  "spec": "SPEC 6.6 from 0 at spot"
+ },
+ {
+  "id": "interp-002",
+  "call": "fxfwd.points.interpolate_points",
+  "args": [
+   "EURUSD",
+   "2025-06-11",
+   "2025-07-01",
+   [
+    [
+     "1W",
+     "-7"
+    ],
+    [
+     "1M",
+     "-30"
+    ],
+    [
+     "3M",
+     "-95"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": "-17.54",
+  "spec": "SPEC 6.6 between pillars"
+ },
+ {
+  "id": "interp-003",
+  "call": "fxfwd.points.interpolate_points",
+  "args": [
+   "EURUSD",
+   "2025-06-11",
+   "2025-07-14",
+   [
+    [
+     "1W",
+     "-7"
+    ],
+    [
+     "1M",
+     "-30"
+    ],
+    [
+     "3M",
+     "-95"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": "-30.00",
+  "spec": "SPEC 6.6 on a pillar"
+ },
+ {
+  "id": "interp-004",
+  "call": "fxfwd.points.interpolate_points",
+  "args": [
+   "EURUSD",
+   "2025-06-11",
+   "2025-10-01",
+   [
+    [
+     "1W",
+     "-7"
+    ],
+    [
+     "1M",
+     "-30"
+    ],
+    [
+     "3M",
+     "-95"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 6.6 no extrapolation"
+ },
+ {
+  "id": "interp-005",
+  "call": "fxfwd.points.interpolate_points",
+  "args": [
+   "USDCAD",
+   "2025-06-27",
+   "2025-07-03",
+   [
+    [
+     "1W",
+     "4"
+    ],
+    [
+     "1M",
+     "15"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": "1.71",
+  "spec": "SPEC 6.6 T+1 spot anchor"
+ },
+ {
+  "id": "bdo-001",
+  "call": "fxfwd.points.broken_date_outright",
+  "args": [
+   "EURUSD",
+   "2025-06-11",
+   "2025-07-01",
+   "1.08525",
+   [
+    [
+     "1W",
+     "-7"
+    ],
+    [
+     "1M",
+     "-30"
+    ],
+    [
+     "3M",
+     "-95"
+    ]
+   ]
+  ],
+  "kwargs": {},
+  "expected": "1.083496",
+  "spec": "SPEC 6.7"
+ },
+ {
+  "id": "qa-001",
+  "call": "fxfwd.settlement.quote_amount",
+  "args": [
+   "USDJPY",
+   "1000000.5",
+   "151.23"
+  ],
+  "kwargs": {},
+  "expected": "151230076",
+  "spec": "SPEC 7.1 whole yen"
+ },
+ {
+  "id": "qa-002",
+  "call": "fxfwd.settlement.quote_amount",
+  "args": [
+   "EURUSD",
+   "250500",
+   "1.00001"
+  ],
+  "kwargs": {},
+  "expected": "250502.51",
+  "spec": "SPEC 2.3 half up"
+ },
+ {
+  "id": "set-001",
+  "call": "fxfwd.settlement.settlement_amount",
+  "args": [
+   "EURUSD",
+   "BUY",
+   "1000000",
+   "1.08500",
+   "1.09125"
+  ],
+  "kwargs": {},
+  "expected": "6250.00",
+  "spec": "SPEC 7.3 buy gains"
+ },
+ {
+  "id": "set-003",
+  "call": "fxfwd.settlement.settlement_amount",
+  "args": [
+   "USDJPY",
+   "SELL",
+   "2500000",
+   "151.40",
+   "150.123"
+  ],
+  "kwargs": {},
+  "expected": "3192500",
+  "spec": "SPEC 7.3 JPY sell gains"
+ },
+ {
+  "id": "base-001",
+  "call": "fxfwd.settlement.settlement_in_base",
+  "args": [
+   "USDJPY",
+   "BUY",
+   "1000000",
+   "150.00",
+   "151.20"
+  ],
+  "kwargs": {},
+  "expected": "7936.51",
+  "spec": "SPEC 7.4 divide by fixing"
+ },
+ {
+  "id": "base-002",
+  "call": "fxfwd.settlement.settlement_in_base",
+  "args": [
+   "USDJPY",
+   "SELL",
+   "1000007",
+   "151.235",
+   "150.8765"
+  ],
+  "kwargs": {},
+  "expected": "2376.13",
+  "spec": "SPEC 7.4 round once"
+ },
+ {
+  "id": "net-001",
+  "call": "fxfwd.settlement.net_settlement",
+  "args": [
+   "EURUSD",
+   [
+    {
+     "direction": "BUY",
+     "notional": "2000090",
+     "rate": "1.08500"
+    },
+    {
+     "direction": "BUY",
+     "notional": "2000090",
+     "rate": "1.08500"
+    },
+    {
+     "direction": "SELL",
+     "notional": "2000090",
+     "rate": "1.08510"
+    }
+   ],
+   "1.08505"
+  ],
+  "kwargs": {},
+  "expected": "300.01",
+  "spec": "SPEC 7.5 round the total once"
+ }
+]

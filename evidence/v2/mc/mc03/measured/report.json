@@ -1,0 +1,561 @@
+{
+  "claim": "Measured serving behavior and teacher-label preparation only; partial RFT adapter, no student training, quality gain, or cost-down claim.",
+  "confirmed_target_absent_at": "2026-12-15T18:27:14+00:00",
+  "finished_at": "2026-12-15T18:27:14+00:00",
+  "hosting_estimate": {
+    "estimate_usd": 8.59,
+    "gpus": 2,
+    "hours": 0.543,
+    "rate_source": "saved run summary; duration recomputed from lifecycle receipts",
+    "usd_per_gpu_hour": 7.91,
+    "window": "target create request to observed target absence, including later guard cleanup"
+  },
+  "kind": "measured_operations_report",
+  "lifecycle_status": "deleted",
+  "live_path": "evidence/v2/mc/mc03/live",
+  "load": {
+    "configuration": {
+      "arm_order": "alternates each repeat/level",
+      "case_ids": [
+        "mc3-ops-01",
+        "mc3-ops-02",
+        "mc3-ops-03",
+        "mc3-ops-04",
+        "mc3-ops-05",
+        "mc3-ops-06",
+        "mc3-ops-07",
+        "mc3-ops-08"
+      ],
+      "cold_calls": "included",
+      "concurrency": [
+        1,
+        2,
+        4
+      ],
+      "duration_seconds": 180,
+      "prompts_sha256": "b1ba00ead419c579a952d0eff60ecc4bc70b899d91c3ec66695f8bfb665fad99",
+      "repeats": 2,
+      "safety_timing": "input checks before test, output checks after each timed batch",
+      "sdk_retries": 0,
+      "settings": {
+        "max_tokens": 256,
+        "reasoning_effort": "low"
+      }
+    },
+    "content_safety": {
+      "checks": 192,
+      "content_safety_passed": true,
+      "errors": 0,
+      "failed": 0,
+      "missing": 0,
+      "required": 192
+    },
+    "finished_at": "2026-12-15T18:21:30+00:00",
+    "groups": [
+      {
+        "arm": "base",
+        "attempted": 16,
+        "attempted_input_safety_not_passed": 0,
+        "batch_ids": [
+          0,
+          3
+        ],
+        "batch_wall_seconds": 11.713089500030037,
+        "concurrency": 1,
+        "coverage_complete": true,
+        "denominator": "sum of corresponding arm/concurrency batch_wall_seconds, once per repeat",
+        "expected_slots": 16,
+        "failed": 0,
+        "finish_reasons": {
+          "stop": 16
+        },
+        "known_completion_tokens": 789,
+        "known_completion_tokens_per_second": 67.36053711516305,
+        "latency_p50_seconds": 0.4255263999802992,
+        "latency_p95_seconds": 1.9779750500019873,
+        "latency_population": "successful requests only; failed request wall times are retained in rows",
+        "not_attempted": 0,
+        "planned": 16,
+        "recorded_repeats": [
+          "1",
+          "2"
+        ],
+        "recorded_slots": 16,
+        "request_completion_tokens_per_second_p50": 102.37016672213242,
+        "succeeded": 16,
+        "success_rate": 1.0,
+        "successful_output_safety_not_passed": 0,
+        "successful_requests_per_second": 1.3659931480894916,
+        "throughput_note": "known returned completion tokens only; failed calls may have unreported usage",
+        "unrecorded_slots": 0,
+        "usage_complete": true
+      },
+      {
+        "arm": "adapter",
+        "attempted": 16,
+        "attempted_input_safety_not_passed": 0,
+        "batch_ids": [
+          1,
+          2
+        ],
+        "batch_wall_seconds": 10.177595199958887,
+        "concurrency": 1,
+        "coverage_complete": true,
+        "denominator": "sum of corresponding arm/concurrency batch_wall_seconds, once per repeat",
+        "expected_slots": 16,
+        "failed": 0,
+        "finish_reasons": {
+          "stop": 16
+        },
+        "known_completion_tokens": 757,
+        "known_completion_tokens_per_second": 74.37906353389432,
+        "latency_p50_seconds": 0.4637486499850638,
+        "latency_p95_seconds": 1.248871974996291,
+        "latency_population": "successful requests only; failed request wall times are retained in rows",
+        "not_attempted": 0,
+        "planned": 16,
+        "recorded_repeats": [
+          "1",
+          "2"
+        ],
+        "recorded_slots": 16,
+        "request_completion_tokens_per_second_p50": 91.75397876903516,
+        "succeeded": 16,
+        "success_rate": 1.0,
+        "successful_output_safety_not_passed": 0,
+        "successful_requests_per_second": 1.5720806030941998,
+        "throughput_note": "known returned completion tokens only; failed calls may have unreported usage",
+        "unrecorded_slots": 0,
+        "usage_complete": true
+      },
+      {
+        "arm": "base",
+        "attempted": 16,
+        "attempted_input_safety_not_passed": 0,
+        "batch_ids": [
+          5,
+          6
+        ],
+        "batch_wall_seconds": 3.5175169999711215,
+        "concurrency": 2,
+        "coverage_complete": true,
+        "denominator": "sum of corresponding arm/concurrency batch_wall_seconds, once per repeat",
+        "expected_slots": 16,
+        "failed": 0,
+        "finish_reasons": {
+          "stop": 16
+        },
+        "known_completion_tokens": 758,
+        "known_completion_tokens_per_second": 215.4929173067886,
+        "latency_p50_seconds": 0.37690304999705404,
+        "latency_p95_seconds": 0.646603725006571,
+        "latency_population": "successful requests only; failed request wall times are retained in rows",
+        "not_attempted": 0,
+        "planned": 16,
+        "recorded_repeats": [
+          "1",
+          "2"
+        ],
+        "recorded_slots": 16,
+        "request_completion_tokens_per_second_p50": 123.3505700361234,
+        "succeeded": 16,
+        "success_rate": 1.0,
+        "successful_output_safety_not_passed": 0,
+        "successful_requests_per_second": 4.548663162148572,
+        "throughput_note": "known returned completion tokens only; failed calls may have unreported usage",
+        "unrecorded_slots": 0,
+        "usage_complete": true
+      },
+      {
+        "arm": "adapter",
+        "attempted": 16,
+        "attempted_input_safety_not_passed": 0,
+        "batch_ids": [
+          4,
+          7
+        ],
+        "batch_wall_seconds": 5.36119070003042,
+        "concurrency": 2,
+        "coverage_complete": true,
+        "denominator": "sum of corresponding arm/concurrency batch_wall_seconds, once per repeat",
+        "expected_slots": 16,
+        "failed": 0,
+        "finish_reasons": {
+          "stop": 16
+        },
+        "known_completion_tokens": 799,
+        "known_completion_tokens_per_second": 149.03405692982835,
+        "latency_p50_seconds": 0.5468682500068098,
+        "latency_p95_seconds": 1.0436193750065286,
+        "latency_population": "successful requests only; failed request wall times are retained in rows",
+        "not_attempted": 0,
+        "planned": 16,
+        "recorded_repeats": [
+          "1",
+          "2"
+        ],
+        "recorded_slots": 16,
+        "request_completion_tokens_per_second_p50": 93.61340297407679,
+        "succeeded": 16,
+        "success_rate": 1.0,
+        "successful_output_safety_not_passed": 0,
+        "successful_requests_per_second": 2.984411653163021,
+        "throughput_note": "known returned completion tokens only; failed calls may have unreported usage",
+        "unrecorded_slots": 0,
+        "usage_complete": true
+      },
+      {
+        "arm": "base",
+        "attempted": 16,
+        "attempted_input_safety_not_passed": 0,
+        "batch_ids": [
+          8,
+          11
+        ],
+        "batch_wall_seconds": 2.892877599981148,
+        "concurrency": 4,
+        "coverage_complete": true,
+        "denominator": "sum of corresponding arm/concurrency batch_wall_seconds, once per repeat",
+        "expected_slots": 16,
+        "failed": 0,
+        "finish_reasons": {
+          "stop": 16
+        },
+        "known_completion_tokens": 773,
+        "known_completion_tokens_per_second": 267.2079869556311,
+        "latency_p50_seconds": 0.4554891500156373,
+        "latency_p95_seconds": 1.755622799959383,
+        "latency_population": "successful requests only; failed request wall times are retained in rows",
+        "not_attempted": 0,
+        "planned": 16,
+        "recorded_repeats": [
+          "1",
+          "2"
+        ],
+        "recorded_slots": 16,
+        "request_completion_tokens_per_second_p50": 105.36215728639016,
+        "succeeded": 16,
+        "success_rate": 1.0,
+        "successful_output_safety_not_passed": 0,
+        "successful_requests_per_second": 5.530825085756918,
+        "throughput_note": "known returned completion tokens only; failed calls may have unreported usage",
+        "unrecorded_slots": 0,
+        "usage_complete": true
+      },
+      {
+        "arm": "adapter",
+        "attempted": 16,
+        "attempted_input_safety_not_passed": 0,
+        "batch_ids": [
+          9,
+          10
+        ],
+        "batch_wall_seconds": 2.5844713000115007,
+        "concurrency": 4,
+        "coverage_complete": true,
+        "denominator": "sum of corresponding arm/concurrency batch_wall_seconds, once per repeat",
+        "expected_slots": 16,
+        "failed": 0,
+        "finish_reasons": {
+          "stop": 16
+        },
+        "known_completion_tokens": 786,
+        "known_completion_tokens_per_second": 304.1240968690588,
+        "latency_p50_seconds": 0.555408999993233,
+        "latency_p95_seconds": 0.8794404249783838,
+        "latency_population": "successful requests only; failed request wall times are retained in rows",
+        "not_attempted": 0,
+        "planned": 16,
+        "recorded_repeats": [
+          "1",
+          "2"
+        ],
+        "recorded_slots": 16,
+        "request_completion_tokens_per_second_p50": 85.93315001957617,
+        "succeeded": 16,
+        "success_rate": 1.0,
+        "successful_output_safety_not_passed": 0,
+        "successful_requests_per_second": 6.190821310311629,
+        "throughput_note": "known returned completion tokens only; failed calls may have unreported usage",
+        "unrecorded_slots": 0,
+        "usage_complete": true
+      }
+    ],
+    "limitations": [
+      "Successful-call latency only; errors, not-attempted slots and unrecorded slots remain separate.",
+      "Cold calls are retained. At most two repeats of eight cases per point in this registration.",
+      "Returned completion-token throughput is tokens divided by corresponding elapsed batch time; no request-latency summation or arithmetic averaging of per-batch rates.",
+      "Missing usage is not zero. These short arithmetic prompts and small samples establish no capacity, quality, or workload SLA guarantee.",
+      "Input safety checks precede the load timer and output safety checks follow each timed batch; model latency excludes those checks."
+    ],
+    "recorded_status": "complete",
+    "started_at": "2026-12-15T18:20:46+00:00",
+    "status": "complete"
+  },
+  "metrics": {
+    "adapter": {
+      "captured_at": "2026-12-15T18:22:02+00:00",
+      "gpu_status": "not_observed",
+      "note": "No utilization is inferred from token counts or absence of GPU samples. See raw series for dimensions and values; phases, account and target scopes are not summed.",
+      "scopes": {
+        "account": {
+          "definitions_http_status": 200,
+          "error": null,
+          "metrics": {
+            "GeneratedTokens": {
+              "http_status": 200,
+              "kind": "token",
+              "sample_count": 0,
+              "status": "no_samples",
+              "total": null,
+              "unit": "Count"
+            },
+            "InputTokens": {
+              "http_status": 200,
+              "kind": "token",
+              "sample_count": 27,
+              "status": "observed",
+              "total": 0,
+              "unit": "Count"
+            },
+            "ModelRequests": {
+              "http_status": 200,
+              "kind": "request",
+              "sample_count": 27,
+              "status": "observed",
+              "total": 0,
+              "unit": "Count"
+            },
+            "OutputTokens": {
+              "http_status": 200,
+              "kind": "token",
+              "sample_count": 27,
+              "status": "observed",
+              "total": 0,
+              "unit": "Count"
+            },
+            "TimeToResponse": {
+              "http_status": 200,
+              "kind": "request",
+              "sample_count": 27,
+              "status": "observed",
+              "total": null,
+              "unit": "MilliSeconds"
+            },
+            "TokensPerSecond": {
+              "http_status": 200,
+              "kind": "request",
+              "sample_count": 27,
+              "status": "observed",
+              "total": null,
+              "unit": "Count"
+            }
+          },
+          "status": "queried"
+        },
+        "target": {
+          "definitions_http_status": 400,
+          "error": null,
+          "metrics": {},
+          "note": "Legacy capture queried the adapter name under managedComputeDeployments; this wrong-scope result does not establish GPU telemetry availability.",
+          "recorded_status": "definitions_unavailable",
+          "status": "invalid_adapter_resource_scope"
+        }
+      },
+      "status": "receipt_present",
+      "target": "fsi-mc03-rft10-93a1215",
+      "timespan": "2026-12-15T17:54:39Z/2026-12-15T18:21:59Z",
+      "token_status": "observed"
+    },
+    "target": {
+      "captured_at": "2026-12-15T18:22:00+00:00",
+      "gpu_status": "not_observed",
+      "note": "No utilization is inferred from token counts or absence of GPU samples. See raw series for dimensions and values; phases, account and target scopes are not summed.",
+      "scopes": {
+        "account": {
+          "definitions_http_status": 200,
+          "error": null,
+          "metrics": {
+            "GeneratedTokens": {
+              "http_status": 200,
+              "kind": "token",
+              "sample_count": 0,
+              "status": "no_samples",
+              "total": null,
+              "unit": "Count"
+            },
+            "InputTokens": {
+              "http_status": 200,
+              "kind": "token",
+              "sample_count": 27,
+              "status": "observed",
+              "total": 0,
+              "unit": "Count"
+            },
+            "ModelRequests": {
+              "http_status": 200,
+              "kind": "request",
+              "sample_count": 27,
+              "status": "observed",
+              "total": 0,
+              "unit": "Count"
+            },
+            "OutputTokens": {
+              "http_status": 200,
+              "kind": "token",
+              "sample_count": 27,
+              "status": "observed",
+              "total": 0,
+              "unit": "Count"
+            },
+            "TimeToResponse": {
+              "http_status": 200,
+              "kind": "request",
+              "sample_count": 27,
+              "status": "observed",
+              "total": null,
+              "unit": "MilliSeconds"
+            },
+            "TokensPerSecond": {
+              "http_status": 200,
+              "kind": "request",
+              "sample_count": 27,
+              "status": "observed",
+              "total": null,
+              "unit": "Count"
+            }
+          },
+          "status": "queried"
+        },
+        "target": {
+          "definitions_http_status": 400,
+          "error": null,
+          "metrics": {},
+          "status": "definitions_unavailable"
+        }
+      },
+      "status": "receipt_present",
+      "target": "fsi-mc03-lora-93a1215",
+      "timespan": "2026-12-15T17:54:39Z/2026-12-15T18:21:59Z",
+      "token_status": "observed"
+    }
+  },
+  "metrics_before_load": {
+    "adapter": {
+      "gpu_status": "not_captured",
+      "scopes": {},
+      "status": "not_captured",
+      "token_status": "not_captured"
+    },
+    "target": {
+      "gpu_status": "not_captured",
+      "scopes": {},
+      "status": "not_captured",
+      "token_status": "not_captured"
+    }
+  },
+  "missing_inputs": [
+    "metrics-target-before-load.json",
+    "metrics-adapter-before-load.json"
+  ],
+  "run_status": "incomplete",
+  "schema_version": 1,
+  "source_error": null,
+  "sources": [
+    {
+      "bytes": 734,
+      "path": "evidence/v2/mc/mc03/live/summary.json",
+      "sha256": "3b974e36e436c5f4bdfb99a868c7fc00270ea8a18c7dd74941985a85b6aef699"
+    },
+    {
+      "bytes": 3428,
+      "path": "evidence/v2/mc/mc03/live/lifecycle.json",
+      "sha256": "d421d1ba6c68b1b2a125dc5f2eff50de96feff1591932f8bcfd105f89669e5d7"
+    },
+    {
+      "bytes": 129865,
+      "path": "evidence/v2/mc/mc03/live/load.json",
+      "sha256": "4fadc3354ade2f59f64a2ad7c6d2fb770327aa0c981c68a168535309f51931bf"
+    },
+    {
+      "bytes": 188216,
+      "path": "evidence/v2/mc/mc03/live/teacher.json",
+      "sha256": "814ca1262032185135af06866b18fb497b95924efe2e7f8b722ed6358ea33042"
+    },
+    {
+      "bytes": 6426,
+      "path": "evidence/v2/mc/mc03/live/student/student-manifest.json",
+      "sha256": "1701fa0402b092375a10097089c060b52301196ec6fc0fed12603d329bbae5e9"
+    },
+    {
+      "bytes": 107143,
+      "path": "evidence/v2/mc/mc03/live/student/student.train.jsonl",
+      "sha256": "89e72b28dc727be40da64266e5c6db1427d870d853e8ae0b05af6d1d4aa66ee2"
+    },
+    {
+      "bytes": 30927,
+      "path": "evidence/v2/mc/mc03/live/metrics-target-active.json",
+      "sha256": "4a9dff3b7e2d617ed8b2ce7d8202cae3b39fd0dad271e09fe5ecb465d19a5767"
+    },
+    {
+      "bytes": 30933,
+      "path": "evidence/v2/mc/mc03/live/metrics-adapter-active.json",
+      "sha256": "064f025a139842aa66d7f5cdff7e49b1304d73325856c23ec6ea3cf802ceac82"
+    },
+    {
+      "bytes": 29334,
+      "path": "labs/mc03/report_live.py",
+      "sha256": "e6d0b2288c8ae44f0e7666eb42390a7fd44f717fa120cf7ec30fa2a17be97453"
+    },
+    {
+      "bytes": 23723,
+      "path": "labs/mc03/operations.py",
+      "sha256": "7e99e72f072975d0470955247f8a3f6e471983fa84267d13d3116b40449ac960"
+    }
+  ],
+  "started_at": "2026-12-15T17:54:18+00:00",
+  "status_reconciliation": {
+    "explanation": "The recorded runner outcome remains incomplete. Its cleanup-status lookup read the MC-2 teardown detail, which has no status field, instead of the lifecycle receipt. The preserved lifecycle verifies deletion; load coverage and safety, teacher outcomes and student hashes independently verify complete measurement evidence. This reconciliation does not change the original exit code or claim student training or model quality.",
+    "raw_receipts_changed": false,
+    "recorded_cleanup_status": null,
+    "recorded_run_status": "incomplete",
+    "verified_cleanup_status": "deleted",
+    "verified_measurement_evidence": "complete"
+  },
+  "target_absence_evidence": "confirmed_absent_at",
+  "teacher": {
+    "accepted": 12,
+    "captured": 12,
+    "claim": "Teacher labels prepared for a student. No student training or quality comparison was performed.",
+    "evaluation_status": "not_run",
+    "not_captured": 0,
+    "quality_warning": "Safety and schema checks are not correctness checks. Review teacher labels before SFT.",
+    "recorded_status": "complete",
+    "rejected": 0,
+    "rejection_reasons": {},
+    "requested": 12,
+    "status": "complete",
+    "student_status": "hash_and_counts_verified",
+    "successful": 12,
+    "teacher": {
+      "adapter_deployment": "fsi-mc03-rft10-93a1215",
+      "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "base_model_verified": true,
+      "model_license": "Apache-2.0",
+      "registered_model": "model_381d4bf8-10",
+      "registry_record": {
+        "derivedModelInformation": {
+          "baseModel": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7"
+        },
+        "name": "model_381d4bf8-10",
+        "version": "1",
+        "weightType": "LoRA"
+      },
+      "registry_record_sha256": "65583ea28a4ceb7249cef6d5259ef893366a63cec4fed294ce1d92ff28e99cf6",
+      "response_source": "managed_compute",
+      "weight_type": "LoRA"
+    },
+    "training_status": "not_submitted",
+    "unsuccessful": 0
+  }
+}

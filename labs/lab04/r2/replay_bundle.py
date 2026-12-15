@@ -35,7 +35,7 @@ from regrade_steps import (EVIDENCE, LOCAL, PACK, REPLAY, fetch_outputs, load_ou
 # The pack each run uploaded. probe1's committed reports carry the label
 # 2c72653, a later build; the rows it uploaded are the cd280fb build (Q61).
 SOURCES = {"probe1": ("cd280fb", "rebuild"), "probe2": ("1a0d055", "show"), "probe3": ("f657394", "show"),
-           "probe4": ("5eda2dc", "show"), "main1": ("2731c3f", "show")}
+           "probe4": ("5eda2dc", "show"), "main1": ("2731c3f", "show"), "main2": ("2731c3f", "show")}
 CODE = ["repo_grader.py", "build_pack.py", "regrade_steps.py", "missed_defects.py", "replay_bundle.py"]
 BLOCKED = ["subprocess", "socket", "ssl", "openai", "azure", "httpx", "requests", "fsi_ft"]
 NOTE = "MAI base outputs: evaluation evidence only, never training data (O1 rule 6)"

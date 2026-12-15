@@ -13,7 +13,7 @@ limitation of the bounded preview**, with no new training. Final review follows
 the guard corrections and cleanup. The separate Programmed Training smoke is
 complete. This disposition makes no RFT improvement claim and does not mean
 every future technical route is exhausted
-(delivery disposition (internal build note omitted),
+([delivery disposition](../../../../docs/T11-IMPLEMENTATION.md#delivery-disposition-11-december-2026),
 [Q29 receipt](delivery-disposition.json)).
 
 The [recorded bound](active-bound.json) allowed USD 280, with cancellation at
@@ -43,7 +43,7 @@ guard was confirmed lost at 16:17:38 UTC. J504 cancelled the exact recorded job
 at 17:24:31 UTC
 without a replacement submission ([guard loss and intervention](guard-loss-rescue.json)).
 The earlier readiness receipt cannot establish current protection. The
-continuation procedure (internal build note omitted) distinguishes
+[continuation procedure](../../../../docs/T11-CONTINUATION.md) distinguishes
 inspection, recovery of an active job and preparation of a new experiment.
 
 ## Observed training telemetry
@@ -123,12 +123,12 @@ requires the base comparison, labelled SFT comparator, paired 95% interval,
 scorecard, charts, observed examples, real reward telemetry and cost-latency
 report. A cancellation without an adapter leaves those outputs unavailable;
 it is neither a zero score nor a finding of no significant difference
-(required evidence (internal build note omitted)).
+([required evidence](../../../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)).
 
 Future work must use the observed telemetry to review batch size, record a
 separate budget and prove guard survival after its owner session ends before
 any paid submission. Those are reopening conditions, not another dispatched
-experiment (continuation (internal build note omitted)).
+experiment ([continuation](../../../../docs/T11-CONTINUATION.md)).
 
 ## Cleanup
 
@@ -173,7 +173,7 @@ and compact JSONL observations for unchanged polls
 - [Guard recovery without resubmission](guard-recovery.json)
 - [Initial guard failure](watcher-error.json)
 - [Queue events](events-00029.json)
-- Continuation and recovery (internal build note omitted)
+- [Continuation and recovery](../../../../docs/T11-CONTINUATION.md)
 - [Spend log](../../../SPEND.md)
-- T11 implementation and serving contract (internal build note omitted)
-- Workshop evidence standard (internal build note omitted)
+- [T11 implementation and serving contract](../../../../docs/T11-IMPLEMENTATION.md)
+- [Workshop evidence standard](../../../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab)

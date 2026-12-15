@@ -1,0 +1,167 @@
+{
+ "contract_sha256": "9f6b1f06ce7ee5ca7fb82a657b9343cd5e995de791b20c1ddf700602c275dd6c",
+ "counts": {
+  "development": 120,
+  "optimizer": 40
+ },
+ "decision": "D2 (Q141), rejected instructions Q147 option A",
+ "distribution": "code-task packet distribution (settlement._build with code_task=True), not the a-extract pack's",
+ "draws": {
+  "kept_rows": 160,
+  "rows_by_attempt": {
+   "0": 155,
+   "1": 5
+  },
+  "skipped_draws": 5,
+  "skipped_share": 0.0303
+ },
+ "excluded_primary_codes": [
+  "SBR-OPS-04",
+  "SBR-STA-03"
+ ],
+ "exclusion_first_check": "23 of 400 draws (5.8%) in the first check (Q147)",
+ "exclusion_reason": "a rejected instruction puts status 'rejected' in the timeline, which the round-3 a-extract settlement schema cannot express; schema v2 REJECTED because it would change the extraction contract that T90's adapters and the hash-bound HC-3 and HC-4 contracts use",
+ "exclusion_rule": "Q147: skip attempts whose primary code is SBR-STA-03 or SBR-OPS-04; keep the first other attempt",
+ "files": {
+  "development.jsonl": {
+   "bytes": 1880890,
+   "sha256": "6cf7e9220ef4795f662d916eb8409e0a0c8a04d367457c4195aa651babd1b558"
+  },
+  "development.meta.jsonl": {
+   "bytes": 260397,
+   "sha256": "c6d0dabb63eaef83e8fa1e6b2855c074e2dce3e3ce69bbed108064ad83d5d082"
+  },
+  "optimizer.jsonl": {
+   "bytes": 639501,
+   "sha256": "1a4500671637fa9786740598126ee6599407525166f24b8593c4560ad2ea5125"
+  },
+  "optimizer.meta.jsonl": {
+   "bytes": 88468,
+   "sha256": "324e36c2ff15742d2124f00fa276058e4b569a175192265e4360574dcc8229a1"
+  }
+ },
+ "generator": "fsi_data.round3.joint.settlement_joint_row",
+ "generator_version": "1.7.8",
+ "isolation": {
+  "checked_files": {
+   "data/packs/a-code/hc4/development.jsonl": 300,
+   "data/packs/a-code/hillclimb/optimizer.jsonl": 100,
+   "data/packs/a-code/round2-c/train.jsonl": 2400,
+   "data/packs/a-code/round2-c/val.jsonl": 200,
+   "data/packs/a-code/round2/train.jsonl": 2400,
+   "data/packs/a-code/round2/val.jsonl": 200,
+   "data/packs/a-code/round3/train.jsonl": 2400,
+   "data/packs/a-code/round3/val.jsonl": 300,
+   "data/packs/a-code/test.jsonl": 300,
+   "data/packs/a-code/train.jsonl": 1000,
+   "data/packs/a-code/val.jsonl": 100,
+   "data/packs/a-extract/hc4/development.jsonl": 300,
+   "data/packs/a-extract/hillclimb/optimizer.jsonl": 100,
+   "data/packs/a-extract/round2-c/train.jsonl": 2400,
+   "data/packs/a-extract/round2-c/val.jsonl": 200,
+   "data/packs/a-extract/round2/train.jsonl": 2400,
+   "data/packs/a-extract/round2/val.jsonl": 200,
+   "data/packs/a-extract/round3/train.jsonl": 2400,
+   "data/packs/a-extract/round3/val.jsonl": 300,
+   "data/packs/a-extract/test.jsonl": 300,
+   "data/packs/a-extract/train.jsonl": 900,
+   "data/packs/a-extract/val.jsonl": 100
+  },
+  "identity": "fsi_ft.splits.input_identity (user turns, normalised)",
+  "not_opened": "realistic.jsonl, sealed-v2 and sealed-v3 of both packs (O8, O14): overlap counted by their reviewer",
+  "overlaps": 0
+ },
+ "labels": "Synthetic labels from the generator's scenario state; ticket gold is rules-derived (D5 = B), not human gold",
+ "namespace": "t91-joint|<split>|settlement|<index>|<attempt>",
+ "primary_code_count": {
+  "development": 41,
+  "optimizer": 28
+ },
+ "primary_codes": {
+  "development": {
+   "SBR-CAH-01": 1,
+   "SBR-CAH-02": 3,
+   "SBR-CAH-03": 1,
+   "SBR-CAH-04": 7,
+   "SBR-CAH-05": 2,
+   "SBR-CPM-01": 4,
+   "SBR-CPM-02": 6,
+   "SBR-CPM-03": 2,
+   "SBR-CPM-04": 3,
+   "SBR-CPM-05": 4,
+   "SBR-CPM-06": 1,
+   "SBR-CSH-01": 2,
+   "SBR-CSH-02": 2,
+   "SBR-CSH-03": 3,
+   "SBR-CSH-04": 1,
+   "SBR-OPS-01": 3,
+   "SBR-OPS-02": 5,
+   "SBR-OPS-03": 1,
+   "SBR-OPS-05": 1,
+   "SBR-SEC-01": 1,
+   "SBR-SEC-02": 2,
+   "SBR-SEC-03": 4,
+   "SBR-SEC-04": 2,
+   "SBR-SEC-05": 2,
+   "SBR-SEC-06": 6,
+   "SBR-SSI-01": 3,
+   "SBR-SSI-02": 4,
+   "SBR-SSI-03": 3,
+   "SBR-SSI-04": 2,
+   "SBR-SSI-05": 2,
+   "SBR-STA-01": 3,
+   "SBR-STA-02": 2,
+   "SBR-STA-04": 1,
+   "SBR-TDM-01": 4,
+   "SBR-TDM-02": 2,
+   "SBR-TDM-03": 5,
+   "SBR-TDM-04": 3,
+   "SBR-TDM-05": 6,
+   "SBR-TDM-06": 6,
+   "SBR-TDM-07": 2,
+   "SBR-TDM-08": 3
+  },
+  "optimizer": {
+   "SBR-CAH-01": 1,
+   "SBR-CAH-03": 1,
+   "SBR-CAH-04": 1,
+   "SBR-CAH-05": 1,
+   "SBR-CPM-01": 1,
+   "SBR-CPM-04": 2,
+   "SBR-CPM-05": 1,
+   "SBR-CSH-01": 3,
+   "SBR-CSH-02": 1,
+   "SBR-CSH-03": 1,
+   "SBR-CSH-04": 1,
+   "SBR-OPS-01": 1,
+   "SBR-OPS-02": 1,
+   "SBR-OPS-03": 2,
+   "SBR-OPS-05": 1,
+   "SBR-SEC-01": 1,
+   "SBR-SEC-03": 2,
+   "SBR-SEC-04": 2,
+   "SBR-SEC-05": 1,
+   "SBR-SSI-01": 1,
+   "SBR-SSI-02": 2,
+   "SBR-SSI-04": 1,
+   "SBR-SSI-05": 1,
+   "SBR-STA-01": 2,
+   "SBR-TDM-01": 4,
+   "SBR-TDM-03": 1,
+   "SBR-TDM-06": 2,
+   "SBR-TDM-08": 1
+  }
+ },
+ "seed": 20261215,
+ "source_hash_policy": "SHA-256 with CRLF normalised to LF",
+ "source_sha256": {
+  "data/generators/fsi_data/round3/build.py": "70c956bbc2d73ee51c665767eddb0aa07b4e61daeb077bbf4b688fff0c591621",
+  "data/generators/fsi_data/round3/joint.py": "b15a576c94295cd862d40e3ecdac22773525fa8c749d6fd6d8569bd2b848c17d",
+  "data/generators/fsi_data/round3/settlement.py": "37b99125cf08c146a3027e806873c5196a300c6839c1196008c1dfce647bb2ea",
+  "data/prompts/round3/a-extract.settlement.system.txt": "6d1c7e6bef46208223600151e9e254c294533f89f98b37f5e171290d4fab657f",
+  "data/schemas/round3/a-code.settlement_break.schema.json": "9ea687a0421eb73d6d82d0f64302c69ebc91c322a616279d1a89f28566f50f0e",
+  "data/schemas/round3/a-extract.settlement.schema.json": "af52553b63f2639869f2afac795421204c07c1eddf13c0bd382bbfe3a8c5db26",
+  "labs/lab03_agents/joint_rows.py": "6eac54fb773d892fc9833eaccbe5a2703b9c4d1b92537ca3f98b552edbd9f7a6"
+ },
+ "task": "T91"
+}

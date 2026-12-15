@@ -104,6 +104,31 @@ reruns are a facilitator task and are priced in step 7
 ([cost assumptions](../../evidence/lab03c/cost_latency.md)). The sources for
 this lab are listed at the end of the page.
 
+### Round 3 time-boxed outcome
+
+The earlier measured workflow evidence above remains unchanged. The
+round-3 workflow rerun is **not completed (time-boxed)**. Validation and
+model selection remained incomplete. Across the workflow scope, independent
+joint reference answers also had unresolved gaps. No round-3 end-to-end or
+step-level paired intervals were produced. Do not infer a round-3
+straight-through gain
+([time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
+
+The round-3 complaint design adds follow-ups, corrections and several
+issues with their own evidence. The intended workflow must join those facts
+while retaining the deterministic notice checks. The earlier measured run
+does not test that new packet contract
+(packet specification (internal build note omitted)).
+
+| Round | Evidence for this workflow |
+|---|---|
+| 1 | [Measured complaint workflow](../../evidence/lab03c/README.md), with its synthetic and realistic limits |
+| 2 | [Pattern-model results](../../evidence/round2/scorecard.md); these do not establish a new end-to-end workflow result |
+| 3 | [Not completed (time-boxed)](../../evidence/round3/TIMEBOXED-RESULTS.md); no paired workflow gain |
+
+Allow five minutes to read the final report offline. No model call or cloud
+resource is needed for that reading step.
+
 ## Do
 
 Each step names the file and function it runs. The
@@ -404,7 +429,29 @@ Three questions:
 3. What do you report when the paired interval includes zero? **No
    significant difference, with realistic results beside synthetic results.**
 
+### 9. Read the round-3 workflow outcome
+
+**Do this.** Read the Lab 3C row in the
+[time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md). From the
+repository root:
+
+```powershell
+Get-Content evidence/round3/TIMEBOXED-RESULTS.md
+```
+
+**You should see.** The round-3 workflow result is labelled
+**not completed (time-boxed)**, with the reasons recorded.
+
+**What just happened.** You kept the earlier measured comparison separate
+from an unfinished evaluation of the new packets. Reading the report buys
+no inference and creates no resource.
+
+**If it goes wrong.** Do not relabel the earlier scorecard as round 3 or use
+validation-only extractor and coder scores as an end-to-end workflow gain.
+
 ## Sources
+
+- [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md) and packet specification (internal build note omitted).
 
 - Workshop plan (internal build note omitted)
 - [Track B extraction pack](../../data/packs/b-extract/README.md)

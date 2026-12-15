@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "89a33de4eb576807759be2dbc9a5d29359f88bae145442b93e9bbe687b08ee80",
+    "record_id": "a-extract-r3val-0013",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "a35ae0291f1d65a848b5d64fe5e12312fc98780dc81f1f0fa0d190d3a8fdb640",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: MOCKFORD SUBSCRIPTION SUBSCR MOCKFORDSUBSCRIPTIONSERVICES.EXAMPLE PLACEHOLDER S CO 808-555-0106\nAmount: 3.90\nDate: 2026-08-10\nMerchant head office: 894 Test Court, Testville TX"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e1-resume2",
+    "identity_sha256": "fb83524fe158570271b47752ee9f9afe1961f3bae6a9962072690ed8f1bfc2b2"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Mockford Subscription\", \"aggregator\": \"none\", \"city\": \"Placeholder S\", \"state\": \"CO\", \"country\": \"US\", \"phone\": \"808-555-0106\", \"url\": \"mockfordsubscriptions.example\", \"store_number\": \"UNKNOWN\", \"channel\": \"recurring\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 5.0805321000516415,
+    "prompt_tokens": 711,
+    "completion_tokens": 481,
+    "total_tokens": 1192,
+    "finish_reason": "stop",
+    "request_id": "f7bbbdbe-7abc-4c2d-b57e-51d7ea6f5037",
+    "response_id": "chatcmpl-f7bbbdbe-7abc-4c2d-b57e-51d7ea6f5037",
+    "model_reported": "rp-80a9585b2b8713ccbc91effb40958a3d-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have raw descriptor: \"MOCKFORD SUBSCRIPTION SUBSCR MOCKFORDSUBSCRIPTIONSERVICES.EXAMPLE PLACEHOLDER S CO 808-555-0106\". That indicates merchant name \"MOCKFORD SUBSCRIPTION\" or maybe \"MOCKFORD\". The descriptor has \"SUBSCR\" signifies recurring subscription. The typed URL: \"MOCKFORDSUBSCRIPTIONSERVICES.EXAMPLE\" is a domain. There's also \"PLACEHOLDER S CO 808-555-0106\" indicating city \"PLACEHOLDER S\" and state \"CO\". Phone: 808-555-0106. There is no aggregator. The channel: recurring wins over online. So channel = \"recurring\". country presumably US unless mention else. It's US state code so country = \"US\". descriptor_type: direct or aggregated? There is no aggregator prefix. So \"direct\". Merchant name: Title Case, without aggregator prefix, store number, location, phone or URL. The descriptor shows \"MOCKFORD SUBSCRIPTION\" or maybe \"MOCKFORD\". The name \"Mockford\" is main. But Title Case: \"Mockford\". Additional words? The descriptor shows \"MOCKFORD SUBSCRIPTION\". So the merchant name might be \"Mockford Subscription\". But they may want just \"Mockford\". The instruction: merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL). So we strip location, phone, URL. So original string: \"MOCKFORD SUBSCRIPTION SUBSCR MOCKFORDSUBSCRIPTIONSERVICES.EXAMPLE PLACEHOLDER S CO 808-555-0106\". The merchant name could be \"Mockford Subscription\". Probably that. It doesn't have aggregator. So aggregator = \"none\". Store number: there's none. The customer sees no store number. So store_number = \"UNKNOWN\". url: \"mockfordsubscriptions.example\". Note lower case. All good. Output JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "7c6066ffc6bbeff0fbace13610768c08160e4a8870bc4f37f56869cabcdad864",
+    "sample_index": 1
+  },
+  "response_sha256": "c92d6843575da62edf3f32d69e0893c7a87309d92d1bfec88c3ba6e15cbb5986"
+}

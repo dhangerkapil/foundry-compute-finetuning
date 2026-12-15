@@ -1,8 +1,10 @@
 # T79 evidence: Lab 4 round 2, repository-level code repair
 
-Status: calibration finished; the main RFT run is training. The frozen
-before/after result is not yet available. The test split has not been scored
-by any model outside the service's own validation evaluation of the main run.
+Status: the main RFT run `main2` finished on 14 December 2026. On the 40
+frozen test tasks, the primary paired result is **no significant difference**
+between the base (Step 0) and the tuned model (final step). The deployed tuned
+score is a scoring-settings artefact, explained in
+[main2's result](#result-on-the-frozen-test-split).
 
 T79 builds harder repository-level code-repair tasks, because in T75 the
 MAI base already solved the round-1 tasks, so reinforcement fine-tuning (RFT)
@@ -160,6 +162,147 @@ Pace at 09:37 UTC ([progress](main2/progress.json)): training started at
 finishing about 20:34 UTC on 14 December, inside the guard. This is pace
 only; no reward is read for any decision.
 
+The job succeeded at 18:40:33 UTC after 19 training steps, with no retry,
+and the service reported "Training hours billed: 11.250"
+([collect](main2/collect.json)). At USD 80 per Global RFT hour that is
+USD 900.00 ([SPEND.md](../../SPEND.md)). Its uploaded files were deleted
+afterwards ([receipt](main2/cleanup-files.json)).
+
+The finish chain needed three jobs. J1419 and J1420 stopped on Azure Resource
+Manager read timeouts before any deployment was created. J1422 deployed,
+scored and deleted the tuned model, then stopped at the replay step, because
+`replay_bundle.py` had no source entry for main2. That entry now names the
+same frozen rows as main1, and the replay passes (see below). The chain's
+monitor is paused.
+
+### Result on the frozen test split
+
+**Primary (pre-registered rule 5): the service's own evaluation.** The service
+scored all 40 frozen test tasks at every step, with the same grader
+([scorecard](main2/scorecard.json), `service`).
+
+| Model on the 40 frozen test tasks | Passed | pass@1 (Wilson 95%) | Mean reward |
+|---|---|---|---|
+| MAI-Code-1.1-Flash base, Step 0 (before any update) | 17 | 42.5% (28.5% to 57.8%) | 0.425 |
+| Tuned, final step 19 (the pre-registered evaluated model) | 16 | 40.0% (26.4% to 55.4%) | 0.400 |
+| Difference, paired per task | -1 | -2.5 points (95% interval -12.5 to +5.0) | |
+
+The paired bootstrap interval includes zero, and the exact McNemar test gives
+p = 1.0 (2 tasks only the base solved, 1 only the tuned model solved). The
+conclusion is **no significant difference**. The validation reward moved
+between 0.350 and 0.499 across the 20 evaluations (Step 0 to step 19) with no trend; no step was chosen
+from it. By codebase, the tuned model went from 7 to 8 of 8 on
+reconciliation, 1 to 0 on accrual, 2 to 1 on MT-to-MX, and stayed at 2 of 8
+on payment validation and 5 of 8 on settlement. These counts are descriptive
+only. The local regrade of the service's answers agrees on every task
+([regrade](main2/regrade.json)). The base's 23 failures were 19 wrong
+repairs, 1 runtime error and 3 answers outside the Python subset. The tuned
+model's 24 failures were 21 wrong repairs, 2 runtime errors and 1 answer
+outside the subset.
+
+**Beside it (rule 6): deployed scoring.** The tuned model was deployed as
+`fsi-lab04-tuned-79m2`, scored on the same 40 tasks, and deleted
+([create](main2/deployment-create.json), [delete](main2/deployment-delete.json)).
+
+| Model | Passed | pass@1 (Wilson 95%) |
+|---|---|---|
+| Tuned main2, deployed, `max_completion_tokens` 16,000, reasoning effort not sent | 1 | 2.5% (0.4% to 12.9%) |
+| Frontier reference `gpt-6-astra`, same settings | 33 | 82.5% (68.1% to 91.3%) |
+
+The deployed tuned number is a scoring-settings artefact, not a measure of
+the model's repairs ([diagnosis](main2/deployed-diagnosis.json)). In 39 of 40
+answers the model spent all 16,000 completion tokens on reasoning and the
+response ended with `finish_reason` `length` and no answer text. The RFT job
+sampled at reasoning effort `medium` (the service default, recorded in the
+job's `method.reinforcement.hyperparameters`), and its final-step validation
+answers used about 4,841 reasoning tokens on average. The scoring harness sent
+no reasoning effort, so the deployment used its own default and did not finish
+reasoning within the token limit. The cross-harness comparison in the
+scorecard (`deployed.tuned_against_service_step0`, labelled "regression")
+inherits this artefact and must not be read as a regression of the model.
+The pre-registered result above is unaffected. It compares the service's own
+Step 0 and final-step answers, and those were sampled with the same settings.
+
+The deployment hosted for 0.85 hours and used 241,508 input and 638,868
+output tokens: about USD 1.12 at the T75 tuned-model rates
+([SPEND.md](../../SPEND.md)). The frontier reused its cached answers.
+
+### Serving parity: post-hoc checks, labelled as such
+
+These checks were decided after the deployed score above was seen. They
+report how to call the tuned model, not a new result. None of them replaces
+the primary result or the rule-6 deployed score, and every call is reported.
+The lead approved each one (Q103, Q104).
+
+1. **Effort `medium` on the test tasks (Q103, job J1485).** The same model
+   on its own deployment `fsi-lab04-tuned-79m2p`, with the RFT job's own
+   effort setting and nothing else changed
+   ([scorecard](main2/parity/scorecard.json),
+   [answers](test-tuned-main2-parity-medium.json)). It passed 3 of 40
+   (7.5%, Wilson 95% interval 2.6% to 19.9%). 36 answers again ran out of
+   tokens while reasoning and returned no files, and 1 was a wrong repair.
+   Against the service's own final-step answers, 2 tasks passed in both,
+   14 only in the service and 1 only deployed. Effort `medium` alone does
+   not restore parity. The deployment was deleted at 23:29:35 UTC (USD 1.09,
+   [SPEND.md](../../SPEND.md)).
+2. **Calibration-only diagnosis (Q104, job J1489).** The decision rule was
+   committed before the first call
+   ([pre-registration](main2/parity/calibration-preregistration.md)). The
+   first 5 calibration tasks were scored in a 2x2 grid of message role and
+   effort, with a 16,000-token cap. No test task was read
+   ([receipt](main2/parity/calibration-diagnosis.json)).
+
+   | Role / effort | Finished with an answer | Ran out of tokens | Repairs passed (recorded, not used to decide) |
+   |---|---|---|---|
+   | `system` / `medium` (the scoring harness) | 0 of 5 | 5 | 0 |
+   | `developer` / `medium` | 1 of 5 | 4 | 0 |
+   | `system` / `low` | 5 of 5 | 0 | 0 |
+   | `developer` / `low` | 5 of 5 | 0 | 3 |
+
+   Effort `medium` makes this tuned model reason past 16,000 tokens on
+   these tasks. Both `low` cells answered every task, and the pre-registered
+   tie order chose `developer` / `low`. The role then made the difference in
+   correctness on this small sample (3 of 5 against 0 of 5). Five tasks are
+   too few to estimate a pass rate, so this is a calling setting, not a
+   result.
+3. **The one calibrated rescoring (Q104, job J1492).** The 40 frozen test
+   tasks are scored once with `developer` / `low` on deployment
+   `fsi-lab04-tuned-79m2q`. The setting is read from the diagnosis receipt,
+   not typed in ([scorecard](main2/parity/scorecard-calibrated.json),
+   [answers](test-tuned-main2-parity-low-developer.json)). Every answer
+   finished. The deployed tuned model passed 20 of 40 (50.0%, Wilson 95%
+   interval 35.2% to 64.8%), with 19 wrong repairs and 1 runtime error.
+   Against the service's own final-step answers (16 of 40), 15 tasks passed
+   in both, 1 only in the service and 5 only deployed. The deployment was
+   deleted at 23:43:20 UTC (USD 0.55, [SPEND.md](../../SPEND.md)). No
+   further setting is tried on the test set.
+
+   **This is not a gain.** It is a different harness (effort `low`, chosen
+   after the test score was seen) from the service's Step 0 base (17 of 40
+   at the job's own settings), so no before/after claim is made from it. It
+   shows that the deployed tuned model, called this way, performs about as
+   the service measured: 16 of 40 there, 20 of 40 here, with overlapping
+   intervals. The primary result stays **no significant difference**.
+
+Why the service's answers did not run out: the RFT job sampled at effort
+`medium` and used about 4,841 reasoning tokens per answer at the final step
+([collect](main2/collect.json)). The service sampler's own token limit and
+other parameters are not reported, so why deployed calls at `medium` reason
+for much longer is UNVERIFIED.
+
+**How to call the tuned model.** Send the system prompt with role
+`developer`, as the RFT upload did ([preparation](main2/preparation.json),
+`transform`). Set the reasoning effort explicitly, `low` in this diagnosis.
+Always check `finish_reason`: `length` with an empty answer means the model
+ran out of tokens while reasoning, not a wrong repair.
+
+**What this means.** On harder repository-level tasks with real headroom
+(base 42.5%), one epoch of RFT on 83 tasks did not produce a measurable
+gain. T75's easy-set result still stands beside it: when the base already
+solves the tasks, RFT cannot help and the reward fell. Here the base had room
+to improve, and one epoch of this recipe still did not improve it. Both are
+honest results under O8, and every run is reported.
+
 The pre-registered frontier reference was scored on the frozen test split
 while main1 trained; no decision depends on it. `gpt-6-astra` passed 33 of
 40 tasks (82.5%, Wilson 95% interval 68.1% to 91.3%). Of the 7 failures, 6
@@ -207,12 +350,13 @@ historical label 2c72653, and its 16 rows are byte-identical there
 `--out <file>`; offline they use no client, no sign-in and no git.
 [`replay_bundle.py`](../../../labs/lab04/r2/replay_bundle.py) replays every
 committed report in a child process that cannot import a client, open a
-socket or call git. All 4 regrades and 3 missed-defect reports rebuild equal
-in every field except `at`, with no score mismatches, and the committed
-reports are left unchanged ([replay check](replay/replay-check.json)). The
-bundle passes the export's confidentiality check. A live regrade also saves
-its answers here, so the main run's report is replayable too. MAI base
-outputs are evaluation evidence only, never training data (O1 rule 6).
+socket or call git. All 6 regrades (probes 1 to 4, main1 and main2) and 3
+missed-defect reports rebuild equal in every field except `at`, with no score
+mismatches, and the committed reports are left unchanged
+([replay check](replay/replay-check.json)). main1 and main2 use the frozen
+1.3.0 rows from commit 2731c3f, and main2's bundle keeps the service's Step 0
+and step 19 answers. The bundle passes the export's confidentiality check.
+MAI base outputs are evaluation evidence only, never training data (O1 rule 6).
 
 ## Files
 
@@ -229,6 +373,11 @@ outputs are evaluation evidence only, never training data (O1 rule 6).
 | `main1/o32-check.json`, `main1/cancel.json` | The O32 stall check (pace only) and main1's cancel receipt |
 | `main1/scorecard.json` | main1's descriptive service record: attempt 1's Step 0 and Step 20 on the frozen test tasks, no claim |
 | `main2/progress.json`, `main2/watch-guard.json` | main2's pace and its 30-hour guard deadline |
+| `main2/collect.json`, `main2/per-task.json`, `main2/regrade.json` | main2's job events and billed hours, per-task service results for every step, and the local regrade of Step 0 and step 19 |
+| `main2/scorecard.json` | The primary paired result (service Step 0 against final step) and the deployed scores beside it |
+| `main2/deployment-intent.json`, `deployment-create.json`, `deployment-delete.json` | The tuned deployment's lifecycle receipts |
+| `main2/deployed-diagnosis.json` | Why the deployed tuned answers were empty: finish reason, reasoning tokens and answer length per task, against the job's sampling setting |
+| `main2/cleanup-files.json` | Deletion of main2's uploaded files |
 | `test-<key>.json` | Deployed pass@1 on the frozen test split, with every answer's outcome |
 | `calibration-<model>-<generator>.json` | Difficulty signals on the calibration split, with every answer's outcome |
 | `spend.json` | Cost estimates per operation; the ledger is [SPEND.md](../../SPEND.md) |

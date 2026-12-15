@@ -42,12 +42,14 @@ function buildRules(extraTerms) {
     // Build-environment names (customer pages only, see CUSTOMER_PAGE): customers read "our test subscription".
     // Case-insensitive; tenant and account names stay in the git-ignored terms file, never in this source.
     { id: 'internal-env', re: /\bE7\b|\bmsft-nonprod\b|\bnon-?prod\b|\.azure-e7\b/gi },
+    // Private-preview RL Environments material stays under internal/ and is never exported (fail closed everywhere).
+    { id: 'rle-private', re: /\brle\.toml\b|\brl_environments\/|\bfinetuning-cookbook\b|\bfoundry_lime\b|\bazd\s+ai\s+rle\s+(?:train|eval|monitor)\b|\bLoom\b/gi },
     ...extraTerms.map((t) => ({ id: 'private-term', re: new RegExp(`\\b${escape(t)}\\b`, 'gi') })),
   ];
 }
 
 // Rules whose matched text is safe to print (names of internal files and tools, never values).
-const PRINTABLE = new Set(['internal-name', 'internal-file', 'internal-env', 'internal-path', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
+const PRINTABLE = new Set(['internal-name', 'internal-file', 'internal-env', 'rle-private', 'internal-path', 'forbidden-file', 'unscannable-archive', 'unreadable-archive']);
 // Pages a customer reads: the guides, the participant notebooks, the setup and harness READMEs, authored site pages, and a site
 // build's HTML and search index. Evidence keeps its recorded wording (much of it is hash-bound).
 export const CUSTOMER_PAGE = /^(?:(?:docs|labs)\/.+\.md|labs\/.+\.ipynb|README\.md|setup\/README\.md|harness\/README\.md|site\/content\/.+\.md)$|^(?!evidence\/).*\.html$|(?:^|\/)search-index[^/]*\.json$/i;
@@ -91,6 +93,18 @@ export const HASH_BOUND = {
 };
 const staticBound = (rel, buf) => HASH_BOUND[rel] !== undefined
   && crypto.createHash('sha256').update(buf).digest('hex') === HASH_BOUND[rel];
+
+// Azure service receipts whose recorded model metadata carries the bare service code name (Loom/loom).
+// They are service output and stay byte-identical, so only these exact bytes may keep that one word;
+// every other rle-private marker, and any other content at these paths, is still flagged.
+export const LOOM_RECEIPTS = {
+  'evidence/lab05/t41-adapter-source.json': '5aa4df4621d68e70abe631f72772f86a5f0acbb8499a13a31503a406788218dc',
+  'evidence/lab05/t41-registered-models.json': '7a79804bf05fd32396dbe9c7a294fa095cd4df61bd78672531c7f9002662c4f2',
+  'evidence/v2/hc1/registry.json': 'a27703f1600429072094712debf6bfcbb52456f1828a262c3c669e1b16bb8876',
+};
+const loomReceipt = (rel, buf) => LOOM_RECEIPTS[rel] !== undefined
+  && crypto.createHash('sha256').update(buf).digest('hex') === LOOM_RECEIPTS[rel];
+const BARE_LOOM = /^loom$/i;
 
 // Frozen evidence binds files by SHA-256 or by git blob SHA-1. A file whose exact digest is cited by
 // another file in the same tree is evidence and stays byte-identical. The scanner rebuilds this index
@@ -161,6 +175,8 @@ export const hashBound = (rel, buf, index) => staticBound(rel, buf) || (freezabl
 
 // File and folder names are part of the published copy too. Underscores, dots and hyphens separate words.
 const INTERNAL_PATH = /(^|[/._-])(agentbus|codex|claude|kapil)([/._-]|$)/i;
+// Private RLE preview artefacts are blocked by name too, not only by content.
+const RLE_PATH = /(^|\/)rle\.toml$|(^|\/)rl_environments(\/|$)|finetuning-cookbook|foundry_lime|(^|[/._-])loom([/._-]|$)/i;
 
 function redact(id, value) {
   if (PRINTABLE.has(id)) return value.length > 80 ? `${value.slice(0, 77)}...` : value;
@@ -175,7 +191,8 @@ const CORRELATION_KEY = /(?:request_id|response_id|requestId|responseId|x-reques
 const SERVICE_OBJECT_PREFIX = /(?:\bchatcmpl-|\bgrader-[0-9a-f]+-)$/i;
 
 // Rules that must see across line breaks (a pretty-printed key and value on separate lines).
-const WHOLE_TEXT = new Set(['connection-secret', 'private-key-body']);
+// rle-private is whole-text so a Markdown soft wrap inside a command cannot split it.
+const WHOLE_TEXT = new Set(['connection-secret', 'private-key-body', 'rle-private']);
 
 // Joins what follows a private-key header with string and line wrapping removed (quotes, commas,
 // plus signs, brackets, whitespace, escaped newlines) and reports whether 40 or more base64 characters
@@ -190,15 +207,41 @@ export function keyBodyAfter(text, end) {
   return /^[A-Za-z0-9+/]{40,}/.test(tail.replace(KEY_WRAPPING, ''));
 }
 
+// Decoded JSON text for notebooks and JSON evidence, so a command split across notebook
+// source-array entries, or escaped inside a JSON string (\n), is seen as the reader sees it.
+// String arrays are joined with no separator, the way Jupyter joins a cell's source, and each
+// entry is also kept on its own line, so a neighbouring entry cannot erase a word boundary.
+const JSON_TEXT = /\.(ipynb|json|jsonl)$/i;
+function jsonStrings(value, out) {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) {
+    if (value.length && value.every((v) => typeof v === 'string')) out.push(value.join(''), ...value);
+    else for (const v of value) jsonStrings(v, out);
+  } else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) { out.push(k); jsonStrings(v, out); }
+  return out;
+}
+export function decodedJsonText(rel, text) {
+  if (!JSON_TEXT.test(rel)) return null;
+  const docs = [];
+  try { docs.push(JSON.parse(text)); } catch {
+    for (const line of text.split(/\r?\n/)) { try { if (line.trim()) docs.push(JSON.parse(line)); } catch { /* raw scan still applies */ } }
+  }
+  return docs.length ? docs.map((d) => jsonStrings(d, []).join('\n')).join('\n') : null;
+}
+
 export function scanText(rel, text, rules, findings) {
   for (const rule of rules) {
     if (!WHOLE_TEXT.has(rule.id)) continue;
+    if (rule.id === 'rle-private' && rel === 'scripts/scan_publish.mjs') continue;
     for (const m of text.matchAll(rule.re)) {
       if (rule.id === 'private-key-body' && !keyBodyAfter(text, m.index + m[0].length)) continue;
       const line = text.slice(0, m.index).split('\n').length;
       findings.push({ rel, line, id: rule.id, match: redact(rule.id, m[0]) });
     }
   }
+  const decoded = decodedJsonText(rel, text);
+  const rle = decoded && rules.find((r) => r.id === 'rle-private');
+  if (rle) for (const m of decoded.matchAll(rle.re)) findings.push({ rel, line: 0, id: 'rle-private', match: redact('rle-private', m[0]) });
   text.split(/\r?\n/).forEach((line, i) => {
     for (const rule of rules) {
       if (WHOLE_TEXT.has(rule.id)) continue;
@@ -218,12 +261,20 @@ export function scanText(rel, text, rules, findings) {
 }
 
 export function scanFile(rel, buf, rules, findings, ctx = {}) {
+  if (!ctx.loomChecked && loomReceipt(rel, buf)) {
+    const sink = [];
+    scanFile(rel, buf, rules, sink, { ...ctx, loomChecked: true });
+    for (const f of sink) if (!(f.id === 'rle-private' && BARE_LOOM.test(f.match))) findings.push(f);
+    return;
+  }
   const name = rel.split('/').pop();
   if (/^(\.agents|\.claude|\.codex|\.vscode)(\/|$)/.test(rel) || ['AGENTS.md', 'CLAUDE.md', '.mcp.json', '.env'].includes(rel)) {
     findings.push({ rel, line: 0, id: 'forbidden-file', match: rel });
     return;
   }
-  if (!findings.__wrap && INTERNAL_PATH.test(rel)) findings.push({ rel, line: 0, id: 'internal-path', match: rel });
+  // Path rules also run on the logical name inside a .gz (rle.toml.gz -> rle.toml).
+  if (INTERNAL_PATH.test(rel)) findings.push({ rel, line: 0, id: 'internal-path', match: rel });
+  if (RLE_PATH.test(rel)) findings.push({ rel, line: 0, id: 'rle-private', match: rel });
   if (/\.gz$/i.test(name)) {
     let inner;
     try { inner = zlib.gunzipSync(buf, { maxOutputLength: MAX_GUNZIP_BYTES }); } catch (e) {
@@ -284,6 +335,41 @@ function selfTest() {
     { name: 'build environment name in a participant notebook flagged', rel: 'labs/lab01/lab01_extraction.ipynb', text: '"source": ["The E7 base route"]', want: 'internal-env' },
     { name: 'mixed-case non-prod in a guide flagged', rel: 'docs/labs/a.md', text: 'Run 1 used the Non-prod subscription.', want: 'internal-env' },
     { name: 'lower-case e7 in a guide flagged', rel: 'docs/labs/a.md', text: 'The e7 catalog.', want: 'internal-env' },
+    { name: 'RLE manifest name in a guide flagged', rel: 'docs/labs/rle-preview.md', text: 'Edit the rle.toml file.', want: 'rle-private' },
+    { name: 'RLE cookbook repo in code flagged', rel: 'labs/rle01/fsi_desk/x.py', text: '# from microsoft-foundry/finetuning-cookbook', want: 'rle-private' },
+    { name: 'RLE private CLI verb in evidence flagged', rel: 'evidence/v2/rle/run.json', text: '{"cmd": "azd ai rle train --suffix x"}', want: 'rle-private' },
+    { name: 'RLE sample folder flagged', rel: 'labs/rle01/README.md', text: 'see rl_environments/environments', want: 'rle-private' },
+    { name: 'RLE internal code name flagged', rel: 'docs/a.md', text: 'Built on Loom.', want: 'rle-private' },
+    { name: 'public azd rle verbs kept', rel: 'docs/labs/rle-preview.md', text: 'Run azd ai rle init and azd ai rle publish.', want: null },
+    { name: 'RLE manifest file name flagged', rel: 'labs/rle01/rle.toml', text: 'max_concurrent_envs = 1\nport = 8000', want: 'rle-private' },
+    { name: 'RLE sample directory name flagged', rel: 'labs/rle01/rl_environments/environments/math_rl/server.py', text: 'def health(): return True', want: 'rle-private' },
+    { name: 'RLE cookbook directory name flagged', rel: 'vendor/finetuning-cookbook/README.md', text: 'x', want: 'rle-private' },
+    { name: 'RLE code name as a folder flagged', rel: 'tools/loom/run.py', text: 'x', want: 'rle-private' },
+    { name: 'loom inside a longer word is not a path hit', rel: 'docs/bloomberg-notes.md', text: 'x', want: null },
+    { name: 'wrapped RLE train command flagged', rel: 'docs/labs/rle-preview.md', text: 'Run azd ai rle\ntrain.', want: 'rle-private' },
+    { name: 'wrapped RLE eval command flagged', rel: 'docs/labs/rle-preview.md', text: 'Run azd ai\n  rle eval now.', want: 'rle-private' },
+    { name: 'wrapped RLE monitor command flagged', rel: 'docs/labs/rle-preview.md', text: 'Run azd\r\nai rle monitor.', want: 'rle-private' },
+    { name: 'RLE command split across notebook source entries flagged', rel: 'labs/demo/demo.ipynb', text: JSON.stringify({ nbformat: 4, nbformat_minor: 5, metadata: {}, cells: [{ cell_type: 'markdown', metadata: {}, source: ['Run azd ai rle\n', 'train now.'] }] }), want: 'rle-private' },
+    { name: 'RLE command with an escaped newline in JSON flagged', rel: 'evidence/example.json', text: JSON.stringify({ command: 'azd ai rle\ntrain' }), want: 'rle-private' },
+    { name: 'RLE command with an escaped newline in JSONL flagged', rel: 'evidence/example.jsonl', text: `${JSON.stringify({ a: 1 })}\n${JSON.stringify({ cmd: 'azd ai\nrle eval' })}\n`, want: 'rle-private' },
+    { name: 'gzipped notebook with a split RLE command flagged', rel: 'labs/demo/demo.ipynb.gz', buf: zlib.gzipSync(Buffer.from(JSON.stringify({ cells: [{ source: ['azd ai rle\n', 'monitor'] }] }))), want: 'rle-private' },
+    { name: 'gzipped JSON with an escaped RLE command flagged', rel: 'evidence/x.json.gz', buf: zlib.gzipSync(Buffer.from(JSON.stringify({ c: 'azd ai rle\ntrain' }))), want: 'rle-private' },
+    ...(() => {
+      const prefix = { commands: ['help', 'azd ai rle\ntrain'] };
+      const suffix = { commands: ['azd ai rle\ntrain', 'ing'] };
+      const cases = [];
+      for (const [label, doc] of [['prefix', prefix], ['suffix', suffix]]) {
+        const json = JSON.stringify(doc);
+        cases.push(
+          { name: `RLE command after a ${label} array neighbour in JSON flagged`, rel: 'evidence/a.json', text: json, want: 'rle-private' },
+          { name: `RLE command after a ${label} array neighbour in JSONL flagged`, rel: 'evidence/a.jsonl', text: `${json}\n`, want: 'rle-private' },
+          { name: `RLE command after a ${label} array neighbour in gzipped JSON flagged`, rel: 'evidence/a.json.gz', buf: zlib.gzipSync(Buffer.from(json)), want: 'rle-private' },
+          { name: `RLE command after a ${label} array neighbour in gzipped JSONL flagged`, rel: 'evidence/a.jsonl.gz', buf: zlib.gzipSync(Buffer.from(`${json}\n`)), want: 'rle-private' },
+        );
+      }
+      return cases;
+    })(),
+    { name: 'public azd rle verbs in a notebook kept', rel: 'labs/demo/demo.ipynb', text: JSON.stringify({ cells: [{ source: ['azd ai rle\n', 'init'] }] }), want: null },
     { name: 'build environment name in evidence kept', rel: 'evidence/lab01/run.json', text: '{"env": "E7"}', want: null },
     { name: 'e7 inside an identifier is not a name', rel: 'docs/labs/lab01.md', text: 'See run-e7a1 and 0xE7F.', want: null },
     { name: 'quoted JSON api_key', rel: 'a.json', text: `{"api_key": "${fake}"}`, want: 'connection-secret' },
@@ -294,6 +380,7 @@ function selfTest() {
     { name: 'GitHub token', rel: 'a.md', text: `token ${ghTok}`, want: 'github-token' },
     { name: 'private term', rel: 'a.md', text: 'Built for ContosoPrivate.', want: 'private-term' },
     { name: 'gzip payload', rel: 'raw.json.gz', buf: zlib.gzipSync(Buffer.from(`{"api_key": "${fake}"}`)), want: 'connection-secret' },
+    { name: 'gzipped RLE manifest name flagged', rel: 'labs/a/rle.toml.gz', buf: zlib.gzipSync(Buffer.from('max_concurrent_envs = 1')), want: 'rle-private' },
     { name: 'corrupt gzip', rel: 'bad.json.gz', buf: Buffer.from('not gzip'), want: 'unreadable-archive' },
     { name: 'zip refused', rel: 'pack.zip', buf: Buffer.from('PK'), want: 'unscannable-archive' },
     { name: 'LICENSE holder allowed', rel: 'LICENSE', text: 'Copyright (c) 2026 Kapil Dhanger', want: null },
@@ -340,6 +427,22 @@ function selfTest() {
     { name: 'uncited evidence file flagged', rel: 'evidence/plan.json', text: '{"by": "codex"}', ctx: { published: true, index: new Map() }, want: 'internal-name' },
     { name: 'self-citation does not count', rel: 'evidence/plan.json', text: '{"by": "codex"}', cite: 'evidence/plan.json', want: 'internal-name' },
     { name: 'cited file still scanned for secrets', rel: 'evidence/plan.json', text: `{"api_key": "${fake}"}`, cite: 'evidence/report.json', want: 'connection-secret' },
+    ...Object.keys(LOOM_RECEIPTS).flatMap((rel) => {
+      // Synthetic bytes, so the self-test behaves the same in every tree the scanner ships in.
+      const synthetic = Buffer.from('{"description": "Loom evaluation checkpoint"}\n');
+      const full = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), rel);
+      const onDisk = fs.existsSync(full) ? fs.readFileSync(full) : null;
+      return [
+        ...(onDisk ? [{ name: `exact Loom receipt ${rel} passes`, rel, buf: onDisk, want: null }] : []),
+        { name: `modified copy of ${rel} with Loom flagged`, rel, buf: synthetic, want: 'rle-private' },
+        { name: `Loom bytes of ${rel} at another path flagged`, rel: 'evidence/lab05/copy.json', buf: synthetic, want: 'rle-private' },
+        ...(onDisk && /\bloom\b/i.test(onDisk.toString('utf8')) ? [
+          { name: `real receipt ${rel} plus one byte flagged`, rel, buf: Buffer.concat([onDisk, Buffer.from('\n')]), want: 'rle-private' },
+          { name: `real receipt ${rel} at another path flagged`, rel: 'evidence/lab05/copy.json', buf: onDisk, want: 'rle-private' },
+        ] : []),
+      ];
+    }),
+    { name: 'new evidence JSON with Loom flagged', rel: 'evidence/lab05/new-receipt.json', text: '{"description": "created from Loom evaluation checkpoint"}', want: 'rle-private' },
   ];
   let failed = 0;
   for (const c of cases) {

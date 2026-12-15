@@ -1,0 +1,118 @@
+{
+  "grader": "fsi-desk-grader-1.2",
+  "schedule_seed": 20261215,
+  "eval_seed_base": 7000000,
+  "stage": "mc2-serving",
+  "sets": {
+    "development": [
+      "b-extract-hc4-development-0143",
+      "a-extract-hc4-development-0093",
+      "b-extract-hc4-development-0247",
+      "a-extract-hc4-development-0109",
+      "b-extract-hc4-development-0107",
+      "a-extract-hc4-development-0104",
+      "b-extract-hc4-development-0284",
+      "a-extract-hc4-development-0129",
+      "b-extract-hc4-development-0101",
+      "a-extract-hc4-development-0170",
+      "b-extract-hc4-development-0252",
+      "a-extract-hc4-development-0158",
+      "b-extract-hc4-development-0137",
+      "a-extract-hc4-development-0070",
+      "b-extract-hc4-development-0235",
+      "a-extract-hc4-development-0046",
+      "b-extract-hc4-development-0080",
+      "a-extract-hc4-development-0076",
+      "b-extract-hc4-development-0259",
+      "a-extract-hc4-development-0174",
+      "b-extract-hc4-development-0140",
+      "a-extract-hc4-development-0121",
+      "b-extract-hc4-development-0243",
+      "a-extract-hc4-development-0115",
+      "b-extract-hc4-development-0103",
+      "a-extract-hc4-development-0168",
+      "b-extract-hc4-development-0295",
+      "a-extract-hc4-development-0094",
+      "b-extract-hc4-development-0079",
+      "a-extract-hc4-development-0154",
+      "b-extract-hc4-development-0231",
+      "a-extract-hc4-development-0156",
+      "b-extract-hc4-development-0121",
+      "a-extract-hc4-development-0077",
+      "b-extract-hc4-development-0253",
+      "a-extract-hc4-development-0169",
+      "b-extract-hc4-development-0098",
+      "a-extract-hc4-development-0057",
+      "b-extract-hc4-development-0260",
+      "a-extract-hc4-development-0072",
+      "b-extract-hc4-development-0113",
+      "a-extract-hc4-development-0139",
+      "b-extract-hc4-development-0269",
+      "a-extract-hc4-development-0135",
+      "b-extract-hc4-development-0132",
+      "a-extract-hc4-development-0150",
+      "b-extract-hc4-development-0267",
+      "a-extract-hc4-development-0124",
+      "b-extract-hc4-development-0089",
+      "a-extract-hc4-development-0073",
+      "b-extract-hc4-development-0254",
+      "a-extract-hc4-development-0101",
+      "b-extract-hc4-development-0084",
+      "a-extract-hc4-development-0095",
+      "b-extract-hc4-development-0242",
+      "a-extract-hc4-development-0167",
+      "b-extract-hc4-development-0148",
+      "a-extract-hc4-development-0117",
+      "b-extract-hc4-development-0299",
+      "a-extract-hc4-development-0173",
+      "b-extract-hc4-development-0078",
+      "a-extract-hc4-development-0138",
+      "b-extract-hc4-development-0271",
+      "a-extract-hc4-development-0071"
+    ]
+  },
+  "sha256": {
+    "development": "da70cb71b7ab0f4687da346af9ee4d24368e84e7f68e6374a9a5d5f89eb1bd5b"
+  },
+  "target": "fsi-rle-mc2-c3e1a",
+  "adapters": {
+    "fsi-rle-rlesmoke-c3e1a": "model_817539fe-final",
+    "fsi-rle-step20-c3e1a": "model_f01c5b36-fsi-desk-pilot-step-20"
+  },
+  "renderer": "qwen3_8_disable_thinking",
+  "policy_tokenizer": "Qwen/Qwen3.8-27B",
+  "cases": 64,
+  "max_sample_tokens": 2048,
+  "temperature": 1,
+  "top_p": 1,
+  "route": "chat",
+  "route_detail": "POST {host}/managed-deployments/<deployment>/v1/chat/completions, split messages, chat_template_kwargs enable_thinking false, return_token_ids true; sampled token_ids are the action",
+  "arms": {
+    "base": {
+      "deployment": "fsi-rle-mc2-c3e1a",
+      "rollouts_per_case": 3,
+      "concurrency": 32
+    },
+    "step20": {
+      "deployment": "fsi-rle-step20-c3e1a",
+      "rollouts_per_case": 3,
+      "concurrency": 32
+    },
+    "rlesmoke": {
+      "deployment": "fsi-rle-rlesmoke-c3e1a",
+      "rollouts_per_case": 1,
+      "concurrency": 16
+    }
+  },
+  "staged": false,
+  "correction": {
+    "at": "2026-12-15",
+    "by": "copilot (T106 review round 1, findings F919 and F929)",
+    "why": "The first version of mc2_eval.py wrote this manifest before probing the route, with the planned raw /completions route and one rollout and concurrency setting for every arm. The run used the managed chat route (probe.json, paired-eval.json route 'chat') and the arm settings above (episodes.jsonl: 192 base, 192 step20, 64 rlesmoke rows, rollout 0 only for rlesmoke; the J1789 launcher ran mc2_eval.py --rlesmoke-rollouts 1 with the default concurrency of 32, which gives the smoke arm 16). The case list, seeds and sampling settings were correct and are unchanged.",
+    "before": {
+      "route": "POST {endpoint}/openai/v1/completions, raw rendered prompt",
+      "rollouts_per_case": 3,
+      "concurrency_per_arm": 32
+    }
+  }
+}

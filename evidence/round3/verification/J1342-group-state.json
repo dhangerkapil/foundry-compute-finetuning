@@ -1,0 +1,90 @@
+{
+  "task": "T83",
+  "group_id": "q94-first-20261214",
+  "config_sha256": "f164874682a66fa2c43db89b90fd1311da66f7069a98d881bde1657fb7ff2a13",
+  "started_at": "2026-12-14T15:10:48.048237+00:00",
+  "automatic_retry": false,
+  "status": "failed",
+  "candidates": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont1",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont1/registration.json",
+        "sha256": "b875f59d7d6d72bcfd2e280b87dacec9d6e2ab4466ef5b94b647414a6e2589c1"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont1/spec.json",
+        "sha256": "e7fab7b2f18cf019a862906dc53939ba84199518bd0baa820bc9d1a78fa529f2"
+      },
+      "stage": "capturing",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 0
+        },
+        "capture": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont1/intent.json",
+        "sha256": "76a11109b2ad4b2067acded108c45670fcfcf9d64422aeef7531d4a0f0496fe1"
+      },
+      "delete_by": "2026-12-15T09:13:19.313050+00:00",
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont1/segment-plan.json",
+        "sha256": "1debd4393b746a6207029babce353465b7457a8bbeb835db144cd1375df8a409"
+      },
+      "stop_requested": true,
+      "children_joined": true
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont1",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont1/registration.json",
+        "sha256": "4c9bfa15bf7f4880e49a36862f2aa8c8a01f9aadbb378277d16b90aa25b3ab7b"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont1/spec.json",
+        "sha256": "06919bbbd3c97247b6be98082542e6058da34ff7dcdc9f9015cf4bd88c93c78d"
+      },
+      "stage": "capturing",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        },
+        "capture": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont1/intent.json",
+        "sha256": "b131c7958896d2d19ede5d080577b7a25129790fe49f11777de8b6751188cb22"
+      },
+      "delete_by": "2026-12-15T09:13:44.076509+00:00",
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont1/segment-plan.json",
+        "sha256": "d8852088c7d0fc2d6c3bdd84e4861f5a0f6083c82f54ce9c2c3702ed230e9960"
+      },
+      "stop_requested": true,
+      "children_joined": true
+    }
+  ],
+  "supervisor_final_until": "2026-12-15T09:54:58.251648+00:00",
+  "updated_at": "2026-12-14T15:28:08.637737+00:00",
+  "error_type": "PermissionError",
+  "finished_at": "2026-12-14T15:28:08.637693+00:00"
+}

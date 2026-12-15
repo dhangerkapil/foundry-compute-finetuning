@@ -1,0 +1,142 @@
+{
+  "adapter_created": false,
+  "adapter_slot": 5,
+  "changes_to_frozen_data_or_rules": false,
+  "charts": {
+    "new_charts_generated": false,
+    "reason": "Original charts describe prompt search; no trained candidate exists.",
+    "status": "existing_R1_calibration_only"
+  },
+  "decision": "Not completed (time-boxed): The unchanged slot-5 launcher requires an accepted slot-1 job before opening its window; slot 1 failed unarmed and its accepted identity is absent.",
+  "decision_reference": [
+    "O49",
+    "Q158"
+  ],
+  "final_comparison": false,
+  "gates": {
+    "G1": {
+      "details": {
+        "checks": {
+          "base_below_90_percent": true,
+          "measurable_gap": true
+        },
+        "ci_high": 0.58,
+        "ci_low": 0.4744444444444445,
+        "confidence": 0.95,
+        "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+        "headroom_mean_max_exclusive": 0.9,
+        "mean": 0.5277777777777778,
+        "min_rollouts_per_case": 3,
+        "n_cases": 300,
+        "n_observations": 900,
+        "n_resamples": 10000,
+        "numerical_tolerance": 1e-12,
+        "pass_threshold": 1.0,
+        "quality_target": 1.0,
+        "rft": false,
+        "seed": 42
+      },
+      "gate": "G1",
+      "passed": true,
+      "reason": "Measurable headroom",
+      "status": "pass"
+    },
+    "G2": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G3": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G4": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G5": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G6": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G7": {
+      "passed": null,
+      "reason": "No training admission, upload or job was run for this slot.",
+      "status": "not_run_for_training"
+    }
+  },
+  "method": "SFT",
+  "metrics": {
+    "paired_training_gain": {
+      "confidence_interval": null,
+      "difference": null,
+      "status": "unmeasured"
+    },
+    "realistic_final": {
+      "mean": null,
+      "status": "not_evaluated"
+    },
+    "synthetic_development": {
+      "interpretation": "Prior fresh G1 calibration",
+      "mean": 0.5277777777777778,
+      "n_cases": 300,
+      "observations": 900
+    }
+  },
+  "pack": "b-code",
+  "paid_operation_estimate_usd": 0,
+  "reason": "The unchanged slot-5 launcher requires an accepted slot-1 job before opening its window; slot 1 failed unarmed and its accepted identity is absent.",
+  "receipt_sha256": "a7ed9d84fbec46ddbd29999d0954251a666eebfbeda093207c8aea3acc307fb1",
+  "record_status": "complete_disposition_record",
+  "remeasurement": false,
+  "schema_version": 1,
+  "scope": "Final operational outcome under O49/Q158; no trained adapter, final comparison or gain.",
+  "source_evidence": [
+    {
+      "bytes": 10870,
+      "path": "evidence/v2/hc4/training-preflight-90c-final.json",
+      "sha256": "21d912dbb78ea27288cfb6bd49e3a9c90535ae677ca469a8ea74742129787e79"
+    },
+    {
+      "bytes": 2642,
+      "path": "evidence/v2/hc4/r1-90f/b-code/disposition.json",
+      "sha256": "0a32f99f85a89dd14089dce301220a37903f8901245cb6039ce755f454253c6a"
+    },
+    {
+      "bytes": 122139,
+      "path": "evidence/v2/hc4/r1-90f/b-code/ledger.jsonl",
+      "sha256": "2bb5715b298ac3d41025bac2390e8c070e9fd9076181a4c166f4ed6933d80e47"
+    },
+    {
+      "bytes": 33585,
+      "path": "evidence/v2/hc4/r1-90f/b-code/ledger.md",
+      "sha256": "3c96b3d370b94d2879500680d9071becc324b1c8cab97b8f806bb0ab3b3274fd"
+    },
+    {
+      "bytes": 39783,
+      "path": "evidence/v2/hc4/r1-90f/b-code/gates.md",
+      "sha256": "fa7d3df3a5fc26a5b0f8bae25ad54837865a051b301539c5fc72fbee4d182274"
+    },
+    {
+      "bytes": 107872,
+      "path": "evidence/v2/hc4/r1-90f/b-code/hillclimb.png",
+      "sha256": "a818ea0bd434166b5305dc4c2cfadf63c4fcbbeeef2b5e0fbf0542001375f21c"
+    },
+    {
+      "bytes": 86262,
+      "path": "evidence/v2/hc4/r1-90f/b-code/pareto.png",
+      "sha256": "c754ee80355ffe2887f8f67754d546f2da2e7bccbf64ba451804b3003cdbe32a"
+    }
+  ],
+  "sources_unchanged": true,
+  "status": "not_completed_timeboxed",
+  "task": "T90",
+  "training_submitted": false
+}

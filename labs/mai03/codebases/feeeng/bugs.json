@@ -1,0 +1,441 @@
+[
+ {
+  "id": "feeeng-round-half-even",
+  "bug_class": "banker's rounding on money",
+  "edits": [
+   {
+    "file": "feeeng/currency.py",
+    "find": "from decimal import Decimal, ROUND_HALF_UP\n",
+    "replace": "from decimal import Decimal, ROUND_HALF_EVEN\n"
+   },
+   {
+    "file": "feeeng/currency.py",
+    "find": "    return Decimal(amount).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)\n",
+    "replace": "    return Decimal(amount).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_EVEN)\n"
+   }
+  ],
+  "ticket": "Clients are querying FX fees that are a cent low. A 1,256.25 EUR conversion at 40 bp was charged 5.02; the client's own rate card calculation gives 5.025, which should be billed as 5.03. Other lines are a cent off too, always on an exact half cent.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/currency.py",
+      "find": "from decimal import Decimal, ROUND_HALF_EVEN\n",
+      "replace": "from decimal import Decimal, ROUND_UP\n"
+     },
+     {
+      "file": "feeeng/currency.py",
+      "find": "rounding=ROUND_HALF_EVEN)",
+      "replace": "rounding=ROUND_UP)"
+     }
+    ],
+    "why": "rounds every fraction up, so 5.0125 becomes 5.02 instead of 5.01"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-jpy-two-decimals",
+  "bug_class": "zero-decimal currency billed with a default of two decimals",
+  "edits": [
+   {
+    "file": "feeeng/currency.py",
+    "find": "MINOR_UNITS = {\"EUR\": 2, \"USD\": 2, \"GBP\": 2, \"CHF\": 2, \"SGD\": 2, \"JPY\": 0, \"KWD\": 3}\n",
+    "replace": "MINOR_UNITS = {\"EUR\": 2, \"USD\": 2, \"GBP\": 2, \"CHF\": 2, \"SGD\": 2, \"KWD\": 3}\n"
+   },
+   {
+    "file": "feeeng/currency.py",
+    "find": "    return MINOR_UNITS.get(code)\n",
+    "replace": "    return MINOR_UNITS.get(code, 2)\n"
+   }
+  ],
+  "ticket": "Tokyo branch statements show yen fees with decimals: a 123,456 JPY conversion was billed 185.18 JPY. Yen has no minor unit, so the fee should be 185 JPY.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/currency.py",
+      "find": "MINOR_UNITS = {\"EUR\": 2, \"USD\": 2, \"GBP\": 2, \"CHF\": 2, \"SGD\": 2, \"KWD\": 3}\n",
+      "replace": "MINOR_UNITS = {\"EUR\": 2, \"USD\": 2, \"GBP\": 2, \"CHF\": 2, \"SGD\": 2, \"JPY\": 0, \"KWD\": 3}\n"
+     }
+    ],
+    "why": "restores whole yen but keeps the two-decimal default, so a currency the engine does not bill in is still priced instead of giving None"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-tier-boundary-exclusive",
+  "bug_class": "tier boundary treated as exclusive",
+  "edits": [
+   {
+    "file": "feeeng/tiers.py",
+    "find": "value <= Decimal(tier[\"up_to\"]):\n            return index\n",
+    "replace": "value < Decimal(tier[\"up_to\"]):\n            return index\n"
+   }
+  ],
+  "ticket": "FX desk: conversions of exactly 100,000 EUR are charged at the 15 bp band (150.00) instead of the 25 bp band (250.00). The rate card says the band up to 100,000 includes 100,000 itself.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/tiers.py",
+      "find": "value < Decimal(tier[\"up_to\"]):\n            return index\n",
+      "replace": "value < Decimal(tier[\"up_to\"]) + 1:\n            return index\n"
+     }
+    ],
+    "why": "keeps anything below the next whole unit in the band, so 100,000.50 is still charged at 25 bp"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-bps-as-percent",
+  "bug_class": "basis points treated as percent after a rate card migration",
+  "edits": [
+   {
+    "file": "feeeng/tiers.py",
+    "find": "BPS_PER_UNIT = Decimal(10000)\n",
+    "replace": "BPS_PER_UNIT = Decimal(100)\n"
+   },
+   {
+    "file": "feeeng/products.py",
+    "find": "    {\"up_to\": \"5000000\", \"bps\": \"2\"},\n",
+    "replace": "    {\"up_to\": \"5000000\", \"bps\": \"0.02\"},\n"
+   },
+   {
+    "file": "feeeng/products.py",
+    "find": "    {\"up_to\": \"20000000\", \"bps\": \"1.5\"},\n",
+    "replace": "    {\"up_to\": \"20000000\", \"bps\": \"0.015\"},\n"
+   },
+   {
+    "file": "feeeng/products.py",
+    "find": "    {\"up_to\": None, \"bps\": \"1\"},\n",
+    "replace": "    {\"up_to\": None, \"bps\": \"0.01\"},\n"
+   }
+  ],
+  "ticket": "Since the custody rate card was moved to percent, FX conversion fees are a hundred times too high: a 50,000 EUR conversion shows 12,500.00 instead of 125.00 (25 bp). Custody invoices still look right.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/tiers.py",
+      "find": "BPS_PER_UNIT = Decimal(100)\n",
+      "replace": "BPS_PER_UNIT = Decimal(10000)\n"
+     }
+    ],
+    "why": "restores the basis point divisor but leaves the custody table in percent, so custody fees become a hundred times too small"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-marginal-slice-from-zero",
+  "bug_class": "marginal tier slice not reduced by the lower boundary",
+  "edits": [
+   {
+    "file": "feeeng/tiers.py",
+    "find": "            total += bps_amount(upper - lower, tier[\"bps\"])\n",
+    "replace": "            total += bps_amount(upper, tier[\"bps\"])\n"
+   }
+  ],
+  "ticket": "Custody fees for large holders are too high: a client with 12,000,000 EUR in safekeeping was charged 2,800.00 for March; the published marginal schedule gives 2,050.00. Clients below 5,000,000 are fine.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/tiers.py",
+      "find": "            total += bps_amount(upper, tier[\"bps\"])\n",
+      "replace": "            total += bps_amount(upper, tier[\"bps\"]) - bps_amount(lower, tiers[0][\"bps\"])\n"
+     }
+    ],
+    "why": "subtracts the lower boundary at the first tier's rate instead of the current one, so later slices are still wrong"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-marginal-billed-banded",
+  "bug_class": "marginal product priced as banded",
+  "edits": [
+   {
+    "file": "feeeng/charges.py",
+    "find": "    if method == \"marginal\":\n        return marginal_amount(amount, card[\"tiers\"])\n",
+    "replace": "    if method == \"marginal\":\n        return banded_amount(amount, card[\"tiers\"])\n"
+   }
+  ],
+  "ticket": "Custody: a client holding 12,000,000 EUR was billed 1,800.00, the whole balance at 1.5 bp. Custody is priced slice by slice, the first 5,000,000 at 2 bp, which gives 2,050.00.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/charges.py",
+      "find": "    if method == \"banded\":\n        return banded_amount(amount, card[\"tiers\"])\n",
+      "replace": "    if method == \"banded\":\n        return marginal_amount(amount, card[\"tiers\"])\n"
+     },
+     {
+      "file": "feeeng/charges.py",
+      "find": "    if method == \"marginal\":\n        return banded_amount(amount, card[\"tiers\"])\n",
+      "replace": "    if method == \"marginal\":\n        return marginal_amount(amount, card[\"tiers\"])\n"
+     }
+    ],
+    "why": "switches every tiered product to marginal pricing, so FX conversions, which are banded by volume, are now charged slice by slice"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-monthly-cap-per-item",
+  "bug_class": "monthly maximum applied per item",
+  "edits": [
+   {
+    "file": "feeeng/charges.py",
+    "find": "    cap = card[\"item_max\"]\n",
+    "replace": "    cap = card[\"monthly_max\"]\n"
+   },
+   {
+    "file": "feeeng/billing.py",
+    "find": "    cap = card[\"monthly_max\"]\n",
+    "replace": "    cap = None\n"
+   }
+  ],
+  "ticket": "Wire pricing: a 200,000 EUR cross-border wire was charged 112.00; the per-wire maximum on the rate card is 80.00.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/charges.py",
+      "find": "    cap = card[\"monthly_max\"]\n",
+      "replace": "    cap = card[\"item_max\"]\n"
+     }
+    ],
+    "why": "restores the per-wire maximum but not the monthly one, so a client with 204.00 of wire fees in a month is no longer capped at 150.00"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-unrounded-item-fee",
+  "bug_class": "fee line not rounded, total rounded once at the end",
+  "edits": [
+   {
+    "file": "feeeng/charges.py",
+    "find": "    return {\"fee\": money(value, currency), \"pass_through\": money(passed, currency)}\n",
+    "replace": "    return {\"fee\": str(value), \"pass_through\": money(passed, currency)}\n"
+   }
+  ],
+  "ticket": "Statements show FX fees with four decimals (5.0125 EUR), and a client with three such conversions sees a March FX total of 15.04 against three lines that add up to 15.03.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/billing.py",
+      "find": "            lines.append(charge[\"fee\"])\n",
+      "replace": "            lines.append(money(charge[\"fee\"], currency))\n"
+     }
+    ],
+    "why": "rounds each fee inside the monthly total, so the total is right, but the item fee itself is still unrounded"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-billed-on-trade-date",
+  "bug_class": "billing month taken from the trade date",
+  "edits": [
+   {
+    "file": "feeeng/billing.py",
+    "find": "        if not in_month(item[\"value_date\"], month):\n",
+    "replace": "        if not in_month(item[\"trade_date\"], month):\n"
+   }
+  ],
+  "ticket": "A conversion traded on 28 February that settled on 3 March is missing from March billing, while one traded on 31 March and settled on 2 April was billed in March. We bill on settlement.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/billing.py",
+      "find": "        if not in_month(item[\"trade_date\"], month):\n",
+      "replace": "        if not in_month(item[\"value_date\"], month) or not in_month(item[\"trade_date\"], month):\n"
+     }
+    ],
+    "why": "needs both dates in the month, so an item traded in February that settles in March is still dropped"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-returned-items-billed",
+  "bug_class": "excluded status list incomplete",
+  "edits": [
+   {
+    "file": "feeeng/billing.py",
+    "find": "        if status in EXCLUDED_STATUSES:\n",
+    "replace": "        if status == \"REJECTED\":\n"
+   }
+  ],
+  "ticket": "Returned payments are being billed: a client was charged for an FX conversion whose payment came back RETURNED from the beneficiary bank. Only items that went through should be charged.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/billing.py",
+      "find": "        if status == \"REJECTED\":\n",
+      "replace": "        if item[\"status\"] in EXCLUDED_STATUSES:\n"
+     }
+    ],
+    "why": "adds RETURNED but compares the raw status, so ' Returned' from the other feed is still billed"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-grouped-by-client-only",
+  "bug_class": "aggregation key drops the product",
+  "edits": [
+   {
+    "file": "feeeng/billing.py",
+    "find": "        key = item[\"client\"] + \"|\" + code\n",
+    "replace": "        key = item[\"client\"]\n"
+   }
+  ],
+  "ticket": "A client who sent two cross-border wires and one SEPA transfer in March sees a single cross-border wire line with 3 items; the SEPA transfer is priced as a wire. Each product should be its own line.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/billing.py",
+      "find": "        key = item[\"client\"]\n",
+      "replace": "        key = code + \"|\" + item[\"client\"]\n"
+     }
+    ],
+    "why": "groups by product and client but sorts the lines by product first, so a client's lines are no longer listed together in client order"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-custody-flag-renamed",
+  "bug_class": "rate card key renamed, aggregation silently off",
+  "edits": [
+   {
+    "file": "feeeng/products.py",
+    "find": "\"aggregate\": True",
+    "replace": "\"pooled\": True"
+   },
+   {
+    "file": "feeeng/billing.py",
+    "find": "    if card[\"aggregate\"]:\n",
+    "replace": "    if card.get(\"aggregate\"):\n"
+   }
+  ],
+  "ticket": "Since the rate card refactor, custody is priced holding by holding: a client with 4,000,000 and 8,000,000 EUR in two safekeeping accounts was charged 2,250.00 instead of 2,050.00 on the combined 12,000,000.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/billing.py",
+      "find": "    if card.get(\"aggregate\"):\n",
+      "replace": "    if card.get(\"aggregate\") or card[\"method\"] != \"flat\":\n"
+     }
+    ],
+    "why": "pools every ad valorem product, so wires and FX conversions lose their per-item flat fees, minimums and maximums"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-pass-through-in-charge",
+  "bug_class": "pass-through charges rebated and taxed",
+  "edits": [
+   {
+    "file": "feeeng/invoice.py",
+    "find": "        charge = Decimal(line[\"fees\"]) + Decimal(line[\"minimum_top_up\"]) - Decimal(line[\"cap_reduction\"])\n",
+    "replace": "        charge = Decimal(line[\"fees\"]) + Decimal(line[\"minimum_top_up\"]) - Decimal(line[\"cap_reduction\"]) + Decimal(line[\"pass_through\"])\n"
+   },
+   {
+    "file": "feeeng/invoice.py",
+    "find": "    due = Decimal(totals[\"net\"]) + Decimal(totals[\"tax\"]) + Decimal(totals[\"pass_through\"])\n",
+    "replace": "    due = Decimal(totals[\"net\"]) + Decimal(totals[\"tax\"])\n"
+   }
+  ],
+  "ticket": "Custody invoices rebate and tax the sub-custodian charges we pass through at cost: on a March invoice with 40.00 of market charges, the 10 per cent rebate and the VAT were both worked out on 2,090.00 instead of 2,050.00.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/invoice.py",
+      "find": "            tax = round_money(net * rate, currency)\n",
+      "replace": "            tax = round_money((net - Decimal(line[\"pass_through\"])) * rate, currency)\n"
+     }
+    ],
+    "why": "takes the pass-through out of the tax base only; it is still in the charge, so it is still rebated"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-tax-before-waiver",
+  "bug_class": "tax computed on the gross charge",
+  "edits": [
+   {
+    "file": "feeeng/invoice.py",
+    "find": "            tax = round_money(net * rate, currency)\n",
+    "replace": "            tax = round_money(charge * rate, currency)\n"
+   }
+  ],
+  "ticket": "VAT on custody invoices ignores waivers and rebates: a UK client with a 50.00 waiver and a 10 per cent rebate on a 2,050.00 charge was charged 410.00 VAT. After both, the net is 1,800.00, so VAT should be 360.00.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/invoice.py",
+      "find": "            tax = round_money(charge * rate, currency)\n",
+      "replace": "            tax = round_money(after * rate, currency)\n"
+     }
+    ],
+    "why": "taxes the charge after the waiver but before the rebate, 400.00 instead of 360.00"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-rebate-before-waiver",
+  "bug_class": "rebate computed before the waiver",
+  "edits": [
+   {
+    "file": "feeeng/invoice.py",
+    "find": "        rebate = round_money(after * pct, currency)\n",
+    "replace": "        rebate = round_money(charge * pct, currency)\n"
+   }
+  ],
+  "ticket": "Rebates are worked out on the gross charge: a custody client with a 50.00 waiver and a 10 per cent rebate on 2,050.00 got a 205.00 rebate. The contract applies the rebate after the waiver, which gives 200.00.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/invoice.py",
+      "find": "        rebate = round_money(charge * pct, currency)\n",
+      "replace": "        rebate = round_money((charge - Decimal(waivers.get(line[\"product\"], \"0\"))) * pct, currency)\n"
+     }
+    ],
+    "why": "deducts the full waiver even when it is larger than the charge, so a fully waived line gets a negative rebate"
+   }
+  ]
+ },
+ {
+  "id": "feeeng-tax-rates-as-fractions",
+  "bug_class": "tax table migrated to fractions with a mistyped rate",
+  "edits": [
+   {
+    "file": "feeeng/products.py",
+    "find": "TAX_RATES = {\"GB\": \"20\", \"DE\": \"19\", \"LU\": \"17\", \"CH\": \"8.1\", \"SG\": \"9\"}\n",
+    "replace": "TAX_RATES = {\"GB\": \"0.20\", \"DE\": \"0.19\", \"LU\": \"0.17\", \"CH\": \"0.81\", \"SG\": \"0.09\"}\n"
+   },
+   {
+    "file": "feeeng/invoice.py",
+    "find": "    rate = Decimal(rate_text) / Decimal(100)\n",
+    "replace": "    rate = Decimal(rate_text)\n"
+   }
+  ],
+  "ticket": "Swiss custody clients are charged ten times the VAT: 1,660.50 on a 2,050.00 charge, where 8.1 per cent is 166.05. UK and German invoices look right.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "feeeng/invoice.py",
+      "find": "    rate = Decimal(rate_text)\n",
+      "replace": "    rate = Decimal(rate_text) / Decimal(100)\n"
+     }
+    ],
+    "why": "puts the percent division back while the table holds fractions, so every country's tax is a hundred times too small"
+   }
+  ]
+ }
+]

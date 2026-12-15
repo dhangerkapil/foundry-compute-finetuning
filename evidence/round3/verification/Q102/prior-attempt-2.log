@@ -1,0 +1,54 @@
+Traceback (most recent call last):
+  File "[WORKSPACE]\outputs\T83\q102_dependency_diagnostic.py", line 91, in <module>
+    main()
+    ~~~~^^
+  File "[WORKSPACE]\outputs\T83\q102_dependency_diagnostic.py", line 57, in main
+    from fsi_ft.config import Settings
+  File "[WORKSPACE]\outputs\T83\q102-source\harness\fsi_ft\config.py", line 10, in <module>
+    from azure.identity import DefaultAzureCredential
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\__init__.py", line 10, in <module>
+    from ._credentials import (
+    ...<19 lines>...
+    )
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\_credentials\__init__.py", line 5, in <module>
+    from .authorization_code import AuthorizationCodeCredential
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\_credentials\authorization_code.py", line 9, in <module>
+    from .._internal.aad_client import AadClient
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\_internal\__init__.py", line 5, in <module>
+    from .aad_client import AadClient
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\_internal\aad_client.py", line 13, in <module>
+    from .pipeline import build_pipeline
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\_internal\pipeline.py", line 21, in <module>
+    from .user_agent import USER_AGENT
+  File "[WORKSPACE]\.venv\Lib\site-packages\azure\identity\_internal\user_agent.py", line 9, in <module>
+    USER_AGENT = "azsdk-python-identity/{} Python/{} ({})".format(VERSION, platform.python_version(), platform.platform())
+                                                                                                      ~~~~~~~~~~~~~~~~~^^
+  File "[EXTERNAL_LOCAL_PATH]", line 1354, in platform
+    system, node, release, version, machine, processor = uname()
+                                                         ~~~~~^^
+  File "[EXTERNAL_LOCAL_PATH]", line 1016, in uname
+    release, version, csd, ptype = win32_ver()
+                                   ~~~~~~~~~^^
+  File "[EXTERNAL_LOCAL_PATH]", line 467, in win32_ver
+    version, csd, ptype, is_client = _win32_ver(version, csd, ptype)
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "[EXTERNAL_LOCAL_PATH]", line 434, in _win32_ver
+    version = _syscmd_ver()[2]
+              ~~~~~~~~~~~^^
+  File "[EXTERNAL_LOCAL_PATH]", line 304, in _syscmd_ver
+    info = subprocess.check_output(cmd,
+                                   stdin=subprocess.DEVNULL,
+    ...<2 lines>...
+                                   encoding="locale",
+                                   shell=True)
+  File "[EXTERNAL_LOCAL_PATH]", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "[EXTERNAL_LOCAL_PATH]", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\q102_prepare.py", line 44, in local_git
+    raise AssertionError("Offline proof permits only local Git subprocesses")
+AssertionError: Offline proof permits only local Git subprocesses

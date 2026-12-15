@@ -13,12 +13,13 @@ import time
 from labs.lab00.run_cloud import enabled, save, stamp
 
 ROOT = Path(__file__).resolve().parents[2]
+OWNED_MODELS = {"openai/gpt-oss-120b", "Qwen/Qwen3.8-27B"}
 
 
 def owned_id(intent, endpoint):
     if intent.get("endpoint_sha256") != hashlib.sha256(endpoint.rstrip("/").encode()).hexdigest():
         raise ValueError("Watchdog endpoint differs from session intent")
-    if intent.get("model") != "openai/gpt-oss-120b" or not intent.get("user_metadata", {}).get("run_nonce"):
+    if intent.get("model") not in OWNED_MODELS or not intent.get("user_metadata", {}).get("run_nonce"):
         raise ValueError("Session intent lacks model or run identity")
     sid = intent.get("resource_session_id") or intent.get("session_id")
     if not sid:
@@ -94,13 +95,17 @@ def main():
     receipt = args.state.with_name(args.state.stem + "-cleanup.json")
     start = time.monotonic()
     cleanup_attempts = 0
-    while time.monotonic() - start < 35 * 60:
+    limit_minutes = 35
+    while time.monotonic() - start < limit_minutes * 60:
         state["touched_at"] = stamp()
         save(args.state, state)
         if lifecycle.exists():
             intent = json.loads(lifecycle.read_text(encoding="utf-8"))
             created = datetime.fromisoformat(intent["at"])
-            deadline = (datetime.now(UTC) - created).total_seconds() >= 15 * 60
+            minutes = min(60, int(intent.get("deadline_minutes", 15)))
+            limit_minutes = max(35, minutes + 20)
+            state["deadline_minutes"] = minutes
+            deadline = (datetime.now(UTC) - created).total_seconds() >= minutes * 60
             try:
                 enabled()
                 disabled = False

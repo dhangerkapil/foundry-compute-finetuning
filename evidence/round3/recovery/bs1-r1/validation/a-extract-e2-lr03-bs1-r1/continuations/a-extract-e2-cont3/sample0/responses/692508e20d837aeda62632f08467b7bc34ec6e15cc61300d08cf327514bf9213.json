@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "66704eb541e6de2a3b7b62411cb7426f76f9eaddb240da0ac2f015e8dff7b9f2",
+    "record_id": "a-extract-r3val-0248",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "6e7e280d1f9e7be772d505505021f94c931df87b4c0fff44259b6512fcc04299",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: NULLBERG NEWS STAND SUBSCR 8085550125 MN\nAmount: 1.51\nDate: 2026-10-10"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e2-cont3",
+    "identity_sha256": "b9e5c47d70273c326ac31c1d1bad5facde07120aa9dac7e8ce4e1ae32e1c1e83"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Nullberg News Stand\", \"aggregator\": \"none\", \"city\": \"UNKNOWN\", \"state\": \"MN\", \"country\": \"US\", \"phone\": \"808-555-0125\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"recurring\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 2.410034700005781,
+    "prompt_tokens": 684,
+    "completion_tokens": 270,
+    "total_tokens": 954,
+    "finish_reason": "stop",
+    "request_id": "6940d5e0-9827-4ea6-bb58-98e5e8e4f600",
+    "response_id": "chatcmpl-6940d5e0-9827-4ea6-bb58-98e5e8e4f600",
+    "model_reported": "rp-d3244dc587e3a30f027b3329b70fb142-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have descriptor: \"NULLBERG NEWS STAND SUBSCR 8085550125 MN\". There is no aggregator prefix like SP or PAYFAC. So aggregator = \"none\".\n\nmerchant_name: \"NULLBERG NEWS STAND\". It's already title case? \"NULLBERG NEWS STAND\": should be Title Case \"Nullberg News Stand\". Yes.\n\ncity: not provided? No city or state listed. Only MN (state). There's no city. So city = \"UNKNOWN\".\n\nstate: MN.\n\ncountry: since US state, country = \"US\".\n\nphone: 8085550125: matches pattern NNN-555-01NN. Yes.\n\nurl: UNKNOWN.\n\nstore_number: UNKNOWN.\n\nchannel: recurring because SUBSCR appears. Recurring wins over online. No URL. So channel = \"recurring\".\n\ndescriptor_type: aggregated if there is an aggregator prefix. None, so \"direct\".\n\nOutput JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "692508e20d837aeda62632f08467b7bc34ec6e15cc61300d08cf327514bf9213",
+    "sample_index": 0
+  },
+  "response_sha256": "66214ac3f0f58f896b9de95661b3d7309f59271852a922cd5cebcdc532c08fc1"
+}

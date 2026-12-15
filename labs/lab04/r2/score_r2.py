@@ -66,6 +66,10 @@ def breakdown(rows, passed):
 
 def score(args):
     records, manifest = frozen_test()
+    role = getattr(args, "role", None)
+    if role:  # the system message's role only (T79 Q104); the frozen rows are unchanged
+        records = [dict(r, messages=[dict(m, role=role) if m["role"] in ("system", "developer") else m
+                                     for m in r["messages"]]) for r in records]
     from azure.identity import AzureCliCredential
     from fsi_ft.config import Settings
     from fsi_ft.clients import make_client, chat
@@ -116,7 +120,7 @@ def score(args):
         return {"complete": False, "scored": len(rows), "not_scored": len(waiting)}
     passed = sum(1 for r in rows if r["pass_at_1"])
     receipt = {"at": stamp(), "purpose": "pass@1 on the frozen test split", "deployment": args.deployment, "model": args.model,
-               "options": options, "split": "test (frozen)", "dataset_sha256": manifest["files"]["test.jsonl"],
+               "options": options, **({"message_role": role} if role else {}), "split": "test (frozen)", "dataset_sha256": manifest["files"]["test.jsonl"],
                "generator_version": manifest["generator_version"], "grader_revision": repo_grader.GRADER_REVISION,
                "summary": {"items": len(rows), "passed": passed, "pass_at_1": round(passed / len(rows), 4),
                            "wilson95": wilson(passed, len(rows)),

@@ -1,0 +1,86 @@
+{
+  "task": "T83",
+  "group_id": "q99-cont2-20261214",
+  "config_sha256": "f72fff5ad7d3a7bc2eef5a10fa805d60bdc47dc65020fff0c562fdcbd5698233",
+  "started_at": "2026-12-14T20:19:20.795087+00:00",
+  "automatic_retry": false,
+  "status": "failed",
+  "candidates": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont2",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont2/registration.json",
+        "sha256": "fdec0b546996d5a80ec197d67bc228e73039661b335b4d1fe7811af823143b84"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont2/spec.json",
+        "sha256": "95101f8df997f31d6dacd724877a6efc68528b148521b2908ec455fd29b69d0e"
+      },
+      "stage": "awaiting_committed_segment",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont2/intent.json",
+        "sha256": "b1e267b33225d3c83c2abf680e08a184fd0ed30407a6965fa99bf2d6583cf604"
+      },
+      "delete_by": "2026-12-15T14:23:49.618442+00:00",
+      "stop_requested": true,
+      "children_joined": true
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont2",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont2/registration.json",
+        "sha256": "f2aa5a6c0cb5f2c4e5f892d19ffac23edc20c1a3a07a1a454aa14cd1797150b0"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont2/spec.json",
+        "sha256": "5ac793e1f077efb8b590a9ed742a3cc8b267e14cb1ea39531ee469d4f1148919"
+      },
+      "stage": "awaiting_committed_segment",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont2/intent.json",
+        "sha256": "60a839f8c68167431336d2b97cb0817583a688413e4b4f67055c712b4affdb96"
+      },
+      "delete_by": "2026-12-15T14:23:58.464546+00:00",
+      "stop_requested": true,
+      "children_joined": true
+    }
+  ],
+  "supervisor_final_until": "2026-12-15T15:03:12.146091+00:00",
+  "updated_at": "2026-12-14T20:31:36.026780+00:00",
+  "error_type": "RuntimeError",
+  "failure_diagnostic": {
+    "error_type": "RuntimeError",
+    "message": "A group child stopped before successful capture cleanup",
+    "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\continue_validation_chain_group.py\", line 339, in main\n    raise RuntimeError(\"A group child stopped before successful capture cleanup\")\nRuntimeError: A group child stopped before successful capture cleanup\n",
+    "redacted": true,
+    "raw_diagnostic_written": false,
+    "qualified_error_type": "builtins.RuntimeError",
+    "errno": null,
+    "winerror": null,
+    "touched_paths": {},
+    "traceback_locals_captured": false
+  },
+  "finished_at": "2026-12-14T20:31:36.026744+00:00"
+}

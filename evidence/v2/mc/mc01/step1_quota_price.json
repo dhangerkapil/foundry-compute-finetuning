@@ -1,0 +1,130 @@
+{
+  "prices": {
+    "a100_global_usd_per_gpu_hour": 3.95,
+    "filter": "productName eq 'Managed Compute' and armRegionName eq 'eastus2'",
+    "meters": [
+      {
+        "meter": "Mangd Hosting DZ",
+        "unit": "1 Hour",
+        "usd": 38.665
+      },
+      {
+        "meter": "Mngd A100_80GB Dz",
+        "unit": "1 Hour",
+        "usd": 4.345
+      },
+      {
+        "meter": "Mngd A100_80GB Gl",
+        "unit": "1 Hour",
+        "usd": 3.95
+      },
+      {
+        "meter": "Mngd H100_80GB Dz",
+        "unit": "1 Hour",
+        "usd": 8.701
+      },
+      {
+        "meter": "Mngd H100_80GB Gl",
+        "unit": "1 Hour",
+        "usd": 7.91
+      },
+      {
+        "meter": "Mngd H200_141GB Dz",
+        "unit": "1 Hour",
+        "usd": 10.01
+      },
+      {
+        "meter": "Mngd H200_141GB Gl",
+        "unit": "1 Hour",
+        "usd": 9.1
+      },
+      {
+        "meter": "Mngd Hosting Gl",
+        "unit": "1 Hour",
+        "usd": 35.15
+      },
+      {
+        "meter": "Mngd MI300_192GB Dz",
+        "unit": "1 Hour",
+        "usd": 8.701
+      },
+      {
+        "meter": "Mngd MI300_192GB Gl",
+        "unit": "1 Hour",
+        "usd": 7.91
+      }
+    ],
+    "source": "https://prices.azure.com/api/retail/prices"
+  },
+  "quota": [
+    {
+      "free": 8,
+      "limit": 8,
+      "quota": "ManagedCompute.Global.A100_80GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    },
+    {
+      "free": 4,
+      "limit": 8,
+      "quota": "ManagedCompute.Global.H100_80GB",
+      "unit": "AcceleratorCount",
+      "used": 4
+    },
+    {
+      "free": 8,
+      "limit": 8,
+      "quota": "ManagedCompute.Global.H200_141GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    },
+    {
+      "free": 8,
+      "limit": 8,
+      "quota": "ManagedCompute.Global.MI300_192GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    },
+    {
+      "free": 0,
+      "limit": 0,
+      "quota": "ManagedCompute.DataZone.A100_80GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    },
+    {
+      "free": 0,
+      "limit": 0,
+      "quota": "ManagedCompute.DataZone.H100_80GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    },
+    {
+      "free": 0,
+      "limit": 0,
+      "quota": "ManagedCompute.DataZone.H200_141GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    },
+    {
+      "free": 0,
+      "limit": 0,
+      "quota": "ManagedCompute.DataZone.MI300_192GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    }
+  ],
+  "quota_check": {
+    "needed": 1,
+    "ok": true,
+    "reason": "8 of 8 GPUs free, 1 needed",
+    "row": {
+      "free": 8,
+      "limit": 8,
+      "quota": "ManagedCompute.Global.A100_80GB",
+      "unit": "AcceleratorCount",
+      "used": 0
+    }
+  },
+  "region": "eastus2"
+}

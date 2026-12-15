@@ -149,11 +149,13 @@ def ended_job(tmp_path, monkeypatch, finish_rc, collect=True, last="cancelled"):
 def test_finish_without_a_result_is_rerun(tmp_path, monkeypatch, finish_rc, collect, expected):
     states, started, calls = ended_job(tmp_path, monkeypatch, finish_rc, collect)
     chain_r2.tick(Namespace(**ARGS))
-    assert [("collect" if "chain_r2.py collect" in c else "finish") for c in started] == expected
-    if "collect" in expected:
-        assert "--after J11" in started[1]
+    # The finish job never starts beside a collect started this tick; it follows once that ends.
+    assert [("collect" if "chain_r2.py collect" in c else "finish") for c in started] == expected[:1]
     # The lead is told of the re-run and of how the job ended; the owner is not called back yet.
     assert [t for t, _ in calls] == ["post_notice", "post_notice"] and "ended cancelled" in calls[1][1]["text"]
+    chain_r2.tick(Namespace(**ARGS))  # the stub shows the new collect J11 as ended
+    assert [("collect" if "chain_r2.py collect" in c else "finish") for c in started] == expected
+    assert started[-1] == chain_r2.finish_command("main1", "J11" if "collect" in expected else "J1")
     chain_r2.tick(Namespace(**ARGS))
     assert len(started) == len(expected)  # the new finish job has not ended: nothing more
 
@@ -178,14 +180,24 @@ def test_watcher_that_stopped_early_calls_the_owner_back(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("last", ["running", "succeeded"])  # training, or the watcher's own collect
-def test_finish_stopped_while_its_watcher_runs_is_replaced_after_it(tmp_path, monkeypatch, last):
-    # J1241: stopped from outside (rc 1, empty log) while watcher J1240 still ran.
+@pytest.mark.parametrize("used", [[], ["J1241", "J1274"]])  # main2's state when J1279 started
+def test_finish_stopped_while_its_watcher_runs_waits_for_it(tmp_path, monkeypatch, last, used):
+    # J1241, J1274: stopped from outside (rc 1, empty log) while watcher J1240 still ran.
     states, started, calls = ended_job(tmp_path, monkeypatch, 1, collect=False, last=last)
     states["J1"] = {"status": "running"}
+    (tmp_path / "local" / "main1" / "chain.json").write_text(json.dumps(
+        {"watch": "J1", "finish": "J2", "log": [], "outbox": {}, "recoveries": list(used)}), encoding="utf-8")
     monkeypatch.setattr(chain_r2, "python", lambda *a, **k: 0)  # the pace read
+    for _ in range(2):
+        chain_r2.tick(Namespace(**ARGS))
+    # No finish job waits beside the watcher, and no second collect starts beside the watcher's own.
+    assert not started and [t for t, _ in calls] == ["post_notice"] and "not a re-run" in calls[0][1]["text"]
+    state = json.loads((tmp_path / "local" / "main1" / "chain.json").read_text(encoding="utf-8"))
+    assert state["finish"] == "pending" and state["recoveries"] == used and state["replaced"] == ["J2"]
+    assert sum("starts once J1 ends" in line for line in state["log"]) == 1
+    states["J1"] = {"status": "completed", "rc": 0, "seconds": 9000}
     chain_r2.tick(Namespace(**ARGS))
-    assert started == [chain_r2.finish_command("main1", "J1")]  # no second collect beside the watcher's
-    assert [t for t, _ in calls] == ["post_notice"] and "re-running it (1 of 2)" in calls[0][1]["text"]
+    assert started == [chain_r2.finish_command("main1", "J1")]  # it reads the watcher's exit code
     chain_r2.tick(Namespace(**ARGS))
     assert len(started) == 1
 

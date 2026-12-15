@@ -1,0 +1,184 @@
+{
+  "arms": [
+    {
+      "label": "base",
+      "model": "fsi-hc2-lora-88a",
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "label": "fsi-hc2-rft10-88a",
+      "model": "fsi-hc2-rft10-88a",
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "label": "fsi-hc2-rft5-88a",
+      "model": "fsi-hc2-rft5-88a",
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    }
+  ],
+  "content_safety": {
+    "checks": 300,
+    "content_safety_passed": true,
+    "errors": 0,
+    "failed": 0
+  },
+  "dataset": {
+    "case_ids": [
+      "a-code-test-0002",
+      "a-code-test-0003",
+      "a-code-test-0005",
+      "a-code-test-0010",
+      "a-code-test-0019",
+      "a-code-test-0026",
+      "a-code-test-0046",
+      "a-code-test-0057",
+      "a-code-test-0059",
+      "a-code-test-0065",
+      "a-code-test-0066",
+      "a-code-test-0069",
+      "a-code-test-0071",
+      "a-code-test-0074",
+      "a-code-test-0079",
+      "a-code-test-0084",
+      "a-code-test-0087",
+      "a-code-test-0102",
+      "a-code-test-0105",
+      "a-code-test-0107",
+      "a-code-test-0110",
+      "a-code-test-0113",
+      "a-code-test-0114",
+      "a-code-test-0119",
+      "a-code-test-0124",
+      "a-code-test-0130",
+      "a-code-test-0139",
+      "a-code-test-0146",
+      "a-code-test-0161",
+      "a-code-test-0183",
+      "a-code-test-0198",
+      "a-code-test-0209",
+      "a-code-test-0211",
+      "a-code-test-0212",
+      "a-code-test-0213",
+      "a-code-test-0215",
+      "a-code-test-0223",
+      "a-code-test-0229",
+      "a-code-test-0232",
+      "a-code-test-0233",
+      "a-code-test-0250",
+      "a-code-test-0255",
+      "a-code-test-0259",
+      "a-code-test-0281",
+      "a-code-test-0283",
+      "a-code-test-0287",
+      "a-code-test-0288",
+      "a-code-test-0289",
+      "a-code-test-0292",
+      "a-code-test-0293"
+    ],
+    "path": "data/packs/a-code/test.jsonl",
+    "sha256": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5",
+    "subset_seed": 20261214,
+    "subset_size": 50
+  },
+  "echoed_model_field": "not validated (V2.6)",
+  "label": "serving dry run: partial RFT checkpoints from a cancelled pilot; no quality claim",
+  "order": "sequential: all base calls, then each adapter in plan order",
+  "scoring_seconds": 101.1,
+  "summary": {
+    "arms": {
+      "base": {
+        "accuracy": 0.78,
+        "completion_tokens": 2454,
+        "errors": 0,
+        "latency_p50_seconds": 0.368,
+        "latency_p95_seconds": 0.603,
+        "model_requested": "fsi-hc2-lora-88a",
+        "n": 50,
+        "parsed": 50,
+        "prompt_tokens": 110205,
+        "reasoning_tokens": 0,
+        "settings": {
+          "max_tokens": 4000,
+          "reasoning_effort": "low"
+        }
+      },
+      "fsi-hc2-rft10-88a": {
+        "accuracy": 0.82,
+        "completion_tokens": 2778,
+        "errors": 0,
+        "latency_p50_seconds": 0.546,
+        "latency_p95_seconds": 0.839,
+        "model_requested": "fsi-hc2-rft10-88a",
+        "n": 50,
+        "parsed": 50,
+        "prompt_tokens": 110205,
+        "reasoning_tokens": 0,
+        "settings": {
+          "max_tokens": 4000,
+          "reasoning_effort": "low"
+        }
+      },
+      "fsi-hc2-rft5-88a": {
+        "accuracy": 0.78,
+        "completion_tokens": 2536,
+        "errors": 0,
+        "latency_p50_seconds": 0.476,
+        "latency_p95_seconds": 0.873,
+        "model_requested": "fsi-hc2-rft5-88a",
+        "n": 50,
+        "parsed": 50,
+        "prompt_tokens": 110205,
+        "reasoning_tokens": 0,
+        "settings": {
+          "max_tokens": 4000,
+          "reasoning_effort": "low"
+        }
+      }
+    },
+    "paired_vs_base": {
+      "fsi-hc2-rft10-88a": {
+        "cases": 50,
+        "ci_high": 0.15999999999999992,
+        "ci_low": -0.06000000000000005,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.039999999999999925,
+        "difference": 0.039999999999999925,
+        "high": 0.15999999999999992,
+        "higher_is_better": true,
+        "low": -0.06000000000000005,
+        "method": "paired percentile bootstrap",
+        "n": 50,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "fsi-hc2-rft5-88a": {
+        "cases": 50,
+        "ci_high": 0.12,
+        "ci_low": -0.12,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "high": 0.12,
+        "higher_is_better": true,
+        "low": -0.12,
+        "method": "paired percentile bootstrap",
+        "n": 50,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      }
+    }
+  }
+}

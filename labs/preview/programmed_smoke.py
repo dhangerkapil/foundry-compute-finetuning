@@ -303,14 +303,14 @@ def exercise(session: Any, output: Path, *, sampling_params: Any, adam_params: A
 
 
 def accepted_session(response: Any, endpoint: str, metadata: dict[str, str], *, text_only: bool = True,
-                     training_type: str = "DeveloperTier") -> tuple[str, Any] | None:
+                     training_type: str = "DeveloperTier", model: str = MODEL) -> tuple[str, Any] | None:
     """Accept IDs only from a successful response to this driver's exact create."""
     request, raw = response.http_request, response.http_response
     if (request.method != "POST" or not 200 <= raw.status_code < 300
             or request.url.split("?")[0] != endpoint.rstrip("/") + "/fine_tuning/sessions"):
         return None
     body = json.loads(request.body)
-    if (body.get("user_metadata") != metadata or body.get("base_model") != MODEL
+    if (body.get("user_metadata") != metadata or body.get("base_model") != model
             or body.get("text_only", False) is not text_only or body.get("training_type") != training_type):
         return None
     result = raw.json()
@@ -329,7 +329,16 @@ def session_ids(raw_id: str) -> dict[str, str]:
 
 def _check_watchdog(state_path: Path, output: Path) -> None:
     import psutil
-    state = json.loads(state_path.read_text(encoding="utf-8"))
+    for attempt in range(10):
+        try:
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            break
+        except (PermissionError, json.JSONDecodeError):
+            # The watchdog replaces this file every 5 s; a concurrent read can
+            # hit the rename. Retry briefly; staleness is still enforced below.
+            if attempt == 9:
+                raise
+            time.sleep(0.2)
     age = (datetime.now(timezone.utc) - datetime.fromisoformat(state["touched_at"].replace("Z", "+00:00"))).total_seconds()
     if (state.get("status") != "watching" or not -5 <= age <= 30
             or Path(state["lifecycle_path"]).resolve() != (output / "lifecycle.json").resolve()
@@ -397,10 +406,16 @@ def optimizer_parameters() -> Any:
 def run_live(output: Path, *, estimate_usd: float, cumulative_before_usd: float,
              watchdog_state: Path | None = None, text_only: bool = True,
              exercise_fn: Any = None, manifest_factory: Any = data_manifest,
-             training_type: str = "DeveloperTier") -> None:
+             training_type: str = "DeveloperTier", model: str = MODEL, owner_task: str = "T11",
+             name_prefix: str = "fsi-day3", limits: dict[str, Any] | None = None,
+             deadline_minutes: int = 15, cumulative_cap_usd: float = 1500,
+             from_checkpoint: dict[str, str] | None = None) -> None:
     """Explicit paid entrypoint. Parent must reserve spend and run a watchdog first."""
-    if not (0 < estimate_usd <= 300 and 0 <= cumulative_before_usd and cumulative_before_usd + estimate_usd <= 1500):
-        raise ValueError("Estimate violates the approved 300/1500 USD gates")
+    if not (0 < estimate_usd <= 300 and 0 <= cumulative_before_usd
+            and cumulative_before_usd + estimate_usd <= cumulative_cap_usd):
+        raise ValueError(f"Estimate violates the approved 300/{cumulative_cap_usd:g} USD gates")
+    if not 5 <= deadline_minutes <= 60:
+        raise ValueError("Watchdog deadline must be between 5 and 60 minutes")
     if training_type not in {"DeveloperTier", "GlobalStandard"}:
         raise ValueError("Choose an explicitly supported smoke training type")
     repo = Path(__file__).resolve().parents[2]
@@ -422,12 +437,14 @@ def run_live(output: Path, *, estimate_usd: float, cumulative_before_usd: float,
         raise FileExistsError("Fresh output required; never replay an uncertain session creation")
     output.mkdir(parents=True)
     nonce = secrets.token_hex(4)
-    metadata = {"name": f"fsi-day3-{'smoke' if text_only else 'native'}-{nonce}", "owner_task": "T11", "workshop": "fsi-ft", "run_nonce": nonce}
-    intent = {"at": _stamp(), "status": "create_intent", "model": MODEL, "training_type": training_type,
+    metadata = {"name": f"{name_prefix}-{'smoke' if text_only else 'native'}-{nonce}", "owner_task": owner_task,
+                "workshop": "fsi-ft", "run_nonce": nonce}
+    intent = {"at": _stamp(), "status": "create_intent", "model": model, "training_type": training_type,
               "text_only": text_only, "lora_rank": 32, "estimate_usd": estimate_usd,
               "cumulative_before_usd": cumulative_before_usd, "data_sha256": manifest_factory()["sha256"],
-              "limits": {"updates": 2, "train": 4, "held_out": 4, "turns": 2, "max_tokens": 512,
-                         "max_loop_seconds": 600, "create_timeout_seconds": 300},
+              "limits": limits or {"updates": 2, "train": 4, "held_out": 4, "turns": 2, "max_tokens": 512,
+                                   "max_loop_seconds": 600, "create_timeout_seconds": 300},
+              "deadline_minutes": deadline_minutes, "from_checkpoint": from_checkpoint,
               "cleanup": "pending", "session_id": None, "user_metadata": metadata, "run_nonce": nonce,
               "endpoint_sha256": hashlib.sha256(endpoint.encode()).hexdigest(),
               "watchdog_state": str(watchdog_state.resolve())}
@@ -437,13 +454,14 @@ def run_live(output: Path, *, estimate_usd: float, cumulative_before_usd: float,
     from azure.identity import AzureCliCredential
     def capture_created(response: Any) -> None:
         try:
-            owned = accepted_session(response, endpoint, metadata, text_only=text_only, training_type=training_type)
+            owned = accepted_session(response, endpoint, metadata, text_only=text_only, training_type=training_type,
+                                     model=model)
             if owned:
                 intent.update(**session_ids(owned[0]), create_request_id=owned[1], status="create_accepted")
                 _dump(output / "lifecycle.json", intent)
         except (ValueError, AttributeError, TypeError):
             pass
-    credential = AzureCliCredential(tenant_id=tenant)
+    credential = AzureCliCredential(tenant_id=tenant, process_timeout=90)
     from azure.core.pipeline.transport import RequestsTransport
     class NoReplayTransport(RequestsTransport):
         def send(self, request: Any, **kwargs: Any) -> Any:
@@ -452,13 +470,18 @@ def run_live(output: Path, *, estimate_usd: float, cumulative_before_usd: float,
     client = FineTuningSessionClient(endpoint=endpoint, credential=credential,
         credential_scopes=["https://ai.azure.com/.default"], raw_response_hook=capture_created,
         connection_timeout=20, read_timeout=30, retry_total=0, transport=NoReplayTransport())
+    resume: dict[str, Any] = {}
+    if from_checkpoint:
+        from azure.ai.finetuningsessions.models import FromCheckpoint
+        resume["from_checkpoint"] = FromCheckpoint(source_session_id=from_checkpoint["source_session_id"],
+                                                   checkpoint_id=from_checkpoint["checkpoint_id"])
     session = None
     session_owned = False
     try:
         guard.begin()
-        session = FineTuningSession.create(client, base_model=MODEL, lora_config=LoRAConfig(rank=32, alpha=32, seed=42),
+        session = FineTuningSession.create(client, base_model=model, lora_config=LoRAConfig(rank=32, alpha=32, seed=42),
             type="training", training_type=training_type, text_only=text_only, timeout_sec=300,
-            user_metadata=metadata)
+            user_metadata=metadata, **resume)
         if intent["session_id"] != session.session_id:
             raise RuntimeError("Ready session ID does not match the recorded accepted create")
         session_owned = True

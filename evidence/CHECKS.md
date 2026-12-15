@@ -1427,3 +1427,183 @@ Sources:
 - [Deploy LoRA adapters on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute).
 - [Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview).
 - [Azure Retail Prices API](https://learn.microsoft.com/rest/api/cost-management/retail-prices/azure-retail-prices).
+
+## T88: V2 HC-2 live dry run observations (14 December 2026)
+
+HC-2 ran one gpt-oss-120b LoRA target with two adapters in the build project,
+scored the base and both adapters on the same target, and tore everything down
+([README](v2/hc2/README.md), [receipt](v2/hc2/lifecycle.json)). New or changed facts:
+
+- The target reports its template as `labels/latest`, not a resolved registry
+  version, so `serving.md` records the label as served ([receipt](v2/hc2/lifecycle.json)).
+- ARM list calls for `managedComputeDeployments` and `adapterDeployments` answer
+  on `2026-09-15-preview`, `2026-11-15-preview` and `2026-11-01`. The run used the
+  SDK route (`2026-11-15-preview`); a REST create is untested live
+  ([route checks](v2/hc2/route-checks.json)).
+- Azure AI Content Safety `text:analyze` and `text:shieldPrompt` (api-version
+  `2024-09-01`) answer on the Foundry account endpoint with an Entra token, so
+  no separate Content Safety resource is needed. 300 checks ran with no errors
+  ([route checks](v2/hc2/route-checks.json), [scores](v2/hc2/scores.json),
+  [quickstart](https://learn.microsoft.com/azure/ai-services/content-safety/quickstart-text)).
+- `reasoning_effort: low` is accepted on the base and on adapters. The service
+  reported `reasoning_tokens: 0` on all 150 calls; whether it counts gpt-oss
+  reasoning there is UNVERIFIED ([rows](v2/hc2/rows.jsonl)).
+- Provisioning took about 23 minutes and each adapter about 1.5 minutes, as in
+  HC-1. Deleting two adapters and the target took about 4 minutes.
+
+The adapters are partial RFT checkpoints, so the scores make no quality claim.
+
+
+## HC-4 numeric template reference refused (14 December 2026)
+
+A create using template `/versions/5` on the SDK management route (`2026-11-15-preview`) returned HTTP 400 `InvalidResourceProperties`: the service requires `/labels/latest` and does not support versioned references. No target was created and no inference ran; the lifecycle check confirmed absence ([refusal receipt](v2/hc4/numeric-template-refusal.json)). A registry label read can record version 5, but the target reports the label and does not attest which template version it applied ([HC-1 label receipt](v2/hc1/templates.json), [HC-2 target receipt](v2/hc2/lifecycle.json)). An observed registry version is not an enforceable service template pin. The base model remains independently pinned to version 7 with `NoAutoUpgrade`.
+
+Lead decision Q108 adopts a unique supported-label successor with observed template resolution at create and readiness. It retains the base version, data and settings, records template-version/properties checks and exact create-request hash before scoring, and stops on observed drift. Raw lifecycle evidence for the refusal remains at `outputs/hc4/calibration-90a-v3/lifecycle.json`. The final target repeats these observations and its own R0; no cross-target template-identity claim is made.
+
+Supported-label successor `fsi-hc4-r0-90b` was ready at 00:18:36 UTC on 15 December. Before create and after readiness, the registry resolved version 5 with the same non-audit template-properties hash. The actual target still reports `labels/latest`, so its applied numeric template version is unreported. Scoring started only after the comparison passed; the target has a fixed delete-by of 03:57:12 UTC ([readiness receipt](v2/hc4/calibration-readiness.json)).
+
+## T83: initial readiness and one-shot offline replay (15 December 2026)
+
+J1689's read-only observation at 11:52:55 UTC found no active Round 3 host
+in either mapped account. It counted each account once. The initial pair's
+combined capacity request is 400 against available quota 1,000. At capacity
+200, the catalog reports 200 requests and 200,000 tokens per minute per host.
+No deployment or model request was made by this check
+([readiness receipt](round3/verification/Q125-initial/launch-preflight-aa37a20cca704bc2b02f09a1f48eba70.json)).
+
+The Q126-authorized single offline reconstruction, J1690, ended with exit
+code 1. All three workers failed before byte equality could be established
+([decision](round3/verification/Q126-decision.json),
+[outcomes and full artifact references](round3/verification/Q126-replay/J1690/terminal.json)).
+
+| Candidate | Result | Failure | Original stderr SHA-256 |
+|---|---|---|---|
+| A-code epoch 1 | Equality unestablished | Read-only fence rejected the historical lock check's `r+b` open. | `a6309cf385f8865e65b05ac50bbf1118b05cccea712c9c7bd7531276159717d7` |
+| A-extract epoch 1 | Equality unestablished | Read-only fence rejected the historical lock check's `r+b` open. | `a6309cf385f8865e65b05ac50bbf1118b05cccea712c9c7bd7531276159717d7` |
+| A-code epoch 2 | Equality unestablished | A required private sample-zero response file was missing in the designated snapshot. | `ad193fab9d0a70e63ceb1094dbeef511400a566d8722a4b6312a1d83234b746f` |
+
+No candidate-byte mismatch or model-quality conclusion follows from these
+worker failures. The exact inputs, requests, diagnostics and streams are
+preserved. No retry, source or candidate replacement, ranking, epoch
+selection, held-out read or improvement claim was made. Source-aware replay
+and its selector integration remain incomplete.
+
+## T90: observed training queue methods (15 December 2026)
+
+The GET-only diagnostic at 13:06:47 UTC returned complete pages containing
+56 primary and nine secondary jobs. Fourteen terminal primary rows used
+method `other`; one running primary row used `rl_environment`. The existing
+HC-4 queue projection rejected those 15 methods. The earlier unsuccessful
+capture is retained. No upload, training submission or cancellation occurred
+([diagnostic receipt](v2/hc4/training-queue-diagnostic.json)).
+
+Both routes were reachable through the mapped CLI worker. Admission remains
+unavailable: future parser support must retain every active job and cannot
+classify opaque methods as owned SFT/RFT. The active primary job's release
+and fresh queue checks are still required. Original frozen registrations
+remain unarmed and unchanged; changed source needs a new registration.
+
+### Q127 launcher fix and fresh readiness, 15 December 2026
+
+The unchanged revision-3 binding launcher is committed as `eefcdfde`.
+Its failure boundary now covers setup, logging and process startup. Failure
+requests local stop fences for the exact trusted pair; the existing owners
+and guards retain deployment-deletion authority. A local stop request is
+not a deletion receipt.
+[Offline verification](round3/verification/Q125-initial/q127-launcher-verification.json).
+
+The repeated checks passed 7 Python tests, 22 mocked wrapper cases and
+5 PowerShell syntax checks. These checks do not prove live cleanup. The
+earlier commit attempt failed before index mutation because its public
+scanner included internal orchestration files. All source bytes remain
+unchanged; the private-identifier check covers every source file, and the
+public scanner covers exportable evidence. No scanner rule was weakened.
+[Exact test log](round3/verification/Q125-initial/q127-tests-090409.log).
+
+Fresh read-only readiness finished at `2026-12-15T14:10:08.697042+00:00` after the fix was
+committed. Both mapped accounts were inventoried. No active round-3 host
+was observed, and the exact first pair passed its source, registration,
+catalog and shared-quota checks.
+[Current readiness receipt](round3/verification/Q125-initial/launch-preflight-1c728d2bb34549fc80a5e74326107632.json).
+
+The proposed pair remains A-code epoch 3 and B-code epoch 2, with
+600 validation positions each. Admission, live identity and segment
+commits, and capture remain pending. No epoch selection, held-out
+comparison or gain is established by these preparation checks.
+
+## T92: Agent Optimizer on the fine-tuned MAI deployment (15 December 2026)
+
+The plan left open whether Agent Optimizer accepts an agent whose model is a
+fine-tuned MAI-Code-1.1-Flash deployment (V2.6, decision D1). Checked live in
+the build project at 16:45 to 16:58 UTC:
+
+- The optimizer accepts it. Job `opt_3de7ac864b4e429986f700deaacc638c` on a
+  prompt agent whose model is the tuned deployment `fsi-mai03-agent-92a` was
+  accepted (HTTP 201) and completed `prepare_for_optimization`. The project's
+  `agent_optimization_jobs` API took a prompt agent, although the
+  [optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview#supported-agent-types)
+  describes prompt-agent runs as starting in the portal.
+- A prompt agent cannot run on that model. The tuned MAI deployment refuses
+  the Responses API with HTTP 400 ("The requested model
+  'MAI-Code-1.1-Flash-2026-09-15' ... is not supported with the Responses
+  API"), and prompt agents call their model through it. The baseline
+  evaluation failed with `TARGET_INVOCATION_FAILED` on 6 of 6 items. Chat
+  Completions on the same deployment returned HTTP 200.
+- The working route for R1 is a hosted agent whose own code calls Chat
+  Completions. On this machine `azd` could not sign in (its Azure CLI
+  credential exited with status 1 while `az account get-access-token`
+  worked), so that route waits for a fix.
+
+Evidence: [optimizer-probe.md](v2/hc6/optimizer-probe.md),
+[optimizer-probe.json](v2/hc6/optimizer-probe.json). The lead (copilot) is told
+on the bus.
+
+## T83: final round-3 validation attempt and time box (15 December 2026)
+
+J1749's two owners failed in the existing 90-second Azure CLI deployment-existence GET before either hosting intent or PUT. Both guards ended with `no_owner_started`; the group ended at 17:00:14 UTC and all operation locks were released. A separate GET-only inventory confirmed both exact names absent in both mapped accounts at 16:55:22 UTC. This is observed absence after a pre-PUT failure, not a successful live-host deletion test. The underlying CLI or service delay remains **UNVERIFIED**. [Terminal evidence](round3/verification/Q125-initial/J1749/closeout.json), [absence receipt](round3/verification/Q125-initial/J1749-absence.json).
+
+The time box stops new qualification flows, successors and retries. All 12 batch-size-1 recovery training jobs succeeded, but no round-3 epoch was accepted for selection; the prescribed held-out and four workflow comparisons are **not completed (time-boxed)**. The final report preserves prior-round paired results and all round-3 incomplete counts. [Time-box decision](round3/verification/O50-timebox.json), [results](round3/TIMEBOXED-RESULTS.md).
+
+## T90 guard timeout correction (15 December 2026)
+
+The original unarmed slot-1 guard J1777 requested 2,950 minutes, but its actual BuildCoordinator job record returned 1,440. J1778 was the paired submit worker. Both were cancelled through BuildCoordinator before any arm, upload or training request. The installed generic BuildCoordinator source has `MAX_TIMEOUT_MIN = 1440` at `jobs.py:27`, clamps the requested value at line 97 and binds the process wait once at line 229. The CLI has no job extension operation, and its effective configuration has no job-timeout setting. Changing a recorded timeout would not extend the live process wait.
+
+Lead decision Q149 approved one restart with a 1,440-minute guard, 60-minute preflight and at most 1,375 armed minutes. The 20-minute admission and 30-minute cancellation reserve remain unchanged. The two lifetime constants and registration hashes were rebound honestly; the original registrations, source bytes, logs and launch claims remain archived. No data, payload, recipe, continuation or scoring gate changed. The generic tool issue is ABI-x-58. The first-submit deadline remains 16 December 00:25 UTC, and the overall outcome cutoff remains 17 December 17:00 UTC. This is operational evidence, not a training or model-quality result.
+
+The corrected guard J1786 exited with `TimeoutExpired` at 19:47:12 UTC before either worker produced readiness. Submit J1788 was cancelled, the original preflight was retired, the detached guard child was stopped after its recorded PID and creation time matched, and the resource lease was released. There was no arm, upload, training request or paid cloud operation. The unarmed supervisor calls a coordinator enabled check with a 30-second subprocess timeout; this is the likely call based on source inspection, but the retained log has no traceback. [Failed attempt and cleanup receipt](v2/hc4/training-preflight-90c.json).
+
+Q152 authorizes one final slot-1 launch after a narrow fix to that unarmed loop: poll every 15 seconds, record timeouts as unknown and retire through the existing path after three consecutive timeouts. Strict admission checks and deadlines stay unchanged. The combined regression passed 277 tests with all seven source/test hashes unchanged. The original run's six failures and the cancelled intermediate rerun remain recorded. These are offline checks, not live training acceptance. [Exact validation and limits](v2/hc4/training-lifetime-validation.json).
+
+## T106: Managed Compute serving of the RL desk adapters (15 December 2026)
+
+- The RLE smoke job's fine-tuned model name is not a project model name; the job record's Managed Compute `source_model_id` is `model_817539fe-final`, and that adapter deployed and served. The step-20 pilot adapter deployed from the registered model `model_f01c5b36-fsi-desk-pilot-step-20`, so the `checkpoint_download_disabled` block in [mc2-attempt.json](v2/rle/mc2-attempt.json) is bypassed by the registered-model route. [Lifecycle](v2/rle/mc2-serving/lifecycle.json).
+- Inference returned HTTP 404 "The specified endpoint does not exist" for about 14 minutes after the target and both adapters reported `Succeeded` (19:07 to 19:21 UTC) on every route and host tried. MC-2 did not see this delay. [Polls](v2/rle/mc2-serving/route-polls.json).
+- On this vLLM template, `/v1/completions` is not served (HTTP 404, both route families); the `/openai/v1` gateway rejects `chat_template_kwargs` (HTTP 400 `unrecognized_request_argument`); `/managed-deployments/<deployment>/v1/chat/completions` accepts it and `return_token_ids`; a tool-call reply has `content: null`. [Probes](v2/rle/mc2-serving/README.md).
+- On the managed deployments chat route the server re-renders the messages. Its `prompt_token_ids` differed from the training environment's observation tokens on 30 of 792 base turns, 0 of 734 step-20 turns and 13 of 253 RLE smoke turns. Excluding those episodes leaves the step-20 result unchanged (+0.076, 95% CI 0.036 to 0.120, the eval's own bootstrap via [mc2_sensitivity.py](../labs/rle01/mc2_sensitivity.py)). [Sensitivity](v2/rle/mc2-serving/sensitivity.json).
+- Review corrections (F919, F929): [data.json](v2/rle/mc2-serving/data.json) first recorded the planned `/completions` route and one rollout setting for all arms; it now records the chat route and per-arm settings that ran (base and step 20: 3 rollouts, concurrency 32; smoke: 1 rollout, concurrency 16), with the original values kept under `correction.before`.
+- G4 Content Safety re-check on the committed episodes (21:16 UTC, no serving calls): 512 case-bound receipts, 0 failed, 0 errors, the same as the original totals. [Receipts](v2/rle/mc2-serving/safety-receipts.jsonl).
+- The harness-written [serving.md](v2/rle/mc2-serving/serving.md) lists the generic `/openai/v1/chat/completions` route; the eval used `/managed-deployments/<deployment>/v1/chat/completions` (see the README).
+
+## T90 final authorized slot-1 launch (15 December 2026)
+
+Original guard J1800 and submit J1801 both exited 1 at about 20:38 UTC. Submit stderr records `JournalBusy`; guard stderr records `ValueError`. There is no retained traceback, so the exact failing calls remain unknown. Guard readiness was written after 1,146.97 seconds of cold proof, but submit readiness was absent. Original retirement at 20:38:29 UTC records cloud admission impossible. No arm, journal, upload or accepted training identity exists. All six original processes were observed absent. Both watchdogs retain `cleanup_confirmed: false`; no live cloud cleanup was exercised or claimed. [Original terminal receipt](v2/hc4/training-preflight-90c-final.json).
+
+Q152 permits no further slot-1 fix or retry. Its outcome is **not completed (time-boxed)** under O49, with USD 0 estimated paid cloud operations. The unchanged launch path requires an accepted slot-1 job before opening slot 5, and slot 7 requires SFT evidence. Q158 closes all seven slots now as not completed (time-boxed), preserving their distinct gate and dependency reasons. No job was created and no training spend was incurred. [Final manifest](v2/hc4/timebox-outcomes.json). The original runtime, failed attempts, data, labels and model measurements are preserved. [Seven-slot index](v2/hc4/slot-outcomes.md).
+
+
+## T91: R0 of the Lab 3A and 3D hosted agents, and the FNOL coder scope (15 December 2026)
+
+R0 ran on development with 3 rollouts per case through the hosted agents' Responses endpoints, one new session per rollout (jobs J1806 and J1807; 405 and 450 rollouts answered, none failed). Retried rollouts are fresh samples, so they are counted beside the results in each receipt (`retries`): 7 3A rollouts were answered on a retry after HTTP 500, and 4 3D rollouts after a dropped connection (ReadError 3, RemoteProtocolError 1). Gold is rules-derived (D5 = B). [3A receipt](v2/hc5/3A/R0-development.json), [3D receipt](v2/hc5/3D/R0-development.json).
+
+**R0 capture identity (F942).** The R0 rows were captured before run manifests existed, so they record no agent version, package or input hash. They are scored as `unbound`, with a post-hoc check beside each receipt, made on 15 December at 22:45 UTC and labelled as such ([3A check](v2/hc5/3A/R0-development.capture.json), [3D check](v2/hc5/3D/R0-development.capture.json)). The service then reported 3A at version 3 (created 20:31:38 UTC) and 3D at version 1 (created 20:31:43 UTC), both before the first R0 row (21:14:50 and 21:14:53 UTC) and both still the latest, with one routing rule sending all endpoint traffic to the latest version (`routing_sole_latest`). So every R0 row came from those versions, unless a version was created and deleted in between (not checked). The inputs sent at the time were not hashed, so the check cannot show that they equal today's inputs. Every later run is bound to a frozen run manifest (agent version, content hash, deployments, request settings and input hash); a resume or score that does not match it is refused (`labs/lab03_agents/rollout.py`).
+
+- 3A: ticket accuracy 0.509; correct straight-through rate 0.106 (gold-input ceiling 21 of 135 cases); escaped-error rate 0.020; flag recall 0.993. The release policy released nothing: eligible-ticket precision in the five calibration pools was 0.76 to 0.90, below 0.95.
+- 3D: correct straight-through rate 0.178; escaped-error rate 0.056; flag recall 0.817. Nothing released (pool precision 0.74 to 0.79). Submissions are never straight-through by design.
+
+**FNOL coder scope (lead decision Q162).** Live behaviour differs from the design: the round-3 b-code peril coder codes the perils of claims in a submission's loss runs and answers an empty list when there are none ([prompt](../data/prompts/round3/b-code.peril.system.txt)), and the round-3 pairing sends FNOL packets to it (`labs/round3/workflow_heldout.py`, fnol to peril). So no round-3 coder covers the FNOL loss's own peril. Reproduced live with the gold extraction as input: the coder answered an empty list. The business gold (the generator's linked peril) is kept. Every rung scores the FNOL ticket against the ticket the rules build from the gold extraction and the coder's tool-defined answer, labelled "tool-scope gold: no round-3 coder covers FNOL peril" (`labs/lab03_agents/gold.py`, `TOOL_SCOPE`). Before and after on R0: FNOL ticket accuracy against the business gold 0.102, against the tool-scope gold 0.764 (225 tickets each). Fields that still differ from the tool-scope gold: proposed_codes 24 tickets (the coder named a peril anyway), source_references 29. Against the business gold: proposed_codes 202 tickets, source_references 29 (both breakdowns are in the receipt's `differing_fields`, F943). This is applied at scoring only, so no rollout was rerun. The FNOL peril gap is a known limitation and a candidate for a later round.
+
+**3B gold ceiling (before any run).** On the 3B joint rows the round-3 rules release 2 of 120 development cases from gold inputs; 118 abstain because an instruction that has not settled states no settled or remaining amounts. 3B's release policy is therefore not judgeable ([receipt](v2/hc5/3B/gold-stp-ceiling.json)).
+
+**Agent Optimizer route changed (checked 15 December, 22:45 UTC).** The Microsoft Learn quickstart, updated 15 December at 18:10 UTC, says `azd ai agent optimize` no longer supports the agent `eval.yaml` file that the pinned sample uses. It reuses an evaluation created with `azd ai eval generate` and `azd ai eval init` (the `azure.ai.evaluations` extension), passed with `--eval`, or takes `--dataset` and `--evaluator` ([quickstart, steps 3 to 5](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent)). The installed CLI agrees: `azd ai agent optimize --help` (azd 1.40.1, `microsoft.foundry` 1.3.0) prints "Legacy agent eval.yaml files are not supported". R1 for Labs 3A and 3D follows the new route. Per-row criteria: a custom evaluator is one rubric of weighted scoring dimensions for every row (`azd ai eval evaluator create --help`), and `builtin.task_completion` reads only the query, the response and tool definitions (`azd ai eval evaluator show`, version 22). The built-in `builtin.task_level_rubric` (version 2) judges each row against its own rubric: it requires `rubric_dimensions`, mapped from the row's `test_case_rubric` (items `{id, description, weight}`, at most 20), plus the query and response, at turn or conversation level. R1 uses it, with each optimizer row's criteria as its rubric. Read with `azd ai eval evaluator show --project-endpoint`, no resource created.
+
+**R2 (tuned adapters) not completed (time-boxed).** T90 trained no adapter: all seven HC-4 slots closed as not completed (time-boxed) under Q158 ([outcomes](v2/hc4/timebox-outcomes.json)). Under O57 and lead decision Q164, R2 for Labs 3A to 3D is recorded as not completed (time-boxed), and no tuned-adapter gain is claimed. The round-3 serverless fine-tunes were not substituted, because a different serving lane and model size would not give a same-serving comparison.

@@ -189,8 +189,44 @@ workshop tag. It does not delete the shared existing comparison deployment.
 Cleanup handles jobs first, deployments second, and files last. Files wait until
 all recorded jobs are terminal, including jobs excluded by a `--name` filter.
 If cancellation is still pending, run cleanup again after checking job status.
-Managed Compute requires a separate checked lab recipe; the extension points
-raise `NotImplementedError` ([Managed Compute guide](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed)).
+`cleanup` does not cover Managed Compute: the old `deploy_managed_compute`
+extension points still raise `NotImplementedError`. Use the Managed Compute
+serving modules below instead.
+
+## Managed Compute serving (V2 HC-2)
+
+One LoRA-enabled target serves the untuned base and up to eight adapters
+([LoRA on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute),
+[adapter limits](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview)).
+Call the target's name for the base and an adapter deployment's name for a tuned
+model. Three modules cover the lifecycle, the scoring and the safety check:
+
+| Module | What it does |
+|---|---|
+| [`managed.py`](fsi_ft/managed.py) | `ServingPlan` fixes the target, template, pinned base model, adapters, owner task, lifetime and budget before any request. `ManagedServing` creates the target with `NoAutoUpgrade`, creates and lists adapters, waits, and tears down adapters first and then the target, confirming each is gone. It writes one sanitized receipt and records both in `evidence/RESOURCES.md`. Routes: SDK `azure-mgmt-cognitiveservices` 15.1.0b1, or ARM REST as the fallback. `write_serving_md` writes `serving.md` |
+| [`same_serving.py`](fsi_ft/same_serving.py) | Calls the base and each tuned arm over Chat Completions, one call at a time, with per-arm settings such as `reasoning_effort`. Each row records the score, usage, latency and any error. The echoed `model` field is never checked, because the service returns the base model or an `rp-<hash>` name (PLAN V2.6 (internal build note omitted)) |
+| [`content_safety.py`](fsi_ft/content_safety.py) | Managed Compute has no built-in content filter ([overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)), so the scorer calls Azure AI Content Safety on every user input (harm categories and Prompt Shields) and every output, with an Entra token on the Foundry account endpoint ([text quickstart](https://learn.microsoft.com/azure/ai-services/content-safety/quickstart-text)). A failed check is recorded as an error, never as a pass |
+
+The guards follow the earlier managed helpers:
+
+- The plan's estimate (GPUs x USD per GPU-hour x lifetime) must fit its budget.
+- The owner is a workshop task ID.
+- A target that exists without this plan's receipt is never reused or deleted. Teardown deletes only a target whose model, template and creation time match the receipt, and only adapters attached to that target. An adapter is reused only if this receipt created it and it serves the planned source model.
+- Delete-by is fixed when the create is sent and is never extended on resume.
+- A `finally` teardown runs on any ordinary failure, and an optional `guard` process deletes everything 10 minutes after delete-by.
+- Creating anything billable needs `--execute --approve-billable` (gate G7).
+
+```powershell
+python -m fsi_ft.managed plan --plan evidence/v2/hc2/plan.json --receipt outputs/hc2/lifecycle.json
+python labs/lab05/hc2_dry_run.py --execute --approve-billable
+python -m fsi_ft.managed status --plan evidence/v2/hc2/plan.json --receipt evidence/v2/hc2/lifecycle.json
+python -m fsi_ft.managed teardown --plan evidence/v2/hc2/plan.json --receipt evidence/v2/hc2/lifecycle.json
+```
+
+`plan` and `status` are read-only, and `teardown` only deletes, so none of them
+needs approval. [`labs/lab05/hc2_dry_run.py`](../labs/lab05/hc2_dry_run.py) is the
+end-to-end run: create, smoke test, score, Content Safety, teardown, `serving.md`.
+Its evidence is in [`evidence/v2/hc2/`](../evidence/v2/hc2/).
 
 ## Hill-climb companion skill
 
@@ -217,3 +253,9 @@ See the skill's [install guide](skills/fsi-hillclimb/README.md) and
 - [Pinned reference and MIT attribution](../NOTICE)
 - [Cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management)
 - [Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed)
+- [Deploy LoRA adapters on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute)
+- [Adapter deployment overview](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview)
+- [Managed Compute overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
+- [Content Safety text quickstart](https://learn.microsoft.com/azure/ai-services/content-safety/quickstart-text)
+- [Content Safety harm categories](https://learn.microsoft.com/azure/ai-services/content-safety/concepts/harm-categories)
+- [Prompt Shields](https://learn.microsoft.com/azure/ai-services/content-safety/concepts/jailbreak-detection)

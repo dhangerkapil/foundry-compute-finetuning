@@ -1,13 +1,20 @@
-# FSI fine-tuning workshop on Microsoft Foundry
+# Fine-tuning workshop on Microsoft Foundry
 
-A hands-on workshop for banking, payments, capital markets and insurance teams. You learn which steps of an FSI workflow are worth fine-tuning in Microsoft Foundry, and you prove it with before/after numbers. Every fine-tuning lab scores the same base model with no fine-tuning against the fine-tuned model, on the same frozen test set, with a paired 95% confidence interval (evidence standard (internal build note omitted)).
+A hands-on workshop for any industry. You learn which steps of a business workflow are worth fine-tuning in Microsoft Foundry, and you prove it with before/after numbers. The worked examples use financial-services scenarios (payments, capital markets, banking and insurance), and the same steps apply to your own documents, labels and graders. Sections on Managed Compute and on MAI models are being added. Every fine-tuning lab scores the same base model with no fine-tuning against the fine-tuned model, on the same frozen test set, with a paired 95% confidence interval (evidence standard (internal build note omitted)).
 
-All data is synthetic or public. The workshop builds a PoC, not a live system. No model here decides credit, underwriting, pricing, claims, AML or sanctions outcomes.
+All data is synthetic or public. The workshop builds a PoC, not a live system. In the financial-services examples, no model decides credit, underwriting, pricing, claims, AML or sanctions outcomes.
 
 ## Start here
 
 If you received a customer delivery folder, [restore its archived files](#prepare-the-delivered-folder)
 before setup, viewing evidence figures or running a notebook.
+
+For a delivery whose `CONTENTS.md` declares PNG archive stage 3, restore only on
+a runtime that packet's `CONTENTS.md` lists. The verified runtimes are Windows
+ARM64 with Python 3.12 or 3.14, and Windows x64 with Python 3.12. Other
+runtimes, including Linux and macOS, are UNVERIFIED and not supported for that
+packet. Check this prerequisite before creating the environment; the other
+archive stages do not impose this PNG restriction.
 
 | You are | Start with | Then |
 |---|---|---|

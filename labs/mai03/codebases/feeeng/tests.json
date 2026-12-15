@@ -1,0 +1,2296 @@
+[
+ {
+  "id": "cur-001",
+  "call": "feeeng.currency.money",
+  "args": [
+   "5.025",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "5.03",
+  "spec": "SPEC 2.2 half away from zero"
+ },
+ {
+  "id": "cur-002",
+  "call": "feeeng.currency.money",
+  "args": [
+   "-0.125",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "-0.13",
+  "spec": "SPEC 2.2 negative half rounds away from zero"
+ },
+ {
+  "id": "cur-003",
+  "call": "feeeng.currency.money",
+  "args": [
+   "1234.5",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": "1235",
+  "spec": "SPEC 2.1 JPY whole yen"
+ },
+ {
+  "id": "cur-004",
+  "call": "feeeng.currency.money",
+  "args": [
+   "10",
+   "XXX"
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 2.1 unknown currency has no default decimals"
+ },
+ {
+  "id": "cur-005",
+  "call": "feeeng.currency.money",
+  "args": [
+   "2.0005",
+   " kwd "
+  ],
+  "kwargs": {},
+  "expected": "2.001",
+  "spec": "SPEC 2.1 KWD three decimals, trimmed code"
+ },
+ {
+  "id": "cur-006",
+  "call": "feeeng.currency.add_lines",
+  "args": [
+   [
+    "5.01",
+    "5.01",
+    "5.01"
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "15.03",
+  "spec": "SPEC 2.3 total of rounded lines"
+ },
+ {
+  "id": "tier-001",
+  "call": "feeeng.tiers.tier_index",
+  "args": [
+   "100000",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 3.2 boundary is inclusive"
+ },
+ {
+  "id": "tier-002",
+  "call": "feeeng.tiers.tier_index",
+  "args": [
+   "100000.01",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": 2,
+  "spec": "SPEC 3.2 one cent above moves up"
+ },
+ {
+  "id": "tier-003",
+  "call": "feeeng.tiers.banded_fee",
+  "args": [
+   "50000",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "125.00",
+  "spec": "SPEC 3.5 banded example"
+ },
+ {
+  "id": "tier-004",
+  "call": "feeeng.tiers.banded_fee",
+  "args": [
+   "100000",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "250.00",
+  "spec": "SPEC 3.5 banded at the boundary"
+ },
+ {
+  "id": "tier-005",
+  "call": "feeeng.tiers.banded_fee",
+  "args": [
+   "100000.50",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "150.00",
+  "spec": "SPEC 3.2 just above the boundary"
+ },
+ {
+  "id": "tier-006",
+  "call": "feeeng.tiers.marginal_fee",
+  "args": [
+   "12000000",
+   [
+    {
+     "up_to": "5000000",
+     "bps": "2"
+    },
+    {
+     "up_to": "20000000",
+     "bps": "1.5"
+    },
+    {
+     "up_to": null,
+     "bps": "1"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "2050.00",
+  "spec": "SPEC 3.4 marginal example"
+ },
+ {
+  "id": "tier-007",
+  "call": "feeeng.tiers.marginal_fee",
+  "args": [
+   "25000000",
+   [
+    {
+     "up_to": "5000000",
+     "bps": "2"
+    },
+    {
+     "up_to": "20000000",
+     "bps": "1.5"
+    },
+    {
+     "up_to": null,
+     "bps": "1"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "3750.00",
+  "spec": "SPEC 3.4 three slices"
+ },
+ {
+  "id": "tier-008",
+  "call": "feeeng.tiers.marginal_fee",
+  "args": [
+   "5000000",
+   [
+    {
+     "up_to": "5000000",
+     "bps": "2"
+    },
+    {
+     "up_to": "20000000",
+     "bps": "1.5"
+    },
+    {
+     "up_to": null,
+     "bps": "1"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "1000.00",
+  "spec": "SPEC 3.2 and 3.4 exactly the first boundary"
+ },
+ {
+  "id": "tier-009",
+  "call": "feeeng.tiers.marginal_fee",
+  "args": [
+   "0",
+   [
+    {
+     "up_to": "5000000",
+     "bps": "2"
+    },
+    {
+     "up_to": "20000000",
+     "bps": "1.5"
+    },
+    {
+     "up_to": null,
+     "bps": "1"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "0.00",
+  "spec": "SPEC 3.6 zero amount"
+ },
+ {
+  "id": "tier-010",
+  "call": "feeeng.tiers.effective_bps",
+  "args": [
+   "12000000",
+   [
+    {
+     "up_to": "5000000",
+     "bps": "2"
+    },
+    {
+     "up_to": "20000000",
+     "bps": "1.5"
+    },
+    {
+     "up_to": null,
+     "bps": "1"
+    }
+   ]
+  ],
+  "kwargs": {},
+  "expected": "1.7083",
+  "spec": "SPEC 3.7 average rate"
+ },
+ {
+  "id": "tier-012",
+  "call": "feeeng.tiers.banded_fee",
+  "args": [
+   "2500000",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ],
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": "2500",
+  "spec": "SPEC 3.5 and 2.1 top band in whole yen"
+ },
+ {
+  "id": "tier-013",
+  "call": "feeeng.tiers.marginal_fee",
+  "args": [
+   "60000",
+   [
+    {
+     "up_to": "10000",
+     "bps": "40"
+    },
+    {
+     "up_to": "100000",
+     "bps": "25"
+    },
+    {
+     "up_to": "1000000",
+     "bps": "15"
+    },
+    {
+     "up_to": null,
+     "bps": "10"
+    }
+   ],
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "165.00",
+  "spec": "SPEC 3.4 marginal on the FX table"
+ },
+ {
+  "id": "prod-001",
+  "call": "feeeng.products.tax_rate",
+  "args": [
+   " ch "
+  ],
+  "kwargs": {},
+  "expected": "8.1",
+  "spec": "SPEC 6.4 Swiss VAT"
+ },
+ {
+  "id": "item-001",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "XBORDER_WIRE",
+   "100000",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "62.00",
+   "pass_through": "6.50"
+  },
+  "spec": "SPEC 4.5 wire example"
+ },
+ {
+  "id": "item-002",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "XBORDER_WIRE",
+   "200000",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "80.00",
+   "pass_through": "6.50"
+  },
+  "spec": "SPEC 4.5 item maximum"
+ },
+ {
+  "id": "item-003",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "XBORDER_WIRE",
+   "10000",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "20.00",
+   "pass_through": "6.50"
+  },
+  "spec": "SPEC 4.5 item minimum"
+ },
+ {
+  "id": "item-004",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "FX_CONVERSION",
+   "1253.125",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "5.01",
+   "pass_through": "0.00"
+  },
+  "spec": "SPEC 2.2 one item rounded once"
+ },
+ {
+  "id": "item-005",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "FX_CONVERSION",
+   "300",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "2.00",
+   "pass_through": "0.00"
+  },
+  "spec": "SPEC 4.3 FX item minimum"
+ },
+ {
+  "id": "item-006",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "CUSTODY",
+   "12000000",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "2050.00",
+   "pass_through": "0.00"
+  },
+  "spec": "SPEC 4.2 marginal product"
+ },
+ {
+  "id": "item-007",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "FX_CONVERSION",
+   "123456",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "185",
+   "pass_through": "0"
+  },
+  "spec": "SPEC 2.1 JPY fee in whole yen"
+ },
+ {
+  "id": "item-008",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "WIRE",
+   "100",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 4.5 unknown product"
+ },
+ {
+  "id": "item-010",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "FX_CONVERSION",
+   "1256.25",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "5.03",
+   "pass_through": "0.00"
+  },
+  "spec": "SPEC 2.2 half up on a fee line"
+ },
+ {
+  "id": "item-011",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "FX_CONVERSION",
+   "2500",
+   "KWD"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "10.000",
+   "pass_through": "0.000"
+  },
+  "spec": "SPEC 2.1 KWD fils"
+ },
+ {
+  "id": "item-012",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   " data_feed ",
+   "0",
+   "GBP"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "40.00",
+   "pass_through": "0.00"
+  },
+  "spec": "SPEC 4.1 and 4.3 flat product, trimmed code"
+ },
+ {
+  "id": "item-013",
+  "call": "feeeng.charges.item_fee",
+  "args": [
+   "FX_CONVERSION",
+   "50000",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "fee": "125.00",
+   "pass_through": "0.00"
+  },
+  "spec": "SPEC 4.3 banded product"
+ },
+ {
+  "id": "bill-001",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "F1",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "1253.125",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "F2",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "1253.125",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "F3",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "1253.125",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "items": 3,
+     "fees": "15.03",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 2.3 and 5.4 line fee is the sum of rounded items"
+ },
+ {
+  "id": "bill-002",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "W1",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W2",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W3",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "200000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "items": 3,
+     "fees": "204.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "54.00",
+     "pass_through": "19.50",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.5 monthly maximum on the month's total"
+ },
+ {
+  "id": "bill-003",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "S0",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S1",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S2",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S3",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S4",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S5",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S6",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S7",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S8",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S9",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "SEPA_CT",
+     "items": 10,
+     "fees": "2.00",
+     "minimum_top_up": "3.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.5 monthly minimum top-up"
+ },
+ {
+  "id": "bill-004",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "K1",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "4000000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "K2",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "8000000",
+     "currency": "EUR",
+     "status": "SETTLED",
+     "pass_through": "40.00"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C300",
+     "product": "CUSTODY",
+     "items": 2,
+     "fees": "2050.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "40.00",
+     "taxable": true
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.4 aggregated product priced on the total"
+ },
+ {
+  "id": "bill-005",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "K3",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "1000000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C300",
+     "product": "CUSTODY",
+     "items": 1,
+     "fees": "200.00",
+     "minimum_top_up": "50.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": true
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.5 custody monthly minimum"
+ },
+ {
+  "id": "bill-006",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "D1",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-02-28",
+     "value_date": "2025-03-03",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "D2",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-04-02",
+     "amount": "40000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "D3",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-10",
+     "value_date": "2025-03-12",
+     "amount": "60000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "items": 2,
+     "fees": "275.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.2 billed by value date"
+ },
+ {
+  "id": "bill-007",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "X1",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "REJECTED"
+    },
+    {
+     "id": "X2",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "RETURNED"
+    },
+    {
+     "id": "X3",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": " Returned"
+    },
+    {
+     "id": "X4",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "60000",
+     "currency": "EUR",
+     "status": "settled"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "items": 1,
+     "fees": "150.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.3 rejected and returned items are not billed"
+ },
+ {
+  "id": "bill-008",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "M1",
+     "client": "C200",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "M2",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "M3",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "M4",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "40000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "SEPA_CT",
+     "items": 1,
+     "fees": "0.20",
+     "minimum_top_up": "4.80",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    },
+    {
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "items": 2,
+     "fees": "94.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "13.00",
+     "taxable": false
+    },
+    {
+     "client": "C200",
+     "product": "FX_CONVERSION",
+     "items": 1,
+     "fees": "125.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.4 and 5.6 grouped by client and product, sorted"
+ },
+ {
+  "id": "bill-009",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "E1",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "USD",
+     "status": "SETTLED"
+    },
+    {
+     "id": "E2",
+     "client": "C100",
+     "product": "CARD_ACQ",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "10",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "E3",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "items": 1,
+     "fees": "125.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": [
+    {
+     "id": "E1",
+     "client": "C100",
+     "code": "CURRENCY_MISMATCH"
+    },
+    {
+     "id": "E2",
+     "client": "C100",
+     "code": "UNKNOWN_PRODUCT"
+    }
+   ]
+  },
+  "spec": "SPEC 5.7 errors in item order"
+ },
+ {
+  "id": "bill-010",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "L1",
+     "client": "C100",
+     "product": " fx_conversion",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "L2",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "50000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "eur"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "items": 2,
+     "fees": "250.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "0.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 4.1 product codes matched after trimming"
+ },
+ {
+  "id": "bill-011",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "J1",
+     "client": "C400",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "123456",
+     "currency": "JPY",
+     "status": "SETTLED"
+    },
+    {
+     "id": "J2",
+     "client": "C400",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "123456",
+     "currency": "JPY",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C400",
+     "product": "FX_CONVERSION",
+     "items": 2,
+     "fees": "370",
+     "minimum_top_up": "0",
+     "cap_reduction": "0",
+     "pass_through": "0",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 2.1 and 5.4 JPY line"
+ },
+ {
+  "id": "bill-012",
+  "call": "feeeng.billing.monthly_lines",
+  "args": [
+   [
+    {
+     "id": "C1",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "C2",
+     "client": "C200",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "C3",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "C4",
+     "client": "C200",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "200000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": {
+   "lines": [
+    {
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "items": 2,
+     "fees": "124.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "13.00",
+     "taxable": false
+    },
+    {
+     "client": "C200",
+     "product": "XBORDER_WIRE",
+     "items": 2,
+     "fees": "142.00",
+     "minimum_top_up": "0.00",
+     "cap_reduction": "0.00",
+     "pass_through": "13.00",
+     "taxable": false
+    }
+   ],
+   "errors": []
+  },
+  "spec": "SPEC 5.5 the cap is per client and product"
+ },
+ {
+  "id": "inv-001",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "K1",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "4000000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "K2",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "8000000",
+     "currency": "EUR",
+     "status": "SETTLED",
+     "pass_through": "40.00"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C300",
+   "GB",
+   {
+    "CUSTODY": "50"
+   },
+   "10"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C300",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "CUSTODY",
+     "items": 2,
+     "charge": "2050.00",
+     "waiver": "50.00",
+     "rebate": "200.00",
+     "net": "1800.00",
+     "tax": "360.00",
+     "pass_through": "40.00"
+    }
+   ],
+   "totals": {
+    "charge": "2050.00",
+    "waiver": "50.00",
+    "rebate": "200.00",
+    "net": "1800.00",
+    "tax": "360.00",
+    "pass_through": "40.00"
+   },
+   "amount_due": "2200.00",
+   "errors": []
+  },
+  "spec": "SPEC 6.2 waiver, then rebate, then tax on the net"
+ },
+ {
+  "id": "inv-002",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "K1",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "4000000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "K2",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "8000000",
+     "currency": "EUR",
+     "status": "SETTLED",
+     "pass_through": "40.00"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C300",
+   "CH",
+   {},
+   "0"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C300",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "CUSTODY",
+     "items": 2,
+     "charge": "2050.00",
+     "waiver": "0.00",
+     "rebate": "0.00",
+     "net": "2050.00",
+     "tax": "166.05",
+     "pass_through": "40.00"
+    }
+   ],
+   "totals": {
+    "charge": "2050.00",
+    "waiver": "0.00",
+    "rebate": "0.00",
+    "net": "2050.00",
+    "tax": "166.05",
+    "pass_through": "40.00"
+   },
+   "amount_due": "2256.05",
+   "errors": []
+  },
+  "spec": "SPEC 6.4 Swiss VAT 8.1 per cent"
+ },
+ {
+  "id": "inv-003",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "Q1",
+     "client": "C500",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C500",
+   "DE",
+   {
+    "DATA_FEED": "100"
+   },
+   "5"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C500",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "DATA_FEED",
+     "items": 1,
+     "charge": "40.00",
+     "waiver": "40.00",
+     "rebate": "0.00",
+     "net": "0.00",
+     "tax": "0.00",
+     "pass_through": "0.00"
+    }
+   ],
+   "totals": {
+    "charge": "40.00",
+    "waiver": "40.00",
+    "rebate": "0.00",
+    "net": "0.00",
+    "tax": "0.00",
+    "pass_through": "0.00"
+   },
+   "amount_due": "0.00",
+   "errors": []
+  },
+  "spec": "SPEC 6.2 a waiver never takes the charge below zero"
+ },
+ {
+  "id": "inv-004",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "K1",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "4000000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "K2",
+     "client": "C300",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "8000000",
+     "currency": "EUR",
+     "status": "SETTLED",
+     "pass_through": "40.00"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C300",
+   "GB",
+   {},
+   "10"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C300",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "CUSTODY",
+     "items": 2,
+     "charge": "2050.00",
+     "waiver": "0.00",
+     "rebate": "205.00",
+     "net": "1845.00",
+     "tax": "369.00",
+     "pass_through": "40.00"
+    }
+   ],
+   "totals": {
+    "charge": "2050.00",
+    "waiver": "0.00",
+    "rebate": "205.00",
+    "net": "1845.00",
+    "tax": "369.00",
+    "pass_through": "40.00"
+   },
+   "amount_due": "2254.00",
+   "errors": []
+  },
+  "spec": "SPEC 6.2 pass-through is never rebated or taxed"
+ },
+ {
+  "id": "inv-005",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "S0",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S1",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S2",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S3",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S4",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S5",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S6",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S7",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S8",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S9",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W1",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W2",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W3",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "200000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "F9",
+     "client": "C100",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "1256.25",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "Z1",
+     "client": "C200",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "D9",
+     "client": "C100",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "EUR",
+     "status": "returned"
+    },
+    {
+     "id": "K1",
+     "client": "C100",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "4000000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "K2",
+     "client": "C100",
+     "product": "CUSTODY",
+     "trade_date": "2025-03-31",
+     "value_date": "2025-03-31",
+     "amount": "8000000",
+     "currency": "EUR",
+     "status": "SETTLED",
+     "pass_through": "40.00"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C100",
+   "LU",
+   {
+    "XBORDER_WIRE": "25.00"
+   },
+   "2.5"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C100",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "CUSTODY",
+     "items": 2,
+     "charge": "2050.00",
+     "waiver": "0.00",
+     "rebate": "51.25",
+     "net": "1998.75",
+     "tax": "339.79",
+     "pass_through": "40.00"
+    },
+    {
+     "product": "FX_CONVERSION",
+     "items": 1,
+     "charge": "5.03",
+     "waiver": "0.00",
+     "rebate": "0.13",
+     "net": "4.90",
+     "tax": "0.00",
+     "pass_through": "0.00"
+    },
+    {
+     "product": "SEPA_CT",
+     "items": 10,
+     "charge": "5.00",
+     "waiver": "0.00",
+     "rebate": "0.13",
+     "net": "4.87",
+     "tax": "0.00",
+     "pass_through": "0.00"
+    },
+    {
+     "product": "XBORDER_WIRE",
+     "items": 3,
+     "charge": "150.00",
+     "waiver": "25.00",
+     "rebate": "3.13",
+     "net": "121.87",
+     "tax": "0.00",
+     "pass_through": "19.50"
+    }
+   ],
+   "totals": {
+    "charge": "2210.03",
+    "waiver": "25.00",
+    "rebate": "54.64",
+    "net": "2130.39",
+    "tax": "339.79",
+    "pass_through": "59.50"
+   },
+   "amount_due": "2529.68",
+   "errors": []
+  },
+  "spec": "SPEC 6 full invoice for one client"
+ },
+ {
+  "id": "inv-006",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "Q1",
+     "client": "C500",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C500",
+   "FR",
+   {},
+   "0"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": false,
+   "errors": [
+    "UNKNOWN_COUNTRY"
+   ]
+  },
+  "spec": "SPEC 6.4 unknown country"
+ },
+ {
+  "id": "inv-008",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "V1",
+     "client": "C100",
+     "product": "CARD_ACQ",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "10",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "V2",
+     "client": "C200",
+     "product": "CARD_ACQ",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "10",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "V3",
+     "client": "C100",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C100",
+   "GB",
+   {},
+   "0"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C100",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "DATA_FEED",
+     "items": 1,
+     "charge": "40.00",
+     "waiver": "0.00",
+     "rebate": "0.00",
+     "net": "40.00",
+     "tax": "8.00",
+     "pass_through": "0.00"
+    }
+   ],
+   "totals": {
+    "charge": "40.00",
+    "waiver": "0.00",
+    "rebate": "0.00",
+    "net": "40.00",
+    "tax": "8.00",
+    "pass_through": "0.00"
+   },
+   "amount_due": "48.00",
+   "errors": [
+    {
+     "id": "V1",
+     "client": "C100",
+     "code": "UNKNOWN_PRODUCT"
+    }
+   ]
+  },
+  "spec": "SPEC 6.5 only this client's errors"
+ },
+ {
+  "id": "inv-009",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "G1",
+     "client": "C600",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "SGD",
+     "status": "SETTLED"
+    },
+    {
+     "id": "G2",
+     "client": "C600",
+     "product": "DATA_FEED",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "0",
+     "currency": "SGD",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "SGD",
+   "C600",
+   "SG",
+   {},
+   "0"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C600",
+   "month": "2025-03",
+   "currency": "SGD",
+   "lines": [
+    {
+     "product": "DATA_FEED",
+     "items": 2,
+     "charge": "80.00",
+     "waiver": "0.00",
+     "rebate": "0.00",
+     "net": "80.00",
+     "tax": "7.20",
+     "pass_through": "0.00"
+    }
+   ],
+   "totals": {
+    "charge": "80.00",
+    "waiver": "0.00",
+    "rebate": "0.00",
+    "net": "80.00",
+    "tax": "7.20",
+    "pass_through": "0.00"
+   },
+   "amount_due": "87.20",
+   "errors": []
+  },
+  "spec": "SPEC 6.4 Singapore GST"
+ },
+ {
+  "id": "inv-010",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "Y1",
+     "client": "C700",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "KWD",
+     "status": "SETTLED"
+    },
+    {
+     "id": "Y2",
+     "client": "C700",
+     "product": "FX_CONVERSION",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "7777",
+     "currency": "KWD",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "KWD",
+   "C700",
+   "GB",
+   {},
+   "3.333"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C700",
+   "month": "2025-03",
+   "currency": "KWD",
+   "lines": [
+    {
+     "product": "FX_CONVERSION",
+     "items": 2,
+     "charge": "41.108",
+     "waiver": "0.000",
+     "rebate": "1.370",
+     "net": "39.738",
+     "tax": "0.000",
+     "pass_through": "0.000"
+    }
+   ],
+   "totals": {
+    "charge": "41.108",
+    "waiver": "0.000",
+    "rebate": "1.370",
+    "net": "39.738",
+    "tax": "0.000",
+    "pass_through": "0.000"
+   },
+   "amount_due": "39.738",
+   "errors": []
+  },
+  "spec": "SPEC 2.1 and 6.2 three-decimal rebate"
+ },
+ {
+  "id": "inv-011",
+  "call": "feeeng.invoice.invoice",
+  "args": [
+   [
+    {
+     "id": "W1",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W2",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "100000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "W3",
+     "client": "C100",
+     "product": "XBORDER_WIRE",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "200000",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S0",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S1",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S2",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S3",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S4",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S5",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S6",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S7",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S8",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    },
+    {
+     "id": "S9",
+     "client": "C100",
+     "product": "SEPA_CT",
+     "trade_date": "2025-03-14",
+     "value_date": "2025-03-14",
+     "amount": "2500",
+     "currency": "EUR",
+     "status": "SETTLED"
+    }
+   ],
+   "2025-03",
+   "EUR",
+   "C100",
+   "GB",
+   {
+    "SEPA_CT": "1.00"
+   },
+   "0"
+  ],
+  "kwargs": {},
+  "expected": {
+   "ok": true,
+   "client": "C100",
+   "month": "2025-03",
+   "currency": "EUR",
+   "lines": [
+    {
+     "product": "SEPA_CT",
+     "items": 10,
+     "charge": "5.00",
+     "waiver": "1.00",
+     "rebate": "0.00",
+     "net": "4.00",
+     "tax": "0.00",
+     "pass_through": "0.00"
+    },
+    {
+     "product": "XBORDER_WIRE",
+     "items": 3,
+     "charge": "150.00",
+     "waiver": "0.00",
+     "rebate": "0.00",
+     "net": "150.00",
+     "tax": "0.00",
+     "pass_through": "19.50"
+    }
+   ],
+   "totals": {
+    "charge": "155.00",
+    "waiver": "1.00",
+    "rebate": "0.00",
+    "net": "154.00",
+    "tax": "0.00",
+    "pass_through": "19.50"
+   },
+   "amount_due": "173.50",
+   "errors": []
+  },
+  "spec": "SPEC 6.2 and 6.3 cap and minimum flow into the charge"
+ }
+]

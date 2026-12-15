@@ -69,11 +69,15 @@ dispatch intent blocks replay because the service may already have
 processed that request. [Capture contract](scoped_eval.py).
 
 B finished independently while A3 was evaluated. B's held-out results
-did not enter A's ranking. The learning-rate multiplier 0.1
-fallback is deferred: **fallback not run under lead instruction O20;
-carried into round 3 (T83)**. This milestone uses one sample per item and
-makes no agreement-based auto-accept claim.
+did not enter A's ranking. At the round-2 cutoff, the learning-rate
+multiplier 0.1 fallback was deferred: **fallback not run under lead
+instruction O20; carried into round 3 (T83)**. This milestone uses one
+sample per item and makes no agreement-based auto-accept claim.
 [O20 and Q64 scope](../../evidence/round2/o20-approval.json).
+The later round-3 evaluation is **not completed (time-boxed)**. Its final
+[results](../../evidence/round3/TIMEBOXED-RESULTS.md) record the completed
+work and remaining gaps; the historical deferral is not a promise of a
+future run.
 
 In this Microsoft Foundry environment, the untuned base runs on Managed
 Compute and the tuned models run serverless: the model you can run without
@@ -339,6 +343,7 @@ Current measurement plan (internal build note omitted).
 
 ## Sources
 
+- [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md).
 - Workshop plan and evidence standard (internal build note omitted).
 - Current scoped measurement contract (internal build note omitted).
 - [O20 instruction](../../evidence/round2/o20-instruction.json), [Q64 scope decision](../../evidence/round2/o20-approval.json) and [Q66 metric clarification](../../evidence/round2/o20-metric-clarification.json).

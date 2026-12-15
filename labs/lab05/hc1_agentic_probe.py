@@ -78,17 +78,19 @@ def method(variant: str) -> dict:
     return {"type": "reinforcement", "reinforcement": reinforcement}
 
 
-def clients(s) -> dict:
+COGNITIVE_SCOPE = "https://cognitiveservices.azure.com/.default"
+FOUNDRY_SCOPE = "https://ai.azure.com/.default"
+
+
+def clients(s, account_scope: str = COGNITIVE_SCOPE) -> dict:
     from openai import OpenAI
     cred = credential(s)
-    tokens = {scope: cred.get_token(scope).token for scope in
-              ("https://cognitiveservices.azure.com/.default", "https://ai.azure.com/.default")}
+    tokens = {scope: cred.get_token(scope).token for scope in (COGNITIVE_SCOPE, FOUNDRY_SCOPE)}
     account = s.openai_endpoint.rstrip("/")
     account += "" if account.endswith("/openai/v1") else "/openai/v1"
-    return {"openai": OpenAI(base_url=account + "/", timeout=90, max_retries=0,
-                             api_key=tokens["https://cognitiveservices.azure.com/.default"]),
+    return {"openai": OpenAI(base_url=account + "/", timeout=90, max_retries=0, api_key=tokens[account_scope]),
             "project": OpenAI(base_url=s.project_endpoint.rstrip("/") + "/openai/v1/", timeout=90, max_retries=0,
-                              api_key=tokens["https://ai.azure.com/.default"])}
+                              api_key=tokens[FOUNDRY_SCOPE])}
 
 
 def error(exc: Exception) -> dict:
@@ -108,11 +110,16 @@ def main() -> None:
     parser.add_argument("--models", nargs="*", choices=sorted(MODELS), default=sorted(MODELS))
     parser.add_argument("--route", choices=("openai", "project"), help="override each model's route")
     parser.add_argument("--variants", nargs="*", choices=VARIANTS, default=list(VARIANTS))
+    parser.add_argument("--account-scope", choices=("cognitive", "foundry"), default="cognitive",
+                        help="Entra scope of the token the account route sends (the project route always "
+                             "sends the ai.azure.com scope)")
     args = parser.parse_args()
+    account_scope = FOUNDRY_SCOPE if args.account_scope == "foundry" else COGNITIVE_SCOPE
     models = {k: {**v, "route": args.route or v["route"]} for k, v in MODELS.items() if k in args.models}
     # One evidence file per selection, so a rerun never overwrites an earlier receipt.
     receipt = ("agentic-rft.json" if len(models) == len(MODELS) and not args.route
-               else f"agentic-rft-{'-'.join(models)}{'-' + args.route if args.route else ''}.json")
+               else f"agentic-rft-{'-'.join(models)}{'-' + args.route if args.route else ''}"
+                    f"{'-foundry-token' if args.account_scope == 'foundry' else ''}.json")
     routes = sorted({m["route"] for m in models.values()})
     s = settings()
     DATA.mkdir(parents=True, exist_ok=True)
@@ -122,8 +129,9 @@ def main() -> None:
     out: dict[str, Any] = {"started_at": stamp(), "tool_url": TOOL_URL, "grader_url": GRADER_URL,
                            "rows": {"train": len(train), "validation": len(val)}, "suffix": SUFFIX,
                            "watch_seconds": WATCH_SECONDS, "methods": {v: method(v) for v in args.variants},
+                           "account_route_token_scope": account_scope,
                            "grader_validate": {}, "uploads": {}, "submissions": [], "cleanup": {}}
-    c = clients(s)
+    c = clients(s, account_scope)
     for route in routes:
         try:
             out["grader_validate"][route] = {"status": "ok", "response": dump(
@@ -200,43 +208,74 @@ def main() -> None:
                 record["cancel_error"] = error(exc)
     save(receipt, out, s)
     # Confirm the final state of every accepted job, and catch any job with this suffix
-    # that a POST created without returning (for example a timed-out response).
-    for _ in range(20):
-        pending = []
-        for record in live:
-            job = c[record["route"]].fine_tuning.jobs.retrieve(record["job_id"])
-            record["final_status"] = job.status
-            if job.status not in ("failed", "cancelled", "succeeded"):
-                pending.append(record["job_id"])
-        if not pending:
-            break
-        time.sleep(15)
-    known = {r["job_id"] for r in live}
-    for route in routes:
-        try:
-            for job in c[route].fine_tuning.jobs.list(limit=50):
-                if (getattr(job, "user_provided_suffix", None) or getattr(job, "suffix", None) or "").startswith(SUFFIX) \
-                        and job.id not in known:
-                    out["cleanup"].setdefault("unrecorded_jobs", []).append({"route": route, "id": job.id,
-                                                                            "status": job.status})
-                    if job.status not in ("failed", "cancelled", "succeeded"):
-                        c[route].fine_tuning.jobs.cancel(job.id)
-        except Exception as exc:
-            out["cleanup"][f"list_{route}"] = error(exc)
-    for route, ids in files.items():
-        for name, file_id in ids.items():
+    # that a POST created without returning (for example a timed-out response). A failed
+    # retrieval is recorded and retried, and the orphan scan and file deletion always run.
+    try:
+        for _ in range(20):
+            pending = []
+            for record in live:
+                try:
+                    job = c[record["route"]].fine_tuning.jobs.retrieve(record["job_id"])
+                except Exception as exc:
+                    record["final_poll_error"] = error(exc)
+                    pending.append(record["job_id"])
+                    continue
+                record["final_status"] = job.status
+                if job.status not in ("failed", "cancelled", "succeeded"):
+                    pending.append(record["job_id"])
+            if not pending:
+                break
+            time.sleep(15)
+    finally:
+        known = {r["job_id"] for r in live}
+        orphans: list[dict] = []
+        for route in routes:
             try:
-                c[route].files.delete(file_id)
-                out["cleanup"][f"{route}/{name}"] = "deleted"
+                for job in c[route].fine_tuning.jobs.list(limit=50):
+                    suffix = getattr(job, "user_provided_suffix", None) or getattr(job, "suffix", None) or ""
+                    if suffix.startswith(SUFFIX) and job.id not in known:
+                        orphan = {"route": route, "id": job.id, "status": job.status}
+                        out["cleanup"].setdefault("unrecorded_jobs", []).append(orphan)
+                        if job.status not in ("failed", "cancelled", "succeeded"):
+                            orphans.append(orphan)
+                            try:
+                                c[route].fine_tuning.jobs.cancel(job.id)
+                            except Exception as exc:
+                                orphan["cancel_error"] = error(exc)
             except Exception as exc:
-                out["cleanup"][f"{route}/{name}"] = error(exc)
-    out.update(finished_at=stamp(), accepted_jobs=len(live),
-               still_running=[r["job_id"] for r in live if r.get("final_status") not in
-                              ("failed", "cancelled", "succeeded")])
-    save(receipt, out, s)
-    print(json.dumps({k: out[k] for k in ("accepted_jobs", "still_running")}),
+                out["cleanup"][f"list_{route}"] = error(exc)
+        # A cancelled orphan counts as stopped only once the service reports a final state.
+        for _ in range(20):
+            for orphan in orphans:
+                if orphan.get("final_status") in ("failed", "cancelled", "succeeded"):
+                    continue
+                try:
+                    orphan["final_status"] = c[orphan["route"]].fine_tuning.jobs.retrieve(orphan["id"]).status
+                except Exception as exc:
+                    orphan["final_poll_error"] = error(exc)
+            if all(o.get("final_status") in ("failed", "cancelled", "succeeded") for o in orphans):
+                break
+            time.sleep(15)
+        for route, ids in files.items():
+            for name, file_id in ids.items():
+                try:
+                    c[route].files.delete(file_id)
+                    out["cleanup"][f"{route}/{name}"] = "deleted"
+                except Exception as exc:
+                    out["cleanup"][f"{route}/{name}"] = error(exc)
+        incomplete = [k for k, v in out["cleanup"].items() if isinstance(v, dict)]
+        out.update(finished_at=stamp(), accepted_jobs=len(live),
+                   still_running=[r["job_id"] for r in live if r.get("final_status") not in
+                                  ("failed", "cancelled", "succeeded")]
+                   + [o["id"] for o in orphans if o.get("final_status") not in ("failed", "cancelled", "succeeded")],
+                   cleanup_incomplete=incomplete)
+        save(receipt, out, s)
+    print(json.dumps({k: out[k] for k in ("accepted_jobs", "still_running", "cleanup_incomplete")}),
           json.dumps([{k: r.get(k) for k in ("model_label", "variant", "accepted", "status", "final_status")}
                       for r in out["submissions"]]))
+    # A job still running or a file left behind needs a retry: say so in the exit code.
+    if out["still_running"] or out["cleanup_incomplete"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

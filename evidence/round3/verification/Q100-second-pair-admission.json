@@ -1,0 +1,97 @@
+{
+  "task": "T83",
+  "decision": "Q100",
+  "group_job": "J1375",
+  "observed_at": "2026-12-14T16:33:46.562255+00:00",
+  "status": "both_captures_started",
+  "launch_prerequisites": {
+    "path": "evidence/round3/verification/Q100-second-pair-preflight.json",
+    "sha256": "f8407c207f24c30be825f82b4748d39c75b29f31a74194ab30414fc607f0ba43"
+  },
+  "active_host_count_observed_before_group_launch": 0,
+  "current_pair_exclusive_reservations": 2,
+  "reserved_prior_host_counts": [
+    0,
+    1
+  ],
+  "count_interpretation": "Both scoped accounts had zero live round3 hosts before this single two-host group. The second reservation counts the first host prospectively; it is not a second live inventory read.",
+  "identities_and_segments_committed_before_dispatch": true,
+  "candidates": [
+    {
+      "candidate_id": "b-code-e1-lr03-bs1-r1",
+      "operation_id": "b-code-e1-cont1",
+      "host": "fsi-r3-measure-b-code-e1-cont1",
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont1/spec.json",
+        "sha256": "7b76f4db2e4cdcd9caf7d88856c8b67a51788f8e6acba4c51e7765d57707a8f6"
+      },
+      "host_intent_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont1/intent.json",
+        "sha256": "ac55187d6a7e1143150e29aab8a3ceaea04a0db48b6e4502da2ac82edc829c06"
+      },
+      "guard_intent_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont1/guard-intent.json",
+        "sha256": "97865abd9e7584b5359a9d989aac23d0d575a0d0e3035eb22a8bfbe5c277bc88"
+      },
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-cont1/segment-plan.json",
+        "sha256": "9d2f8fb487c84198de95f9a99b4dac7bcf26319caa9067ab1d6bf9b658ad059a"
+      },
+      "delete_by": "2026-12-15T10:22:09.467161+00:00",
+      "registered_missing_requests": 509,
+      "live_rates_per_minute": {
+        "request": 200.0,
+        "token": 200000.0
+      },
+      "observed_journal_counts_in_flight": {
+        "intents": 4,
+        "responses": 3
+      },
+      "counts_are_final": false,
+      "automatic_retry": false
+    },
+    {
+      "candidate_id": "a-extract-e3-lr03-bs1-r1",
+      "operation_id": "a-extract-e3-cont1",
+      "host": "fsi-r3-measure-a-extract-e3-cont1",
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont1/spec.json",
+        "sha256": "3c5a0b02f247bc79957bb5d442b65b8a3e1125f9dd5fe5f860871dce5f7eaa99"
+      },
+      "host_intent_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont1/intent.json",
+        "sha256": "cd71734ff06cad7b8002d137ccd3994dd713e8561ecbd4c1e53bce00b6404af7"
+      },
+      "guard_intent_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont1/guard-intent.json",
+        "sha256": "81feb6ebade1e43b38f4e3ca2ad0c1d6318f743b3a6bc2e0653a4b8828a876e4"
+      },
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-cont1/segment-plan.json",
+        "sha256": "a5201c159a7a55ec64ab24c6c5f745c5e430269b45abcb68077a562a8e2e883d"
+      },
+      "delete_by": "2026-12-15T10:22:23.455112+00:00",
+      "registered_missing_requests": 419,
+      "live_rates_per_minute": {
+        "request": 200.0,
+        "token": 200000.0
+      },
+      "observed_journal_counts_in_flight": {
+        "intents": 5,
+        "responses": 4
+      },
+      "counts_are_final": false,
+      "automatic_retry": false
+    }
+  ],
+  "q96_started": false,
+  "second_pair_started": true,
+  "cont2_started": false,
+  "epoch_selected": false,
+  "heldout_opened": false,
+  "accounting": [
+    "evidence/SPEND.md",
+    "evidence/RESOURCES.md"
+  ],
+  "stop_route": "Request stop for each exact operation; its owner and independent guard retain fixed cleanup authority."
+}

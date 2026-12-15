@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "candidate_id": "b-extract-e2-lr03-bs1-r1",
+  "attempt_id": "9e25180d9d3446e5a298a3595f45ffa0",
+  "started_at": "2026-12-14T12:07:34.337055+00:00",
+  "max_runtime_seconds": 15000,
+  "samples": [
+    {
+      "sample_index": 0,
+      "status": "failed"
+    },
+    {
+      "sample_index": 1,
+      "status": "not_started"
+    }
+  ],
+  "failures": [
+    {
+      "phase": "sample0",
+      "error_type": "PermissionError"
+    }
+  ],
+  "cleanup": {
+    "status": "deleted",
+    "confirmed_absent": true,
+    "owner_joined": true,
+    "intent": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/b-extract-e2-lr03-bs1-r1/intent.json",
+      "sha256": "f481674c4d898fafb6ab4e9f45e683f5a77b50599ecb26645c8d2fc815887c5e"
+    },
+    "receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/b-extract-e2-lr03-bs1-r1/state.json",
+      "sha256": "faee59cce36d5dfabe8c2cc59b9e4d6fe988f4e7a00b48021c143e96f70557f6"
+    },
+    "absent_at": "2026-12-14T12:49:12.244026+00:00"
+  },
+  "binding": {
+    "lineage": {
+      "model": "gpt-oss-20b-11.ft-da47d7615c52452a856fbba1780f2b7f-fsi-r3-b-extract-e2-lr03-bs1-83q80",
+      "job_id": "ftjob-da47d7615c52452a856fbba1780f2b7f",
+      "candidate_id": "b-extract-e2-lr03-bs1-r1",
+      "original_candidate_id": "b-extract-e2-lr03",
+      "batch_size": 1,
+      "amendment_sha256": "7cf31e9b59b0ea22b9a09444467d96e5f9bfedb5e40e4f9afdc2f1b61f9504bf",
+      "recovery_contract_sha256": "05fa62eae5932f9cf3a2914ecaa930d8ebbc87268c12bf6d60159620becbb813",
+      "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+      "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+      "training_bindings": {
+        "intent.json": "67eb11315cfb039269073a3f325016b12b59ba362bdbd40f75ede6df410304b8",
+        "submit.json": "ffc6d8a191fa40b0895b6945b390ab187ce377f5f9d2e99a4aec28d67c948812",
+        "status.json": "746bbd8c0ea53e47628ba24f5c48b84987a8b1ad5064a6c723f90832f713d2dd",
+        "summary.json": "21e57c2c9599f82323401350e47802aed1cc348aadc1e3c78860f0d3624f347e"
+      },
+      "resource_amendment_sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+      "training_account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "training_endpoint_sha256": "6008a9848241c7f7cca2c5ee4e26dc6c9fe7659958da21378bfab1074ce13342",
+      "training_endpoint_identity_sha256": "d3e478a3f39fd49e4046e322261588ab581586d6983897344eac069a8544c0a3"
+    },
+    "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+    "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+    "source_hashes": {
+      "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+      "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+      "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+      "labs/round3/host.py": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+      "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+      "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+      "labs/round3/candidate_lineage.py": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+      "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+      "labs/round3/resource_recovery.py": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+      "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+      "labs/round3/validate_one.py": "978777340a7a2e02b0e5d7bff2d6959b64ca6b388b36e8191b398cd8ba0fb7cc"
+    },
+    "implementation_commits": {
+      "labs/round3/capture.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/evaluate.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/score.py": "cf0b760f9757374f15a0bfe7f3b61b4fa00613f3",
+      "labs/round3/host.py": "78b9edf15be5f9bc25984c8f578c5862a632846b",
+      "labs/round2/infer.py": "66d2f8d8da68d71b0d6654d6086a422fb8a7a393",
+      "harness/fsi_ft/clients.py": "5c02eac51ba091f77c09d19e57e0fe4be857c59b",
+      "labs/round3/candidate_lineage.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/recovery_validation.py": "d8b734745f7ee8c0aa3ddba19d7fe5aae066585a",
+      "labs/round3/resource_recovery.py": "f637e8f9f8233586634ecb4ec1807e2d2b825bd8",
+      "labs/round3/train.py": "87bae4cec15faefc2272bf6929f6a129de21a8ca",
+      "labs/round3/validate_one.py": "78b9edf15be5f9bc25984c8f578c5862a632846b"
+    },
+    "validation_records_sha256": "db02a5c2becd613d34c9f32e38312972a7874d9d6432502bdbfd9e242782491d",
+    "capacity_100_forecast": {
+      "records": 300,
+      "samples": 2,
+      "requests": 600,
+      "rates_per_second": {
+        "request": 1.6666666666666667,
+        "token": 1666.6666666666667
+      },
+      "reserved_tokens_per_sample": 7042569,
+      "per_sample_pacing_seconds": 4225.5414,
+      "pacing_seconds": 8451.0828,
+      "latency_margin_seconds": 1690.21656,
+      "required_seconds": 10141.29936,
+      "available_seconds": 13159.998950399982,
+      "fits_remaining_window": true,
+      "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee",
+      "quota_assumption": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 100
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 100000
+        }
+      ],
+      "quota_basis": "Conservative planning assumption from prior capacity-100 observations; capture's live ARM quota preflight remains authoritative"
+    }
+  },
+  "status": "failed",
+  "finished_at": "2026-12-14T12:49:12.332647+00:00",
+  "elapsed_seconds": 2497.9956092999782
+}

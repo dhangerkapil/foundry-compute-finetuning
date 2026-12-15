@@ -1,0 +1,123 @@
+{
+  "builder_version": "1.0.0",
+  "generator_version": "1.3.0",
+  "grader_revision": "2.0.0",
+  "grader_sha256": "6fc0cd76a1f4b82f840321f0efa4cce09f263e2c3436244657c00df5f58e3c7d",
+  "system_prompt_sha256": "7ed95b6b21b8cdbaedf92972d5dbc92bb3c775e3014520f2582be52c106c4d43",
+  "mix": {
+    "optimizer": [
+      0,
+      3,
+      4,
+      3
+    ],
+    "train_reserve": [
+      null,
+      4,
+      3,
+      0
+    ]
+  },
+  "splits": {
+    "optimizer": {
+      "tasks": 20,
+      "by_bugs": {
+        "1": 0,
+        "2": 6,
+        "3": 8,
+        "4": 6
+      },
+      "multi_file": 20,
+      "by_codebase": {
+        "feeeng": 10,
+        "fxfwd": 10
+      }
+    },
+    "train_reserve": {
+      "tasks": 30,
+      "by_bugs": {
+        "1": 16,
+        "2": 8,
+        "3": 6,
+        "4": 0
+      },
+      "multi_file": 17,
+      "by_codebase": {
+        "feeeng": 15,
+        "fxfwd": 15
+      }
+    }
+  },
+  "site_assignment": {
+    "feeeng": {
+      "optimizer": [
+        "feeeng-pass-through-in-charge",
+        "feeeng-monthly-cap-per-item",
+        "feeeng-bps-as-percent",
+        "feeeng-round-half-even",
+        "feeeng-marginal-billed-banded",
+        "feeeng-marginal-slice-from-zero",
+        "feeeng-custody-flag-renamed",
+        "feeeng-tax-before-waiver"
+      ],
+      "train_reserve": [
+        "feeeng-unrounded-item-fee",
+        "feeeng-tier-boundary-exclusive",
+        "feeeng-rebate-before-waiver",
+        "feeeng-billed-on-trade-date",
+        "feeeng-jpy-two-decimals",
+        "feeeng-tax-rates-as-fractions",
+        "feeeng-grouped-by-client-only",
+        "feeeng-returned-items-billed"
+      ]
+    },
+    "fxfwd": {
+      "optimizer": [
+        "fxfwd-jpy-pips",
+        "fxfwd-interp-from-trade",
+        "fxfwd-ndf-divisor",
+        "fxfwd-modfol-following",
+        "fxfwd-eom-calendar-month-end",
+        "fxfwd-usd-holiday-count",
+        "fxfwd-points-sign",
+        "fxfwd-cad-calendar"
+      ],
+      "train_reserve": [
+        "fxfwd-minor-units-rounding",
+        "fxfwd-sn-calendar-day",
+        "fxfwd-t1-pair-format",
+        "fxfwd-spot-calendar-days",
+        "fxfwd-month-overflow",
+        "fxfwd-unsigned-points",
+        "fxfwd-cross-usd-spot",
+        "fxfwd-net-round-per-trade"
+      ]
+    }
+  },
+  "files": {
+    "optimizer.jsonl": "4272e58c3cefba10adcba46572f26f5752329e9fa3aa1e73c769a486a1d03ea4",
+    "train_reserve.jsonl": "39c2d1e84b6296c60356aa20dee0ae4518cf6e31d6ccc6cb93fcbf6706ded2e7"
+  },
+  "codebase_files": {
+    "feeeng/bugs.json": "2bb43d70748b02d8eae4a907c0137ba8a295987cada185922c1f7bb386d92658",
+    "feeeng/NOTES.md": "16b6938bfe7fd5bb9480bb038e293e1734726558f91288cc4552cd56cc34880d",
+    "feeeng/repo/feeeng/billing.py": "10ac3a9186312bfca86f2e72bfbcde7b47c6659edc35495799406ee81babf7fc",
+    "feeeng/repo/feeeng/charges.py": "26e6273c5bf05fe582d57d85532a6f22f1e1effd203bf798245f524d3806f51e",
+    "feeeng/repo/feeeng/currency.py": "9b5afc471dd99c03dcd79057ba6eafe9742641f118470ccc94a7b670a22dafb3",
+    "feeeng/repo/feeeng/invoice.py": "76253aebfd93d1a2106789193a5eed01e4798c1d0929df4b8d77c09b5445a3d2",
+    "feeeng/repo/feeeng/products.py": "caa96284eb52b084e0ae0214b5172f8cb7e63ff7981f0c5690cc946b3d61166f",
+    "feeeng/repo/feeeng/tiers.py": "56181591814a397855730be35157bb5bc5288113975e9ff7e3e9f7bfdedd5860",
+    "feeeng/repo/SPEC.md": "b3b637cc60a0327f55104691d570cbc436a9e00055cff44ad7d3b3bd048c9ccc",
+    "feeeng/tests.json": "9fdb440ba153a039e719447e73359366763da55b75aa6d725ff173ed33dd297d",
+    "fxfwd/bugs.json": "9eb5a1738f5042fa5744d81af47ada76e2999d221e450bea80bd9a4debbff0d5",
+    "fxfwd/NOTES.md": "5f77db7a79a64466efb8ba610e014349272fa85c0e7cb5f6765feb4444955c90",
+    "fxfwd/repo/fxfwd/calendars.py": "acfd2b0b1ff53c7a195263507312df00634546047538b99b759e0ed9d92c0cb8",
+    "fxfwd/repo/fxfwd/conventions.py": "5e7f039d3754ef77afc8f179e971d8555fae4e91af0152db97bf9c28d1619b8a",
+    "fxfwd/repo/fxfwd/dates.py": "d3514b1ae6da6de5d61f47f6214f14075a6d9127733060408ab5def423d9c36b",
+    "fxfwd/repo/fxfwd/points.py": "557be394c2086b731017827d9a36a23007d0ce93b82f701cde299bdfadbc3243",
+    "fxfwd/repo/fxfwd/settlement.py": "d54ba7b81cf142b402ca9aaae6b7e05fcf3ba3439a2b685ed184931c8d3e1330",
+    "fxfwd/repo/SPEC.md": "2e7d09e8645e64c63efcf7b9e7ebccdf125726202ebf7605a9d2b119960685ef",
+    "fxfwd/tests.json": "0fbba38b5893802f9beec0575a37eb99ee11bbc391ff0a51a676082508bd7093"
+  },
+  "note": "optimizer.jsonl is the Agent Optimizer's search split; train_reserve.jsonl is used only by the D4 fallback RFT. Neither shares a bug site or codebase with T79's train, validation (calibration) or test (development) splits, or with the sealed split."
+}

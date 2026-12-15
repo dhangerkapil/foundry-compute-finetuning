@@ -61,7 +61,7 @@ Accuracy alone does not tell an operations leader whether to fund an MVP. This w
 | Measure | Plain definition | Formula | Why it matters |
 |---|---|---|---|
 | **Cost per accepted record** | What it costs to produce one record that passes validation and review | (model cost + hosting cost + review cost) ÷ number of records accepted | It counts rework. A cheap model that produces many rejects can cost more per accepted record. |
-| **Review minutes** | Human time spent checking or fixing model output | records sent to review × average minutes per review | In FSI, people stay in the loop. Saved review time is usually the largest benefit. |
+| **Review minutes** | Human time spent checking or fixing model output | records sent to review × average minutes per review | In regulated industries such as financial services, people stay in the loop. Saved review time is usually the largest benefit. |
 | **Straight-through rate** | Share of records accepted with no human touch, at a fixed precision | records auto-accepted ÷ all records, with precision held at the agreed level (for example 99%) | It shows how much of the queue the model can clear safely. |
 
 **Fixed precision** means you first agree how often an auto-accepted record may be wrong. Then you count how many records the model can auto-accept while staying within that limit (workshop plan, Lab 1 step 8 and Lab 2 step 3 (internal build note omitted)).

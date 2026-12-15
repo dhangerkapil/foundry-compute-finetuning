@@ -24,6 +24,37 @@ param(
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path -Parent $PSScriptRoot
 if (-not $ExportRepo) { $ExportRepo = Join-Path (Split-Path -Parent $sourceRoot) 'foundry-compute-finetuning-export' }
+# Absolute paths up front: robocopy's /XD and git -C must never see a relative path (F758).
+$cwd = (Get-Location).ProviderPath
+$ExportRepo = [IO.Path]::GetFullPath($ExportRepo, $cwd).TrimEnd('\', '/')
+if ($Stage) { $Stage = [IO.Path]::GetFullPath($Stage, $cwd).TrimEnd('\', '/') }
+$sourceFull = [IO.Path]::GetFullPath($sourceRoot).TrimEnd('\', '/')
+function Test-PathOverlap([string] $a, [string] $b) {
+    # True when a and b are the same folder or one contains the other (F767: /MIR into an ancestor deletes the source).
+    $sep = [IO.Path]::DirectorySeparatorChar
+    $cmp = [StringComparison]::OrdinalIgnoreCase
+    return $a.Equals($b, $cmp) -or $a.StartsWith($b + $sep, $cmp) -or $b.StartsWith($a + $sep, $cmp)
+}
+if (Test-PathOverlap $ExportRepo $sourceFull) {
+    throw "-ExportRepo '$ExportRepo' overlaps the build repository '$sourceFull' (same folder, inside it, or containing it). Use a separate sibling folder. Nothing was published."
+}
+if ($Stage -and (Test-PathOverlap $Stage $sourceFull)) {
+    # The stage is rewritten in place (F770/F771). Inside the build repository, only a folder under outputs/ is allowed.
+    $outputsDir = Join-Path $sourceFull 'outputs'
+    if (-not $Stage.StartsWith($outputsDir + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+        throw "-Stage '$Stage' is the build repository '$sourceFull', contains it, or is inside it outside outputs/. Use a folder under outputs/ or outside the repository. Nothing was published."
+    }
+}
+if ($Stage -and (Test-PathOverlap $ExportRepo $Stage)) {
+    throw "-ExportRepo '$ExportRepo' overlaps -Stage '$Stage'. Use separate folders. Nothing was published."
+}
+function Assert-ExportRepoTop([string] $step) {
+    # An empty prefix means $ExportRepo is the top of the repository git found; its own .git rules out a parent repo.
+    $prefix = git -C $ExportRepo rev-parse --show-prefix 2>$null
+    if ($LASTEXITCODE -ne 0 -or $prefix -or -not (Test-Path -LiteralPath (Join-Path $ExportRepo '.git'))) {
+        throw "Before $step, '$ExportRepo' is not the top of its own git repository. Nothing was committed or pushed."
+    }
+}
 $python = Join-Path $sourceRoot '.venv/Scripts/python.exe'
 if (-not (Test-Path $python)) { $python = 'python' }
 
@@ -124,7 +155,10 @@ if (-not (Test-Path (Join-Path $ExportRepo '.git'))) {
     git -C $ExportRepo init -b main | Out-Null
     git -C $ExportRepo remote add origin $Remote
 }
+Assert-ExportRepoTop 'the mirror'
 git -C $ExportRepo config core.autocrlf false
+# Evidence paths exceed 260 characters; without this git add fails on Windows.
+git -C $ExportRepo config core.longpaths true
 # Mirror the staged tree; the export working copy keeps only its own .git.
 robocopy $Stage $ExportRepo /MIR /XD (Join-Path $ExportRepo '.git') (Join-Path $Stage 'site/node_modules') /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)." }
@@ -147,10 +181,18 @@ if ($Build) {
     if ($LASTEXITCODE -ne 0) { throw 'A GitHub link in the built site targets a file that is not in the export. Nothing was published.' }
 }
 
+Assert-ExportRepoTop 'git add'
 git -C $ExportRepo add -A
-git -C $ExportRepo -c user.name='Kapil Dhanger' -c user.email='dhangerkapil@users.noreply.github.com' commit -q -m $Message
-if ($LASTEXITCODE -ne 0) { Write-Host 'Nothing new to commit.' }
+if ($LASTEXITCODE -ne 0) { throw 'git add failed in the export working copy. Nothing was published.' }
+git -C $ExportRepo diff --cached --quiet
+if ($LASTEXITCODE -eq 0) {
+    Write-Host 'Nothing new to commit.'
+} else {
+    git -C $ExportRepo -c user.name='Kapil Dhanger' -c user.email='dhangerkapil@users.noreply.github.com' commit -q -m $Message
+    if ($LASTEXITCODE -ne 0) { throw 'git commit failed in the export working copy. Nothing was published.' }
+}
 if ($Push) {
+    Assert-ExportRepoTop 'git push'
     git -C $ExportRepo push -u origin main
     if ($LASTEXITCODE -ne 0) { throw 'Push failed.' }
 }

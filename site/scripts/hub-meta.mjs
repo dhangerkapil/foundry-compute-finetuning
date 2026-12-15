@@ -12,7 +12,7 @@
 export const HUB_TABS = [
   { id: 'get-started', label: 'Get started', dirs: ['get-started'], pages: ['intro.md'], category: '/category/get-started', blurb: 'The overview, agenda, setup and readiness checks, cost and clean-up, and the environments.' },
   { id: 'concepts', label: 'Concepts', dirs: ['concepts'], category: '/category/concepts', blurb: 'When fine-tuning is worth it, which training type to use and where it runs, governance, and how to read the evidence.' },
-  { id: 'use-cases', label: 'Use cases', dirs: ['use-cases'], category: '/category/use-cases', blurb: 'Six financial-services use cases: the business problem, the measured result and the labs that build each one.' },
+  { id: 'use-cases', label: 'Use cases', dirs: ['use-cases'], category: '/category/use-cases', blurb: 'Six worked example use cases from financial services: the business problem, the measured result and the labs that build each one.' },
   { id: 'labs', label: 'Labs', dirs: ['labs'], category: '/category/labs', blurb: 'Hands-on labs. Each explains the topic first, then gives numbered steps linked to the notebook or code they run.', groups: ['Both tracks', 'Track A', 'Track B', 'Optional previews'] },
   { id: 'results', label: 'Results', dirs: ['results'], category: '/category/results', blurb: 'One scorecard per lab. Labs 0 to 3D compare the untuned and fine-tuned model with paired 95% intervals; Lab 4 reports tuned results only.' },
   { id: 'facilitator', label: 'Facilitator guide', dirs: ['facilitator'], category: '/category/facilitator-guide', blurb: 'The runbook, per-lab notes, troubleshooting and the capstone decision record.' },
@@ -54,6 +54,7 @@ export const HUB_PAGES = {
   'labs/lab05.md': { effort: 'M', track: 'both', group: 'Both tracks', cost: 'Under USD 1', notebooks: [nb('lab05/lab05_serving_choices')] },
   'labs/lab02-preview.md': { effort: 'L', track: 'both', group: 'Optional previews', cost: 'USD 0', notebooks: [nb('lab02/lab02_preview_rft')] },
   'labs/day03-preview.md': { effort: 'M', track: 'both', group: 'Optional previews', cost: 'USD 0 offline', notebooks: [nb('preview/day03_programmed_training')] },
+  'labs/lab06.md': { effort: 'M', track: 'both', group: 'Optional previews', cost: 'USD 0 offline; USD 5 optional integration estimate', notebooks: [nb('lab06/lab06_optional')] },
 
   'results/lab00.md': { effort: 'L', track: 'both' },
   'results/lab01-track-a.md': { effort: 'L', track: 'A' },
@@ -74,6 +75,7 @@ export const HUB_PAGES = {
   'facilitator/lab03ab-notes.md': { effort: 'L', track: 'A' },
   'facilitator/lab03cd-notes.md': { effort: 'L', track: 'B' },
   'facilitator/lab04-notes.md': { effort: 'L', track: 'both' },
+  'facilitator/lab06-notes.md': { effort: 'L', track: 'both' },
   'facilitator/capstone-decision-record.md': { effort: 'M', track: 'both', time: '75 minutes' },
   'facilitator/capstone-worked-example.md': { effort: 'L', track: 'both' },
 

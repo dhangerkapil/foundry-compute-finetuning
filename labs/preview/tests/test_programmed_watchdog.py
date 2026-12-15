@@ -69,6 +69,10 @@ def test_owned_id_normalizes_only_the_recorded_session(raw, expected):
     assert watchdog.owned_id(intent(resource_session_id=raw), ENDPOINT + "/") == expected
 
 
+def test_owned_id_accepts_the_route_a_model():
+    assert watchdog.owned_id(intent(model="Qwen/Qwen3.8-27B", resource_session_id="session_q"), ENDPOINT) == "session_q"
+
+
 @pytest.mark.parametrize("changes", [{"endpoint_sha256": "foreign"}, {"model": "another/model"},
                                       {"user_metadata": {}}, {"resource_session_id": "../foreign"}])
 def test_owned_id_rejects_unbound_or_malformed_identity(changes):

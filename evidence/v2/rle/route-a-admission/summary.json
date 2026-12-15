@@ -1,0 +1,43 @@
+{
+  "stage": "admission smoke (not G1, not the pilot)",
+  "model": "Qwen/Qwen3.8-27B",
+  "renderer": "qwen3_8_disable_thinking",
+  "training_type": "GlobalStandard",
+  "session_id": "session_a0b0248c",
+  "created_at": "2026-12-15T08:26:38Z",
+  "finished_at": "2026-12-15T08:32:24Z",
+  "elapsed_loop_seconds": 301.7,
+  "baseline_development": [
+    {
+      "case_id": "b-extract-hc4-development-0143",
+      "subtask": "fnol",
+      "reward": 1.0,
+      "turns": 3
+    },
+    {
+      "case_id": "a-extract-hc4-development-0093",
+      "subtask": "dispute",
+      "reward": 0.0,
+      "turns": 4
+    }
+  ],
+  "update": {
+    "group_case": "b-extract-r3train-2349",
+    "rewards": [
+      1.0,
+      1.0
+    ],
+    "nonzero_advantages": 0,
+    "grad_norm": 0.0,
+    "forward_backward": "succeeded",
+    "optim_step": "succeeded"
+  },
+  "cleanup": "session.close() returned; independent watchdog POST /complete then GET status=succeeded (billing unverified)",
+  "findings": [
+    "Qwen/Qwen3.8-27B is admitted for Programmed Training on GlobalStandard in the E7 project",
+    "The Route A adapter renders, parses Qwen tool calls and grades live episodes end to end",
+    "The dispute baseline episode made 8 tool calls, then ended on text without submit_case (desk/text_exit=1), so it scored 0; the FNOL episode submitted and scored 1.0",
+    "The single update group had identical rewards (1.0, 1.0), so every advantage was 0 and grad_norm was 0: the update path ran but trained nothing"
+  ],
+  "qualification": "Two baseline episodes and one zero-advantage update. No baseline estimate and no improvement claim."
+}

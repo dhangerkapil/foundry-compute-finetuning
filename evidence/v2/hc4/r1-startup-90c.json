@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task": "T90",
+  "stage": "R1-startup",
+  "status": "stopped_before_claim_or_cloud",
+  "observed_at": "2026-12-15T03:49:33.931Z",
+  "registration_sha256": "95c0f504895e28d597769cb1b47e88d3b8ddec8f30960e3191898b8da67ad908",
+  "guard_job": "J1545",
+  "capture_job": "J1546",
+  "guard_result": {
+    "at": "2026-12-15T03:44:31.273391+00:00",
+    "status": "no_target_create"
+  },
+  "guard_result_sha256": "da0194e1a93eb5709f7f2dbc50c5cf434b5d6251c33af1b4ece0f077be4e0ddd",
+  "capture_log_sha256": "b7966b7cec10e572905f11de9743a27432f274ef72429fc54d2d2ae9a9552a4e",
+  "capture_exit": 1,
+  "capture_error": "Independent guard has already stopped",
+  "capture_claim_present": false,
+  "target_lifecycle_present": false,
+  "proposer_lifecycle_present": false,
+  "cloud_admission_reached": false,
+  "target_calls": 0,
+  "proposer_calls": 0,
+  "training_submissions": 0,
+  "spent_estimate_usd": 0,
+  "scope": "The frozen runner requires a live independent guard before claiming or constructing cloud clients. This refusal occurred at that boundary. No target or proposer was created by this attempt.",
+  "cause": "The guard reached its 15-minute pre-create window while capture was still checking frozen local inputs. The source-verification delay is not yet attributed to a proven system cause.",
+  "replay_policy": "Preserve this registration and both job logs; no reuse or redispatch. A successor needs a fresh registration and prospective startup controls.",
+  "task_complete": false,
+  "verification_context": {
+    "bound_evidence_files": 7271,
+    "r0_capture_and_intent_files": 7200,
+    "behavior": "Both guard and capture independently resolve and read every frozen evidence file before their claims.",
+    "diagnostic_scope": "A bounded read-only sample found variable small-file read latency and negligible CPU; underlying operating-system or filter cause is not established."
+  }
+}

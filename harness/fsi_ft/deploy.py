@@ -28,6 +28,11 @@ class ArmError(RuntimeError):
         self.error_code = error_code
 
 
+class DeploymentExists(ValueError):
+    """Creation refused before any request: the name belongs to a deployment
+    with a different model, SKU or ownership tag. The caller does not own it."""
+
+
 def _segment(value: str) -> str:
     if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.()-]+", value):
         raise ValueError("Invalid ARM resource path segment")
@@ -232,7 +237,7 @@ def create_deployment(settings: Any, name: str, *, model: str = "gpt-oss-20b",
                    all(existing.get("sku", {}).get(k) == v for k, v in desired["sku"].items()) and
                    existing.get("tags", {}).get("workshop") == "fsi-ft")
         if not matches:
-            raise ValueError("Deployment already exists with a different model, SKU or ownership tag; choose a new name")
+            raise DeploymentExists("Deployment already exists with a different model, SKU or ownership tag; choose a new name")
         if on_created:
             on_created(existing)
         return wait_for_deployment(settings, name, timeout=timeout, poll_interval=poll_interval, runner=runner) if wait else existing
@@ -266,7 +271,11 @@ def wait_for_deployment(settings: Any, name: str, *, timeout: float = 600,
 
 
 def delete_deployment(settings: Any, name: str, *, runner: Any = None,
-                      wait: bool = True, timeout: float = 600, poll_interval: float = 10) -> dict[str, Any]:
+                      wait: bool = True, timeout: float = 600, poll_interval: float = 10,
+                      owned: Callable[[dict[str, Any]], bool] | None = None) -> dict[str, Any]:
+    """Delete a workshop-tagged deployment. ``owned`` (optional) checks the
+    same lookup the DELETE follows: a live deployment it rejects is left alone
+    and reported as ``not_owned``."""
     _workshop_name(name)
     _timing(timeout, poll_interval)
     try:
@@ -275,6 +284,8 @@ def delete_deployment(settings: Any, name: str, *, runner: Any = None,
         if error.not_found:
             return {"name": name, "status": "already_absent"}
         raise
+    if owned is not None and not owned(current):
+        return {"name": name, "status": "not_owned"}
     if current.get("tags", {}).get("workshop") != "fsi-ft":
         raise ValueError("Refusing to delete a deployment without workshop=fsi-ft")
     arm_request(settings, "DELETE", account_path(settings) + "/deployments/" + _segment(name), runner=runner)

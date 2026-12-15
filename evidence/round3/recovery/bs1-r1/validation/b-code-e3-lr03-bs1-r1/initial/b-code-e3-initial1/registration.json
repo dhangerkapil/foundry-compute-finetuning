@@ -1,0 +1,4352 @@
+{
+  "schema_version": 1,
+  "kind": "round3-validation-initial-q125",
+  "task": "T83",
+  "decision_reference": {
+    "path": "evidence/round3/verification/Q125-decision.json",
+    "sha256": "ea5bb2864ae8aaf30a4311f48bd04391d0922550acd6b2e790895691ebad38f6"
+  },
+  "candidate_id": "b-code-e3-lr03-bs1-r1",
+  "operation_id": "b-code-e3-initial1",
+  "pack": "b-code",
+  "epochs": 3,
+  "job_id": "ftjob-6b0572dc4c9c4cbe9025de05fef0aff2",
+  "model": "gpt-oss-20b-11.ft-6b0572dc4c9c4cbe9025de05fef0aff2-fsi-r3-b-code-e3-lr03-bs1-83q80",
+  "lineage": {
+    "model": "gpt-oss-20b-11.ft-6b0572dc4c9c4cbe9025de05fef0aff2-fsi-r3-b-code-e3-lr03-bs1-83q80",
+    "job_id": "ftjob-6b0572dc4c9c4cbe9025de05fef0aff2",
+    "candidate_id": "b-code-e3-lr03-bs1-r1",
+    "original_candidate_id": "b-code-e3-lr03",
+    "batch_size": 1,
+    "amendment_sha256": "7cf31e9b59b0ea22b9a09444467d96e5f9bfedb5e40e4f9afdc2f1b61f9504bf",
+    "recovery_contract_sha256": "e9dfe1ec83b2d05c670a0df0fcc457f78496c91664f0e15fc6f54d975ecd2429",
+    "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+    "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+    "training_bindings": {
+      "intent.json": "a7ad803cb84d2f4c64c79f328e0dfcef79f007a01bdbfb50816539f47e874a72",
+      "submit.json": "bebdda0970bbe92fe7f2a0b41e567ae9c4c7b3a1614c119126c934b21dc06cd7",
+      "status.json": "7d795f79f91a6192a72a6ef38aa2967a60b20fc9c50372149a2b34e63542d094",
+      "summary.json": "43e2e57901e66ed8c12a26a4816e69b7e3f6b65643da7fc227e01805176f7e84"
+    },
+    "resource_amendment_sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+    "training_account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+    "training_endpoint_sha256": "6008a9848241c7f7cca2c5ee4e26dc6c9fe7659958da21378bfab1074ce13342",
+    "training_endpoint_identity_sha256": "d3e478a3f39fd49e4046e322261588ab581586d6983897344eac069a8544c0a3"
+  },
+  "training_reference": {
+    "intent": {
+      "path": "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json",
+      "sha256": "a7ad803cb84d2f4c64c79f328e0dfcef79f007a01bdbfb50816539f47e874a72"
+    },
+    "admission": {
+      "path": "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/submit.json",
+      "sha256": "bebdda0970bbe92fe7f2a0b41e567ae9c4c7b3a1614c119126c934b21dc06cd7"
+    },
+    "status": {
+      "path": "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/status.json",
+      "sha256": "7d795f79f91a6192a72a6ef38aa2967a60b20fc9c50372149a2b34e63542d094"
+    },
+    "summary": {
+      "path": "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/summary.json",
+      "sha256": "43e2e57901e66ed8c12a26a4816e69b7e3f6b65643da7fc227e01805176f7e84"
+    }
+  },
+  "request_options": {
+    "reasoning_effort": "high",
+    "max_completion_tokens": 8192,
+    "temperature": 1
+  },
+  "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+  "records_sha256": "6bada391c57fe39c02d4e803ee21ba90ffa5b92c733fdce73e3ba19bf60ea513",
+  "artifact_files": {
+    "evidence/round3/verification/Q125-decision.json": "ea5bb2864ae8aaf30a4311f48bd04391d0922550acd6b2e790895691ebad38f6",
+    "evidence/round3/preregistration.json": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+    "evidence/round3/recovery/bs1-r1/amendment.json": "7cf31e9b59b0ea22b9a09444467d96e5f9bfedb5e40e4f9afdc2f1b61f9504bf",
+    "data/packs/b-code/round3/train.jsonl": "ab8f4726b81315a83c4e97a7403e5fa5802376d8408357ee3d5c5339e6b0aa3e",
+    "data/packs/b-code/round3/val.jsonl": "2961edfb8af198f39f62fa19bc170269599be2ce3fa6a0cf79762a5cfe327dce",
+    "data/packs/b-code/round3/train.meta.jsonl": "73651afbcb63b82b435ec1e5c77279073cdb8bffcb93151e953057b19cfa5828",
+    "data/packs/b-code/round3/val.meta.jsonl": "e4cd5f38c45015e68a3f985b6ee73a334805b43c8b475a9bcc957dc66069fd92",
+    "data/packs/b-code/round3/manifest.json": "763158f39cab667eb49f691d565f98370f021f3c465247c623e56f3303885b01",
+    "data/schemas/round3/b-code.complaint_uk.schema.json": "70eb823ed336960faa97f6ab30ebb31742e62128dd9134b03be4ac2cd60c46a2",
+    "data/schemas/round3/b-code.complaint_us.schema.json": "1d427f31532aa354ed2af8798e40bb07cb745ca501a90f55bd2bca60f4c82324",
+    "data/schemas/round3/b-code.lob.schema.json": "4a6e866b39b1a7d7ecae7b59e70ebe38039c4d999523c21c6ef868802c52e703",
+    "data/schemas/round3/b-code.peril.schema.json": "e3c79261c6d96d1c66b2208383985024fc9f3336676b1b1fd86e920a170c6dc3",
+    "evidence/round3/training/b-code-e1-lr03/intent.json": "1c7e5fcfa5a2b9e145ab8fa1776a2b92e0f1631fa8dc978324399607da1735fe",
+    "evidence/round3/training/b-code-e1-lr03/submit.json": "2b34a8bda039c1ad5690e825a990fa96a098aa20c18044dcddcb6cff7937a715",
+    "evidence/round3/training/b-code-e1-lr03/status.json": "6e2cc68fdaa920d664760ef02f9882a0c50d1867656c36d72ced0817bbab4494",
+    "evidence/round3/recovery/bs1-r1/training/b-code-e1-lr03-bs1-r1/submit.json": "7d09593f4ed6d7dd70c86d734332309006e023d1f68c2bfe424127a904b5b6ba",
+    "evidence/round3/training/b-code-e2-lr03/intent.json": "5463b3d316a5a45b7d360f3b62187730e4edbd876ce4fc0f8f2e19b604e491ee",
+    "evidence/round3/training/b-code-e2-lr03/submit.json": "35773a5da4578b31d54a2561541a80a75562199bf1188777b461aa774e428027",
+    "evidence/round3/training/b-code-e2-lr03/status.json": "2d76b62986982436493869c92d4a2f5750aece829da28acfcae7fe7a18099d82",
+    "evidence/round3/recovery/bs1-r1/training/b-code-e2-lr03-bs1-r1/submit.json": "93008f8369a1e19348d505b90963eebfb05b4bb99f7fae1737ed0aa007ce94ef",
+    "evidence/round3/training/b-code-e3-lr03/intent.json": "9c38f54d79da1f231e4100600af83815e3c53799bb33f3046233c0d83f41989d",
+    "evidence/round3/training/b-code-e3-lr03/submit.json": "5751a7dcc77885b59e5019faf5805c5a9e2110073560090420bc7e95d033482f",
+    "evidence/round3/training/b-code-e3-lr03/status.json": "a5ed7dab897644b7d5e4f4989258ecd8f41d607c26070658c3b4a5e36f790bb8",
+    "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/submit.json": "bebdda0970bbe92fe7f2a0b41e567ae9c4c7b3a1614c119126c934b21dc06cd7",
+    "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/intent.json": "a7ad803cb84d2f4c64c79f328e0dfcef79f007a01bdbfb50816539f47e874a72",
+    "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/status.json": "7d795f79f91a6192a72a6ef38aa2967a60b20fc9c50372149a2b34e63542d094",
+    "evidence/round3/recovery/bs1-r1/training/b-code-e3-lr03-bs1-r1/summary.json": "43e2e57901e66ed8c12a26a4816e69b7e3f6b65643da7fc227e01805176f7e84",
+    "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+    "evidence/round3/training-window-v2/plan.json": "e31afce989a3d9fdfdd8aaad93f914304d9006bdc9869a0b60871fc288a422c2"
+  },
+  "source_hashes": {
+    "labs/round3/validation_initial.py": "e2e0eda22cdbf0229f1cd9073dcadadde366ba20499c5a943d6799c0cd18de1e",
+    "labs/round3/validation_initial_capture.py": "5c6757ba2684eda17a95aa741f0f8a4c6faf9dd7f921abff2bb928c57987aa8f",
+    "labs/round3/measurement_host.py": "39e4982acae474c1e753c360dc30f1457fd19e9146259b4641c1e25f02394236",
+    "labs/round3/validation_resume.py": "868e80ba8a943bcafaba92f6fc273d88a7f25417ec7de4e0eee43d8c8055db86",
+    "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+    "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "labs/round3/host.py": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "labs/round3/candidate_lineage.py": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+    "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+    "labs/round3/resource_recovery.py": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+    "labs/round3/recover_grid.py": "98c998c98d6b598e368f9203a45895ffce861b84cdcb42bee2abaf2bed3f4a3b",
+    "labs/round3/recovery_guard.py": "a93526965a3494b3d6aeb6c5340671566cfdf70f2e52042a4c65104b3d45eb81",
+    "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+    "labs/round3/ledger.py": "6d187f12deee6472471231da96e9524d9125799eab66d1e847ca12b1cac8dc58",
+    "labs/round3/terminal_collection.py": "ac19802b49b7bfd7a0fd3a198ef7c43401a248ed7cb5690aa886536a770e5365",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "labs/round2/model_identity.py": "1cc81a30c42c72bef869803096aa40c1b1f9ca3a4c4fa00c4b01bacd47868598",
+    "labs/round2/scoped_host.py": "9951cace97a6b5ae0e753dea600a89a9d1dfb36c32eb994afddf55f4eedd425f",
+    "harness/fsi_ft/data.py": "1ae5061c60dbb3a67779c278917c527cb4c5fe063f837a275ab3efbce6940d40",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "labs/lab00/run_cloud.py": "26d9c4a6495e23f619c4e8b735bd6103d759f8d2e198f4542d62611f468749f5",
+    "labs/lab01/evaluate.py": "db7e39305654adf9432583cb86bb709187e9ea503857aa19f1d260cd544c42c8",
+    "labs/lab04/run_cloud.py": "d755de9886effe68fa25c8f8d337f9d154c12173bd8eabdd3be6e69966bcb95f",
+    "labs/round2/scoped_eval.py": "e8c1fac7650abbb09098951e945497a847c11a5d435011f03d23386808c8153a"
+  },
+  "slots": [
+    {
+      "sample_index": 0,
+      "ordinal": 0,
+      "record_id": "b-code-r3val-0000",
+      "binding_sha256": "75382bd0d19127367a205ba77cabaa42cd03d5191df3868fad4c140a335663a1",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 1,
+      "record_id": "b-code-r3val-0001",
+      "binding_sha256": "3825b163d4b0140c71709f90b8ca51bccf2b0e5e7dfb6d22a119c12ef0c579d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 2,
+      "record_id": "b-code-r3val-0002",
+      "binding_sha256": "f8f15f88f6a5a214d777ad57bb870d03cb41b8169920e6c4222c75f8c2df6323",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 3,
+      "record_id": "b-code-r3val-0003",
+      "binding_sha256": "6b6d8039d7438f18e66c1a947cdcaf487fe7ae9ffc341c255af044437083dd79",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 4,
+      "record_id": "b-code-r3val-0004",
+      "binding_sha256": "5eefef69399b5a1654077e00d64c54674d81cdd5a49da9ada7614badaf1d344e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 5,
+      "record_id": "b-code-r3val-0005",
+      "binding_sha256": "eb120450c9453d84933121fb67c4a26508b3f8c8ad839211d816e3d7d0282957",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 6,
+      "record_id": "b-code-r3val-0006",
+      "binding_sha256": "507fe3437ce7100bc7fef6d00abf8aa80a2a385f53a4cbb0a01ee03855bc90bd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 7,
+      "record_id": "b-code-r3val-0007",
+      "binding_sha256": "7cdfd010fd48967e3bb3807a04e49a4da5b3b808d99a44a38ed9e537109de2ad",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 8,
+      "record_id": "b-code-r3val-0008",
+      "binding_sha256": "cf893ee8e032e93103afb334bc14e96ffa52cca3fe669418941178b29f77ac15",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 9,
+      "record_id": "b-code-r3val-0009",
+      "binding_sha256": "8fa8ef66a83f56bc4482d64d0f857a5013a28a44bbef5f04df8fa8ebee28562e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 10,
+      "record_id": "b-code-r3val-0010",
+      "binding_sha256": "9701ce7a9ac54acd2657e163f1e60a9d4911beb34076d35ec0c1f0af0d4fbe88",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 11,
+      "record_id": "b-code-r3val-0011",
+      "binding_sha256": "b63e669391fc6547ab5d55b6b036b2c0fd1b751d63b06f2fb39ba459ff767aea",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 12,
+      "record_id": "b-code-r3val-0012",
+      "binding_sha256": "d38a27831b80f41bd3dab8a6c7762fdf8f073e6e1e5f5e1c747ae296d5e82db6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 13,
+      "record_id": "b-code-r3val-0013",
+      "binding_sha256": "1fdf3f4ee667c3a1fb5418771eff1fdcdec1eacecfe6a22498c659c3b8acf5b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 14,
+      "record_id": "b-code-r3val-0014",
+      "binding_sha256": "94f4033e3a1714b84ce4e5f9341f5462ca77c303f433ee8e855102d9f7a8ae38",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 15,
+      "record_id": "b-code-r3val-0015",
+      "binding_sha256": "3d822e6bc634824152ea6a96d135ce9b61969851c3b395ebb70377195a1e4407",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 16,
+      "record_id": "b-code-r3val-0016",
+      "binding_sha256": "892e481b719ae578d43ab28ad4a28d2e773a63f87d9ce270fb58a571fe8bee29",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 17,
+      "record_id": "b-code-r3val-0017",
+      "binding_sha256": "d6139498ee1bd12f1c4cb6be6581841e75bb0896b1853437787b8abb705e0c35",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 18,
+      "record_id": "b-code-r3val-0018",
+      "binding_sha256": "31477ce9cbcf79c5f5e81eba361854a7ebcdaaaf145fe44bd36edd0020128fe3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 19,
+      "record_id": "b-code-r3val-0019",
+      "binding_sha256": "5f5b30d6586cd30e3e1c9025274a075d3cb3322ee4148c01703907c2acb11916",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 20,
+      "record_id": "b-code-r3val-0020",
+      "binding_sha256": "7a15d2d2afda334923d5c4a502a9d00cb1205642e5894a387cdcdc720317157a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 21,
+      "record_id": "b-code-r3val-0021",
+      "binding_sha256": "88cb62873963cae2928b8da33c5dfe14e03de14a202690c8ba678e90b595afc8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 22,
+      "record_id": "b-code-r3val-0022",
+      "binding_sha256": "93f74f14ab596e92f8fb493a7e466860e7cc82ec0599fe5c5b3a7fc98c15313e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 23,
+      "record_id": "b-code-r3val-0023",
+      "binding_sha256": "df9b2bb721f1f25019f035bd0dbbb92b7ae9518129edc57c1c13599d3d8de8f3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 24,
+      "record_id": "b-code-r3val-0024",
+      "binding_sha256": "edb97bdb5b33033b9424a6c49e76eba8bca111cf38dc9879218232b4eb48f748",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 25,
+      "record_id": "b-code-r3val-0025",
+      "binding_sha256": "2f7ef2d9f56bd7cafb9912cc55ef26ca3046e11a1e146e49f7a4f81253ab90b2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 26,
+      "record_id": "b-code-r3val-0026",
+      "binding_sha256": "4707b3a9e3977061033b9e68bffed07c59230d9eefdd5a301091bf0cddd169ef",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 27,
+      "record_id": "b-code-r3val-0027",
+      "binding_sha256": "2319075e27e8b5d49b85dca90dd604efdb19e1d858c7820fd8d80a52910d3127",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 28,
+      "record_id": "b-code-r3val-0028",
+      "binding_sha256": "5891121beb12b811c1b4733dbc293d2e8ae0c8742775b3cbbdcc4fe5cc4c2866",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 29,
+      "record_id": "b-code-r3val-0029",
+      "binding_sha256": "ac100213c2985a06d6b4740f3a14b22b7090dbd7114b705d9fe9641d5351c17a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 30,
+      "record_id": "b-code-r3val-0030",
+      "binding_sha256": "61555b9781f2c0fa9758d97962145502dde279f07b6321aec529ea5c31a0afb7",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 31,
+      "record_id": "b-code-r3val-0031",
+      "binding_sha256": "b4c54c9eaccf63857aed96f5ddb8c8179539c32b9dad0f888b311dfc16f512cb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 32,
+      "record_id": "b-code-r3val-0032",
+      "binding_sha256": "7f992a355a0d51a9e125bde6c8525335a842cb5569d97657901a6481bb12dde5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 33,
+      "record_id": "b-code-r3val-0033",
+      "binding_sha256": "0dc5bec9a6d1257ac056c32c710b3266f7103f652261305f7250dfdf90eacae5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 34,
+      "record_id": "b-code-r3val-0034",
+      "binding_sha256": "d1b6ea5ab2fa8d3b44b6947141df85fa26e93d0389f75688ff2142d11fda86cb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 35,
+      "record_id": "b-code-r3val-0035",
+      "binding_sha256": "9f881de248b0c7931b6e5cca9b8f144053c3688e33471f13f8022e050924e147",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 36,
+      "record_id": "b-code-r3val-0036",
+      "binding_sha256": "6a1e58e51a9b44a064e766e4a2b68d340d450686e2bd154fbf57aa3128a0fb03",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 37,
+      "record_id": "b-code-r3val-0037",
+      "binding_sha256": "fbfa6297e9c23ce4feaf7dc6fb716e7c72510011f120100fdff51f3699b222ce",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 38,
+      "record_id": "b-code-r3val-0038",
+      "binding_sha256": "5ec74bf63ce639d644926d2a71eaeaf53235d4ae0ebf97e676de578a09a09ed2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 39,
+      "record_id": "b-code-r3val-0039",
+      "binding_sha256": "e070dee1f0228edbd6f463b6ff4ff6c748a4abd92f5acde2319580dab7c2a04c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 40,
+      "record_id": "b-code-r3val-0040",
+      "binding_sha256": "18ef6aa18019a7664b619dbffe3b1c727169647a13d7ee7adc7940a9f307f69e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 41,
+      "record_id": "b-code-r3val-0041",
+      "binding_sha256": "7f0ad76fd77c8a0d36481138f9c6cf6a4f9d028d7f2903224200dc58aca85dca",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 42,
+      "record_id": "b-code-r3val-0042",
+      "binding_sha256": "a1eb3238c31dbb943a0c8f026df190b647926219ab0f4fae61278883069e2e1b",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 43,
+      "record_id": "b-code-r3val-0043",
+      "binding_sha256": "ef9c826f629a98fa7845b610507a8e2e91fec875876a0d97985e65bbc42247d2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 44,
+      "record_id": "b-code-r3val-0044",
+      "binding_sha256": "47a6e0d3d52db2040b8ec9ab69095238819c53e911744ea06c7616af1454f823",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 45,
+      "record_id": "b-code-r3val-0045",
+      "binding_sha256": "69fdb442ad58d9688f145bef1d565174223d0b0a66fb6e9a7905d7b38523d4b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 46,
+      "record_id": "b-code-r3val-0046",
+      "binding_sha256": "25ceb73993d4c9258522c0d7faf3c6ca18bb11b63582340af6b237800ad17ccd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 47,
+      "record_id": "b-code-r3val-0047",
+      "binding_sha256": "d9b5c451149fbb5ae77ebfd2d5848b5f3a8d05eb199964ac56a6a9c937c61229",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 48,
+      "record_id": "b-code-r3val-0048",
+      "binding_sha256": "6169a451b32e9b56de47401b13aa49ad4ae57eb3ed674d1209eee888aba8b337",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 49,
+      "record_id": "b-code-r3val-0049",
+      "binding_sha256": "e453f113186b3622d92777ba117151f17ea804719316a3bba58a843fff43a7a1",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 50,
+      "record_id": "b-code-r3val-0050",
+      "binding_sha256": "05d50d869bf1ee295023bf93e9433bef829a04c2c562bf006c0ddda4b16a58b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 51,
+      "record_id": "b-code-r3val-0051",
+      "binding_sha256": "db673ac1501274a41635afb889b5d6aa354eaa8d7be83200fe94f99825754c1c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 52,
+      "record_id": "b-code-r3val-0052",
+      "binding_sha256": "afe245ed2935624083f88d9fdc1eef445969e1e431a4b6b50c758f4e6541d039",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 53,
+      "record_id": "b-code-r3val-0053",
+      "binding_sha256": "54766fa452d4021b6eb1f3a256e205e69e4da7da81805bb9bf9a1ec8044397e8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 54,
+      "record_id": "b-code-r3val-0054",
+      "binding_sha256": "9ad1e1c985b900c5eade0dc76c5946e71be718467573cc98a02ee11e8a082d83",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 55,
+      "record_id": "b-code-r3val-0055",
+      "binding_sha256": "934f14c4acf64c197714e9a0f8dd8139549b0d41293fc158b884a625a693688c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 56,
+      "record_id": "b-code-r3val-0056",
+      "binding_sha256": "468d303839da52a2eaf6752ee1199a6a22027ba522224d01e54f396318f477c0",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 57,
+      "record_id": "b-code-r3val-0057",
+      "binding_sha256": "05c8bef056e2b865f404abef2e4507fb2046d59638503973bc024651b83670b9",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 58,
+      "record_id": "b-code-r3val-0058",
+      "binding_sha256": "9c9a0533772dec8e6ba103e5751825f33ab8f41937e24466fbeb5afe3f9873eb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 59,
+      "record_id": "b-code-r3val-0059",
+      "binding_sha256": "66ed647b09eed265b6a6713c920bdf198ceca8bc8137f91dfe3cd9181c4946fd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 60,
+      "record_id": "b-code-r3val-0060",
+      "binding_sha256": "87764691141b83f421e51e947be7d39572756d79dd779932301340e7b2f28876",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 61,
+      "record_id": "b-code-r3val-0061",
+      "binding_sha256": "2604294fa021871a176fec3defe02c0100157417c075c8e64bb13d21ff8644fb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 62,
+      "record_id": "b-code-r3val-0062",
+      "binding_sha256": "8c78e50e15daf03ffb8c17cac111add374319306c30ce7bd0955905b5b468426",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 63,
+      "record_id": "b-code-r3val-0063",
+      "binding_sha256": "6d544e920c00d268351f2c70f16da74991ec1db4b0abebc2a89e4aec7b11ef77",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 64,
+      "record_id": "b-code-r3val-0064",
+      "binding_sha256": "c282fdf875ae19b52edb0fd9111091fc0b2045ee738bf049cb3f65b8e5f10d41",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 65,
+      "record_id": "b-code-r3val-0065",
+      "binding_sha256": "f3c04f0f61d3d76233682c7964052e10cd946e82d06389b79579a1d7b0eabb75",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 66,
+      "record_id": "b-code-r3val-0066",
+      "binding_sha256": "b001db0227e815383c762139b6ed02dd87d7ae77590739e8bd5061ce04cec50f",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 67,
+      "record_id": "b-code-r3val-0067",
+      "binding_sha256": "7991af31624cc7207e86037beb3ab0ae0b15dc3dbf53d0327c73aca279e53cb6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 68,
+      "record_id": "b-code-r3val-0068",
+      "binding_sha256": "91f5f174fae2316a970a2c6355db01506ecd7d02133492ec3b75c1f0298988a4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 69,
+      "record_id": "b-code-r3val-0069",
+      "binding_sha256": "5062bcc5ad4adf91be4e2852bd058c458dbd99c74371b85b53557fba35863ce3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 70,
+      "record_id": "b-code-r3val-0070",
+      "binding_sha256": "be0ce76c118430cc9eae064064c4c8eceb0b63c22ca49950ea4cf399f3162eb3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 71,
+      "record_id": "b-code-r3val-0071",
+      "binding_sha256": "17bf6bd2f3bd8730797a051253ac27f390bbe59801e3ee36a680a440a6fb689a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 72,
+      "record_id": "b-code-r3val-0072",
+      "binding_sha256": "d799299a3600e54338c4df7cdfed1ed3472a62de48155483e5f5315dd96f5848",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 73,
+      "record_id": "b-code-r3val-0073",
+      "binding_sha256": "f936bc7b9e853e55d81bf75da47838e52ce0b88a72bee5f9add3f7825536090b",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 74,
+      "record_id": "b-code-r3val-0074",
+      "binding_sha256": "caac6f7d856e72ea7b16b8018f962e1c71c9c6e7434d500c376859f200d66f1e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 75,
+      "record_id": "b-code-r3val-0075",
+      "binding_sha256": "da1e5280003672da9d08f08e8e34c18a6764372ebd5cb1d34c8fad08cb60cc6c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 76,
+      "record_id": "b-code-r3val-0076",
+      "binding_sha256": "6efbff71ca780def64afa14133f3acb21724252ab6130753cc2fd79712097b90",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 77,
+      "record_id": "b-code-r3val-0077",
+      "binding_sha256": "a33be75fd026f0e2a26642bfb21e4d708e883ca3f6657389b1001f78879f3497",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 78,
+      "record_id": "b-code-r3val-0078",
+      "binding_sha256": "fcbe138b90c7c1fedee062239525f0c2c2241278f50fd1b5af59cc4215bbb0f0",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 79,
+      "record_id": "b-code-r3val-0079",
+      "binding_sha256": "a15616ff1013aa9e4ddf7c0b97282c9a6bc2c56d418bbb2df59ce51f2f1ebdbe",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 80,
+      "record_id": "b-code-r3val-0080",
+      "binding_sha256": "c4426e39432aafb40d730b60525a3468bf46b2770efc32a6797e285ddb4b26d8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 81,
+      "record_id": "b-code-r3val-0081",
+      "binding_sha256": "bec28c618b99d80df5cdef3e8aa52f806be481d138e1ef6e051c94a58b558167",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 82,
+      "record_id": "b-code-r3val-0082",
+      "binding_sha256": "450c313f225a18aa9f429cc1ebf6ee306f6d5fdc2433a2d84658ebad7fe42f67",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 83,
+      "record_id": "b-code-r3val-0083",
+      "binding_sha256": "0a7493fd7584b8a48bc980b88ede150df40e21c25e30e5838ea6fac994cb47fc",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 84,
+      "record_id": "b-code-r3val-0084",
+      "binding_sha256": "276d7abba81658bfa60b108654e716a323531bed513ad4f538ecf8c7aba4fa07",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 85,
+      "record_id": "b-code-r3val-0085",
+      "binding_sha256": "c4fb072fd2ea62c05b69c32328d901e1ce3eec2e0c92a342de557122dbf67dee",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 86,
+      "record_id": "b-code-r3val-0086",
+      "binding_sha256": "182c7da734882f0a3a60e9b3415641558dba3a172ae87d6077fe7e6a8c490cc3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 87,
+      "record_id": "b-code-r3val-0087",
+      "binding_sha256": "ad8d2c11f5c709768d1c94ba83e1ac754b304dea8370356d4d3e0c8e5639c893",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 88,
+      "record_id": "b-code-r3val-0088",
+      "binding_sha256": "b7ab847322d8d52572d43cf715c9f46c3d8d3b0ee73d3a95e1a5c7f59ff37673",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 89,
+      "record_id": "b-code-r3val-0089",
+      "binding_sha256": "9fd5504dee905922183fd4f0752c833cb6912141a1325ff7fe85acf69e28e1c8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 90,
+      "record_id": "b-code-r3val-0090",
+      "binding_sha256": "c7222fc5916f3c4021dac21ee927bdd786e0b7077a8ebd31e808868c4fe299fb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 91,
+      "record_id": "b-code-r3val-0091",
+      "binding_sha256": "dd31c9b8b943f413939a020235241a797320878e799366d2c9d5094d07559aec",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 92,
+      "record_id": "b-code-r3val-0092",
+      "binding_sha256": "06e69a24aa2e9782b41fa9a3a483ad34812981403805326db86993497889c69d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 93,
+      "record_id": "b-code-r3val-0093",
+      "binding_sha256": "66066fd21c7895495fe11838b852e03b1b8688fcba092e5030703b721d3824c6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 94,
+      "record_id": "b-code-r3val-0094",
+      "binding_sha256": "533a22cf39ced5e4a238898daacd27e39b20cd115f40bf989f78cbb776a6ca81",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 95,
+      "record_id": "b-code-r3val-0095",
+      "binding_sha256": "179ad78e68712810314573058ee2f292d4ab15c4645c4702bee86557b5ab56a3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 96,
+      "record_id": "b-code-r3val-0096",
+      "binding_sha256": "bc77001bb9657b16cc41dd72070ca4e0d9e042a2b78e019209a767ec70fa3b2a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 97,
+      "record_id": "b-code-r3val-0097",
+      "binding_sha256": "a20a7c80e4f4941bbba6eb576785332de0af38bea7b2a5b057471c99ac05867a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 98,
+      "record_id": "b-code-r3val-0098",
+      "binding_sha256": "5591ce83ae0da32063ff335f7579a84c955711732e017566b3268451c10841bd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 99,
+      "record_id": "b-code-r3val-0099",
+      "binding_sha256": "8d370c2da0327f80376b856f2808d08e4596e936e9ab35496ad72676ad9f9e08",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 100,
+      "record_id": "b-code-r3val-0100",
+      "binding_sha256": "6f4b41db2ac6dfad8ad4894d68de8e11cfea663dcd55005148f5b7f79ddcc7da",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 101,
+      "record_id": "b-code-r3val-0101",
+      "binding_sha256": "68061a9ec040d58581c9b5d8df6b6b0e94af222ac4f74dc285d79e7ebd3ea99d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 102,
+      "record_id": "b-code-r3val-0102",
+      "binding_sha256": "c6643e1f5cf3111e5346914891233eed20dc7025c609ff4211fed1e390767b97",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 103,
+      "record_id": "b-code-r3val-0103",
+      "binding_sha256": "424ea385a0223ad6aa5d064e508cdd7cb9bee6da5b17509cae45cb57df26aaa4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 104,
+      "record_id": "b-code-r3val-0104",
+      "binding_sha256": "780f856f883cff5c919b798e077cebb38815f219585e55bf2077130cdfd2dae8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 105,
+      "record_id": "b-code-r3val-0105",
+      "binding_sha256": "ffe42e71ecb1c3c36c594f353286b9e4030ab50b4335dd4d3bd0996d704e7591",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 106,
+      "record_id": "b-code-r3val-0106",
+      "binding_sha256": "fbea0a2a8f5ec541dcf67ff9038bc28ade0461b5ae4916e7bd9b89264bbb8e8a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 107,
+      "record_id": "b-code-r3val-0107",
+      "binding_sha256": "cda1796d030ed65582ba969d1cdd6cbd81ecef4ed99f8db692f53c159f7f239c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 108,
+      "record_id": "b-code-r3val-0108",
+      "binding_sha256": "25daab7e38a62c5a614227d0c3e3f1274483be145ef1b7cdfc64655c472d04dc",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 109,
+      "record_id": "b-code-r3val-0109",
+      "binding_sha256": "b531a4ba6e2e216b892aeb41025ad0f43af72babbaec0b03b3fde441ff89757c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 110,
+      "record_id": "b-code-r3val-0110",
+      "binding_sha256": "8ffdbffe99cff0437df7428c9681626b3b9138c7ade1b6d3ddb017ab0d27c945",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 111,
+      "record_id": "b-code-r3val-0111",
+      "binding_sha256": "59e87641eddcedd84ed045f5087d9e26f1328694d17fe905012829340a26400a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 112,
+      "record_id": "b-code-r3val-0112",
+      "binding_sha256": "abd72f21a3eb087ad4cd07705a6ce254868242078927326e211809c198dc3e48",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 113,
+      "record_id": "b-code-r3val-0113",
+      "binding_sha256": "b8d4ce1b198ff9670ee0c547c6cbf92119881be8b89b939277c053668233b503",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 114,
+      "record_id": "b-code-r3val-0114",
+      "binding_sha256": "fa54fcc33cd499d780bef751b900412d0c64e2fae45751392920e0867713311c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 115,
+      "record_id": "b-code-r3val-0115",
+      "binding_sha256": "5fcd51ca90ee32bb3fe8a2866d552d5cdc3a42001bd04e811c861a4112e126eb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 116,
+      "record_id": "b-code-r3val-0116",
+      "binding_sha256": "71935fd40c66d0ea030db7b14517b42b69c4c55ed88c511c9d9b2bc9c7b1951a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 117,
+      "record_id": "b-code-r3val-0117",
+      "binding_sha256": "5918401cd55fc14a1bf9e92290d0be449f05bacfa3157ac208cf938d8e2e853f",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 118,
+      "record_id": "b-code-r3val-0118",
+      "binding_sha256": "a76d32d8382f9a43dcfad14bde115a4d3c20f3c160a76672a7948b03a004c461",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 119,
+      "record_id": "b-code-r3val-0119",
+      "binding_sha256": "a3ef09249fb10ac5622e638b75f304c5c2c80e71e2d14498a1e2c26fb1345cd8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 120,
+      "record_id": "b-code-r3val-0120",
+      "binding_sha256": "99afd5983e023dcfb9a6c9571ae6144ba62e954679361b3f94438cb664655f24",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 121,
+      "record_id": "b-code-r3val-0121",
+      "binding_sha256": "afa363cbd8dade389c06a5826027b1963570b15b8703d04d30e6820c09f60b2b",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 122,
+      "record_id": "b-code-r3val-0122",
+      "binding_sha256": "ed8c486bf4f0ad3a2d72370be7ad8d32b6865639dd3e05e03c235f30c74649d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 123,
+      "record_id": "b-code-r3val-0123",
+      "binding_sha256": "760097d23212885d601b716c1530ce7893349d52ef1cefe9be034777f29454ee",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 124,
+      "record_id": "b-code-r3val-0124",
+      "binding_sha256": "0b62de129f264314dd28e9135e50df938141b8eaedf35105ad2d41ed46c1e2ca",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 125,
+      "record_id": "b-code-r3val-0125",
+      "binding_sha256": "d8e9c377a5a1ce91fb42424ad1af6b00de28dac2f9b58b8fdb6cae939c6d3473",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 126,
+      "record_id": "b-code-r3val-0126",
+      "binding_sha256": "6ab06c67f1f10f1e66598478cb3a344bd74f84e3e85e58aa7705e279fc664058",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 127,
+      "record_id": "b-code-r3val-0127",
+      "binding_sha256": "7bd5da74752bed776b3a41483b5ee79ac118f1741645fcc65ec310a380f4b2b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 128,
+      "record_id": "b-code-r3val-0128",
+      "binding_sha256": "d9474484a3dd957edf4a7500ec6253c1cc2af9d72ea21abd7816d1002d09a78d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 129,
+      "record_id": "b-code-r3val-0129",
+      "binding_sha256": "dd7a8d1e9fc0464f17449df1e172c988e3f11f013c22b9487bbda24e3e9762a6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 130,
+      "record_id": "b-code-r3val-0130",
+      "binding_sha256": "38940540ab59436d0fecca2b9456a614997b7be9cb5641192656425288946d95",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 131,
+      "record_id": "b-code-r3val-0131",
+      "binding_sha256": "c0e95e906fc6348530abf5965c041ee91a02c1a71f1603fa125d0c97dad4202f",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 132,
+      "record_id": "b-code-r3val-0132",
+      "binding_sha256": "7023e9f5f1d5b935f5e9e0de6dfb02f08dd6ac746a0fad295fc7c37fd1d96772",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 133,
+      "record_id": "b-code-r3val-0133",
+      "binding_sha256": "a0d18810109c41f67fcc43ce3a22ca1086c38d61fee29e7e08e0cfef3ad93397",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 134,
+      "record_id": "b-code-r3val-0134",
+      "binding_sha256": "a67c9c285d967e4639eaf23e4f3e754a0c6723b5cbd126248f8795cf05c2d6bf",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 135,
+      "record_id": "b-code-r3val-0135",
+      "binding_sha256": "1333d5443b698a03d2e4dabd8c40c011007ed8e0c6c00a05975e333d4899e52a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 136,
+      "record_id": "b-code-r3val-0136",
+      "binding_sha256": "8b8bc07bc65424d208b612c066acdec7fc4be0c6061a012fa824653aaa17ce95",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 137,
+      "record_id": "b-code-r3val-0137",
+      "binding_sha256": "41863b7d883f0b8eba3774f967dcd451344876819ebc471c1b1f434ee1c10174",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 138,
+      "record_id": "b-code-r3val-0138",
+      "binding_sha256": "edd645ac3d1190742a613800d82096eaaaf801042eff61783106e9b62068373e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 139,
+      "record_id": "b-code-r3val-0139",
+      "binding_sha256": "257a1f6de893c4b8d7e59c35ed526926411b9df99a9f9cbcbd5ebeaa4899ac7a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 140,
+      "record_id": "b-code-r3val-0140",
+      "binding_sha256": "a693117a75b63b723be484faf4381bfed7b644564ab74df7046af60cb6d2c733",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 141,
+      "record_id": "b-code-r3val-0141",
+      "binding_sha256": "f4b3fef5c51f478fe9c607b13cf7a9795085155c69cb16eaaa234dd8486b7769",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 142,
+      "record_id": "b-code-r3val-0142",
+      "binding_sha256": "b2a79dd3219a20ac525d6d81fdd56b3d711a5ba33c18da749df70fafff2b5db0",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 143,
+      "record_id": "b-code-r3val-0143",
+      "binding_sha256": "1c30ea5e41a4c30165ce033450ac1df1ae7152e6ca9defa69559f595fc35c8f6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 144,
+      "record_id": "b-code-r3val-0144",
+      "binding_sha256": "cbb2705f42f3c343d436894fa6a6234a3e80ca6b39cfe477faad483f162ebd5c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 145,
+      "record_id": "b-code-r3val-0145",
+      "binding_sha256": "f536f643d1a9d023887dc76b2e2983852f9a04c0347228a0765d657046b40920",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 146,
+      "record_id": "b-code-r3val-0146",
+      "binding_sha256": "f3e2b50d630e21b3c0641f4a0584b51773770b0e4d371ac1470b5fd430585839",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 147,
+      "record_id": "b-code-r3val-0147",
+      "binding_sha256": "dc04a69a7ce882b0b68e890214316ea9d50687ac2d8d25d0340426c556df634c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 148,
+      "record_id": "b-code-r3val-0148",
+      "binding_sha256": "6de6f5e9de508bcf8e3d6a4583e3681259c85b492ea9597ef9aaef813eed323d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 149,
+      "record_id": "b-code-r3val-0149",
+      "binding_sha256": "2f26a64f9acb94623a3a73e3f5f313fda3724b8621c11522049d30b953b79929",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 150,
+      "record_id": "b-code-r3val-0150",
+      "binding_sha256": "fddc9e7707fff440ef5b9a9c733ae930bbac20843533b58b7c34fa8a55685a29",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 151,
+      "record_id": "b-code-r3val-0151",
+      "binding_sha256": "352223145bf6584557b567001ac3f1c88f55cb7e93ed1b19fbc24a36d5b871ec",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 152,
+      "record_id": "b-code-r3val-0152",
+      "binding_sha256": "33eeb467c8bd2e873f6498f994fb61ea4a1a8283bf66932b4e97715c05870b78",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 153,
+      "record_id": "b-code-r3val-0153",
+      "binding_sha256": "9324ff94536e9e0b13510626cd1edd5d9dc136393a59f7e9f8daa406341204b3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 154,
+      "record_id": "b-code-r3val-0154",
+      "binding_sha256": "ef3fc12bc8cc1b685fdb6281262424596af4ab8a1340b01a2813563dd3071fd9",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 155,
+      "record_id": "b-code-r3val-0155",
+      "binding_sha256": "d796347764d7201b24fc8ef96b346834e4dd0f1616f2a7c106c6543412a1b96e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 156,
+      "record_id": "b-code-r3val-0156",
+      "binding_sha256": "72a84ffa9c0e78dfa2480f745730cc9c1ea04d8a58ccdd0544bc2d6ee1dd9e72",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 157,
+      "record_id": "b-code-r3val-0157",
+      "binding_sha256": "dbc5c9fed33c3ea1b566a0535979879d55b7efa803a200994dbb16d8f8b69873",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 158,
+      "record_id": "b-code-r3val-0158",
+      "binding_sha256": "ffdc35aebc79110db869cde8b1a9948349b8ac4e0bfe1a4a2d1b013dec8b59d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 159,
+      "record_id": "b-code-r3val-0159",
+      "binding_sha256": "870351fa17369899d1b722c5c4e90c7bdaf87c4762e85ba4b913e640c86cecd6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 160,
+      "record_id": "b-code-r3val-0160",
+      "binding_sha256": "2a3162888206b41ed48cff51625af85d8080e712b18f007325e8f90593255444",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 161,
+      "record_id": "b-code-r3val-0161",
+      "binding_sha256": "049edd04d94ca3f1d0ccd3eff3046cb975e877c0b00adbfdc0f1e43438c6b3fb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 162,
+      "record_id": "b-code-r3val-0162",
+      "binding_sha256": "b753638693f160efa4d86268c8dc188fbd0208d3a805524065e2d9d70e5098e4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 163,
+      "record_id": "b-code-r3val-0163",
+      "binding_sha256": "a09256225c7a49470cf17a3d98324512013780f6bcfa410fd41db2f784a3a2e9",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 164,
+      "record_id": "b-code-r3val-0164",
+      "binding_sha256": "5548e9d90c68b8fe8516d24a891e68f472092ab16aef46bdca4682fc0e227e9e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 165,
+      "record_id": "b-code-r3val-0165",
+      "binding_sha256": "414f6d2c1cd6174f68e46284fd7c09d464d695b6559a4cc6646732d0aab5b8a2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 166,
+      "record_id": "b-code-r3val-0166",
+      "binding_sha256": "7a2cd4584ed1c8987bb3b5fb7dc36e21a8d128dd395be25cc577ef6fd5927b33",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 167,
+      "record_id": "b-code-r3val-0167",
+      "binding_sha256": "aebe270551998945210cb95ccfa094abc2b7cd685ce27024ec7152f7f4478f1d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 168,
+      "record_id": "b-code-r3val-0168",
+      "binding_sha256": "e1457dfd3ef048b17f8f541bed5f4d02d6e2372c95e80a64fd650255ba21253e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 169,
+      "record_id": "b-code-r3val-0169",
+      "binding_sha256": "4a0fc8ff97ea7409873e16dbd88d0f029a8ede2b783577c0e127634bbc8ad583",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 170,
+      "record_id": "b-code-r3val-0170",
+      "binding_sha256": "e3083f41420fd770572c175299997565506f5edecc833be1ae65055909a3a9ed",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 171,
+      "record_id": "b-code-r3val-0171",
+      "binding_sha256": "4b0f881c1789f75d5c374532925317d96bd757828427a7f1c83b79533cb75ea9",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 172,
+      "record_id": "b-code-r3val-0172",
+      "binding_sha256": "b72df0fa15844c167a3f15fcce1fa529e79a7787445e7011bc86eaf428eb5196",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 173,
+      "record_id": "b-code-r3val-0173",
+      "binding_sha256": "311a7bfa2626eac885458ff72951f3eec800cfc3160516e0997794ff081fdb76",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 174,
+      "record_id": "b-code-r3val-0174",
+      "binding_sha256": "2ba803a8720a9f574ca78436431bc3dd49e965103bc8c351b14ae4871514bd8d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 175,
+      "record_id": "b-code-r3val-0175",
+      "binding_sha256": "20737255bf7a847eabf1ba854fdf52e60cc2e39f78021eceba92a7ec1053f126",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 176,
+      "record_id": "b-code-r3val-0176",
+      "binding_sha256": "1a87a92a3a64e81e0e2c57b073e8d13fe9980a29990a6fa159b07c130fa2e7b8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 177,
+      "record_id": "b-code-r3val-0177",
+      "binding_sha256": "e25584960d0f620909dd99e95010cda3720a2ed22352b358a9a0e26b9494cd75",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 178,
+      "record_id": "b-code-r3val-0178",
+      "binding_sha256": "140830e0c33b886c2f6f982ee4ec7af88bd98faa900a1cc35c35a06a97933aae",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 179,
+      "record_id": "b-code-r3val-0179",
+      "binding_sha256": "5526834fbb804b13965de453b6485360bd67d349f19a7d9ee65ea80133e8a3dd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 180,
+      "record_id": "b-code-r3val-0180",
+      "binding_sha256": "7e1364f5358ac78919cf15661b100ce2f229c60eec33009d5f620ab256c32e9c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 181,
+      "record_id": "b-code-r3val-0181",
+      "binding_sha256": "797adcdbd31168e58a40da2a353a2c3488c1b69444183dd9d569b74961a81e57",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 182,
+      "record_id": "b-code-r3val-0182",
+      "binding_sha256": "d1987fff35a4d117477795aaddf34bb741b67ae1fd7515f5da0c067de365301e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 183,
+      "record_id": "b-code-r3val-0183",
+      "binding_sha256": "a99be02cc5fe411079cb3a5c6b8753583c1ee15d90236be83a24fe9d1bae64ba",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 184,
+      "record_id": "b-code-r3val-0184",
+      "binding_sha256": "129f9fcc0b28edcd58b5f0c941627a15d49d9f704ffaab2ea6df68a634372531",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 185,
+      "record_id": "b-code-r3val-0185",
+      "binding_sha256": "6a9dc92f4c90aa8ee482f422f958df198e6cafa85e905501ae97b36301dac64e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 186,
+      "record_id": "b-code-r3val-0186",
+      "binding_sha256": "76bad292b34c9f3cd9952f6ec21b757fb3d28dad4c15730b40aff93f62429b87",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 187,
+      "record_id": "b-code-r3val-0187",
+      "binding_sha256": "c6eda321919c7379adf9723b1b362c718703e2ad64af231f79f5dcecacc8d7ad",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 188,
+      "record_id": "b-code-r3val-0188",
+      "binding_sha256": "cdb746cb9f065bf60f17a5c924114f17381f61da727d22a64dd2bd4181dc95a1",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 189,
+      "record_id": "b-code-r3val-0189",
+      "binding_sha256": "6ca723ab4042c99aaa6dda367655760b446fe87deac1ea146accf1782965ed6f",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 190,
+      "record_id": "b-code-r3val-0190",
+      "binding_sha256": "c3d5eadb97ba2fec7f907fffdaea2d8ca8395981bb6a2055c3faa46fbcf21d97",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 191,
+      "record_id": "b-code-r3val-0191",
+      "binding_sha256": "3cda9f0f0085a78514f3c4b40246222bada47b67b91251a116226cda3898dd73",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 192,
+      "record_id": "b-code-r3val-0192",
+      "binding_sha256": "220cdf9dd7960f7aa45ab8514d690a5b2063dea394553df29160557f81d82ebf",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 193,
+      "record_id": "b-code-r3val-0193",
+      "binding_sha256": "21fd26a1896670f38f684a928a73b9dc3e8922a62e6416abb0aee77a8ad3c732",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 194,
+      "record_id": "b-code-r3val-0194",
+      "binding_sha256": "acb922323a3ecd0b27cfa95083935851c62a63573f126da9ab9d35fca4909c86",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 195,
+      "record_id": "b-code-r3val-0195",
+      "binding_sha256": "fb7d205b018d56abad0e462727b6df302634a21edab8ebaaf643d3b73a51f671",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 196,
+      "record_id": "b-code-r3val-0196",
+      "binding_sha256": "af222a648e3b525daff8c1b8e605b24e06562671bbc82decf16a61df73b382f7",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 197,
+      "record_id": "b-code-r3val-0197",
+      "binding_sha256": "ab07400562e1baaad1743b5d078200810073c27568b8b7aefa84f0c5691a69d1",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 198,
+      "record_id": "b-code-r3val-0198",
+      "binding_sha256": "925894e36d5721ae6c588255fb62d66d70a8019fa05c99be43381e79692f611a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 199,
+      "record_id": "b-code-r3val-0199",
+      "binding_sha256": "9ce518357db504858714eedfd773ea325960b65faaec6d7690012e66b4ede13c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 200,
+      "record_id": "b-code-r3val-0200",
+      "binding_sha256": "489a6c4bf7811e7751744355a42ed4030b148231bbe534ef5fe6b0a53de381ab",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 201,
+      "record_id": "b-code-r3val-0201",
+      "binding_sha256": "f055e5a73ea7df016ba53d60ccfbf756a0457f55f57313548064308d14aa80ee",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 202,
+      "record_id": "b-code-r3val-0202",
+      "binding_sha256": "b9f2750b05dc877a1a94bdbf31bf9c88af08c17837b2947883fcf27f7c4702ea",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 203,
+      "record_id": "b-code-r3val-0203",
+      "binding_sha256": "a7c30b97740fe21a9973f2ef570c07f5ddeb585ace17b8a47c670485e9f81dd2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 204,
+      "record_id": "b-code-r3val-0204",
+      "binding_sha256": "6bb058ec870027b9d861fa66126690b8f14298300ec4238f314b7b1373b83130",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 205,
+      "record_id": "b-code-r3val-0205",
+      "binding_sha256": "d262f9f28b0afbf56991d99daa3e731975fccd83ec2a254d2cbe597982c4e571",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 206,
+      "record_id": "b-code-r3val-0206",
+      "binding_sha256": "e2a8dc3be2149289c288ebace91a64ee8a09e8406b6a1e71a2e1be3bf23f1a98",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 207,
+      "record_id": "b-code-r3val-0207",
+      "binding_sha256": "a16d2eed64b76e93b4fc2c4214628fe62b1b7dcfabdbad2fc945d283eeba828e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 208,
+      "record_id": "b-code-r3val-0208",
+      "binding_sha256": "38e5005c37762e4c37db4ff33a728b7d5602f906c8028c6aa45c641448b69fac",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 209,
+      "record_id": "b-code-r3val-0209",
+      "binding_sha256": "c94088107b34d43cc44013b302e02fb8d095bb5eba3b97199e81e9f5e13cd911",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 210,
+      "record_id": "b-code-r3val-0210",
+      "binding_sha256": "f566b1adcaefc5d93c25bc20b0e8360a7093a41e6b39f0847c177c88f74a815c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 211,
+      "record_id": "b-code-r3val-0211",
+      "binding_sha256": "3272775d6e8cfef3ac64c7e05ff1ab93d28cfb073ba845ddcf8355d7e6ef6926",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 212,
+      "record_id": "b-code-r3val-0212",
+      "binding_sha256": "6152ece53b416c2b77948f4d2767a0f4e0f3a7fc4d8e5048b1036ce6af324086",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 213,
+      "record_id": "b-code-r3val-0213",
+      "binding_sha256": "f6df2cbf08fd7fe3ec60b2d2d9e6bc94cc62e0b2438398823dabd93dd9e1f4e9",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 214,
+      "record_id": "b-code-r3val-0214",
+      "binding_sha256": "44588514e6b19ebf67aed6553568fb1b1fff47091c4e006269c5bc253076e2f0",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 215,
+      "record_id": "b-code-r3val-0215",
+      "binding_sha256": "f3825ea5a72ef529469bdfe21a6c51ce4a0a3f29f337a803e8cf57c2e148fffd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 216,
+      "record_id": "b-code-r3val-0216",
+      "binding_sha256": "cc2bd3048fecdea5ca0d49e3d5cc8ab5580d1e60ba0f5f1130869a9d66250b01",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 217,
+      "record_id": "b-code-r3val-0217",
+      "binding_sha256": "b5166e90470398f583b75f3603ddc4a658b3b889a56391151eb24e01e9ac4fcd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 218,
+      "record_id": "b-code-r3val-0218",
+      "binding_sha256": "cc4b61cb81b27f18a6d2aefd196eeb7672ff1093cf70c818ab5a7c559a1ccc8a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 219,
+      "record_id": "b-code-r3val-0219",
+      "binding_sha256": "14666bd5e6b51050681f49eaee63f9c11682f408cf5d285576075574044f4650",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 220,
+      "record_id": "b-code-r3val-0220",
+      "binding_sha256": "8ffc1cf957992cff949861d7b0304dee7143e5b19b2ce5ae17973df8119680d4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 221,
+      "record_id": "b-code-r3val-0221",
+      "binding_sha256": "bcff6465aaae640b02c910ad6892fe49c23b8d56c4774a85e87b3e2627ab40bb",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 222,
+      "record_id": "b-code-r3val-0222",
+      "binding_sha256": "c308ec21378b4be2224d576873536383c9db384350ef45682a02f06ed0d26e48",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 223,
+      "record_id": "b-code-r3val-0223",
+      "binding_sha256": "2bc568ba276092de48e3174837dd263500bd33bb5eb038ed8667861cfcd19987",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 224,
+      "record_id": "b-code-r3val-0224",
+      "binding_sha256": "ac4bdcc7b1ad02917471f7e7145378bfcf4b3b65c076038536e066d8ab0a8550",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 225,
+      "record_id": "b-code-r3val-0225",
+      "binding_sha256": "4e726b6e1133781b64f3ac3ad2b4ae04e69f0d9d9e7d12c0db3b65adf3d61f1c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 226,
+      "record_id": "b-code-r3val-0226",
+      "binding_sha256": "290502382065a76334a3a6373e6bee406ef4dab23ecfb6a9ba45f0d62605391a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 227,
+      "record_id": "b-code-r3val-0227",
+      "binding_sha256": "46ac1687780fbf914b7cfce4382c70425fbfad48f6270f246aa541440d3671cc",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 228,
+      "record_id": "b-code-r3val-0228",
+      "binding_sha256": "30d9c40d801f347ce17e0b85dd4db8bb92bf7f3a593005ec21d01462827464d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 229,
+      "record_id": "b-code-r3val-0229",
+      "binding_sha256": "38eab3e5e1409a47952cdfedb9df9de2160c5686b2c8387e2cf6cd9607b53eb0",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 230,
+      "record_id": "b-code-r3val-0230",
+      "binding_sha256": "81f9a307e521d36d9dfa52d6c1e731db95b93342cc6ad6bc99e083db306b9624",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 231,
+      "record_id": "b-code-r3val-0231",
+      "binding_sha256": "c86c1ebfb2ed0549e902c1754ce1173fa6799cb3d50e92c5d7d7d1a977b4d748",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 232,
+      "record_id": "b-code-r3val-0232",
+      "binding_sha256": "f6f461ade61142fb75927389e10befe53264c47482db7b5395a2c00c4defc845",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 233,
+      "record_id": "b-code-r3val-0233",
+      "binding_sha256": "164e2d65e6debcf4da5678f12a10ca040054b5d9dc713fbd646f862c8a2dd13e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 234,
+      "record_id": "b-code-r3val-0234",
+      "binding_sha256": "55c4d505d66e9871bda97186d49b3e1303e99c2b36c8bf34900add428db4be3e",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 235,
+      "record_id": "b-code-r3val-0235",
+      "binding_sha256": "c756497b76483fedf05a341a97bb2e50770b113c2aee9ae0505aeb9c39cc8979",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 236,
+      "record_id": "b-code-r3val-0236",
+      "binding_sha256": "f09a11d029b13580453c7b5411afea6603b26d8c1dec05b039c6c73c303c8305",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 237,
+      "record_id": "b-code-r3val-0237",
+      "binding_sha256": "50563a84923ef02dccdb9f7bea5071d6656fa676d76b7972834b7a6598ee9652",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 238,
+      "record_id": "b-code-r3val-0238",
+      "binding_sha256": "1e23f58770b972444ad89d532e115060577cb769c6c2ec7981e882cde5f9222f",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 239,
+      "record_id": "b-code-r3val-0239",
+      "binding_sha256": "148947ae9f02e60f8a36a1470138cd015138eea8e31a76e8118d7a30a3acfcbd",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 240,
+      "record_id": "b-code-r3val-0240",
+      "binding_sha256": "ddaa272aae084348e59cbe18a7176ec6cbc95aafb9928a798f64fe016edc309f",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 241,
+      "record_id": "b-code-r3val-0241",
+      "binding_sha256": "b586a77bf5128964798ff02f3dd298e263600590045d1b9f18283924425b57a5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 242,
+      "record_id": "b-code-r3val-0242",
+      "binding_sha256": "7035dcdb6e93e8905e17e0c2a9e9229696303f73a0bc54ffc3c70f123bd72abe",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 243,
+      "record_id": "b-code-r3val-0243",
+      "binding_sha256": "0f0bdd33b6917a4d4f52e3529325926bb912b6618906471307de81f4774d6e89",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 244,
+      "record_id": "b-code-r3val-0244",
+      "binding_sha256": "ec122304d392f251f4a279750e6bdf871c1b2489445acf7f9534554387de30f8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 245,
+      "record_id": "b-code-r3val-0245",
+      "binding_sha256": "507e48448b2a38cc3accf38fac8d54049f5eba004d22d503429d3b24b7befbab",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 246,
+      "record_id": "b-code-r3val-0246",
+      "binding_sha256": "2ea86056a3979128f759ef049d3772ceb0f7a5c498c4902fa340cf5033602694",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 247,
+      "record_id": "b-code-r3val-0247",
+      "binding_sha256": "46f8b49201dc8279bb2a9d89481d859a33bbfacc0bff0256cb47d576298803a2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 248,
+      "record_id": "b-code-r3val-0248",
+      "binding_sha256": "1e4c7e4b1a099bc75eaed1a1c4dd15ad20fce7208173324f4f895d0a007fbce4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 249,
+      "record_id": "b-code-r3val-0249",
+      "binding_sha256": "8de11d9b870543b0cb19b88563a5cd6e2601ba4e2850d7e1db3cd1f2733c637b",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 250,
+      "record_id": "b-code-r3val-0250",
+      "binding_sha256": "a6f47b591a39abc5dd313e19e9e6d0166ebca0eb613b240971c1dec18a34a413",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 251,
+      "record_id": "b-code-r3val-0251",
+      "binding_sha256": "c685b82d1dfb51dd914d8a47da8d9f2099d69e4d0bb54218178cc174a2bc5673",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 252,
+      "record_id": "b-code-r3val-0252",
+      "binding_sha256": "26c1d80780d5084cccb6e17d9e39203c23ec8c31865a31ad0156690592b02657",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 253,
+      "record_id": "b-code-r3val-0253",
+      "binding_sha256": "7963ab52712fa09701b0a1f7ef1645801569724c8f49b58efd995f9b8890c9fe",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 254,
+      "record_id": "b-code-r3val-0254",
+      "binding_sha256": "6175ee5eca18d105ad65cfb3f98529d4006f15f79a0806d79ff5c86ccdb3f361",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 255,
+      "record_id": "b-code-r3val-0255",
+      "binding_sha256": "83c95886d77ce29ddec957cac0209a405c8d39500e85c803f70d849ae74301be",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 256,
+      "record_id": "b-code-r3val-0256",
+      "binding_sha256": "9b0fb61602fea17c2991407334eb361c181b0fc64218d706f5869adca15c3fb2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 257,
+      "record_id": "b-code-r3val-0257",
+      "binding_sha256": "23e6538902ec9a16b34703eda6c38d4b0bce52823f8c3eae407437df751c77aa",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 258,
+      "record_id": "b-code-r3val-0258",
+      "binding_sha256": "b77064435ab8f2504f27e39f3b1a7329459b860fd230abbbf13f4dfb1eddc2cf",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 259,
+      "record_id": "b-code-r3val-0259",
+      "binding_sha256": "b26560972fbaaefb0b0526f8534546b48d1359cbaa83ec786785b6e9c7efdf10",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 260,
+      "record_id": "b-code-r3val-0260",
+      "binding_sha256": "3d5e54ec9083b7e1cb0dd8aafdd43d280c15444abb21a07d25a00e6530e7c25a",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 261,
+      "record_id": "b-code-r3val-0261",
+      "binding_sha256": "45a7de63b1c8a69d14cb7797a297745e39bee3798250f31f39faba65deffae74",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 262,
+      "record_id": "b-code-r3val-0262",
+      "binding_sha256": "dab73e920460e30add6ef417fea89bbaef7d62b78407c90381a8304516c37dd8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 263,
+      "record_id": "b-code-r3val-0263",
+      "binding_sha256": "6ce4ede0b6ac4e9aae63f45cf5e535c854303db8336765034eca1f5886db38e8",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 264,
+      "record_id": "b-code-r3val-0264",
+      "binding_sha256": "ed393fbfe0cc06301838dde65403aec72fb7badb6a3a19fa780526f794a22a31",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 265,
+      "record_id": "b-code-r3val-0265",
+      "binding_sha256": "0f6bd38b02e34ab205ee84d573e0cd83d5f596003961a1523de33ae31a953851",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 266,
+      "record_id": "b-code-r3val-0266",
+      "binding_sha256": "080d1112b22617adea2dd0033ceec6dfaa0877376c00eac802ad2e8682ccfb61",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 267,
+      "record_id": "b-code-r3val-0267",
+      "binding_sha256": "0f1da4fec1153b3b72dfffebac4556c34b6d782e5261b862cb85a8161f89bd70",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 268,
+      "record_id": "b-code-r3val-0268",
+      "binding_sha256": "16412a802e0ee8572c381d8fcf7cae510cb119829b9c530318bb671e23eb9001",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 269,
+      "record_id": "b-code-r3val-0269",
+      "binding_sha256": "f0248eba29d5e1424122c050bdc9965bd5f05c19a7a1812a9cb156080900f828",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 270,
+      "record_id": "b-code-r3val-0270",
+      "binding_sha256": "6ebde7510231488883ae05ccbc44ec0822ed1b4df79236e6cc7b1a4bccc5bdb2",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 271,
+      "record_id": "b-code-r3val-0271",
+      "binding_sha256": "016b49577ed0865c8c91ffe364b070f02638dfc06b6822517ddce47796d0964c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 272,
+      "record_id": "b-code-r3val-0272",
+      "binding_sha256": "09de02e7ba978042384c97f4f7c6045cad1ac09e34077079886d05a2df850cf6",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 273,
+      "record_id": "b-code-r3val-0273",
+      "binding_sha256": "4ff9f37f2bf7c1b6cb44419c08dc414ff740d0dd99c21c66beeeb0fbacc9b288",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 274,
+      "record_id": "b-code-r3val-0274",
+      "binding_sha256": "61da0fa5410cf52448b894b78ed340b686a8b4e155a81bdcdd07b680cd6ef50c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 275,
+      "record_id": "b-code-r3val-0275",
+      "binding_sha256": "37addd9f3bdd5fb71b672f0917e362110eb27292d38feda10b7c00a8ff8a25b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 276,
+      "record_id": "b-code-r3val-0276",
+      "binding_sha256": "f30675e5210cd054fe172e3e87a5064dd08e8162239f91904f5e0c9b1d2ea2c4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 277,
+      "record_id": "b-code-r3val-0277",
+      "binding_sha256": "8382169eb8ae8f551fc817f296a091e50063cdf2dced6aaf16c8d2432b485786",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 278,
+      "record_id": "b-code-r3val-0278",
+      "binding_sha256": "61c61bc390aa10a0fd2aeab60d2699f6dbaf3e56b8aac3e7015e81bd94c04c93",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 279,
+      "record_id": "b-code-r3val-0279",
+      "binding_sha256": "d0a8ab04ac27a114ac1f447f87823060a26407a2edca4d2b3b5a993329bc6570",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 280,
+      "record_id": "b-code-r3val-0280",
+      "binding_sha256": "8885a8570274d62b23fd0b9312c0246c7320dff46627851eddf826b6b1bb2145",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 281,
+      "record_id": "b-code-r3val-0281",
+      "binding_sha256": "5fd2cbfc6a771d028c87f49f5e29b6641f8bce62367b25b430d0be68599e64af",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 282,
+      "record_id": "b-code-r3val-0282",
+      "binding_sha256": "1833e9d4f5c5b01b26ebce440d2ac8afaa148def2f606c3ef8294f7521946969",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 283,
+      "record_id": "b-code-r3val-0283",
+      "binding_sha256": "cacbe72b5b5e46f29194963a85ddb60f20d6cde11088f346d032d6fde7689048",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 284,
+      "record_id": "b-code-r3val-0284",
+      "binding_sha256": "877203acddad722d0623844f64a2cd05fedc329184c1476f77a95d68f6c1ae2d",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 285,
+      "record_id": "b-code-r3val-0285",
+      "binding_sha256": "95964f68ef18954757fbe16d8c08521ab1512d11ee4e5ab7e9385e39f47fd8ee",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 286,
+      "record_id": "b-code-r3val-0286",
+      "binding_sha256": "468365559ec28fd0aff666065317ec21332ca13ee3fc7ea07a95a583fdad67c5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 287,
+      "record_id": "b-code-r3val-0287",
+      "binding_sha256": "35fd7af7c43704e677db63c9b11906429114b898da0560e5459e7291d45d8956",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 288,
+      "record_id": "b-code-r3val-0288",
+      "binding_sha256": "654684852271b421a39101273b7f24e6856e06e39a77df992a5ffabeba640932",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 289,
+      "record_id": "b-code-r3val-0289",
+      "binding_sha256": "d4b9b58221298ef4f950a60933e57b4779ea1d1122d5d2b550bf3614352a6091",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 290,
+      "record_id": "b-code-r3val-0290",
+      "binding_sha256": "4593b44619ce8b3bc5fc55d9b2d959c4ede6112831e80d22f66f3aebe6b73221",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 291,
+      "record_id": "b-code-r3val-0291",
+      "binding_sha256": "30829c221f4947ed89c42e8654c0d649357c6a178f4e3515d612581b8c2c05e4",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 292,
+      "record_id": "b-code-r3val-0292",
+      "binding_sha256": "670d7d7dde33f6fe9c2cfb79b2e86cdf1fac410da97a6180321db32575d64890",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 293,
+      "record_id": "b-code-r3val-0293",
+      "binding_sha256": "e932872359d1efc76e4b8d4771d3a993fc44c539c7647f8a3b2bcaa6b214ef79",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 294,
+      "record_id": "b-code-r3val-0294",
+      "binding_sha256": "d818f37305411496e26dd2d1ef54b6b20578f5540a561b639babdf787965a0fc",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 295,
+      "record_id": "b-code-r3val-0295",
+      "binding_sha256": "5362aace4e1ad0119f9f68d505549341dd9f71f0c58ec8efab5ae31c3b1a03c9",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 296,
+      "record_id": "b-code-r3val-0296",
+      "binding_sha256": "a761fd57f1529560a2384d6d4546159b20fdcac3a1281b9ec7d92498b5887a7c",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 297,
+      "record_id": "b-code-r3val-0297",
+      "binding_sha256": "92088797d0baf7a133cc98ba87bee1624dea5071574dedd49e860c96dde9d7e5",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 298,
+      "record_id": "b-code-r3val-0298",
+      "binding_sha256": "cd22ffabf3c68a639ba72eaece1348f3ff69106f92927786964a243d67eebc70",
+      "source": "new"
+    },
+    {
+      "sample_index": 0,
+      "ordinal": 299,
+      "record_id": "b-code-r3val-0299",
+      "binding_sha256": "f48e5d6bc8cbd8c8a27989aac65ed0a24bc4dd4943efec79d2418336f7aed9ce",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 0,
+      "record_id": "b-code-r3val-0000",
+      "binding_sha256": "75382bd0d19127367a205ba77cabaa42cd03d5191df3868fad4c140a335663a1",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 1,
+      "record_id": "b-code-r3val-0001",
+      "binding_sha256": "3825b163d4b0140c71709f90b8ca51bccf2b0e5e7dfb6d22a119c12ef0c579d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 2,
+      "record_id": "b-code-r3val-0002",
+      "binding_sha256": "f8f15f88f6a5a214d777ad57bb870d03cb41b8169920e6c4222c75f8c2df6323",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 3,
+      "record_id": "b-code-r3val-0003",
+      "binding_sha256": "6b6d8039d7438f18e66c1a947cdcaf487fe7ae9ffc341c255af044437083dd79",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 4,
+      "record_id": "b-code-r3val-0004",
+      "binding_sha256": "5eefef69399b5a1654077e00d64c54674d81cdd5a49da9ada7614badaf1d344e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 5,
+      "record_id": "b-code-r3val-0005",
+      "binding_sha256": "eb120450c9453d84933121fb67c4a26508b3f8c8ad839211d816e3d7d0282957",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 6,
+      "record_id": "b-code-r3val-0006",
+      "binding_sha256": "507fe3437ce7100bc7fef6d00abf8aa80a2a385f53a4cbb0a01ee03855bc90bd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 7,
+      "record_id": "b-code-r3val-0007",
+      "binding_sha256": "7cdfd010fd48967e3bb3807a04e49a4da5b3b808d99a44a38ed9e537109de2ad",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 8,
+      "record_id": "b-code-r3val-0008",
+      "binding_sha256": "cf893ee8e032e93103afb334bc14e96ffa52cca3fe669418941178b29f77ac15",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 9,
+      "record_id": "b-code-r3val-0009",
+      "binding_sha256": "8fa8ef66a83f56bc4482d64d0f857a5013a28a44bbef5f04df8fa8ebee28562e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 10,
+      "record_id": "b-code-r3val-0010",
+      "binding_sha256": "9701ce7a9ac54acd2657e163f1e60a9d4911beb34076d35ec0c1f0af0d4fbe88",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 11,
+      "record_id": "b-code-r3val-0011",
+      "binding_sha256": "b63e669391fc6547ab5d55b6b036b2c0fd1b751d63b06f2fb39ba459ff767aea",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 12,
+      "record_id": "b-code-r3val-0012",
+      "binding_sha256": "d38a27831b80f41bd3dab8a6c7762fdf8f073e6e1e5f5e1c747ae296d5e82db6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 13,
+      "record_id": "b-code-r3val-0013",
+      "binding_sha256": "1fdf3f4ee667c3a1fb5418771eff1fdcdec1eacecfe6a22498c659c3b8acf5b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 14,
+      "record_id": "b-code-r3val-0014",
+      "binding_sha256": "94f4033e3a1714b84ce4e5f9341f5462ca77c303f433ee8e855102d9f7a8ae38",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 15,
+      "record_id": "b-code-r3val-0015",
+      "binding_sha256": "3d822e6bc634824152ea6a96d135ce9b61969851c3b395ebb70377195a1e4407",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 16,
+      "record_id": "b-code-r3val-0016",
+      "binding_sha256": "892e481b719ae578d43ab28ad4a28d2e773a63f87d9ce270fb58a571fe8bee29",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 17,
+      "record_id": "b-code-r3val-0017",
+      "binding_sha256": "d6139498ee1bd12f1c4cb6be6581841e75bb0896b1853437787b8abb705e0c35",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 18,
+      "record_id": "b-code-r3val-0018",
+      "binding_sha256": "31477ce9cbcf79c5f5e81eba361854a7ebcdaaaf145fe44bd36edd0020128fe3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 19,
+      "record_id": "b-code-r3val-0019",
+      "binding_sha256": "5f5b30d6586cd30e3e1c9025274a075d3cb3322ee4148c01703907c2acb11916",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 20,
+      "record_id": "b-code-r3val-0020",
+      "binding_sha256": "7a15d2d2afda334923d5c4a502a9d00cb1205642e5894a387cdcdc720317157a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 21,
+      "record_id": "b-code-r3val-0021",
+      "binding_sha256": "88cb62873963cae2928b8da33c5dfe14e03de14a202690c8ba678e90b595afc8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 22,
+      "record_id": "b-code-r3val-0022",
+      "binding_sha256": "93f74f14ab596e92f8fb493a7e466860e7cc82ec0599fe5c5b3a7fc98c15313e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 23,
+      "record_id": "b-code-r3val-0023",
+      "binding_sha256": "df9b2bb721f1f25019f035bd0dbbb92b7ae9518129edc57c1c13599d3d8de8f3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 24,
+      "record_id": "b-code-r3val-0024",
+      "binding_sha256": "edb97bdb5b33033b9424a6c49e76eba8bca111cf38dc9879218232b4eb48f748",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 25,
+      "record_id": "b-code-r3val-0025",
+      "binding_sha256": "2f7ef2d9f56bd7cafb9912cc55ef26ca3046e11a1e146e49f7a4f81253ab90b2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 26,
+      "record_id": "b-code-r3val-0026",
+      "binding_sha256": "4707b3a9e3977061033b9e68bffed07c59230d9eefdd5a301091bf0cddd169ef",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 27,
+      "record_id": "b-code-r3val-0027",
+      "binding_sha256": "2319075e27e8b5d49b85dca90dd604efdb19e1d858c7820fd8d80a52910d3127",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 28,
+      "record_id": "b-code-r3val-0028",
+      "binding_sha256": "5891121beb12b811c1b4733dbc293d2e8ae0c8742775b3cbbdcc4fe5cc4c2866",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 29,
+      "record_id": "b-code-r3val-0029",
+      "binding_sha256": "ac100213c2985a06d6b4740f3a14b22b7090dbd7114b705d9fe9641d5351c17a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 30,
+      "record_id": "b-code-r3val-0030",
+      "binding_sha256": "61555b9781f2c0fa9758d97962145502dde279f07b6321aec529ea5c31a0afb7",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 31,
+      "record_id": "b-code-r3val-0031",
+      "binding_sha256": "b4c54c9eaccf63857aed96f5ddb8c8179539c32b9dad0f888b311dfc16f512cb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 32,
+      "record_id": "b-code-r3val-0032",
+      "binding_sha256": "7f992a355a0d51a9e125bde6c8525335a842cb5569d97657901a6481bb12dde5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 33,
+      "record_id": "b-code-r3val-0033",
+      "binding_sha256": "0dc5bec9a6d1257ac056c32c710b3266f7103f652261305f7250dfdf90eacae5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 34,
+      "record_id": "b-code-r3val-0034",
+      "binding_sha256": "d1b6ea5ab2fa8d3b44b6947141df85fa26e93d0389f75688ff2142d11fda86cb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 35,
+      "record_id": "b-code-r3val-0035",
+      "binding_sha256": "9f881de248b0c7931b6e5cca9b8f144053c3688e33471f13f8022e050924e147",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 36,
+      "record_id": "b-code-r3val-0036",
+      "binding_sha256": "6a1e58e51a9b44a064e766e4a2b68d340d450686e2bd154fbf57aa3128a0fb03",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 37,
+      "record_id": "b-code-r3val-0037",
+      "binding_sha256": "fbfa6297e9c23ce4feaf7dc6fb716e7c72510011f120100fdff51f3699b222ce",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 38,
+      "record_id": "b-code-r3val-0038",
+      "binding_sha256": "5ec74bf63ce639d644926d2a71eaeaf53235d4ae0ebf97e676de578a09a09ed2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 39,
+      "record_id": "b-code-r3val-0039",
+      "binding_sha256": "e070dee1f0228edbd6f463b6ff4ff6c748a4abd92f5acde2319580dab7c2a04c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 40,
+      "record_id": "b-code-r3val-0040",
+      "binding_sha256": "18ef6aa18019a7664b619dbffe3b1c727169647a13d7ee7adc7940a9f307f69e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 41,
+      "record_id": "b-code-r3val-0041",
+      "binding_sha256": "7f0ad76fd77c8a0d36481138f9c6cf6a4f9d028d7f2903224200dc58aca85dca",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 42,
+      "record_id": "b-code-r3val-0042",
+      "binding_sha256": "a1eb3238c31dbb943a0c8f026df190b647926219ab0f4fae61278883069e2e1b",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 43,
+      "record_id": "b-code-r3val-0043",
+      "binding_sha256": "ef9c826f629a98fa7845b610507a8e2e91fec875876a0d97985e65bbc42247d2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 44,
+      "record_id": "b-code-r3val-0044",
+      "binding_sha256": "47a6e0d3d52db2040b8ec9ab69095238819c53e911744ea06c7616af1454f823",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 45,
+      "record_id": "b-code-r3val-0045",
+      "binding_sha256": "69fdb442ad58d9688f145bef1d565174223d0b0a66fb6e9a7905d7b38523d4b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 46,
+      "record_id": "b-code-r3val-0046",
+      "binding_sha256": "25ceb73993d4c9258522c0d7faf3c6ca18bb11b63582340af6b237800ad17ccd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 47,
+      "record_id": "b-code-r3val-0047",
+      "binding_sha256": "d9b5c451149fbb5ae77ebfd2d5848b5f3a8d05eb199964ac56a6a9c937c61229",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 48,
+      "record_id": "b-code-r3val-0048",
+      "binding_sha256": "6169a451b32e9b56de47401b13aa49ad4ae57eb3ed674d1209eee888aba8b337",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 49,
+      "record_id": "b-code-r3val-0049",
+      "binding_sha256": "e453f113186b3622d92777ba117151f17ea804719316a3bba58a843fff43a7a1",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 50,
+      "record_id": "b-code-r3val-0050",
+      "binding_sha256": "05d50d869bf1ee295023bf93e9433bef829a04c2c562bf006c0ddda4b16a58b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 51,
+      "record_id": "b-code-r3val-0051",
+      "binding_sha256": "db673ac1501274a41635afb889b5d6aa354eaa8d7be83200fe94f99825754c1c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 52,
+      "record_id": "b-code-r3val-0052",
+      "binding_sha256": "afe245ed2935624083f88d9fdc1eef445969e1e431a4b6b50c758f4e6541d039",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 53,
+      "record_id": "b-code-r3val-0053",
+      "binding_sha256": "54766fa452d4021b6eb1f3a256e205e69e4da7da81805bb9bf9a1ec8044397e8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 54,
+      "record_id": "b-code-r3val-0054",
+      "binding_sha256": "9ad1e1c985b900c5eade0dc76c5946e71be718467573cc98a02ee11e8a082d83",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 55,
+      "record_id": "b-code-r3val-0055",
+      "binding_sha256": "934f14c4acf64c197714e9a0f8dd8139549b0d41293fc158b884a625a693688c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 56,
+      "record_id": "b-code-r3val-0056",
+      "binding_sha256": "468d303839da52a2eaf6752ee1199a6a22027ba522224d01e54f396318f477c0",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 57,
+      "record_id": "b-code-r3val-0057",
+      "binding_sha256": "05c8bef056e2b865f404abef2e4507fb2046d59638503973bc024651b83670b9",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 58,
+      "record_id": "b-code-r3val-0058",
+      "binding_sha256": "9c9a0533772dec8e6ba103e5751825f33ab8f41937e24466fbeb5afe3f9873eb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 59,
+      "record_id": "b-code-r3val-0059",
+      "binding_sha256": "66ed647b09eed265b6a6713c920bdf198ceca8bc8137f91dfe3cd9181c4946fd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 60,
+      "record_id": "b-code-r3val-0060",
+      "binding_sha256": "87764691141b83f421e51e947be7d39572756d79dd779932301340e7b2f28876",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 61,
+      "record_id": "b-code-r3val-0061",
+      "binding_sha256": "2604294fa021871a176fec3defe02c0100157417c075c8e64bb13d21ff8644fb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 62,
+      "record_id": "b-code-r3val-0062",
+      "binding_sha256": "8c78e50e15daf03ffb8c17cac111add374319306c30ce7bd0955905b5b468426",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 63,
+      "record_id": "b-code-r3val-0063",
+      "binding_sha256": "6d544e920c00d268351f2c70f16da74991ec1db4b0abebc2a89e4aec7b11ef77",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 64,
+      "record_id": "b-code-r3val-0064",
+      "binding_sha256": "c282fdf875ae19b52edb0fd9111091fc0b2045ee738bf049cb3f65b8e5f10d41",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 65,
+      "record_id": "b-code-r3val-0065",
+      "binding_sha256": "f3c04f0f61d3d76233682c7964052e10cd946e82d06389b79579a1d7b0eabb75",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 66,
+      "record_id": "b-code-r3val-0066",
+      "binding_sha256": "b001db0227e815383c762139b6ed02dd87d7ae77590739e8bd5061ce04cec50f",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 67,
+      "record_id": "b-code-r3val-0067",
+      "binding_sha256": "7991af31624cc7207e86037beb3ab0ae0b15dc3dbf53d0327c73aca279e53cb6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 68,
+      "record_id": "b-code-r3val-0068",
+      "binding_sha256": "91f5f174fae2316a970a2c6355db01506ecd7d02133492ec3b75c1f0298988a4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 69,
+      "record_id": "b-code-r3val-0069",
+      "binding_sha256": "5062bcc5ad4adf91be4e2852bd058c458dbd99c74371b85b53557fba35863ce3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 70,
+      "record_id": "b-code-r3val-0070",
+      "binding_sha256": "be0ce76c118430cc9eae064064c4c8eceb0b63c22ca49950ea4cf399f3162eb3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 71,
+      "record_id": "b-code-r3val-0071",
+      "binding_sha256": "17bf6bd2f3bd8730797a051253ac27f390bbe59801e3ee36a680a440a6fb689a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 72,
+      "record_id": "b-code-r3val-0072",
+      "binding_sha256": "d799299a3600e54338c4df7cdfed1ed3472a62de48155483e5f5315dd96f5848",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 73,
+      "record_id": "b-code-r3val-0073",
+      "binding_sha256": "f936bc7b9e853e55d81bf75da47838e52ce0b88a72bee5f9add3f7825536090b",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 74,
+      "record_id": "b-code-r3val-0074",
+      "binding_sha256": "caac6f7d856e72ea7b16b8018f962e1c71c9c6e7434d500c376859f200d66f1e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 75,
+      "record_id": "b-code-r3val-0075",
+      "binding_sha256": "da1e5280003672da9d08f08e8e34c18a6764372ebd5cb1d34c8fad08cb60cc6c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 76,
+      "record_id": "b-code-r3val-0076",
+      "binding_sha256": "6efbff71ca780def64afa14133f3acb21724252ab6130753cc2fd79712097b90",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 77,
+      "record_id": "b-code-r3val-0077",
+      "binding_sha256": "a33be75fd026f0e2a26642bfb21e4d708e883ca3f6657389b1001f78879f3497",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 78,
+      "record_id": "b-code-r3val-0078",
+      "binding_sha256": "fcbe138b90c7c1fedee062239525f0c2c2241278f50fd1b5af59cc4215bbb0f0",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 79,
+      "record_id": "b-code-r3val-0079",
+      "binding_sha256": "a15616ff1013aa9e4ddf7c0b97282c9a6bc2c56d418bbb2df59ce51f2f1ebdbe",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 80,
+      "record_id": "b-code-r3val-0080",
+      "binding_sha256": "c4426e39432aafb40d730b60525a3468bf46b2770efc32a6797e285ddb4b26d8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 81,
+      "record_id": "b-code-r3val-0081",
+      "binding_sha256": "bec28c618b99d80df5cdef3e8aa52f806be481d138e1ef6e051c94a58b558167",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 82,
+      "record_id": "b-code-r3val-0082",
+      "binding_sha256": "450c313f225a18aa9f429cc1ebf6ee306f6d5fdc2433a2d84658ebad7fe42f67",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 83,
+      "record_id": "b-code-r3val-0083",
+      "binding_sha256": "0a7493fd7584b8a48bc980b88ede150df40e21c25e30e5838ea6fac994cb47fc",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 84,
+      "record_id": "b-code-r3val-0084",
+      "binding_sha256": "276d7abba81658bfa60b108654e716a323531bed513ad4f538ecf8c7aba4fa07",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 85,
+      "record_id": "b-code-r3val-0085",
+      "binding_sha256": "c4fb072fd2ea62c05b69c32328d901e1ce3eec2e0c92a342de557122dbf67dee",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 86,
+      "record_id": "b-code-r3val-0086",
+      "binding_sha256": "182c7da734882f0a3a60e9b3415641558dba3a172ae87d6077fe7e6a8c490cc3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 87,
+      "record_id": "b-code-r3val-0087",
+      "binding_sha256": "ad8d2c11f5c709768d1c94ba83e1ac754b304dea8370356d4d3e0c8e5639c893",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 88,
+      "record_id": "b-code-r3val-0088",
+      "binding_sha256": "b7ab847322d8d52572d43cf715c9f46c3d8d3b0ee73d3a95e1a5c7f59ff37673",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 89,
+      "record_id": "b-code-r3val-0089",
+      "binding_sha256": "9fd5504dee905922183fd4f0752c833cb6912141a1325ff7fe85acf69e28e1c8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 90,
+      "record_id": "b-code-r3val-0090",
+      "binding_sha256": "c7222fc5916f3c4021dac21ee927bdd786e0b7077a8ebd31e808868c4fe299fb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 91,
+      "record_id": "b-code-r3val-0091",
+      "binding_sha256": "dd31c9b8b943f413939a020235241a797320878e799366d2c9d5094d07559aec",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 92,
+      "record_id": "b-code-r3val-0092",
+      "binding_sha256": "06e69a24aa2e9782b41fa9a3a483ad34812981403805326db86993497889c69d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 93,
+      "record_id": "b-code-r3val-0093",
+      "binding_sha256": "66066fd21c7895495fe11838b852e03b1b8688fcba092e5030703b721d3824c6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 94,
+      "record_id": "b-code-r3val-0094",
+      "binding_sha256": "533a22cf39ced5e4a238898daacd27e39b20cd115f40bf989f78cbb776a6ca81",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 95,
+      "record_id": "b-code-r3val-0095",
+      "binding_sha256": "179ad78e68712810314573058ee2f292d4ab15c4645c4702bee86557b5ab56a3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 96,
+      "record_id": "b-code-r3val-0096",
+      "binding_sha256": "bc77001bb9657b16cc41dd72070ca4e0d9e042a2b78e019209a767ec70fa3b2a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 97,
+      "record_id": "b-code-r3val-0097",
+      "binding_sha256": "a20a7c80e4f4941bbba6eb576785332de0af38bea7b2a5b057471c99ac05867a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 98,
+      "record_id": "b-code-r3val-0098",
+      "binding_sha256": "5591ce83ae0da32063ff335f7579a84c955711732e017566b3268451c10841bd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 99,
+      "record_id": "b-code-r3val-0099",
+      "binding_sha256": "8d370c2da0327f80376b856f2808d08e4596e936e9ab35496ad72676ad9f9e08",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 100,
+      "record_id": "b-code-r3val-0100",
+      "binding_sha256": "6f4b41db2ac6dfad8ad4894d68de8e11cfea663dcd55005148f5b7f79ddcc7da",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 101,
+      "record_id": "b-code-r3val-0101",
+      "binding_sha256": "68061a9ec040d58581c9b5d8df6b6b0e94af222ac4f74dc285d79e7ebd3ea99d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 102,
+      "record_id": "b-code-r3val-0102",
+      "binding_sha256": "c6643e1f5cf3111e5346914891233eed20dc7025c609ff4211fed1e390767b97",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 103,
+      "record_id": "b-code-r3val-0103",
+      "binding_sha256": "424ea385a0223ad6aa5d064e508cdd7cb9bee6da5b17509cae45cb57df26aaa4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 104,
+      "record_id": "b-code-r3val-0104",
+      "binding_sha256": "780f856f883cff5c919b798e077cebb38815f219585e55bf2077130cdfd2dae8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 105,
+      "record_id": "b-code-r3val-0105",
+      "binding_sha256": "ffe42e71ecb1c3c36c594f353286b9e4030ab50b4335dd4d3bd0996d704e7591",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 106,
+      "record_id": "b-code-r3val-0106",
+      "binding_sha256": "fbea0a2a8f5ec541dcf67ff9038bc28ade0461b5ae4916e7bd9b89264bbb8e8a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 107,
+      "record_id": "b-code-r3val-0107",
+      "binding_sha256": "cda1796d030ed65582ba969d1cdd6cbd81ecef4ed99f8db692f53c159f7f239c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 108,
+      "record_id": "b-code-r3val-0108",
+      "binding_sha256": "25daab7e38a62c5a614227d0c3e3f1274483be145ef1b7cdfc64655c472d04dc",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 109,
+      "record_id": "b-code-r3val-0109",
+      "binding_sha256": "b531a4ba6e2e216b892aeb41025ad0f43af72babbaec0b03b3fde441ff89757c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 110,
+      "record_id": "b-code-r3val-0110",
+      "binding_sha256": "8ffdbffe99cff0437df7428c9681626b3b9138c7ade1b6d3ddb017ab0d27c945",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 111,
+      "record_id": "b-code-r3val-0111",
+      "binding_sha256": "59e87641eddcedd84ed045f5087d9e26f1328694d17fe905012829340a26400a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 112,
+      "record_id": "b-code-r3val-0112",
+      "binding_sha256": "abd72f21a3eb087ad4cd07705a6ce254868242078927326e211809c198dc3e48",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 113,
+      "record_id": "b-code-r3val-0113",
+      "binding_sha256": "b8d4ce1b198ff9670ee0c547c6cbf92119881be8b89b939277c053668233b503",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 114,
+      "record_id": "b-code-r3val-0114",
+      "binding_sha256": "fa54fcc33cd499d780bef751b900412d0c64e2fae45751392920e0867713311c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 115,
+      "record_id": "b-code-r3val-0115",
+      "binding_sha256": "5fcd51ca90ee32bb3fe8a2866d552d5cdc3a42001bd04e811c861a4112e126eb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 116,
+      "record_id": "b-code-r3val-0116",
+      "binding_sha256": "71935fd40c66d0ea030db7b14517b42b69c4c55ed88c511c9d9b2bc9c7b1951a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 117,
+      "record_id": "b-code-r3val-0117",
+      "binding_sha256": "5918401cd55fc14a1bf9e92290d0be449f05bacfa3157ac208cf938d8e2e853f",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 118,
+      "record_id": "b-code-r3val-0118",
+      "binding_sha256": "a76d32d8382f9a43dcfad14bde115a4d3c20f3c160a76672a7948b03a004c461",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 119,
+      "record_id": "b-code-r3val-0119",
+      "binding_sha256": "a3ef09249fb10ac5622e638b75f304c5c2c80e71e2d14498a1e2c26fb1345cd8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 120,
+      "record_id": "b-code-r3val-0120",
+      "binding_sha256": "99afd5983e023dcfb9a6c9571ae6144ba62e954679361b3f94438cb664655f24",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 121,
+      "record_id": "b-code-r3val-0121",
+      "binding_sha256": "afa363cbd8dade389c06a5826027b1963570b15b8703d04d30e6820c09f60b2b",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 122,
+      "record_id": "b-code-r3val-0122",
+      "binding_sha256": "ed8c486bf4f0ad3a2d72370be7ad8d32b6865639dd3e05e03c235f30c74649d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 123,
+      "record_id": "b-code-r3val-0123",
+      "binding_sha256": "760097d23212885d601b716c1530ce7893349d52ef1cefe9be034777f29454ee",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 124,
+      "record_id": "b-code-r3val-0124",
+      "binding_sha256": "0b62de129f264314dd28e9135e50df938141b8eaedf35105ad2d41ed46c1e2ca",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 125,
+      "record_id": "b-code-r3val-0125",
+      "binding_sha256": "d8e9c377a5a1ce91fb42424ad1af6b00de28dac2f9b58b8fdb6cae939c6d3473",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 126,
+      "record_id": "b-code-r3val-0126",
+      "binding_sha256": "6ab06c67f1f10f1e66598478cb3a344bd74f84e3e85e58aa7705e279fc664058",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 127,
+      "record_id": "b-code-r3val-0127",
+      "binding_sha256": "7bd5da74752bed776b3a41483b5ee79ac118f1741645fcc65ec310a380f4b2b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 128,
+      "record_id": "b-code-r3val-0128",
+      "binding_sha256": "d9474484a3dd957edf4a7500ec6253c1cc2af9d72ea21abd7816d1002d09a78d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 129,
+      "record_id": "b-code-r3val-0129",
+      "binding_sha256": "dd7a8d1e9fc0464f17449df1e172c988e3f11f013c22b9487bbda24e3e9762a6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 130,
+      "record_id": "b-code-r3val-0130",
+      "binding_sha256": "38940540ab59436d0fecca2b9456a614997b7be9cb5641192656425288946d95",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 131,
+      "record_id": "b-code-r3val-0131",
+      "binding_sha256": "c0e95e906fc6348530abf5965c041ee91a02c1a71f1603fa125d0c97dad4202f",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 132,
+      "record_id": "b-code-r3val-0132",
+      "binding_sha256": "7023e9f5f1d5b935f5e9e0de6dfb02f08dd6ac746a0fad295fc7c37fd1d96772",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 133,
+      "record_id": "b-code-r3val-0133",
+      "binding_sha256": "a0d18810109c41f67fcc43ce3a22ca1086c38d61fee29e7e08e0cfef3ad93397",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 134,
+      "record_id": "b-code-r3val-0134",
+      "binding_sha256": "a67c9c285d967e4639eaf23e4f3e754a0c6723b5cbd126248f8795cf05c2d6bf",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 135,
+      "record_id": "b-code-r3val-0135",
+      "binding_sha256": "1333d5443b698a03d2e4dabd8c40c011007ed8e0c6c00a05975e333d4899e52a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 136,
+      "record_id": "b-code-r3val-0136",
+      "binding_sha256": "8b8bc07bc65424d208b612c066acdec7fc4be0c6061a012fa824653aaa17ce95",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 137,
+      "record_id": "b-code-r3val-0137",
+      "binding_sha256": "41863b7d883f0b8eba3774f967dcd451344876819ebc471c1b1f434ee1c10174",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 138,
+      "record_id": "b-code-r3val-0138",
+      "binding_sha256": "edd645ac3d1190742a613800d82096eaaaf801042eff61783106e9b62068373e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 139,
+      "record_id": "b-code-r3val-0139",
+      "binding_sha256": "257a1f6de893c4b8d7e59c35ed526926411b9df99a9f9cbcbd5ebeaa4899ac7a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 140,
+      "record_id": "b-code-r3val-0140",
+      "binding_sha256": "a693117a75b63b723be484faf4381bfed7b644564ab74df7046af60cb6d2c733",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 141,
+      "record_id": "b-code-r3val-0141",
+      "binding_sha256": "f4b3fef5c51f478fe9c607b13cf7a9795085155c69cb16eaaa234dd8486b7769",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 142,
+      "record_id": "b-code-r3val-0142",
+      "binding_sha256": "b2a79dd3219a20ac525d6d81fdd56b3d711a5ba33c18da749df70fafff2b5db0",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 143,
+      "record_id": "b-code-r3val-0143",
+      "binding_sha256": "1c30ea5e41a4c30165ce033450ac1df1ae7152e6ca9defa69559f595fc35c8f6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 144,
+      "record_id": "b-code-r3val-0144",
+      "binding_sha256": "cbb2705f42f3c343d436894fa6a6234a3e80ca6b39cfe477faad483f162ebd5c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 145,
+      "record_id": "b-code-r3val-0145",
+      "binding_sha256": "f536f643d1a9d023887dc76b2e2983852f9a04c0347228a0765d657046b40920",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 146,
+      "record_id": "b-code-r3val-0146",
+      "binding_sha256": "f3e2b50d630e21b3c0641f4a0584b51773770b0e4d371ac1470b5fd430585839",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 147,
+      "record_id": "b-code-r3val-0147",
+      "binding_sha256": "dc04a69a7ce882b0b68e890214316ea9d50687ac2d8d25d0340426c556df634c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 148,
+      "record_id": "b-code-r3val-0148",
+      "binding_sha256": "6de6f5e9de508bcf8e3d6a4583e3681259c85b492ea9597ef9aaef813eed323d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 149,
+      "record_id": "b-code-r3val-0149",
+      "binding_sha256": "2f26a64f9acb94623a3a73e3f5f313fda3724b8621c11522049d30b953b79929",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 150,
+      "record_id": "b-code-r3val-0150",
+      "binding_sha256": "fddc9e7707fff440ef5b9a9c733ae930bbac20843533b58b7c34fa8a55685a29",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 151,
+      "record_id": "b-code-r3val-0151",
+      "binding_sha256": "352223145bf6584557b567001ac3f1c88f55cb7e93ed1b19fbc24a36d5b871ec",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 152,
+      "record_id": "b-code-r3val-0152",
+      "binding_sha256": "33eeb467c8bd2e873f6498f994fb61ea4a1a8283bf66932b4e97715c05870b78",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 153,
+      "record_id": "b-code-r3val-0153",
+      "binding_sha256": "9324ff94536e9e0b13510626cd1edd5d9dc136393a59f7e9f8daa406341204b3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 154,
+      "record_id": "b-code-r3val-0154",
+      "binding_sha256": "ef3fc12bc8cc1b685fdb6281262424596af4ab8a1340b01a2813563dd3071fd9",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 155,
+      "record_id": "b-code-r3val-0155",
+      "binding_sha256": "d796347764d7201b24fc8ef96b346834e4dd0f1616f2a7c106c6543412a1b96e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 156,
+      "record_id": "b-code-r3val-0156",
+      "binding_sha256": "72a84ffa9c0e78dfa2480f745730cc9c1ea04d8a58ccdd0544bc2d6ee1dd9e72",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 157,
+      "record_id": "b-code-r3val-0157",
+      "binding_sha256": "dbc5c9fed33c3ea1b566a0535979879d55b7efa803a200994dbb16d8f8b69873",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 158,
+      "record_id": "b-code-r3val-0158",
+      "binding_sha256": "ffdc35aebc79110db869cde8b1a9948349b8ac4e0bfe1a4a2d1b013dec8b59d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 159,
+      "record_id": "b-code-r3val-0159",
+      "binding_sha256": "870351fa17369899d1b722c5c4e90c7bdaf87c4762e85ba4b913e640c86cecd6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 160,
+      "record_id": "b-code-r3val-0160",
+      "binding_sha256": "2a3162888206b41ed48cff51625af85d8080e712b18f007325e8f90593255444",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 161,
+      "record_id": "b-code-r3val-0161",
+      "binding_sha256": "049edd04d94ca3f1d0ccd3eff3046cb975e877c0b00adbfdc0f1e43438c6b3fb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 162,
+      "record_id": "b-code-r3val-0162",
+      "binding_sha256": "b753638693f160efa4d86268c8dc188fbd0208d3a805524065e2d9d70e5098e4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 163,
+      "record_id": "b-code-r3val-0163",
+      "binding_sha256": "a09256225c7a49470cf17a3d98324512013780f6bcfa410fd41db2f784a3a2e9",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 164,
+      "record_id": "b-code-r3val-0164",
+      "binding_sha256": "5548e9d90c68b8fe8516d24a891e68f472092ab16aef46bdca4682fc0e227e9e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 165,
+      "record_id": "b-code-r3val-0165",
+      "binding_sha256": "414f6d2c1cd6174f68e46284fd7c09d464d695b6559a4cc6646732d0aab5b8a2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 166,
+      "record_id": "b-code-r3val-0166",
+      "binding_sha256": "7a2cd4584ed1c8987bb3b5fb7dc36e21a8d128dd395be25cc577ef6fd5927b33",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 167,
+      "record_id": "b-code-r3val-0167",
+      "binding_sha256": "aebe270551998945210cb95ccfa094abc2b7cd685ce27024ec7152f7f4478f1d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 168,
+      "record_id": "b-code-r3val-0168",
+      "binding_sha256": "e1457dfd3ef048b17f8f541bed5f4d02d6e2372c95e80a64fd650255ba21253e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 169,
+      "record_id": "b-code-r3val-0169",
+      "binding_sha256": "4a0fc8ff97ea7409873e16dbd88d0f029a8ede2b783577c0e127634bbc8ad583",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 170,
+      "record_id": "b-code-r3val-0170",
+      "binding_sha256": "e3083f41420fd770572c175299997565506f5edecc833be1ae65055909a3a9ed",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 171,
+      "record_id": "b-code-r3val-0171",
+      "binding_sha256": "4b0f881c1789f75d5c374532925317d96bd757828427a7f1c83b79533cb75ea9",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 172,
+      "record_id": "b-code-r3val-0172",
+      "binding_sha256": "b72df0fa15844c167a3f15fcce1fa529e79a7787445e7011bc86eaf428eb5196",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 173,
+      "record_id": "b-code-r3val-0173",
+      "binding_sha256": "311a7bfa2626eac885458ff72951f3eec800cfc3160516e0997794ff081fdb76",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 174,
+      "record_id": "b-code-r3val-0174",
+      "binding_sha256": "2ba803a8720a9f574ca78436431bc3dd49e965103bc8c351b14ae4871514bd8d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 175,
+      "record_id": "b-code-r3val-0175",
+      "binding_sha256": "20737255bf7a847eabf1ba854fdf52e60cc2e39f78021eceba92a7ec1053f126",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 176,
+      "record_id": "b-code-r3val-0176",
+      "binding_sha256": "1a87a92a3a64e81e0e2c57b073e8d13fe9980a29990a6fa159b07c130fa2e7b8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 177,
+      "record_id": "b-code-r3val-0177",
+      "binding_sha256": "e25584960d0f620909dd99e95010cda3720a2ed22352b358a9a0e26b9494cd75",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 178,
+      "record_id": "b-code-r3val-0178",
+      "binding_sha256": "140830e0c33b886c2f6f982ee4ec7af88bd98faa900a1cc35c35a06a97933aae",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 179,
+      "record_id": "b-code-r3val-0179",
+      "binding_sha256": "5526834fbb804b13965de453b6485360bd67d349f19a7d9ee65ea80133e8a3dd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 180,
+      "record_id": "b-code-r3val-0180",
+      "binding_sha256": "7e1364f5358ac78919cf15661b100ce2f229c60eec33009d5f620ab256c32e9c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 181,
+      "record_id": "b-code-r3val-0181",
+      "binding_sha256": "797adcdbd31168e58a40da2a353a2c3488c1b69444183dd9d569b74961a81e57",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 182,
+      "record_id": "b-code-r3val-0182",
+      "binding_sha256": "d1987fff35a4d117477795aaddf34bb741b67ae1fd7515f5da0c067de365301e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 183,
+      "record_id": "b-code-r3val-0183",
+      "binding_sha256": "a99be02cc5fe411079cb3a5c6b8753583c1ee15d90236be83a24fe9d1bae64ba",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 184,
+      "record_id": "b-code-r3val-0184",
+      "binding_sha256": "129f9fcc0b28edcd58b5f0c941627a15d49d9f704ffaab2ea6df68a634372531",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 185,
+      "record_id": "b-code-r3val-0185",
+      "binding_sha256": "6a9dc92f4c90aa8ee482f422f958df198e6cafa85e905501ae97b36301dac64e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 186,
+      "record_id": "b-code-r3val-0186",
+      "binding_sha256": "76bad292b34c9f3cd9952f6ec21b757fb3d28dad4c15730b40aff93f62429b87",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 187,
+      "record_id": "b-code-r3val-0187",
+      "binding_sha256": "c6eda321919c7379adf9723b1b362c718703e2ad64af231f79f5dcecacc8d7ad",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 188,
+      "record_id": "b-code-r3val-0188",
+      "binding_sha256": "cdb746cb9f065bf60f17a5c924114f17381f61da727d22a64dd2bd4181dc95a1",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 189,
+      "record_id": "b-code-r3val-0189",
+      "binding_sha256": "6ca723ab4042c99aaa6dda367655760b446fe87deac1ea146accf1782965ed6f",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 190,
+      "record_id": "b-code-r3val-0190",
+      "binding_sha256": "c3d5eadb97ba2fec7f907fffdaea2d8ca8395981bb6a2055c3faa46fbcf21d97",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 191,
+      "record_id": "b-code-r3val-0191",
+      "binding_sha256": "3cda9f0f0085a78514f3c4b40246222bada47b67b91251a116226cda3898dd73",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 192,
+      "record_id": "b-code-r3val-0192",
+      "binding_sha256": "220cdf9dd7960f7aa45ab8514d690a5b2063dea394553df29160557f81d82ebf",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 193,
+      "record_id": "b-code-r3val-0193",
+      "binding_sha256": "21fd26a1896670f38f684a928a73b9dc3e8922a62e6416abb0aee77a8ad3c732",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 194,
+      "record_id": "b-code-r3val-0194",
+      "binding_sha256": "acb922323a3ecd0b27cfa95083935851c62a63573f126da9ab9d35fca4909c86",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 195,
+      "record_id": "b-code-r3val-0195",
+      "binding_sha256": "fb7d205b018d56abad0e462727b6df302634a21edab8ebaaf643d3b73a51f671",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 196,
+      "record_id": "b-code-r3val-0196",
+      "binding_sha256": "af222a648e3b525daff8c1b8e605b24e06562671bbc82decf16a61df73b382f7",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 197,
+      "record_id": "b-code-r3val-0197",
+      "binding_sha256": "ab07400562e1baaad1743b5d078200810073c27568b8b7aefa84f0c5691a69d1",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 198,
+      "record_id": "b-code-r3val-0198",
+      "binding_sha256": "925894e36d5721ae6c588255fb62d66d70a8019fa05c99be43381e79692f611a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 199,
+      "record_id": "b-code-r3val-0199",
+      "binding_sha256": "9ce518357db504858714eedfd773ea325960b65faaec6d7690012e66b4ede13c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 200,
+      "record_id": "b-code-r3val-0200",
+      "binding_sha256": "489a6c4bf7811e7751744355a42ed4030b148231bbe534ef5fe6b0a53de381ab",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 201,
+      "record_id": "b-code-r3val-0201",
+      "binding_sha256": "f055e5a73ea7df016ba53d60ccfbf756a0457f55f57313548064308d14aa80ee",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 202,
+      "record_id": "b-code-r3val-0202",
+      "binding_sha256": "b9f2750b05dc877a1a94bdbf31bf9c88af08c17837b2947883fcf27f7c4702ea",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 203,
+      "record_id": "b-code-r3val-0203",
+      "binding_sha256": "a7c30b97740fe21a9973f2ef570c07f5ddeb585ace17b8a47c670485e9f81dd2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 204,
+      "record_id": "b-code-r3val-0204",
+      "binding_sha256": "6bb058ec870027b9d861fa66126690b8f14298300ec4238f314b7b1373b83130",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 205,
+      "record_id": "b-code-r3val-0205",
+      "binding_sha256": "d262f9f28b0afbf56991d99daa3e731975fccd83ec2a254d2cbe597982c4e571",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 206,
+      "record_id": "b-code-r3val-0206",
+      "binding_sha256": "e2a8dc3be2149289c288ebace91a64ee8a09e8406b6a1e71a2e1be3bf23f1a98",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 207,
+      "record_id": "b-code-r3val-0207",
+      "binding_sha256": "a16d2eed64b76e93b4fc2c4214628fe62b1b7dcfabdbad2fc945d283eeba828e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 208,
+      "record_id": "b-code-r3val-0208",
+      "binding_sha256": "38e5005c37762e4c37db4ff33a728b7d5602f906c8028c6aa45c641448b69fac",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 209,
+      "record_id": "b-code-r3val-0209",
+      "binding_sha256": "c94088107b34d43cc44013b302e02fb8d095bb5eba3b97199e81e9f5e13cd911",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 210,
+      "record_id": "b-code-r3val-0210",
+      "binding_sha256": "f566b1adcaefc5d93c25bc20b0e8360a7093a41e6b39f0847c177c88f74a815c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 211,
+      "record_id": "b-code-r3val-0211",
+      "binding_sha256": "3272775d6e8cfef3ac64c7e05ff1ab93d28cfb073ba845ddcf8355d7e6ef6926",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 212,
+      "record_id": "b-code-r3val-0212",
+      "binding_sha256": "6152ece53b416c2b77948f4d2767a0f4e0f3a7fc4d8e5048b1036ce6af324086",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 213,
+      "record_id": "b-code-r3val-0213",
+      "binding_sha256": "f6df2cbf08fd7fe3ec60b2d2d9e6bc94cc62e0b2438398823dabd93dd9e1f4e9",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 214,
+      "record_id": "b-code-r3val-0214",
+      "binding_sha256": "44588514e6b19ebf67aed6553568fb1b1fff47091c4e006269c5bc253076e2f0",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 215,
+      "record_id": "b-code-r3val-0215",
+      "binding_sha256": "f3825ea5a72ef529469bdfe21a6c51ce4a0a3f29f337a803e8cf57c2e148fffd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 216,
+      "record_id": "b-code-r3val-0216",
+      "binding_sha256": "cc2bd3048fecdea5ca0d49e3d5cc8ab5580d1e60ba0f5f1130869a9d66250b01",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 217,
+      "record_id": "b-code-r3val-0217",
+      "binding_sha256": "b5166e90470398f583b75f3603ddc4a658b3b889a56391151eb24e01e9ac4fcd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 218,
+      "record_id": "b-code-r3val-0218",
+      "binding_sha256": "cc4b61cb81b27f18a6d2aefd196eeb7672ff1093cf70c818ab5a7c559a1ccc8a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 219,
+      "record_id": "b-code-r3val-0219",
+      "binding_sha256": "14666bd5e6b51050681f49eaee63f9c11682f408cf5d285576075574044f4650",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 220,
+      "record_id": "b-code-r3val-0220",
+      "binding_sha256": "8ffc1cf957992cff949861d7b0304dee7143e5b19b2ce5ae17973df8119680d4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 221,
+      "record_id": "b-code-r3val-0221",
+      "binding_sha256": "bcff6465aaae640b02c910ad6892fe49c23b8d56c4774a85e87b3e2627ab40bb",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 222,
+      "record_id": "b-code-r3val-0222",
+      "binding_sha256": "c308ec21378b4be2224d576873536383c9db384350ef45682a02f06ed0d26e48",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 223,
+      "record_id": "b-code-r3val-0223",
+      "binding_sha256": "2bc568ba276092de48e3174837dd263500bd33bb5eb038ed8667861cfcd19987",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 224,
+      "record_id": "b-code-r3val-0224",
+      "binding_sha256": "ac4bdcc7b1ad02917471f7e7145378bfcf4b3b65c076038536e066d8ab0a8550",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 225,
+      "record_id": "b-code-r3val-0225",
+      "binding_sha256": "4e726b6e1133781b64f3ac3ad2b4ae04e69f0d9d9e7d12c0db3b65adf3d61f1c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 226,
+      "record_id": "b-code-r3val-0226",
+      "binding_sha256": "290502382065a76334a3a6373e6bee406ef4dab23ecfb6a9ba45f0d62605391a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 227,
+      "record_id": "b-code-r3val-0227",
+      "binding_sha256": "46ac1687780fbf914b7cfce4382c70425fbfad48f6270f246aa541440d3671cc",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 228,
+      "record_id": "b-code-r3val-0228",
+      "binding_sha256": "30d9c40d801f347ce17e0b85dd4db8bb92bf7f3a593005ec21d01462827464d3",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 229,
+      "record_id": "b-code-r3val-0229",
+      "binding_sha256": "38eab3e5e1409a47952cdfedb9df9de2160c5686b2c8387e2cf6cd9607b53eb0",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 230,
+      "record_id": "b-code-r3val-0230",
+      "binding_sha256": "81f9a307e521d36d9dfa52d6c1e731db95b93342cc6ad6bc99e083db306b9624",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 231,
+      "record_id": "b-code-r3val-0231",
+      "binding_sha256": "c86c1ebfb2ed0549e902c1754ce1173fa6799cb3d50e92c5d7d7d1a977b4d748",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 232,
+      "record_id": "b-code-r3val-0232",
+      "binding_sha256": "f6f461ade61142fb75927389e10befe53264c47482db7b5395a2c00c4defc845",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 233,
+      "record_id": "b-code-r3val-0233",
+      "binding_sha256": "164e2d65e6debcf4da5678f12a10ca040054b5d9dc713fbd646f862c8a2dd13e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 234,
+      "record_id": "b-code-r3val-0234",
+      "binding_sha256": "55c4d505d66e9871bda97186d49b3e1303e99c2b36c8bf34900add428db4be3e",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 235,
+      "record_id": "b-code-r3val-0235",
+      "binding_sha256": "c756497b76483fedf05a341a97bb2e50770b113c2aee9ae0505aeb9c39cc8979",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 236,
+      "record_id": "b-code-r3val-0236",
+      "binding_sha256": "f09a11d029b13580453c7b5411afea6603b26d8c1dec05b039c6c73c303c8305",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 237,
+      "record_id": "b-code-r3val-0237",
+      "binding_sha256": "50563a84923ef02dccdb9f7bea5071d6656fa676d76b7972834b7a6598ee9652",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 238,
+      "record_id": "b-code-r3val-0238",
+      "binding_sha256": "1e23f58770b972444ad89d532e115060577cb769c6c2ec7981e882cde5f9222f",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 239,
+      "record_id": "b-code-r3val-0239",
+      "binding_sha256": "148947ae9f02e60f8a36a1470138cd015138eea8e31a76e8118d7a30a3acfcbd",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 240,
+      "record_id": "b-code-r3val-0240",
+      "binding_sha256": "ddaa272aae084348e59cbe18a7176ec6cbc95aafb9928a798f64fe016edc309f",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 241,
+      "record_id": "b-code-r3val-0241",
+      "binding_sha256": "b586a77bf5128964798ff02f3dd298e263600590045d1b9f18283924425b57a5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 242,
+      "record_id": "b-code-r3val-0242",
+      "binding_sha256": "7035dcdb6e93e8905e17e0c2a9e9229696303f73a0bc54ffc3c70f123bd72abe",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 243,
+      "record_id": "b-code-r3val-0243",
+      "binding_sha256": "0f0bdd33b6917a4d4f52e3529325926bb912b6618906471307de81f4774d6e89",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 244,
+      "record_id": "b-code-r3val-0244",
+      "binding_sha256": "ec122304d392f251f4a279750e6bdf871c1b2489445acf7f9534554387de30f8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 245,
+      "record_id": "b-code-r3val-0245",
+      "binding_sha256": "507e48448b2a38cc3accf38fac8d54049f5eba004d22d503429d3b24b7befbab",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 246,
+      "record_id": "b-code-r3val-0246",
+      "binding_sha256": "2ea86056a3979128f759ef049d3772ceb0f7a5c498c4902fa340cf5033602694",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 247,
+      "record_id": "b-code-r3val-0247",
+      "binding_sha256": "46f8b49201dc8279bb2a9d89481d859a33bbfacc0bff0256cb47d576298803a2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 248,
+      "record_id": "b-code-r3val-0248",
+      "binding_sha256": "1e4c7e4b1a099bc75eaed1a1c4dd15ad20fce7208173324f4f895d0a007fbce4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 249,
+      "record_id": "b-code-r3val-0249",
+      "binding_sha256": "8de11d9b870543b0cb19b88563a5cd6e2601ba4e2850d7e1db3cd1f2733c637b",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 250,
+      "record_id": "b-code-r3val-0250",
+      "binding_sha256": "a6f47b591a39abc5dd313e19e9e6d0166ebca0eb613b240971c1dec18a34a413",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 251,
+      "record_id": "b-code-r3val-0251",
+      "binding_sha256": "c685b82d1dfb51dd914d8a47da8d9f2099d69e4d0bb54218178cc174a2bc5673",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 252,
+      "record_id": "b-code-r3val-0252",
+      "binding_sha256": "26c1d80780d5084cccb6e17d9e39203c23ec8c31865a31ad0156690592b02657",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 253,
+      "record_id": "b-code-r3val-0253",
+      "binding_sha256": "7963ab52712fa09701b0a1f7ef1645801569724c8f49b58efd995f9b8890c9fe",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 254,
+      "record_id": "b-code-r3val-0254",
+      "binding_sha256": "6175ee5eca18d105ad65cfb3f98529d4006f15f79a0806d79ff5c86ccdb3f361",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 255,
+      "record_id": "b-code-r3val-0255",
+      "binding_sha256": "83c95886d77ce29ddec957cac0209a405c8d39500e85c803f70d849ae74301be",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 256,
+      "record_id": "b-code-r3val-0256",
+      "binding_sha256": "9b0fb61602fea17c2991407334eb361c181b0fc64218d706f5869adca15c3fb2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 257,
+      "record_id": "b-code-r3val-0257",
+      "binding_sha256": "23e6538902ec9a16b34703eda6c38d4b0bce52823f8c3eae407437df751c77aa",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 258,
+      "record_id": "b-code-r3val-0258",
+      "binding_sha256": "b77064435ab8f2504f27e39f3b1a7329459b860fd230abbbf13f4dfb1eddc2cf",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 259,
+      "record_id": "b-code-r3val-0259",
+      "binding_sha256": "b26560972fbaaefb0b0526f8534546b48d1359cbaa83ec786785b6e9c7efdf10",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 260,
+      "record_id": "b-code-r3val-0260",
+      "binding_sha256": "3d5e54ec9083b7e1cb0dd8aafdd43d280c15444abb21a07d25a00e6530e7c25a",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 261,
+      "record_id": "b-code-r3val-0261",
+      "binding_sha256": "45a7de63b1c8a69d14cb7797a297745e39bee3798250f31f39faba65deffae74",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 262,
+      "record_id": "b-code-r3val-0262",
+      "binding_sha256": "dab73e920460e30add6ef417fea89bbaef7d62b78407c90381a8304516c37dd8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 263,
+      "record_id": "b-code-r3val-0263",
+      "binding_sha256": "6ce4ede0b6ac4e9aae63f45cf5e535c854303db8336765034eca1f5886db38e8",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 264,
+      "record_id": "b-code-r3val-0264",
+      "binding_sha256": "ed393fbfe0cc06301838dde65403aec72fb7badb6a3a19fa780526f794a22a31",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 265,
+      "record_id": "b-code-r3val-0265",
+      "binding_sha256": "0f6bd38b02e34ab205ee84d573e0cd83d5f596003961a1523de33ae31a953851",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 266,
+      "record_id": "b-code-r3val-0266",
+      "binding_sha256": "080d1112b22617adea2dd0033ceec6dfaa0877376c00eac802ad2e8682ccfb61",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 267,
+      "record_id": "b-code-r3val-0267",
+      "binding_sha256": "0f1da4fec1153b3b72dfffebac4556c34b6d782e5261b862cb85a8161f89bd70",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 268,
+      "record_id": "b-code-r3val-0268",
+      "binding_sha256": "16412a802e0ee8572c381d8fcf7cae510cb119829b9c530318bb671e23eb9001",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 269,
+      "record_id": "b-code-r3val-0269",
+      "binding_sha256": "f0248eba29d5e1424122c050bdc9965bd5f05c19a7a1812a9cb156080900f828",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 270,
+      "record_id": "b-code-r3val-0270",
+      "binding_sha256": "6ebde7510231488883ae05ccbc44ec0822ed1b4df79236e6cc7b1a4bccc5bdb2",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 271,
+      "record_id": "b-code-r3val-0271",
+      "binding_sha256": "016b49577ed0865c8c91ffe364b070f02638dfc06b6822517ddce47796d0964c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 272,
+      "record_id": "b-code-r3val-0272",
+      "binding_sha256": "09de02e7ba978042384c97f4f7c6045cad1ac09e34077079886d05a2df850cf6",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 273,
+      "record_id": "b-code-r3val-0273",
+      "binding_sha256": "4ff9f37f2bf7c1b6cb44419c08dc414ff740d0dd99c21c66beeeb0fbacc9b288",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 274,
+      "record_id": "b-code-r3val-0274",
+      "binding_sha256": "61da0fa5410cf52448b894b78ed340b686a8b4e155a81bdcdd07b680cd6ef50c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 275,
+      "record_id": "b-code-r3val-0275",
+      "binding_sha256": "37addd9f3bdd5fb71b672f0917e362110eb27292d38feda10b7c00a8ff8a25b5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 276,
+      "record_id": "b-code-r3val-0276",
+      "binding_sha256": "f30675e5210cd054fe172e3e87a5064dd08e8162239f91904f5e0c9b1d2ea2c4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 277,
+      "record_id": "b-code-r3val-0277",
+      "binding_sha256": "8382169eb8ae8f551fc817f296a091e50063cdf2dced6aaf16c8d2432b485786",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 278,
+      "record_id": "b-code-r3val-0278",
+      "binding_sha256": "61c61bc390aa10a0fd2aeab60d2699f6dbaf3e56b8aac3e7015e81bd94c04c93",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 279,
+      "record_id": "b-code-r3val-0279",
+      "binding_sha256": "d0a8ab04ac27a114ac1f447f87823060a26407a2edca4d2b3b5a993329bc6570",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 280,
+      "record_id": "b-code-r3val-0280",
+      "binding_sha256": "8885a8570274d62b23fd0b9312c0246c7320dff46627851eddf826b6b1bb2145",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 281,
+      "record_id": "b-code-r3val-0281",
+      "binding_sha256": "5fd2cbfc6a771d028c87f49f5e29b6641f8bce62367b25b430d0be68599e64af",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 282,
+      "record_id": "b-code-r3val-0282",
+      "binding_sha256": "1833e9d4f5c5b01b26ebce440d2ac8afaa148def2f606c3ef8294f7521946969",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 283,
+      "record_id": "b-code-r3val-0283",
+      "binding_sha256": "cacbe72b5b5e46f29194963a85ddb60f20d6cde11088f346d032d6fde7689048",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 284,
+      "record_id": "b-code-r3val-0284",
+      "binding_sha256": "877203acddad722d0623844f64a2cd05fedc329184c1476f77a95d68f6c1ae2d",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 285,
+      "record_id": "b-code-r3val-0285",
+      "binding_sha256": "95964f68ef18954757fbe16d8c08521ab1512d11ee4e5ab7e9385e39f47fd8ee",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 286,
+      "record_id": "b-code-r3val-0286",
+      "binding_sha256": "468365559ec28fd0aff666065317ec21332ca13ee3fc7ea07a95a583fdad67c5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 287,
+      "record_id": "b-code-r3val-0287",
+      "binding_sha256": "35fd7af7c43704e677db63c9b11906429114b898da0560e5459e7291d45d8956",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 288,
+      "record_id": "b-code-r3val-0288",
+      "binding_sha256": "654684852271b421a39101273b7f24e6856e06e39a77df992a5ffabeba640932",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 289,
+      "record_id": "b-code-r3val-0289",
+      "binding_sha256": "d4b9b58221298ef4f950a60933e57b4779ea1d1122d5d2b550bf3614352a6091",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 290,
+      "record_id": "b-code-r3val-0290",
+      "binding_sha256": "4593b44619ce8b3bc5fc55d9b2d959c4ede6112831e80d22f66f3aebe6b73221",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 291,
+      "record_id": "b-code-r3val-0291",
+      "binding_sha256": "30829c221f4947ed89c42e8654c0d649357c6a178f4e3515d612581b8c2c05e4",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 292,
+      "record_id": "b-code-r3val-0292",
+      "binding_sha256": "670d7d7dde33f6fe9c2cfb79b2e86cdf1fac410da97a6180321db32575d64890",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 293,
+      "record_id": "b-code-r3val-0293",
+      "binding_sha256": "e932872359d1efc76e4b8d4771d3a993fc44c539c7647f8a3b2bcaa6b214ef79",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 294,
+      "record_id": "b-code-r3val-0294",
+      "binding_sha256": "d818f37305411496e26dd2d1ef54b6b20578f5540a561b639babdf787965a0fc",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 295,
+      "record_id": "b-code-r3val-0295",
+      "binding_sha256": "5362aace4e1ad0119f9f68d505549341dd9f71f0c58ec8efab5ae31c3b1a03c9",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 296,
+      "record_id": "b-code-r3val-0296",
+      "binding_sha256": "a761fd57f1529560a2384d6d4546159b20fdcac3a1281b9ec7d92498b5887a7c",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 297,
+      "record_id": "b-code-r3val-0297",
+      "binding_sha256": "92088797d0baf7a133cc98ba87bee1624dea5071574dedd49e860c96dde9d7e5",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 298,
+      "record_id": "b-code-r3val-0298",
+      "binding_sha256": "cd22ffabf3c68a639ba72eaece1348f3ff69106f92927786964a243d67eebc70",
+      "source": "new"
+    },
+    {
+      "sample_index": 1,
+      "ordinal": 299,
+      "record_id": "b-code-r3val-0299",
+      "binding_sha256": "f48e5d6bc8cbd8c8a27989aac65ed0a24bc4dd4943efec79d2418336f7aed9ce",
+      "source": "new"
+    }
+  ],
+  "remaining_requests": 600,
+  "remaining_by_sample": [
+    300,
+    300
+  ],
+  "retained_response_pairs": 0,
+  "closed_unknown_dispatches": 0,
+  "minimum_message_bytes_ceiling": 21540,
+  "capacity": 200,
+  "startup_grace_seconds": 900,
+  "maximum_lifetime_seconds": 64800,
+  "training_window_reference": {
+    "path": "evidence/round3/training-window-v2/plan.json",
+    "sha256": "e31afce989a3d9fdfdd8aaad93f914304d9006bdc9869a0b60871fc288a422c2"
+  },
+  "training_window_plan_sha256": "1582b3a7307d89f8126bbb0bb9b527e322923a35d56c9fd8f9f61e881bb194d1",
+  "latest_delete_by": "2026-12-20T19:30:00+00:00",
+  "latest_delete_by_epoch": 1797795000.0,
+  "fixed_sample_indices": [
+    0,
+    1
+  ],
+  "selection_sample_index": 0,
+  "automatic_retry": false,
+  "next_continuation_permitted": false,
+  "scoring_allowed": false,
+  "deadline_policy": "One initial capture only, within the unchanged Q80 horizon; no deadline renewal or replay",
+  "registration_sha256": "6ecf44992e444980de87da4cb8a8e5bcd02b4590de33d6209f9f3f79d3e5523a"
+}

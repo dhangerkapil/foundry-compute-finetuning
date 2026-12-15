@@ -1,0 +1,123 @@
+{
+  "definitions": [
+    {
+      "dimensions": [
+        "ApiName",
+        "OperationName",
+        "Region",
+        "StreamType",
+        "ModelDeploymentName",
+        "ModelName",
+        "ModelVersion",
+        "StatusCode",
+        "IsSpillover",
+        "ServiceTierRequest",
+        "ServiceTierResponse"
+      ],
+      "name": "ModelRequests",
+      "unit": "Count"
+    },
+    {
+      "dimensions": [
+        "ApiName",
+        "OperationName",
+        "Region",
+        "StreamType",
+        "ModelDeploymentName",
+        "ModelName",
+        "ModelVersion",
+        "StatusCode"
+      ],
+      "name": "TimeToResponse",
+      "unit": "MilliSeconds"
+    },
+    {
+      "dimensions": [
+        "ApiName",
+        "OperationName",
+        "Region",
+        "StreamType",
+        "ModelDeploymentName",
+        "ModelName",
+        "ModelVersion"
+      ],
+      "name": "TokensPerSecond",
+      "unit": "Count"
+    },
+    {
+      "dimensions": [
+        "ApiName",
+        "Region",
+        "ModelDeploymentName",
+        "ModelName",
+        "ModelVersion"
+      ],
+      "name": "InputTokens",
+      "unit": "Count"
+    },
+    {
+      "dimensions": [
+        "ApiName",
+        "Region",
+        "ModelDeploymentName",
+        "ModelName",
+        "ModelVersion"
+      ],
+      "name": "OutputTokens",
+      "unit": "Count"
+    }
+  ],
+  "metrics": {
+    "attempts": 2,
+    "filter": "ModelDeploymentName eq 'fsi-mc01-gptoss20b-eff0b1'",
+    "metrics": {
+      "InputTokens": {
+        "points": [],
+        "total": 0,
+        "unit": "Count"
+      },
+      "ModelRequests": {
+        "points": [
+          {
+            "average": 1,
+            "maximum": 1,
+            "timeStamp": "2026-12-15T00:24:00Z",
+            "total": 1
+          }
+        ],
+        "total": 1,
+        "unit": "Count"
+      },
+      "OutputTokens": {
+        "points": [],
+        "total": 0,
+        "unit": "Count"
+      },
+      "TimeToResponse": {
+        "points": [
+          {
+            "average": 1396.265,
+            "maximum": 2324.659,
+            "timeStamp": "2026-12-15T00:24:00Z",
+            "total": 2792.53
+          }
+        ],
+        "total": 2792.53,
+        "unit": "MilliSeconds"
+      },
+      "TokensPerSecond": {
+        "points": [
+          {
+            "average": 101.77600000000001,
+            "maximum": 160.12,
+            "timeStamp": "2026-12-15T00:24:00Z",
+            "total": 203.55200000000002
+          }
+        ],
+        "total": 203.552,
+        "unit": "Count"
+      }
+    },
+    "status": 200
+  }
+}

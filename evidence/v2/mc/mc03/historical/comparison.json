@@ -1,0 +1,597 @@
+{
+  "acceptance_policy": "exact code match for each saved observation; not a business release policy",
+  "claims": {
+    "cost_down": false,
+    "model_size_causality": false,
+    "quality_gain": false,
+    "round3_complete": false
+  },
+  "dataset_sha256": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5",
+  "limitations": [
+    "Historical development examples, not a sealed-final or round-3 result.",
+    "All 50 registered cases and all four arms retained; no winner selection, tuning, promotion, or causal model-size or fine-tuning gain claim.",
+    "Serverless has one repeat; Managed Compute has two. Quality weights cases equally within each package; no repeat is invented.",
+    "Partial RFT steps 5 and 10 came from a stopped pilot. The 20b package is round-1 SFT.",
+    "Decoding settings differ: serverless max_completion_tokens=4096; MC max_tokens=4000 and reasoning_effort=low.",
+    "Serverless saved latency includes client retry/transport behavior; it is not a controlled engine-speed comparison with MC.",
+    "Cost is a dated list-price serving estimate: MC observed hosting allocated equally, serverless one hosting hour assumed. Different accounting windows prevent a general cost-down claim.",
+    "Acceptance counts correct code answers, not schema, safety or a downstream human approval. Training and ancillary services are excluded.",
+    "The historical synthetic development subset has no matched realistic-set result here. No quality improvement or confidence claim is made."
+  ],
+  "matched_cases": 50,
+  "packages": [
+    {
+      "accepted_observations": 45,
+      "completion_tokens": 7165,
+      "cost_per_accepted_observation_usd": 0.006885863333333333,
+      "cost_policy": {
+        "assumed_hosted_hours": 1,
+        "hosting_estimate_usd": 0.3,
+        "hosting_period_status": "declared scenario; actual historical idle hosting is unknown",
+        "measured_input_and_output_tokens": true,
+        "token_estimate_usd": 0.009863849999999999
+      },
+      "descriptive_pareto": true,
+      "distinct_cases": 50,
+      "dominated_by": [],
+      "errors": 0,
+      "estimated_serving_usd": 0.30986385,
+      "observations": 50,
+      "p50_latency_seconds": 1.0482001999989734,
+      "p95_latency_seconds": 16.361831729999537,
+      "package_id": "20b round-1 SFT serverless",
+      "prompt_tokens": 110205,
+      "quality": 0.9,
+      "repeats": 1,
+      "settings": {
+        "max_completion_tokens": 4096
+      }
+    },
+    {
+      "accepted_observations": 71,
+      "completion_tokens": 5242,
+      "cost_per_accepted_observation_usd": 0.041241757955138236,
+      "cost_policy": {
+        "allocated_fraction": 0.3333333333333333,
+        "allocation": "equal thirds across three arms, each with 100 observations; includes all provisioning, idle, smoke and cleanup time",
+        "end": "2026-12-15T00:34:38+00:00",
+        "full_target_estimate_usd": 8.784494444444444,
+        "gpus": 2,
+        "observed_full_target_hours": 0.5552777777777778,
+        "start": "2026-12-15T00:01:19+00:00",
+        "window": "create_requested_at to confirmed target absence; upper bound on billed time"
+      },
+      "descriptive_pareto": true,
+      "distinct_cases": 50,
+      "dominated_by": [],
+      "errors": 0,
+      "estimated_serving_usd": 2.928164814814815,
+      "observations": 100,
+      "p50_latency_seconds": 0.395,
+      "p95_latency_seconds": 0.7283499999999999,
+      "package_id": "120b base MC",
+      "prompt_tokens": 220410,
+      "quality": 0.71,
+      "repeats": 2,
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "accepted_observations": 83,
+      "completion_tokens": 5220,
+      "cost_per_accepted_observation_usd": 0.03527909415439536,
+      "cost_policy": {
+        "allocated_fraction": 0.3333333333333333,
+        "allocation": "equal thirds across three arms, each with 100 observations; includes all provisioning, idle, smoke and cleanup time",
+        "end": "2026-12-15T00:34:38+00:00",
+        "full_target_estimate_usd": 8.784494444444444,
+        "gpus": 2,
+        "observed_full_target_hours": 0.5552777777777778,
+        "start": "2026-12-15T00:01:19+00:00",
+        "window": "create_requested_at to confirmed target absence; upper bound on billed time"
+      },
+      "descriptive_pareto": true,
+      "distinct_cases": 50,
+      "dominated_by": [],
+      "errors": 0,
+      "estimated_serving_usd": 2.928164814814815,
+      "observations": 100,
+      "p50_latency_seconds": 0.522,
+      "p95_latency_seconds": 0.8987499999999998,
+      "package_id": "120b partial RFT step 10 MC",
+      "prompt_tokens": 220410,
+      "quality": 0.83,
+      "repeats": 2,
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "accepted_observations": 79,
+      "completion_tokens": 5062,
+      "cost_per_accepted_observation_usd": 0.037065377402719174,
+      "cost_policy": {
+        "allocated_fraction": 0.3333333333333333,
+        "allocation": "equal thirds across three arms, each with 100 observations; includes all provisioning, idle, smoke and cleanup time",
+        "end": "2026-12-15T00:34:38+00:00",
+        "full_target_estimate_usd": 8.784494444444444,
+        "gpus": 2,
+        "observed_full_target_hours": 0.5552777777777778,
+        "start": "2026-12-15T00:01:19+00:00",
+        "window": "create_requested_at to confirmed target absence; upper bound on billed time"
+      },
+      "descriptive_pareto": true,
+      "distinct_cases": 50,
+      "dominated_by": [],
+      "errors": 0,
+      "estimated_serving_usd": 2.928164814814815,
+      "observations": 100,
+      "p50_latency_seconds": 0.5195000000000001,
+      "p95_latency_seconds": 0.88725,
+      "package_id": "120b partial RFT step 5 MC",
+      "prompt_tokens": 220410,
+      "quality": 0.79,
+      "repeats": 2,
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    }
+  ],
+  "prompt_binding": "MC-2 scores bind full dataset bytes; historical serverless messages compare exactly to that dataset, including UTF-8 content and order",
+  "prompt_checks": [
+    {
+      "case_id": "a-code-test-0002",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "3f5ed4d4da3df2a238c8900baa14b07ae81f837a63fc5eb3925ee895098f1e88",
+      "prompt_sha256": "4249f24e9d9dcf52708c5c22b08f0949fff3aec78189dc28a87c03683cbec57b"
+    },
+    {
+      "case_id": "a-code-test-0003",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "45f8e15c06caab671f29ce3ecd77889d617bf692807a1aa3fd659863cbb6d9f9",
+      "prompt_sha256": "4a96705420688dd39c997899eefa9c8288269f38672f35bced06b77978374f2b"
+    },
+    {
+      "case_id": "a-code-test-0005",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "8511ad52b9607673b8367883ed9c7cd0449136d7ba01504aeeb731e20d0e6069",
+      "prompt_sha256": "ebd7e70d4f38e99cd164092c8642b013a2cac977be4e260723ffeacd51a7b956"
+    },
+    {
+      "case_id": "a-code-test-0010",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "acb0cb9748b50f127b15cc2dbbecf8fdbd164de5cc3c21c5ee11f7076ff13ca3",
+      "prompt_sha256": "5c1b9fdc6966ac8b16a68596123104b38b65040fa7362aa7c59f047f6257d2f3"
+    },
+    {
+      "case_id": "a-code-test-0019",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "7435d8d62b31fa2f6444c6c73ccf872b36ee58a83de65bcc37fae2bc4987c16c",
+      "prompt_sha256": "d6ff2f4a90469091d234352a56881608d1ebb28cad39da98c970d2959c8247f7"
+    },
+    {
+      "case_id": "a-code-test-0026",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "bb3abfcd6b0fa95465435061d70c4d6f41cca124976b4bc06d33bef7e812007a",
+      "prompt_sha256": "373f2fce3138230666049fafe0bc852957e240bd5e23bd6f5afd5aa5d4f5b7b1"
+    },
+    {
+      "case_id": "a-code-test-0046",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "772161f79586dfb5274b709733fe88c61d1a60ef9a3d133a9c68562ec353ba9b",
+      "prompt_sha256": "431e9f2e214c45535b3ea80dedbcb3e5bc836c1e7e13c82c68a45868545d69c2"
+    },
+    {
+      "case_id": "a-code-test-0057",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "517d21a28baac0f61b16f0c85a1bbd7e5e6c93f11b4052239a6ea44f960b688c",
+      "prompt_sha256": "81613dd98358c339dbcc4e09cc5be6162329af3c0cf232ba5e97961ae3495e10"
+    },
+    {
+      "case_id": "a-code-test-0059",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "977983c0790c486347657b65552b556cc11684fd28ea4a9c676deb380afaf4f7",
+      "prompt_sha256": "3acf3917eb287b7d542572dcc91ea8367fe84975b89b21d14272e6a52dc804d1"
+    },
+    {
+      "case_id": "a-code-test-0065",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "8150edc03e6dd2b3118c52869e753a87fa25b8651d0553bb2fe1360245124dcc",
+      "prompt_sha256": "fc00ce0297243a6595d9962d926fad28f25c5b9b8e6326f8cee557bf9926c79e"
+    },
+    {
+      "case_id": "a-code-test-0066",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "517d21a28baac0f61b16f0c85a1bbd7e5e6c93f11b4052239a6ea44f960b688c",
+      "prompt_sha256": "979a1f3c66a3a08a6e68983ad5eddf1052b157fbbf8634a4f3f1e5c5f5b09595"
+    },
+    {
+      "case_id": "a-code-test-0069",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "e9f324ee5a5b79ad01092493156deb5cf0f7cdfbdb010fc02b353be20470259e",
+      "prompt_sha256": "f99fd21b32661f51615c25b83053c173b62df43af3ce140b9d1a0cb6369cad48"
+    },
+    {
+      "case_id": "a-code-test-0071",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "517d21a28baac0f61b16f0c85a1bbd7e5e6c93f11b4052239a6ea44f960b688c",
+      "prompt_sha256": "4c5a0acdf8ee5b18bfb6f1f8092133efe96b41095dbd7934f2684206bc715a00"
+    },
+    {
+      "case_id": "a-code-test-0074",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "f68be8aab594fea99330fb7492e85d145ea60df6f213b8c262fad329f3f89079",
+      "prompt_sha256": "58e3a9aa6cba03dd40267bf0bb8acac1a8b801f1aa45e852e7cce4037884241a"
+    },
+    {
+      "case_id": "a-code-test-0079",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "5b540762a017dc56dcbf5c18c05d2b5dac3c1c46d0ec1c22a6961ae4ab4aa86b",
+      "prompt_sha256": "bae2e983b1b33af4d8256178a05d0f0ed031e54c5e3f0b4fed083a57054dbc81"
+    },
+    {
+      "case_id": "a-code-test-0084",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "055e7f48e1a92f6ce258230bf22a9a920217b67f969bfd5ccd495d6ecb70b0eb",
+      "prompt_sha256": "d8c6dd47a3d56232c020b3a026f6f78f821571db75c54ed4d2b0ecf4d4daa377"
+    },
+    {
+      "case_id": "a-code-test-0087",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "6330019448595f7f1f1648a82aa26dd03c9676b4e368fcde72a63548a21d43c9",
+      "prompt_sha256": "030d9641b0a441603ab84f784b4a82929af42cb074598269bfc6552806543759"
+    },
+    {
+      "case_id": "a-code-test-0102",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "b07ee58c4c9c25962fd65a1c30ca9e2c0880aafeb11637c3c244b923df3b7769",
+      "prompt_sha256": "b66834c641191a5a095d3a08faefe4dc59ba50f3914baa7844cbf6500d955b7a"
+    },
+    {
+      "case_id": "a-code-test-0105",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "09ad11ccb32b093978430c264fc109b85e4e1db95a5fe3347c9efad308c789b6",
+      "prompt_sha256": "25005e5b51fc496e98d6a6a8dfdf2dd8b01214c8ffbbcc7c6424c329546bf282"
+    },
+    {
+      "case_id": "a-code-test-0107",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "6b1d6c857d7049e96b97517387984901e205ae725ceadc1688aef5c1cadf71b5",
+      "prompt_sha256": "54a943447992a796cb1f6d8aa1165445477237aa51cf625e29b3d7cc92c5b371"
+    },
+    {
+      "case_id": "a-code-test-0110",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "45f8e15c06caab671f29ce3ecd77889d617bf692807a1aa3fd659863cbb6d9f9",
+      "prompt_sha256": "af931544b0b988fe30542d9baac6e30eea95db4d0c4f322146ad20458da74091"
+    },
+    {
+      "case_id": "a-code-test-0113",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "0417336e423dd137fd981ca670eebbb460664f9031f5ceb26c8c62f2f827efa7",
+      "prompt_sha256": "b047d898a3540c49f6148450573b310ffaef1a38dba157c77c7b4dcc263e182d"
+    },
+    {
+      "case_id": "a-code-test-0114",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "0e8763558f7cd88efbc046fa3e18982b6a9274d21c3ae4b169d90fef739297ac",
+      "prompt_sha256": "a1050a7c89863f4c249d1d622f2d7d14e8c6237d8b73a3cf11e10f4a54435b93"
+    },
+    {
+      "case_id": "a-code-test-0119",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "262ed49e64c830e727f0c568ae26d52ceebafe80664912be44f90252a7bc5e85",
+      "prompt_sha256": "680326c731b9ae9a49bab0fac911c465f32bb06acce449c4ec766177a26e8b34"
+    },
+    {
+      "case_id": "a-code-test-0124",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "e2f66c25d184d121acd93170669a971af27323acc685c8be5a943883fe27ba18",
+      "prompt_sha256": "9d35de0bef9c180b8e90a02b82a6e8469b974dcd6df0f017b64f7fa573014a4f"
+    },
+    {
+      "case_id": "a-code-test-0130",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "d49e8c9b2b311ec8a4aec31edc169d4c4ee5d51e3b19be234459a7879e270fa4",
+      "prompt_sha256": "953360b26058d3263e7884a674ad0cb8420fadce0a09cf5ae5978d4aeb2d650e"
+    },
+    {
+      "case_id": "a-code-test-0139",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "43dd1945b4f919f3fa7b052159f1c1e1d82b44b4feb761cb1bc10115e02a477a",
+      "prompt_sha256": "bc63b9a3a53a02d30f5420848eaf50252fd76061a7fa0714aa3bb1593fb9044c"
+    },
+    {
+      "case_id": "a-code-test-0146",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "172ee60bfccaf063d617eada9ee4429d90cbca4f8856dab4a1a4026640afecbb",
+      "prompt_sha256": "e9b60f27d15fe491616c17c44ea3ad667bc58cb804116f9c26e99e6589855456"
+    },
+    {
+      "case_id": "a-code-test-0161",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "25b78567613917d218bb01c418be9d4c748a02acb30d5822cbcc9f01195d3870",
+      "prompt_sha256": "c88f9d2955285fa1d08593fd0c47db0d93886c6b30e74b47b0db2eeffcf6baf9"
+    },
+    {
+      "case_id": "a-code-test-0183",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "2acfd1971f3d912b12282d47ea0f8175a6143e67d5956ab6d2a54f07d5946f83",
+      "prompt_sha256": "9209febca6cc79df81ef632c4df6f014c514b66378ecf49919187d027140286b"
+    },
+    {
+      "case_id": "a-code-test-0198",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "6e0e8d0db7896b3006b599ed6c1fe7396936d6678bd1bdeafc50797b2554c61e",
+      "prompt_sha256": "2a6dcceab04406a6ef9da04b4ea2e63b20a226e9c8a11d5e88a8daea50e845f8"
+    },
+    {
+      "case_id": "a-code-test-0209",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "5ca1d59aa378156c786adb9b2a9e1f876a8b5a8137390dff2df12487f3beff25",
+      "prompt_sha256": "329576b6d5da6ff93ac70c946f04c742b8ae178a90aa8ef51876ff83e9c910bf"
+    },
+    {
+      "case_id": "a-code-test-0211",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "22028080aab1c94b98f6c795c787b899dd7ca1f558087703f300d62b0a182c7c",
+      "prompt_sha256": "0bbbfd3f91c4760faa5bb674950bb191f89bcbdb5e0af59bde887e9ba80c23f7"
+    },
+    {
+      "case_id": "a-code-test-0212",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "a4db023cb666bb38ec87c7d0bcd565731ab204b92bda90179e9428b9f48ebca6",
+      "prompt_sha256": "9551c908bfd20e2f04ae0f15c1b55b98389f2fef85a09bd7ee13d379992ecc34"
+    },
+    {
+      "case_id": "a-code-test-0213",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "f5d2b05223fb2c1a28b932b5e9ed056beabeb2ac7b34e56eade2c58835138926",
+      "prompt_sha256": "12ca215928786455bbdb7b381cdb3d87ff0d6689875cf6e8d6b73690d414af7e"
+    },
+    {
+      "case_id": "a-code-test-0215",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "09ad11ccb32b093978430c264fc109b85e4e1db95a5fe3347c9efad308c789b6",
+      "prompt_sha256": "e17cf6b58d6623ebf76b3ab4c5e81b788d78551c9f0c277f7688685e1b2bdf62"
+    },
+    {
+      "case_id": "a-code-test-0223",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "3c18e9ddeb5af58d1fa699e62d7e3ccc14f7fad57f97df53cc99c30fd129e2e6",
+      "prompt_sha256": "f3639f1328e90dcabd761c17c369c77b529db4181501894688bdc035fd1262df"
+    },
+    {
+      "case_id": "a-code-test-0229",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "ad47a594101a0c1930d6b061f05fe7e732f312685ba7861065eed45776b904c4",
+      "prompt_sha256": "d7ff77202dc056cffce8313c466e31818ca87d1d729fcf761a96e590af9d8d08"
+    },
+    {
+      "case_id": "a-code-test-0232",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "40fb841a1f268a457a2c185e03964514f4c1501e411aa39746a5d91a840384ed",
+      "prompt_sha256": "daf32cf23e2ba898c321c30ebf1699b5b16dc65c8bf310e0f7a9a1071d7d5958"
+    },
+    {
+      "case_id": "a-code-test-0233",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "659fc89d02ae59d778eaf26bb6fddc4dc31050a1580f8ea11e539b8c4d487aa1",
+      "prompt_sha256": "063a1412d44a202de28baec3545c0cbe3afb924b13359c3f975c0f1d116a2b7c"
+    },
+    {
+      "case_id": "a-code-test-0250",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "f5d2b05223fb2c1a28b932b5e9ed056beabeb2ac7b34e56eade2c58835138926",
+      "prompt_sha256": "32d5539e7ced61ef8c7db3adf6ae66fb9231774133ccc821814d02236df66cf9"
+    },
+    {
+      "case_id": "a-code-test-0255",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "bd7af2dc4cb58f6499f3b577c1b7733513950287f35549b7c6a4fd14beb5cec4",
+      "prompt_sha256": "0b3ebaad16dba76dabb3001f7c3f183a478ab92a3674af8226115e09a8efc115"
+    },
+    {
+      "case_id": "a-code-test-0259",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "2892c1de5eaafb88066d30415196aae261258125a11db84a5975e16d013f8257",
+      "prompt_sha256": "d2123dcc2c9ea8615d40665b941c389c0e7b6db0f46ba2ae9193cc9de43e5b91"
+    },
+    {
+      "case_id": "a-code-test-0281",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "2cd2c54ae86fcafa8c2c396130119889bdcd60235f7707c41c04b26271882090",
+      "prompt_sha256": "59a7df99bc995530736cb3d909a66d5468291e2233e37ea58dc073a54f611840"
+    },
+    {
+      "case_id": "a-code-test-0283",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "977983c0790c486347657b65552b556cc11684fd28ea4a9c676deb380afaf4f7",
+      "prompt_sha256": "6cd416ba1774cacf648e33dd2cf90a27d7555863fa1cea7de0911212d2e2322c"
+    },
+    {
+      "case_id": "a-code-test-0287",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "12cdd206f620b5acddad64a24e223c14d564985f2b58add9bf60b7826cc4dc1c",
+      "prompt_sha256": "fbe8c2f5297056d254586384e434f72d2e4078f95d2cbf545739f8d758119562"
+    },
+    {
+      "case_id": "a-code-test-0288",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "9ed12ae9ca8c758e1d680fe4b9a5a91a3e0e6a28bcbaa0b799173067672207ef",
+      "prompt_sha256": "0f2af3872ed813335baed5222f86610bfa9c18c8fecc24f66a9cd8661b7ad88d"
+    },
+    {
+      "case_id": "a-code-test-0289",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "e9f324ee5a5b79ad01092493156deb5cf0f7cdfbdb010fc02b353be20470259e",
+      "prompt_sha256": "902b9699bce282910570d2e10057da49a14f1bc0ad1019fd2f693ea3f6bfcca7"
+    },
+    {
+      "case_id": "a-code-test-0292",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "eb46f05830fdc151e7fc3dc4d297e3cbacc8afaec0c29aefabdf1fc95e2abd64",
+      "prompt_sha256": "e918c5fdafa0edbdf3882305acfb79820a6668c87634d3418d8d3608d0c93749"
+    },
+    {
+      "case_id": "a-code-test-0293",
+      "exact_prompt_and_gold_match": true,
+      "gold_sha256": "4389a3703247c197431c0b7722b105c887ce495e4fb0a64dab4aa0b94bfb8307",
+      "prompt_sha256": "9fd5693f845cb969a46e7ca06dc4fad4bfdc52a69af98e0741596c877aa86b4b"
+    }
+  ],
+  "rates": {
+    "currency": "USD",
+    "limitations": [
+      "List-price scenario, not an invoice, quote, or proof of access or capacity.",
+      "OSS20b tier mapping is a planning assumption: these older meter names omit Global; separate regional and Data Zone meters cost more.",
+      "Managed Compute is modeled by GPU-hours. Unexplained Mngd Hosting Gl / Mangd Hosting DZ meters are not included; applicability remains UNVERIFIED.",
+      "Training, networking, storage, Content Safety and hosted agent infrastructure are outside this serving-only estimate."
+    ],
+    "mai": {
+      "hosting_per_hour": 0.36,
+      "input_per_million": 0.2,
+      "output_per_million": 1.2
+    },
+    "managed_compute": {
+      "data_zone": 8.701,
+      "global": 7.91
+    },
+    "meters": {
+      "gpu_data_zone": {
+        "currency": "USD",
+        "effective_start": "2026-12-01T00:00:00Z",
+        "listed_price": 8.701,
+        "listed_unit": "1 Hour",
+        "meter_name": "Mngd H100_80GB Dz",
+        "path": "evidence/v2/hc1/prices.json",
+        "product_name": "Managed Compute",
+        "rate": 8.701,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T04:42:49+00:00",
+        "sha256": "9fed5e83faeedc48f7652ef0fe6c50c8dd51aca2c0e900574a51db80278a12e3",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "gpu_global": {
+        "currency": "USD",
+        "effective_start": "2026-06-01T00:00:00Z",
+        "listed_price": 7.91,
+        "listed_unit": "1 Hour",
+        "meter_name": "Mngd H100_80GB Gl",
+        "path": "evidence/v2/hc1/prices.json",
+        "product_name": "Managed Compute",
+        "rate": 7.91,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T04:42:49+00:00",
+        "sha256": "9fed5e83faeedc48f7652ef0fe6c50c8dd51aca2c0e900574a51db80278a12e3",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "mai_hosting": {
+        "currency": "USD",
+        "effective_start": "2026-10-01T00:00:00Z",
+        "listed_price": 0.36,
+        "listed_unit": "1 Hour",
+        "meter_name": "MAI code flash 11 FT host Gl Unit",
+        "path": "evidence/v2/mai/retail-prices.json",
+        "product_name": "MAI Models",
+        "rate": 0.36,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T16:41:18.7480267Z",
+        "sha256": "5f41a7e131162901f3550499f1b4e35ed2788b5ed8732b9ee1924e7869a6a2ca",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "mai_input": {
+        "currency": "USD",
+        "effective_start": "2026-10-01T00:00:00Z",
+        "listed_price": 0.2,
+        "listed_unit": "1M",
+        "meter_name": "MAI code flash 11 Inp FT Gl 1M Tokens",
+        "path": "evidence/v2/mai/retail-prices.json",
+        "product_name": "MAI Models",
+        "rate": 0.2,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T16:41:18.7480267Z",
+        "sha256": "5f41a7e131162901f3550499f1b4e35ed2788b5ed8732b9ee1924e7869a6a2ca",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "mai_output": {
+        "currency": "USD",
+        "effective_start": "2026-10-01T00:00:00Z",
+        "listed_price": 1.2,
+        "listed_unit": "1M",
+        "meter_name": "MAI code flash 11 Opt FT Gl 1M Tokens",
+        "path": "evidence/v2/mai/retail-prices.json",
+        "product_name": "MAI Models",
+        "rate": 1.2,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T16:41:18.7480267Z",
+        "sha256": "5f41a7e131162901f3550499f1b4e35ed2788b5ed8732b9ee1924e7869a6a2ca",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "oss_hosting": {
+        "currency": "USD",
+        "effective_start": "2025-11-01T00:00:00Z",
+        "listed_price": 0.3,
+        "listed_unit": "1/Hour",
+        "meter_name": "OSS-20b FT Deployment Hosting Unit",
+        "path": "evidence/v2/hc1/training_prices.json",
+        "product_name": "Azure OpenAI OSS Models",
+        "rate": 0.3,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T06:00:32+00:00",
+        "sha256": "051d40a0fe4e724e4f03318aaa40452bf49fa64c1eae5a42b62b425369a60ce6",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "oss_input": {
+        "currency": "USD",
+        "effective_start": "2025-11-01T00:00:00Z",
+        "listed_price": 7e-05,
+        "listed_unit": "1K",
+        "meter_name": "GPT-OSS-20b-IN-FT Tokens",
+        "path": "evidence/v2/hc1/training_prices.json",
+        "product_name": "Azure OpenAI OSS Models",
+        "rate": 0.06999999999999999,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T06:00:32+00:00",
+        "sha256": "051d40a0fe4e724e4f03318aaa40452bf49fa64c1eae5a42b62b425369a60ce6",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "oss_output": {
+        "currency": "USD",
+        "effective_start": "2025-11-01T00:00:00Z",
+        "listed_price": 0.0003,
+        "listed_unit": "1K",
+        "meter_name": "GPT-OSS-20b-Out-FT Tokens",
+        "path": "evidence/v2/hc1/training_prices.json",
+        "product_name": "Azure OpenAI OSS Models",
+        "rate": 0.3,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T06:00:32+00:00",
+        "sha256": "051d40a0fe4e724e4f03318aaa40452bf49fa64c1eae5a42b62b425369a60ce6",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      }
+    },
+    "oss20b": {
+      "hosting_per_hour": 0.3,
+      "input_per_million": 0.06999999999999999,
+      "output_per_million": 0.3
+    },
+    "status": "dated_public_list_price_estimate"
+  },
+  "round3_status": "pending",
+  "schema_version": 1,
+  "scorer": "fsi_ft.same_serving.code_score",
+  "status": "historical_descriptive_packages"
+}

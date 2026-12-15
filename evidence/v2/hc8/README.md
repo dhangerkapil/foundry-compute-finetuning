@@ -16,6 +16,11 @@ python harness\skills\fsi-hillclimb\scripts\climb.py dry-run --use-case uc2-b --
 `--yes` approved each offline step; nothing in the dry run is billable, and the
 script rejects `--execute` and `--approve-billable`. No Azure call was made. The run took 28 seconds.
 
+A later clean clone at commit `193dcf1af41e03bd0a4fa5aa6bb9cbfd14c44789` (after the
+training-input binding fix), same command, exited 0 in 26 seconds with the same step
+statuses as the table below. Its output files were not copied here; the files in this
+folder are from the `e9c12ee` run.
+
 ## Result (exit code 0)
 
 | Step | Status | Detail |

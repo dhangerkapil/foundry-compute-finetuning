@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "later-validation-cleanup-reconciliation",
+  "decision": "Q94",
+  "candidate_id": "a-extract-e2-lr03-bs1-r1",
+  "operation_id": "a-extract-e2-cont1",
+  "created_at": "2026-12-14T12:53:32+00:00",
+  "references": {
+    "original_lifecycle": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json",
+      "sha256": "9817d73c46c6ac9e0be150a65d7d946485a351e0b9969786b4d07fc8f0505d6a"
+    },
+    "initial_state": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1200-initial-host-state.json",
+      "sha256": "6c0686d32079e25f033191886a96c666886c9888ee26068f0919aceec142c1e6"
+    },
+    "cleanup_receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1203-cleanup.json",
+      "sha256": "24e27d3c68fe513ef6537df6b8ff3554617ec2bdec9d8e50a60e3777db041487"
+    },
+    "interruption_receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1200-reconciliation.json",
+      "sha256": "ff9097435208bba6ac85313eddd20e065df14804385fc644949e40ca567fbb5c"
+    },
+    "host_intent": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/intent.json",
+      "sha256": "8b6a5240197abad052d5faa3db2c41eae7845370086ad96e08b5f13f3837444a"
+    },
+    "final_state": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/state.json",
+      "sha256": "491ae8059a3ccd25223a3f4602a920e0b4425bdde2ff10b9635f9d4584b2af9b"
+    },
+    "capture_plan": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json",
+      "sha256": "3bff30f758b480115f37724c979b3022a174b2ba284089db0ac2277a2829a32b"
+    }
+  },
+  "original_cleanup": {
+    "status": "cleanup_unconfirmed",
+    "confirmed_absent": false,
+    "owner_joined": true,
+    "intent": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/intent.json",
+      "sha256": "8b6a5240197abad052d5faa3db2c41eae7845370086ad96e08b5f13f3837444a"
+    },
+    "receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/state.json",
+      "sha256": "6c0686d32079e25f033191886a96c666886c9888ee26068f0919aceec142c1e6"
+    }
+  },
+  "effective_cleanup": {
+    "confirmed_absent": true,
+    "owner_joined": true,
+    "intent": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/intent.json",
+      "sha256": "8b6a5240197abad052d5faa3db2c41eae7845370086ad96e08b5f13f3837444a"
+    },
+    "receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/state.json",
+      "sha256": "491ae8059a3ccd25223a3f4602a920e0b4425bdde2ff10b9635f9d4584b2af9b"
+    },
+    "status": "deleted",
+    "absent_at": "2026-12-14T04:28:50.562177+00:00"
+  },
+  "artifact_files": {
+    "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/153863f0f92e4882a317664caf3ae74a.json": "9817d73c46c6ac9e0be150a65d7d946485a351e0b9969786b4d07fc8f0505d6a",
+    "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1200-initial-host-state.json": "6c0686d32079e25f033191886a96c666886c9888ee26068f0919aceec142c1e6",
+    "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1203-cleanup.json": "24e27d3c68fe513ef6537df6b8ff3554617ec2bdec9d8e50a60e3777db041487",
+    "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/lifecycle/J1200-reconciliation.json": "ff9097435208bba6ac85313eddd20e065df14804385fc644949e40ca567fbb5c",
+    "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/intent.json": "8b6a5240197abad052d5faa3db2c41eae7845370086ad96e08b5f13f3837444a",
+    "evidence/round3/recovery/bs1-r1/hosting/a-extract-e2-lr03-bs1-r1/state.json": "491ae8059a3ccd25223a3f4602a920e0b4425bdde2ff10b9635f9d4584b2af9b",
+    "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/plan.json": "3bff30f758b480115f37724c979b3022a174b2ba284089db0ac2277a2829a32b"
+  },
+  "meaning": "Later Q94 reconciliation only. The original failed lifecycle and unconfirmed snapshot remain unchanged.",
+  "reconciliation_sha256": "1ae2155573ea69dc39b6a5bd68837380e0f1249f6c6b47e0d7c4f4e2d88ed437"
+}

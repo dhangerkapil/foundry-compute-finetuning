@@ -1,0 +1,85 @@
+{
+  "development_decision": "reject",
+  "fresh_G1": [
+    {
+      "G1": {
+        "details": {
+          "checks": {
+            "base_below_90_percent": true,
+            "measurable_gap": true
+          },
+          "ci_high": 0.58,
+          "ci_low": 0.4744444444444445,
+          "confidence": 0.95,
+          "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+          "headroom_mean_max_exclusive": 0.9,
+          "mean": 0.5277777777777778,
+          "min_rollouts_per_case": 3,
+          "n_cases": 300,
+          "n_observations": 900,
+          "n_resamples": 10000,
+          "numerical_tolerance": 1e-12,
+          "pass_threshold": 1.0,
+          "quality_target": 1.0,
+          "rft": false,
+          "seed": 42
+        },
+        "gate": "G1",
+        "passed": true,
+        "reason": "Measurable headroom",
+        "status": "pass"
+      },
+      "event_id": "358d3ab9673a4678810d847db3ce374c",
+      "rft": false
+    },
+    {
+      "G1": {
+        "details": {
+          "calibration": {
+            "failure_definition": "score below pass_threshold",
+            "failure_rate_max": 0.5,
+            "failure_rate_min": 0.25,
+            "min_cases": 20,
+            "min_observations": 60,
+            "min_rollouts_per_case": 3
+          },
+          "checks": {
+            "at_least_20_cases": true,
+            "at_least_3_rollouts": true,
+            "at_least_60_observations": true,
+            "base_below_90_percent": true,
+            "failure_rate_25_to_50": true,
+            "measurable_gap": true
+          },
+          "ci_high": 0.58,
+          "ci_low": 0.4744444444444445,
+          "confidence": 0.95,
+          "failure_rate": 0.4722222222222222,
+          "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+          "headroom_mean_max_exclusive": 0.9,
+          "mean": 0.5277777777777778,
+          "min_rollouts_per_case": 3,
+          "n_cases": 300,
+          "n_observations": 900,
+          "n_resamples": 10000,
+          "numerical_tolerance": 1e-12,
+          "pass_threshold": 1.0,
+          "quality_target": 1.0,
+          "rft": true,
+          "seed": 42
+        },
+        "gate": "G1",
+        "passed": true,
+        "reason": "Measurable headroom",
+        "status": "pass"
+      },
+      "event_id": "84ef28ced9c34530905042768c92f33e",
+      "rft": true
+    }
+  ],
+  "fresh_G1_operational_failures": 0,
+  "optimizer_winner": "p01",
+  "scope": "Calibration only; final-target comparison and guarded training still required",
+  "status": "complete",
+  "training_authorized": false
+}

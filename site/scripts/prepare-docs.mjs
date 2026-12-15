@@ -35,6 +35,11 @@ const PUBLISHED = {
   'docs/labs/lab04-cost-model.md': 'labs/lab04-cost-model.md',
   'docs/labs/lab05.md': 'labs/lab05.md',
   'docs/labs/day03-preview.md': 'labs/day03-preview.md',
+  'docs/labs/lab06.md': 'labs/lab06.md',
+  'docs/mai/mai-01-meet-the-mai-models.md': 'mai/mai-01-meet-the-mai-models.md',
+  'docs/managed-compute/mc-01-deploy-and-call.md': 'managed-compute/mc-01-deploy-and-call.md',
+  'docs/managed-compute/mc-02-lora-multi-lora.md': 'managed-compute/mc-02-lora-multi-lora.md',
+  'docs/managed-compute/mc-03-operations-economics.md': 'managed-compute/mc-03-operations-economics.md',
   'docs/facilitator/RUNBOOK.md': 'facilitator/runbook.md',
   'docs/facilitator/TROUBLESHOOTING.md': 'facilitator/troubleshooting.md',
   'docs/facilitator/lab00-notes.md': 'facilitator/lab00-notes.md',
@@ -42,6 +47,7 @@ const PUBLISHED = {
   'docs/facilitator/lab03ab-notes.md': 'facilitator/lab03ab-notes.md',
   'docs/facilitator/lab03cd-notes.md': 'facilitator/lab03cd-notes.md',
   'docs/facilitator/lab04-notes.md': 'facilitator/lab04-notes.md',
+  'docs/facilitator/lab06-notes.md': 'facilitator/lab06-notes.md',
   'docs/capstone/decision-record.md': 'facilitator/capstone-decision-record.md',
   'docs/capstone/worked-example.md': 'facilitator/capstone-worked-example.md',
   'docs/sources.md': 'reference/sources.md',
@@ -166,11 +172,12 @@ const USE_CASE_LABELS = {
   'use-cases/uc5-complaints.md': 'UC5: Complaints',
   'use-cases/uc6-claims.md': 'UC6: Claims',
 };
-const NOTEBOOK_LABELS = { lab00: 'Lab 0', lab01: 'Lab 1', lab02: 'Lab 2', lab03a: 'Lab 3A', lab03b: 'Lab 3B', lab03c: 'Lab 3C', lab03d: 'Lab 3D', lab04: 'Lab 4', lab05: 'Lab 5', day03: 'Day 3' };
+const NOTEBOOK_LABELS = { lab00: 'Lab 0', lab01: 'Lab 1', lab02: 'Lab 2', lab03a: 'Lab 3A', lab03b: 'Lab 3B', lab03c: 'Lab 3C', lab03d: 'Lab 3D', lab04: 'Lab 4', lab05: 'Lab 5', day03: 'Day 3', mai01: 'MAI-1', mai02: 'MAI-2', mai03: 'MAI-3', rle01: 'RL-1', mc01: 'MC-1', mc02: 'MC-2', mc03: 'MC-3' };
 
 // Sidebar label, card description and page title for each rendered notebook. The build fails if a notebook has no entry.
 // Titles use one style (lower case after the colon, as on the results pages) and replace the notebook's own H1.
 const NOTEBOOK_PAGES = {
+  'labs/lab06/lab06_optional.ipynb': ['Lab 6 notebook', 'Inspect the LLM-judge rubric, fixed validation selection and dated preview access offline. Integration mechanics only; no quality claim.', 'Lab 6: optional training and tuning previews'],
   'labs/lab00/lab00_evaluate_first.ipynb': ['Lab 0 notebook', 'Score the untuned and the fine-tuned gpt-oss-20b on the same 300 frozen banking-intent items, with saved outputs.', 'Lab 0: evaluate first'],
   'labs/lab01/lab01_extraction.ipynb': ['Lab 1 notebook', 'Turn long financial documents into strict JSON records that say UNKNOWN instead of guessing, and score base against tuned.', 'Lab 1: document-to-data extraction'],
   'labs/lab02/lab02_coding.ipynb': ['Lab 2 notebook', 'Code texts against a closed financial taxonomy and measure auto-coding at a 99% precision target.', 'Lab 2: large-taxonomy coding'],
@@ -181,7 +188,14 @@ const NOTEBOOK_PAGES = {
   'labs/lab03d_claims/lab03d.ipynb': ['Lab 3D notebook', 'Read saved base and tuned runs of the claims (FNOL) and submission workflow and rebuild mixed variants offline.', 'Lab 3D: claims and submission intake'],
   'labs/lab04/lab04_mai_code_repair.ipynb': ['Lab 4 notebook', 'Read one bounded reinforcement fine-tuning experiment on an MAI code model: pass@1, grader reward and their limits.', 'Lab 4: MAI code repair'],
   'labs/lab05/lab05_serving_choices.ipynb': ['Lab 5 notebook', 'Compare serving choices for a tuned model offline; cells that call Azure run only when you switch them on.', 'Lab 5: serving choices'],
+  'labs/mai01/mai01_meet_the_mai_models.ipynb': ['MAI-1 notebook', 'List the MAI models in your region, call MAI-Thinking-1, Microsoft-Decision-1.1 and MAI-Transcribe-2-Streaming live, record what is gated, and clean up.', 'MAI-1: meet the MAI models'],
+  'labs/mai02/mai02_rft_mai_code.ipynb': ['MAI-2 notebook', 'Replay a committed RFT run on MAI-Code-1.1-Flash offline: grade repairs with the unit-test grader, compare before and after with a paired 95% interval, and dry-run the job request.', 'MAI-2: fine-tune MAI-Code-1.1-Flash with RFT'],
+  'labs/mai03/mai03_agent_hillclimb.ipynb': ['MAI-3 notebook', 'Take apart the MAI code-repair agent offline: its task, its run_tests tool, one scripted episode, hidden-test grading, the five splits and the deployment lifecycle rules.', 'MAI-3: MAI agent hill-climb'],
+  'labs/mc01/mc01_deploy_and_call.ipynb': ['MC-1 notebook', 'Deploy gpt-oss-20b on one Managed Compute GPU, call it with a Content Safety check, read its Azure Monitor metrics, delete it and count the cost.', 'MC-1: deploy and call an open model'],
+  'labs/mc02/mc02_lora_multi_lora.ipynb': ['MC-2 notebook', 'Serve two LoRA adapters on one gpt-oss-120b Managed Compute target, call each by name, score them on the same serving, run the gates and tear down.', 'MC-2: LoRA adapters and multi-LoRA serving'],
+  'labs/mc03/mc03_operations_economics.ipynb': ['MC-3 notebook', 'Read serving measurements, inspect token and GPU telemetry, compare dated list-price scenarios, and prepare open-weight teacher labels. Offline by default, with a guarded live option.', 'MC-3: operations and economics'],
   'labs/preview/day03_programmed_training.ipynb': ['Day 3 preview notebook', 'Optional offline preview of grounded extraction: a tool contract and grader on synthetic notices.', 'Optional Day 3: grounded extraction, offline first'],
+  'labs/rle01/rle01_fsi_desk.ipynb': ['RL-1 notebook', 'Test and validate the intake desk grader, run the untuned baseline and a short GRPO pilot on Programmed Training, and compare them with a paired 95% interval.', 'RL-1: the intake desk on Programmed Training'],
 };
 
 // One card description per notebook folder, for folders that hold more than one notebook.
@@ -324,10 +338,15 @@ function write(outRel, text) {
 
 // Lab pages get a box that links each notebook of the lab, both rendered and as source.
 const LAB_CODE = {
+  'labs/lab06.md': ['labs/lab06'],
   'labs/lab00.md': ['labs/lab00'], 'labs/lab01.md': ['labs/lab01'], 'labs/lab02.md': ['labs/lab02'],
   'labs/lab02-preview.md': ['labs/lab02'], 'labs/lab03a.md': ['labs/lab03a_disputes'],
   'labs/lab03b.md': ['labs/lab03b_settlement'], 'labs/lab03c.md': ['labs/lab03c_complaints'],
   'labs/lab03d.md': ['labs/lab03d_claims'], 'labs/lab04.md': ['labs/lab04'], 'labs/lab05.md': ['labs/lab05'],
+  'mai/mai-01-meet-the-mai-models.md': ['labs/mai01'],
+  'managed-compute/mc-01-deploy-and-call.md': ['labs/mc01'],
+  'managed-compute/mc-02-lora-multi-lora.md': ['labs/mc02'],
+  'managed-compute/mc-03-operations-economics.md': ['labs/mc03'],
 };
 
 function notebookBox(outRel) {
@@ -520,6 +539,16 @@ const LAB_META = {
     ],
     next: ['Results', '../results/lab00.md'],
   },
+  'labs/lab06.md': {
+    description: 'Optional integration demonstration of an LLM-judge training loop, plus public-source Frontier Tuning and weight-import talk tracks.',
+    time: '45 minutes',
+    cost: 'USD 0 offline. USD 5 planning estimate for the optional facilitator integration run; billing unverified.',
+    prereqs: 'Workshop Python environment; preview training access only for the optional live demonstration.',
+    build: 'Scripted rubric checks, fixed validation selection and a dated access decision.',
+    evidence: 'Integration receipts and cleanup. Two-item validation is selection telemetry, not a quality result.',
+    questions: ['Why keep the judge fixed?', 'Why is validation selection not independent quality evidence?', 'Why does a plugin installation not prove service access?'],
+    next: ['Reading the evidence', '../concepts/04-reading-the-evidence.md'],
+  },
 };
 
 // Concept chapters end with 'Check your understanding' (their own self-check) and 'Next'.
@@ -533,7 +562,7 @@ const CHAPTER_NEXT = {
 };
 const CHAPTER_QUESTIONS = {
   'concepts/real-world-complexity.md': [
-    'Name two ways real FSI documents are harder than single-template synthetic ones.',
+    'Name two ways real business documents are harder than single-template synthetic ones.',
     'Why must the untuned base score below 90% for a lab to demonstrate anything?',
   ],
   'concepts/glossary.md': [
@@ -556,6 +585,7 @@ const LAB_EXTRA = {
   'labs/lab05.md': ['Lab 5: Serving choices', 'Both tracks (shared)'],
   'labs/lab02-preview.md': ['Preview: RFT exact-code reward', 'Both tracks, optional'],
   'labs/day03-preview.md': ['Preview: Programmed Training', 'Both tracks, optional (Day 3)'],
+  'labs/lab06.md': ['Lab 6: Optional previews', 'Both tracks, optional'],
 };
 for (const [rel, [label, track]] of Object.entries(LAB_EXTRA)) Object.assign(LAB_META[rel], { label, track, position: Object.keys(LAB_EXTRA).indexOf(rel) + 1 });
 
@@ -564,15 +594,16 @@ for (const [rel, [label, track]] of Object.entries(LAB_EXTRA)) Object.assign(LAB
 // Get started, facilitator and reference pages: Who it's for, When to use it.
 const FACILITATOR = 'Facilitators and lab helpers.';
 const PAGE_META = {
+  'facilitator/lab06-notes.md': { label: 'Lab 6 notes', position: 8, description: 'Bounded LLM-judge integration, independent cleanup and public-source preview talk tracks.', who: FACILITATOR, when: 'Before and during the optional Lab 6 demonstration.' },
   'get-started/agenda.md': { label: 'Agenda', position: 1, description: 'Four ways to run the workshop: two full days, an optional Day 3, a one-day cut and a two-hour executive briefing.', who: 'Organisers, facilitators and participants planning their time.', when: 'When you choose a format and book the room, and on the day to keep time.' },
   'get-started/setup.md': { label: 'Setup and readiness', position: 2, description: 'Module 0: check your Microsoft Foundry project, roles and region, build the Python environment and run the offline readiness checks.', who: 'Every participant, and the facilitator who prepares the shared project.', when: '60 to 90 minutes before the event, and again if a readiness check fails.' },
   'get-started/cost-and-cleanup.md': { label: 'Cost and clean-up', position: 3, who: 'Facilitators and budget owners.', when: 'Before the event to set a budget, and after it to delete what you created.' },
   'get-started/environments.md': { label: 'Environments', position: 4, who: 'Facilitators and platform teams preparing the Microsoft Foundry project.', when: 'Before the event, to see how your subscription may differ from the build environment.' },
-  'concepts/01-when-to-fine-tune.md': { label: '1. When to fine-tune', description: 'Climb the ladder from prompting to fine-tuning only when a measured gap remains, with FSI value measures and worked examples.', who: 'Everyone, including business and risk readers. No fine-tuning experience needed.', able: 'decide whether a workflow step needs fine-tuning at all, and name the measured gap that justifies it.' },
+  'concepts/01-when-to-fine-tune.md': { label: '1. When to fine-tune', description: 'Climb the ladder from prompting to fine-tuning only when a measured gap remains, with value measures and worked financial-services examples.', who: 'Everyone, including business and risk readers. No fine-tuning experience needed.', able: 'decide whether a workflow step needs fine-tuning at all, and name the measured gap that justifies it.' },
   'concepts/02-training-types-and-where-they-run.md': { label: '2. Training types', description: 'SFT, DPO and RFT; Global, Data Zone and Developer training tiers; deployment options; and which model lanes support what.', who: 'Engineers and architects; business readers can skim the decision tree.', able: 'pick a training technique, tier and deployment option for a model, and check it against the current catalog.' },
   'concepts/03-governance-and-risk.md': { label: '3. Governance and risk', description: 'Model-risk evidence mapped to SR 11-7, data residency, licences, safety evaluation, lifecycle and regulatory hooks for fine-tuned models.', who: 'Risk, compliance and model-validation readers, and the engineers who give them evidence.', able: 'list the evidence a model-risk reviewer needs for a fine-tuned model and plan for model retirement.' },
   'concepts/04-reading-the-evidence.md': { label: '4. Reading the evidence', description: 'How to read a before/after scorecard: the one comparison that matters, paired 95% confidence intervals, and why synthetic scores overstate.', who: 'Everyone who reads a results page.', able: 'read a scorecard top to bottom and say "improvement" or "no significant difference" correctly.' },
-  'concepts/real-world-complexity.md': { label: 'Real-world complexity', description: 'Why each workshop use case is a genuine financial services task, and how the workshop data compares with real documents, messages and code.', who: 'Business sponsors and architects judging whether the labs reflect real work.', able: 'explain where the workshop data matches real FSI work and where it is simpler.' },
+  'concepts/real-world-complexity.md': { label: 'Real-world complexity', description: 'Why each example use case is a genuine financial services task, and how the workshop data compares with real documents, messages and code.', who: 'Business sponsors and architects judging whether the labs reflect real work.', able: 'explain where the workshop data matches real financial-services work and where it is simpler.' },
   'concepts/glossary.md': { label: 'Glossary', who: 'Anyone new to fine-tuning or to the statistics used here.', able: 'look up any term used in the labs and results pages in plain English.' },
   'facilitator/runbook.md': { label: 'Runbook', position: 1, description: 'Everything a facilitator needs to deliver the workshop: rules for the room, preparation, the run of show for each day and clean-up.', who: FACILITATOR, when: 'From a week before the event until clean-up is confirmed.' },
   'facilitator/troubleshooting.md': { label: 'Troubleshooting', position: 2, description: 'Errors seen in the build and in the room, grouped by sign-in, quota, deployment, training, evaluation and local machine, with fixes.', who: 'Facilitators and participants.', when: 'When something fails in the room.' },
@@ -819,8 +850,10 @@ fs.mkdirSync(OUT, { recursive: true });
 
 category('get-started', 'Get started', 2, 'Agenda, prerequisites and setup, cost and clean-up, and the environments the workshop uses.');
 category('concepts', 'Concepts', 3, 'When to fine-tune, training types and where they run, governance and risk, reading the evidence, real-world complexity and the glossary.');
-category('use-cases', 'Use cases', 4, 'Six financial services use cases, each with the business problem, the measured result and the labs that build it.');
+category('use-cases', 'Use cases', 4, 'Six worked example use cases from financial services, each with the business problem, the measured result and the labs that build it.');
 category('labs', 'Labs', 5, 'Hands-on labs. Each lab explains the topic first, then gives numbered steps linked to the notebook or code they run.');
+category('managed-compute', 'Managed Compute', 5.4, 'Open-weight models on your own GPUs in Microsoft Foundry: deploy, call, monitor and delete, then serve several LoRA adapters on one deployment.');
+category('mai', 'MAI models', 5.5, 'The Microsoft AI (MAI) model family in Microsoft Foundry: what each model does, what you can tune, and how to call it.');
 category('notebooks', 'Notebooks (read-only)', 6, 'Read-only renderings of every lab notebook with its saved outputs. Run the source notebooks from your clone.');
 category('results', 'Results', 7, 'One scorecard per lab, plus the scoped round-2 scorecard for Track A extraction and Track B coding. Labs 0 to 3D compare the untuned base with the fine-tuned model on the same frozen test set, with paired 95% confidence intervals. Lab 4 has no deployed base, so it reports tuned results only.');
 category('facilitator', 'Facilitator guide', 8, 'Runbook, timing, per-lab notes, troubleshooting and the capstone.');

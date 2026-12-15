@@ -1,0 +1,20 @@
+{
+  "error_type": "ProcessLockBusy",
+  "message": "[Errno 13] Measurement process lock is held",
+  "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 375, in process_lock\n    acquire()\n    ~~~~~~~^^\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 368, in <lambda>\n    acquire = lambda: msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)\n                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\continue_validation_chain_once.py\", line 148, in invoke_once\n    return operation()\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\continue_validation_chain_once.py\", line 202, in operate\n    result = (mh.guard if args.action == \"guard\" else mh.run)(settings, spec_ref, root=root)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 805, in run\n    terminal = cleanup(settings, operation_id, root=root, runner=runner, sleep=sleep)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 652, in cleanup\n    with process_lock(operation_id, \"cleanup\", root=root):\n         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 378, in process_lock\n    raise ProcessLockBusy(error.errno, \"Measurement process lock is held\") from error\nlabs.round3.measurement_host.ProcessLockBusy: [Errno 13] Measurement process lock is held\n",
+  "redacted": true,
+  "raw_diagnostic_written": false,
+  "qualified_error_type": "labs.round3.measurement_host.ProcessLockBusy",
+  "errno": 13,
+  "winerror": null,
+  "touched_paths": {},
+  "traceback_locals_captured": false,
+  "task": "T83",
+  "decision": "Q99",
+  "candidate_id": "a-extract-e2-lr03-bs1-r1",
+  "operation_id": "a-extract-e2-cont2",
+  "attempt_id": "deb6e877893a4f18a23f65acb6225764",
+  "action": "unhandled",
+  "at": "2026-12-14T20:31:01.260415+00:00",
+  "automatic_retry": false
+}

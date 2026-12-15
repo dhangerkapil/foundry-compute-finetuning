@@ -218,3 +218,44 @@ def test_confirmed_generic_absence_updates_registry(tmp_path):
     result = cleanup.cleanup(settings, path, execute=True, runner=runner)
     assert result[0]["status"] == "already_absent"
     assert cleanup.read_registry(path)[0].status == "already_absent"
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_registration_after_foreign_table_starts_a_canonical_table(tmp_path, newline):
+    path = make_registry(tmp_path)
+    original = path.read_text().replace("\n", newline)
+    foreign = (newline + "## Other records" + newline + newline
+               + "| Operation | Result |" + newline + "|---|---|" + newline
+               + "| Historical check | Complete |" + newline)
+    path.write_bytes((original + foreign).encode())
+    cleanup.record_resource("fsi-lab0-next-test", "deployment", owner_task="T93", registry=path)
+    text = path.read_bytes().decode()
+    assert text.startswith(original + foreign)
+    assert text.count(cleanup.HEADER) == 2
+    rows = cleanup.read_registry(path)
+    assert [row.name for row in rows] == ["fsi-lab0-base-test", "fsi-lab0-next-test"]
+    assert rows[-1].owner_task == "T93"
+    assert rows[-1].status == "active"
+
+
+def test_duplicate_registration_after_foreign_table_does_not_append(tmp_path):
+    path = make_registry(tmp_path)
+    path.write_text(path.read_text() + "\n| Check | Outcome |\n|---|---|\n| A | Done |\n")
+    cleanup.record_resource("fsi-lab0-next-test", "deployment", owner_task="T93", registry=path)
+    before = path.read_bytes()
+    cleanup.record_resource("fsi-lab0-next-test", "deployment", owner_task="T93", registry=path)
+    assert path.read_bytes() == before
+    assert len(cleanup.read_registry(path)) == 2
+
+
+def test_status_update_after_foreign_table_marks_the_new_canonical_row(tmp_path):
+    path = make_registry(tmp_path)
+    foreign = "\n| Check | Outcome |\n|---|---|\n| A | Done |\n"
+    path.write_text(path.read_text() + foreign)
+    cleanup.record_resource("fsi-lab0-next-test", "deployment", owner_task="T93", registry=path)
+    item = next(row for row in cleanup.read_registry(path) if row.name == "fsi-lab0-next-test")
+    cleanup._mark(path, item, "deleted")
+    rows = cleanup.read_registry(path)
+    assert [(row.name, row.status) for row in rows] == [
+        ("fsi-lab0-base-test", "active"), ("fsi-lab0-next-test", "deleted")]
+    assert foreign in path.read_text()

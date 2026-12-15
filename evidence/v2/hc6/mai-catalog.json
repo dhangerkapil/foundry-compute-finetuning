@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-15T04:00:44+00:00",
+  "owner_task": "T92",
+  "request": "az cognitiveservices model list -l eastus2 (location catalog, read-only), filtered to names containing MAI",
+  "environment": "E7 build subscription (primary)",
+  "mutations": 0,
+  "paid_operations": 0,
+  "catalog_entries": 358,
+  "models": [
+    {
+      "name": "MAI-Code-1.1-Flash",
+      "version": "2026-09-15",
+      "lifecycle": "Preview",
+      "deprecation": {
+        "deprecationStatus": null,
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "skus": [
+        "DeveloperTier",
+        "GlobalStandard"
+      ],
+      "listed_for_kinds": [
+        "AIServices",
+        "MAI"
+      ]
+    },
+    {
+      "name": "MAI-Thinking-1",
+      "version": "2026-06-01",
+      "lifecycle": "Preview",
+      "deprecation": {
+        "deprecationStatus": null,
+        "fineTune": null,
+        "inference": "2027-03-02T00:00:00Z"
+      },
+      "skus": [
+        "GlobalStandard"
+      ],
+      "listed_for_kinds": [
+        "AIServices",
+        "MAI"
+      ]
+    },
+    {
+      "name": "MAI-Transcribe-2-Streaming",
+      "version": "2026-08-06",
+      "lifecycle": "Preview",
+      "deprecation": {
+        "deprecationStatus": null,
+        "fineTune": null,
+        "inference": "2027-03-31T00:00:00Z"
+      },
+      "skus": [
+        "GlobalStandard"
+      ],
+      "listed_for_kinds": [
+        "AIServices",
+        "MAI"
+      ]
+    }
+  ],
+  "mai_code_2_flash_listed": false,
+  "note": "MAI-Code-2-Flash is not listed in East US 2 for the E7 build subscription, the same result as HC-1 on 14 Dec 2026 (evidence/v2/hc1/mai-catalog.json). MAI-Code-1.1-Flash lists the same version, SKUs and dates as HC-1 saw; HC-1 found these SKUs are for fine-tuning only (PLAN V2.6), which this read does not re-test. The non-prod subscription was not re-read in this check."
+}

@@ -1,0 +1,127 @@
+{
+  "verified_at": "2026-12-15T18:32:23.119819+00:00",
+  "live_job": {
+    "id": "J1760",
+    "exit_code": 1,
+    "recorded_status": "incomplete",
+    "raw_receipts_preserved": true,
+    "explanation": "Cleanup-status return-contract defect. Independent preserved lifecycle and capture validation are recorded in measured/report.json; future runner fixed with regression tests."
+  },
+  "source_freeze": "source-closeout.json",
+  "original_sources_verified": 24,
+  "reconciliation": {
+    "explanation": "The recorded runner outcome remains incomplete. Its cleanup-status lookup read the MC-2 teardown detail, which has no status field, instead of the lifecycle receipt. The preserved lifecycle verifies deletion; load coverage and safety, teacher outcomes and student hashes independently verify complete measurement evidence. This reconciliation does not change the original exit code or claim student training or model quality.",
+    "raw_receipts_changed": false,
+    "recorded_cleanup_status": null,
+    "recorded_run_status": "incomplete",
+    "verified_cleanup_status": "deleted",
+    "verified_measurement_evidence": "complete"
+  },
+  "load_calls": 96,
+  "teacher_successful": 12,
+  "student_labels": 12,
+  "student_training": "not_submitted",
+  "student_evaluation": "not_run",
+  "round3_comparison": "pending",
+  "hosting_estimate": {
+    "estimate_usd": 8.59,
+    "gpus": 2,
+    "hours": 0.543,
+    "rate_source": "saved run summary; duration recomputed from lifecycle receipts",
+    "usd_per_gpu_hour": 7.91,
+    "window": "target create request to observed target absence, including later guard cleanup"
+  },
+  "cleanup": "cleanup-observed.json",
+  "resource_registry": "registry-reconciliation.json",
+  "tests": [
+    {
+      "job": "J1769",
+      "passed": 64,
+      "failed": 0,
+      "seconds": 1.9
+    },
+    {
+      "job": "J1771",
+      "passed": 3,
+      "failed": 0,
+      "seconds": 1.44
+    },
+    {
+      "scope": "historical helper",
+      "passed": 8,
+      "failed": 0,
+      "receipt": "historical-verification.json"
+    }
+  ],
+  "deterministic_rebuilds": [
+    {
+      "job": "J1769",
+      "directory": "measured",
+      "artifacts": 3,
+      "runs": 2
+    },
+    {
+      "job": "J1769",
+      "directory": "offline-r2",
+      "artifacts": 9,
+      "runs": 2
+    },
+    {
+      "job": "J1762",
+      "directory": "historical",
+      "artifacts": 5,
+      "runs": 2
+    }
+  ],
+  "notebook": {
+    "job": "J1771",
+    "executed_offline": true,
+    "exit_code": 0,
+    "code_cells": 11
+  },
+  "mdx": "mdx-verification.json",
+  "links": "link-verification.json",
+  "visual_inspection": {
+    "historical_pareto": "pass; all labels separated, qualifications readable",
+    "measured_latency_throughput": "pass; both panels, legends, units and caveat readable at full size",
+    "diagram": "diagram-verification.json"
+  },
+  "monitor": {
+    "job": "J1768",
+    "exit_code": 0,
+    "files": [
+      "monitor-target-postdelete.json",
+      "monitor-adapter-postdelete.json"
+    ],
+    "scope": "Initial detached authentication errors preserved; signed-in session GET-only follow-up observed token totals exactly matching all108capturedcalls. GPU utilization not established.",
+    "followup": "monitor-readme.md",
+    "verification": "monitor-verification.json"
+  },
+  "confidentiality": {
+    "job": "J1771",
+    "exit_code": 0,
+    "files_scanned": 74,
+    "scope": "MC-3 code, guide, notebook, all captured/derived evidence and changed cleanup helper/tests"
+  },
+  "limits": [
+    "Future lifecycle fixes have offline regression coverage; no second paid measurement was run.",
+    "Full site prepare is blocked by unrelated MAI-2, MAI-3 and RLE notebook metadata; MC-3 preparation and static MDX compilation passed.",
+    "Diagram was inspected in isolation, not a full-site browser layout. No public publish performed."
+  ],
+  "source_hashes": {
+    "docs/managed-compute/mc-03-operations-economics.md": "3c85935f475b1995357c525555414abc3c003420910ef9cce87d797a7a017cdd",
+    "labs/mc03/mc03_operations_economics.ipynb": "09b8a40101d2f177722aed5d355d7f74614ee8af5b163be8c83d07ac7f4bcfc3",
+    "labs/mc03/README.md": "6805d107a7a652c3b7c081298b157d47bce5ab355879e5c894ac3e76fbae02c4",
+    "labs/mc03/run_measurement.py": "3189b3d7ad7342dcc77ca1484a830641db6feeb54fd3155b50fc22e1aaec90b2",
+    "labs/mc03/guard.py": "33e7816a1f7006f10bba167f6d179c8030b3c0227d75952f8ac197ab370857ad",
+    "labs/mc03/operations.py": "7e99e72f072975d0470955247f8a3f6e471983fa84267d13d3116b40449ac960",
+    "labs/mc03/report_live.py": "e6d0b2288c8ae44f0e7666eb42390a7fd44f717fa120cf7ec30fa2a17be97453",
+    "harness/fsi_ft/cleanup.py": "d554e8cf83fd62b32b6375d3bb4beeda498ca5f6cb22bd33883a930d95a3d71b"
+  },
+  "telemetry_addendum_checks": {
+    "mdx": "recompiled after guide telemetry paragraph",
+    "notebook": "unchanged since J1771",
+    "scan": "scoped scan repeated after additive receipts",
+    "raw_live_receipts_changed": false
+  }
+}

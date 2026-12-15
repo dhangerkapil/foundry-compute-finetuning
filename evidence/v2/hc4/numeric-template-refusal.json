@@ -1,0 +1,41 @@
+{
+  "api_version": "2026-11-15-preview",
+  "capture_job": "J1500",
+  "code": "InvalidResourceProperties",
+  "content_safety_calls": 0,
+  "create_failed_at": "2026-12-14T23:28:38+00:00",
+  "create_rejected": true,
+  "create_requested_at": "2026-12-14T23:28:37+00:00",
+  "estimated_executed_spend_usd": 0,
+  "guard_job": "J1499",
+  "http_status": 400,
+  "model_calls": 0,
+  "next": "Preserve this refusal. A label-based successor needs a new prospective registration and lead amendment Q108.",
+  "operation": "calibration-90a",
+  "registration_sha256": "e8b93e51a1dda3091d0f54770afbf1f38eec2e354ebf8d238f63b82bfb31ea7f",
+  "request": {
+    "properties": {
+      "acceleratorType": "H100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/versions/5",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "tags": {
+      "owner-task": "T90",
+      "workshop": "fsi-ft"
+    }
+  },
+  "resources_created": 0,
+  "service_message": "DeploymentTemplate must use the '/labels/latest' format (e.g., 'azureml://registries/{registry}/deploymenttemplates/{name}/labels/latest'). Versioned references (e.g., '/versions/4') are not supported.",
+  "status": "nothing_owned",
+  "task": "T90",
+  "teardown": {
+    "checked_at": "2026-12-14T23:28:38+00:00",
+    "nothing_owned": "The create was refused, so nothing was created",
+    "target_observed": "absent"
+  }
+}

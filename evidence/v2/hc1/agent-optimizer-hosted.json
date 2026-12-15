@@ -1,0 +1,651 @@
+{
+  "agent": "fsi-hc1-optagent-87b",
+  "agent_and_eval_model_deployment": "fsi-hc1-agentmodel-87b",
+  "candidates": {
+    "body": {
+      "data": [
+        {
+          "agent_version": "draft-1797258831257",
+          "candidate_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0001",
+          "evaluation": {
+            "avg_latency_ms": 5266,
+            "avg_tokens": 815.0,
+            "candidate_cost": {
+              "currency": "USD",
+              "estimated_cost": 0.00442125,
+              "estimated_cost_per_task": 0.00147375,
+              "measurement_coverage": 1.0,
+              "model_costs": [
+                {
+                  "estimated_cost": 0.00442125,
+                  "model": "gpt-5.4-mini",
+                  "token_usage": {
+                    "cached_tokens": 0,
+                    "completion_tokens": 690,
+                    "prompt_tokens": 1755,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 2445
+                  }
+                }
+              ]
+            },
+            "completed_at": 1797258895,
+            "eval_id": "eval_e377b12bfa1e48d08b4e5d35f099f943",
+            "eval_run_id": "evalrun_bb7a0b80017e497cbe65f27b1c2dde0d",
+            "evaluator_scores": {
+              "task_completion": 0.333333
+            },
+            "score": 0.3333333333333333
+          },
+          "job_id": "opt_823d01d133974bcb8b95ea05c7e90296",
+          "name": "candidate_1",
+          "output": {
+            "mutations": [
+              {
+                "type": "instructions"
+              }
+            ],
+            "type": "agent_optimization"
+          },
+          "started_at": 1797258314,
+          "status": "completed"
+        },
+        {
+          "agent_version": "2",
+          "candidate_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0000",
+          "evaluation": {
+            "avg_latency_ms": 5343,
+            "avg_tokens": 184.66666666666666,
+            "candidate_cost": {
+              "currency": "USD",
+              "estimated_cost": 0.0019642500000000003,
+              "estimated_cost_per_task": 0.0006547500000000001,
+              "measurement_coverage": 1.0,
+              "model_costs": [
+                {
+                  "estimated_cost": 0.0019642500000000003,
+                  "model": "gpt-5.4-mini",
+                  "token_usage": {
+                    "cached_tokens": 0,
+                    "completion_tokens": 413,
+                    "prompt_tokens": 141,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 554
+                  }
+                }
+              ]
+            },
+            "completed_at": 1797258314,
+            "eval_id": "eval_e377b12bfa1e48d08b4e5d35f099f943",
+            "eval_run_id": "evalrun_52f8e2d059bb4e31b674717ea54a3d6d",
+            "evaluator_scores": {
+              "task_completion": 0.0
+            },
+            "score": 0.0
+          },
+          "job_id": "opt_823d01d133974bcb8b95ea05c7e90296",
+          "name": "baseline",
+          "started_at": 1797258274,
+          "status": "completed"
+        }
+      ],
+      "first_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0001",
+      "has_more": false,
+      "last_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0000"
+    },
+    "method": "GET",
+    "operation_location": false,
+    "path": "agent_optimization_jobs/opt_823d01d133974bcb8b95ea05c7e90296/candidates?api-version=v1",
+    "request_id": "a8a321cf-74fd-4d65-8d93-59597b8b44fb",
+    "status": 200
+  },
+  "cleanup": {
+    "agent_absent_confirmed_at": "2026-12-14T14:38:53+00:00",
+    "agent_delete": {
+      "at": "2026-12-14T14:36:58+00:00",
+      "status": 409
+    },
+    "finished_at": "2026-12-14T14:38:59+00:00",
+    "fsi-hc1-agentmodel-87b": {
+      "absent_confirmed_at": "2026-12-14T14:38:58+00:00"
+    },
+    "fsi-hc1-optmodel-87b": {
+      "absent_confirmed_at": "2026-12-14T14:38:59+00:00"
+    },
+    "started_at": "2026-12-14T14:36:55+00:00",
+    "notes": [
+      "The cleanup run's plain DELETE got HTTP 409: 'Agent has deletion-blocking sessions, including active or non-expired idle sessions. Retry after the sessions expire, or use force=true to cascade-delete all sessions.'",
+      "At 2026-12-14T14:38:50Z a DELETE with force=true returned 200 {object: agent.deleted, deleted: true}; the cleanup run's poll then saw 404 at 14:38:53Z. hc1_optimizer_probe.py now sends force=true.",
+      "Independent check at 2026-12-14T14:39:57Z: GET /agents lists no agents, and the account's deployment list no longer has fsi-hc1-optmodel-87b or fsi-hc1-agentmodel-87b (only deployments owned by other tasks remain)."
+    ]
+  },
+  "finished_at": "2026-12-14T14:35:27+00:00",
+  "job_id": "opt_823d01d133974bcb8b95ea05c7e90296",
+  "last_job": {
+    "body": {
+      "activity_progress": {
+        "activities": [
+          {
+            "attempt_number": 1,
+            "completed_at": 1797258256,
+            "detail_markdown": "Create an optimization job for the requested strategy.",
+            "duration_ms": 20,
+            "id": "create_optimization_job",
+            "order": 0,
+            "references": [],
+            "started_at": 1797258256,
+            "status": "completed",
+            "title": "Create optimization job"
+          },
+          {
+            "attempt_number": 1,
+            "completed_at": 1797258273,
+            "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+            "duration_ms": 1241,
+            "id": "prepare_for_optimization",
+            "order": 1,
+            "references": [],
+            "started_at": 1797258272,
+            "status": "completed",
+            "title": "Prepare for optimization"
+          },
+          {
+            "attempt_number": 1,
+            "completed_at": 1797258896,
+            "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.",
+            "duration_ms": 622659,
+            "id": "run_optimization",
+            "order": 2,
+            "references": [],
+            "started_at": 1797258273,
+            "status": "completed",
+            "title": "Run optimization"
+          },
+          {
+            "attempt_number": 1,
+            "completed_at": 1797258896,
+            "detail_markdown": "Optimization job completed successfully. Results are ready to review.",
+            "duration_ms": 0,
+            "id": "complete_job",
+            "order": 3,
+            "references": [],
+            "started_at": 1797258896,
+            "status": "completed",
+            "title": "Job completion"
+          }
+        ],
+        "observed_at": 1797258926,
+        "tracking_status": "available",
+        "updated_at": 1797258896
+      },
+      "created_at": 1797258256,
+      "id": "opt_823d01d133974bcb8b95ea05c7e90296",
+      "optimization_configuration": {
+        "agent_optimization_space": {
+          "target_attributes": [
+            "instructions"
+          ]
+        },
+        "baseline_agent_configuration": {
+          "current_model": "fsi-hc1-agentmodel-87b",
+          "skills": [],
+          "system_prompt": "You are a helpful customer support agent.",
+          "tools": []
+        },
+        "candidate_search_configuration": {
+          "max_candidates": 1
+        },
+        "evaluation_configuration": {
+          "evaluation_model": {
+            "model": "fsi-hc1-agentmodel-87b"
+          },
+          "evaluators": [
+            {
+              "name": "task_completion"
+            }
+          ],
+          "training_set": {
+            "source": {
+              "name": "opt-inline-49957dd64dc14e86b0c85e368b986d0a",
+              "type": "dataset_reference",
+              "version": "1"
+            },
+            "type": "target_completion"
+          }
+        },
+        "goal": "improve_quality",
+        "type": "agent_optimization"
+      },
+      "optimization_model_configuration": {
+        "model": "fsi-hc1-optmodel-87b"
+      },
+      "result": {
+        "candidate_summary": {
+          "baseline_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0000",
+          "baseline_score": 0.0,
+          "best_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0001",
+          "best_score": 0.3333333333333333,
+          "completed_candidate_count": 1
+        },
+        "latency_metrics": [
+          {
+            "avg_latency_ms": 5087,
+            "call_count": 33,
+            "stage": "agent"
+          }
+        ],
+        "termination_reason": "completed",
+        "token_usage": [
+          {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "input_tokens": 10953,
+            "output_tokens": 4798,
+            "reasoning_tokens": 0,
+            "stage": "agent",
+            "total_tokens": 15751
+          },
+          {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "input_tokens": 89411,
+            "model": "gpt-5.4-mini-2026-03-17",
+            "output_tokens": 4225,
+            "reasoning_tokens": 0,
+            "stage": "evaluation",
+            "total_tokens": 93636
+          },
+          {
+            "cache_creation_tokens": 0,
+            "cached_tokens": 0,
+            "input_tokens": 6242,
+            "model": "fsi-hc1-optmodel-87b",
+            "output_tokens": 3209,
+            "reasoning_tokens": 0,
+            "stage": "optimization",
+            "total_tokens": 9451
+          }
+        ]
+      },
+      "run_duration_ms": 621205,
+      "status": "succeeded",
+      "target_configuration": {
+        "name": "fsi-hc1-optagent-87b",
+        "type": "foundry_agent",
+        "version": "2"
+      },
+      "updated_at": 1797258896
+    },
+    "method": "GET",
+    "operation_location": false,
+    "path": "agent_optimization_jobs/opt_823d01d133974bcb8b95ea05c7e90296?api-version=v1",
+    "request_id": "1e9bc5a0-9ed3-4888-96fc-c87bd774ebfc",
+    "status": 200
+  },
+  "optimization_model_deployment": "fsi-hc1-optmodel-87b",
+  "outcome": "succeeded",
+  "polls": [
+    {
+      "at": "2026-12-14T14:24:48+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:25:19+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:25:51+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:26:23+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:26:54+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:27:25+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:27:58+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:28:30+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:29:03+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:29:34+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:30:06+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:30:37+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:31:09+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:31:41+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:32:14+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:32:46+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:33:17+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:33:49+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:34:21+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:34:55+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:35:27+00:00",
+      "http": 200,
+      "status": "succeeded"
+    }
+  ],
+  "request_body": {
+    "optimization_configuration": {
+      "agent_optimization_space": {
+        "target_attributes": [
+          "instructions"
+        ]
+      },
+      "baseline_agent_configuration": {
+        "current_model": "fsi-hc1-agentmodel-87b",
+        "system_prompt": "You are a helpful customer support agent."
+      },
+      "candidate_search_configuration": {
+        "max_candidates": 1
+      },
+      "evaluation_configuration": {
+        "evaluation_model": {
+          "model": "fsi-hc1-agentmodel-87b"
+        },
+        "evaluators": [
+          {
+            "name": "builtin.task_completion"
+          }
+        ],
+        "training_set": {
+          "source": {
+            "test_cases": [
+              {
+                "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store.",
+                "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it."
+              },
+              {
+                "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation.",
+                "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW."
+              },
+              {
+                "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician.",
+                "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?"
+              }
+            ],
+            "type": "inline"
+          },
+          "type": "target_completion"
+        }
+      },
+      "type": "agent_optimization"
+    },
+    "optimization_model_configuration": {
+      "model": "fsi-hc1-optmodel-87b"
+    },
+    "target_configuration": {
+      "name": "fsi-hc1-optagent-87b",
+      "type": "foundry_agent"
+    }
+  },
+  "requests": [
+    {
+      "body": {
+        "agent_endpoint": {
+          "authorization_schemes": [
+            {
+              "isolation_key_source": {
+                "kind": "Entra"
+              },
+              "type": "Entra"
+            }
+          ],
+          "protocol_configuration": {
+            "responses": {}
+          },
+          "protocols": [
+            "responses"
+          ],
+          "publish_approval_status": "not_published",
+          "version_selector": {
+            "version_selection_rules": [
+              {
+                "agent_version": "@latest",
+                "traffic_percentage": 100,
+                "type": "FixedRatio"
+              }
+            ]
+          }
+        },
+        "blueprint": {
+          "client_id": "<redacted>",
+          "principal_id": "<redacted>",
+          "status": "active"
+        },
+        "blueprint_reference": {
+          "blueprint_id": "fsi-hc1-optagent-87b-560c9",
+          "type": "ManagedAgentIdentityBlueprint"
+        },
+        "configuration_state": "enabled",
+        "id": "fsi-hc1-optagent-87b",
+        "instance_identity": {
+          "client_id": "<redacted>",
+          "principal_id": "<redacted>",
+          "status": "active"
+        },
+        "name": "fsi-hc1-optagent-87b",
+        "object": "agent",
+        "state": "enabled",
+        "versions": {
+          "latest": {
+            "agent_guid": "<redacted>",
+            "blueprint": {
+              "client_id": "<redacted>",
+              "principal_id": "<redacted>",
+              "status": "active"
+            },
+            "blueprint_reference": {
+              "blueprint_id": "fsi-hc1-optagent-87b-560c9",
+              "type": "ManagedAgentIdentityBlueprint"
+            },
+            "created_at": 1797258191,
+            "definition": {
+              "code_configuration": {
+                "content_hash": "1b8cf60e80fcac43ae1e09b3ddd26806263470cfe9be7b443e5880fbcec86dfa",
+                "dependency_resolution": "remote_build",
+                "entry_point": [
+                  "python",
+                  "main.py"
+                ],
+                "runtime": "python_3_13"
+              },
+              "container_protocol_versions": [],
+              "cpu": "1",
+              "environment_variables": {
+                "AZURE_AI_MODEL_DEPLOYMENT_NAME": "fsi-hc1-agentmodel-87b",
+                "MODEL_DEPLOYMENT_NAME": "fsi-hc1-agentmodel-87b",
+                "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+                "PYTHONNOUSERSITE": "1"
+              },
+              "kind": "hosted",
+              "memory": "2Gi",
+              "protocol_versions": [
+                {
+                  "protocol": "responses",
+                  "version": "2.0.0"
+                }
+              ]
+            },
+            "description": "Realistic customer support agent for a consumer electronics company with agent optimizer support. Demonstrates meaningful instruction and skill optimization — ships with eval dataset for out-of-the-box optimization.",
+            "draft": false,
+            "id": "fsi-hc1-optagent-87b:2",
+            "instance_identity": {
+              "client_id": "<redacted>",
+              "principal_id": "<redacted>",
+              "status": "active"
+            },
+            "metadata": {
+              "enableVnextExperience": "true",
+              "tags": "[\"AI Agent Hosting\",\"Responses Protocol\",\"Bring Your Own\",\"Python\",\"Agent Optimization\",\"Customer Support\"]"
+            },
+            "name": "fsi-hc1-optagent-87b",
+            "object": "agent.version",
+            "status": "active",
+            "version": "2"
+          }
+        }
+      },
+      "method": "GET",
+      "operation_location": false,
+      "path": "agents/fsi-hc1-optagent-87b?api-version=v1",
+      "request_id": "9865c2ca1fbc7f85a3aed85712adad62",
+      "status": 200
+    },
+    {
+      "body": {
+        "created_at": 1797258256,
+        "id": "opt_823d01d133974bcb8b95ea05c7e90296",
+        "optimization_configuration": {
+          "agent_optimization_space": {
+            "target_attributes": [
+              "instructions"
+            ]
+          },
+          "baseline_agent_configuration": {
+            "current_model": "fsi-hc1-agentmodel-87b",
+            "system_prompt": "You are a helpful customer support agent."
+          },
+          "candidate_search_configuration": {
+            "max_candidates": 1
+          },
+          "evaluation_configuration": {
+            "evaluation_model": {
+              "model": "fsi-hc1-agentmodel-87b"
+            },
+            "evaluators": [
+              {
+                "name": "builtin.task_completion"
+              }
+            ],
+            "training_set": {
+              "source": {
+                "test_cases": [
+                  {
+                    "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store.",
+                    "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it."
+                  },
+                  {
+                    "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation.",
+                    "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW."
+                  },
+                  {
+                    "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician.",
+                    "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?"
+                  }
+                ],
+                "type": "inline"
+              },
+              "type": "target_completion"
+            }
+          },
+          "type": "agent_optimization"
+        },
+        "optimization_model_configuration": {
+          "model": "fsi-hc1-optmodel-87b"
+        },
+        "run_duration_ms": 0,
+        "status": "queued",
+        "target_configuration": {
+          "name": "fsi-hc1-optagent-87b",
+          "type": "foundry_agent"
+        },
+        "updated_at": 1797258256
+      },
+      "method": "POST",
+      "operation_location": true,
+      "path": "agent_optimization_jobs?api-version=v1",
+      "request_id": "6f37e950-5211-408e-987a-c8d3bf1dc7ae",
+      "sent_at": "2026-12-14T14:24:17+00:00",
+      "status": 201
+    }
+  ],
+  "started_at": "2026-12-14T14:24:14+00:00",
+  "task": "T87 HC-1 (F662)",
+  "watch_minutes": 35,
+  "summary": {
+    "job_id": "opt_823d01d133974bcb8b95ea05c7e90296",
+    "accepted_http": 201,
+    "outcome": "succeeded",
+    "duration_minutes": 10.4,
+    "candidate_summary": {
+      "baseline_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0000",
+      "baseline_score": 0.0,
+      "best_id": "cand_opt_823d01d133974bcb8b95ea05c7e90296_0001",
+      "best_score": 0.3333333333333333,
+      "completed_candidate_count": 1
+    },
+    "token_usage_total": {
+      "agent": 15751,
+      "evaluation": 93636,
+      "optimization": 9451
+    },
+    "reading": "The service accepted, prepared, ran and completed an optimization job on a hosted agent in the East US 2 E7 project, so the subscription is on the Agent Optimizer allow list. Scores come from 3 inline queries and are an access check, not a quality result."
+  }
+}

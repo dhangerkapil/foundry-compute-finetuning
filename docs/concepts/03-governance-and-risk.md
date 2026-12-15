@@ -145,7 +145,7 @@ Learn's [lifecycle policy](https://learn.microsoft.com/azure/foundry/openai/conc
 
 ### Plan for retraining
 
-Learn lists the reasons: fine-tuning "may need to be repeated whenever the data is updated, or when an updated base model is released" ([fine-tuning considerations](https://learn.microsoft.com/azure/foundry-classic/openai/concepts/fine-tuning-considerations)), and you should "reassess quality as task data changes or a base model approaches retirement" ([fine-tuning overview](https://learn.microsoft.com/azure/foundry/fine-tuning/overview)). In FSI, add taxonomy changes, for example a new complaint category or merchant code.
+Learn lists the reasons: fine-tuning "may need to be repeated whenever the data is updated, or when an updated base model is released" ([fine-tuning considerations](https://learn.microsoft.com/azure/foundry-classic/openai/concepts/fine-tuning-considerations)), and you should "reassess quality as task data changes or a base model approaches retirement" ([fine-tuning overview](https://learn.microsoft.com/azure/foundry/fine-tuning/overview)). Add taxonomy changes too, for example a new complaint category or merchant code.
 
 What carries over, and what does not:
 

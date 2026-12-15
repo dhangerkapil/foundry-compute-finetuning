@@ -65,7 +65,7 @@ Techniques can be stacked: "first use supervised fine-tuning (SFT) ... then use 
 
 The training tier decides where your training data and weights go, and what you pay ([fine-tuning overview, training types](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#training-types)):
 
-| Tier | What Learn says | What it means for an FSI team |
+| Tier | What Learn says | What it means for your team |
 |---|---|---|
 | **Standard** | "Training occurs in the current Foundry resource's region and provides guarantees for data residency." | Strongest residency. Not offered for the open-weight or MAI models in this workshop (section 5). |
 | **Data Zone** | "Only the US data zone is currently supported." | US teams can keep training inside the US data zone. EU and UK teams cannot use it yet. |

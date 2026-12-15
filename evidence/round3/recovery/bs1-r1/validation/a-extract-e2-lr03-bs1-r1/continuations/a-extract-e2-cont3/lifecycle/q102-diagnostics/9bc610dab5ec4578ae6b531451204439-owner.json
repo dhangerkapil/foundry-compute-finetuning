@@ -1,0 +1,20 @@
+{
+  "error_type": "ProcessLockBusy",
+  "message": "[Errno 13] Measurement process lock is held",
+  "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 376, in process_lock\n    acquire()\n    ~~~~~~~^^\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 369, in <lambda>\n    acquire = lambda: msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)\n                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\q102_continue_once.py\", line 202, in operate\n    result = (mh.guard if args.action == \"guard\" else mh.run)(settings, spec_ref, root=root)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 806, in run\n    terminal = cleanup(settings, operation_id, root=root, runner=runner, sleep=sleep)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 653, in cleanup\n    with process_lock(operation_id, \"cleanup\", root=root):\n         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 379, in process_lock\n    raise ProcessLockBusy(error.errno, \"Measurement process lock is held\") from error\nlabs.round3.measurement_host.ProcessLockBusy: [Errno 13] Measurement process lock is held\n",
+  "redacted": true,
+  "raw_diagnostic_written": false,
+  "qualified_error_type": "labs.round3.measurement_host.ProcessLockBusy",
+  "errno": 13,
+  "winerror": null,
+  "touched_paths": {},
+  "traceback_locals_captured": false,
+  "task": "T83",
+  "decision": "Q102",
+  "candidate_id": "a-extract-e2-lr03-bs1-r1",
+  "operation_id": "a-extract-e2-cont3",
+  "attempt_id": "9bc610dab5ec4578ae6b531451204439",
+  "action": "owner",
+  "at": "2026-12-15T08:36:16.454457+00:00",
+  "automatic_retry": false
+}

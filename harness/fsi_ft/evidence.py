@@ -1,4 +1,4 @@
-"""Build the paired before/after pack specified in the build plan (not published) section 7."""
+"""Build the paired before/after pack specified in docs/PLAN.md section 7."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ _CROSS_SERVING_WARNING = (
     "This observed cross-serving difference does not isolate the effect of fine-tuning."
 )
 _SOURCES = [
-    ("Workshop evidence contract", "the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab"),
+    ("Workshop evidence contract", "docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab"),
     ("Training telemetry is supporting evidence", "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown"),
     ("Microsoft Foundry cost management", "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management"),
 ]

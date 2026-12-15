@@ -1,0 +1,917 @@
+{
+  "cleanup": {
+    "confirmed_complete_at": "2026-12-15T09:47:43.008108+00:00",
+    "fixed_delete_by": "2026-12-15T12:52:59+00:00",
+    "guard_at": "2026-12-15T09:47:54.591276+00:00",
+    "guard_status": "complete",
+    "proposer_confirmed_absent_at": "2026-12-15T09:44:35.576382+00:00",
+    "target_confirmed_absent_at": "2026-12-15T09:47:42+00:00",
+    "within_fixed_deadline": true
+  },
+  "final_comparison": false,
+  "gpu_list_price_estimate": {
+    "estimate_usd": 14.426961,
+    "excluded": [
+      "Proposer inference pricing is unmeasured",
+      "Content Safety pricing is unmeasured"
+    ],
+    "gpu_seconds": 6566.0,
+    "method": "Create request to confirmed absence, including provisioning and cleanup, multiplied by registered GPU count and capacity",
+    "not_an_invoice": true,
+    "price_source": "evidence/v2/hc1/prices.json",
+    "rate_binding": "Frozen serving-plan.json",
+    "target_create_requested_at": "2026-12-15T08:52:59+00:00",
+    "target_lifetime_seconds": 3283.0,
+    "usd_per_gpu_hour": 7.91
+  },
+  "limitations": [
+    "Recorded decisions and scores have not been independently regraded by this staging script.",
+    "Final target, paired gain, sealed realistic results, adapters and training remain pending.",
+    "The template label is not a server-enforced numeric template pin.",
+    "Original raw responses, reasoning and routing details remain in the ignored archive only."
+  ],
+  "original_chart_cost_basis": "The original Pareto chart uses the full registered GPU envelope plus USD 0.05 per observation, divided by correct candidate observations. It is a conservative planning estimate, separate from the lifetime estimate above, and is not an invoice.",
+  "original_receipt_sha256": {
+    "capture-claim.json": "ba29402a1da6c2bd06c6f32aa4f460a3457b9a8616fb83a7a8880f087265a991",
+    "cleanup.json": "f816d7d07250f9793ad38bb96c07dd4e1905a52029664ceac8ce74600a019cdc",
+    "guard-claim.json": "78466843b45ffc9651fccf3ebf8fab05173965378473a8e192ba8f3279abcce3",
+    "guard-result.json": "119c22c0a9ed3c545ca7accadac58e01d36cc3c626a9d60e7609f11729c2e754",
+    "lifecycle.json": "934dee21cea30e68c72c45349f702cd784671155c96fd41041b110120d03b776",
+    "proposer-lifecycle.json": "ca11417dd80554f8c0350039de1f911135d0d03017b2fcddf8869d83d01a86de",
+    "r1-schedule.json": "550abf162368bed2b6440dbf0fc6ed87ba76bdd8ae233d19fc1fc47feb120f19",
+    "registration.json": "720315a663b3e7abc3b7c17d40cef3ac2456d03b11de453507a9314511a5a24d",
+    "serving-plan.json": "308020250b28c4c2f8b00f8d017763b31a22223cc02642ce7df75ce716600f52",
+    "summary.json": "23c4b445bdffec7d7482748f6c5abd8cb8a86e85d7ea68587a2a2983b694f0fc"
+  },
+  "packs": {
+    "b-code": {
+      "development_decision": "reject",
+      "fresh_G1": {
+        "rft": {
+          "checks": {
+            "at_least_20_cases": true,
+            "at_least_3_rollouts": true,
+            "at_least_60_observations": true,
+            "base_below_90_percent": true,
+            "failure_rate_25_to_50": true,
+            "measurable_gap": true
+          },
+          "measurements": {
+            "ci_high": 0.58,
+            "ci_low": 0.4744444444444445,
+            "confidence": 0.95,
+            "failure_rate": 0.4722222222222222,
+            "mean": 0.5277777777777778,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0
+          },
+          "passed": true,
+          "status": "recorded_pending_independent_regrade"
+        },
+        "sft": {
+          "checks": {
+            "base_below_90_percent": true,
+            "measurable_gap": true
+          },
+          "measurements": {
+            "ci_high": 0.58,
+            "ci_low": 0.4744444444444445,
+            "confidence": 0.95,
+            "mean": 0.5277777777777778,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0
+          },
+          "passed": true,
+          "status": "recorded_pending_independent_regrade"
+        }
+      },
+      "optimizer_winner": "p01",
+      "stages": {
+        "development_incumbent": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 900
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 900
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 6.221769099996891,
+            "mean": 1.435479702778458,
+            "median": 1.0050989500014111,
+            "missing_observations": 0,
+            "p95_nearest_rank": 3.98981780000031,
+            "reported_observations": 900,
+            "sum": 1291.9317325006123
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 900,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 182120
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 3521625
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 3703745
+            }
+          }
+        },
+        "development_selected_candidate": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 900
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 900
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 1,
+          "latency_seconds": {
+            "max": 6.021024999965448,
+            "mean": 1.5022934523345772,
+            "median": 1.0778096499852836,
+            "missing_observations": 0,
+            "p95_nearest_rank": 3.947177299996838,
+            "reported_observations": 900,
+            "sum": 1352.0641071011196
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 900,
+          "operational_failure_observations": 1,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 187961
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 3853725
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 4041686
+            }
+          }
+        },
+        "fresh_training_admission_G1": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 900
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 900
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 6.272614500019699,
+            "mean": 1.4618404577772728,
+            "median": 1.040201600000728,
+            "missing_observations": 0,
+            "p95_nearest_rank": 3.9487268999801017,
+            "reported_observations": 900,
+            "sum": 1315.6564119995455
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 900,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 181619
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 3521625
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 900,
+              "reported_sum": 3703244
+            }
+          }
+        },
+        "optimizer_incumbent": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 6.235757799993735,
+            "mean": 1.4261331699998119,
+            "median": 0.9888425500248559,
+            "missing_observations": 0,
+            "p95_nearest_rank": 3.9884398999856785,
+            "reported_observations": 200,
+            "sum": 285.22663399996236
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 200,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 39542
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 784974
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 824516
+            }
+          }
+        },
+        "optimizer_p01": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 6.144772799976636,
+            "mean": 1.5957791215006727,
+            "median": 1.1480963500216603,
+            "missing_observations": 0,
+            "p95_nearest_rank": 4.157449899998028,
+            "reported_observations": 200,
+            "sum": 319.15582430013455
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 200,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 43973
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 858774
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 902747
+            }
+          }
+        },
+        "optimizer_p02": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 5.485676100011915,
+            "mean": 1.5754708239997854,
+            "median": 1.1880784999812022,
+            "missing_observations": 0,
+            "p95_nearest_rank": 4.171872199978679,
+            "reported_observations": 200,
+            "sum": 315.09416479995707
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 200,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 43684
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 845174
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 888858
+            }
+          }
+        },
+        "optimizer_p03": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 200
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 9.615852700022515,
+            "mean": 1.5821647110025514,
+            "median": 1.058984600007534,
+            "missing_observations": 0,
+            "p95_nearest_rank": 4.314791499986313,
+            "reported_observations": 200,
+            "sum": 316.4329422005103
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 200,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 42899
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 839374
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 200,
+              "reported_sum": 882273
+            }
+          }
+        }
+      },
+      "training_authorized": false
+    },
+    "banking77": {
+      "development_decision": "reject",
+      "fresh_G1": {
+        "rft": {
+          "passed": null,
+          "status": "not_in_registered_scope"
+        },
+        "sft": {
+          "checks": {
+            "base_below_90_percent": true,
+            "measurable_gap": true
+          },
+          "measurements": {
+            "ci_high": 0.855,
+            "ci_low": 0.77,
+            "confidence": 0.95,
+            "mean": 0.8133333333333334,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0
+          },
+          "passed": true,
+          "status": "recorded_pending_independent_regrade"
+        }
+      },
+      "optimizer_winner": "p02",
+      "stages": {
+        "development_incumbent": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 600
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 600
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 4.386760800029151,
+            "mean": 0.34193041100001814,
+            "median": 0.27313394998782314,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.5581996999680996,
+            "reported_observations": 600,
+            "sum": 205.1582466000109
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 600,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 20578
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 309772
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 330350
+            }
+          }
+        },
+        "development_selected_candidate": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 600
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 600
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 1.1346361000323668,
+            "mean": 0.3533353365003131,
+            "median": 0.3069569999934174,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.6600226000300609,
+            "reported_observations": 600,
+            "sum": 212.00120190018788
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 600,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 25820
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 458572
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 484392
+            }
+          }
+        },
+        "fresh_training_admission_G1": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 600
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 600
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 2.266263700032141,
+            "mean": 0.319650178833496,
+            "median": 0.274148199998308,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.51605599996401,
+            "reported_observations": 600,
+            "sum": 191.7901073000976
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 600,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 20075
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 309772
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 600,
+              "reported_sum": 329847
+            }
+          }
+        },
+        "optimizer_incumbent": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 14.312272100010887,
+            "mean": 0.4794333766193005,
+            "median": 0.2730300499824807,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.4993224999634549,
+            "reported_observations": 308,
+            "sum": 147.66547999874456
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 308,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 10041
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 159372
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 169413
+            }
+          }
+        },
+        "optimizer_p01": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 3.1472311000106856,
+            "mean": 0.36944161298742983,
+            "median": 0.3060461500135716,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.6467227999819443,
+            "reported_observations": 308,
+            "sum": 113.78801680012839
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 308,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 11471
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 249616
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 261087
+            }
+          }
+        },
+        "optimizer_p02": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 1.6511277999961749,
+            "mean": 0.35210875973865907,
+            "median": 0.30205394999939017,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.646432299981825,
+            "reported_observations": 308,
+            "sum": 108.449497999507
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 308,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 12411
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 235756
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 248167
+            }
+          }
+        },
+        "optimizer_p03": {
+          "content_safety": {
+            "input_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            },
+            "output_safety": {
+              "failed": 0,
+              "missing": 0,
+              "passed": 308
+            }
+          },
+          "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+          "empty_answers_without_request_error": 0,
+          "latency_seconds": {
+            "max": 1.0219095000065863,
+            "mean": 0.33086854090926227,
+            "median": 0.2892482999886852,
+            "missing_observations": 0,
+            "p95_nearest_rank": 0.6482383000547998,
+            "reported_observations": 308,
+            "sum": 101.90751060005277
+          },
+          "length_finishes": 0,
+          "non_stop_finishes_including_missing": 0,
+          "observations": 308,
+          "operational_failure_observations": 0,
+          "request_errors": 0,
+          "tokens": {
+            "completion_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 12092
+            },
+            "prompt_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 230212
+            },
+            "total_tokens": {
+              "missing_observations": 0,
+              "reported_observations": 308,
+              "reported_sum": 242304
+            }
+          }
+        }
+      },
+      "training_authorized": false
+    }
+  },
+  "pending": {
+    "final_paired_gain": true,
+    "final_target_comparison": true,
+    "independent_regrading": true,
+    "sealed_realistic_final": true,
+    "training": true
+  },
+  "private_archive": {
+    "files": 13155,
+    "format": "tar.gz; sorted paths; gzip mtime 0; fixed tar metadata",
+    "publication": "Excluded. Retained only in git-ignored outputs.",
+    "sha256": "83c6e24a56f703e19a08c0b0b8eaef7f5505701b3d5e270b69ae57e6652ea82a"
+  },
+  "proposer_calls": {
+    "latency_basis": "Receipt finished_at minus started_at; includes local call handling",
+    "latency_seconds": {
+      "max": 23.311878,
+      "mean": 20.473805499999997,
+      "median": 20.473805499999997,
+      "missing_observations": 0,
+      "p95_nearest_rank": 23.311878,
+      "reported_observations": 2,
+      "sum": 40.947610999999995
+    },
+    "observations": 2,
+    "request_errors": 0,
+    "tokens": {
+      "completion_tokens": {
+        "missing_observations": 0,
+        "reported_observations": 2,
+        "reported_sum": 2028
+      },
+      "prompt_tokens": {
+        "missing_observations": 0,
+        "reported_observations": 2,
+        "reported_sum": 76697
+      },
+      "total_tokens": {
+        "missing_observations": 0,
+        "reported_observations": 2,
+        "reported_sum": 78725
+      }
+    }
+  },
+  "registration_sha256": "47a3ba8f55db83df7e332149e5ee203b8ffd9b7d66781a249dd4544ca2395549",
+  "run": "r1-90f",
+  "schema_version": 1,
+  "scope": "Completed prompt-search calibration only",
+  "source_hash_policy": "Python CRLF normalized to LF; other sources exact bytes",
+  "source_sha256": {
+    "harness/fsi_ft/cleanup.py": "841ce39c4c9cb5e05bd2f472953bca4960e4f1572a62759f4a2413bf6d4d514f",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "harness/fsi_ft/content_safety.py": "9b1abe7c52fbff0626bbe99a39802df9ee7d9a8d28edea92c291517c9a94f679",
+    "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/gates.py": "5eef067899b3cb4d7dd20a59c2b3122efb83f101fad6606482bf5061acc9fb87",
+    "harness/fsi_ft/hillclimb.py": "6534339d97144e39b7de03de0c822bb3447b783dec0aa5b21d7256e0b6ea57b0",
+    "harness/fsi_ft/hillclimb_reports.py": "dcc1b0dcbf8f1c8a409defa3404b8a3fa5b62faf7323ccc9f0d830b8cab9c79e",
+    "harness/fsi_ft/ledger.py": "1d310627a81350e33417d4849485141a968a3b86dad21974c3530163afdc9bb6",
+    "harness/fsi_ft/managed.py": "57182a69b3a39284bcdf77eb7565a8f8486666b413d6096d6eff9c9ba5151d4c",
+    "harness/fsi_ft/splits.py": "5b71419430b76aaaec8a8706cbb17ba78748b1181ee4606649533059842e790d",
+    "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+    "labs/hc4/prompt_search.py": "0f86e643aef5c05eead2a775669b1989ad47bf496c19ad121bb9b914e777a068",
+    "labs/hc4/r0.py": "957e22439682dc0e25d2edf9a07ee50068b0524ad78d2352bfae1ce36e8fd118",
+    "labs/hc4/r1.py": "baf6bd47511cb8450b9368434ba569bda838cd969688a8d595f7e3ac3e4cf103",
+    "labs/hc4/r1_schedule.py": "11a0452dcd0e38406ca3510a1c5cebd0ba4c2690926923674657952e4846e0b0",
+    "labs/hc4/r1_startup.py": "d58e0f471c9390898b984dfe65fb1602b6537942d03f8bb7cd0deaaa34786ae7",
+    "labs/hc4/r1_worker.py": "847e9d0a3932c751e3ccb0062dc8db6ec7a9c3072ad774cc54e18aa029f883ff",
+    "labs/hc4/references.py": "dd8baa796573fef949c027bdc2afb57b737f7944325431c382aa7382b6c46a95",
+    "labs/hc4/template_identity.py": "3ea224bf768715e11419d85a0757eb794fecef7a6d8296467b58c2cb6cb83bb2",
+    "labs/lab05/hc2_dry_run.py": "9ca64ada6077987a9bf58f59917d7d8575c9254d39e7735fab46bc9a8bab4315",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "setup/requirements.txt": "2467cbfbf0a652b33a2f0ac87f26ee88de5ba224839fc73f336ccbb6fd059502"
+  },
+  "staging_script_sha256": "bbd6d4902bdc90baa5f66258a870808dfe105a5df7c8f91395811cb3bfa93b28",
+  "status": "staged_for_independent_review",
+  "target_calls": {
+    "content_safety": {
+      "input_safety": {
+        "failed": 0,
+        "missing": 0,
+        "passed": 6532
+      },
+      "output_safety": {
+        "failed": 0,
+        "missing": 0,
+        "passed": 6532
+      }
+    },
+    "count_note": "Error categories overlap. Summed request latency is not elapsed run time.",
+    "empty_answers_without_request_error": 1,
+    "latency_seconds": {
+      "max": 14.312272100010887,
+      "mean": 0.9608576053430145,
+      "median": 0.6154779500211589,
+      "missing_observations": 0,
+      "p95_nearest_rank": 3.2048811999848112,
+      "reported_observations": 6532,
+      "sum": 6276.321878100571
+    },
+    "length_finishes": 0,
+    "non_stop_finishes_including_missing": 0,
+    "observations": 6532,
+    "operational_failure_observations": 1,
+    "request_errors": 0,
+    "tokens": {
+      "completion_tokens": {
+        "missing_observations": 0,
+        "reported_observations": 6532,
+        "reported_sum": 834286
+      },
+      "prompt_tokens": {
+        "missing_observations": 0,
+        "reported_observations": 6532,
+        "reported_sum": 16178343
+      },
+      "total_tokens": {
+        "missing_observations": 0,
+        "reported_observations": 6532,
+        "reported_sum": 17012629
+      }
+    }
+  },
+  "task": "T90",
+  "training_authorized": false,
+  "training_submissions": 0
+}

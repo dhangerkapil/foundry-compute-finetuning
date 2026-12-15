@@ -31,6 +31,8 @@ SIMULATED_NOTICE = "SIMULATED dry run: stand-in scores, not model evidence"
 OFFLINE = "offline, no cost"
 INFERENCE = "inference on hosting that already exists"
 BILLABLE = "BILLABLE: G7, needs --execute --approve-billable and a named approver"
+BILLABLE_NO_FLAG = ("BILLABLE, no harness flag yet: record the named approver, cap and estimate in the ledger note "
+                    "before you start it yourself")
 PENDING_HC2 = ("PENDING HC-2 (UNVERIFIED): the harness has no Managed Compute target or adapter command yet "
                "(fsi_ft.deploy.deploy_managed_compute raises NotImplementedError) and no same-serving scorer. "
                "The live model lane stops after the dry run until HC-2 ships them.")
@@ -42,6 +44,9 @@ OPTIMIZER_COST = ("BILLABLE: an Agent Optimizer job is billed. The HC-1 estimate
                   "note, then start the job yourself.")
 TRAIN = ("python <SKILL_ROOT>\\scripts\\climb.py train --ledger <ledger-dir> --attempt-id {attempt} --rung {rung} "
          "--execute --approve-billable -- {args}")
+RFT_TRAIN = ("Training submission works through `train` once the contract's train and validation splits are frozen "
+             "in RFT format (last message from the user or a tool). The bundled UC2-B contract is SFT-format, so "
+             "`train --rung rft` on it fails validation.")
 POLICY = ("Copy the 'policy' object from use-cases/<use-case>.json to policy-config.json, replace the placeholder "
           "SLA limits with your agreed ones, then: python -m fsi_ft hillclimb-policy --contract <split-contract> "
           "--config policy-config.json --output <climb-dir>\\policy --root .  (keep <climb-dir> inside the repository)")
@@ -53,7 +58,7 @@ LADDER = [
      "mai_lane": "Same, with agent=true and 3 repeats in the policy.",
      "command": POLICY},
     {"id": "R0", "name": "Baseline", "gates": "G1 headroom",
-     "cost": {"model": INFERENCE + "; creating the LoRA target is BILLABLE (G7)", "mai": INFERENCE + "; hosting the agent is BILLABLE"},
+     "cost": {"model": INFERENCE + "; creating the LoRA target is " + BILLABLE_NO_FLAG, "mai": INFERENCE + "; hosting the agent is " + BILLABLE_NO_FLAG},
      "status": {"model": PENDING_HC2, "mai": PENDING_HC6},
      "model_lane": "Score the untuned base by calling the LoRA target deployment's name. Frontier and MAI comparators may sit beside it as labelled package comparisons.",
      "mai_lane": "Score the hosted MAI agent as deployed, 3 rollouts per case.",
@@ -73,21 +78,21 @@ LADDER = [
                 + "  then put the printed training_receipt_id and job_id in attempt-r2.json and run python -m fsi_ft hillclimb --config attempt-r2.json --root . --output <ledger-dir>"},
     {"id": "R3", "name": "RFT adapter", "gates": "G1 with 25 to 50% base failure, G7, then G2 to G5",
      "cost": {"model": BILLABLE, "mai": BILLABLE},
-     "status": {"model": "Training submission works through `train`. Deploying the adapter is " + PENDING_HC2,
-                "mai": "Training submission works through `train`. Scoring the tuned agent is " + PENDING_HC6},
+     "status": {"model": RFT_TRAIN + " Deploying the adapter is " + PENDING_HC2,
+                "mai": RFT_TRAIN + " Scoring the tuned agent is " + PENDING_HC6},
      "model_lane": "LoRA RFT with a deterministic python or string_check grader, deployed as an adapter on the same target.",
      "mai_lane": "RFT of the MAI model with a deterministic unit-test or string_check grader.",
-     "command": "First record RFT headroom for the current incumbent (baseline.json with \"rft\": true, 3 repeats per case), then: " + TRAIN.format(attempt="r3-rft", rung="rft", args="--training-file <rft.jsonl> --validation-file <validation.jsonl> --model <model> --grader <grader.json> --journal-dir <dir>")
+     "command": "First record RFT headroom for the current incumbent (baseline.json with \"rft\": true, 3 repeats per case), then: " + TRAIN.format(attempt="r3-rft", rung="rft", args="--training-file <train.jsonl> --validation-file <validation.jsonl> --model <model> --grader <grader.json> --journal-dir <dir>")
                 + "  then the attempt with \"rung\": \"rft\" as for R2"},
     {"id": "R4", "name": "Agentic RFT (tools)", "gates": "G1, G7, then G2 to G5",
-     "cost": {"model": BILLABLE, "mai": BILLABLE},
+     "cost": {"model": BILLABLE_NO_FLAG, "mai": BILLABLE_NO_FLAG},
      "status": {"model": "PENDING HC-6 (UNVERIFIED): `fsi_ft rft submit` has no tools option, so no harness command exists. Probes only: no tool-using job has trained.",
                 "mai": "PENDING HC-6 (UNVERIFIED): `fsi_ft rft submit` has no tools option, so no harness command exists. Probes only: no tool-using job has trained."},
      "model_lane": "RFT with tools and a python or string_check grader. HC-1 probes on gpt-oss-120b were accepted on the project route ({project-endpoint}/openai/v1) and cancelled before training; the account route refused the token. The endpoint grader type is not offered for gpt-oss-120b.",
      "mai_lane": "RFT with tools and a python or string_check grader; an HC-1 probe was accepted and cancelled before training. The endpoint grader is gated for MAI-Code-1.1-Flash, so do not plan on it.",
      "command": "(none yet: HC-6 adds tool-using RFT to the harness; submit it through the project route and wrap it in run_training)"},
     {"id": "R5", "name": "Cost-down", "gates": "Not decidable by the current engine",
-     "cost": {"model": BILLABLE, "mai": BILLABLE},
+     "cost": {"model": BILLABLE_NO_FLAG, "mai": BILLABLE_NO_FLAG},
      "status": {"model": "PENDING (UNVERIFIED): the harness engine accepts only prompt, sft and rft rungs, G2 needs a strictly positive gain, and G5 checks absolute SLA limits with no incumbent-cost comparison. An equally good, cheaper candidate is rejected. No reviewed non-inferiority rule exists.",
                 "mai": "PENDING (UNVERIFIED): same engine limits as the model lane; no reviewed non-inferiority rule exists."},
      "model_lane": "A smaller model or another serving choice. Until a reviewed rule exists, report it as a descriptive comparison only, never as a promotion.",
@@ -166,12 +171,56 @@ def simulated_arm(splits, contract: dict, root: Path, package: dict, metric: str
             "split_sha256": entry["sha256"], "observations": observations}
 
 
+def bind_training_inputs(root: Path, rung: str, forwarded: list[str], split_hashes: dict) -> None:
+    """Refuse unless the submitted files are byte-identical to the ledger's frozen train and validation splits.
+
+    The values checked are the ones the harness CLI will use: the arguments are parsed with the same
+    parser that `python -m fsi_ft <rung> submit` uses. Each file option must also appear exactly once,
+    spelled in full, because argparse accepts abbreviations and keeps the last value.
+    """
+    file_flags = ("--training-file", "--validation-file")
+    for arg in forwarded:
+        name = arg.split("=", 1)[0]
+        if name.startswith("--") and len(name) > 2 and name not in file_flags and any(f.startswith(name) for f in file_flags):
+            raise ValueError(f"{name} abbreviates a training file option; spell --training-file and --validation-file "
+                             "in full, once each; nothing was uploaded")
+    for flag, split in zip(file_flags, ("train", "validation")):
+        count = sum(1 for arg in forwarded if arg.split("=", 1)[0] == flag)
+        if count != 1:
+            raise ValueError(f"{flag} must be given exactly once; it must be the contract's frozen {split} split")
+    from fsi_ft.__main__ import parser  # noqa: PLC0415
+    try:
+        effective = parser().parse_args([rung, "submit", *forwarded, "--execute", "--approve-billable"])
+    except SystemExit as exc:
+        raise ValueError(f"fsi_ft {rung} submit cannot parse the forwarded arguments; nothing was uploaded") from exc
+    for flag, split, value in (("--training-file", "train", effective.training_file),
+                               ("--validation-file", "validation", effective.validation_file)):
+        if not value:
+            raise ValueError(f"{flag} must be given exactly once; it must be the contract's frozen {split} split")
+        path = Path(value) if Path(value).is_absolute() else root / value
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError as exc:
+            raise ValueError(f"{flag} {value} cannot be read") from exc
+        if digest != split_hashes.get(split):
+            raise ValueError(f"{flag} {value} (sha256 {digest}) is not the ledger's frozen {split} split "
+                             f"(sha256 {split_hashes.get(split)}); nothing was uploaded")
+
+
 def guarded_training(hillclimb, root: Path, ledger: Path, *, attempt_id: str, rung: str,
                      execute: bool, approve_billable: bool, harness_args: list[str], runner=subprocess.run) -> dict:
-    """Write the G1/G7 receipt through run_training, then submit with the harness CLI inside its callback."""
+    """Write the G1/G7 receipt through run_training, then submit with the harness CLI inside its callback.
+
+    Before the harness CLI runs, the submitted files are bound by SHA-256 to the train and validation
+    hashes in the receipt just written, so a development, optimizer or sealed file never reaches upload.
+    """
     forwarded = [a for a in harness_args if a not in {"--", "--execute", "--approve-billable"}]
 
     def submit() -> dict:
+        receipt = hillclimb.ExperimentLedger(ledger).read()[-1]
+        if receipt.get("decision") != "training_started" or receipt.get("attempt_id") != attempt_id + "-start":
+            raise RuntimeError("The training_started receipt for this attempt was not the last ledger event")
+        bind_training_inputs(root, rung, forwarded, receipt["split_hashes"])
         env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(root / "harness"), os.environ.get("PYTHONPATH")]))}
         done = runner([sys.executable, "-m", "fsi_ft", rung, "submit", *forwarded, "--execute", "--approve-billable"],
                       cwd=root, env=env, capture_output=True, text=True)

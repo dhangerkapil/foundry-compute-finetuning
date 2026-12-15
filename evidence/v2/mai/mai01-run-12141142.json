@@ -1,0 +1,159 @@
+{
+  "run_id": "12141142",
+  "region": "eastus2",
+  "started_utc": "2026-12-14T16:42:52Z",
+  "steps": {
+    "catalog": {
+      "models": [
+        [
+          "MAI-Code-1.1-Flash",
+          "2026-09-15",
+          "Preview"
+        ],
+        [
+          "MAI-Thinking-1",
+          "2026-06-01",
+          "Preview"
+        ],
+        [
+          "MAI-Transcribe-2-Streaming",
+          "2026-08-06",
+          "Preview"
+        ],
+        [
+          "Microsoft-Decision-1",
+          "1",
+          "Deprecating"
+        ],
+        [
+          "Microsoft-Decision-1.1",
+          "1",
+          "GenerallyAvailable"
+        ]
+      ],
+      "mai_code_2_flash_listed": false
+    },
+    "thinking_deploy": {
+      "deployment": "fsi-mai01-thinking-12141142",
+      "model": "MAI-Thinking-1",
+      "version": "2026-06-01",
+      "sku": "GlobalStandard",
+      "capacity": 10,
+      "status": "Succeeded",
+      "seconds": 1.8
+    },
+    "thinking_call": {
+      "ok": true,
+      "seconds": 22.78,
+      "model_echo": "mai-thinking-1",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 365,
+        "total_tokens": 416,
+        "prompt_tokens_details": {
+          "cached_tokens": 2
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 339
+        }
+      },
+      "answer": "5 working days. \r\n\r\nThe team needs 5 working days to complete all 50 reviews."
+    },
+    "mai_code_base_deploy": {
+      "deployment": "fsi-mai01-codebase-12141142",
+      "model": "MAI-Code-1.1-Flash",
+      "sku": "GlobalStandard",
+      "status": "refused",
+      "http": 400,
+      "code": "SpecialFeatureOrQuotaIdRequired",
+      "message": "The current subscription does not have feature required by this model 'Format:Microsoft,Name:MAI-Code-1.1-Flash,Version:2026-09-15' and SKU 'GlobalStandard'."
+    },
+    "decision_deploy": {
+      "deployment": "fsi-mai01-decision-12141142",
+      "model": "Microsoft-Decision-1.1",
+      "version": "1",
+      "sku": "GlobalStandard",
+      "capacity": 1,
+      "status": "Succeeded",
+      "seconds": 1.8
+    },
+    "decision_call": {
+      "ok": true,
+      "seconds": 1.64,
+      "model": "microsoft-decision-1.1",
+      "answers": {
+        "route": {
+          "type": "choice",
+          "choice": "disputes",
+          "confidence": 0.9664799690557389,
+          "probabilities": {
+            "access": 0.00033691171776013373,
+            "disputes": 0.9748599767918041,
+            "fees": 0.0011245062478929453,
+            "fraud": 0.023678605242542835
+          }
+        }
+      },
+      "usage": {
+        "input_tokens": 105,
+        "output_tokens": 1
+      }
+    },
+    "transcribe_deploy": {
+      "deployment": "fsi-mai01-transcribe-12141142",
+      "model": "MAI-Transcribe-2-Streaming",
+      "version": "2026-08-06",
+      "sku": "GlobalStandard",
+      "capacity": 1,
+      "status": "Succeeded",
+      "seconds": 1.8
+    },
+    "transcribe_stream": {
+      "audio_seconds": 10.62,
+      "ok": true,
+      "seconds": 5.24,
+      "transcript": "Hello, this is a short test clip for the foundry workshop. The project review moves to Thursday at 10:30, and the budget is $12,000.",
+      "delta_events": 4,
+      "event_types": [
+        "conversation.item.added",
+        "conversation.item.done",
+        "conversation.item.input_audio_transcription.completed",
+        "conversation.item.input_audio_transcription.delta",
+        "conversation.item.input_audio_transcription.intermediate",
+        "input_audio_buffer.committed",
+        "session.created",
+        "session.updated"
+      ]
+    },
+    "transcribe_file": {
+      "ok": false,
+      "http": 400,
+      "error": "{\"code\":\"InvalidRequest\",\"message\":\"Enhanced mode with model is currently not supported yet.\"}",
+      "seconds": 2.04
+    }
+  },
+  "cleanup": [
+    {
+      "deployment": "fsi-mai01-thinking-12141142",
+      "deleted": true,
+      "confirmed_absent_s": 0.8
+    },
+    {
+      "deployment": "fsi-mai01-codebase-12141142",
+      "deleted": true,
+      "confirmed_absent_s": 0.9
+    },
+    {
+      "deployment": "fsi-mai01-decision-12141142",
+      "deleted": true,
+      "confirmed_absent_s": 0.7
+    },
+    {
+      "deployment": "fsi-mai01-transcribe-12141142",
+      "deleted": true,
+      "confirmed_absent_s": 0.4
+    }
+  ],
+  "left_after_cleanup": [],
+  "finished_utc": "2026-12-14T16:43:41Z"
+}

@@ -11,7 +11,7 @@ import styles from './index.module.css';
 
 const STORE = 'fsi-ft-workshop-board-v1';
 const TRACKS = [
-  { id: 'all', label: 'All topics', hint: 'Both tracks' },
+  { id: 'all', label: 'All topics', hint: 'Both example tracks' },
   { id: 'A', label: 'Track A', hint: 'Payments and capital markets' },
   { id: 'B', label: 'Track B', hint: 'Banking and insurance' },
 ];
@@ -154,9 +154,9 @@ function Legend() {
         {Object.entries(EFFORT).map(([k, v]) => (
           <div key={k}><dt><span className={clsx(styles.badge, styles[`effort${k}`])}>Effort {k}</span></dt><dd>{v}.</dd></div>
         ))}
-        <div><dt><span className={clsx(styles.badge, styles.trackA)}>Track A</span></dt><dd>Payments and capital markets: disputes and settlement exceptions.</dd></div>
-        <div><dt><span className={clsx(styles.badge, styles.trackB)}>Track B</span></dt><dd>Banking and insurance: complaints, notices and claims.</dd></div>
-        <div><dt><span className={clsx(styles.badge, styles.trackBoth)}>Both tracks</span></dt><dd>Shared by both tracks. Labs 1 and 2 run in the track you pick.</dd></div>
+        <div><dt><span className={clsx(styles.badge, styles.trackA)}>Track A</span></dt><dd>Example track: payments and capital markets, with disputes and settlement exceptions.</dd></div>
+        <div><dt><span className={clsx(styles.badge, styles.trackB)}>Track B</span></dt><dd>Example track: banking and insurance, with complaints, notices and claims.</dd></div>
+        <div><dt><span className={clsx(styles.badge, styles.trackBoth)}>Both tracks</span></dt><dd>Shared by both example tracks. Labs 1 and 2 run in the track you pick.</dd></div>
         <div><dt><span className={styles.metaItem}><Icon name="clock" /> Time</span></dt><dd>Session time from the lab guide, or the reading time of the page.</dd></div>
         <div><dt><span className={styles.metaItem}><Icon name="coin" /> Cost</span></dt><dd>Planning estimate from the lab's own cost section, not an invoice. Labs only.</dd></div>
         <div><dt><span className={styles.metaItem}><Icon name="notebook" /> Notebook</span></dt><dd>The topic runs a notebook. The link opens its read-only rendering.</dd></div>
@@ -317,14 +317,14 @@ export default function Home() {
   const current = board.tabs.find((t) => t.id === tab);
 
   return (
-    <Layout title="Workshop hub" description="Learn which steps of a financial-services workflow are worth fine-tuning in Microsoft Foundry, and prove it with before/after numbers.">
+    <Layout title="Workshop hub" description="Learn which steps of a business workflow are worth fine-tuning in Microsoft Foundry, and prove it with before/after numbers. For any industry; the worked examples use financial-services scenarios.">
       <header className={styles.hero}>
         <div className={clsx('container', styles.heroInner)}>
           <div>
             <p className={styles.eyebrow}>Hands-on workshop · Microsoft Foundry</p>
             <h1 className={styles.heroTitle}>{siteConfig.title}</h1>
-            <p className={styles.heroLead}>Learn which steps of a financial-services workflow are worth fine-tuning in Microsoft Foundry, and prove it with before/after numbers.</p>
-            <p className={styles.heroWho}>For banking, payments, capital markets and insurance teams. Synthetic and public data only; every lab builds a PoC.</p>
+            <p className={styles.heroLead}>Learn which steps of a business workflow are worth fine-tuning in Microsoft Foundry, and prove it with before/after numbers.</p>
+            <p className={styles.heroWho}>For any industry. The worked examples use financial-services scenarios (payments, capital markets, banking and insurance), and the same steps apply to your own documents, labels and graders. Synthetic and public data only; every lab builds a PoC.</p>
           </div>
           <div className={styles.heroButtons}>
             <Link className="button button--primary" to="/category/get-started">Start the workshop</Link>
@@ -338,7 +338,7 @@ export default function Home() {
           <div className={styles.boardHead}>
             <div>
               <h2 id="board">Workshop board</h2>
-              <p className={styles.boardIntro}>Every topic as a card, by area. Filter by track and mark your progress as you go.</p>
+              <p className={styles.boardIntro}>Every topic as a card, by area. Filter by example track and mark your progress as you go.</p>
             </div>
             <div className={styles.toolbar}>
               <TrackFilter track={track} setTrack={setTrack} />

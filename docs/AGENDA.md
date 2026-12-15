@@ -1,4 +1,4 @@
-# Agenda: FSI fine-tuning on Microsoft Foundry
+# Agenda: fine-tuning workshop on Microsoft Foundry
 
 This page gives four formats: the full two days, an optional Day 3, a one-day cut and a two-hour executive briefing. All times are local and include breaks. The facilitator's minute-by-minute plan for each session is in the [runbook](facilitator/RUNBOOK.md).
 
@@ -12,7 +12,7 @@ Every format follows the same rule. Nobody waits for training in the room. Model
 | Builder (default) | Developers, analysts, solution engineers | Run the prepared notebooks cell by cell | An Azure sign-in, and the ability to read basic Python |
 | Engineer | ML engineers, data scientists | Also change the data, the settings and the graders, and try the preview lanes | Python and Git |
 
-Pick a track at the welcome session. **Track A** is payments and capital markets. **Track B** is banking and insurance. Both tracks get the same lab time and the same scorecard (plan, decision D2 (internal build note omitted)).
+Pick an example track at the welcome session. **Track A** is payments and capital markets. **Track B** is banking and insurance. Both tracks get the same lab time and the same scorecard (plan, decision D2 (internal build note omitted)).
 
 ## Before the event
 

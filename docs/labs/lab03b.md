@@ -116,6 +116,31 @@ the dated USD 3.95 per A100 hour estimate; step 8 prices each step
 ([rate card](../../evidence/lab00/prices.json)). The sources for this lab are
 listed at the end of the page.
 
+### Round 3 time-boxed outcome
+
+The earlier measured workflow evidence above remains unchanged. The
+round-3 workflow rerun is **not completed (time-boxed)**. Validation and
+model selection remained incomplete. Across the workflow scope, independent
+joint reference answers also had unresolved gaps. No round-3 end-to-end or
+step-level paired intervals were produced. Do not infer a round-3
+straight-through gain
+([time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
+
+The round-3 settlement design replaces a single status message with a
+sequence, including partial settlement and revised instructions. The
+intended workflow must recover the latest state before applying fixed
+comparisons. The earlier measured run does not test that new packet
+contract (packet specification (internal build note omitted)).
+
+| Round | Evidence for this workflow |
+|---|---|
+| 1 | [Measured settlement workflow](../../evidence/lab03b/README.md), with its synthetic and realistic limits |
+| 2 | [Pattern-model results](../../evidence/round2/scorecard.md); these do not establish a new end-to-end workflow result |
+| 3 | [Not completed (time-boxed)](../../evidence/round3/TIMEBOXED-RESULTS.md); no paired workflow gain |
+
+Allow five minutes to read the final report offline. No model call or cloud
+resource is needed for that reading step.
+
 ## Do
 
 Each step names the file and function it runs. The
@@ -389,7 +414,29 @@ is in `evidence/RESOURCES.md`.
    minutes? (Nothing yet: every case still goes to a person. The gain is real
    but not yet worth hosting a tuned model for this step alone.)
 
+### 10. Read the round-3 workflow outcome
+
+**Do this.** Read the Lab 3B row in the
+[time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md). From the
+repository root:
+
+```powershell
+Get-Content evidence/round3/TIMEBOXED-RESULTS.md
+```
+
+**You should see.** The round-3 workflow result is labelled
+**not completed (time-boxed)**, with the reasons recorded.
+
+**What just happened.** You kept the earlier measured comparison separate
+from an unfinished evaluation of the new packets. Reading the report buys
+no inference and creates no resource.
+
+**If it goes wrong.** Do not relabel the earlier scorecard as round 3 or use
+validation-only extractor and coder scores as an end-to-end workflow gain.
+
 ## Sources
+
+- [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md) and packet specification (internal build note omitted).
 
 - Workshop plan: Lab 3 and the evidence standard (internal build note omitted)
 - [Settlement break reasons (original list)](../../data/taxonomies/settlement_break_reasons.json)

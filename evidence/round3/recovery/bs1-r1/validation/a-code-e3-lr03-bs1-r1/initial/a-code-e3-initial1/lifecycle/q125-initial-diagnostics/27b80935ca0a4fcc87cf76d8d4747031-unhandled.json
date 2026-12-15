@@ -1,0 +1,20 @@
+{
+  "error_type": "TimeoutExpired",
+  "message": "Command '['C:\\\\Program Files\\\\Microsoft SDKs\\\\Azure\\\\CLI2\\\\wbin\\\\az.CMD', 'rest', '--method', 'GET', '--url', '[REDACTED URL]', '--subscription', '[REDACTED]', '--output', 'json', '--only-show-errors']' timed out after 89.99980240000878 seconds",
+  "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_continue_once.py\", line 161, in invoke_once\n    return operation()\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_continue_once.py\", line 264, in operate\n    result = (mh.guard if args.action == \"guard\" else mh.run)(settings, spec_ref, root=root)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 753, in run\n    if (local / \"stop.json\").exists() or get(settings, spec[\"name\"], runner) is not None:\n                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 598, in get\n    return host.get(settings, name, runner)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\labs\\round3\\host.py\", line 316, in get\n    return deploy.get_deployment(inherited(settings), name, runner=runner, timeout=LOOKUP_TIMEOUT)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\harness\\fsi_ft\\deploy.py\", line 174, in get_deployment\n    return arm_request(settings, \"GET\", account_path(settings) + \"/deployments/\" + _segment(name),\n                       runner=runner, timeout=_remaining(deadline))\n  File \"[REDACTED]\\harness\\fsi_ft\\deploy.py\", line 99, in arm_request\n    result = (runner or subprocess.run)(command, capture_output=True, text=True,\n                                         env=environment, timeout=timeout, check=False)\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\subprocess.py\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\subprocess.py\", line 1221, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\subprocess.py\", line 1664, in _communicate\n    raise TimeoutExpired(self.args, orig_timeout)\nsubprocess.TimeoutExpired: Command '['C:\\\\Program Files\\\\Microsoft SDKs\\\\Azure\\\\CLI2\\\\wbin\\\\az.CMD', 'rest', '--method', 'GET', '--url', '[REDACTED URL]', '--subscription', '[REDACTED]', '--output', 'json', '--only-show-errors']' timed out after 89.99980240000878 seconds\n",
+  "redacted": true,
+  "raw_diagnostic_written": false,
+  "qualified_error_type": "subprocess.TimeoutExpired",
+  "errno": null,
+  "winerror": null,
+  "touched_paths": {},
+  "traceback_locals_captured": false,
+  "task": "T83",
+  "decision": "Q125",
+  "candidate_id": "a-code-e3-lr03-bs1-r1",
+  "operation_id": "a-code-e3-initial1",
+  "attempt_id": "27b80935ca0a4fcc87cf76d8d4747031",
+  "action": "unhandled",
+  "at": "2026-12-15T16:49:24.062699+00:00",
+  "automatic_retry": false
+}

@@ -1,0 +1,251 @@
+{
+  "break_even": [
+    {
+      "cheaper_above": "left",
+      "cheaper_below": "right",
+      "items": 83229733.33333334,
+      "left": "managed_compute",
+      "right": "oss20b",
+      "status": "positive_crossing",
+      "within_measured_mc_capacity": null
+    },
+    {
+      "cheaper_above": "left",
+      "cheaper_below": "right",
+      "items": 25918041.666666668,
+      "left": "managed_compute",
+      "right": "mai",
+      "status": "positive_crossing",
+      "within_measured_mc_capacity": null
+    },
+    {
+      "cheaper": "left",
+      "items": null,
+      "left": "oss20b",
+      "right": "mai",
+      "status": "no_nonnegative_crossing",
+      "within_measured_mc_capacity": null
+    }
+  ],
+  "capacity": {
+    "idle_hosted_hours": null,
+    "items": null,
+    "note": "All hosted GPU-hours are charged. Capacity uses measured workload throughput; latency SLA and serverless quotas need separate checks.",
+    "required_busy_hours": null,
+    "status": "UNVERIFIED"
+  },
+  "currency": "USD",
+  "limitations": [
+    "List-price scenario, not an invoice, quote, or proof of access or capacity.",
+    "OSS20b tier mapping is a planning assumption: these older meter names omit Global; separate regional and Data Zone meters cost more.",
+    "Managed Compute is modeled by GPU-hours. Unexplained Mngd Hosting Gl / Mangd Hosting DZ meters are not included; applicability remains UNVERIFIED.",
+    "Training, networking, storage, Content Safety and hosted agent infrastructure are outside this serving-only estimate.",
+    "Identical traffic assumptions do not establish equal output length, acceptance, quality, or latency across different packages.",
+    "Break-even is for fixed instance count and hosted hours. Recalculate after any capacity, prompt, model or workload change."
+  ],
+  "rates": {
+    "currency": "USD",
+    "limitations": [
+      "List-price scenario, not an invoice, quote, or proof of access or capacity.",
+      "OSS20b tier mapping is a planning assumption: these older meter names omit Global; separate regional and Data Zone meters cost more.",
+      "Managed Compute is modeled by GPU-hours. Unexplained Mngd Hosting Gl / Mangd Hosting DZ meters are not included; applicability remains UNVERIFIED.",
+      "Training, networking, storage, Content Safety and hosted agent infrastructure are outside this serving-only estimate."
+    ],
+    "mai": {
+      "hosting_per_hour": 0.36,
+      "input_per_million": 0.2,
+      "output_per_million": 1.2
+    },
+    "managed_compute": {
+      "data_zone": 8.701,
+      "global": 7.91
+    },
+    "meters": {
+      "gpu_data_zone": {
+        "currency": "USD",
+        "effective_start": "2026-12-01T00:00:00Z",
+        "listed_price": 8.701,
+        "listed_unit": "1 Hour",
+        "meter_name": "Mngd H100_80GB Dz",
+        "path": "evidence/v2/hc1/prices.json",
+        "product_name": "Managed Compute",
+        "rate": 8.701,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T04:42:49+00:00",
+        "sha256": "9fed5e83faeedc48f7652ef0fe6c50c8dd51aca2c0e900574a51db80278a12e3",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "gpu_global": {
+        "currency": "USD",
+        "effective_start": "2026-06-01T00:00:00Z",
+        "listed_price": 7.91,
+        "listed_unit": "1 Hour",
+        "meter_name": "Mngd H100_80GB Gl",
+        "path": "evidence/v2/hc1/prices.json",
+        "product_name": "Managed Compute",
+        "rate": 7.91,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T04:42:49+00:00",
+        "sha256": "9fed5e83faeedc48f7652ef0fe6c50c8dd51aca2c0e900574a51db80278a12e3",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "mai_hosting": {
+        "currency": "USD",
+        "effective_start": "2026-10-01T00:00:00Z",
+        "listed_price": 0.36,
+        "listed_unit": "1 Hour",
+        "meter_name": "MAI code flash 11 FT host Gl Unit",
+        "path": "evidence/v2/mai/retail-prices.json",
+        "product_name": "MAI Models",
+        "rate": 0.36,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T16:41:18.7480267Z",
+        "sha256": "5f41a7e131162901f3550499f1b4e35ed2788b5ed8732b9ee1924e7869a6a2ca",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "mai_input": {
+        "currency": "USD",
+        "effective_start": "2026-10-01T00:00:00Z",
+        "listed_price": 0.2,
+        "listed_unit": "1M",
+        "meter_name": "MAI code flash 11 Inp FT Gl 1M Tokens",
+        "path": "evidence/v2/mai/retail-prices.json",
+        "product_name": "MAI Models",
+        "rate": 0.2,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T16:41:18.7480267Z",
+        "sha256": "5f41a7e131162901f3550499f1b4e35ed2788b5ed8732b9ee1924e7869a6a2ca",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "mai_output": {
+        "currency": "USD",
+        "effective_start": "2026-10-01T00:00:00Z",
+        "listed_price": 1.2,
+        "listed_unit": "1M",
+        "meter_name": "MAI code flash 11 Opt FT Gl 1M Tokens",
+        "path": "evidence/v2/mai/retail-prices.json",
+        "product_name": "MAI Models",
+        "rate": 1.2,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T16:41:18.7480267Z",
+        "sha256": "5f41a7e131162901f3550499f1b4e35ed2788b5ed8732b9ee1924e7869a6a2ca",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "oss_hosting": {
+        "currency": "USD",
+        "effective_start": "2025-11-01T00:00:00Z",
+        "listed_price": 0.3,
+        "listed_unit": "1/Hour",
+        "meter_name": "OSS-20b FT Deployment Hosting Unit",
+        "path": "evidence/v2/hc1/training_prices.json",
+        "product_name": "Azure OpenAI OSS Models",
+        "rate": 0.3,
+        "rate_unit": "USD per hour",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T06:00:32+00:00",
+        "sha256": "051d40a0fe4e724e4f03318aaa40452bf49fa64c1eae5a42b62b425369a60ce6",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "oss_input": {
+        "currency": "USD",
+        "effective_start": "2025-11-01T00:00:00Z",
+        "listed_price": 7e-05,
+        "listed_unit": "1K",
+        "meter_name": "GPT-OSS-20b-IN-FT Tokens",
+        "path": "evidence/v2/hc1/training_prices.json",
+        "product_name": "Azure OpenAI OSS Models",
+        "rate": 0.06999999999999999,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T06:00:32+00:00",
+        "sha256": "051d40a0fe4e724e4f03318aaa40452bf49fa64c1eae5a42b62b425369a60ce6",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      },
+      "oss_output": {
+        "currency": "USD",
+        "effective_start": "2025-11-01T00:00:00Z",
+        "listed_price": 0.0003,
+        "listed_unit": "1K",
+        "meter_name": "GPT-OSS-20b-Out-FT Tokens",
+        "path": "evidence/v2/hc1/training_prices.json",
+        "product_name": "Azure OpenAI OSS Models",
+        "rate": 0.3,
+        "rate_unit": "USD per million tokens",
+        "region": "eastus2",
+        "retrieved_at": "2026-12-14T06:00:32+00:00",
+        "sha256": "051d40a0fe4e724e4f03318aaa40452bf49fa64c1eae5a42b62b425369a60ce6",
+        "source_url": "https://prices.azure.com/api/retail/prices"
+      }
+    },
+    "oss20b": {
+      "hosting_per_hour": 0.3,
+      "input_per_million": 0.06999999999999999,
+      "output_per_million": 0.3
+    },
+    "status": "dated_public_list_price_estimate"
+  },
+  "rows": [
+    {
+      "acceptance_status": "UNVERIFIED",
+      "accepted_items": null,
+      "cost_per_accepted_item_usd": null,
+      "fixed_usd": 12703.460000000001,
+      "gpu_hours": 1460,
+      "hosting_usd": 12703.460000000001,
+      "id": "managed_compute",
+      "option": "gpt-oss-120b Managed Compute",
+      "per_item_usd": 0.0,
+      "token_usd": 0.0,
+      "total_usd": 12703.460000000001
+    },
+    {
+      "acceptance_status": "UNVERIFIED",
+      "accepted_items": null,
+      "cost_per_accepted_item_usd": null,
+      "fixed_usd": 219.0,
+      "hosting_usd": 219.0,
+      "id": "oss20b",
+      "option": "tuned gpt-oss-20b serverless",
+      "per_item_usd": 0.00015,
+      "token_usd": 14.999999999999998,
+      "total_usd": 234.0
+    },
+    {
+      "acceptance_status": "UNVERIFIED",
+      "accepted_items": null,
+      "cost_per_accepted_item_usd": null,
+      "fixed_usd": 262.8,
+      "hosting_usd": 262.8,
+      "id": "mai",
+      "option": "tuned MAI-Code-1.1-Flash",
+      "per_item_usd": 0.00048,
+      "token_usd": 48.0,
+      "total_usd": 310.8
+    }
+  ],
+  "scenario": {
+    "acceptance_rates": {
+      "mai": null,
+      "managed_compute": null,
+      "oss20b": null
+    },
+    "gpu_scope": "data_zone",
+    "gpus_per_instance": 2,
+    "input_tokens_per_item": 1500,
+    "instances": 1,
+    "items": 100000,
+    "mai_hosted_hours": 730,
+    "mc_hosted_hours": 730,
+    "mc_items_per_instance_second": null,
+    "mc_service_hours": 730,
+    "oss20b_hosted_hours": 730,
+    "output_tokens_per_item": 150,
+    "throughput_source": null
+  },
+  "status": "illustrative_workload_at_dated_list_prices"
+}

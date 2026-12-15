@@ -1,0 +1,24 @@
+{
+  "accelerator": "H100_80GB",
+  "adapters": [
+    {
+      "model": "model_381d4bf8-10",
+      "name": "fsi-mc03-rft10-93a1215",
+      "version": "1"
+    }
+  ],
+  "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+  "capacity": 1,
+  "gpus": 2,
+  "lifetime_minutes": 60,
+  "max_usd": 16,
+  "owner_task": "T93",
+  "reasoning": {
+    "fsi-mc03-lora-93a1215": "low",
+    "fsi-mc03-rft10-93a1215": "low"
+  },
+  "sku": "GlobalManagedCompute",
+  "target": "fsi-mc03-lora-93a1215",
+  "template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+  "usd_per_gpu_hour": 7.91
+}

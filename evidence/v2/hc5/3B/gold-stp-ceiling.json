@@ -1,0 +1,31 @@
+{
+ "floor_cases": 10,
+ "four_fold_pool_ceiling": 1.6,
+ "lab": "3B",
+ "release_policy_judgeable": false,
+ "splits": {
+  "development": {
+   "cases": 120,
+   "cases_blocked_by": {
+    "abstain:RECONCILIATION_FACTS_REQUIRED": 118,
+    "abstain:SETTLEMENT_DATES_REQUIRED": 16,
+    "flag:LEGAL_OR_REGULATORY_HOLD": 2
+   },
+   "gold_differences": 0,
+   "gold_straight_through": 2,
+   "rate": 0.017
+  },
+  "optimizer": {
+   "cases": 40,
+   "cases_blocked_by": {
+    "abstain:RECONCILIATION_FACTS_REQUIRED": 39,
+    "abstain:SETTLEMENT_DATES_REQUIRED": 4,
+    "flag:LEGAL_OR_REGULATORY_HOLD": 2
+   },
+   "gold_differences": 0,
+   "gold_straight_through": 1,
+   "rate": 0.025
+  }
+ },
+ "what": "Gold-input straight-through ceiling on the joint rows, decided before any model sees them"
+}

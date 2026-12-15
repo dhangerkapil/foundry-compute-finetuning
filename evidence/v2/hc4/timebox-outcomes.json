@@ -1,0 +1,640 @@
+{
+  "before_after_finetuning_comparison": false,
+  "data_or_label_changes": false,
+  "decision_reference": [
+    "O49 point 3",
+    "Q152",
+    "Q158"
+  ],
+  "done_when": "O49 point 3 as applied by Q158: seven explicit not-completed time-boxed records with exact reasons. This is not seven trained adapters.",
+  "gain_claimed": false,
+  "independent_approval": "Pending final review; Q158 is the scope disposition, not the final task approval.",
+  "lead_decision_at": "2026-12-15T21:08:49+00:00",
+  "original_R0_R1_artifacts": "Preserved calibration ledgers, gates and charts; no fabricated training or final-result charts.",
+  "receipt_sha256": "fcd47d61a357a28d78436cc6f248cedf687ea62e6f949e8805431feddfb33ca1",
+  "schema_version": 1,
+  "sealed_final_run": false,
+  "slots": [
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.855,
+            "ci_low": 0.77,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.8133333333333334,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "The authorized launch failed before arming or writing a training approval event.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "SFT",
+      "pack": "banking77",
+      "preserved_gate_disposition": "not_completed_timeboxed",
+      "realistic_final_status": "not_evaluated",
+      "reason": "Final once-only Q152 launch failed unarmed: J1800/J1801 exit 1; submit JournalBusy and guard ValueError, with no traceback proving the exact call.",
+      "slot": 1,
+      "source_evidence": [
+        {
+          "bytes": 4448,
+          "path": "evidence/v2/hc4/slots/slot-1/disposition.json",
+          "sha256": "d63ab4fe663ac0337dc23bd724107ec5753c76586cc87a716461937f5123924f"
+        },
+        {
+          "bytes": 3323,
+          "path": "evidence/v2/hc4/slots/slot-1/gates.md",
+          "sha256": "af55ab046d448eb254695b5e1e42d7b713aaf78ad12921a20a2d43e4d4d0a644"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    },
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": false,
+              "measurable_gap": true
+            },
+            "ci_high": 0.9179017736517705,
+            "ci_low": 0.8977302073452849,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.908097611948198,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": false,
+          "reason": "Headroom fails: base_below_90_percent",
+          "status": "fail"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "No training admission, upload or job was run for this slot. This field does not restate the earlier calibration approval.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "SFT",
+      "pack": "a-extract",
+      "preserved_gate_disposition": "stopped_no_headroom",
+      "realistic_final_status": "not_evaluated",
+      "reason": "Existing no-headroom stop: synthetic development structured field F1 0.908098 is above the frozen less-than-90-percent rule.",
+      "slot": 2,
+      "source_evidence": [
+        {
+          "bytes": 5266,
+          "path": "evidence/v2/hc4/slots/slot-2/disposition.json",
+          "sha256": "4a1dc7f7bed81cc9bd7b08c9b83a88003e956ff61065e321809e98e49f696b3e"
+        },
+        {
+          "bytes": 2889,
+          "path": "evidence/v2/hc4/slots/slot-2/gates.md",
+          "sha256": "018571bc8ba9b6d6bed43cdeb6d6f6191d58482d0926e5b3c56340af0f6ecc5f"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    },
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": false,
+              "measurable_gap": true
+            },
+            "ci_high": 0.9368165999531354,
+            "ci_low": 0.9166189493082195,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.9269524338744526,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": false,
+          "reason": "Headroom fails: base_below_90_percent",
+          "status": "fail"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "No training admission, upload or job was run for this slot. This field does not restate the earlier calibration approval.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "SFT",
+      "pack": "b-extract",
+      "preserved_gate_disposition": "stopped_no_headroom",
+      "realistic_final_status": "not_evaluated",
+      "reason": "Existing no-headroom stop: synthetic development structured field F1 0.926952 is above the frozen less-than-90-percent rule; five safety errors remain retained.",
+      "slot": 3,
+      "source_evidence": [
+        {
+          "bytes": 5309,
+          "path": "evidence/v2/hc4/slots/slot-3/disposition.json",
+          "sha256": "450f5a23729b566b2cf6eb59429c1832c865d268f630df0f9cd9b9c97454b1f1"
+        },
+        {
+          "bytes": 2978,
+          "path": "evidence/v2/hc4/slots/slot-3/gates.md",
+          "sha256": "8d5bea682e1f495375e73bea7964fe214fde2da985b051ee2c2e56802637f437"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    },
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "empty_answers": 1,
+            "errors": 0,
+            "n_cases": 300,
+            "non_stop_answers": 0,
+            "observations": 900,
+            "truncated": 0
+          },
+          "gate": "G1",
+          "passed": null,
+          "reason": "blocked: request errors, incomplete finish reasons or empty answers cannot establish model headroom",
+          "status": "invalid_admission"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "No training admission, upload or job was run for this slot. This field does not restate the earlier calibration approval.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "SFT",
+      "pack": "a-code",
+      "preserved_gate_disposition": "incomplete_configuration",
+      "realistic_final_status": "not_evaluated",
+      "reason": "Invalid G1: the original coding baseline includes one empty final answer; its descriptive score cannot authorize SFT.",
+      "slot": 4,
+      "source_evidence": [
+        {
+          "bytes": 4189,
+          "path": "evidence/v2/hc4/slots/slot-4/disposition.json",
+          "sha256": "c0694d5ffb01985a05ddd88d9d139aaeb673e9c984391c171a011a7dbefced4f"
+        },
+        {
+          "bytes": 2876,
+          "path": "evidence/v2/hc4/slots/slot-4/gates.md",
+          "sha256": "8addf9a0d20b2ef8cde16d2e42e756f0fd757e69f4099fbe913bac0144891ee5"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    },
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.58,
+            "ci_low": 0.4744444444444445,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.5277777777777778,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "No training admission, upload or job was run for this slot.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "SFT",
+      "pack": "b-code",
+      "preserved_gate_disposition": "not_completed_timeboxed",
+      "realistic_final_status": "not_evaluated",
+      "reason": "Unchanged launch.py requires slot 1 accepted-identity.json before opening slot 5; that file is absent.",
+      "slot": 5,
+      "source_evidence": [
+        {
+          "bytes": 4622,
+          "path": "evidence/v2/hc4/slots/slot-5/disposition.json",
+          "sha256": "a29f527603c42bcd2e530a0f7453931ba2e64df55bef7bcb613a9252faf7d2fc"
+        },
+        {
+          "bytes": 2791,
+          "path": "evidence/v2/hc4/slots/slot-5/gates.md",
+          "sha256": "e78e83196ca9a1a5e3d1a49475eb56efb88e04673e144e61ece1543896ce2491"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    },
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "empty_answers": 1,
+            "errors": 0,
+            "n_cases": 300,
+            "non_stop_answers": 0,
+            "observations": 900,
+            "truncated": 0
+          },
+          "gate": "G1",
+          "passed": null,
+          "reason": "blocked: request errors, incomplete finish reasons or empty answers cannot establish model headroom",
+          "status": "invalid_admission"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison was run for this slot.",
+          "status": "not_evaluated"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "No training admission, upload or job was run for this slot. This field does not restate the earlier calibration approval.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "RFT",
+      "pack": "a-code",
+      "preserved_gate_disposition": "incomplete_configuration",
+      "realistic_final_status": "not_evaluated",
+      "reason": "Invalid G1: the same original coding baseline as slot 4 includes one empty final answer; it cannot authorize RFT.",
+      "slot": 6,
+      "source_evidence": [
+        {
+          "bytes": 4189,
+          "path": "evidence/v2/hc4/slots/slot-6/disposition.json",
+          "sha256": "ccd866e2073662bcc29dc8a3ba7d29c78cd9e57fc589518aa6eb989146651988"
+        },
+        {
+          "bytes": 2876,
+          "path": "evidence/v2/hc4/slots/slot-6/gates.md",
+          "sha256": "779b5737c5c8829217b6c0961fe745e499b806c49bc397c48713e8d1359b0945"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    },
+    {
+      "adapter_created": false,
+      "before_after_finetuning_comparison": false,
+      "gain_claimed": false,
+      "gates": {
+        "G1": {
+          "details": {
+            "calibration": {
+              "failure_definition": "score below pass_threshold",
+              "failure_rate_max": 0.5,
+              "failure_rate_min": 0.25,
+              "min_cases": 20,
+              "min_observations": 60,
+              "min_rollouts_per_case": 3
+            },
+            "checks": {
+              "at_least_20_cases": true,
+              "at_least_3_rollouts": true,
+              "at_least_60_observations": true,
+              "base_below_90_percent": true,
+              "failure_rate_25_to_50": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.58,
+            "ci_low": 0.4744444444444445,
+            "confidence": 0.95,
+            "failure_rate": 0.4722222222222222,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.5277777777777778,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": true,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "G2": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G3": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G4": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G5": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G6": {
+          "passed": null,
+          "reason": "No trained candidate or final comparison exists.",
+          "status": "not_evaluated_for_training"
+        },
+        "G7": {
+          "passed": null,
+          "reason": "No training admission, upload or job was run for this slot.",
+          "status": "not_run_for_training"
+        }
+      },
+      "method": "RFT",
+      "pack": "b-code",
+      "preserved_gate_disposition": "not_completed_timeboxed",
+      "realistic_final_status": "not_evaluated",
+      "reason": "RFT requires SFT evidence first under O49; no SFT training job or evidence exists.",
+      "slot": 7,
+      "source_evidence": [
+        {
+          "bytes": 4961,
+          "path": "evidence/v2/hc4/slots/slot-7/disposition.json",
+          "sha256": "50e212e3f3a77cba3d1da2bca8c4758f9054479512c77b0542d618de2b92a408"
+        },
+        {
+          "bytes": 2725,
+          "path": "evidence/v2/hc4/slots/slot-7/gates.md",
+          "sha256": "fff123720bc76c3b61d1dc6dfa8d651b641e32e1177c438795dd9a769c719f80"
+        }
+      ],
+      "status": "not_completed_timeboxed",
+      "training_job_created": false,
+      "training_spend_estimate_usd": 0
+    }
+  ],
+  "source_evidence": [
+    {
+      "bytes": 10870,
+      "path": "evidence/v2/hc4/training-preflight-90c-final.json",
+      "sha256": "21d912dbb78ea27288cfb6bd49e3a9c90535ae677ca469a8ea74742129787e79"
+    },
+    {
+      "bytes": 4973,
+      "path": "evidence/v2/hc4/cleanup-final.json",
+      "sha256": "2b982acac4bd068249f17783c79ade7d85072df1e9693f174d552e330e42af70"
+    },
+    {
+      "bytes": 16229,
+      "path": "evidence/v2/hc4/calibration-summary.json",
+      "sha256": "4cc62d59002cd99d420214d35b0e697a4482c07399ae2600243a93f99481a03c"
+    },
+    {
+      "bytes": 11630,
+      "path": "evidence/v2/hc4/frontier-summary.json",
+      "sha256": "9999c82aa7a2b0d845988c8505d12ed7aa73e1b62b3ae28b5779b7384819115e"
+    },
+    {
+      "bytes": 4778,
+      "path": "evidence/v2/hc4/decision-reference-verified.json",
+      "sha256": "d0134ad44c4a75f77c185987e27116fdd41016c4faf09fbf96166514774ecad7"
+    },
+    {
+      "bytes": 32522,
+      "path": "evidence/v2/hc4/r1-90f/summary.json",
+      "sha256": "f3fff99da214107c85f60ca0f61c9b4bfe5ff47ed73a618d0d71f9dbf8e7b74c"
+    }
+  ],
+  "sources_unchanged": true,
+  "status": "seven_timeboxed_outcomes_submitted_for_review",
+  "task": "T90",
+  "trained_adapters": 0,
+  "training_jobs_created": 0,
+  "training_source_changes": false,
+  "training_spend_estimate_usd": 0
+}

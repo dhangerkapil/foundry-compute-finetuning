@@ -1,0 +1,153 @@
+{
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "adapters": {
+    "fsi-rle-rlesmoke-c3e1a": {
+      "create_accepted_at": "2026-12-15T19:09:09+00:00",
+      "create_requested_at": "2026-12-15T19:09:08+00:00",
+      "created_at": "2026-12-15T19:09:03.7375725Z",
+      "model": "model_817539fe-final",
+      "ready_at": "2026-12-15T19:10:43+00:00",
+      "registry_row": {
+        "created": "2026-12-15T19:09:08+00:00",
+        "delete_by": "2026-12-15T21:17:11+00:00",
+        "owner_task": "T106"
+      },
+      "source_model_id": "azureai://accounts/<redacted>/projects/<redacted>/models/model_817539fe-final/versions/1",
+      "state": "Succeeded",
+      "target_deployment_name": "fsi-rle-mc2-c3e1a",
+      "version": "1"
+    },
+    "fsi-rle-step20-c3e1a": {
+      "create_accepted_at": "2026-12-15T19:07:34+00:00",
+      "create_requested_at": "2026-12-15T19:07:33+00:00",
+      "created_at": "2026-12-15T19:07:29.2055808Z",
+      "model": "model_f01c5b36-fsi-desk-pilot-step-20",
+      "ready_at": "2026-12-15T19:09:07+00:00",
+      "registry_row": {
+        "created": "2026-12-15T19:07:33+00:00",
+        "delete_by": "2026-12-15T21:17:11+00:00",
+        "owner_task": "T106"
+      },
+      "source_model_id": "azureai://accounts/<redacted>/projects/<redacted>/models/model_f01c5b36-fsi-desk-pilot-step-20/versions/1",
+      "state": "Succeeded",
+      "target_deployment_name": "fsi-rle-mc2-c3e1a",
+      "version": "1"
+    }
+  },
+  "adapters_listed_on_target": [
+    "fsi-rle-rlesmoke-c3e1a",
+    "fsi-rle-step20-c3e1a"
+  ],
+  "api_version": "2026-11-15-preview",
+  "cost": {
+    "adapters": "no separate meter: adapters share the target's GPUs (PLAN V2.6)",
+    "estimate_usd": 23.98,
+    "gpus": 2,
+    "hours": 1.516,
+    "usd_per_gpu_hour": 7.91,
+    "window": "target create request to confirmed delete (upper bound on billed time)"
+  },
+  "create_accepted_at": "2026-12-15T18:47:19+00:00",
+  "create_requested_at": "2026-12-15T18:47:11+00:00",
+  "delete_by": "2026-12-15T21:17:11+00:00",
+  "estimate_usd": 39.55,
+  "events": [
+    {
+      "at": "2026-12-15T18:47:19+00:00",
+      "event": "target_create_sent"
+    },
+    {
+      "at": "2026-12-15T19:07:32+00:00",
+      "event": "target_ready"
+    },
+    {
+      "adapter": "fsi-rle-step20-c3e1a",
+      "at": "2026-12-15T19:09:07+00:00",
+      "event": "adapter_ready"
+    },
+    {
+      "adapter": "fsi-rle-rlesmoke-c3e1a",
+      "at": "2026-12-15T19:10:43+00:00",
+      "event": "adapter_ready"
+    },
+    {
+      "at": "2026-12-15T20:18:07+00:00",
+      "event": "teardown_confirmed"
+    }
+  ],
+  "lifetime_minutes": 150,
+  "max_usd": 40,
+  "owner_task": "T106",
+  "registry_row": {
+    "created": "2026-12-15T18:47:11+00:00",
+    "delete_by": "2026-12-15T21:17:11+00:00",
+    "owner_task": "T106"
+  },
+  "request": {
+    "properties": {
+      "acceleratorType": "H100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen3-8-27b--lora-256k-nvidia-2xh100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/qwen--qwen3.8-27b/versions/3",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "tags": {
+      "owner-task": "T106",
+      "workshop": "fsi-ft"
+    }
+  },
+  "route": "sdk",
+  "smoke": [
+    {
+      "error": "NotFoundError: The specified endpoint does not exist, please check if the endpoint name is correct and the endpoint creation was successful.",
+      "latency_seconds": 6.344,
+      "model": "fsi-rle-mc2-c3e1a",
+      "ok": false
+    },
+    {
+      "error": "NotFoundError: The specified endpoint does not exist, please check if the endpoint name is correct and the endpoint creation was successful.",
+      "latency_seconds": 3.899,
+      "model": "fsi-rle-step20-c3e1a",
+      "ok": false
+    },
+    {
+      "error": "NotFoundError: The specified endpoint does not exist, please check if the endpoint name is correct and the endpoint creation was successful.",
+      "latency_seconds": 6.478,
+      "model": "fsi-rle-rlesmoke-c3e1a",
+      "ok": false
+    }
+  ],
+  "status": "deleted",
+  "target": "fsi-rle-mc2-c3e1a",
+  "target_created_at": "2026-12-15T18:47:07.5935158Z",
+  "target_ready_at": "2026-12-15T19:07:32+00:00",
+  "target_state": {
+    "acceleratorType": "H100_80GB",
+    "acceleratorsPerInstance": 2,
+    "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen3-8-27b--lora-256k-nvidia-2xh100/labels/latest",
+    "model": "azureml://registries/azure-huggingface/models/qwen--qwen3.8-27b/versions/3",
+    "provisioningState": "Succeeded",
+    "versionUpgradeOption": "NoAutoUpgrade"
+  },
+  "teardown": {
+    "adapters": {
+      "fsi-rle-rlesmoke-c3e1a": {
+        "confirmed_absent_at": "2026-12-15T20:13:20+00:00",
+        "delete_requested_at": "2026-12-15T20:12:03+00:00"
+      },
+      "fsi-rle-step20-c3e1a": {
+        "confirmed_absent_at": "2026-12-15T20:14:31+00:00",
+        "delete_requested_at": "2026-12-15T20:13:21+00:00"
+      }
+    },
+    "finished_at": "2026-12-15T20:18:07+00:00",
+    "started_at": "2026-12-15T20:11:43+00:00",
+    "target": {
+      "confirmed_absent_at": "2026-12-15T20:18:07+00:00",
+      "delete_requested_at": "2026-12-15T20:14:33+00:00"
+    }
+  }
+}

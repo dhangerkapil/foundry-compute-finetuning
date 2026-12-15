@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "owner-cleanup-chronology",
+  "authority": "O60",
+  "owner_action_time_approx": "2026-12-15T17:20:00Z",
+  "instruction_recorded_at": "2026-12-15T17:25:03Z",
+  "owner_action": "Owner removed model deployments in the primary mapped project except its frontier deployment; the secondary account had no deployments. Registered models, files and training jobs were unaffected.",
+  "final_pair_group_finished_at": "2026-12-15T17:00:14.404685Z",
+  "final_pair_absence_observed_at": "2026-12-15T16:55:22.422021Z",
+  "final_pair_host_intents": 0,
+  "final_pair_deployment_puts": 0,
+  "interpretation": "The final T83 pair had already failed before deployment creation and was observed absent before the later owner cleanup. Its earlier GET timeout is not reclassified as caused by that later deletion. Any subsequent deployment-not-found must respect O60.",
+  "new_t83_deployments": 0,
+  "retry_scope": "O50 time-box remains in force; no new T83 retry or deployment is planned.",
+  "evidence": "evidence/round3/verification/Q125-initial/J1749/closeout.json",
+  "confidentiality": "Mapped account/project names and personal attribution omitted from this scoped public derivative."
+}

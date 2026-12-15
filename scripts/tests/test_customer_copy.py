@@ -382,6 +382,18 @@ def test_transformed_evidence_rebinds_only_artifact_maps_and_retains_originals(s
         assert (source / path).read_bytes() == original
 
 
+def test_excluded_private_preview_paths_are_counted_not_named(source, tmp_path):
+    marker = "internal/rle/env/" + "rle" + ".toml"
+    path = source / marker
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("name = 'x'\n")
+    subprocess.run(["git", "-C", str(source), "add", marker], check=True)
+    destination, report = export(source, tmp_path)
+    assert marker not in report["excluded"]
+    assert report["excluded_private_preview_paths"] == 1
+    assert marker not in (destination / copy.REPORT).read_text(encoding="utf-8")
+
+
 def test_customer_plan_omits_process_sections_and_rewrites_removed_anchors(source, tmp_path):
     parts = ["# Plan\n\nInternal intro: AgentBus and local path.\n\n"]
     for number in range(15):
@@ -576,6 +588,44 @@ def test_build_tool_identifier_rewrite_records_hashes_and_fails_when_stale(sourc
     assert rewritten == b'monkeypatch.setattr(chain_r2, "COORDINATOR_CLI", wrapper)\n' and changes[0]["count"] == 1
     with pytest.raises(ValueError, match="Stale customer code rewrite"):
         copy.customer_code(relative, b"print('no constant')\n")
+
+
+def test_private_service_metadata_rewrite_keeps_no_private_original_or_receipt_value():
+    originals = {path: json.dumps({"tags": {"platform": next(iter(copy.CODE_IDENTIFIER_REWRITES[path]))},
+                                   "id": path}).encode()
+                 for path in sorted(copy.PRIVATE_METADATA_REWRITES)}
+    name = "lo" + "om"
+    delivered, transformations, provenance = copy.prepare_delivery(originals, {})
+    assert not provenance
+    for path, original in originals.items():
+        assert name not in delivered[path].decode().lower()
+        receipt = transformations[path]
+        assert receipt["source_sha256"] == copy.sha256(original)
+        assert receipt["original_copy_omitted_reason"] and "original_copy" not in receipt
+        assert receipt["code_changes"][0]["rule"] == "private_service_metadata"
+    assert name not in json.dumps(transformations).lower()
+    for path, raw in delivered.items():
+        copy.confidentiality_check(path, raw, {})
+    with pytest.raises(ValueError, match="Private preview marker"):
+        copy.confidentiality_check("customer-copy-provenance/x.json.original", originals[path], {})
+    with pytest.raises(ValueError, match="Private preview marker"):
+        copy.confidentiality_check("evidence/x.json", json.dumps({"c": "azd ai rle" + "\n" + "train"}).encode(), {})
+    split_source = json.dumps({"cells": [{"source": ["azd ai rle\n", "train --x"]}]}, indent=1).encode()
+    with pytest.raises(ValueError, match="Private preview marker"):
+        copy.confidentiality_check("labs/demo/demo.ipynb", split_source, {})
+    with pytest.raises(ValueError, match="Private preview marker"):
+        copy.confidentiality_check("labs/demo/demo.ipynb.gz", gzip.compress(split_source), {})
+    with pytest.raises(ValueError, match="Private preview marker"):
+        copy.confidentiality_check("labs/demo/demo.ipynb.GZ", gzip.compress(split_source), {})
+    separator_jsonl = "\n".join(json.dumps(r, ensure_ascii=False) for r in (
+        {"s": ["azd ai rle\n", "train"], "n": "a\u2028b"}, {"s": "ok"})).encode()
+    with pytest.raises(ValueError, match="Private preview marker"):
+        copy.confidentiality_check("labs/demo/x.jsonl", separator_jsonl, {})
+    for name in ("labs/rle01/rle" + ".toml", "labs/rle01/rle" + ".toml.gz", "vendor/finetuning-" + "cookbook/a.md",
+                 "x/rl_" + "environments/s.py", "tools/lo" + "om/run.py"):
+        with pytest.raises(ValueError, match="Private preview file name"):
+            copy.confidentiality_check(name, b"port = 8000", {})
+    copy.confidentiality_check("labs/rle01/fsi_desk/env.py", b"port = 8000", {})
 
 
 def test_unrecognized_coordination_directives_fail_and_attributions_cannot_expand(monkeypatch):

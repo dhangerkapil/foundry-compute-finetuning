@@ -288,7 +288,13 @@ def test_tick_starts_successors_and_cleans_up(tmp_path, monkeypatch):
     chain_r2.tick(Namespace(run="main1", deadline="2026-12-15T08:51:05Z", watch="J1", finish="J2", stall_at=None,
                             steps_expected=21, cap_hours=52))
     assert any("delete" in a for a in calls)  # the finish job ended with the deployment still recorded
-    assert "--deadline 2026-12-15T08:51:05Z" in started[0] and "--after J11" in started[1]
+    assert len(started) == 1 and "--deadline 2026-12-15T08:51:05Z" in started[0]
+    state = json.loads((local / "main1" / "chain.json").read_text(encoding="utf-8"))
+    assert state["watch"] == "J11" and state["finish"] == "pending"  # no finish job waits beside the watcher
+    states["J11"] = {"status": "completed", "rc": 0, "seconds": 9000}
+    chain_r2.tick(Namespace(run="main1", deadline="2026-12-15T08:51:05Z", watch="J1", finish="J2", stall_at=None,
+                            steps_expected=21, cap_hours=52))
+    assert "--after J11" in started[1]
     state = json.loads((local / "main1" / "chain.json").read_text(encoding="utf-8"))
     assert state["watch"] == "J11" and state["finish"] == "J12"
 
@@ -430,13 +436,21 @@ def test_tick_finish_waits_for_a_watcher_started_this_tick(tmp_path, monkeypatch
     monkeypatch.setattr(chain_r2, "EVIDENCE", tmp_path / "evidence")
     monkeypatch.setattr(chain_r2, "LOCAL", tmp_path / "local")
     # The new watcher's job.json is not visible yet (F612).
-    monkeypatch.setattr(chain_r2, "job", lambda i: {"J1": {"status": "completed", "rc": 3}}.get(i, {}))
+    states = {"J1": {"status": "completed", "rc": 3}}
+    monkeypatch.setattr(chain_r2, "job", lambda i: states.get(i, {}))
     monkeypatch.setattr(chain_r2, "python", lambda *a, **k: 0)
     started = []
     monkeypatch.setattr(chain_r2, "start_job", lambda name, command: started.append(command) or "J" + str(10 + len(started)))
-    chain_r2.tick(Namespace(run="main1", deadline="2026-12-15T08:51:05Z", watch="J1", finish="J2", stall_at=None,
-                            steps_expected=21, cap_hours=52))
-    assert "--after J11" in started[1]
+    args = Namespace(run="main1", deadline="2026-12-15T08:51:05Z", watch="J1", finish="J2", stall_at=None,
+                     steps_expected=21, cap_hours=52)
+    chain_r2.tick(args)
+    assert len(started) == 1  # the finish job waits for the new watcher anyway
+    states["J11"] = {"status": "running"}
+    chain_r2.tick(args)
+    assert len(started) == 1
+    states["J11"] = {"status": "completed", "rc": 0, "seconds": 9000}
+    chain_r2.tick(args)
+    assert started[1] == chain_r2.finish_command("main1", "J11")
 
 
 @pytest.mark.parametrize("status,expected", [("cancelled", ["score_r2.py report"]), ("failed", ["score_r2.py report"])])

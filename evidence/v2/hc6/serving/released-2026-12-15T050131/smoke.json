@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-15T05:06:27+00:00",
+  "owner_task": "T92",
+  "deployment": "fsi-mai03-agent-92a",
+  "model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+  "label": "T79 main2 tuned MAI-Code-1.1-Flash: the deployable MAI package nearest the base (never the base)",
+  "settings": {
+    "role": "developer",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 16000,
+    "max_turns": 6
+  },
+  "kind": "descriptive calibration on validation, not a gate record; the formal G1 is the R0 record on development",
+  "cases": 1,
+  "split": "validation",
+  "repeats": 1,
+  "episodes": 1,
+  "request_errors": 0,
+  "failure_rate": 1.0,
+  "full_passes": 0,
+  "outcomes": {
+    "incorrect": 1
+  },
+  "finish_reasons": {
+    "stop": 1
+  },
+  "episodes_with_tool_calls": 1,
+  "tool_calls": 5,
+  "mean_turns": 6.0,
+  "prompt_tokens": 78082,
+  "completion_tokens": 31690,
+  "p95_episode_seconds": 138.7,
+  "gate1_descriptive": {
+    "gate": "G1",
+    "passed": false,
+    "status": "fail",
+    "reason": "At least two independent cases are needed to measure headroom",
+    "details": {}
+  },
+  "episodes_detail": [
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 50,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 78082,
+        "completion_tokens": 31690
+      },
+      "seconds": 138.7,
+      "error": null,
+      "rate_limited_attempts": [
+        "RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24"
+      ]
+    }
+  ]
+}

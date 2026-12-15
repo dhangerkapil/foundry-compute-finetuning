@@ -1,0 +1,165 @@
+{
+  "adapter_created": false,
+  "adapter_slot": 2,
+  "changes_to_frozen_data_or_rules": false,
+  "charts": {
+    "new_charts_generated": false,
+    "reason": "Original baseline charts remain unchanged; no paired candidate or realistic-final result is supplied.",
+    "status": "existing_baseline_only"
+  },
+  "content_safety": {
+    "checks": 1200,
+    "content_safety_passed": true,
+    "errors": 0,
+    "failed": 0,
+    "missing": 0,
+    "required": 1200
+  },
+  "decision": "Stopped: base score is at least 90%; no adapter",
+  "decision_reference": "Q111",
+  "final_comparison": false,
+  "further_iteration": "A separate prospective iteration is required before any redesign or remeasurement. This receipt authorizes no retry or training.",
+  "gates": {
+    "G1": {
+      "details": {
+        "checks": {
+          "base_below_90_percent": false,
+          "measurable_gap": true
+        },
+        "ci_high": 0.9179017736517705,
+        "ci_low": 0.8977302073452849,
+        "confidence": 0.95,
+        "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+        "headroom_mean_max_exclusive": 0.9,
+        "mean": 0.908097611948198,
+        "min_rollouts_per_case": 2,
+        "n_cases": 300,
+        "n_observations": 600,
+        "n_resamples": 10000,
+        "numerical_tolerance": 1e-12,
+        "pass_threshold": 1.0,
+        "quality_target": 1.0,
+        "rft": false,
+        "seed": 42
+      },
+      "gate": "G1",
+      "passed": false,
+      "reason": "Headroom fails: base_below_90_percent",
+      "status": "fail"
+    },
+    "G2": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G3": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G4": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G5": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G6": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G7": {
+      "passed": null,
+      "reason": "No training admission, upload or job was run for this slot. This field does not restate the earlier calibration approval.",
+      "status": "not_run_for_training"
+    }
+  },
+  "method": "SFT",
+  "metrics": {
+    "paired_gain": {
+      "confidence_interval": null,
+      "difference": null,
+      "status": "unmeasured"
+    },
+    "realistic_final": {
+      "mean": null,
+      "status": "not_evaluated"
+    },
+    "synthetic_development": {
+      "interpretation": "G1 calibration",
+      "mean": 0.908097611948198,
+      "metric": "structured_field_f1",
+      "n_cases": 300,
+      "observations": 600,
+      "repeats": 2
+    }
+  },
+  "pack": "a-extract",
+  "r1_run_for_this_slot": false,
+  "receipt_sha256": "3f8661ee7e3a06c3aba6aaf44bc7eebfecc64cc5afb15f1ff47fefaf6cad9e94",
+  "record_status": "complete_disposition_record",
+  "remeasurement": false,
+  "retained_failures": {
+    "empty_answers": 0,
+    "non_stop_answers": 0,
+    "request_errors": 0,
+    "truncated": 0
+  },
+  "schema_version": 1,
+  "scope": "Completed gate outcome for this iteration; not a trained adapter, final evidence acceptance or task completion.",
+  "source_evidence": [
+    {
+      "bytes": 16229,
+      "path": "evidence/v2/hc4/calibration-summary.json",
+      "sha256": "4cc62d59002cd99d420214d35b0e697a4482c07399ae2600243a93f99481a03c"
+    },
+    {
+      "bytes": 458,
+      "path": "evidence/v2/hc4/a-extract/r0-summary.json",
+      "sha256": "e0ccb1b5c3beb29e36d294bf75a3a0dbb1eade6b655fffc971cc55ecc74ea066"
+    },
+    {
+      "bytes": 3362,
+      "path": "evidence/v2/hc4/a-extract/gates.md",
+      "sha256": "5fd3eb4f65ea1b12ed935fddd65d04f02a009ff5571efabf51f68e775e21f8f2"
+    },
+    {
+      "bytes": 375526,
+      "path": "evidence/v2/hc4/a-extract/observation-vectors.json",
+      "sha256": "021f7c7460b3f3ddb7fe82a90e9f9b8f2a45cdda688eabf9b778bcb6dd51c186"
+    },
+    {
+      "bytes": 23201,
+      "path": "evidence/v2/hc4/a-extract/evaluation-policy.json",
+      "sha256": "2b06ad1380283fe74ab0e0fe47fa69d1d544cd56a57e2fa6f6c79d297479c594"
+    },
+    {
+      "bytes": 23718,
+      "path": "evidence/v2/hc4/a-extract/ledger.jsonl",
+      "sha256": "0030c8d6859a404ea4529e65cbeb12648eaaa26e7c4278b4d901f44a3c3eddc7"
+    },
+    {
+      "bytes": 2150,
+      "path": "evidence/v2/hc4/a-extract/ledger.md",
+      "sha256": "a1a1f98015297a1c984aaeb215512fbe801526c693878d3f1ac611dc8bc14162"
+    },
+    {
+      "bytes": 85336,
+      "path": "evidence/v2/hc4/a-extract/hillclimb.png",
+      "sha256": "045c8e6444d213d62b88fae97f8bd44c76287b603f3cad5d5de5cdbeda3ff924"
+    },
+    {
+      "bytes": 79899,
+      "path": "evidence/v2/hc4/a-extract/pareto.png",
+      "sha256": "dd3b2438790087f27431ec513f8c4821762a612c19884dccf254e84f45fe9dce"
+    }
+  ],
+  "sources_unchanged": true,
+  "status": "stopped_no_headroom",
+  "task": "T90",
+  "training_submitted": false
+}

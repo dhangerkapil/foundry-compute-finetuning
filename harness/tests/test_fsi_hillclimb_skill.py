@@ -39,7 +39,7 @@ def test_plan_marks_cost_and_pending_status(capsys):
     text = capsys.readouterr().out
     for rung in ("P0", "R0", "R1", "R2", "R3", "R4", "R5", "FINAL"):
         assert f"\n{rung} " in text
-    assert text.count("[BILLABLE: G7") == 4
+    assert text.count("[BILLABLE: G7") == 2 and text.count("[BILLABLE, no harness flag yet") == 2
     assert "LIVE CLIMB BLOCKED" in text and "hillclimb-policy" in text and "climb.py train" in text
 
 
@@ -83,11 +83,25 @@ def test_full_dry_run_then_guarded_training(repo_output, monkeypatch):
         calls.append(cmd)
         return subprocess.CompletedProcess(cmd, 0, stdout='{"id": "ftjob-test", "status": "pending"}\n', stderr="")
 
+    paths = {name: entry["path"] for name, entry in contract["splits"].items()}
+    for attempt, train, validation, extra in (
+            ("bad-dev", paths["development"], paths["train"], []),
+            ("bad-sealed", paths["train"], paths["sealed_final"], []),
+            ("bad-missing", paths["train"], None, []),
+            ("bad-abbrev-train", paths["train"], paths["validation"], ["--training-fi", paths["development"]]),
+            ("bad-abbrev-val", paths["train"], paths["validation"], [f"--validation-fi={paths['sealed_final']}"]),
+            ("bad-dup", paths["train"], paths["validation"], ["--training-file", paths["development"]])):
+        args = ["--", "--training-file", train] + (["--validation-file", validation] if validation else []) + extra
+        with pytest.raises(ValueError, match="frozen|exactly once|abbreviates"):
+            climb.guarded_training(hillclimb, REPO, ledger, attempt_id=attempt, rung="sft", execute=True,
+                                   approve_billable=True, harness_args=args, runner=fake_submit)
+    assert calls == []
+
+    good = ["--training-file", paths["train"], f"--validation-file={paths['validation']}"]
     receipt = climb.guarded_training(hillclimb, REPO, ledger, attempt_id="r2-sft", rung="sft", execute=True,
-                                     approve_billable=True, harness_args=["--", "--training-file", "t.jsonl"],
-                                     runner=fake_submit)
+                                     approve_billable=True, harness_args=["--", *good], runner=fake_submit)
     assert receipt["decision"] == "training_submitted" and receipt["training_job_id"] == "ftjob-test"
-    assert calls[0][3:] == ["sft", "submit", "--training-file", "t.jsonl", "--execute", "--approve-billable"]
+    assert calls[0][3:] == ["sft", "submit", *good, "--execute", "--approve-billable"]
 
 
 def test_install_copies_skill_and_refuses_overwrite(tmp_path):

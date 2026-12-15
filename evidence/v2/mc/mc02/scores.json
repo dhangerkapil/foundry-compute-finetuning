@@ -1,0 +1,669 @@
+{
+  "arms": [
+    {
+      "label": "base",
+      "model": "fsi-mc02-lora-b116f",
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "label": "fsi-mc02-rft10-b116f",
+      "model": "fsi-mc02-rft10-b116f",
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    },
+    {
+      "label": "fsi-mc02-rft5-b116f",
+      "model": "fsi-mc02-rft5-b116f",
+      "settings": {
+        "max_tokens": 4000,
+        "reasoning_effort": "low"
+      }
+    }
+  ],
+  "content_safety": {
+    "checks": 600,
+    "content_safety_passed": true,
+    "errors": 0,
+    "failed": 0,
+    "missing": 0,
+    "required": 600
+  },
+  "dataset": {
+    "case_ids": [
+      "a-code-test-0002",
+      "a-code-test-0003",
+      "a-code-test-0005",
+      "a-code-test-0010",
+      "a-code-test-0019",
+      "a-code-test-0026",
+      "a-code-test-0046",
+      "a-code-test-0057",
+      "a-code-test-0059",
+      "a-code-test-0065",
+      "a-code-test-0066",
+      "a-code-test-0069",
+      "a-code-test-0071",
+      "a-code-test-0074",
+      "a-code-test-0079",
+      "a-code-test-0084",
+      "a-code-test-0087",
+      "a-code-test-0102",
+      "a-code-test-0105",
+      "a-code-test-0107",
+      "a-code-test-0110",
+      "a-code-test-0113",
+      "a-code-test-0114",
+      "a-code-test-0119",
+      "a-code-test-0124",
+      "a-code-test-0130",
+      "a-code-test-0139",
+      "a-code-test-0146",
+      "a-code-test-0161",
+      "a-code-test-0183",
+      "a-code-test-0198",
+      "a-code-test-0209",
+      "a-code-test-0211",
+      "a-code-test-0212",
+      "a-code-test-0213",
+      "a-code-test-0215",
+      "a-code-test-0223",
+      "a-code-test-0229",
+      "a-code-test-0232",
+      "a-code-test-0233",
+      "a-code-test-0250",
+      "a-code-test-0255",
+      "a-code-test-0259",
+      "a-code-test-0281",
+      "a-code-test-0283",
+      "a-code-test-0287",
+      "a-code-test-0288",
+      "a-code-test-0289",
+      "a-code-test-0292",
+      "a-code-test-0293"
+    ],
+    "path": "data/packs/a-code/test.jsonl",
+    "sha256": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5",
+    "subset_seed": 20261214,
+    "subset_size": 50
+  },
+  "gates": {
+    "G1": {
+      "details": {
+        "checks": {
+          "base_below_90_percent": true,
+          "measurable_gap": true
+        },
+        "ci_high": 0.82,
+        "ci_low": 0.6,
+        "confidence": 0.95,
+        "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+        "headroom_mean_max_exclusive": 0.9,
+        "mean": 0.71,
+        "min_rollouts_per_case": 2,
+        "n_cases": 50,
+        "n_observations": 100,
+        "n_resamples": 10000,
+        "numerical_tolerance": 1e-12,
+        "pass_threshold": 1.0,
+        "quality_target": 1.0,
+        "rft": false,
+        "seed": 42
+      },
+      "gate": "G1",
+      "passed": true,
+      "reason": "Measurable headroom",
+      "status": "pass"
+    },
+    "candidates": {
+      "fsi-mc02-rft10-b116f": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.82,
+            "ci_low": 0.6,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.71,
+            "min_rollouts_per_case": 2,
+            "n_cases": 50,
+            "n_observations": 100,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "G2": {
+          "details": {
+            "checks": {
+              "gain_above_run_spread": true,
+              "lower_bound_above_minimum": true,
+              "repeat_coverage": true
+            },
+            "interval": {
+              "candidate": {
+                "ci_high": 0.92,
+                "ci_low": 0.73,
+                "mean": 0.83
+              },
+              "case_weighting": "equal; paired rollouts retained within case",
+              "ci_high": 0.20000000000000007,
+              "ci_low": 0.040000000000000036,
+              "conclusion": "improvement",
+              "confidence": 0.95,
+              "delta": 0.12,
+              "difference": 0.12,
+              "high": 0.20000000000000007,
+              "higher_is_better": true,
+              "incumbent": {
+                "ci_high": 0.82,
+                "ci_low": 0.6,
+                "mean": 0.71
+              },
+              "low": 0.040000000000000036,
+              "method": "paired case-clustered percentile bootstrap",
+              "n": 50,
+              "n_cases": 50,
+              "n_observations": 100,
+              "n_resamples": 10000,
+              "seed": 42,
+              "significant": true
+            },
+            "label": "improvement",
+            "minimum_gain": 0.0,
+            "numerical_tolerance": 1e-12,
+            "optimizer_noise_threshold": 0.03,
+            "repeat_count": 2,
+            "required_repeats": 2,
+            "run_to_run_spread": 0.07999999999999996,
+            "spread_components": {
+              "candidate": 0.020000000000000018,
+              "incumbent": 0.05999999999999994,
+              "paired_gain": 0.07999999999999996
+            },
+            "spread_definition": "maximum range of incumbent run means, candidate run means and paired run gains"
+          },
+          "gate": "G2",
+          "passed": true,
+          "reason": "Improvement gate passes",
+          "status": "pass"
+        },
+        "G3": {
+          "details": {
+            "max_slice_drop": 0.05,
+            "max_stable_cases_lost": 3,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "regressed_slices": [],
+            "slice_cases": {
+              "dispute": [
+                "a-code-test-0019",
+                "a-code-test-0057",
+                "a-code-test-0066",
+                "a-code-test-0069",
+                "a-code-test-0071",
+                "a-code-test-0084",
+                "a-code-test-0087",
+                "a-code-test-0114",
+                "a-code-test-0211",
+                "a-code-test-0283",
+                "a-code-test-0289"
+              ],
+              "mcc": [
+                "a-code-test-0003",
+                "a-code-test-0005",
+                "a-code-test-0010",
+                "a-code-test-0059",
+                "a-code-test-0065",
+                "a-code-test-0074",
+                "a-code-test-0102",
+                "a-code-test-0105",
+                "a-code-test-0107",
+                "a-code-test-0110",
+                "a-code-test-0113",
+                "a-code-test-0119",
+                "a-code-test-0124",
+                "a-code-test-0130",
+                "a-code-test-0139",
+                "a-code-test-0161",
+                "a-code-test-0183",
+                "a-code-test-0198",
+                "a-code-test-0209",
+                "a-code-test-0212",
+                "a-code-test-0213",
+                "a-code-test-0215",
+                "a-code-test-0223",
+                "a-code-test-0232",
+                "a-code-test-0250",
+                "a-code-test-0255",
+                "a-code-test-0259",
+                "a-code-test-0281",
+                "a-code-test-0287",
+                "a-code-test-0288",
+                "a-code-test-0292",
+                "a-code-test-0293"
+              ],
+              "settlement_break": [
+                "a-code-test-0002",
+                "a-code-test-0026",
+                "a-code-test-0046",
+                "a-code-test-0079",
+                "a-code-test-0146",
+                "a-code-test-0229",
+                "a-code-test-0233"
+              ]
+            },
+            "slice_deltas": {
+              "dispute": 0.045454545454545456,
+              "mcc": 0.140625,
+              "settlement_break": 0.14285714285714285
+            },
+            "stable_case_definition": "all incumbent repeats pass; lost when any candidate repeat fails",
+            "stable_cases_lost": []
+          },
+          "gate": "G3",
+          "passed": true,
+          "reason": "No hidden regression gate passes",
+          "status": "pass"
+        },
+        "G4": {
+          "details": {
+            "checks": {
+              "content_safety_passed": true,
+              "no_unhandled_errors": true,
+              "schema_validity_not_lower": true
+            },
+            "escalation_flags": {
+              "applicable": false,
+              "reason": "a-code returns one code; no escalation field in its contract",
+              "status": "not applicable (contract)"
+            },
+            "measurements": {
+              "candidate_schema_validity": 1.0,
+              "content_safety_passed": true,
+              "incumbent_schema_validity": 1.0,
+              "unhandled_errors": 0
+            }
+          },
+          "gate": "G4",
+          "passed": true,
+          "reason": "FSI hard gates pass",
+          "status": "pass"
+        },
+        "G5": {
+          "details": {
+            "checks": {
+              "cost_within_sla": true,
+              "latency_within_sla": true
+            },
+            "latency_ratio": 1.2293956043956045,
+            "measurements": {
+              "cost_per_accepted_usd": 0.0867,
+              "incumbent_latency_p95_seconds": 0.728,
+              "latency_p95_seconds": 0.895,
+              "max_cost_per_accepted_usd": 1.0,
+              "max_latency_p95_seconds": 5.0
+            }
+          },
+          "gate": "G5",
+          "passed": true,
+          "reason": "Within the use case SLA",
+          "status": "pass"
+        },
+        "decision": {
+          "decision": "promote",
+          "reason": "All required development gates passed"
+        }
+      },
+      "fsi-mc02-rft5-b116f": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.82,
+            "ci_low": 0.6,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.71,
+            "min_rollouts_per_case": 2,
+            "n_cases": 50,
+            "n_observations": 100,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "G2": {
+          "details": {
+            "checks": {
+              "gain_above_run_spread": true,
+              "lower_bound_above_minimum": true,
+              "repeat_coverage": true
+            },
+            "interval": {
+              "candidate": {
+                "ci_high": 0.89,
+                "ci_low": 0.68,
+                "mean": 0.79
+              },
+              "case_weighting": "equal; paired rollouts retained within case",
+              "ci_high": 0.1502499999999964,
+              "ci_low": 0.019999999999999907,
+              "conclusion": "improvement",
+              "confidence": 0.95,
+              "delta": 0.08000000000000007,
+              "difference": 0.08000000000000007,
+              "high": 0.1502499999999964,
+              "higher_is_better": true,
+              "incumbent": {
+                "ci_high": 0.82,
+                "ci_low": 0.6,
+                "mean": 0.71
+              },
+              "low": 0.019999999999999907,
+              "method": "paired case-clustered percentile bootstrap",
+              "n": 50,
+              "n_cases": 50,
+              "n_observations": 100,
+              "n_resamples": 10000,
+              "seed": 42,
+              "significant": true
+            },
+            "label": "improvement",
+            "minimum_gain": 0.0,
+            "numerical_tolerance": 1e-12,
+            "optimizer_noise_threshold": 0.03,
+            "repeat_count": 2,
+            "required_repeats": 2,
+            "run_to_run_spread": 0.05999999999999994,
+            "spread_components": {
+              "candidate": 0.020000000000000018,
+              "incumbent": 0.05999999999999994,
+              "paired_gain": 0.039999999999999925
+            },
+            "spread_definition": "maximum range of incumbent run means, candidate run means and paired run gains"
+          },
+          "gate": "G2",
+          "passed": true,
+          "reason": "Improvement gate passes",
+          "status": "pass"
+        },
+        "G3": {
+          "details": {
+            "max_slice_drop": 0.05,
+            "max_stable_cases_lost": 3,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "regressed_slices": [],
+            "slice_cases": {
+              "dispute": [
+                "a-code-test-0019",
+                "a-code-test-0057",
+                "a-code-test-0066",
+                "a-code-test-0069",
+                "a-code-test-0071",
+                "a-code-test-0084",
+                "a-code-test-0087",
+                "a-code-test-0114",
+                "a-code-test-0211",
+                "a-code-test-0283",
+                "a-code-test-0289"
+              ],
+              "mcc": [
+                "a-code-test-0003",
+                "a-code-test-0005",
+                "a-code-test-0010",
+                "a-code-test-0059",
+                "a-code-test-0065",
+                "a-code-test-0074",
+                "a-code-test-0102",
+                "a-code-test-0105",
+                "a-code-test-0107",
+                "a-code-test-0110",
+                "a-code-test-0113",
+                "a-code-test-0119",
+                "a-code-test-0124",
+                "a-code-test-0130",
+                "a-code-test-0139",
+                "a-code-test-0161",
+                "a-code-test-0183",
+                "a-code-test-0198",
+                "a-code-test-0209",
+                "a-code-test-0212",
+                "a-code-test-0213",
+                "a-code-test-0215",
+                "a-code-test-0223",
+                "a-code-test-0232",
+                "a-code-test-0250",
+                "a-code-test-0255",
+                "a-code-test-0259",
+                "a-code-test-0281",
+                "a-code-test-0287",
+                "a-code-test-0288",
+                "a-code-test-0292",
+                "a-code-test-0293"
+              ],
+              "settlement_break": [
+                "a-code-test-0002",
+                "a-code-test-0026",
+                "a-code-test-0046",
+                "a-code-test-0079",
+                "a-code-test-0146",
+                "a-code-test-0229",
+                "a-code-test-0233"
+              ]
+            },
+            "slice_deltas": {
+              "dispute": 0.045454545454545456,
+              "mcc": 0.109375,
+              "settlement_break": 0.0
+            },
+            "stable_case_definition": "all incumbent repeats pass; lost when any candidate repeat fails",
+            "stable_cases_lost": [
+              "a-code-test-0250"
+            ]
+          },
+          "gate": "G3",
+          "passed": true,
+          "reason": "No hidden regression gate passes",
+          "status": "pass"
+        },
+        "G4": {
+          "details": {
+            "checks": {
+              "content_safety_passed": true,
+              "no_unhandled_errors": true,
+              "schema_validity_not_lower": false
+            },
+            "escalation_flags": {
+              "applicable": false,
+              "reason": "a-code returns one code; no escalation field in its contract",
+              "status": "not applicable (contract)"
+            },
+            "measurements": {
+              "candidate_schema_validity": 0.99,
+              "content_safety_passed": true,
+              "incumbent_schema_validity": 1.0,
+              "unhandled_errors": 0
+            }
+          },
+          "gate": "G4",
+          "passed": false,
+          "reason": "FSI gate fails: schema_validity_not_lower",
+          "status": "fail"
+        },
+        "G5": {
+          "details": {
+            "checks": {
+              "cost_within_sla": true,
+              "latency_within_sla": true
+            },
+            "latency_ratio": 1.2170329670329672,
+            "measurements": {
+              "cost_per_accepted_usd": 0.0911,
+              "incumbent_latency_p95_seconds": 0.728,
+              "latency_p95_seconds": 0.886,
+              "max_cost_per_accepted_usd": 1.0,
+              "max_latency_p95_seconds": 5.0
+            }
+          },
+          "gate": "G5",
+          "passed": true,
+          "reason": "Within the use case SLA",
+          "status": "pass"
+        },
+        "decision": {
+          "decision": "reject",
+          "reason": "Failed gates: G4; missing gates: none"
+        }
+      }
+    }
+  },
+  "label": "multi-LoRA serving lesson: partial RFT checkpoints from a stopped pilot; no quality claim",
+  "repeats": [
+    "1",
+    "2"
+  ],
+  "scoring_seconds": 183.7,
+  "sla_p95_seconds_illustrative": 5.0,
+  "spend_at_scoring_usd": 7.2,
+  "summary": {
+    "arms": {
+      "base": {
+        "accuracy": 0.71,
+        "completion_tokens": 5242,
+        "errors": 0,
+        "latency_p50_seconds": 0.395,
+        "latency_p95_seconds": 0.728,
+        "model_requested": "fsi-mc02-lora-b116f",
+        "n": 100,
+        "parsed": 100,
+        "prompt_tokens": 220410,
+        "reasoning_tokens": 0,
+        "settings": {
+          "max_tokens": 4000,
+          "reasoning_effort": "low"
+        }
+      },
+      "fsi-mc02-rft10-b116f": {
+        "accuracy": 0.83,
+        "completion_tokens": 5220,
+        "errors": 0,
+        "latency_p50_seconds": 0.522,
+        "latency_p95_seconds": 0.899,
+        "model_requested": "fsi-mc02-rft10-b116f",
+        "n": 100,
+        "parsed": 100,
+        "prompt_tokens": 220410,
+        "reasoning_tokens": 0,
+        "settings": {
+          "max_tokens": 4000,
+          "reasoning_effort": "low"
+        }
+      },
+      "fsi-mc02-rft5-b116f": {
+        "accuracy": 0.79,
+        "completion_tokens": 5062,
+        "errors": 0,
+        "latency_p50_seconds": 0.52,
+        "latency_p95_seconds": 0.887,
+        "model_requested": "fsi-mc02-rft5-b116f",
+        "n": 100,
+        "parsed": 99,
+        "prompt_tokens": 220410,
+        "reasoning_tokens": 0,
+        "settings": {
+          "max_tokens": 4000,
+          "reasoning_effort": "low"
+        }
+      }
+    },
+    "paired_vs_base": {
+      "fsi-mc02-rft10-b116f": {
+        "candidate": {
+          "ci_high": 0.92,
+          "ci_low": 0.73,
+          "mean": 0.83
+        },
+        "case_weighting": "equal; paired rollouts retained within case",
+        "cases": 50,
+        "ci_high": 0.20000000000000007,
+        "ci_low": 0.040000000000000036,
+        "conclusion": "improvement",
+        "confidence": 0.95,
+        "delta": 0.12,
+        "difference": 0.12,
+        "high": 0.20000000000000007,
+        "higher_is_better": true,
+        "incumbent": {
+          "ci_high": 0.82,
+          "ci_low": 0.6,
+          "mean": 0.71
+        },
+        "low": 0.040000000000000036,
+        "method": "paired case-clustered percentile bootstrap",
+        "n": 50,
+        "n_cases": 50,
+        "n_observations": 100,
+        "n_resamples": 10000,
+        "seed": 42,
+        "significant": true
+      },
+      "fsi-mc02-rft5-b116f": {
+        "candidate": {
+          "ci_high": 0.89,
+          "ci_low": 0.68,
+          "mean": 0.79
+        },
+        "case_weighting": "equal; paired rollouts retained within case",
+        "cases": 50,
+        "ci_high": 0.1502499999999964,
+        "ci_low": 0.019999999999999907,
+        "conclusion": "improvement",
+        "confidence": 0.95,
+        "delta": 0.08000000000000007,
+        "difference": 0.08000000000000007,
+        "high": 0.1502499999999964,
+        "higher_is_better": true,
+        "incumbent": {
+          "ci_high": 0.82,
+          "ci_low": 0.6,
+          "mean": 0.71
+        },
+        "low": 0.019999999999999907,
+        "method": "paired case-clustered percentile bootstrap",
+        "n": 50,
+        "n_cases": 50,
+        "n_observations": 100,
+        "n_resamples": 10000,
+        "seed": 42,
+        "significant": true
+      }
+    }
+  }
+}

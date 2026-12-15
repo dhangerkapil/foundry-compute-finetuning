@@ -625,10 +625,10 @@ These rows track result files and recovery admissions. Use the candidate admissi
 | gpt-oss-20b-11.ft-1026c384267144db9190a04bdb853376-fsi-r3-a-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-13T23:42:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | ftjob-da47d7615c52452a856fbba1780f2b7f | job | 2026-12-14T00:20:38+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 | ftjob-471bb9edbbad4fcfbbc29d3d6ba2421b | job | 2026-12-14T00:22:06+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
-| ftjob-7d1d06e77214445aa171d41d9f2a4767 | job | 2026-12-14T00:23:05+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-94d9ec30dc5840d4a275ce12347f2b0c | job | 2026-12-14T00:25:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-c290f0f8bd2f4135b53fdb8b0ef8af79 | job | 2026-12-14T00:26:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| ftjob-6b0572dc4c9c4cbe9025de05fef0aff2 | job | 2026-12-14T00:27:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| ftjob-7d1d06e77214445aa171d41d9f2a4767 | job | 2026-12-14T00:23:05+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-94d9ec30dc5840d4a275ce12347f2b0c | job | 2026-12-14T00:25:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-c290f0f8bd2f4135b53fdb8b0ef8af79 | job | 2026-12-14T00:26:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
+| ftjob-6b0572dc4c9c4cbe9025de05fef0aff2 | job | 2026-12-14T00:27:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
@@ -652,6 +652,14 @@ These rows track result files and recovery admissions. Use the candidate admissi
 | gpt-oss-20b-11.ft-da47d7615c52452a856fbba1780f2b7f-fsi-r3-b-extract-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T08:17:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | file-0702b42418b3447ab200dd15076fd3c7 | file | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | gpt-oss-20b-11.ft-471bb9edbbad4fcfbbc29d3d6ba2421b-fsi-r3-a-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-d6633a4ab58b45d3be82c60443968116 | file | 2026-12-14T11:18:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-7d1d06e77214445aa171d41d9f2a4767-fsi-r3-b-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T11:18:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-97fc10a753f84a768b86c4394fe234b6 | file | 2026-12-14T13:08:34+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-94d9ec30dc5840d4a275ce12347f2b0c-fsi-r3-a-code-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T13:08:34+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-93a4307179784a388664f8b563d7b2e4 | file | 2026-12-14T18:14:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-6b0572dc4c9c4cbe9025de05fef0aff2-fsi-r3-b-code-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T18:14:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| file-bd1693ab2be14b8382ee706c8072f347 | file | 2026-12-14T16:04:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-c290f0f8bd2f4135b53fdb8b0ef8af79-fsi-r3-b-extract-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T16:04:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 
 ## T87: V2 HC-1 verification spike, 14 December 2026
 
@@ -670,9 +678,13 @@ A durable guard deletes adapters first, then the target, at target creation + 10
 | ftjob-2a35c4b6a10c41979ba288781d08f78f | fine-tuning job (MAI-Code-1.1-Flash RFT with tools and a string_check grader, Developer tier; access probe, run job J1235) | 2026-12-14T05:57:36Z | T87 | cancel before training | cancelled 2026-12-14T06:01:47Z, final state confirmed ([receipt](v2/hc1/agentic-rft.json)) |
 | ftjob-523c3b0871ad4632a27a7f508b57981a | fine-tuning job (gpt-oss-120b RFT with tools and a string_check grader, Global, project route; access probe, run job J1238) | 2026-12-14T06:18:37Z | T87 | cancel before training | cancelled 2026-12-14T06:22:51Z, final state confirmed ([receipt](v2/hc1/agentic-rft-gpt-oss-120b-project.json)) |
 | hc1-agentic-87-train.jsonl, hc1-agentic-87-val.jsonl | uploaded fine-tuning files (10 + 10 synthetic rows, one pair per probe run) | 2026-12-14T05:57Z to 06:18Z | T87 | end of each probe run | deleted by each run; a validation upload at about 06:11Z returned HTTP 500, and a final listing at 06:27Z found no hc1-agentic-87 file left on either route |
-| file-04edefef411d4deb90f6c1ed73091f39 | file | 2026-12-14T06:21:34+00:00 | T79 | 2026-12-15T14:20:38+00:00 | active |
-| file-ef8e5d3826e346aab86e80184982fb9e | file | 2026-12-14T06:21:43+00:00 | T79 | 2026-12-15T14:20:38+00:00 | active |
-| ftjob-c174e6c485c24513876ac8aa07a75220 | job | 2026-12-14T06:21:44+00:00 | T79 | 2026-12-15T14:20:38+00:00 | active |
+| hc1-agentic-87-train.jsonl, hc1-agentic-87-val.jsonl (F660 rerun) | uploaded fine-tuning files, account route, run job J1316; its tool-using RFT submission was refused (HTTP 400) and created no job | 2026-12-14T14:07Z | T87 | end of the run | deleted by the run at 2026-12-14T14:07:47Z ([receipt](v2/hc1/agentic-rft-gpt-oss-120b-openai-foundry-token.json)) |
+| fsi-hc1-optmodel-87b | deployment (gpt-5.4 `2026-03-05`, GlobalStandard, capacity 100; Agent Optimizer optimization model for F662; tags workshop=fsi-ft, owner=T87 set through ARM) | 2026-12-14T14:09:49Z | T87 | 2026-12-14T16:00Z (after the optimizer probe) | deleted, absence confirmed 2026-12-14T14:38:59Z by run job J1325 and again by a deployment list at 14:39:57Z ([receipt](v2/hc1/agent-optimizer-hosted.json) `cleanup`) |
+| fsi-hc1-agentmodel-87b | deployment (gpt-5.4-mini `2026-03-17`, GlobalStandard, capacity 100; the hosted agent's model and the optimizer's eval model; tags workshop=fsi-ft, owner=T87) | 2026-12-14T14:09:57Z | T87 | 2026-12-14T16:00Z (after the optimizer probe) | deleted, absence confirmed 2026-12-14T14:38:58Z by run job J1325 and again at 14:39:57Z |
+| fsi-hc1-optagent-87b | hosted agent (Microsoft sample `optimization-customer-support`, Python code deploy, Responses protocol; `azd deploy`, run job J1321; version 2 at about 14:23Z set `MODEL_DEPLOYMENT_NAME`; the optimizer added a draft candidate version) | 2026-12-14T14:17:17Z | T87 | 2026-12-14T16:00Z (after the optimizer probe) | deleted with all versions and sessions (DELETE with force=true, HTTP 200) at 2026-12-14T14:38:50Z; GET returned 404 at 14:38:53Z and the agent list was empty at 14:39:57Z |
+| file-04edefef411d4deb90f6c1ed73091f39 | file | 2026-12-14T06:21:34+00:00 | T79 | 2026-12-15T14:20:38+00:00 | deleted |
+| file-ef8e5d3826e346aab86e80184982fb9e | file | 2026-12-14T06:21:43+00:00 | T79 | 2026-12-15T14:20:38+00:00 | deleted |
+| ftjob-c174e6c485c24513876ac8aa07a75220 | job | 2026-12-14T06:21:44+00:00 | T79 | 2026-12-15T14:20:38+00:00 | terminal |
 | file-fcf7351d2b8a46099fc41187f2e5eb06 | file | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | gpt-oss-20b-11.ft-cec16fd730224cb5b84b38b97de64ffb-fsi-r3-a-extract-e3-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | fsi-r3-b-extract-e1-bs1-83v1 | deployment | 2026-12-14T07:06:10+00:00 | T83 | 2026-12-14T11:06:10.847372+00:00 | deleted |
@@ -683,5 +695,150 @@ A durable guard deletes adapters first, then the target, at target creation + 10
 | name | type | created | owner task | delete by | status |
 |---|---|---|---|---|---|
 | fsi-r3-a-extract-e3-bs1-83v1 | deployment | 2026-12-14T08:51:47+00:00 | T83 | 2026-12-14T12:51:47.251358+00:00 | deleted |
-| fsi-r3-measure-a-code-e1-resume2 | deployment | 2026-12-14T09:24:55+00:00 | T83 | 2026-12-15T03:24:55.168433+00:00 | active |
-| fsi-r3-measure-a-extract-e1-resume2 | deployment | 2026-12-14T09:25:01+00:00 | T83 | 2026-12-15T03:25:00.620053+00:00 | active |
+| fsi-r3-measure-a-code-e1-resume2 | deployment | 2026-12-14T09:24:55+00:00 | T83 | 2026-12-15T03:24:55.168433+00:00 | deleted |
+| fsi-r3-measure-a-extract-e1-resume2 | deployment | 2026-12-14T09:25:01+00:00 | T83 | 2026-12-15T03:25:00.620053+00:00 | deleted |
+| fsi-r3-a-code-e2-bs1-83v1 | deployment | 2026-12-14T12:08:16+00:00 | T83 | 2026-12-14T16:08:16.452533+00:00 | deleted |
+| fsi-r3-b-extract-e2-bs1-83v1 | deployment | 2026-12-14T12:08:19+00:00 | T83 | 2026-12-14T16:08:19.900854+00:00 | deleted |
+| fsi-hc2-lora-88a | managed_compute_deployment | 2026-12-14T15:10:20+00:00 | T88 | 2026-12-14T16:50:10+00:00 | deleted |
+| fsi-r3-measure-a-extract-e2-cont1 | deployment | 2026-12-14T15:13:19+00:00 | T83 | 2026-12-15T09:13:19.313050+00:00 | deleted |
+| fsi-r3-measure-b-extract-e1-cont1 | deployment | 2026-12-14T15:13:44+00:00 | T83 | 2026-12-15T09:13:44.076509+00:00 | deleted |
+| fsi-hc2-rft10-88a | adapter_deployment | 2026-12-14T15:33:08+00:00 | T88 | 2026-12-14T16:50:10+00:00 | deleted |
+| fsi-hc2-rft5-88a | adapter_deployment | 2026-12-14T15:34:40+00:00 | T88 | 2026-12-14T16:50:10+00:00 | deleted |
+| fsi-r3-measure-a-extract-e3-cont1 | deployment | 2026-12-14T16:22:25+00:00 | T83 | 2026-12-15T10:22:23.455112+00:00 | deleted |
+| fsi-r3-measure-b-code-e1-cont1 | deployment | 2026-12-14T16:22:10+00:00 | T83 | 2026-12-15T10:22:09.467161+00:00 | deleted |
+| fsi-r3-measure-a-extract-e2-cont2 | deployment | 2026-12-14T20:23:50+00:00 | T83 | 2026-12-15T14:23:49.618442+00:00 | deleted |
+| fsi-r3-measure-b-extract-e1-cont2 | deployment | 2026-12-14T20:24:00+00:00 | T83 | 2026-12-15T14:23:58.464546+00:00 | deleted |
+| fsi-r3-measure-a-extract-e2-cont3 | deployment | 2026-12-15T06:58:36+00:00 | T83 | 2026-12-16T00:58:33.854011+00:00 | deleted |
+| fsi-r3-measure-b-extract-e1-cont3 | deployment | 2026-12-15T06:58:47+00:00 | T83 | 2026-12-16T00:58:46.761466+00:00 | deleted |
+| fsi-r3-measure-b-code-e1-cont2 | deployment | 2026-12-15T10:00:48+00:00 | T83 | 2026-12-16T04:00:42.736668+00:00 | deleted |
+| fsi-r3-measure-a-extract-e3-cont2 | deployment | 2026-12-15T10:02:30+00:00 | T83 | 2026-12-16T04:02:22.250761+00:00 | deleted |
+
+
+## T101 MAI-1 notebook run
+
+Logged before creation (2026-12-14T16:38:24Z). Owner T101. Serverless Global Standard deployments created by `labs/mai01/mai01_meet_the_mai_models.ipynb`, tagged `workshop=fsi-ft, owner-task=T101`. Step 6 of the notebook deleted each one and confirmed HTTP 404; the runner's sweep found no `fsi-mai01-` name left after either run. Evidence: [run 1](v2/mai/mai01-run-12141139.json), [run 2](v2/mai/mai01-run-12141142.json).
+
+| name | type | created | owner task | delete by | status |
+|---|---|---|---|---|---|
+| fsi-mai01-thinking-12141139 | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T16:40Z | T101 | end of run | deleted, 404 confirmed by 16:41:12Z |
+| fsi-mai01-codebase-12141139 | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | absent, 404 confirmed |
+| fsi-mai01-decision-12141139 | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T16:40Z | T101 | end of run | deleted, 404 confirmed by 16:41:12Z |
+| fsi-mai01-transcribe-12141139 | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T16:40Z | T101 | end of run | deleted, 404 confirmed by 16:41:12Z |
+| fsi-mai01-thinking-12141142 | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T16:42:52Z | T101 | end of run | deleted, 404 confirmed by 16:43:41Z |
+| fsi-mai01-codebase-12141142 | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | absent, 404 confirmed |
+| fsi-mai01-decision-12141142 | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T16:42:52Z | T101 | end of run | deleted, 404 confirmed by 16:43:41Z |
+| fsi-mai01-transcribe-12141142 | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T16:42:52Z | T101 | end of run | deleted, 404 confirmed by 16:43:41Z |
+
+Run 3 (review round 1 fixes, F710/F711), logged before creation 2026-12-14T18:15Z: the same four names with run id `12141316`, same models and capacities, delete by end of run. Evidence: [run 3](v2/mai/mai01-run-12141316.json).
+
+| name | type | created | owner task | delete by | status |
+|---|---|---|---|---|---|
+| fsi-mai01-thinking-12141316 | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T18:16Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 18:17:16Z |
+| fsi-mai01-codebase-12141316 | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | `never_created` (404 before any delete) |
+| fsi-mai01-decision-12141316 | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T18:16Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 18:17:16Z |
+| fsi-mai01-transcribe-12141316 | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T18:16Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 18:17:16Z |
+
+Run 4 (review round 2 fixes, F716/F717/F718), logged before creation 2026-12-14T19:04:38Z: the same four models and capacities, names `fsi-mai01-<model>-<RUN_ID>` with a unique `RUN_ID` (`MMDDHHMM-<6 hex>`), delete by end of run. Evidence: [run 4](v2/mai/mai01-run-12141406-03c1fc.json).
+
+| name | type | created | owner task | delete by | status |
+|---|---|---|---|---|---|
+| fsi-mai01-thinking-12141406-03c1fc | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T19:06Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 19:07:58Z |
+| fsi-mai01-codebase-12141406-03c1fc | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | `never_created` |
+| fsi-mai01-decision-12141406-03c1fc | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T19:07Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 19:07:58Z |
+| fsi-mai01-transcribe-12141406-03c1fc | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T19:07Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 19:07:58Z |
+
+Review round 3 (F716 ownership), 2026-12-14T20:26Z to 20:31Z: two runs of the same code, the same four models and capacities, each deployment tagged `workshop=fsi-ft, owner-task=T101` plus a random `mai01-creation` token, delete by end of run. A rehearsal (run id `12141527-715c9f`, record in the git-ignored outputs/mai01/) and build run 5 ([record](v2/mai/mai01-run-12141529-8a2e53.json)). Both left no `fsi-mai01-` deployment.
+
+| Name | Type | Created | Owner task | Delete by | Status |
+|---|---|---|---|---|---|
+| fsi-mai01-thinking-12141527-715c9f | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T20:27Z | T101 | end of run | deleted (DELETE 200), 404 confirmed |
+| fsi-mai01-codebase-12141527-715c9f | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | `never_created` |
+| fsi-mai01-decision-12141527-715c9f | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T20:27Z | T101 | end of run | deleted (DELETE 200), 404 confirmed |
+| fsi-mai01-transcribe-12141527-715c9f | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T20:28Z | T101 | end of run | deleted (DELETE 200), 404 confirmed |
+| fsi-mai01-thinking-12141529-8a2e53 | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T20:30Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 20:31:13Z |
+| fsi-mai01-codebase-12141529-8a2e53 | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | `never_created` |
+| fsi-mai01-decision-12141529-8a2e53 | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T20:30Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 20:31:13Z |
+| fsi-mai01-transcribe-12141529-8a2e53 | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T20:31Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 20:31:13Z |
+| fsi-mai01-thinking-12141613-853ce9 | deployment (MAI-Thinking-1, capacity 10) | 2026-12-14T21:13Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 21:14:01Z |
+| fsi-mai01-codebase-12141613-853ce9 | deployment attempt (base MAI-Code-1.1-Flash) | refused HTTP 400, never created | T101 | n/a | `never_created` |
+| fsi-mai01-decision-12141613-853ce9 | deployment (Microsoft-Decision-1.1, capacity 1) | 2026-12-14T21:13Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 21:14:01Z |
+| fsi-mai01-transcribe-12141613-853ce9 | deployment (MAI-Transcribe-2-Streaming, capacity 1) | 2026-12-14T21:13Z | T101 | end of run | deleted (DELETE 200), 404 confirmed by 21:14:01Z |
+| fsi-lab04-tuned-79m2 | deployment | 2026-12-14T19:49:59+00:00 | T79 | 2026-12-15T03:49:02+00:00 | deleted |
+| fsi-mc01-gptoss20b-045d02 | managed-compute-deployment | 2026-12-14T22:35:49+00:00 | T100 | 2026-12-14T23:50:49+00:00 | deleted |
+| fsi-mc02-lora-a3288 | managed_compute_deployment | 2026-12-14T22:38:00+00:00 | T100 | 2026-12-14T23:58:00+00:00 | deleted |
+| fsi-lab04-tuned-79m2p | deployment | 2026-12-14T22:43:07+00:00 | T79 | 2026-12-15T01:42:57+00:00 | deleted |
+| fsi-lab04-tuned-79m2c | deployment | 2026-12-14T22:57:20+00:00 | T79 | 2026-12-15T00:57:12+00:00 | deleted |
+| fsi-mc02-rft10-a3288 | adapter_deployment | 2026-12-14T23:04:53+00:00 | T100 | 2026-12-14T23:58:00+00:00 | deleted |
+| fsi-mc02-rft5-a3288 | adapter_deployment | 2026-12-14T23:06:25+00:00 | T100 | 2026-12-14T23:58:00+00:00 | deleted |
+| fsi-lab04-tuned-79m2q | deployment | 2026-12-14T23:17:36+00:00 | T79 | 2026-12-15T02:17:25+00:00 | deleted |
+| fsi-hc4-r0-90a | managed_compute_deployment | 2026-12-14T23:28:37+00:00 | T90 | 2026-12-15T03:28:37+00:00 | create_rejected |
+
+T90 `fsi-hc4-r0-90a`: `create_rejected` means never created. HTTP 400 refused the request; immediate GET confirmed absence, and guard J1499 confirmed nothing owned. [Receipt](v2/hc4/numeric-template-refusal.json).
+
+<!-- T90 HC4 supported-label successor -->
+| Name | Type | Created | Owner task | Delete by | Status |
+|---|---|---|---|---|---|
+| fsi-hc4-r0-90b | managed_compute_deployment | 2026-12-14T23:57:12+00:00 | T90 | 2026-12-15T03:57:12+00:00 | deleted |
+| fsi-mc02-lora-b116f | managed_compute_deployment | 2026-12-15T00:01:19+00:00 | T100 | 2026-12-15T01:21:19+00:00 | deleted |
+| fsi-mc01-gptoss20b-dbab66 | managed-compute-deployment | 2026-12-15T00:01:22+00:00 | T100 | 2026-12-15T01:16:22+00:00 | deleted |
+| fsi-mc01-gptoss20b-eff0b1 | managed-compute-deployment | 2026-12-15T00:04:06+00:00 | T100 | 2026-12-15T01:19:06+00:00 | deleted |
+| fsi-mc02-rft10-b116f | adapter_deployment | 2026-12-15T00:22:08+00:00 | T100 | 2026-12-15T01:21:19+00:00 | deleted |
+| fsi-mc02-rft5-b116f | adapter_deployment | 2026-12-15T00:23:41+00:00 | T100 | 2026-12-15T01:21:19+00:00 | deleted |
+| fsi-mai03-agent-92a | deployment | 2026-12-15T04:51:37+00:00 | T92 | 2026-12-15T16:51:24+00:00 | deleted |
+| fsi-mai03-agent-92a | deployment | 2026-12-15T05:01:42+00:00 | T92 | 2026-12-15T17:01:31+00:00 | deleted |
+| fsi-hc4-r1-90d | managed_compute_deployment | 2026-12-15T05:13:00+00:00 | T90 | 2026-12-15T09:13:00+00:00 | deleted |
+| fsi-hc4-proposer-90d | deployment | 2026-12-15T05:37:04.688709+00:00 | T90 | 2026-12-15T09:13:00+00:00 | deleted |
+| fsi-hc4-r1-90e | managed_compute_deployment | 2026-12-15T06:37:51+00:00 | T90 | 2026-12-15T10:37:51+00:00 | deleted |
+| fsi-hc4-proposer-90e | deployment | 2026-12-15T07:02:01.318381+00:00 | T90 | 2026-12-15T10:37:51+00:00 | deleted |
+| session_a0b0248c | programmed_training_session | 2026-12-15T08:26:38+00:00 | T102 | 2026-12-15T09:01:38+00:00 | closed (succeeded, unload observed 08:32:30Z) |
+| fsi-hc4-r1-90f | managed_compute_deployment | 2026-12-15T08:52:59+00:00 | T90 | 2026-12-15T12:52:59+00:00 | deleted |
+| fsi-hc4-proposer-90f | deployment | 2026-12-15T09:11:42.780736+00:00 | T90 | 2026-12-15T12:52:59+00:00 | deleted |
+| session_fe83bd12 | programmed_training_session | 2026-12-15T09:58Z | T102 | 2026-12-15T10:48Z (watchdog) | closed 10:13Z; watchdog observed terminal (succeeded); G1 baseline done |
+| session_225575d6 | programmed_training_session | 2026-12-15T10:00Z | T102 | 2026-12-15T11:00Z (watchdog) | unloaded ~10:17Z via watchdog --check-now after step 1 hung; terminal observed; no step completed |
+| session_7f0d0c8f | programmed_training_session | 2026-12-15T10:20Z | T102 | watchdog 60 min | unloaded 10:43:45Z via watchdog --check-now (status queued before, succeeded after); driver and watchdog died at 10:24Z with the launching agent session (O43); no step saved |
+| session_8386f164 | programmed_training_session | 2026-12-15T10:45Z | T102 | watchdog 60 min (~11:45Z) | closed: pilot-4 finished steps 1-8 (resume checkpoint fsi-desk-pilot-step-8-state); watchdog unload 11:30:16Z, before/after status succeeded |
+| fsirleacr06283 | container_registry (Basic, eastus2, tags workshop=fsi-ft owner_task=T102) | 2026-12-15T11:11Z | T102 | 2026-12-16T12:00Z | Route B (internal) RLE image registry; AcrPull granted to the project managed identity |
+| pilot-5 session (resumes session_8386f164 step-8 checkpoint) | programmed_training_session | 2026-12-15T11:30:50Z | T102 | watchdog 60 min (PID 467640) | running: pilot steps 9+, launched by outputs/t102-live/chain.ps1 (PID 442964) |
+| the fsi-desk:1.0.0 environment image in fsirleacr06283 | container_image | 2026-12-15T11:36Z | T102 | with the registry (2026-12-16T12:00Z) | Route B (internal) RLE environment image, ACR Task runs ch3-ch4 (ch2 also built it, but the az log streamer crashed before registration) |
+| RLE environment fsi_desk 1.0.0 (workshop project) | rle_environment (openenv) | 2026-12-15T11:36:10Z | T102 | 2026-12-16T12:00Z | Route B (internal): published, disk image Ready 11:40:33Z |
+| ftjob-7459a36c96754521b9dbcdb4baf79e72 | fine_tuning_job (rl_environment, Qwen3.8-27B LoRA r32, 4 GRPO steps) | 2026-12-15T11:46Z | T102 | terminal state | Route B (internal) smoke train, running at 11:59Z; delete any resulting deployment at cleanup |
+| session_b52a4ec2 | programmed_training_session | 2026-12-15T11:30Z | T102 | watchdog 60 min | pilot segment attempt 5 from step 9; launched by chain.ps1; see outputs/t102-live/pilot-5/lifecycle.json for cleanup |
+| session_f01c5b36 | programmed_training_session | 2026-12-15T12:13Z | T102 | watchdog 60 min | pilot segment attempt 6 from step 15; launched by chain.ps1; see outputs/t102-live/pilot-6/lifecycle.json for cleanup |
+| fsirleacr06283 (and image the fsi-desk:1.0.0 environment image) | container_registry | 2026-12-15T11:11Z | T102 | deleted 2026-12-15T13:56Z | az acr delete EXIT=0 at 13:56:18Z; az acr list no longer returns it. The internal RLE environment fsi_desk 1.0.0 stays registered in the project (the extension has no delete command); its image is gone |
+| ftjob-7459a36c96754521b9dbcdb4baf79e72 model qwen3.8-27b.ft-7459...-fsi-desk-smoke | fine_tuned_model (registered, not deployed) | 2026-12-15T13:32Z | T102 | no deployment created | Route B smoke train succeeded 13:31:40Z; no deployment was made, so nothing is billed for hosting. Update 15 Dec (T106): its job record names `model_817539fe-final` as the source model, which was served as adapter `fsi-rle-rlesmoke-c3e1a` (row below, deleted) |
+| T102 Programmed Training sessions (a0b0248c, fe83bd12, 225575d6, 7f0d0c8f, 8386f164, b52a4ec2, f01c5b36) | programmed_training_session | 2026-12-15 | T102 | closed 2026-12-15T13:56Z | all unloaded by the watchdog; the project's session list shows 17 sessions, all succeeded, none active (evidence/v2/rle/session-list-after-cleanup.json) |
+| fsi-mai03-agent-92a | deployment | 2026-12-15T16:36:53+00:00 | T92 | 2026-12-15T18:05:35+00:00 | already_absent |
+| fsi-mai03-optmodel-92a | deployment | 2026-12-15T16:42:02+00:00 | T92 | 2026-12-15T18:11:15+00:00 | deleted |
+| fsi-mai03-optagent-92a | prompt agent (model fsi-mai03-agent-92a; T92 D1 Agent Optimizer probe, labs/mai03/optimizer_probe.py agent; job opt_3de7ac864b4e429986f700deaacc638c) | 2026-12-15T16:45:20+00:00 | T92 | 2026-12-15T18:05:35+00:00 | deleted 2026-12-15T16:54:14Z (DELETE with force=true HTTP 200, then GET 404; receipt evidence/v2/hc6/optimizer-probe.json `cleanup`) |
+
+| Resource | Type | Created | Owner task | Delete by | Outcome |
+|---|---|---|---|---|---|
+| fsi-r3-measure-a-code-e3-initial1 | intended validation deployment, never created | no creation; J1749 ended 2026-12-15T17:00:14Z | T83 | closed before PUT; no host to delete | GET-only absence in both mapped accounts at 16:55:22Z; owner and guard exit 1, guard no_owner_started, all operation locks released. [Receipt](round3/verification/Q125-initial/J1749/closeout.json) |
+| fsi-r3-measure-b-code-e2-initial1 | intended validation deployment, never created | no creation; J1749 ended 2026-12-15T17:00:14Z | T83 | closed before PUT; no host to delete | GET-only absence in both mapped accounts at 16:55:22Z; owner and guard exit 1, guard no_owner_started, all operation locks released. [Receipt](round3/verification/Q125-initial/J1749/closeout.json) |
+
+The four historical T93 rows below describe one target and one adapter, each accidentally recorded twice under the previous noncanonical table. All are closed from confirmed deletion; the duplicate history is retained in the [registry reconciliation](v2/mc/mc03/registry-reconciliation.json).
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-mc03-lora-93a1215 | managed_compute_deployment | 2026-12-15T17:54:39+00:00 | T93 | 2026-12-15T18:54:39+00:00 | deleted |
+| fsi-mc03-lora-93a1215 | managed_compute_deployment | 2026-12-15T17:54:39+00:00 | T93 | 2026-12-15T18:54:39+00:00 | deleted |
+| fsi-mc03-rft10-93a1215 | adapter_deployment | 2026-12-15T18:19:06+00:00 | T93 | 2026-12-15T18:54:39+00:00 | deleted |
+| fsi-mc03-rft10-93a1215 | adapter_deployment | 2026-12-15T18:19:06+00:00 | T93 | 2026-12-15T18:54:39+00:00 | deleted |
+| fsi-rle-mc2-c3e1a | managed_compute_deployment | 2026-12-15T18:47:11+00:00 | T106 | 2026-12-15T21:17:11+00:00 | deleted |
+| fsi-rle-step20-c3e1a | adapter_deployment | 2026-12-15T19:07:33+00:00 | T106 | 2026-12-15T21:17:11+00:00 | deleted |
+| fsi-rle-rlesmoke-c3e1a | adapter_deployment | 2026-12-15T19:09:08+00:00 | T106 | 2026-12-15T21:17:11+00:00 | deleted |
+| fsi-lab03-oss120b-91a | deployment | 2026-12-15T19:54:37+00:00 | T91 | 2026-12-17T11:54:37+00:00 | active |
+| fsi-lab03-orch-91a | deployment | 2026-12-15T19:55:28+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+| fsi-lab06-judge-native-a6ae605b / session_87762e1b | programmed_training_session | 2026-12-15T20:20:41+00:00 | T96 | 2026-12-15T20:50:41+00:00 | deleted 2026-12-15T20:29:55Z; J1797 completed, J1796 independently observed unload, J1802 archived metadata then DELETE 200 and session/checkpoint GET 404; [receipt](v2/hc10/live1/deletion.json); no serving deployment |
+| fsi-lab03a-agent-91a | hosted agent (code deploy, Responses; Lab 3A workflow agent; versions 1-3 by azd deploy; delete with force=true, then GET 404) | 2026-12-15T20:17:00+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+| fsi-lab03d-agent-91a | hosted agent (code deploy, Responses; Lab 3D workflow agent; version 1 by azd deploy; delete with force=true, then GET 404) | 2026-12-15T20:31:00+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+| fsi-lab03a-role-91a | role assignment (Foundry User on the Foundry account for fsi-lab03a-agent-91a's instance identity; assignment name SHA-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-15T20:41:22+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+| fsi-lab03d-role-91a | role assignment (Foundry User on the Foundry account for fsi-lab03d-agent-91a's instance identity; assignment name SHA-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-15T20:41:40+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+
+## T90 final resource disposition, 15 December 2026
+
+The GET-only inventory completed at 2026-12-15T21:19:42.163593+00:00. It enumerated every returned page for Managed Compute targets, adapter deployments and standard deployments on both original registered accounts. It found **zero live T90 targets, adapters or deployments** using the recorded owned names, the `fsi-hc4-` prefix and T90 owner tags. No delete was necessary and other tasks' resources were unchanged. The [receipt](v2/hc4/cleanup-final.json) binds each original raw list response; this is a dated observation.
+
+No T90 training job or adapter was created. The final slot-1 workers J1800/J1801 failed before arm and retired with cloud admission impossible; all six original processes were observed absent. The original stderr, process and retirement receipts remain unchanged. The watchdogs' `cleanup_confirmed: false` is preserved and is not a cloud-cleanup claim. [Original terminal evidence](v2/hc4/training-preflight-90c-final.json).
+
+All seven slots are **not completed (time-boxed)** under Q158/O49, with zero training spend and no fine-tuning gain claimed. [Outcome records](v2/hc4/timebox-outcomes.json), [spend disposition](SPEND.md).

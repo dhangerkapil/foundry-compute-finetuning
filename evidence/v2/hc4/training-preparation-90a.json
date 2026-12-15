@@ -1,0 +1,399 @@
+{
+  "admission_window_seconds": 1200,
+  "armed": false,
+  "cloud_operations": 0,
+  "detached_work_log_sha256": "a02a349548d9f451f4e8c3e948950018f7a800fb771cd257068759ad5a3c879a",
+  "full_live_admission_sequence_fit_established": false,
+  "independent_checks": {
+    "canonical_admission_hashes_valid": 3,
+    "canonical_continuation_hashes_valid": 3,
+    "canonical_payload_hashes_valid": 3,
+    "canonical_registration_hashes_valid": 3,
+    "continuation_ledgers_equal_original": 3,
+    "current_overlays_matched": 36,
+    "generated_payload_and_row_map_files_matched": 12,
+    "original_summary_matches_snapshot": true,
+    "preparation_entrypoint_matches_snapshot": true,
+    "preserved_registration_pins_matched": 7295,
+    "registered_sources_matched_per_slot": 59,
+    "runtime_directories_contain_only_registration": true,
+    "separate_timing_files_matched": 15,
+    "snapshot_overlays_matched": 36
+  },
+  "outcomes": [
+    {
+      "adapter_slot": 1,
+      "admission": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.855,
+            "ci_low": 0.77,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.8133333333333334,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "canonical_sha256": "b96e6394cafe51b5886e72d943951e3646cb6d47979c13ae1ef02e3a55fa389a",
+        "development_decision": "reject",
+        "file_sha256": "0b3244df9c40b468a06654494dbd95137ffe7f58e8671801170e56eb755afb66",
+        "selected_prompt_suffix": "",
+        "status": "offline_admissible"
+      },
+      "arithmetic_projections_seconds": {
+        "eight_verifications_sum": 967.1955047999509,
+        "guard_three_verifications": 362.6983142999816,
+        "submission_five_verifications": 604.4971904999693
+      },
+      "continuation": {
+        "canonical_sha256": "5bf9347b63ce5b62c7ab7949f040f3523d6d1adc7b730797241beb9855380bd6",
+        "file_sha256": "49a5a9821b8e36b712d3576ad298b3e4c13246900e7e6ab2d89f70b04c9c9764",
+        "ledger_equals_original": true,
+        "ledger_sha256": "a888bde4b36275db86c1387d1072c0435e3dc9d0e8d30ea67ffec2330225bc2f"
+      },
+      "execution_enabled": false,
+      "full_registration_verify_seconds": 120.89943809999386,
+      "grader_proof": null,
+      "pack": "banking77",
+      "payload": {
+        "canonical_sha256": "3b9bea7a781822152c310d2c59732c6d8495420b1311ee0642f8e61ccc031bfd",
+        "file_sha256": "9d8f956b354f59d34066057d8ba46b5643d2f6ea2a9ca80e9ad42a387dc362da",
+        "files": {
+          "train": {
+            "row_map_sha256": "dc05dab1832ce0a6d29036941b54ec8fe66179d24f14dd645e831a72fa89af2b",
+            "rows": 1001,
+            "sha256": "a9d11637d22c00bdd7016f25ab54b5538e96fd1af125f26b23688beec31f020f"
+          },
+          "validation": {
+            "row_map_sha256": "02fa28839e95ced8ce6f6f204e482986c7ce5f4122186f3531eeac8fa169ccc5",
+            "rows": 200,
+            "sha256": "f26d2c5f7d9e96be7e365ae2975bba5e58e4d9a0b5f61e8bc26bd3ba1c81881f"
+          }
+        }
+      },
+      "registered_source_files": 59,
+      "registration": {
+        "canonical_sha256": "82d789e0491dd5732907f9a66dfc1912273b01a50e45cc8ae5f766f9b77ae4b4",
+        "file_sha256": "5416bf9ca4e452976dfd64ec079e0f3951a38379492c8b4c2c16884fb01c5c0d"
+      },
+      "rung": "sft",
+      "status": "prepared_offline_unarmed"
+    },
+    {
+      "adapter_slot": 5,
+      "admission": {
+        "G1": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.58,
+            "ci_low": 0.4744444444444445,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.5277777777777778,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "canonical_sha256": "c5f9d29559a51b50e297962e259a60bcc0015cd2ab08eac757a16c5cd595be0d",
+        "development_decision": "reject",
+        "file_sha256": "f26f846964f6986a797f7a79a66253794d508d44389fbe8b152cb64c1a5c9e90",
+        "selected_prompt_suffix": "",
+        "status": "offline_admissible"
+      },
+      "arithmetic_projections_seconds": {
+        "eight_verifications_sum": 1713.478955999948,
+        "guard_three_verifications": 642.5546084999805,
+        "submission_five_verifications": 1070.9243474999676
+      },
+      "continuation": {
+        "canonical_sha256": "9d3cf022c0976e68e32cf62f83f3c6c1d67b918f3b5c4d038674bd6f8a97b594",
+        "file_sha256": "7ef28e0523ebdd4038264707b5be7c696c5cb5745b3027ae4be6d06d9e738372",
+        "ledger_equals_original": true,
+        "ledger_sha256": "2bb5715b298ac3d41025bac2390e8c070e9fd9076181a4c166f4ed6933d80e47"
+      },
+      "execution_enabled": false,
+      "full_registration_verify_seconds": 214.1848694999935,
+      "grader_proof": null,
+      "pack": "b-code",
+      "payload": {
+        "canonical_sha256": "b1c9830b6db047618df4ecc9edc133242eafbd26d7efb4372ba92e93a0f86a42",
+        "file_sha256": "fc0d8e09177a8e537ead133b1bc0fd0f37a151cbcdf8b827e5a20c8be3f98ebb",
+        "files": {
+          "train": {
+            "row_map_sha256": "31837d05ec888b43b637028d1a1cb1998d2c1daac56d5f4cae803209532faa3d",
+            "rows": 2400,
+            "sha256": "51f8eaef5f152c775be1ffbda10d22d7cd66f3dc9f70ceff310ecd5c16c4a22f"
+          },
+          "validation": {
+            "row_map_sha256": "9562a79df39a76bfeb7a8ad7603d596184dc6ea33c954d2fa8f10f812b9a4e47",
+            "rows": 300,
+            "sha256": "78b99258f4b4405b34ec399b33a8786ef92be7620082586c159160d841dfd568"
+          }
+        }
+      },
+      "registered_source_files": 59,
+      "registration": {
+        "canonical_sha256": "a5e17daab9c49034345331a76a78d818c7f77070377c522c932985404be6fe78",
+        "file_sha256": "5890fb458d1cd2ce3aa606bf7f436ad625710c100fa2ce9e90bfcdeeafc91403"
+      },
+      "rung": "sft",
+      "status": "prepared_offline_unarmed"
+    },
+    {
+      "adapter_slot": 7,
+      "admission": {
+        "G1": {
+          "details": {
+            "calibration": {
+              "failure_definition": "score below pass_threshold",
+              "failure_rate_max": 0.5,
+              "failure_rate_min": 0.25,
+              "min_cases": 20,
+              "min_observations": 60,
+              "min_rollouts_per_case": 3
+            },
+            "checks": {
+              "at_least_20_cases": true,
+              "at_least_3_rollouts": true,
+              "at_least_60_observations": true,
+              "base_below_90_percent": true,
+              "failure_rate_25_to_50": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.58,
+            "ci_low": 0.4744444444444445,
+            "confidence": 0.95,
+            "failure_rate": 0.4722222222222222,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.5277777777777778,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": true,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "canonical_sha256": "85e9d981e3ef2d3baf5001d5dd64f73dd0ec28fab19bf7adabe4aa8dab5f3ed3",
+        "development_decision": "reject",
+        "file_sha256": "7db6b0b9ba662b00179699c5e1cb5d00c9e7dd46a04e5b69dac519589cab3e75",
+        "selected_prompt_suffix": "",
+        "status": "offline_admissible"
+      },
+      "arithmetic_projections_seconds": {
+        "eight_verifications_sum": 6056.792593600228,
+        "guard_three_verifications": 2271.2972226000857,
+        "submission_five_verifications": 3785.4953710001428
+      },
+      "continuation": {
+        "canonical_sha256": "d2751913b584f1c001e5c1387ea5141d32ffa3fe27aa76295789efaca04ffd89",
+        "file_sha256": "d78a7e9d8b3bab5955449af090986c1d99a288ed42b9e258330ca5531f8a002c",
+        "ledger_equals_original": true,
+        "ledger_sha256": "2bb5715b298ac3d41025bac2390e8c070e9fd9076181a4c166f4ed6933d80e47"
+      },
+      "execution_enabled": false,
+      "full_registration_verify_seconds": 757.0990742000286,
+      "grader_proof": {
+        "operations": 15,
+        "preservation_sha256": "63d13fd46bb964fc6cb029de93939bd391320d18383f949fb93b02e6ef1d55ff",
+        "proof_sha256": "b03016d61cada25f9c95d95282a705a01a3ee25768013dfcd700fce1d614fd92",
+        "raw_proof_sha256": "1e62557055656cd30df6327e91c6d0fca7e2c7282fd0dfa3a86b3557d24fc7d7",
+        "registration_sha256": "585c6778b9e48eb0398bf5101665ee7ccc8b8c11d4cb143a0d915d10e5021f4e",
+        "status": "verified_primary_project_grader"
+      },
+      "pack": "b-code",
+      "payload": {
+        "canonical_sha256": "69231e3da9cc09a864c5eed67da5c5fa31da910a39ac34db1d5d7bbdab6efffa",
+        "file_sha256": "f5ff05b64a908d0eddee9d6a376c5127b60e0f7385ef576d5e39e7b663935a64",
+        "files": {
+          "train": {
+            "row_map_sha256": "ba0113e474b021b77f41c957057b3492ad070c3a600105ef676a12b3661b8bab",
+            "rows": 2400,
+            "sha256": "8e9667db794373275fae4e33728364596bee2066f86d18e22e59afa3cb8e024e"
+          },
+          "validation": {
+            "row_map_sha256": "42b66837cf65666ff42d1830c3ebfc3d8a4b0dca188d56217ce355221cbb5a40",
+            "rows": 300,
+            "sha256": "7346d115d978c32f9a830c47a05a668bfe01d271657b30145391b9be982a19fd"
+          }
+        }
+      },
+      "registered_source_files": 59,
+      "registration": {
+        "canonical_sha256": "9d5dcb6205032042c44acb9a52e7cf3cf7febab13a51f56a2dee7f6423f0aac5",
+        "file_sha256": "ecaea3862b4552eec0335073cccca795eb2d7569804aa466bf9f0f0773cc7b51"
+      },
+      "rung": "rft",
+      "status": "prepared_offline_unarmed"
+    }
+  ],
+  "outer_postcheck": {
+    "armed": false,
+    "child_exit": 0,
+    "cloud_operations": 0,
+    "original_files": 21380,
+    "original_receipts_unchanged": true,
+    "overlays": 36,
+    "status": "passed"
+  },
+  "schema_version": 1,
+  "source_job": {
+    "coordinator_status": "lost",
+    "detached_work_log_exit_code": 0,
+    "interpretation": "The detached work finished successfully after its coordinator job was lost. No relaunch was performed.",
+    "job_id": "J1648"
+  },
+  "source_receipts_sha256": {
+    "outer-postcheck.json": "f480c2261c3ae1a9416795ae485bf5c98cce069ba9255624dafc4a765cf85288",
+    "snapshot.json": "da93adc77858ffa1b9b5fedbea4c020da25f57d65b6314f13406d30d5fea7903",
+    "summary.json": "776cd96091655a5f54c45f7c618b13ec271040d48ec7411b508cee3ef70770b2"
+  },
+  "status": "prepared_offline_unarmed",
+  "task": "T90",
+  "timings": [
+    {
+      "operation": "slot1-banking77-sft-admission",
+      "seconds": 44.309701000049245,
+      "started_at": "2026-12-15T10:24:42.775388+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot1-banking77-sft-payload",
+      "seconds": 78.44302120001521,
+      "started_at": "2026-12-15T10:25:27.113449+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot1-banking77-sft-continuation",
+      "seconds": 147.41396659996826,
+      "started_at": "2026-12-15T10:26:45.558994+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot1-banking77-sft-registration",
+      "seconds": 113.23104420001619,
+      "started_at": "2026-12-15T10:29:12.975412+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot1-banking77-sft-registration-verify",
+      "seconds": 120.89943809999386,
+      "started_at": "2026-12-15T10:31:06.207837+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot5-b-code-sft-admission",
+      "seconds": 37.53340970003046,
+      "started_at": "2026-12-15T10:33:07.109534+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot5-b-code-sft-payload",
+      "seconds": 127.68044359999476,
+      "started_at": "2026-12-15T10:33:44.682599+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot5-b-code-sft-continuation",
+      "seconds": 516.9209502999438,
+      "started_at": "2026-12-15T10:35:52.364883+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot5-b-code-sft-registration",
+      "seconds": 710.2870397000224,
+      "started_at": "2026-12-15T10:44:29.309977+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot5-b-code-sft-registration-verify",
+      "seconds": 214.1848694999935,
+      "started_at": "2026-12-15T10:56:19.599374+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot7-b-code-rft-admission",
+      "seconds": 64.41448289999971,
+      "started_at": "2026-12-15T10:59:53.786594+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot7-b-code-rft-payload",
+      "seconds": 117.9180434999871,
+      "started_at": "2026-12-15T11:00:58.240384+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot7-b-code-rft-continuation",
+      "seconds": 360.44340809999267,
+      "started_at": "2026-12-15T11:02:56.160352+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot7-b-code-rft-registration",
+      "seconds": 1253.2824549999787,
+      "started_at": "2026-12-15T11:08:56.606498+00:00",
+      "status": "passed"
+    },
+    {
+      "operation": "slot7-b-code-rft-registration-verify",
+      "seconds": 757.0990742000286,
+      "started_at": "2026-12-15T11:29:49.895037+00:00",
+      "status": "passed"
+    }
+  ],
+  "total_measured_preparation_seconds": 4664.061347600014,
+  "training_jobs": 0,
+  "uploads": 0,
+  "verification_components_fit_20_minutes": true,
+  "verification_limits": [
+    "Independent checks verified artifact hashes and existing records. This audit did not repeat model calls, grading, gate reconstruction or full registration verification.",
+    "The preparation child recorded successful full admission, payload, continuation and registration reconstructions. Those are offline results.",
+    "The outer postcheck records 21,380 original files unchanged. This audit independently rechecked 7,295 registered pins and 36 overlays, not every copied original file.",
+    "Eight-verification figures are arithmetic projections using one measured component duration: three full verifications before guard readiness and at least five along the submit-worker path before its first upload. They are not measured end-to-end durations or an assertion that the two processes cannot overlap.",
+    "Queue checks, peer verification, credential retrieval, subprocess startup, local checks, uploads and service response time add work not included in these projections.",
+    "Individual verification components fitting 1,200 seconds does not establish that the complete admission sequence fits. Slot 7 projects 2,271.30 seconds for the guard verifications alone.",
+    "Detached training-guard survival, live queue admission, service acceptance, final common-target scoring and validation-only adapter selection remain unproven.",
+    "All original calibration and preparation receipts are preserved. No runtime was armed and no dispatch claim was consumed."
+  ]
+}

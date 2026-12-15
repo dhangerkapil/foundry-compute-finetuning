@@ -53,7 +53,9 @@ per rung.
   through `climb.py train ... --execute --approve-billable -- <harness submit
   arguments>`. It calls `fsi_ft.hillclimb.run_training`, which refuses without
   both flags (G7), checks a passing G1 for the current incumbent, writes the
-  receipt, then runs `python -m fsi_ft <sft|rft> submit` and records the job ID.
+  receipt, refuses unless `--training-file` and `--validation-file` hash to the
+  receipt's frozen `train` and `validation` splits, then runs
+  `python -m fsi_ft <sft|rft> submit` and records the job ID.
   Put the printed `training_receipt_id` and `job_id` in the attempt config.
   Steps with no harness flag yet (an Agent Optimizer job, hosting an agent,
   creating Managed Compute) are still billable: record the approver, the cap and

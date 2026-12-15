@@ -1,0 +1,76 @@
+{
+  "task": "T83",
+  "decision": "Q98",
+  "kind": "validation-launch-prerequisites",
+  "observed_at": "2026-12-14T15:55:21.857816+00:00",
+  "phase": "before_second_pair",
+  "accepted_scope": {
+    "question": "Q98",
+    "answered_at": "2026-12-14T15:08:24+00:00",
+    "answer_sha256": "5337d05d8a72eaa5dc35c9eeb1c093836cdafb5567615b0130c011d530af72c0"
+  },
+  "launch_config_sha256": "84b6b40df82905cddb11b5e01742fa735ba5f726479ddde68baa84d0895c963f",
+  "first_pair_exact_absence": [
+    {
+      "operation_id": "a-extract-e2-cont1",
+      "reconciliation": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont1/lifecycle/J1342-reconciliation.json",
+        "sha256": "1332088af3d3546dcc052759b97a84eef3a21f61ebea9fc8f198411a50a21839"
+      },
+      "state": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont1/state.json",
+        "sha256": "6ad179c96f5a7e33522fe581e7fd4587ac8c50c251b3451049775ad29c74523d"
+      },
+      "guard_state": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont1/guard-state.json",
+        "sha256": "2d2d47efd83c6fde2b0f298f505e73d8afaf662f7abd75aea8bb8bec1e2f614b"
+      },
+      "absent_at": "2026-12-14T15:27:54.981910+00:00"
+    },
+    {
+      "operation_id": "b-extract-e1-cont1",
+      "reconciliation": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont1/lifecycle/J1342-reconciliation.json",
+        "sha256": "8da9682da176a61980549ce059bc22bdcd1580aee6767706a1d45892739f3b8f"
+      },
+      "state": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont1/state.json",
+        "sha256": "99dbdc247224641c98b81682eaf15fa39c52502ffd78cddc0e1997054681ad74"
+      },
+      "guard_state": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont1/guard-state.json",
+        "sha256": "701be2f0ef193d02a18d95a92d2c804a1beb8a10bd32b1eef1af89bbdf769b22"
+      },
+      "absent_at": "2026-12-14T15:28:01.075953+00:00"
+    }
+  ],
+  "maximum_simultaneous_hosts": 2,
+  "requested_operations": [
+    "b-code-e1-cont1",
+    "a-extract-e3-cont1"
+  ],
+  "accounts": [
+    {
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "active_round3_host_count": 0,
+      "active_round3_hosts": []
+    },
+    {
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "active_round3_host_count": 0,
+      "active_round3_hosts": []
+    }
+  ],
+  "cloud_mutations": 0,
+  "inference_requests": 0,
+  "billing_queries": 0,
+  "supervisor_revision_review_required": true,
+  "status": "scope_and_cleanup_ready_supervisor_review_pending",
+  "active_host_count_observed_before_launch": 0,
+  "exclusive_reservations": 2,
+  "reserved_prior_host_counts": [
+    0,
+    1
+  ],
+  "count_interpretation": "One inventory found zero live hosts in both scoped accounts. Reservation two prospectively counts reservation one; this is not a second observation."
+}

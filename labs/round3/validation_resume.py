@@ -49,6 +49,10 @@ Q93_OPERATIONS = {
     "a-code-e1-lr03-bs1-r1": "a-code-e1-resume1",
     AEXTRACT_CID: "a-extract-e1-resume1",
 }
+Q94_CLEANUPS = {
+    "a-extract-e2-lr03-bs1-r1": ("a-extract-e2-cont1", "153863f0f92e4882a317664caf3ae74a", "J1203"),
+    "b-code-e1-lr03-bs1-r1": ("b-code-e1-cont1", "0a77d83e76264781866edd2b0261e9f7", "J1213"),
+}
 
 
 def paths(cid, operation_id, *, root=ROOT):
@@ -238,6 +242,110 @@ def checked(reference, root, *, expected=None, committed=False):
     return json.loads(raw)
 
 
+def _dated_epoch(value):
+    try:
+        parsed = datetime.fromisoformat(value)
+        if parsed.utcoffset() is None:
+            raise ValueError("A timezone is required")
+        return parsed.timestamp()
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError("Cleanup provenance needs an explicit dated timestamp") from error
+
+
+def build_cleanup_reconciliation(cid, operation_id, *, root=ROOT, created_at=None):
+    """Build Q94's later record without modifying any original observation."""
+    root = Path(root)
+    allowed = Q94_CLEANUPS.get(cid)
+    if allowed is None or operation_id != allowed[0]:
+        raise ValueError("Q94 cleanup reconciliation is limited to its two named operations")
+    _, attempt, job = allowed
+    layout = candidate_lineage.paths(cid, root=root)
+    public, hosting = layout["validation_public"], layout["hosting_public"]
+    sources = {
+        "original_lifecycle": public / f"lifecycle/{attempt}.json",
+        "initial_state": public / "lifecycle/J1200-initial-host-state.json",
+        "cleanup_receipt": public / f"lifecycle/{job}-cleanup.json",
+        "interruption_receipt": public / "lifecycle/J1200-reconciliation.json",
+        "host_intent": hosting / "intent.json", "final_state": hosting / "state.json",
+        "capture_plan": public / "plan.json",
+    }
+    refs = {key: reference(path, root) for key, path in sources.items()}
+    values = {key: checked(ref, root) for key, ref in refs.items()}
+    old, initial, receipt, interruption, intent, state, plan = (
+        values[key] for key in ("original_lifecycle", "initial_state", "cleanup_receipt",
+            "interruption_receipt", "host_intent", "final_state", "capture_plan"))
+    old_cleanup, lineage = old.get("cleanup", {}), old.get("binding", {}).get("lineage", {})
+    preserved_ref = {"path": refs["final_state"]["path"], "sha256": refs["initial_state"]["sha256"]}
+    if (old.get("task") != "T83" or old.get("candidate_id") != cid or old.get("attempt_id") != attempt
+            or old.get("status") != "failed" or old_cleanup.get("status") != "cleanup_unconfirmed"
+            or old_cleanup.get("confirmed_absent") is not False or old_cleanup.get("owner_joined") is not True
+            or old_cleanup.get("intent") != refs["host_intent"] or old_cleanup.get("receipt") != preserved_ref
+            or not lineage or lineage.get("candidate_id") != cid
+            or any(intent.get(key) != value for key, value in lineage.items())
+            or intent.get("task") != "T83" or intent.get("candidate_id") != cid
+            or initial.get("status") != "cleanup_unconfirmed" or initial.get("absent_at") is not None
+            or initial.get("intent_sha256") != canonical_hash(intent)
+            or any(initial.get(key) != value for key, value in intent.items())
+            or state.get("status") not in {"deleted", "already_absent"}
+            or state.get("intent_sha256") != canonical_hash(intent)
+            or any(state.get(key) != value for key, value in intent.items())
+            or plan.get("task") != "T83" or plan.get("candidate_id") != cid
+            or plan.get("identity", {}).get("deployment") != intent.get("name")
+            or plan["identity"].get("model", {}).get("name") != lineage.get("model")
+            or plan["identity"].get("created_at") != state.get("created_at")
+            or initial.get("created_at") != state.get("created_at")):
+        raise ValueError("Q94 original lifecycle, snapshot or exact host identity differs")
+    if (receipt.get("task") != "T83" or receipt.get("candidate_id") != cid
+            or receipt.get("kind") != "interrupted-validation-exact-cleanup" or receipt.get("job_id") != job
+            or receipt.get("status") != state["status"] or receipt.get("confirmed_absent") is not True
+            or receipt.get("cleanup_job_exit_code") != 0 or receipt.get("deployment") != intent["name"]
+            or receipt.get("absent_at") != state.get("absent_at")
+            or receipt.get("intent_reference") != refs["host_intent"]
+            or receipt.get("initial_failure_reference") != refs["original_lifecycle"]
+            or receipt.get("initial_host_state_snapshot_reference") != refs["initial_state"]
+            or receipt.get("final_state_reference") != refs["final_state"]
+            or receipt.get("interruption_reconciliation_reference") != refs["interruption_receipt"]
+            or receipt.get("initial_snapshot_matches_failed_receipt_hash") is not True
+            or receipt.get("prior_failure_and_journals_unchanged") is not True
+            or receipt.get("answers_replayed") != 0 or receipt.get("scoring_performed") is not False
+            or interruption.get("task") != "T83" or interruption.get("candidate_id") != cid
+            or interruption.get("kind") != "interrupted-validation-reconciliation"
+            or interruption.get("job_id") != "J1200" or interruption.get("failure") != refs["original_lifecycle"]
+            or interruption.get("plan") != refs["capture_plan"]
+            or interruption.get("initial_host_receipt", {}).get("original_reference") != preserved_ref
+            or interruption["initial_host_receipt"].get("preserved_copy") != refs["initial_state"]
+            or interruption["initial_host_receipt"].get("same_sha256") is not True):
+        raise ValueError("Q94 exact cleanup receipt or preserved snapshot provenance differs")
+    created_at = stamp() if created_at is None else created_at
+    times = [_dated_epoch(value) for value in (old.get("started_at"), initial.get("created_at"),
+        initial.get("cleanup_checked_at"), old.get("finished_at"), interruption.get("created_at"),
+        state.get("absent_at"), receipt.get("created_at"), created_at)]
+    if times != sorted(times):
+        raise ValueError("Q94 later cleanup chronology differs from the original failure")
+    result = {"schema_version": 1, "task": "T83", "kind": "later-validation-cleanup-reconciliation",
+        "decision": "Q94", "candidate_id": cid, "operation_id": operation_id, "created_at": created_at,
+        "references": refs, "original_cleanup": deepcopy(old_cleanup),
+        "effective_cleanup": {"confirmed_absent": True, "owner_joined": True,
+            "intent": refs["host_intent"], "receipt": refs["final_state"],
+            "status": state["status"], "absent_at": state["absent_at"]},
+        "artifact_files": {ref["path"]: ref["sha256"] for ref in refs.values()},
+        "meaning": "Later Q94 reconciliation only. The original failed lifecycle and unconfirmed snapshot remain unchanged."}
+    result["reconciliation_sha256"] = canonical_hash(result)
+    return result
+
+
+def reconciled_cleanup(cid, operation_id, reconciliation_reference, lifecycle_reference, *, root=ROOT):
+    """Require the whole additive proof, not a caller-supplied absence flag."""
+    _, public = original.paths(cid, root=Path(root))
+    value = checked(reconciliation_reference, root,
+        expected=(public / "lifecycle/Q94-cleanup-reconciliation.json").relative_to(root).as_posix())
+    expected = build_cleanup_reconciliation(cid, operation_id, root=root, created_at=value.get("created_at"))
+    if value != expected or value["references"]["original_lifecycle"] != lifecycle_reference:
+        raise ValueError("Q94 cleanup reconciliation does not reproduce its exact original evidence")
+    return value["effective_cleanup"], {**value["artifact_files"],
+        reconciliation_reference["path"]: reconciliation_reference["sha256"]}
+
+
 def contract(record, index, plan):
     return {"plan_sha256": canonical_hash(plan), "record_id": record["id"],
         "source_sha256": record["source_sha256"], "binding_sha256": record["binding_sha256"],
@@ -314,7 +422,7 @@ def prior_snapshot(cid, records, plan, *, root=ROOT, allow_archived=False):
 
 
 def prepare(settings, cid, operation_id, lifecycle_reference, *, root=ROOT, _allow_archived=False,
-            failure_correction_reference=None, prior_operation_reference=None):
+            failure_correction_reference=None, prior_operation_reference=None, cleanup_reconciliation_reference=None):
     """Offline continuation admission, before the new host is created."""
     root = Path(root)
     _, public = paths(cid, operation_id, root=root)
@@ -339,11 +447,15 @@ def prepare(settings, cid, operation_id, lifecycle_reference, *, root=ROOT, _all
     intent_ref = reference(old_host_public / "intent.json", root)
     state_ref = reference(old_host_public / "state.json", root)
     intent, state = checked(intent_ref, root), checked(state_ref, root)
+    cleanup, cleanup_files = lifecycle.get("cleanup", {}), {}
+    if cleanup_reconciliation_reference is not None:
+        cleanup, cleanup_files = reconciled_cleanup(cid, operation_id, cleanup_reconciliation_reference,
+            lifecycle_reference, root=root)
     if (lifecycle.get("task") != "T83" or lifecycle.get("candidate_id") != cid
             or lifecycle.get("status") != "failed" or lifecycle.get("binding", {}).get("lineage") != training
-            or lifecycle.get("cleanup", {}).get("confirmed_absent") is not True
-            or lifecycle["cleanup"].get("intent") != intent_ref or lifecycle["cleanup"].get("receipt") != state_ref
-            or lifecycle["cleanup"].get("owner_joined") is not True
+            or cleanup.get("confirmed_absent") is not True
+            or cleanup.get("intent") != intent_ref or cleanup.get("receipt") != state_ref
+            or cleanup.get("owner_joined") is not True
             or state.get("status") not in {"deleted", "already_absent"} or not state.get("absent_at")
             or state.get("intent_sha256") != canonical_hash(intent)
             or any(state.get(k) != v for k, v in intent.items())
@@ -356,6 +468,7 @@ def prepare(settings, cid, operation_id, lifecycle_reference, *, root=ROOT, _all
         raise ValueError("A complete capture does not need a new host")
     for ref in (old_plan_ref, lifecycle_reference, intent_ref, state_ref, *training_refs.values()):
         files[ref["path"]] = ref["sha256"]
+    files.update(cleanup_files)
     files[recovery_validation.REGISTRATION] = training["preregistration_sha256"]
     window, window_ref = training_window(root)
     files[window_ref["path"]] = window_ref["sha256"]
@@ -396,6 +509,8 @@ def prepare(settings, cid, operation_id, lifecycle_reference, *, root=ROOT, _all
         "latest_delete_by_epoch": window["delete_by_epoch"], "latest_delete_by": window["delete_by"],
         "fixed_sample_indices": [0, 1], "selection_sample_index": 0,
         "deadline_policy": "A fresh measurement operation has its own immutable lifetime; no prior deadline is renewed"}
+    if cleanup_reconciliation_reference is not None:
+        value["cleanup_reconciliation_reference"] = cleanup_reconciliation_reference
     if prior is not None:
         previous = prior["registration"]
         unchanged_keys = ("candidate_id", "pack", "epochs", "job_id", "model", "lineage", "request_options",
@@ -439,7 +554,8 @@ def load(reference_value, *, root=ROOT, settings=None, rebuild=True):
     if rebuild:
         expected = prepare(settings, value["candidate_id"], value["operation_id"], value["old_lifecycle_reference"],
                            root=root, _allow_archived=True, failure_correction_reference=value.get("failure_correction_reference"),
-                           prior_operation_reference=value.get("prior_operation_reference"))
+                           prior_operation_reference=value.get("prior_operation_reference"),
+                           cleanup_reconciliation_reference=value.get("cleanup_reconciliation_reference"))
         if expected != value:
             raise ValueError("Continuation registration no longer reproduces")
     return value
@@ -821,6 +937,8 @@ def main():
     parser.add_argument("--failure-correction-sha256")
     parser.add_argument("--prior-operation-path")
     parser.add_argument("--prior-operation-sha256")
+    parser.add_argument("--cleanup-reconciliation-path")
+    parser.add_argument("--cleanup-reconciliation-sha256")
     args = parser.parse_args()
     settings = Settings.load(original.env_file_path(args.env_file, root=ROOT))
     _, public = paths(args.candidate, args.operation)
@@ -832,7 +950,9 @@ def main():
             failure_correction_reference={"path": args.failure_correction_path, "sha256": args.failure_correction_sha256}
                 if args.failure_correction_path else None,
             prior_operation_reference={"path": args.prior_operation_path, "sha256": args.prior_operation_sha256}
-                if args.prior_operation_path else None))
+                if args.prior_operation_path else None,
+            cleanup_reconciliation_reference={"path": args.cleanup_reconciliation_path,
+                "sha256": args.cleanup_reconciliation_sha256} if args.cleanup_reconciliation_path else None))
     elif args.action == "bind":
         result = bind_host(settings, registration_ref)
     elif args.action == "capture":

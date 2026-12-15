@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "66704eb541e6de2a3b7b62411cb7426f76f9eaddb240da0ac2f015e8dff7b9f2",
+    "record_id": "a-extract-r3val-0265",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "ce3cfa45a15b93e67c15de2ecd40450064f46f50fab2c1f9c1e897bd34404926",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                                | Amount\n-----------+------------------------------------------------------------+-------\n2026-09-15 | ATM WITHDRAWAL PLACEHOLT CREDIT UNION STUBBSVILLE GA #2109 | 40.00 "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e2-cont3",
+    "identity_sha256": "b9e5c47d70273c326ac31c1d1bad5facde07120aa9dac7e8ce4e1ae32e1c1e83"
+  },
+  "response": {
+    "output": "{\"merchant_name\":\"Placeholt Credit Union\",\"aggregator\":\"none\",\"city\":\"Stubbsville\",\"state\":\"GA\",\"country\":\"US\",\"phone\":\"UNKNOWN\",\"url\":\"UNKNOWN\",\"store_number\":\"2109\",\"channel\":\"in_store\",\"descriptor_type\":\"atm\"}",
+    "error": null,
+    "latency_seconds": 4.318014600023162,
+    "prompt_tokens": 694,
+    "completion_tokens": 415,
+    "total_tokens": 1109,
+    "finish_reason": "stop",
+    "request_id": "1f64415b-fddd-4eae-8b50-7296a0f961bf",
+    "response_id": "chatcmpl-1f64415b-fddd-4eae-8b50-7296a0f961bf",
+    "model_reported": "rp-d3244dc587e3a30f027b3329b70fb142-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have a raw transaction descriptor: \"ATM WITHDRAWAL PLACEHOLT CREDIT UNION STUBBSVILLE GA #2109\" amount 40.00.\n\nWe need to parse fields.\n\nmerchant_name: \"PLACEHOLT CREDIT UNION\" presumably. Title Case, without aggregator prefix. There's no aggregator. So merchant_name is \"Placeholt Credit Union\". Note Title Case, each word capitalized. Right.\n\naggregator: none.\n\ncity: \"Stubbsville\".\n\nstate: \"GA\" is US state code.\n\ncountry: US.\n\nphone: not provided => UNKNOWN.\n\nurl: not applicable => UNKNOWN.\n\nstore_number: digits after #. Here #2109 => store_number: \"2109\".\n\nchannel: In the presence of ATM, it's ATM withdrawal => descriptor_type: atm. Channel may be UNKNOWN or in_store? Provided pattern: channel is online if URL, recurring if recurring, in_store if only a store number, a city and state, or (outside the US) a city and country code. Here we have #2109, and city and state. So that qualifies as in_store. But descriptor_type is atm. I think channel for atm withdrawals likely is \"in_store\" because it's a physical ATM. The instruction: return descriptor_type \"atm\" for ATM withdrawals. Channel is separate: \"in_store\". So channel: \"in_store\".\n\nThus JSON:\n\n{\n\"merchant_name\": \"Placeholt Credit Union\",\n\"aggregator\": \"none\",\n\"city\": \"Stubbsville\",\n\"state\": \"GA\",\n\"country\": \"US\",\n\"phone\": \"UNKNOWN\",\n\"url\": \"UNKNOWN\",\n\"store_number\": \"2109\",\n\"channel\": \"in_store\",\n\"descriptor_type\": \"atm\"\n}\n\nCheck correct.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "a26bac1f823ea6003fe6206aa00e3a1bf759c00e5b2f95d6d2273f3578e7063e",
+    "sample_index": 0
+  },
+  "response_sha256": "0f0e38c58006aab2983b4a5ccd1196f00e1e0eea68e466193b4adb4c3cf7eb1c"
+}

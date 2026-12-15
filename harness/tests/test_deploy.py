@@ -45,10 +45,11 @@ def test_create_has_model_version_sku_and_workshop_tag(settings, sku):
 
 def test_create_refuses_replacing_existing_deployment(settings):
     calls = []
-    with pytest.raises(ValueError, match="already exists"):
+    with pytest.raises(deploy.DeploymentExists, match="already exists"):
         deploy.create_deployment(settings, "fsi-lab0-base-test", runner=runner_for([
             {"properties": {"model": {"name": "other-model"}}}], calls))
     assert len(calls) == 1
+    assert issubclass(deploy.DeploymentExists, ValueError)  # callers catching ValueError still do
 
 
 def test_delete_requires_live_tag_and_waits_for_absence(settings):

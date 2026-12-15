@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "decision": "Q102",
+  "job": "J1592",
+  "observed_at": "2026-12-15T06:41:38.662651+00:00",
+  "status": "failed_before_group_or_host_admission",
+  "worker_exit_code": 1,
+  "worker_pid": 400808,
+  "worker_process_confirmed_exited": true,
+  "original_outer_error_type": "ValueError",
+  "original_full_exception_message": "not retained by frozen pre-settings handler",
+  "diagnosis": {
+    "frozen_gate": "project-enabled CLI check in the operational checkout",
+    "before": {
+      "parent_enabled": true,
+      "operational_checkout_enabled": false,
+      "operational_control_link_present": false
+    },
+    "administrative_repair": "operational checkout .agents junction points only to this same repository .agents",
+    "after": {
+      "parent_enabled": true,
+      "operational_checkout_enabled": true,
+      "same_repository_junction_verified": true
+    },
+    "precedent": "Previously recorded J1436 prelaunch repair"
+  },
+  "failed_worker_log": {
+    "path": "evidence/round3/verification/Q102/J1592-prelaunch.log",
+    "sha256": "f0ebf3511ac7247173fe38c86cf03571236890439afcd604de95552ac59c7280"
+  },
+  "source_hashes": {
+    "labs/round3/validation_chain.py": "bac28aef92209ab35c455d1c2d17449fca59df3011ab120ccfda5ca552ecce18",
+    "labs/round3/validation_chain_capture.py": "6708d43c3f7bc28f75e049bf63391266a025c2264857494f8c85ca0fb3904d09",
+    "labs/round3/measurement_host.py": "436f2ff238ad63ab275fbc360cbf46ef572113cbd0e7b923937d81dc564ccc59"
+  },
+  "committed_launch_files": {
+    "outputs/T83/q102_cont3_config.json": "e144d045982d7a324e905a037470c7d0684d7272bb905f325226acba13ca108c",
+    "outputs/T83/q102_continue_once.py": "8e4efef263f31057736f54ece931071aa195a054b8fbfbd4c4bbf36606b84b1e",
+    "outputs/T83/q102_continue_group.py": "a067808b01305a137345411d98c0b4a233e4dcb25f5b64b731fbd741556fd25b"
+  },
+  "source_spec_config_changed": false,
+  "group_directory_created": false,
+  "guard_intents": 0,
+  "host_intents": 0,
+  "segments": 0,
+  "deployment_requests": 0,
+  "inference_requests": 0,
+  "new_continuation_authorized": false,
+  "next_action": "same never-admitted Q102 group via fresh O43 wrapper filenames; existing bounds unchanged",
+  "selection_allowed": false,
+  "published": false
+}

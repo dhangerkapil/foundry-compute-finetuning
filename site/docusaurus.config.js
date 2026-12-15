@@ -7,8 +7,8 @@ const siteVersion = `v${require('./package.json').version} (built ${new Date().t
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'FSI fine-tuning workshop on Microsoft Foundry',
-  tagline: 'Learn which steps of a financial services workflow are worth fine-tuning, and prove it with before/after evidence.',
+  title: 'Fine-tuning workshop on Microsoft Foundry',
+  tagline: 'Learn which steps of a workflow are worth fine-tuning in Microsoft Foundry, and prove it with before/after evidence.',
   favicon: 'img/favicon.svg',
   url: process.env.SITE_URL || 'https://dhangerkapil.github.io',
   baseUrl: process.env.SITE_BASE_URL || '/foundry-compute-finetuning/',
@@ -58,7 +58,7 @@ const config = {
     ({
       colorMode: { respectPrefersColorScheme: true },
       navbar: {
-        title: 'FSI fine-tuning workshop',
+        title: 'Foundry fine-tuning workshop',
         logo: { alt: 'Workshop logo', src: 'img/favicon.svg' },
         items: [
           { type: 'docSidebar', sidebarId: 'workshop', position: 'left', label: 'Docs' },

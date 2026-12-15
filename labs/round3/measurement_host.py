@@ -47,6 +47,8 @@ HEARTBEAT_MAX_AGE = host.LOOKUP_TIMEOUT + POLL_SECONDS + HEARTBEAT_MARGIN
 START_GRACE = 300
 Q93_START_GRACE = 900
 Q93_OPERATIONS = frozenset({"a-code-e1-resume2", "a-extract-e1-resume2"})
+Q94_OPERATIONS = frozenset({"a-extract-e2-cont1", "a-extract-e3-cont1",
+    "b-code-e1-cont1", "b-extract-e1-cont1"})
 INVENTORY = "evidence/round3/comparator-artifacts.json"
 PRICE_FILE = "evidence/lab00/prices.json"
 SOURCES = ("labs/round3/measurement_host.py", "labs/round3/host.py",
@@ -90,7 +92,7 @@ def lifetime_limit(role):
 
 
 def startup_grace(spec):
-    """Q93 changes admission only for its two new validation operations.
+    """Q93 and Q94 allow an opt-in grace for their named new operations.
 
     The omitted field keeps existing specifications byte-compatible. A
     larger grace cannot renew an old guard or lengthen hosting after the
@@ -99,8 +101,8 @@ def startup_grace(spec):
     seconds = spec.get("startup_grace_seconds", START_GRACE)
     if (type(seconds) is not int or seconds not in {START_GRACE, Q93_START_GRACE}
             or seconds != START_GRACE and (spec.get("role") != "validation"
-                or spec.get("operation_id") not in Q93_OPERATIONS)):
-        raise ValueError("Startup grace is limited to the approved new Q93 validation operations")
+                or spec.get("operation_id") not in Q93_OPERATIONS | Q94_OPERATIONS)):
+        raise ValueError("Startup grace is limited to the approved new Q93/Q94 validation operations")
     return seconds
 
 

@@ -1,0 +1,90 @@
+{
+  "accuracy": 0.8233333333333334,
+  "api_difference": "Choice API /providers/microsoft/v1/systemone versus target Chat Completions; Choice API uses structured state, instructions and 77 choice criteria, not target chat messages",
+  "catalog": {
+    "account_sha256": "b2235efb6521c79f153d2e1cf1ca40f1d6538f1be9aecbde08c3c78c225af607",
+    "finished_at": "2026-12-15T02:53:48.247559+00:00",
+    "limitation": "Catalog listing confirms the same offered version; it does not establish live deployment readiness or immutable weights",
+    "location": "eastus2",
+    "method": "GET",
+    "observed_versions": [
+      "1"
+    ],
+    "operation": "CognitiveServicesManagementClient.accounts.list_models",
+    "raw_file_sha256": "bfb66bf791472e1d46275aad7bca288df169380c1ea47fab881d690e42089bc7",
+    "raw_path": "outputs/t90-resume/decision-live-proof/catalog-raw.json",
+    "same_version_listed": true,
+    "scanned_models": 202,
+    "started_at": "2026-12-15T02:53:07.177232+00:00"
+  },
+  "checked_at": "2026-12-15T02:52:44.510317+00:00",
+  "correct": 247,
+  "current_development_binding": {
+    "files_sha256": {
+      "data/lab00/hillclimb/contract-status.json": "f6f4b39449ea6e218b11e6c2b577ffafc50b2ef25ee2533aa54b59fabe6513f3",
+      "data/lab00/labels.json": "137e1cf01fee078b8a7f7bcc0ec13610e252540ce9f78c729c03e66f53c1e250",
+      "data/lab00/prompt.txt": "3dda1ad7f80f7ff67efb10a9d55794a7be3c2934a2b6da7ab1b687b8db5ce872",
+      "data/lab00/test.jsonl": "b773d6e31c06adf89105fb72012af8e9229c7c0adc71124730192100e67a0503"
+    },
+    "ordered_id_input_gold_source_id_match": true,
+    "ordered_labels_sha256": "c6cb918fdf221a06624ed0855558612fdaeb8ea268b6de4bb1f99bbec5170ee7",
+    "pack": "banking77",
+    "prompt_sha256": "00aeb7e514deaf9aea4d6200a79fbc72f05a4af8709a3cc836607b85b89b13b6",
+    "rows": 300,
+    "split": "development",
+    "test_set_sha256": "d96cf5920ec4d873d8f1652f41738756dfd996a49c5b5da7c151c6bfa6fa9049"
+  },
+  "decision": "Q110",
+  "gate_authorization": false,
+  "historical_created_at": "2026-12-10T23:47:12.917069+00:00",
+  "historical_inference_options": {},
+  "historical_label": "HISTORICAL comparator, captured 10 Dec 2026, Choice API",
+  "historical_source_sha256": {
+    "evidence/lab00/decision-api-receipts.json.gz": "250923a35c6ad552f10fd615ad29f6f546804ad6add8186ba606fe2fdd74ad4b",
+    "evidence/lab00/decision-comparator.md": "f102d75d4ec3f1412efa61ca62ae924765a04ca88dd8caa63bd44bbd8b305faa",
+    "evidence/lab00/decision.json": "d5238ec9ead94289ebf9364a2b24e55d1d58aa7515114c042433d763316d7c73"
+  },
+  "invalid_label_rate": 0.0,
+  "model_id": "Microsoft-Decision-1.1",
+  "model_version": "1",
+  "n": 300,
+  "new_model_calls": 0,
+  "paired_gain_claim": false,
+  "proposed_file_sha256": "a2ae9c8e9dbe818af28632e68c973fad8217367b676474794d92c250296b3df1",
+  "proposed_path": "evidence/v2/hc4/decision-reference-proposed.json.gz",
+  "proposed_receipt_sha256": "f400245bcbd009a516863cca32430115ba630f14962542cd63766ec2666af73e",
+  "raw_provenance": {
+    "compressed_sha256": "250923a35c6ad552f10fd615ad29f6f546804ad6add8186ba606fe2fdd74ad4b",
+    "decompressed_bytes": 3890963,
+    "decompressed_sha256": "c1c6ed50d409a2ac578afc6a111377e343aaa721da1b597d907f69efa56ced69",
+    "earliest_recorded_at": "2026-12-10T23:35:05.121616+00:00",
+    "latest_recorded_at": "2026-12-10T23:47:12.912108+00:00",
+    "matched_scored_responses": 300,
+    "path": "evidence/lab00/decision-api-receipts.json.gz",
+    "receipts": 322,
+    "request_hash_rule": "SHA256 of json.dumps(request, sort_keys=True, ensure_ascii=False).encode(); default separators retained",
+    "status_counts": {
+      "200": 302,
+      "429": 20
+    },
+    "unscored_note": "Two early smoke responses were excluded after local parser failures; retained in historical API history",
+    "unscored_successful_responses": 2
+  },
+  "receipt_sha256": "82aad3fc124071003c60edba0b57a01ab07e7e8999302bf7cb2120e25ee225f1",
+  "regrade_file_sha256": "ba02f22f59299d724292d1ababd03a78fdf56af83b440fea3cce2e527cb21992",
+  "regrade_path": "outputs/t90-resume/decision-live-proof/binding-regrade.json",
+  "regrade_receipt_sha256": "255282bf498d54e630269765cad0e6f3c776f71154412f2e64b76e9e5dfc3ca4",
+  "reproduced_proposed_proof": true,
+  "resource_mutations": false,
+  "schema_version": 1,
+  "scope": "Descriptive Banking77 comparator only; no gate, training, prompt-selection or paired-gain claim",
+  "script_sha256": "64031bb61b30efc4532a91e1de5e2bee9b92257d06931ce3178c2b819d949463",
+  "status": "binding_and_catalog_verified",
+  "target_settings_for_contrast": {
+    "max_tokens": 8192,
+    "reasoning_effort": "low"
+  },
+  "task": "T90",
+  "telemetry_limitation": "Latency and cost are from 10 Dec 2026, are not same-day and are not comparable for G5",
+  "training_authorization": false
+}

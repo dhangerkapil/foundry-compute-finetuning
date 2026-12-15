@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "decision": "Q101",
+  "ordering_decision": {
+    "path": "evidence/round3/verification/Q102-decision.json",
+    "sha256": "7a612d19e3db570b855130993539788d86beb4e0d1c8756edd65fb4d7072228e"
+  },
+  "kind": "secondpair-read-only-launch-preflight",
+  "observed_at": "2026-12-15T09:49:20.413977+00:00",
+  "maximum_simultaneous_hosts": 2,
+  "requested_pair_capacity": 400,
+  "accounts": [
+    {
+      "operation_id": "b-code-e1-cont2",
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "active_round3_hosts": [],
+      "active_round3_host_count": 0,
+      "exact_secondpair_names_absent": true,
+      "prior_operation_names_absent": true,
+      "requested_capacity": 200,
+      "supported_capacity": {
+        "maximum": 1000,
+        "default": 50
+      },
+      "catalog_rates": [
+        {
+          "key": "request",
+          "per_minute_at_requested_capacity": 200.0
+        },
+        {
+          "key": "token",
+          "per_minute_at_requested_capacity": 200000.0
+        }
+      ],
+      "quota": {
+        "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+        "current": 0,
+        "limit": 1000
+      }
+    },
+    {
+      "operation_id": "a-extract-e3-cont2",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "active_round3_hosts": [],
+      "active_round3_host_count": 0,
+      "exact_secondpair_names_absent": true,
+      "prior_operation_names_absent": true,
+      "requested_capacity": 200,
+      "supported_capacity": {
+        "maximum": 1000,
+        "default": 50
+      },
+      "catalog_rates": [
+        {
+          "key": "request",
+          "per_minute_at_requested_capacity": 200.0
+        },
+        {
+          "key": "token",
+          "per_minute_at_requested_capacity": 200000.0
+        }
+      ],
+      "quota": {
+        "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+        "current": 0,
+        "limit": 1000
+      }
+    }
+  ],
+  "cloud_mutations": 0,
+  "inference_requests": 0,
+  "billing_queries": 0,
+  "automatic_retry": false,
+  "selection_allowed": false,
+  "secondpair_admitted": false,
+  "status": "passed_read_only_preflight",
+  "review_window_created": false,
+  "admission_still_requires": "Q101 source/spec/config hashes and committed proof bus notice; the narrow supervisor review; commit exact live intents and segments before capture. This helper adds no approval or waiting period.",
+  "helper_reference": {
+    "path": "outputs/T83/secondpair-prep/secondpair_preflight.py",
+    "sha256": "70eda77eea93dc30ffc9b27f89aa9678eceda84c51e74b099fea98afd2a7b3a1"
+  },
+  "original_helper_reference": {
+    "path": "outputs/T83/q102_cont3_preflight.py",
+    "sha256": "5042ef9536af007d241d202e17525e601be4e1490fdecba9b92d6ee9213a3ee2"
+  },
+  "same_project_control_gate_passed": true,
+  "q96_terminal_closeout": {
+    "path": "evidence/round3/verification/Q102-Q96-closeout.json",
+    "sha256": "49396824e6ff9d2d7e5326d19e9121c87b0d042350a71ca988d9ed53f8a47e49"
+  },
+  "j1597_terminal_closeout": {
+    "path": "evidence/round3/verification/Q102/J1597/closeout.json",
+    "sha256": "23e87722e2d4a672b682de624df8de7ec8a478b90322e311684fdec19f1a99ff"
+  },
+  "launch_config": {
+    "path": "outputs/T83/secondpair-config.json",
+    "sha256": "835c9aa0136f3d277f5a07879b518e6aa1c97a4d9f09eb59932a86b589ce063e"
+  },
+  "integration_proof": {
+    "path": "outputs/T83/secondpair_integration_561bafe448da4f4298ff2d50d4897192/proof.json",
+    "sha256": "a13ea3bf4e66f8fec1125ffc78131358bd22bdc67b47a2301449ee19d6368593"
+  },
+  "lead_decision": {
+    "path": "evidence/round3/verification/Q101-decision.json",
+    "sha256": "3a765a7cc857c72fe9fd905a042ede9df5f8ce8f8fbf8b40cfb98f94dfe4b82f"
+  },
+  "source_hashes": {
+    "labs/round3/validation_secondpair.py": "61f1073abb4356b89ca82efe0b5668e13344a97269c21d952a20eaffdc9586be",
+    "labs/round3/validation_secondpair_capture.py": "9cb0fed9337ebe48dc882e72c1852c4ef2129d4acb8bfe484d8b48297b3f0f91",
+    "labs/round3/measurement_host.py": "3cd7dcfdfcedca1391fb85524a84c0e527aa6d5d4fb551b49653a333f0d4f126",
+    "labs/round3/host.py": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+    "labs/round3/candidate_lineage.py": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+    "labs/round3/heldout_recovery.py": "bab0332fb86ea63c3f21084dae66679f69d845466288f36122747202fe9c1cf9",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+    "harness/fsi_ft/cleanup.py": "417ac6fd31d448a37bca130e1a3ecc42845e3dc93dbc7bbdd50b5e428390213a",
+    "labs/round3/validation_resume.py": "868e80ba8a943bcafaba92f6fc273d88a7f25417ec7de4e0eee43d8c8055db86",
+    "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+    "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+    "labs/round3/resource_recovery.py": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+    "labs/round3/recover_grid.py": "98c998c98d6b598e368f9203a45895ffce861b84cdcb42bee2abaf2bed3f4a3b",
+    "labs/round3/recovery_guard.py": "a93526965a3494b3d6aeb6c5340671566cfdf70f2e52042a4c65104b3d45eb81",
+    "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+    "labs/round3/ledger.py": "6d187f12deee6472471231da96e9524d9125799eab66d1e847ca12b1cac8dc58",
+    "labs/round3/terminal_collection.py": "ac19802b49b7bfd7a0fd3a198ef7c43401a248ed7cb5690aa886536a770e5365",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "labs/round2/model_identity.py": "1cc81a30c42c72bef869803096aa40c1b1f9ca3a4c4fa00c4b01bacd47868598",
+    "labs/round2/scoped_host.py": "9951cace97a6b5ae0e753dea600a89a9d1dfb36c32eb994afddf55f4eedd425f",
+    "harness/fsi_ft/data.py": "1ae5061c60dbb3a67779c278917c527cb4c5fe063f837a275ab3efbce6940d40",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "labs/lab00/run_cloud.py": "26d9c4a6495e23f619c4e8b735bd6103d759f8d2e198f4542d62611f468749f5",
+    "labs/lab01/evaluate.py": "db7e39305654adf9432583cb86bb709187e9ea503857aa19f1d260cd544c42c8",
+    "labs/lab04/run_cloud.py": "d755de9886effe68fa25c8f8d337f9d154c12173bd8eabdd3be6e69966bcb95f",
+    "labs/round2/scoped_eval.py": "e8c1fac7650abbb09098951e945497a847c11a5d435011f03d23386808c8153a"
+  },
+  "committed_launch_files": {
+    "outputs/T83/secondpair-config.json": "835c9aa0136f3d277f5a07879b518e6aa1c97a4d9f09eb59932a86b589ce063e",
+    "outputs/T83/secondpair_continue_once.py": "ce81d56bc374027f7b5f3bf4d9ca0de56e896e2a06b4d2304fe5915eee4e9207",
+    "outputs/T83/secondpair_continue_group.py": "4edfbebf4b0db744eb3c76f7811cd870e1b2166fd706a2c01f358e01118ba9af",
+    "outputs/T83/secondpair_cleanup_race.py": "2811d7cdccd6f5e4a4ebeaba6bb076ee8d03df22f604641e983bae2d6387a0aa"
+  },
+  "operations": [
+    {
+      "candidate_id": "b-code-e1-lr03-bs1-r1",
+      "operation_id": "b-code-e1-cont2",
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont2/spec.json",
+        "sha256": "27c9ba1d6c18290cc3a79b3c65a9cd13d561c7e33e384d3fb037548535357db4"
+      },
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-cont2/registration.json",
+        "sha256": "2253998e03b64ab55237891e8240e81f6de60023931be8015a37fe38e6187514"
+      },
+      "remaining_requests": 406,
+      "remaining_by_sample": [
+        106,
+        300
+      ],
+      "retained_response_pairs": 194,
+      "capacity": 200,
+      "unknown_closures": 0
+    },
+    {
+      "candidate_id": "a-extract-e3-lr03-bs1-r1",
+      "operation_id": "a-extract-e3-cont2",
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont2/spec.json",
+        "sha256": "cd8b72ab1c2725341f32ae0f79cb10309e089f9e82a357286916c1554bc63900"
+      },
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-cont2/registration.json",
+        "sha256": "25f4284cd9886c1d9540ec93bf1c84e0e914072da235649902abd613ae589d23"
+      },
+      "remaining_requests": 322,
+      "remaining_by_sample": [
+        22,
+        300
+      ],
+      "retained_response_pairs": 278,
+      "capacity": 200,
+      "unknown_closures": 0
+    }
+  ],
+  "operational_admissions_absent": true,
+  "source_and_proof_checks_passed": true,
+  "actual_group_preflight": [
+    {
+      "operation_id": "b-code-e1-cont2",
+      "root_local_settings_loaded": true,
+      "parent_environment_bytes_equal": true,
+      "full_load_spec_passed": true,
+      "committed_registration_passed": true,
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597"
+    },
+    {
+      "operation_id": "a-extract-e3-cont2",
+      "root_local_settings_loaded": true,
+      "parent_environment_bytes_equal": true,
+      "full_load_spec_passed": true,
+      "committed_registration_passed": true,
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e"
+    }
+  ],
+  "active_host_count_observed": 0,
+  "shared_quota_checks": [
+    {
+      "requested": 400,
+      "available": 1000
+    }
+  ],
+  "deployment_get_rates_still_required_before_capture": true,
+  "finished_at": "2026-12-15T09:50:55.656009+00:00"
+}

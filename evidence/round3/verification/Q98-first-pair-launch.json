@@ -1,0 +1,72 @@
+{
+  "task": "T83",
+  "decision": "Q98",
+  "kind": "validation-launch-prerequisites",
+  "observed_at": "2026-12-14T15:09:48.353035+00:00",
+  "phase": "before_first_pair",
+  "accepted_milestone": {
+    "question": "Q98",
+    "accepted_by": "lead",
+    "answered_at": "2026-12-14T15:08:24+00:00",
+    "answer_sha256": "5337d05d8a72eaa5dc35c9eeb1c093836cdafb5567615b0130c011d530af72c0"
+  },
+  "launch_config_sha256": "f164874682a66fa2c43db89b90fd1311da66f7069a98d881bde1657fb7ff2a13",
+  "j1280_exact_absence": [
+    {
+      "candidate_id": "a-code-e2-lr03-bs1-r1",
+      "reconciliation": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e2-lr03-bs1-r1/lifecycle/J1280-reconciliation.json",
+        "sha256": "4acb4e1a63623009dca5b9c566d278a3e375f89a6c93ceb6757198c71bece053"
+      },
+      "closed_host": {
+        "path": "evidence/round3/recovery/bs1-r1/hosting/a-code-e2-lr03-bs1-r1/state.json",
+        "sha256": "9a9648e4176421ac34b78a6e82094b3064a7168ed1d61c79837d2c505597f344"
+      },
+      "absent_at": "2026-12-14T14:33:05.014246+00:00"
+    },
+    {
+      "candidate_id": "b-extract-e2-lr03-bs1-r1",
+      "reconciliation": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e2-lr03-bs1-r1/lifecycle/J1280-reconciliation.json",
+        "sha256": "6578b4ed58557826d614df0d13985c3e04f86bfc57ef6ce8f896385ca5b8e34f"
+      },
+      "closed_host": {
+        "path": "evidence/round3/recovery/bs1-r1/hosting/b-extract-e2-lr03-bs1-r1/state.json",
+        "sha256": "faee59cce36d5dfabe8c2cc59b9e4d6fe988f4e7a00b48021c143e96f70557f6"
+      },
+      "absent_at": "2026-12-14T12:49:12.244026+00:00"
+    }
+  ],
+  "maximum_simultaneous_hosts": 2,
+  "requested_operations": [
+    "a-extract-e2-cont1",
+    "b-extract-e1-cont1"
+  ],
+  "accounts": [
+    {
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "active_round3_host_count": 0,
+      "active_round3_hosts": []
+    },
+    {
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "active_round3_host_count": 0,
+      "active_round3_hosts": []
+    }
+  ],
+  "cloud_mutations": 0,
+  "inference_requests": 0,
+  "billing_queries": 0,
+  "live_host_rates_required_before_dispatch": {
+    "a-extract-e2-cont1": {
+      "request_per_minute": 400,
+      "tokens_per_minute": 400000
+    }
+  },
+  "status": "ready_for_exact_first_pair",
+  "active_host_count_before_each_first_pair_admission": [
+    0,
+    1
+  ],
+  "second_count_basis": "Zero live hosts observed; first-pair reservation counts the first host before the second. No other admission is permitted."
+}

@@ -1,0 +1,22 @@
+{
+  "target": "fsi-hc2-lora-88a",
+  "template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+  "base_model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+  "adapters": [
+    {"name": "fsi-hc2-rft10-88a", "model": "model_381d4bf8-10", "version": "1"},
+    {"name": "fsi-hc2-rft5-88a", "model": "model_381d4bf8-5", "version": "1"}
+  ],
+  "owner_task": "T88",
+  "lifetime_minutes": 100,
+  "max_usd": 30,
+  "usd_per_gpu_hour": 7.91,
+  "gpus": 2,
+  "accelerator": "H100_80GB",
+  "sku": "GlobalManagedCompute",
+  "capacity": 1,
+  "reasoning": {
+    "fsi-hc2-lora-88a": "low",
+    "fsi-hc2-rft10-88a": "low",
+    "fsi-hc2-rft5-88a": "low"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "task": "T83",
+  "decision": "Q94",
+  "at": "2026-12-14T14:12:15.216454+00:00",
+  "kind": "offline-prospective-supervisor-verification",
+  "job_id": "J1309",
+  "tests": 5,
+  "passed": 5,
+  "failed": 0,
+  "command": ".venv/Scripts/python.exe -X utf8 -u outputs/T83/test_q94_supervisor.py",
+  "test_output_sha256": "f7c429bc08622e2755aab5cbd37ae34d86213e94b11932048ca457240c2cd926",
+  "change": "The outer process supervisor respects each committed specification startup allowance when reserving cleanup and join time.",
+  "host_deadlines_changed": false,
+  "specifications_changed": false,
+  "old_bound_sources_changed": false,
+  "cloud_calls": 0,
+  "checks": [
+    "legacy 300-second allowance preserves prior budget",
+    "900-second delayed guard startup retains its full fixed horizon",
+    "mixed specifications use the largest complete guard horizon",
+    "exhausted launch slack refuses admission without renewal",
+    "latest admitted guard keeps 120 seconds to join after its fixed horizon"
+  ],
+  "limit": "Arithmetic and admission checks only; no live group was launched. Review, both prior cleanup receipts, and the two-host limit must be checked before launch. Public source files are arithmetic excerpts, not the operational launcher. Both original operational hashes and exact excerpt matches are recorded; no new live group was launched.",
+  "operational_source_hashes": {
+    "outputs/T83/continue_validation_group.py": "97835fb1445442ccc68387484cef8a37d1339d958dcf3d98ef4e8601526d35b5",
+    "outputs/T83/test_q94_supervisor.py": "e05e575f854737d3d845ad4f33d3de2b555c8c08d0a5cdedd903d251d6ecb7df"
+  },
+  "review_source_hashes": {
+    "evidence/round3/verification/Q94-continuation-group.py": "f7e0cf854db180251a32a19e9e9a258d677b0a79190991b7dcbf8e9fbfcbf72d",
+    "evidence/round3/verification/Q94-supervisor-tests.py": "ca7fdbf372eb73c83770fabe3be0c3c17ef9c0c852a5621a9c7565cb38966b9b"
+  },
+  "public_excerpt_verification": {
+    "job_id": "J1320",
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "test_output": "evidence/round3/verification/Q94-supervisor-excerpt-test-output.txt",
+    "test_output_sha256": "b183b8be92e89bf5ee6497f1f5f39a64557679a465043f061537e009f95e2dee",
+    "source_match_proof": {
+      "task": "T83",
+      "decision": "Q94",
+      "at": "2026-12-14T14:15:26.053605+00:00",
+      "kind": "public-arithmetic-excerpt-source-match",
+      "tests_executed": false,
+      "operational_sources": {
+        "outputs/T83/continue_validation_group.py": "97835fb1445442ccc68387484cef8a37d1339d958dcf3d98ef4e8601526d35b5",
+        "outputs/T83/test_q94_supervisor.py": "e05e575f854737d3d845ad4f33d3de2b555c8c08d0a5cdedd903d251d6ecb7df"
+      },
+      "archived_review_copies": {
+        "Q94-continuation-group.py": "97835fb1445442ccc68387484cef8a37d1339d958dcf3d98ef4e8601526d35b5",
+        "Q94-supervisor-tests.py": "e05e575f854737d3d845ad4f33d3de2b555c8c08d0a5cdedd903d251d6ecb7df"
+      },
+      "public_excerpts": {
+        "evidence/round3/verification/Q94-continuation-group.py": "f7e0cf854db180251a32a19e9e9a258d677b0a79190991b7dcbf8e9fbfcbf72d",
+        "evidence/round3/verification/Q94-supervisor-tests.py": "ca7fdbf372eb73c83770fabe3be0c3c17ef9c0c852a5621a9c7565cb38966b9b"
+      },
+      "exact_function_blocks": {
+        "supervisor_budget": {
+          "sha256": "1eb483f2f0bb9c6bcc5816d0520660b8ebd85df00486bef7029ace05cc597258",
+          "bytes_equal": true
+        },
+        "check_supervisor_launch": {
+          "sha256": "3707595f2a7ee77980ff09ef68cfaffde5d25c2928cdab408a85dd1c5f673e69",
+          "bytes_equal": true
+        }
+      },
+      "exact_test_method_blocks": {
+        "test_legacy_300_second_grace_keeps_original_outer_budget": "504c0283b57eeea078e2e70adf96de50f652bcfdf63be7ce33bad85ccc54a4d5",
+        "test_q94_guard_starting_after_900_seconds_keeps_its_full_horizon": "56f1e4e8ba83d1b0d78b2c57197228f5f1ffdb1e31d97792b3546c4f12e463bd",
+        "test_mixed_specs_use_the_largest_complete_guard_horizon": "e58a7ee8a06f79f6efa6051f3e7a750924484dfd21372175c2137776bad596ed",
+        "test_exhausted_admission_slack_refuses_launch_without_renewal": "c669dca352f80000c7e93fd9e74bbf8c384cdf416131fd119270a20dfea11bb9",
+        "test_latest_admitted_guard_retains_final_120_second_join_allowance": "b61999002937a5afdaf096b83ad38c7ccbfcb6c4cf7f120a27d9e7fa40887df7"
+      },
+      "test_method_count": 5,
+      "mocked_import_block_sha256": "ff0589285d0dca10bcca46d50159d5961578b1148a109c78af9a476f7e649da0",
+      "mocked_import_bytes_equal": true,
+      "scope": "Non-launching arithmetic only. The full operational launcher remains internal and non-published.",
+      "omitted_behaviors": [
+        "machine gate",
+        "guard/owner/capture orchestration",
+        "child supervision",
+        "cleanup",
+        "process management"
+      ],
+      "existing_receipts_and_test_output_changed": false,
+      "operational_sources_changed": false,
+      "cloud_calls": 0,
+      "hosting_started": false
+    },
+    "scope": "Exact arithmetic function text and five unchanged test bodies; no orchestration or cloud behavior."
+  },
+  "publication_correction": {
+    "at": "2026-12-14T14:16:22.333184+00:00",
+    "stopped_job": "J1319",
+    "stage": "publication_scan",
+    "finding_count": 4,
+    "commits_before_resolution": 0,
+    "scanner_changed": false,
+    "action": "Publish explicitly labelled non-launching arithmetic excerpts instead of the full internal launcher copies. Preserve full source hashes and both test runs.",
+    "old_generated_review_receipt_sha256": "a4fff65ce074d38c25048b2e46ecc39637edf0fc6919e39fd5b8b1cf66e0c1e8"
+  }
+}

@@ -1,5 +1,36 @@
 {
-  "checked_at": "2026-12-14T06:29:03Z",
+  "checked_at": "2026-12-14T14:14:54Z",
+  "task": "T87 HC-1, O35 (decision E part 2)",
+  "question": "Is there a request path for (a) the endpoint grader in agentic RFT on MAI-Code-1.1-Flash and (b) bring-your-own weights on Managed Compute, and was a request submitted?",
+  "status": "BLOCKED",
+  "submitted": [],
+  "endpoint_grader_request_path": "Not found. The portal model card and fine-tune wizard (the only place a request link could be) were not reachable: the automation profile's Foundry portal session is expired and re-sign-in stops at the Entra 'Enter password' page (last checked 14:09Z). No API, ARM catalog, registry or Microsoft Learn route publishes a request path or form. The job API's refusal is 'Endpoint grader is not supported in this region or subscription' (agentic-rft.json).",
+  "byo_weights_request_path": "Not found, and Microsoft Learn says the feature does not exist on Managed Compute yet: adapters must be Foundry fine-tuning outputs ('You can't yet import your own adapters', adapter-deployment overview, updated 17 Nov 2026), and Managed Compute deploys catalog models only. The portal could not be checked for a request link (same expired session). The only bring-your-own-weights route Learn documents is Fireworks on Foundry custom import, which has no access gate but runs on provisioned throughput, not Managed Compute.",
+  "routes_tried": [
+    {
+      "route": "Foundry portal in the automation browser profile (CDP 127.0.0.1:9531)",
+      "result": "Session expired: 'Your session seems to have expired... Sign in again' (06:48Z and again 14:09Z). 'Sign in again' stops at the Entra 'Enter password' page for the admin account; no silent SSO; no credentials typed. Earlier attempts (06:29Z-06:31Z) froze before rendering; at 06:44Z the card rendered signed out with no data."
+    },
+    {
+      "route": "Fine-tuning job API (agentic RFT probe)",
+      "result": "MAI-Code-1.1-Flash with an endpoint grader: HTTP 400 'Endpoint grader is not supported in this region or subscription'. The error gives no request path. No self-service preview flag in az feature list (Microsoft.CognitiveServices)."
+    },
+    {
+      "route": "ARM model catalog and azureml registries (az cognitiveservices model list; az ml model show for azure-mai/mai-code-1.1-flash and azureml-openai-oss/gpt-oss-120b)",
+      "result": "No request-access, gating or form field or URL; no capability flag for an endpoint grader, agentic RFT or bring-your-own weights (see arm_registry_route)."
+    },
+    {
+      "route": "Microsoft Learn and the pinned reference repo",
+      "result": "No published request path for the endpoint grader or agentic RFT; Managed Compute has no bring-your-own-weights route; Fireworks custom import is separate and ungated (see learn_route)."
+    }
+  ],
+  "recommended_option": "Per the lead's answer to Q92 (option b): record O35 as BLOCKED for T87 and move the portal request into HC-6 (T92), which uses a Python grader, so the endpoint grader is not on its critical path. If the automation profile gets a portal session later, the next session opens the MAI-Code-1.1-Flash card and the fine-tune wizard's grader step and submits any request flow there under O19 point 4. Bring-your-own weights needs no request for V2: Managed Compute serves only Foundry fine-tuning adapters today.",
+  "constraint_noted": {
+    "at": "2026-12-14T14:14:54Z",
+    "command": "coordinator env note-constraint \"<expired portal session in the automation profile; re-sign-in needs the admin password; no silent SSO; ARM, REST and SDK routes with Azure CLI tokens still work>\"",
+    "result": "Noted in this project's map."
+  },
+  "conclusion": "Not submitted. Nothing was sent to anyone. Every route an agent can use was tried: the portal (expired session, password required), the job API (refusal gives no request path), the ARM catalog and registries (no request field), and Microsoft Learn (no published path for the endpoint grader; no bring-your-own-weights route on Managed Compute). O35 is BLOCKED for the endpoint grader until a person signs the automation profile in to the portal; the request moves to HC-6 (T92). Bring-your-own weights on Managed Compute is not offered yet, so there is nothing to request.",
   "steps": [
     {
       "at": "2026-12-14T06:29:03Z",
@@ -25,10 +56,91 @@
       "at": "2026-12-14T06:48:00+00:00",
       "url_path": "https://ai.azure.com/ then login.microsoftonline.com/<redacted>/oauth2/v2.0/authorize",
       "what_was_seen": "In one new tab (closed afterwards), ai.azure.com showed 'Your session seems to have expired... Sign in again'. Selecting 'Sign in again' went to the Microsoft Entra sign-in page for the admin account, which asked for the password ('Enter password') and stayed there for 64 s. There was no silent single sign-on. No credentials were typed."
+    },
+    {
+      "at": "2026-12-14T14:09:26Z",
+      "url_path": "https://ai.azure.com/",
+      "what_was_seen": "Recheck (T87 resume, browser lease held): one new tab over plain CDP, read after 25 s, then closed. Title 'Microsoft Foundry'; body text 'Your session seems to have expired... Click Sign in again to refresh your session.' The portal session is still expired; nobody has signed the profile in since 06:48Z. Sign-in was not attempted again (it stops at the Entra password page)."
+    },
+    {
+      "at": "2026-12-14T14:12:00Z",
+      "url_path": "ARM catalog and azureml registries (az CLI, read-only)",
+      "what_was_seen": "See arm_registry_route: no request-access path, form URL or gating flag for the endpoint grader, agentic RFT or bring-your-own weights."
+    },
+    {
+      "at": "2026-12-14T14:14:00Z",
+      "url_path": "Microsoft Learn and the pinned reference repo (read-only)",
+      "what_was_seen": "See learn_route: no published request path or form for the endpoint grader or agentic RFT; Managed Compute has no bring-your-own-weights route; Fireworks custom import is a separate, ungated route on provisioned throughput."
     }
   ],
-  "endpoint_grader_request_path": "not found (not checked: portal page froze before rendering; the model card and fine-tune wizard grader step could not be inspected)",
-  "byo_weights_request_path": "not found (not checked: portal page froze before rendering; the Managed Compute deployment flow could not be inspected)",
-  "submitted": [],
-  "conclusion": "Not submitted. The automation profile's Foundry portal session has expired, and re-signing in needs the admin account's password (the Entra page stops at 'Enter password'), which no agent holds. Earlier attempts froze before rendering. Next step: someone with the password signs the automation profile in to ai.azure.com; then an agent opens the MAI-Code-1.1-Flash card and the fine-tune wizard's grader step and submits any request flow it shows. Nothing was submitted to anyone."
+  "arm_registry_route": {
+    "checked_at": "2026-12-14T14:12:00Z",
+    "commands": [
+      {
+        "command": "az cognitiveservices model list -l eastus2 --subscription <E7 build subscription> -o json",
+        "exit_code": 0,
+        "result": "358 catalog entries. MAI-Code-1.1-Flash 2026-09-15 (kinds AIServices and MAI): capabilities and finetuneCapabilities are FineTuneTokensMaxValue 2000000000, FineTuneTokensMaxValuePerExample 196608, agentsV2, blossomFineTune, chatCompletion, devTierFineTune, globalFineTune, responses; lifecycle Preview; SKUs GlobalStandard and DeveloperTier; modelCatalogAssetId azureml://registries/azure-mai/models/mai-code-1.1-flash/versions/2026-09-15. gpt-oss-120b versions 1-4 (kinds AIServices and MaaS): capabilities FineTuneTokensMaxValue 3000000000, agentsV2, area US, chatCompletion, globalFineTune; GenerallyAvailable; modelCatalogAssetId azureml://registries/azureml-openai-oss/models/gpt-oss-120b/versions/1.",
+        "request_access_or_gating_fields": "none: no field names or values matching request, gate, allow list, form, access, grader, agentic, endpoint or weights, and no URLs in either entry. No capability flag names an endpoint grader, agentic RFT or bring-your-own weights."
+      },
+      {
+        "command": "az ml model show --registry-name azure-mai --name mai-code-1.1-flash --version 2026-09-15 -o json",
+        "exit_code": 0,
+        "result": "tags include featureFlags 'AIServices.mai-code', modelCapabilities 'reasoning,streaming,agentsV2,fine-tuning', deploymentOptions 'UnifiedEndpointMaaS,Serverless API', lifecycle Preview, disable-maap true, maas-inference true, FinetuneDeprecationDate 12/09/2027; properties finetuning-tasks 'chat-completion'.",
+        "request_access_or_gating_fields": "no request-access, gating or form URL. URLs present are only the pricing link (aka.ms/MAIModelPricing), the Microsoft Product Terms, the preview supplemental terms, aka.ms/DirectfromAzure, the public data card PDF and the model's storage path. featureFlags 'AIServices.mai-code' is a catalog display flag for the model family, not a grader or agentic-RFT flag. No grader capability field."
+      },
+      {
+        "command": "az ml model show --registry-name azureml-openai-oss --name gpt-oss-120b --version 1 -o json",
+        "exit_code": 0,
+        "result": "tags include modelCapabilities 'agentsV2,reasoning,streaming,fine-tuning', deploymentOptions 'UnifiedEndpointMaaS,MaaP,Serverless API,Instant', inference_compute_allow_list (five H100/A100 VM SKUs: the Managed Compute SKU list, not an access list), lifecycle Generally Available; properties finetuning-tasks 'chat-completion', SharedComputeCapacityEnabled.",
+        "request_access_or_gating_fields": "no request-access, gating or form URL; no grader or bring-your-own-weights field. URLs present are pricing, terms, the gpt-oss model card and the GitHub repo only."
+      }
+    ],
+    "conclusion": "The ARM catalog and the azureml registries publish no request-access path, form URL or capability flag for the endpoint grader, agentic RFT or bring-your-own weights on either model."
+  },
+  "learn_route": {
+    "checked_at": "2026-12-14T14:14:00Z",
+    "pages": [
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/openai/how-to/reinforcement-fine-tuning",
+        "updated_at": "2026-10-29",
+        "access_text": "Prerequisite: 'A Foundry resource with an RFT-supported model and training region, including any required model access approval.' The grader table lists string comparison, text similarity, model, Python and Multi-Grader only. No endpoint grader, no agentic RFT (tools) section and no request-access path or form."
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/fine-tuning/overview",
+        "updated_at": "2026-11-17",
+        "access_text": "Only two gated items are published: Programmed Training ('requires explicit access approval. Request access through the preview sign-up form', https://aka.ms/foundry-interactive-training-signup, already granted to this project in T11) and footnote 2 'GPT-5 reinforcement fine-tuning requires an invitation. Contact your Microsoft account team for enrollment.' Nothing for the endpoint grader, agentic RFT or bring-your-own weights. MAI-Code-1.1-Flash (preview): Managed Training RFT, Global and Developer. gpt-oss-120b (preview): Managed Training SFT and RFT, Global and Developer, Managed compute serving."
+      },
+      {
+        "url": "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/04-agentic-rft",
+        "updated_at": "pinned commit 295bda3",
+        "access_text": "The pinned reference repo's agentic RFT samples (01-agentic-rft-tools, 02-retail-agent-capstone) name no access request path. A web search also returned a folder on the public repo's main branch named 'Demos/Agentic_RFT_PrivatePreview' that mentions endpoint-based graders; it is not in the pinned commit, was not opened, and the search excerpt names no request path. Not a request route."
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview",
+        "updated_at": "2026-11-17",
+        "access_text": "'This article applies only to LoRA adapters produced as the output of fine-tuning in Foundry. You can't yet import your own adapters.' Compatibility list: 'The adapter is a registered output of a Foundry fine-tuning job.'"
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+        "updated_at": "2026-11-17",
+        "access_text": "Managed compute deploys models from the Hugging Face Collection in the catalog (azure-huggingface registry) with Microsoft-staged weights ('Upload weights to secure Azure storage' is a step in Microsoft's curation pipeline, not a customer upload). No bring-your-own-weights path and no request form; the only request flow is Managed compute quota (Manage > Quota > Managed compute > Request quota)."
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/how-to/deploy-models-managed",
+        "updated_at": "2026-11-17",
+        "access_text": "Deploys catalog models only; no custom-weights or request-access text."
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/foundry/how-to/fireworks/import-custom-models",
+        "updated_at": "2026-11-25",
+        "access_text": "Custom model import ('also known as bring your own weights') exists for Fireworks on Foundry, not Managed Compute: register in the portal (Build > Models > Generate upload command) or 'azd ai models create', deploy on provisioned throughput (GlobalProvisionedManaged). Weights must match supported Fireworks base models. No request form; the only form linked is Fireworks quota (https://aka.ms/fireworks-quota). Not checked live by HC-1 (it needs PTU and is outside the V2 Managed Compute lane)."
+      }
+    ],
+    "searches": [
+      "learn.microsoft.com: 'Microsoft Foundry agentic reinforcement fine-tuning endpoint grader request access' (no page documents an endpoint grader or its access path)",
+      "learn.microsoft.com and github.com: 'Foundry agentic RFT tools server_url max_episode_steps endpoint grader' (no public request path)",
+      "learn.microsoft.com: 'Microsoft Foundry managed compute bring your own weights custom model weights deploy request access' (Managed Compute: catalog only; Fireworks: custom import)"
+    ],
+    "conclusion": "Microsoft Learn publishes no request path or form for the endpoint grader or agentic RFT, and no bring-your-own-weights route on Managed Compute (adapters must be Foundry fine-tuning outputs; 'You can't yet import your own adapters'). The only bring-your-own-weights route is Fireworks on Foundry custom import, which has no access gate but runs on provisioned throughput, not Managed Compute."
+  }
 }

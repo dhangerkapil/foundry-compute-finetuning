@@ -105,6 +105,33 @@ not invoices. [Paid-operation ledger](../../evidence/SPEND.md),
 [cleanup receipts](../../evidence/RESOURCES.md),
 [Microsoft Foundry cost management](https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management).
 
+### Round 3 time-boxed outcome
+
+Round 3 is **not completed (time-boxed)**. Training produced candidates after
+batch-size recovery. All registered outcomes, including failures, remain
+reported. Some validation captures completed, but the full validation and
+selection process did not. No round-3 epoch was validly selected. The
+sealed-v3 and frozen-test paired comparisons were not run, so no round-3
+gain is claimed ([time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
+
+The round-3 design uses document packets and multiple labels where the
+scenario needs them. A coder may need to reconcile a message sequence or
+code several issues in one case. Merchant category coding keeps one primary
+category. This changes the task beyond memorising one cue for one label;
+it does not establish a tuning gain
+(packet specification (internal build note omitted),
+[measured complexity](../../evidence/round3/complexity.md)).
+
+| Round | Coding evidence to read | Limit |
+|---|---|---|
+| 1 | [Track A](../../evidence/lab02/trackA/scorecard.md) and [Track B](../../evidence/lab02/trackB/scorecard.md), synthetic and realistic results | Keep the original serving qualification and small realistic-set limits |
+| 2 | [Scoped scorecard](../../evidence/round2/scorecard.md), B-code | Favorable sealed-v2 comparison did not carry over to the small realistic set; A-code was outside the measured scope |
+| 3 | [Time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md), both coding packs | Validation-only evidence; no selected model or held-out paired interval |
+
+Allow five minutes to read the final report offline. This reading step buys
+no inference and creates no resource. Validation scores cannot substitute
+for a held-out result or establish an auto-coding gain.
+
 ## Do
 
 ### 1. Select the track and inspect the taxonomy
@@ -369,7 +396,30 @@ label, or choose a new setting because of its held-out score. All scoped
 hosts are already deleted; [the round-2 guide](../../labs/round2/README.md)
 documents the original capture and cleanup entry points.
 
+### 8. Read the round-3 outcome
+
+**Do this.** Open the [time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)
+and read the A-code and B-code rows beside the round-1 and round-2 evidence.
+From the repository root:
+
+```powershell
+Get-Content evidence/round3/TIMEBOXED-RESULTS.md
+```
+
+**You should see.** Training and validation outcomes, their limits, and
+uncompleted comparisons labelled **not completed (time-boxed)**.
+
+**What just happened.** You read the saved outcome without calling a model
+or changing selection. Earlier measured results remain separate from the
+round-3 validation evidence.
+
+**If it goes wrong.** Use the repository copy that includes the final report.
+Do not treat completed training or a partial validation score as evidence
+that the coder improves held-out accuracy or auto-coding precision.
+
 ## Sources
+
+- [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md), packet specification (internal build note omitted) and [measured complexity](../../evidence/round3/complexity.md).
 
 - [Final round-2 scorecard](../../evidence/round2/scorecard.md), [scoped measurement guide](../../labs/round2/README.md) and [report renderer](../../labs/round2/scoped_report.py).
 

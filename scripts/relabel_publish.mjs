@@ -78,6 +78,24 @@ function walk(root, dir, files) {
 const PATH_LABELS = { agentbus: 'coordination', codex: 'agent_b', claude: 'agent_a', kapil: 'owner' };
 const PATH_NAME = /(^|[/._-])(agentbus|codex|claude|kapil)(?=[/._-]|$)/gi;
 
+function readBlobs(source, shas) {
+  const blobs = new Map();
+  const unique = [...new Set(shas)];
+  if (!unique.length) return blobs;
+  const out = execFileSync('git', ['-C', source, 'cat-file', '--batch'], { input: unique.join('\n') + '\n', maxBuffer: 2 ** 31 - 1 });
+  let at = 0;
+  while (at < out.length) {
+    const eol = out.indexOf(0x0a, at);
+    const [sha, type, size] = out.subarray(at, eol).toString('utf8').split(' ');
+    if (type !== 'blob') throw new Error(`git cat-file --batch: ${sha} is ${type}`);
+    const start = eol + 1;
+    blobs.set(sha, Buffer.from(out.subarray(start, start + Number(size))));
+    at = start + Number(size) + 1;
+  }
+  for (const sha of unique) if (!blobs.has(sha)) throw new Error(`git cat-file --batch: missing ${sha}`);
+  return blobs;
+}
+
 function relabelStage(root, source) {
   const changed = [];
   const kept = [];
@@ -100,11 +118,17 @@ function relabelStage(root, source) {
       const m = line.match(/^\d+ blob ([0-9a-f]{40})\t(.+)$/);
       if (m) head.set(m[2], m[1]);
     }
+    const pending = [];
     for (const rel of files) {
       if (rel === RECORD || !head.has(rel) || !TEXT.test(rel)) continue;
       const buf = fs.readFileSync(path.join(root, rel));
-      if (digests(buf).blob === head.get(rel)) continue;
-      const original = execFileSync('git', ['-C', source, 'cat-file', 'blob', head.get(rel)], { maxBuffer: 256 << 20 });
+      if (digests(buf).blob !== head.get(rel)) pending.push({ rel, buf });
+    }
+    // One git process for every committed blob: spawning one per file can exhaust process start-up
+    // resources in a detached job (Windows status 0xC0000142).
+    const blobs = readBlobs(source, pending.map((p) => head.get(p.rel)));
+    for (const { rel, buf } of pending) {
+      const original = blobs.get(head.get(rel));
       exported.set(rel, sha256(original));
       const by = citedBy(rel, original, index);
       if (!by.length) continue;

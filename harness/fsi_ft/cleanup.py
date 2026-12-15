@@ -9,7 +9,7 @@ from typing import Any
 
 HEADER = "| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |"
 SEPARATOR = "|---|---|---|---|---|---|"
-DONE = {"deleted", "cancelled", "canceled", "already_absent", "terminal"}
+DONE = {"deleted", "cancelled", "canceled", "already_absent", "terminal", "create_rejected", "not_sent", "not_owned"}
 ALIASES = {"deployment": "deployment", "serverless deployment": "deployment",
            "fine-tuning job": "job", "training job": "job", "job": "job",
            "uploaded file": "file", "file": "file"}
@@ -69,14 +69,27 @@ def read_registry(path: str | Path = "evidence/RESOURCES.md") -> list[Resource]:
 
 
 def record_resource(name: str, resource_type: str, *, owner_task: str,
-                    delete_by: str | None = None, registry: str | Path = "evidence/RESOURCES.md") -> None:
-    """Append the receipt after creation; no connection identifiers are stored."""
+                    delete_by: str | None = None, registry: str | Path = "evidence/RESOURCES.md",
+                    status: str = "active", created: str | None = None) -> None:
+    """Append the receipt after creation; no connection identifiers are stored.
+
+    ``status`` is ``active`` unless the creation itself is uncertain (for example
+    ``create_outcome_unknown``); any status outside DONE keeps the row in the sweep.
+    ``create_rejected`` (a definite refusal: nothing was created), ``not_sent``
+    (the row was written but the create never left) and ``not_owned`` (the live
+    resource under this name is no longer the one created, so it is left alone)
+    close the row. ``created`` lets a
+    caller write the stamp it already saved, so it can find its own row again.
+    """
     kind = ALIASES.get(resource_type.lower(), resource_type.lower())
-    if not all(isinstance(v, str) and v.strip() and "|" not in v and "\n" not in v for v in (name, kind, owner_task)):
+    if not all(isinstance(v, str) and v.strip() and "|" not in v and "\n" not in v
+               for v in (name, kind, owner_task, status)):
         raise ValueError("Resource receipt fields must be nonempty single-line values")
     now = datetime.now(UTC)
+    created = created or now.isoformat(timespec="seconds")
     deadline = delete_by or (now + timedelta(hours=24)).isoformat(timespec="seconds")
-    datetime.fromisoformat(deadline.replace("Z", "+00:00"))
+    for stamp in (created, deadline):  # also refuses a pipe or newline that would break the table
+        datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     path = Path(registry)
     path.parent.mkdir(parents=True, exist_ok=True)
     current = read_registry(path)
@@ -86,10 +99,21 @@ def record_resource(name: str, resource_type: str, *, owner_task: str,
         path.write_text("# Workshop resources\n\n" + HEADER + "\n" + SEPARATOR + "\n", encoding="utf-8")
     text = path.read_bytes().decode("utf-8")
     newline = "\r\n" if text.endswith("\r\n") else "\n"
-    # Use a separate canonical table when the preceding prose/table differs.
-    if not text.rstrip().endswith("|") or HEADER not in text:
+    # Only the final table governs appended rows; an older canonical table
+    # does not make a later foreign table safe to append to.
+    trailing = []
+    for line in reversed(text.rstrip().splitlines()):
+        if not line.lstrip().startswith("|"):
+            break
+        trailing.append(line.strip())
+    last_header = None
+    for index, line in enumerate(trailing[:-1]):
+        if all(re.fullmatch(r":?-+:?", cell) for cell in _cells(line)):
+            last_header = trailing[index + 1]
+            break
+    if last_header != HEADER:
         text += newline * 2 + HEADER + newline + SEPARATOR + newline
-    text = text.rstrip("\r\n") + newline + f"| {name} | {kind} | {now.isoformat(timespec='seconds')} | {owner_task} | {deadline} | active |" + newline
+    text = text.rstrip("\r\n") + newline + f"| {name} | {kind} | {created} | {owner_task} | {deadline} | {status} |" + newline
     path.write_bytes(text.encode("utf-8"))
 
 

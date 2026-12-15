@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "fixture-only-replay-repair-outcome",
+  "status": "stopped_synthetic_verification_incomplete",
+  "real_candidate_replays": 0,
+  "model_calls": 0,
+  "cloud_calls": 0,
+  "selection_performed": false,
+  "candidate_byte_equality_established": false,
+  "actual_intent_semantics_verified": false,
+  "real_replay_enabled": false,
+  "further_attempts_planned": false,
+  "outcomes": [
+    {
+      "status": "passed",
+      "checked_cases": 5,
+      "scope": "Windows read-only lock compatibility",
+      "job": "J1742"
+    },
+    {
+      "status": "cancelled_incomplete",
+      "duration_minutes_about": 8,
+      "job": "J1746",
+      "completed_test_count": null
+    },
+    {
+      "status": "failed_timeout",
+      "ended_at": "2026-12-15T16:59:14Z",
+      "fixed_worker_limit_minutes": 15,
+      "job": "J1750",
+      "completed_test_count": null,
+      "last_observed_progress_percent": 85,
+      "exit_code": 1
+    },
+    {
+      "status": "done",
+      "exit_code": 0,
+      "scope": "final report only",
+      "job": "J1754"
+    }
+  ],
+  "byte_catalog": {
+    "journal_files": 1200,
+    "locks_present": 4,
+    "sha256": "9dfc903cf4c98b21c10e7112b7435c53d2a9046f8e1f5bcba338e4318cd4ff08",
+    "exact_lock_paths": 8,
+    "locks_absent": 4,
+    "proves_correct_intent_contents": false
+  },
+  "source_checks": {
+    "boundary_source_sha256": "70602ebbe63c125f1466006836c7928f51c1cac8caf8d3420e352b764fd3a053",
+    "historical_source_files_rechecked": 92,
+    "independent_source_review": "draft findings fixed; not a complete fixture-suite pass or replay approval"
+  },
+  "conclusion": "The full fixture suite did not finish within its fixed time limit. The proposal remains inactive. Replay verification of the three historical candidates remains incomplete. No real replay or selection followed."
+}
