@@ -6,14 +6,26 @@
 // track:  A (payments and capital markets), B (banking and insurance) or both.
 // time:   only where the page has no computed time; labs take theirs from the lab metadata block,
 //         other pages default to a reading time computed from the page.
-// cost:   labs only, a short form of the lab's own "Estimated cost" line. Every USD figure must appear there.
+// cost:   labs and the Managed Compute and MAI pages: a short form of the page's own "Estimated cost" line.
+//         Every USD figure must appear there.
 // notebooks: rendered notebook pages (under docs/) that the topic runs.
+// soon:   pages a tab will hold that are not on the site yet ({ page, title, description }). They show as
+//         'Coming soon' cards with no link and no status. The build fails once a 'soon' page is built,
+//         so its entry moves to HUB_PAGES when the page is published.
 
 export const HUB_TABS = [
   { id: 'get-started', label: 'Get started', dirs: ['get-started'], pages: ['intro.md'], category: '/category/get-started', blurb: 'The overview, agenda, setup and readiness checks, cost and clean-up, and the environments.' },
   { id: 'concepts', label: 'Concepts', dirs: ['concepts'], category: '/category/concepts', blurb: 'When fine-tuning is worth it, which training type to use and where it runs, governance, and how to read the evidence.' },
   { id: 'use-cases', label: 'Use cases', dirs: ['use-cases'], category: '/category/use-cases', blurb: 'Six worked example use cases from financial services: the business problem, the measured result and the labs that build each one.' },
   { id: 'labs', label: 'Labs', dirs: ['labs'], category: '/category/labs', blurb: 'Hands-on labs. Each explains the topic first, then gives numbered steps linked to the notebook or code they run.', groups: ['Both tracks', 'Track A', 'Track B', 'Optional previews'] },
+  { id: 'managed-compute', label: 'Managed Compute', dirs: ['managed-compute'], category: '/category/managed-compute', blurb: 'Open-weight models on GPUs you deploy in Microsoft Foundry: deploy and call one, serve several LoRA adapters on one deployment, then measure its operations and cost.' },
+  {
+    id: 'mai', label: 'MAI models', dirs: ['mai'], category: '/category/mai-models', blurb: 'The Microsoft AI (MAI) models in Microsoft Foundry: what each one does, which one you can fine-tune, and how to call it.',
+    soon: [
+      { page: 'mai/mai-02-fine-tune-mai-code-with-rft.md', title: 'MAI-2: RFT on MAI-Code', description: 'Fine-tune MAI-Code-1.1-Flash with reinforcement fine-tuning and a unit-test grader, then read an honest before-and-after comparison.' },
+      { page: 'mai/mai-03-mai-agent-hill-climb.md', title: 'MAI-3: MAI agent hill-climb', description: 'Improve a tool-using code-repair agent on an MAI model one justified step at a time, with a sealed check at the end.' },
+    ],
+  },
   { id: 'results', label: 'Results', dirs: ['results'], category: '/category/results', blurb: 'One scorecard per lab. Labs 0 to 3D compare the untuned and fine-tuned model with paired 95% intervals; Lab 4 reports tuned results only.' },
   { id: 'facilitator', label: 'Facilitator guide', dirs: ['facilitator'], category: '/category/facilitator-guide', blurb: 'The runbook, per-lab notes, troubleshooting and the capstone decision record.' },
   { id: 'reference', label: 'Reference', dirs: ['reference'], category: '/category/reference', blurb: 'Sources, prices and limits, the harness API and command line, and the FAQ.' },
@@ -55,6 +67,13 @@ export const HUB_PAGES = {
   'labs/lab02-preview.md': { effort: 'L', track: 'both', group: 'Optional previews', cost: 'USD 0', notebooks: [nb('lab02/lab02_preview_rft')] },
   'labs/day03-preview.md': { effort: 'M', track: 'both', group: 'Optional previews', cost: 'USD 0 offline', notebooks: [nb('preview/day03_programmed_training')] },
   'labs/lab06.md': { effort: 'M', track: 'both', group: 'Optional previews', cost: 'USD 0 offline; USD 5 optional integration estimate', notebooks: [nb('lab06/lab06_optional')] },
+  'labs/rle-preview.md': { effort: 'M', track: 'both', group: 'Optional previews', cost: 'USD 0 offline; about USD 220 paid path', notebooks: [nb('rle01/rle01_fsi_desk')] },
+
+  'managed-compute/mc-01-deploy-and-call.md': { effort: 'M', track: 'both', time: '50 minutes', cost: 'About USD 1.5 to 3 per run', notebooks: [nb('mc01/mc01_deploy_and_call')] },
+  'managed-compute/mc-02-lora-multi-lora.md': { effort: 'M', track: 'both', time: '60 minutes', cost: 'About USD 9 to 13 per run', notebooks: [nb('mc02/mc02_lora_multi_lora')] },
+  'managed-compute/mc-03-operations-economics.md': { effort: 'M', track: 'both', time: '45 minutes', cost: 'Saved evidence runs locally; live GPUs about USD 15.82 an hour', notebooks: [nb('mc03/mc03_operations_economics')] },
+
+  'mai/mai-01-meet-the-mai-models.md': { effort: 'M', track: 'both', time: '30 minutes', cost: 'About USD 0.01 per run', notebooks: [nb('mai01/mai01_meet_the_mai_models')] },
 
   'results/lab00.md': { effort: 'L', track: 'both' },
   'results/lab01-track-a.md': { effort: 'L', track: 'A' },

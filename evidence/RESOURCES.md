@@ -842,3 +842,8 @@ The GET-only inventory completed at 2026-12-15T21:19:42.163593+00:00. It enumera
 No T90 training job or adapter was created. The final slot-1 workers J1800/J1801 failed before arm and retired with cloud admission impossible; all six original processes were observed absent. The original stderr, process and retirement receipts remain unchanged. The watchdogs' `cleanup_confirmed: false` is preserved and is not a cloud-cleanup claim. [Original terminal evidence](v2/hc4/training-preflight-90c-final.json).
 
 All seven slots are **not completed (time-boxed)** under Q158/O49, with zero training spend and no fine-tuning gain claimed. [Outcome records](v2/hc4/timebox-outcomes.json), [spend disposition](SPEND.md).
+
+
+| Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
+|---|---|---|---|---|---|
+| fsi-lab03-optmodel-91a | deployment | 2026-12-15T23:16:21+00:00 | T91 | 2026-12-17T11:16:21+00:00 | active |

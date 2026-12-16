@@ -4,6 +4,7 @@ Run from the repository root:
     python -m labs.lab03_agents.serving deploy --role specialist --hours 48
     python -m labs.lab03_agents.serving smoke --lab 3A
     python -m labs.lab03_agents.serving release --role specialist
+    python -m labs.lab03_agents.serving reconcile --role optimizer   # F952: when the local clock ran ahead
     python -m labs.lab03_agents.serving sweep      # the t91-serving-sweep monitor, every 10 minutes
 
 Three roles. The specialist is gpt-oss-120b Global Standard, called by the
@@ -31,6 +32,7 @@ import argparse
 from datetime import UTC, datetime, timedelta
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -116,18 +118,90 @@ def proof(latest: dict) -> str | None:
     unchanged by any later poll (a different createdAt in the final result means the deployment was replaced).
     PUT is create-or-update, so an identity older than the PUT is a deployment that already existed: no proof.
     Receipts written before create_identity existed (the two R0 deployments) prove it by a creation time
-    strictly after their intent."""
+    strictly after their intent.
+
+    The stamps are local and createdAt is the service's, so a local clock running ahead can put the PUT stamp
+    after the creation (F952: 3 seconds on 15 December). Then the only other proof is a reconciliation against
+    the service's own record (``reconcile``): the saved identity, unchanged, inside the window's single
+    deployment write, which created the deployment."""
     create, saved = latest.get("create") or {}, latest.get("create_identity")
     if saved is not None:
         if not saved.get("put_sent") or not saved.get("created_at"):
             return None
+        final = create.get("created_at")
+        if final not in (None, saved["created_at"]):
+            return None
         made = _utc(saved["created_at"])
         if made <= _utc(latest["intent_at"]) or (saved.get("put_at") and made < _utc(saved["put_at"])):
-            return None
-        final = create.get("created_at")
-        return saved["created_at"] if final in (None, saved["created_at"]) else None
+            check = latest.get("ownership_reconciliation") or {}
+            proven = check.get("result") == "proven" and check.get("created_at") == saved["created_at"]
+            return saved["created_at"] if proven else None
+        return saved["created_at"]
     final = create.get("created_at")
     return final if final and _utc(final) > _utc(latest["intent_at"]) else None
+
+
+def _instant(text: str) -> datetime:
+    """An ARM or local ISO time to the microsecond, as UTC."""
+    head, _, rest = text.replace("+00:00", "").rstrip("Z").partition(".")
+    return datetime.fromisoformat(head[:19]).replace(tzinfo=UTC, microsecond=int((rest + "000000")[:6]))
+
+
+def signed_in() -> str:
+    """The account az is signed in with, compared with the write's caller and never written down."""
+    out = RUN([shutil.which("az") or "az", "account", "show", "--query", "user.name", "-o", "tsv"], capture_output=True, text=True,
+              timeout=120, check=True)
+    return out.stdout.strip().lower()
+
+
+def write_events(name: str, start: datetime, end: datetime) -> list[dict]:
+    """The ARM activity log's deployment writes for this name between start and end, in service time."""
+    conf = settings()
+    out = RUN([shutil.which("az") or "az", "monitor", "activity-log", "list", "--subscription", conf.subscription_id,
+               "--resource-group", conf.resource_group, "--start-time", start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "--end-time", end.strftime("%Y-%m-%dT%H:%M:%SZ"), "--query",
+               "[?operationName.value=='Microsoft.CognitiveServices/accounts/deployments/write']", "-o", "json"],
+              capture_output=True, text=True, timeout=300, check=True)
+    events = []
+    for item in json.loads(out.stdout or "[]"):
+        if (item.get("resourceId") or "").lower().endswith("/deployments/" + name.lower()):
+            events.append({"t": item["eventTimestamp"], "status": (item.get("status") or {}).get("value"),
+                           "substatus": (item.get("subStatus") or {}).get("value"),
+                           "caller": (item.get("caller") or "").lower(), "operation": item.get("correlationId")})
+    return events
+
+
+def reconcile(latest: dict) -> dict | None:
+    """Check a PUT this lifecycle sent against the activity log when the local stamps cannot prove it (F952).
+
+    Proven only when the window from 15 minutes before the intent to 15 minutes after the create outcome
+    holds exactly one write operation on this name, by the signed-in account, that succeeded with status
+    Created (the service made a new deployment, so nothing of that name existed before it), and the saved
+    creation time lies between that write's start and its success. A second write in the window (another
+    create, or an update), an update status, or a creation time outside the write leaves it unproven. The
+    original identity and stamps are kept; the check is added beside them."""
+    saved = latest.get("create_identity") or {}
+    if not saved.get("put_sent") or not saved.get("created_at"):
+        return None
+    start = _utc(latest["intent_at"]) - timedelta(minutes=15)
+    end = _utc((latest.get("create") or {}).get("at") or latest["intent_at"]) + timedelta(minutes=15)
+    events = write_events(latest["name"], start, end)
+    operations = {e["operation"] for e in events}
+    check = {"at": stamp(), "source": "ARM activity log", "window": [start.isoformat(), end.isoformat()],
+             "writes": len(operations), "created_at": saved["created_at"], "result": "not_proven"}
+    if len(operations) == 1 and None not in operations:
+        began = [e for e in events if e["status"] == "Started"]
+        done = [e for e in events if e["status"] == "Succeeded"]
+        if len(began) == 1 and len(done) == 1:
+            made = _instant(saved["created_at"])
+            check.update({"write_started": began[0]["t"], "write_succeeded": done[0]["t"],
+                          "substatus": done[0]["substatus"],
+                          "caller_is_signed_in_account": {e["caller"] for e in events} == {signed_in()}})
+            if (check["substatus"] == "Created" and check["caller_is_signed_in_account"]
+                    and _instant(began[0]["t"]) <= made <= _instant(done[0]["t"])):
+                check["result"] = "proven"
+    latest["ownership_reconciliation"] = check
+    return check
 
 
 def absent_or_unknown(name: str) -> dict:
@@ -199,6 +273,10 @@ def release(role: str) -> dict | None:
         return None
     create = latest.get("create") or {}
     known = proof(latest)
+    if (not known and create.get("outcome") != "refused" and "ownership_reconciliation" not in latest
+            and reconcile(latest) is not None):
+        save(role, items)  # the check is kept whatever it finds
+        known = proof(latest)
     if create.get("outcome") == "refused":
         value = {"status": "not_owned", "reason": "the create was refused, so nothing of ours exists"}
     elif not known:
@@ -313,6 +391,8 @@ def main(argv=None):
     p.add_argument("--hours", type=float, required=True)
     p = sub.add_parser("release")
     p.add_argument("--role", choices=sorted(ROLES), required=True)
+    p = sub.add_parser("reconcile")
+    p.add_argument("--role", choices=sorted(ROLES), required=True)
     sub.add_parser("sweep")
     p = sub.add_parser("smoke")
     p.add_argument("--lab", choices=["3A", "3D"], required=True)
@@ -321,6 +401,13 @@ def main(argv=None):
         print(json.dumps(deploy(args.role, args.hours), indent=1))
     elif args.command == "release":
         print(json.dumps(release(args.role), indent=1))
+    elif args.command == "reconcile":
+        items = lifecycles(args.role)
+        latest = items[-1] if items and "deleted" not in items[-1] else None
+        check = reconcile(latest) if latest else None
+        if check is not None:
+            save(args.role, items)
+        print(json.dumps(check, indent=1))
     elif args.command == "sweep":
         sweep()
     else:

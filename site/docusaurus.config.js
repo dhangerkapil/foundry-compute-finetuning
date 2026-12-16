@@ -61,12 +61,14 @@ const config = {
         title: 'Foundry fine-tuning workshop',
         logo: { alt: 'Workshop logo', src: 'img/favicon.svg' },
         items: [
-          { type: 'docSidebar', sidebarId: 'workshop', position: 'left', label: 'Docs' },
-          { to: '/category/get-started', label: 'Get started', position: 'left' },
-          { to: '/category/labs', label: 'Labs', position: 'left' },
-          { to: '/category/results', label: 'Results', position: 'left' },
-          { to: '/facilitator/runbook', label: 'Delivery guide', position: 'right' },
-          { href: repoUrl, label: 'GitHub', position: 'right' },
+          // Kept to what fits beside the full title from 997 px (where the menu stops collapsing) upward:
+          // the docs sidebar is on every page, and the delivery guide is in the footer and the board.
+          { to: '/category/get-started', label: 'Get started', position: 'left', activeBaseRegex: '/(get-started/|category/get-started/?$)' },
+          { to: '/category/labs', label: 'Labs', position: 'left', activeBaseRegex: '/(labs/|category/labs/?$)' },
+          { to: '/managed-compute/mc-01-deploy-and-call', label: 'Managed Compute', position: 'left', activeBaseRegex: '/(managed-compute/|category/managed-compute/?$)' },
+          { to: '/mai/mai-01-meet-the-mai-models', label: 'MAI models', position: 'left', activeBaseRegex: '/(mai/|category/mai-models/?$)' },
+          { to: '/category/results', label: 'Results', position: 'left', activeBaseRegex: '/(results/|category/results/?$)' },
+          { href: repoUrl, position: 'right', className: 'header-github-link', 'aria-label': 'Source on GitHub' },
         ],
       },
       footer: {
@@ -79,8 +81,11 @@ const config = {
               { label: 'Overview', to: '/overview' },
               { label: 'Get started', to: '/category/get-started' },
               { label: 'Labs', to: '/category/labs' },
+              { label: 'Managed Compute', to: '/category/managed-compute' },
+              { label: 'MAI models', to: '/category/mai-models' },
               { label: 'Results', to: '/category/results' },
               { label: 'Reading the evidence', to: '/concepts/04-reading-the-evidence' },
+              { label: 'Delivery guide', to: '/facilitator/runbook' },
             ],
           },
           {

@@ -49,6 +49,8 @@
 /* Tabs */
 .tabs { position: relative; display: flex; gap: .2rem; overflow-x: auto; border-bottom: 2px solid var(--ifm-color-emphasis-200); scrollbar-width: thin; }
 .tab { position: relative; flex: none; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: .6rem .9rem; font: inherit; font-weight: 600; color: var(--ifm-color-emphasis-700); cursor: pointer; display: flex; gap: .45rem; align-items: center; }
+/* Desktop: the tabs wrap onto a second row rather than hiding the last ones behind a scrollbar. */
+@media (min-width: 997px) { .tabs { flex-wrap: wrap; overflow-x: visible; } .tab { padding: .6rem .6rem; } }
 .tab:hover { color: var(--ifm-color-primary); }
 .tab:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: -2px; border-radius: 4px; }
 .tabOn { color: var(--ifm-color-primary); border-bottom-color: var(--ifm-color-primary); }
@@ -75,6 +77,10 @@
 .trackA { background: var(--hub-blue-soft); color: var(--hub-blue-text); border-color: var(--hub-blue-text); }
 .trackB { background: var(--hub-violet-soft); color: var(--hub-violet); border-color: var(--hub-violet); }
 .trackBoth { background: transparent; color: var(--ifm-color-emphasis-800); border-color: var(--ifm-color-emphasis-400); }
+.cardSoon { border-style: dashed; border-left-style: solid; background: var(--ifm-background-color); box-shadow: none; }
+.cardSoon:hover { box-shadow: none; }
+.cardSoon .cardTitle { color: var(--ifm-color-emphasis-800); }
+.soonBadge { background: var(--ifm-color-emphasis-200); color: var(--ifm-color-emphasis-900); border-color: var(--ifm-color-emphasis-400); }
 .meta { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .2rem; font-size: .82rem; color: var(--ifm-color-emphasis-800); }
 .metaItem { display: inline-flex; gap: .35rem; align-items: baseline; }
 .statusRow { margin-top: .25rem; }

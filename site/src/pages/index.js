@@ -31,6 +31,8 @@ const ALL_IDS = new Set(board.tabs.flatMap((t) => t.cards.map((c) => c.id)));
 const inTrack = (itemTrack, track) => track === 'all' || !itemTrack || itemTrack === 'both' || itemTrack === track;
 const pct = (x) => `${(x * 100).toFixed(1).replace(/\.0$/, '')}%`;
 const pts = (x) => `${x > 0 ? '+' : ''}${(x * 100).toFixed(1).replace(/\.0$/, '')}`;
+// Keep product names and acronyms ("Managed Compute", "MAI models") as written; lowercase plain labels.
+const sectionName = (label) => (/[A-Z]{2}|\s[A-Z]/.test(label) ? label : label.toLowerCase());
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Small stroke icons drawn for this page. Decorative only; every use has a text label beside it.
@@ -158,9 +160,10 @@ function Legend() {
         <div><dt><span className={clsx(styles.badge, styles.trackB)}>Track B</span></dt><dd>Example track: banking and insurance, with complaints, notices and claims.</dd></div>
         <div><dt><span className={clsx(styles.badge, styles.trackBoth)}>Both tracks</span></dt><dd>Shared by both example tracks. Labs 1 and 2 run in the track you pick.</dd></div>
         <div><dt><span className={styles.metaItem}><Icon name="clock" /> Time</span></dt><dd>Session time from the lab guide, or the reading time of the page.</dd></div>
-        <div><dt><span className={styles.metaItem}><Icon name="coin" /> Cost</span></dt><dd>Planning estimate from the lab's own cost section, not an invoice. Labs only.</dd></div>
+        <div><dt><span className={styles.metaItem}><Icon name="coin" /> Cost</span></dt><dd>Planning estimate from the page's own cost section, not an invoice. Labs, Managed Compute and MAI models.</dd></div>
         <div><dt><span className={styles.metaItem}><Icon name="notebook" /> Notebook</span></dt><dd>The topic runs a notebook. The link opens its read-only rendering.</dd></div>
         <div><dt><span className={clsx(styles.status, styles['statusnot-started'])}>Status</span></dt><dd>Your progress: Not started, In progress or Done. Saved in this browser only.</dd></div>
+        <div><dt><span className={clsx(styles.badge, styles.soonBadge)}>Coming soon</span></dt><dd>A topic that is planned but not on the site yet. It has no link and no status.</dd></div>
       </dl>
     </details>
   );
@@ -189,6 +192,19 @@ function Card({ card, status, setStatus }) {
           {STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
       </label>
+    </article>
+  );
+}
+
+function SoonCard({ card }) {
+  const id = `card-${slug(card.id)}`;
+  return (
+    <article className={clsx(styles.card, styles.cardSoon)} aria-labelledby={id}>
+      <h4 id={id} className={styles.cardTitle}>{card.title}</h4>
+      <p className={styles.cardText}>{card.description}</p>
+      <div className={styles.badges}>
+        <span className={clsx(styles.badge, styles.soonBadge)}>Coming soon</span>
+      </div>
     </article>
   );
 }
@@ -223,7 +239,7 @@ function Panel({ t, track, statuses, setStatus }) {
   const groups = t.groups ? t.groups.map((g) => ({ g, cards: visible.filter((c) => c.group === g) })).filter((x) => x.cards.length) : [{ g: null, cards: visible }];
   return (
     <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabIndex={0} className={styles.panel}>
-      <p className={styles.panelBlurb}>{t.blurb} <Link to={t.category}>Open the {t.label.toLowerCase()} section</Link>.</p>
+      <p className={styles.panelBlurb}>{t.blurb} <Link to={t.category}>Open the {sectionName(t.label)} section</Link>.</p>
       {groups.map(({ g, cards }) => (
         <section key={g || 'all'} aria-label={g || t.label}>
           {g && <h3 className={styles.groupTitle}>{g}</h3>}
@@ -232,6 +248,14 @@ function Panel({ t, track, statuses, setStatus }) {
           </div>
         </section>
       ))}
+      {t.soon.length > 0 && (
+        <section aria-label={`${t.label}: coming soon`}>
+          <h3 className={styles.groupTitle}>Coming soon</h3>
+          <div className={styles.grid}>
+            {t.soon.map((c) => <SoonCard key={c.id} card={c} />)}
+          </div>
+        </section>
+      )}
       {hidden > 0 && <p className={styles.hiddenNote}>{hidden} {hidden === 1 ? 'topic' : 'topics'} for the other track hidden. Choose All topics to see them.</p>}
     </div>
   );

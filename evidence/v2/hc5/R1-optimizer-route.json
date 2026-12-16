@@ -1,0 +1,387 @@
+{
+ "task": "T91",
+ "step": 7,
+ "recorded_at": "2026-12-15T23:59:49+00:00",
+ "what": "Agent Optimizer (R1) submissions for the Lab 3A and 3D hosted agents with azd ai agent optimize (azd 1.40.1, microsoft.foundry 1.3.0, azure.ai.evaluations 1.0.0-beta.2): the probes that found the working route, and the two R1 jobs.",
+ "common": {
+  "optimization_model": "fsi-lab03-optmodel-91a (gpt-5.4)",
+  "eval_model": "fsi-lab03-orch-91a (gpt-5.4-mini)",
+  "datasets": {
+   "t91-opt-3a:1.0": {
+    "rows": 45,
+    "sha256": "012880be4b62fef947bdcea66e581b7affe35875a22092bc3d5be903a3432080"
+   },
+   "t91-opt-3d:1.0": {
+    "rows": 50,
+    "sha256": "4c2f341c0aa2c3829b295df619efa96bbcd0e3bad4b7aeaa53c8ebd4fb6f4c79"
+   }
+  },
+  "dataset_builder": "python -m labs.lab03_agents.optimizer_set --lab <3A|3D> --out outputs/t91/optimizer (HC-3 optimizer split only)"
+ },
+ "findings": [
+  "azd ai agent optimize --eval refuses an evaluation whose evaluator has a dataMapping ('optimization cannot represent' it), and azd ai eval create refuses builtin.task_level_rubric without one (rubric_dimensions must be mapped as {{item.<column>}}), so the eval route cannot carry a per-row rubric.",
+  "--dataset with a local file sent only the query column inline; --dataset name:version sends the registered dataset with all its columns.",
+  "Model search (--target-model) failed at prepare_for_optimization until the local baseline metadata.yaml named the current model (model: fsi-lab03-orch-91a); with it, prepare completed. The deployed agent is unchanged: its baseline model is the same deployment through AZURE_AI_MODEL_DEPLOYMENT_NAME.",
+  "builtin.task_level_rubric on the registered dataset (column test_case_rubric) passed prepare, then the baseline candidate's evaluation failed within about a minute on 3A and 3D (candidate_evaluation_failed); the job gives no further detail (cause UNVERIFIED).",
+  "builtin.task_completion (the evaluator HC-1 succeeded with) passed prepare and the baseline evaluation started, so R1 uses it. It judges the query, the response and the tool definitions, with no per-row gold, so the optimizer ranks candidates by a task-completion judgement; the gate decision stays with the repository's exact ticket scorer on development (score.py)."
+ ],
+ "rubric_check_runs": {
+  "what": "Evaluation runs through the eval API (not the optimizer) of the per-row rubric evaluations, started 15 December 23:19 UTC, as a check that builtin.task_level_rubric with an explicit mapping (rubric_dimensions: {{item.test_case_rubric}}) works outside the optimizer. Each run invokes the agent once per optimizer row.",
+  "3A": {
+   "eval_id": "eval_d6413b66116c4ae8a4a6a9d1a46679ce",
+   "eval": "t91-3a-rubric",
+   "run_id": "evalrun_7140a24ffa0a40d69106930723abee0d",
+   "result": {
+    "status": "completed",
+    "result_counts": {
+     "errored": 0,
+     "failed": 18,
+     "passed": 27,
+     "skipped": 0,
+     "total": 45
+    },
+    "duration": "PT23M14.4362195S",
+    "target_latency_ms": {
+     "p50_ms": 26286.66,
+     "p95_ms": 52642.53,
+     "sample_count": 45
+    },
+    "agent_version": "3",
+    "per_model_usage": [
+     {
+      "model_name": "fsi-lab03-orch-91a",
+      "invocation_count": 45,
+      "total_tokens": 189020,
+      "prompt_tokens": 174459,
+      "completion_tokens": 14561,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_agent_target",
+      "invocation_count": 45,
+      "total_tokens": 647556,
+      "prompt_tokens": 641846,
+      "completion_tokens": 5710,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_evaluation",
+      "invocation_count": 45,
+      "total_tokens": 189020,
+      "prompt_tokens": 174459,
+      "completion_tokens": 14561,
+      "cached_tokens": 0
+     }
+    ],
+    "row_passes_when": "every rubric dimension of the row passes",
+    "dimensions": {
+     "flags": {
+      "pass": 44,
+      "fail": 1,
+      "other": 0
+     },
+     "queue": {
+      "pass": 45,
+      "fail": 0,
+      "other": 0
+     },
+     "release_decision": {
+      "pass": 41,
+      "fail": 4,
+      "other": 0
+     },
+     "transaction_<i>": {
+      "pass": 62,
+      "fail": 36,
+      "other": 0
+     },
+     "used_tools": {
+      "pass": 45,
+      "fail": 0,
+      "other": 0
+     }
+    }
+   }
+  },
+  "3D": {
+   "eval_id": "eval_dadb1542d32a43b69b4e4f629474509c",
+   "eval": "t91-3d-rubric",
+   "run_id": "evalrun_7592d91425ec4ef2b9723828e2b1a005",
+   "result": {
+    "status": "completed",
+    "result_counts": {
+     "errored": 0,
+     "failed": 7,
+     "passed": 43,
+     "skipped": 0,
+     "total": 50
+    },
+    "duration": "PT39M25.4928007S",
+    "target_latency_ms": {
+     "p50_ms": 23976.4,
+     "p95_ms": 184467.85,
+     "sample_count": 50
+    },
+    "agent_version": "3",
+    "per_model_usage": [
+     {
+      "model_name": "fsi-lab03-orch-91a",
+      "invocation_count": 50,
+      "total_tokens": 178661,
+      "prompt_tokens": 165966,
+      "completion_tokens": 12695,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_agent_target",
+      "invocation_count": 50,
+      "total_tokens": 741088,
+      "prompt_tokens": 734936,
+      "completion_tokens": 6152,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_evaluation",
+      "invocation_count": 50,
+      "total_tokens": 178661,
+      "prompt_tokens": 165966,
+      "completion_tokens": 12695,
+      "cached_tokens": 0
+     }
+    ],
+    "row_passes_when": "every rubric dimension of the row passes",
+    "dimensions": {
+     "appetite_advisory": {
+      "pass": 19,
+      "fail": 6,
+      "other": 0
+     },
+     "codes": {
+      "pass": 44,
+      "fail": 6,
+      "other": 0
+     },
+     "flags": {
+      "pass": 45,
+      "fail": 5,
+      "other": 0
+     },
+     "queue": {
+      "pass": 44,
+      "fail": 6,
+      "other": 0
+     },
+     "release_decision": {
+      "pass": 50,
+      "fail": 0,
+      "other": 0
+     },
+     "used_tools": {
+      "pass": 45,
+      "fail": 5,
+      "other": 0
+     }
+    }
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job_id": "opt_a6610309a5dd486d941deceaa0b32399",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "local file (CLI sent the query column only, inline)",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_f7bfe10d689d4305816e6012270dcd62",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_7149865208174f16b5b24e6b1bc05a6f",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_completion",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_3d765d7bf09c4d818a888671ecbeb106",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": null,
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "run_optimization",
+   "failed_after_seconds": 58,
+   "service_note": "- Event 1: Baseline cand_opt_3d765d7bf09c4d818a888671ecbeb106_0000: Did not complete (candidate_evaluation_failed). Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors.",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_2f7d9ed2657540d685f2fd6a43c44687",
+   "lab": "3D",
+   "role": "probe",
+   "agent": "fsi-lab03d-agent-91a",
+   "agent_version": "1",
+   "dataset": "registered t91-opt-3d:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_cedce74dea4543d59e83a782432331de",
+   "lab": "3D",
+   "role": "probe",
+   "agent": "fsi-lab03d-agent-91a",
+   "agent_version": "1",
+   "dataset": "registered t91-opt-3d:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "run_optimization",
+   "failed_after_seconds": 44,
+   "service_note": "- Event 1: Baseline cand_opt_cedce74dea4543d59e83a782432331de_0000: Did not complete (candidate_evaluation_failed). Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors.",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_0adc1548d6ba4ce29af66adef51633a7",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "run_optimization",
+   "failed_after_seconds": 54,
+   "service_note": "- Event 1: Baseline cand_opt_0adc1548d6ba4ce29af66adef51633a7_0000: Did not complete (candidate_evaluation_failed). Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors.",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_6216c64a1cd44d29b2554b42f6d4a9c0",
+   "lab": "3D",
+   "role": "R1 job",
+   "agent": "fsi-lab03d-agent-91a",
+   "agent_version": "1",
+   "dataset": "registered t91-opt-3d:1.0",
+   "evaluator": "builtin.task_completion",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "in_progress",
+   "failed_stage": null,
+   "failed_after_seconds": null,
+   "service_note": null,
+   "error": null
+  },
+  {
+   "job_id": "opt_0633003d60a34392b08669d8764c0bfa",
+   "lab": "3A",
+   "role": "R1 job",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_completion",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "in_progress",
+   "failed_stage": null,
+   "failed_after_seconds": null,
+   "service_note": null,
+   "error": null
+  }
+ ]
+}

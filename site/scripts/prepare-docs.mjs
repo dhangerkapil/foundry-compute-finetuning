@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createSlugger } from '@docusaurus/utils';
 import { neutralEnv } from './neutral-env.mjs';
 import { HUB_TABS, HUB_PAGES } from './hub-meta.mjs';
 
@@ -36,6 +37,7 @@ const PUBLISHED = {
   'docs/labs/lab05.md': 'labs/lab05.md',
   'docs/labs/day03-preview.md': 'labs/day03-preview.md',
   'docs/labs/lab06.md': 'labs/lab06.md',
+  'docs/labs/rle-preview.md': 'labs/rle-preview.md',
   'docs/mai/mai-01-meet-the-mai-models.md': 'mai/mai-01-meet-the-mai-models.md',
   'docs/managed-compute/mc-01-deploy-and-call.md': 'managed-compute/mc-01-deploy-and-call.md',
   'docs/managed-compute/mc-02-lora-multi-lora.md': 'managed-compute/mc-02-lora-multi-lora.md',
@@ -339,6 +341,7 @@ function write(outRel, text) {
 // Lab pages get a box that links each notebook of the lab, both rendered and as source.
 const LAB_CODE = {
   'labs/lab06.md': ['labs/lab06'],
+  'labs/rle-preview.md': ['labs/rle01'],
   'labs/lab00.md': ['labs/lab00'], 'labs/lab01.md': ['labs/lab01'], 'labs/lab02.md': ['labs/lab02'],
   'labs/lab02-preview.md': ['labs/lab02'], 'labs/lab03a.md': ['labs/lab03a_disputes'],
   'labs/lab03b.md': ['labs/lab03b_settlement'], 'labs/lab03c.md': ['labs/lab03c_complaints'],
@@ -549,6 +552,20 @@ const LAB_META = {
     questions: ['Why keep the judge fixed?', 'Why is validation selection not independent quality evidence?', 'Why does a plugin installation not prove service access?'],
     next: ['Reading the evidence', '../concepts/04-reading-the-evidence.md'],
   },
+  'labs/rle-preview.md': {
+    description: 'Optional: practise on an RL environment, a simulated intake desk with tools, hidden answers and a frozen grader, offline first, with a measured Programmed Training pilot.',
+    time: 'About 30 minutes offline; about 2.6 hours on the paid path',
+    cost: 'USD 0 offline. The paid path needs Programmed Training access, with a planning allowance of about USD 220 (UNVERIFIED); see [Time and cost](#time-and-cost).',
+    prereqs: 'Workshop Python environment from [Setup](../get-started/setup.md); Programmed Training access only for the paid path.',
+    build: 'Desk tests, a reproduced grader validation and your own attempt to game the grader, then the notebook replay of the recorded pilot.',
+    evidence: 'A local grader validation report. The recorded pilot is one run on synthetic development cases, not a tuned recipe.',
+    questions: [
+      'Why must a grader be validated before it is used for RL training?',
+      'Why does a honeypot tool call score 0 rather than lose a few points?',
+      'What does one 20-step pilot on synthetic cases not tell you?',
+    ],
+    next: ['Lab 6: Optional previews', 'lab06.md'],
+  },
 };
 
 // Concept chapters end with 'Check your understanding' (their own self-check) and 'Next'.
@@ -586,6 +603,7 @@ const LAB_EXTRA = {
   'labs/lab02-preview.md': ['Preview: RFT exact-code reward', 'Both tracks, optional'],
   'labs/day03-preview.md': ['Preview: Programmed Training', 'Both tracks, optional (Day 3)'],
   'labs/lab06.md': ['Lab 6: Optional previews', 'Both tracks, optional'],
+  'labs/rle-preview.md': ['Preview: RL environment', 'Both tracks, optional'],
 };
 for (const [rel, [label, track]] of Object.entries(LAB_EXTRA)) Object.assign(LAB_META[rel], { label, track, position: Object.keys(LAB_EXTRA).indexOf(rel) + 1 });
 
@@ -966,6 +984,17 @@ for (const tab of HUB_TABS) {
   for (const d of tab.dirs) for (const f of walk(path.join(OUT, d), (x) => x.endsWith('.md'))) boardTabOf[posix(path.relative(OUT, f))] = tab;
 }
 for (const rel of Object.keys(HUB_PAGES)) if (!boardTabOf[rel]) hubErrors.push(`hub board: ${rel} has metadata but no page in a board tab`);
+// A tab's section link must be the generated-index route of its folder: link.slug when set, otherwise the
+// label slug made by Docusaurus's own slugger. The built-link check cannot see it because inactive tabs are
+// not in the rendered HTML, so any value that differs fails, whatever its prefix.
+for (const tab of HUB_TABS) {
+  const cat = tab.dirs.length === 1 && path.join(OUT, tab.dirs[0], '_category_.json');
+  if (!cat || !fs.existsSync(cat)) continue;
+  const c = JSON.parse(fs.readFileSync(cat, 'utf8'));
+  if (c.link?.type !== 'generated-index') continue;
+  const want = c.link.slug ? `/${c.link.slug.replace(/^\//, '')}` : `/category/${createSlugger().slug(String(c.label))}`;
+  if (tab.category !== want) hubErrors.push(`hub board: tab ${tab.id} category ${tab.category ?? '(none)'} is not its section route ${want}`);
+}
 const usd = (s) => s.match(/USD \d+(?:[.,]\d+)*/g) || [];
 for (const [rel, tab] of Object.entries(boardTabOf)) {
   if (!fs.existsSync(path.join(OUT, rel))) { hubErrors.push(`hub board: ${rel} is not a built page`); continue; }
@@ -977,6 +1006,9 @@ for (const [rel, tab] of Object.entries(boardTabOf)) {
   if (tab.id === 'labs') {
     if (!m.cost) hubErrors.push(`hub board: ${rel} has no short cost`);
     else for (const f of usd(m.cost)) if (!usd(LAB_META[rel]?.cost || '').includes(f)) hubErrors.push(`hub board: ${rel} cost '${f}' is not in the lab's Estimated cost`);
+  } else if (m.cost) {
+    const own = (readDoc(rel).body.match(/^\*\*Estimated cost:\*\*.*$/m) || [''])[0];
+    for (const f of usd(m.cost)) if (!usd(own).includes(f)) hubErrors.push(`hub board: ${rel} cost '${f}' is not in the page's Estimated cost`);
   }
   for (const n of m.notebooks || []) if (!fs.existsSync(path.join(OUT, n))) hubErrors.push(`hub board: ${rel} notebook ${n} is not a built page`);
   const { fm, body } = readDoc(rel);
@@ -985,7 +1017,13 @@ for (const [rel, tab] of Object.entries(boardTabOf)) {
   const add = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(String(v))}`).join('\n');
   fs.writeFileSync(path.join(OUT, rel), `---\n${fm}\n${add}\n---\n${body}`);
 }
-const board = HUB_TABS.map((tab) => ({ id: tab.id, label: tab.label, blurb: tab.blurb, category: tab.category, groups: tab.groups || null, cards: [] }));
+const board = HUB_TABS.map((tab) => ({ id: tab.id, label: tab.label, blurb: tab.blurb, category: tab.category, groups: tab.groups || null, cards: [], soon: (tab.soon || []).map((s) => ({ id: `soon/${s.page.replace(/\.md$/, '')}`, title: s.title, description: s.description })) }));
+for (const tab of HUB_TABS) {
+  for (const s of tab.soon || []) {
+    if (!s.page || !s.title || !s.description) hubErrors.push(`hub board: a '${tab.id}' coming-soon card needs page, title and description`);
+    else if (fs.existsSync(path.join(OUT, s.page))) hubErrors.push(`hub board: ${s.page} is built, so move it from '${tab.id}' soon to HUB_PAGES`);
+  }
+}
 for (const rel of Object.keys(boardTabOf).filter((r) => HUB_PAGES[r] && fs.existsSync(path.join(OUT, r)))) {
   const { fm } = readDoc(rel);
   const card = {

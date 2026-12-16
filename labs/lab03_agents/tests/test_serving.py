@@ -49,6 +49,8 @@ def lane(tmp_path, monkeypatch):
     monkeypatch.setattr(d, "create_deployment", create)
     monkeypatch.setattr(d, "delete_deployment", delete)
     monkeypatch.setattr(d, "get_deployment", get)
+    monkeypatch.setattr(serving, "write_events", lambda name, start, end: [])  # no write recorded by default
+    monkeypatch.setattr(serving, "signed_in", lambda: "us@example.test")
     return registry, live
 
 
@@ -223,3 +225,79 @@ def test_an_identity_created_before_the_put_was_sent_is_never_proof():
     assert serving.proof(latest) == "2026-12-15T22:05:03.5Z"
     latest["create_identity"]["created_at"] = latest["create"]["created_at"] = "2026-12-15T22:05:00Z"
     assert serving.proof(latest) is None                    # not strictly after the intent
+
+
+# F952: the receipt of fsi-lab03-optmodel-91a as written on 15 December. The local clock ran about 5 seconds
+# ahead of the service, so the PUT stamp (23:16:25) falls after the service's createdAt (23:16:22.07).
+SKEWED = {"intent_at": "2026-12-15T23:16:21+00:00", "name": "fsi-lab03-optmodel-91a", "model": "gpt-5.4",
+          "create": {"at": "2026-12-15T23:16:31+00:00", "outcome": "created",
+                     "created_at": "2026-12-15T23:16:22.0730967Z"},
+          "create_identity": {"created_at": "2026-12-15T23:16:22.0730967Z", "model": "gpt-5.4", "put_sent": True,
+                              "put_at": "2026-12-15T23:16:25+00:00"}}
+
+
+def _write(t_start, t_done, substatus="Created", caller="us@example.test", operation="op-1"):
+    return [{"t": t_start, "status": "Started", "substatus": "", "caller": caller, "operation": operation},
+            {"t": t_done, "status": "Succeeded", "substatus": substatus, "caller": caller, "operation": operation}]
+
+
+def _reconciled(monkeypatch, events):
+    latest = json.loads(json.dumps(SKEWED))
+    monkeypatch.setattr(serving, "write_events", lambda name, start, end: events)
+    monkeypatch.setattr(serving, "signed_in", lambda: "us@example.test")
+    monkeypatch.setattr(serving, "settings", lambda: object())
+    return latest, serving.reconcile(latest)
+
+
+def test_a_clock_ahead_of_the_service_is_proven_only_by_the_single_creating_write(monkeypatch):
+    assert serving.proof(json.loads(json.dumps(SKEWED))) is None        # the local stamps alone cannot prove it
+    latest, check = _reconciled(monkeypatch, _write("2026-12-15T23:16:21.9949647Z", "2026-12-15T23:16:24.0419102Z"))
+    assert check["result"] == "proven" and check["writes"] == 1 and check["substatus"] == "Created"
+    assert serving.proof(latest) == SKEWED["create_identity"]["created_at"]
+    assert latest["create_identity"] == SKEWED["create_identity"]      # the original stamps are kept
+    assert "us@example.test" not in json.dumps(check)                  # the caller is compared, never kept
+
+
+def test_a_second_write_an_update_or_a_time_outside_the_write_is_never_proof(monkeypatch):
+    created = _write("2026-12-15T23:16:21.99Z", "2026-12-15T23:16:24.04Z")
+    for events in (created + _write("2026-12-15T23:16:26Z", "2026-12-15T23:16:28Z", operation="op-2"),   # two writes
+                   _write("2026-12-15T23:16:21.99Z", "2026-12-15T23:16:24.04Z", substatus="OK"),          # an update
+                   _write("2026-12-15T23:16:22.5Z", "2026-12-15T23:16:24.04Z"),                           # made before
+                   _write("2026-12-15T23:16:21.99Z", "2026-12-15T23:16:24.04Z", caller="someone@else"),  # not us
+                   []):                                                                                    # no record
+        latest, check = _reconciled(monkeypatch, events)
+        assert check["result"] == "not_proven" and serving.proof(latest) is None
+
+
+def test_release_reconciles_a_skewed_lifecycle_once_and_deletes_only_that_identity(lane, monkeypatch):
+    registry, live = lane
+    lane_role = "optimizer"
+    name = serving.ROLES[lane_role]["name"]
+    live[name] = {"name": name, "systemData": {"createdAt": SKEWED["create_identity"]["created_at"]},
+                  "properties": {"model": {"name": "gpt-5.4"}}}
+    serving.save(lane_role, [json.loads(json.dumps(SKEWED))])
+    cleanup.record_resource(name, "deployment", owner_task="T91", delete_by="2026-12-17T11:16:21+00:00",
+                            created=SKEWED["intent_at"], registry=registry)
+    calls = []
+
+    def events(n, start, end):
+        calls.append((start, end))
+        return _write("2026-12-15T23:16:21.9949647Z", "2026-12-15T23:16:24.0419102Z")
+    monkeypatch.setattr(serving, "write_events", events)
+    assert serving.release(lane_role)["status"] == "deleted" and name not in live and len(calls) == 1
+    saved = serving.lifecycles(lane_role)[-1]
+    assert saved["ownership_reconciliation"]["result"] == "proven" and saved["deleted"]["status"] == "deleted"
+    row, = [r for r in cleanup.read_registry(registry) if r.name == name]
+    assert row.status == "deleted"
+
+
+def test_release_keeps_an_unproven_skewed_lifecycle_and_its_deployment(lane, monkeypatch):
+    registry, live = lane
+    name = serving.ROLES["optimizer"]["name"]
+    live[name] = {"name": name, "systemData": {"createdAt": SKEWED["create_identity"]["created_at"]},
+                  "properties": {"model": {"name": "gpt-5.4"}}}
+    serving.save("optimizer", [json.loads(json.dumps(SKEWED))])
+    monkeypatch.setattr(serving, "write_events", lambda n, s, e: _write("2026-12-15T23:16:21.99Z",
+                                                                         "2026-12-15T23:16:24.04Z", substatus="OK"))
+    assert serving.release("optimizer")["status"] == "ownership_unknown" and name in live
+    assert serving.lifecycles("optimizer")[-1]["ownership_reconciliation"]["result"] == "not_proven"
