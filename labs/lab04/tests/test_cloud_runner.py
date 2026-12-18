@@ -292,13 +292,22 @@ def test_agentbus_cli_exceptions_are_unknown_not_disabled(monkeypatch,tmp_path,f
     assert RUNNER.read_agentbus_status()=={"state":"unknown","error_type":type(failure).__name__}
 
 
+def disable_receipt(action):
+    """The published tests can have different tool labels from a hash-bound runner."""
+    path, = RUNNER.EVIDENCE.glob(f"{action}-*-checks.json")
+    receipt = json.loads(path.read_text(encoding="utf-8"))
+    assert receipt["observations"]
+    return receipt
+
+
 def test_disable_confirmation_requires_two_consecutive_known_disabled_checks(stub):
     statuses=iter(["disabled","unknown","disabled","enabled","disabled","disabled"])
     stub.monkeypatch.setattr(RUNNER,"read_agentbus_status",lambda:{"state":next(statuses)})
     check=RUNNER.AgentBusDisableCheck(stub.settings,"test","ftjob-owned")
     assert [check() for _ in range(6)]==[False]*5+[True]
-    receipt=json.loads((RUNNER.EVIDENCE/"test-coordinator-checks.json").read_text())
-    assert len(receipt["observations"])==5
+    receipt=disable_receipt("test")
+    assert receipt["job_id"]=="ftjob-owned"
+    assert [row["consecutive_disabled"] for row in receipt["observations"]]==[1,0,1,1,2]
 
 
 @pytest.mark.parametrize("state",["unknown","disabled"])
@@ -309,7 +318,7 @@ def test_one_failed_or_disabled_cli_check_does_not_cancel_monitor(stub,state):
     stub.monkeypatch.setattr(RUNNER,"read_agentbus_status",lambda:{"state":next(statuses)})
     assert RUNNER.monitor_live(stub.settings,stub.client,"ftjob-owned")["status"]=="succeeded"
     assert all(op=="get" for op,_ in calls)
-    assert (RUNNER.EVIDENCE/"monitor-coordinator-checks.json").exists()
+    assert [row["state"] for row in disable_receipt("monitor")["observations"]]==[state]
 
 
 def watchdog_journal(stub, *, state=None, started=20000, deadline=30500, previous_attempt=0):
@@ -337,7 +346,7 @@ def test_confirmed_agentbus_disable_cancels_the_owned_job(stub,action):
     assert [op for op,_ in calls]==["get","cancel"]
     receipt=json.loads((RUNNER.EVIDENCE/"training-cap-cancel.json").read_text())
     assert "confirmed twice" in receipt["reason"]
-    checks=json.loads((RUNNER.EVIDENCE/f"{action}-coordinator-checks.json").read_text())
+    checks=disable_receipt(action)
     assert [row["consecutive_disabled"] for row in checks["observations"]]==[1,2]
 
 
@@ -355,7 +364,7 @@ def test_persistent_agentbus_cli_failure_still_enforces_the_deadline(stub,action
     assert result["status"]=="cancelled"
     assert [op for op,_ in calls]==["get","cancel"]
     assert 10500<=calls[-1][1]<=10505
-    assert (RUNNER.EVIDENCE/f"{action}-coordinator-checks.json").exists()
+    assert all(row["state"]=="unknown" for row in disable_receipt(action)["observations"])
 
 
 @pytest.mark.parametrize("failure",["missing_timestamp","interrupted"])

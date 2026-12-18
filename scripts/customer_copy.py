@@ -202,6 +202,10 @@ def exclusion_reason(relative: str) -> str | None:
             return "internal implementation plan"
     if parts[0] == "evidence" and len(parts) > 2 and parts[1] == "site":
         return "working-repo site screenshots"
+    # Sealed evaluation items never ship; their README and hash lists do, so pages can cite them.
+    if (any(re.fullmatch(r"sealed-v\d+", part) for part in lowered[:-1])
+            and lowered[-1] != "readme.md" and not lowered[-1].endswith(".sha256")):
+        return "sealed evaluation item"
     return None
 
 
@@ -605,14 +609,14 @@ def customer_code(relative: str, raw: bytes) -> tuple[bytes, list[dict]]:
     return text.encode("utf-8"), changes
 
 
-def redact_machine_metadata(relative: str, raw: bytes) -> tuple[bytes, list[str]]:
+def redact_machine_metadata(relative: str, raw: bytes, *, source_root: Path | None = None) -> tuple[bytes, list[str]]:
     """Redact only local process metadata in the reviewed historical handoff."""
     handoff = "evidence/lab02/preview/oss120b-user-v2/extensions/d166f183c80946d4a234e12cbe59b762/handoff.json"
     if relative != handoff:
         return raw, []
     value = json.loads(raw)
     changes = []
-    prefixes = [(str(ROOT), "<workshop-root>"), (str(Path.home()), "<user-profile>")]
+    prefixes = [(str(source_root or ROOT), "<workshop-root>"), (str(Path.home()), "<user-profile>")]
 
     def redact(text: str, field: str) -> str:
         for prefix, label in prefixes:
@@ -1223,6 +1227,37 @@ def omit_internal_links(relative: str, raw: bytes, excluded: dict[str, str]) -> 
         result = (json.dumps(notebook, indent=1, ensure_ascii=False) + "\n").encode("utf-8") if removed else raw
     return result, [{"target": target, "resolved_path": resolved, "count": count}
                     for (target, resolved), count in sorted(removed.items())]
+
+
+def reading_evidence(relative: str, raw: bytes) -> bytes:
+    """Label missing build notes in reading copies of otherwise frozen reports.
+
+    Apply this only to the disconnected preview. The full restore needs the
+    original report and the exact references that its evidence receipts bind.
+    """
+    if not relative.startswith("evidence/") or not relative.endswith((".md", ".html")):
+        return raw
+
+    def omitted(uri: str) -> bool:
+        parts = urlsplit(uri)
+        if parts.scheme or parts.netloc or not parts.path or parts.path.startswith("/"):
+            return False
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(relative), unquote(parts.path)))
+        return (target.startswith("docs/") and target.endswith(".md")
+                and exclusion_reason(target) in {"internal task documentation", "internal implementation plan"})
+
+    def label(match: re.Match) -> str:
+        if not omitted(match["uri"]):
+            return match[0]
+        return match["label"] + " (build note omitted)"
+
+    text = raw.decode("utf-8")
+    if relative.endswith(".md"):
+        text = re.sub(r"(?<!!)\[(?P<label>[^\]\n]+)\]\(\s*<?(?P<uri>[^)\s>]+)>?\s*\)", label, text)
+    else:
+        text = re.sub(r"""<a\s+href=(["'])(?P<uri>[^"']+)\1>(?P<label>.*?)</a>""",
+                      label, text, flags=re.IGNORECASE | re.DOTALL)
+    return re.sub(r"\bAgentBus\b", "BuildCoordinator", text).encode("utf-8")
 
 
 def prepare_delivery(originals: dict[str, bytes], excluded: dict[str, str]) -> tuple[dict, dict, dict]:

@@ -6,6 +6,12 @@ running cost. In this lab you call a deployment with no fine-tuning, see what a
 Developer deployment is for, compare per-token and per-GPU-hour billing with a
 break-even calculator, and check your Managed Compute quota.
 
+This lab is the hands-on companion to
+[MC-3, operations and economics](../managed-compute/mc-03-operations-economics.md),
+which explains the dated GPU meters, the break-even arithmetic and the
+quality-against-cost chart in Learn-then-Do form. The sizing worksheet is in
+[M2, the customization stack](../concepts/m2-customization-stack.md#8-sizing-and-break-even-worksheet).
+
 Microsoft Foundry serves fine-tuned models in two ways
 ([deployment options](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#deployment-options)):
 

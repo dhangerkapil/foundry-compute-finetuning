@@ -81,6 +81,34 @@ def _commit(root, relative):
     return value
 
 
+def historical_training_source(root, relative, digest, commit):
+    """Verify an admitted training source in Git, without executing it.
+
+    This is retrospective evaluation proof, never permission to submit training
+    with different working sources. Capture/scoring code has its own current
+    committed-byte checks. Only the existing training-source allowlist is read.
+    """
+    from . import resource_recovery
+    allowed = set(FROZEN_RECOVERY_SOURCES) | set(resource_recovery.ADMISSION_SOURCES)
+    if (not isinstance(relative, str) or relative not in allowed
+            or not isinstance(digest, str) or re.fullmatch(r"[a-f0-9]{64}", digest) is None
+            or not isinstance(commit, str) or re.fullmatch(r"[a-f0-9]{40}", commit) is None):
+        raise ValueError("Historical training source needs an allowlisted path and exact hashes")
+    kind = subprocess.run(["git", "cat-file", "-t", commit], cwd=root,
+                          capture_output=True, check=False)
+    if kind.returncode or kind.stdout.strip() != b"commit":
+        raise ValueError("Historical training source does not name a Git commit")
+    ancestor = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"],
+                              cwd=root, capture_output=True, check=False)
+    if ancestor.returncode:
+        raise ValueError("Historical training source commit is outside this repository history")
+    result = subprocess.run(["git", "cat-file", "blob", commit + ":" + relative],
+                            cwd=root, capture_output=True, check=False)
+    if result.returncode or hashlib.sha256(result.stdout).hexdigest() != digest:
+        raise ValueError("Historical training source bytes differ from the admitted hash")
+    return result.stdout
+
+
 def _read_committed(root, path, references=None, key=None):
     from . import recovery_validation
     relative = path.relative_to(root).as_posix()
@@ -182,7 +210,8 @@ def checked_training(cid, *, root=ROOT, settings=None, require_success=True):
     Failed recovery outcomes are available only with require_success=False;
     cancellations always block. Offline selection omits settings and verifies
     committed receipts; live serving additionally verifies its local POST
-    journal and mapped account.
+    journal and mapped account. Completed-training source identity comes from
+    the admitted Git commits when later training helpers have changed.
     """
     from . import evaluate, recovery_validation as recovery
     identity = parse(cid)
@@ -205,7 +234,8 @@ def checked_training(cid, *, root=ROOT, settings=None, require_success=True):
     if resource:
         from . import resource_recovery
         adapter = resource_recovery
-        contract = adapter.load_contract(identity["pack"], root=root, oom_trigger=trigger)
+        contract = adapter.load_contract(identity["pack"], root=root, oom_trigger=trigger,
+                                         historical_sources=True)
         source_names = adapter.ADMISSION_SOURCES
         experiment = contract["q79_contract"]
     else:
@@ -222,10 +252,17 @@ def checked_training(cid, *, root=ROOT, settings=None, require_success=True):
             or set(admission.get("source_commits", {})) != set(source_names)):
         raise ValueError("Recovery account, original guard or frozen source scope differs")
     for source in source_names:
-        raw = recovery._committed(root, source)
-        if (hashlib.sha256(raw).hexdigest() != admission["source_hashes"][source]
-                or _commit(root, source) != admission["source_commits"][source]):
-            raise ValueError("Recovery frozen admission source changed")
+        # The metadata describes a completed training operation. A later shared
+        # training-helper change must not erase that artifact's provenance.
+        try:
+            raw = recovery._committed(root, source)
+            exact_current = (hashlib.sha256(raw).hexdigest() == admission["source_hashes"][source]
+                             and _commit(root, source) == admission["source_commits"][source])
+        except (ValueError, OSError, subprocess.CalledProcessError):
+            exact_current = False
+        if not exact_current:
+            historical_training_source(root, source, admission["source_hashes"][source],
+                                       admission["source_commits"][source])
     if (response.get("hyperparameters") is not None
             and response["hyperparameters"] != admission.get("hyperparameters")):
         raise ValueError("Recovery admitted hyperparameters differ from its request")
@@ -272,9 +309,9 @@ def recheck_training(cid, previous, *, root=ROOT, settings):
 
     Full committed contract/data verification happens in checked_training
     before hosting. The live host intent binds that proof and its Azure tag
-    binds the intent. Here the exact receipt bytes, registration, amendment
-    and pinned admission sources must still match. Re-reading train/validation
-    dataset files and Git history for every one of 600 dispatches is unnecessary:
+    binds the intent. Here the exact receipt bytes, registration and amendment
+    must still match. If a working training helper differs, its admitted Git
+    blob must still verify. Dataset files need not be reread on every dispatch:
     the capture also binds the loaded case messages and its implementation.
     """
     identity = parse(cid)
@@ -314,6 +351,6 @@ def recheck_training(cid, previous, *, root=ROOT, settings):
             or set(admission.get("source_hashes", {})) != set(source_names)):
         raise ValueError("Recovery hosting admission or mapped account differs")
     for source, expected in admission["source_hashes"].items():
-        if hashlib.sha256((root / source).read_bytes()).hexdigest() != expected:
-            raise ValueError("Recovery admission source changed during hosting")
+        if not (root / source).is_file() or hashlib.sha256((root / source).read_bytes()).hexdigest() != expected:
+            historical_training_source(root, source, expected, admission.get("source_commits", {}).get(source))
     return {key: deepcopy(previous[key]) for key in (*LINEAGE_KEYS, *additional)}

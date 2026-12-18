@@ -200,9 +200,12 @@ windows and decoding settings differ, so these are descriptive package trade-off
 quality-gain or significance claim, deployment selection, or business-release claim. This synthetic development
 subset has no matched realistic-set result here ([historical qualifications](../../evidence/v2/mc/mc03/historical/README.md)).
 
-**The final round-3 comparison remains pending.** The [round-3 report](../../evidence/round3/TIMEBOXED-RESULTS.md)
-records successful training but no validly selected epoch and no paired held-out comparison. The notebook shows the
-historical chart and this separate pending status. Historical observations do not fill the missing round-3 result.
+**The round-3 paired comparison was not completed (time-boxed).** The [final round-3 report](../../evidence/round3/RESULTS-R3.md)
+records the selection separately from the comparison. On validation data, A-code selected epoch 2; A-extract and B-code
+are `fallback_required`, and the B-extract grid is incomplete. The A-code paired held-out comparison measured the
+untuned base (100 of 100 answers) but captured no tuned answers, so there is no measured round-3 gain, no-gain result
+or regression. A selected epoch is not a held-out result, so the notebook plots no round-3 package. It shows the
+historical chart and this separate status. Historical observations do not fill the missing round-3 result.
 
 Acceptance needs its own definition. Accuracy against known evaluation labels is not automatically a rule that can
 accept an unseen business item. For example, a financial-services intake queue might require a valid schema, quoted
@@ -378,7 +381,8 @@ limitations before interpreting the chart. To rebuild those local artifacts in a
 The notebook also calls [`economics.pareto_report`](../../labs/mc03/economics.py) for the separate round-3 status.
 
 **You should see:** all four historical packages on 50 matched development cases, their per-correct-observation cost
-and p95 latency, and an explicitly pending round-3 chart. The historical comparison is descriptive only.
+and p95 latency, and a separate round-3 chart with no plotted package (no round-3 paired held-out result exists;
+see the [final round-3 report](../../evidence/round3/RESULTS-R3.md)). The historical comparison is descriptive only.
 
 **What just happened:** saved observations were bound to the source dataset and rescored under one exact-code rule.
 Managed Compute hosting was allocated across three equal-size arms; serverless hosting uses a declared one-hour

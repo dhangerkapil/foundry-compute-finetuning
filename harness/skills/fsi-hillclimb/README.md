@@ -61,9 +61,11 @@ the G1 and G7 receipt is written before the first upload.
 - **Honest status.** Rungs the repository cannot run live yet are printed as
   PENDING or BLOCKED. REJECTED: printing every rung as runnable, because a
   participant would pay for a step whose result cannot be scored.
-- **Offline rehearsal with simulated scores.** It proves the contract, policy,
-  ledger, gates and guard in your checkout for free. REJECTED: a live rehearsal,
-  because it needs billable hosting that is still pending (HC-2).
+- **Offline rehearsal with simulated scores.** The skill checks the inputs
+  you have, freezes a practice policy and exercises the ledger and gates for
+  free. A live rehearsal would require billable hosting. The public copy
+  includes four UC2-B splits and a hash reference for the sealed final.
+  You cannot evaluate G6 from a hash.
 
 ### What is pending
 
@@ -146,7 +148,7 @@ you will attempt, the spending cap, and which pending items must ship first.
 ### Step 3: rehearse the climb offline
 
 Runs `command_dry_run` in [`scripts/climb.py`](scripts/climb.py), which calls
-`verify_contract`, `freeze_evaluation_policy`, `evaluate_baseline`,
+[`rehearsal_contract`](../../fsi_ft/workshop_splits.py), `freeze_evaluation_policy`, `evaluate_baseline`,
 `evaluate_attempt` and (through `guarded_training`) `run_training` from the
 harness.
 
@@ -159,15 +161,16 @@ python harness\skills\fsi-hillclimb\scripts\climb.py dry-run --use-case uc2-b --
 Answer `y` at each step. Add `--yes` only to approve every offline step at once.
 `--output` must be a new folder inside the repository.
 
-**You should see.** S0 preflight, S1 contract and S2 policy pass; R0 and R1 are
-recorded in the ledger; R2 reports `stopped at G7 (expected)`; R3 to FINAL are
-listed with their status; the views are labelled SIMULATED. A summary is
-written to `dry-run-summary.json`.
+**You should see** S0, S1 and S2 pass. In the public workshop, S1 in
+`dry-run-summary.json` lists four verified inputs and flags the sealed rows
+as unavailable. R0 and R1 appear in the ledger. R2 reports
+`stopped at G7 (expected)`. The remaining steps show their status.
 
-**What just happened.** The real UC2 Track B contract was verified and the
-bundled policy (with placeholder SLA limits) was frozen. The ledger recorded a
-baseline and one prompt attempt from SIMULATED scores, and `train` refused
-without both billable flags. No Azure call was made.
+**What just happened** The skill saved `checked-contract.json` and froze a
+practice policy. In the public copy the inventory is `incomplete` because
+the sealed final stays private. A source checkout with all five inputs
+verifies the complete contract. The ledger records a SIMULATED baseline and
+one prompt attempt. Training stopped before upload. No cloud call was made.
 
 **If it goes wrong.** The summary records any failure as `failed` with the step
 and error, and the script exits 1.

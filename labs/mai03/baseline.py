@@ -27,6 +27,7 @@ for path in (HERE, ROOT / "harness"):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
+import charts  # noqa: E402
 import serving  # noqa: E402
 from fsi_ft.splits import input_identity  # noqa: E402
 
@@ -89,7 +90,9 @@ def record(summary_path, contract_path, policy_path, output, *, root=ROOT, attem
     summary = json.loads(Path(summary_path).read_text(encoding="utf-8"))
     config = {"attempt_id": attempt_id, "split_contract": contract, "evaluation_policy": str(Path(policy_path).resolve()),
               "incumbent": arm(summary, rows, entry["sha256"], policy["metric"]), "rft": True}
-    return evaluate_baseline(config, output, root=root)
+    row = evaluate_baseline(config, output, root=root)
+    charts.render(output)  # F1021: this lane's labels on the engine's charts
+    return row
 
 
 def main(argv=None):

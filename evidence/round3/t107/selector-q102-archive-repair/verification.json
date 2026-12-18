@@ -1,0 +1,53 @@
+{
+  "task": "T107",
+  "checked_at": "2026-12-16T08:20:59.222737+00:00",
+  "repair": "Only the exact Q102 cont3 later public sample archive is proven against committed MAIN bytes; historical snapshot bytes must still equal the manifest and MAIN bytes. MAIN and snapshot paths both remain dependencies.",
+  "source_sha256": {
+    "labs/round3/recovery_select.py": "cb2f2d7c561b74adfb42e5fc388458209225f7973d784737ed40af082c59b2c0",
+    "labs/round3/tests/test_source_aware_selection.py": "7bac1f1991a6c2a60c3e9fb05f5be44b328d3ca1cad487f7279696100563b97f"
+  },
+  "test_history": [
+    {
+      "job": "J1890",
+      "passed": 57,
+      "setup_errors": 8,
+      "reason": "Fixture Git add long path failure"
+    },
+    {
+      "job": "J1892",
+      "passed": 64,
+      "failed": 1,
+      "reason": "Fixture Git show subprocess long path failure"
+    },
+    {
+      "job": "J1895",
+      "passed": 8,
+      "deselected": 41,
+      "scope": "Eight new real-Git provenance tests only; 57 unchanged existing tests passed in prior jobs",
+      "seconds": 15.52
+    }
+  ],
+  "production_checks_weakened_for_fixture": false,
+  "formal_selection_performed": false,
+  "saved_proof_metadata_check_status": "passed",
+  "selection_allowed": false,
+  "heldout_calls": 0,
+  "references": {
+    "J1890-output.log": "57eddbe52f2716b304c0e71d504055fcbc5682af5ee1fce840306203db5b5af9",
+    "J1890-summary.json": "e970f2f9c4e8cc399d922ce85396071a624baaad9a3f83a2d5bf3e36cacdefd0",
+    "J1890-tests.xml": "cbfe77324a996c0ccdbcd88b9eddb6e365acbd67201890873253a15de8ef3efa",
+    "J1892-output.log": "dd41c93bb08169a10d84fdc9e3311969f52c16dced3a470077460b9c858668bd",
+    "J1892-summary.json": "2153b30b9b1104c1e3855af7ae533ebb975477c73d42b95800acf16faf912192",
+    "J1892-tests.xml": "3cbe283f3da873dd822e9c28dc0633befb2a65a47bc779b9ee6228e5b4587886",
+    "J1895-tests.xml": "6b6541fad6153308db6c959fea6f4f20d7f5e7a2c17a0520300ce33056025e94",
+    "J1895-output.log": "7825f151e860638b6fa40d7b15ed81d784467d6495de8bc831040be249d8b0d5",
+    "J1895-metadata-check.json": "aacf12927f9cd349a9065f4330842531917876863e34ff1acd6ac51334b38dcc"
+  },
+  "source_commit": "c210c500",
+  "metadata_job": "J1895",
+  "metadata_job_exit_code": 0,
+  "metadata_job_elapsed_seconds": 595,
+  "metadata_job_ended_at": "2026-12-16T08:20:07+00:00",
+  "dependency_files_verified": 5872,
+  "main_q102_sample_files_bound": 1046
+}

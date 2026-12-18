@@ -18,6 +18,7 @@ def identity():
 def lane(tmp_path, monkeypatch, cases):
     monkeypatch.setattr(rollout, "ROOT", tmp_path)
     monkeypatch.setattr(rollout, "EVIDENCE", tmp_path / "evidence")
+    monkeypatch.setattr(rollout, "RUNS", tmp_path / "evidence")
     (tmp_path / "evidence" / "3A").mkdir(parents=True)
     folds = {c["case_id"]: i % 4 for i, c in enumerate(cases)}
     (tmp_path / "evidence" / "3A" / "folds.json").write_text(json.dumps({"folds": folds}), encoding="utf-8")
@@ -77,6 +78,7 @@ def test_throttling_is_retried_but_a_bad_request_is_not():
 def test_a_rerun_skips_answered_rollouts_and_scoring_keeps_whole_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(rollout, "ROOT", tmp_path)
     monkeypatch.setattr(rollout, "EVIDENCE", tmp_path / "evidence")
+    monkeypatch.setattr(rollout, "RUNS", tmp_path / "evidence")
     cases = gold.cases("3A", "optimizer", limit=4)
     by_id = {c["case_id"]: c for c in cases}
     calls = []
@@ -283,3 +285,84 @@ def test_scoring_is_for_the_development_split_only(tmp_path, monkeypatch):
         rollout.report("3A", "optimizer", "R0", 3)
     with pytest.raises(SystemExit):
         rollout.main(["score", "--lab", "3A", "--split", "optimizer", "--rung", "R0"])
+
+
+def test_timings_report_a_nearest_rank_p95():
+    """F1051: 20 rollouts of 1..20 seconds give p95 19 (the 19th of 20)."""
+    rows = [{"seconds": float(n)} for n in range(20, 0, -1)]
+    assert rollout.timings(rows) == {"median": 11.0, "p95": 19.0, "max": 20.0}
+    assert rollout.timings([]) == {"median": None, "p95": None, "max": None}
+
+
+def test_latency_recovers_p95_from_the_scored_rows_and_refuses_other_rollouts(tmp_path, monkeypatch):
+    monkeypatch.setattr(rollout, "RUNS", tmp_path)
+    monkeypatch.setattr(rollout, "ROOT", tmp_path)
+    rows = [{"case_id": f"c{c}", "repeat_id": str(r), "ok": True, "seconds": float(10 * c + r)}
+            for c in range(3) for r in range(2)]
+    rows.append({"case_id": "c9", "repeat_id": "0", "ok": True, "seconds": 999.0})  # incomplete case: not scored
+    path = rollout.out_path("R1", "3A", "development")
+    path.parent.mkdir(parents=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (tmp_path / "3A").mkdir()
+    receipt = {"seconds": {"median": 11.0, "max": 21.0}, "tickets": [{}] * 6}
+    (tmp_path / "3A" / "R1-development.json").write_text(json.dumps(receipt), encoding="utf-8")
+    value = rollout.latency("3A", "development", "R1", 2)
+    assert (value["p95"], value["rollouts"]) == (21.0, 6)
+    assert json.loads((tmp_path / "3A" / "R1-development.latency.json").read_text())["p95"] == 21.0
+    receipt["seconds"]["median"] = 12.0
+    (tmp_path / "3A" / "R1-development.json").write_text(json.dumps(receipt), encoding="utf-8")
+    with pytest.raises(SystemExit, match="not the receipt's"):
+        rollout.latency("3A", "development", "R1", 2)
+
+
+def test_an_applied_candidates_orchestrator_joins_the_serving_check(tmp_path, monkeypatch):
+    """F1045: the deployment a candidate's metadata.yaml names is checked like the ones the environment names."""
+    (tmp_path / "3B" / "cand_x").mkdir(parents=True)
+    (tmp_path / "3B" / "cand_x" / "metadata.yaml").write_text("model: big\n", encoding="utf-8")
+    monkeypatch.setattr(rollout, "CONFIGS", [tmp_path])
+    env = {"AZURE_AI_MODEL_DEPLOYMENT_NAME": "mini", "SPECIALIST_EXTRACT_DEPLOYMENT": "oss",
+           "OPTIMIZATION_CANDIDATE_ID": "cand_x"}
+    assert rollout.candidate_deployment("3B", env) == "big"
+    assert sorted(rollout.serving_identity(env, rollout._extra("3B", {"environment_variables": env}))) == \
+        ["big", "mini", "oss"]
+    with pytest.raises(SystemExit, match="--configs"):
+        rollout.candidate_deployment("3B", {**env, "OPTIMIZATION_CANDIDATE_ID": "cand_missing"})
+
+
+def test_score_and_latency_refuse_a_run_dir_at_or_below_the_published_evidence(tmp_path, monkeypatch):
+    """F1047: the exact published root and a folder inside it are refused before anything is scored or written."""
+    published = tmp_path / "evidence"
+    published.mkdir()
+    monkeypatch.setattr(rollout, "EVIDENCE", published)
+    monkeypatch.setattr(rollout, "RUNS", published)
+    monkeypatch.setattr(rollout, "CONFIGS", list(rollout.CONFIGS))
+    monkeypatch.setattr(rollout, "report", lambda *a: pytest.fail("report() ran"))
+    monkeypatch.setattr(rollout, "latency", lambda *a: pytest.fail("latency() ran"))
+    for command in ("score", "latency"):
+        for folder in (published, published / "3B", published / ".." / "evidence" / "x"):
+            with pytest.raises(SystemExit, match="published evidence"):
+                rollout.main([command, "--lab", "3B", "--split", "development", "--rung", "R1",
+                              "--run-dir", str(folder)])
+            assert rollout.RUNS == published
+    assert list(published.iterdir()) == []
+
+
+def test_the_lab_3a_r1_command_finds_an_applied_candidate_through_configs(tmp_path, monkeypatch):
+    """F1081: the guide's step 14.5 'rollout run' line, as written, resolves a participant's applied candidate."""
+    guide = (rollout.ROOT / "docs" / "labs" / "lab03a.md").read_text(encoding="utf-8")
+    line = next(x for x in guide.splitlines() if "rollout run --lab 3A --split development --rung R1" in x)
+    project = tmp_path / "lab03-agents"
+    (project / "lab3a" / ".agent_configs" / "cand_opt_abc_0001").mkdir(parents=True)
+    (project / "lab3a" / ".agent_configs" / "cand_opt_abc_0001" / "metadata.yaml").write_text("model: team-big\n")
+    argv = line.split("-m labs.lab03_agents.rollout ", 1)[1].replace("$p", str(project)).replace("\\", "/").split()
+    original = list(rollout.CONFIGS)
+    seen = []
+    monkeypatch.setattr(rollout, "CONFIGS", list(original))
+    monkeypatch.setattr(rollout, "run", lambda lab, *a, **k: seen.append(
+        rollout.candidate_deployment(lab, {"OPTIMIZATION_CANDIDATE_ID": "cand_opt_abc_0001"})))
+    rollout.main(argv)
+    assert seen == ["team-big"]
+    # The same line without --configs stops before anything is sent.
+    monkeypatch.setattr(rollout, "CONFIGS", list(original))
+    with pytest.raises(SystemExit, match="pass --configs"):
+        rollout.main(argv[:argv.index("--configs")])

@@ -1,0 +1,936 @@
+{
+ "status": "Evidence only: not used by any generator. Lead decision Q176 (16 December 2026): 3C takes fallback B, because only 51 of 161 codes have a faithful kind. A full faithfulness review waits until a generator uses the table",
+ "what": "For each 3C coded issue (121 CFPB, 40 FCA), the b-extract.complaint issue kind an extractor would assign from that issue's complaint text, fixed before generation (PLAN V2.10: never mapped after the fact). 'no faithful kind': none of the 8 kinds describes the code, so the code is excluded under a fixed rule, as 3B excluded its rejected-instruction codes. 'cue-dependent': the code covers situations of different kinds, so its kind can only be fixed per cue template.",
+ "kinds": [
+  "account_closure",
+  "billing_error",
+  "collection_contact",
+  "credit_reporting_error",
+  "fees_charged",
+  "poor_service",
+  "servicing_delay",
+  "unauthorized_transaction"
+ ],
+ "counts": {
+  "kind": 51,
+  "no faithful kind": 88,
+  "cue-dependent": 22
+ },
+ "codes": [
+  {
+   "code": "CFPB-CC-001",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "unrecognised charges are unauthorized_transaction, duplicate or undelivered ones billing_error"
+  },
+  {
+   "code": "CFPB-CC-002",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-CC-003",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "card application"
+  },
+  {
+   "code": "CFPB-CC-004",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "features or terms"
+  },
+  {
+   "code": "CFPB-CC-005",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "CFPB-CC-006",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-CC-007",
+   "status": "kind",
+   "issue": "account_closure"
+  },
+  {
+   "code": "CFPB-CC-008",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "a payment not posted is servicing_delay; misapplied or rejected payments are not"
+  },
+  {
+   "code": "CFPB-CC-009",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "advertising"
+  },
+  {
+   "code": "CFPB-CC-010",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "declined or blocked card, not a closure"
+  },
+  {
+   "code": "CFPB-CC-011",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "financial difficulty"
+  },
+  {
+   "code": "CFPB-CC-012",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-CC-013",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-CC-014",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "fraud alert or security freeze"
+  },
+  {
+   "code": "CFPB-CC-015",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "access to a credit score"
+  },
+  {
+   "code": "CFPB-CR-001",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-CR-002",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-CR-003",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-CR-004",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "fraud alert or security freeze"
+  },
+  {
+   "code": "CFPB-CR-005",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "access to a credit report"
+  },
+  {
+   "code": "CFPB-CR-006",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-CSA-001",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "day-to-day problems span holds, deposits and errors"
+  },
+  {
+   "code": "CFPB-CSA-002",
+   "status": "kind",
+   "issue": "account_closure"
+  },
+  {
+   "code": "CFPB-CSA-003",
+   "status": "kind",
+   "issue": "unauthorized_transaction"
+  },
+  {
+   "code": "CFPB-CSA-004",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "CFPB-CSA-005",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "account opening"
+  },
+  {
+   "code": "CFPB-CSA-006",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-CSA-007",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-CSA-008",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-CSA-009",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "fraud alert or security freeze"
+  },
+  {
+   "code": "CFPB-CSA-010",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-DC-001",
+   "status": "kind",
+   "issue": "collection_contact"
+  },
+  {
+   "code": "CFPB-DC-002",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "missing or unclear debt notice, not contact"
+  },
+  {
+   "code": "CFPB-DC-003",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "legal action or its threat, not contact"
+  },
+  {
+   "code": "CFPB-DC-004",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "misleading statements may or may not be made in contact"
+  },
+  {
+   "code": "CFPB-DC-005",
+   "status": "kind",
+   "issue": "collection_contact"
+  },
+  {
+   "code": "CFPB-DC-006",
+   "status": "kind",
+   "issue": "collection_contact"
+  },
+  {
+   "code": "CFPB-DC-007",
+   "status": "kind",
+   "issue": "collection_contact"
+  },
+  {
+   "code": "CFPB-DCM-001",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "services not delivered"
+  },
+  {
+   "code": "CFPB-DCM-002",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "disclosures"
+  },
+  {
+   "code": "CFPB-DCM-003",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "CFPB-DCM-004",
+   "status": "kind",
+   "issue": "poor_service"
+  },
+  {
+   "code": "CFPB-DCM-005",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "advertising"
+  },
+  {
+   "code": "CFPB-DCM-006",
+   "status": "kind",
+   "issue": "unauthorized_transaction"
+  },
+  {
+   "code": "CFPB-MT-001",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "unspecified transaction problem"
+  },
+  {
+   "code": "CFPB-MT-002",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "authorised payment to a scammer, not unauthorised"
+  },
+  {
+   "code": "CFPB-MT-003",
+   "status": "kind",
+   "issue": "unauthorized_transaction"
+  },
+  {
+   "code": "CFPB-MT-004",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "access to wallet funds"
+  },
+  {
+   "code": "CFPB-MT-005",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "CFPB-MT-006",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "opening, running or closing a wallet account differ"
+  },
+  {
+   "code": "CFPB-MT-007",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "unspecified service problem"
+  },
+  {
+   "code": "CFPB-MT-008",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "disclosures"
+  },
+  {
+   "code": "CFPB-MT-009",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "CFPB-MT-010",
+   "status": "kind",
+   "issue": "poor_service"
+  },
+  {
+   "code": "CFPB-MT-011",
+   "status": "kind",
+   "issue": "billing_error"
+  },
+  {
+   "code": "CFPB-MT-012",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "lost or stolen money order"
+  },
+  {
+   "code": "CFPB-MT-013",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "advertising"
+  },
+  {
+   "code": "CFPB-MT-014",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "a load that never showed up is servicing_delay; a refused load is not"
+  },
+  {
+   "code": "CFPB-MT-015",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "overdraft, savings or rewards features"
+  },
+  {
+   "code": "CFPB-MT-016",
+   "status": "kind",
+   "issue": "billing_error"
+  },
+  {
+   "code": "CFPB-MTG-001",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "misapplied payments, escrow errors and servicing transfers differ"
+  },
+  {
+   "code": "CFPB-MTG-002",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "financial difficulty"
+  },
+  {
+   "code": "CFPB-MTG-003",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "mortgage application"
+  },
+  {
+   "code": "CFPB-MTG-004",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "mortgage completion, not an account closure"
+  },
+  {
+   "code": "CFPB-MTG-005",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-MTG-006",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-MTG-007",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-MTG-008",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-MTG-009",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "access to a credit report"
+  },
+  {
+   "code": "CFPB-PL-001",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "CFPB-PL-002",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "payments not accepted, misapplied or processed wrongly differ"
+  },
+  {
+   "code": "CFPB-PL-003",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "financial difficulty"
+  },
+  {
+   "code": "CFPB-PL-004",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "loan application"
+  },
+  {
+   "code": "CFPB-PL-005",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "add-on products"
+  },
+  {
+   "code": "CFPB-PL-006",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "payoff process"
+  },
+  {
+   "code": "CFPB-PL-007",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-PL-008",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "line-of-credit application"
+  },
+  {
+   "code": "CFPB-PL-009",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-PL-010",
+   "status": "kind",
+   "issue": "unauthorized_transaction"
+  },
+  {
+   "code": "CFPB-PL-011",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "loan not applied for"
+  },
+  {
+   "code": "CFPB-PL-012",
+   "status": "kind",
+   "issue": "poor_service"
+  },
+  {
+   "code": "CFPB-PL-013",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-PL-015",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "CFPB-PL-016",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "repossession"
+  },
+  {
+   "code": "CFPB-PL-017",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "a wrong amount is billing_error; a wrong day is not"
+  },
+  {
+   "code": "CFPB-PL-018",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "CFPB-PL-019",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "advertising"
+  },
+  {
+   "code": "CFPB-PL-020",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "disclosures"
+  },
+  {
+   "code": "CFPB-PL-021",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "CFPB-PL-023",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-PL-024",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "amount, fees or repayment of a cash advance differ"
+  },
+  {
+   "code": "CFPB-PL-025",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "vehicle damage"
+  },
+  {
+   "code": "CFPB-PL-026",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "credit limit change"
+  },
+  {
+   "code": "CFPB-PL-027",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "fraud alert or security freeze"
+  },
+  {
+   "code": "CFPB-PL-029",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "access to a credit report"
+  },
+  {
+   "code": "CFPB-PP-001",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "declined purchases or locked card"
+  },
+  {
+   "code": "CFPB-PP-002",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "unauthorised and disputed transactions differ"
+  },
+  {
+   "code": "CFPB-PP-003",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "getting a card, closing an account and a remaining balance differ"
+  },
+  {
+   "code": "CFPB-PP-004",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "CFPB-PP-005",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "advertising"
+  },
+  {
+   "code": "CFPB-PP-006",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "overdraft features and overdraft charges differ"
+  },
+  {
+   "code": "CFPB-SL-001",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "billing errors, repayment plans and poor communication differ"
+  },
+  {
+   "code": "CFPB-SL-002",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "financial difficulty"
+  },
+  {
+   "code": "CFPB-SL-003",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-SL-004",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-SL-005",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-SL-006",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "loan application"
+  },
+  {
+   "code": "CFPB-SL-007",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-SL-008",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "income share agreement"
+  },
+  {
+   "code": "CFPB-SL-009",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "school financing"
+  },
+  {
+   "code": "CFPB-SL-010",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "fraud alert or security freeze"
+  },
+  {
+   "code": "CFPB-VL-001",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "billing, payments, fees and account changes differ"
+  },
+  {
+   "code": "CFPB-VL-002",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "repossession"
+  },
+  {
+   "code": "CFPB-VL-003",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "end of loan or lease"
+  },
+  {
+   "code": "CFPB-VL-004",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "loan or lease application"
+  },
+  {
+   "code": "CFPB-VL-005",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-VL-006",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "financial difficulty"
+  },
+  {
+   "code": "CFPB-VL-007",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a dispute was investigated"
+  },
+  {
+   "code": "CFPB-VL-008",
+   "status": "kind",
+   "issue": "credit_reporting_error"
+  },
+  {
+   "code": "CFPB-VL-009",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "monitoring or identity protection product"
+  },
+  {
+   "code": "CFPB-VL-010",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "access to a credit report"
+  },
+  {
+   "code": "FCA-ATM-01",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "FCA-BC-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "insurance claim outcome"
+  },
+  {
+   "code": "FCA-BC-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "mis-selling or non-disclosure"
+  },
+  {
+   "code": "FCA-BC-03",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "poor service and unhandled policy changes differ"
+  },
+  {
+   "code": "FCA-CPI-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "mis-selling"
+  },
+  {
+   "code": "FCA-DCC-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "complaint about how a chargeback was handled"
+  },
+  {
+   "code": "FCA-DCC-02",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "a contested payment and the handling of its dispute differ"
+  },
+  {
+   "code": "FCA-DCC-03",
+   "status": "kind",
+   "issue": "unauthorized_transaction"
+  },
+  {
+   "code": "FCA-DCC-04",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "block or suspension, not a closure"
+  },
+  {
+   "code": "FCA-DCC-05",
+   "status": "kind",
+   "issue": "unauthorized_transaction"
+  },
+  {
+   "code": "FCA-DCC-06",
+   "status": "kind",
+   "issue": "billing_error"
+  },
+  {
+   "code": "FCA-EM-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "app functionality"
+  },
+  {
+   "code": "FCA-EM-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "due diligence or declined application"
+  },
+  {
+   "code": "FCA-EM-03",
+   "status": "kind",
+   "issue": "account_closure"
+  },
+  {
+   "code": "FCA-FPS-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "authorised push payment fraud, not unauthorised"
+  },
+  {
+   "code": "FCA-FPS-02",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "FCA-FPS-03",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "FCA-GAD-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "insurance product performance"
+  },
+  {
+   "code": "FCA-INTL-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "authorised push payment fraud, not unauthorised"
+  },
+  {
+   "code": "FCA-MOT-01",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "claim handling and claim delay differ"
+  },
+  {
+   "code": "FCA-MOT-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "insurance claim outcome"
+  },
+  {
+   "code": "FCA-MOT-03",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "product fair value"
+  },
+  {
+   "code": "FCA-MR-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "pricing disclosure"
+  },
+  {
+   "code": "FCA-MR-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "agent or distributor service"
+  },
+  {
+   "code": "FCA-OD-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "affordability of lending"
+  },
+  {
+   "code": "FCA-OD-02",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "FCA-OD-03",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "financial difficulty"
+  },
+  {
+   "code": "FCA-PCA-01",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "a declined application, a restriction and a closure differ"
+  },
+  {
+   "code": "FCA-PCA-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "product features"
+  },
+  {
+   "code": "FCA-PCA-03",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "FCA-PCA-04",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "errors and instructions not followed differ"
+  },
+  {
+   "code": "FCA-PCA-05",
+   "status": "kind",
+   "issue": "servicing_delay"
+  },
+  {
+   "code": "FCA-PCA-06",
+   "status": "kind",
+   "issue": "poor_service"
+  },
+  {
+   "code": "FCA-PCA-07",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "unauthorised fraud and authorised push payment fraud differ"
+  },
+  {
+   "code": "FCA-PET-01",
+   "status": "cue-dependent",
+   "issue": null,
+   "why": "claim handling and claim delay differ"
+  },
+  {
+   "code": "FCA-PET-02",
+   "status": "kind",
+   "issue": "fees_charged"
+  },
+  {
+   "code": "FCA-PKG-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "mis-sale"
+  },
+  {
+   "code": "FCA-PKG-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "information provision"
+  },
+  {
+   "code": "FCA-TRV-01",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "insurance claim outcome"
+  },
+  {
+   "code": "FCA-TRV-02",
+   "status": "no faithful kind",
+   "issue": null,
+   "why": "product information"
+  }
+ ]
+}

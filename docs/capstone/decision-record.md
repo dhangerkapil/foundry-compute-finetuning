@@ -95,6 +95,14 @@ Choose one per step: **keep the prompt**, **add retrieval**, **tune the extracto
 |---|---|---|---|
 | | | | |
 
+### The climb behind each decision
+
+For each step you tuned or considered tuning, copy the attempts from your climb's ledger (`ledger.md` and `gates.md`; see [M1, the ledger and the charts](../concepts/m1-hill-climbing-machine.md#6-the-ledger-and-the-charts)). One row per attempt, including the ones that failed. A rung you did not run gets "not run" and the reason. The last column says, in money or effort, why you stopped or why the next rung is worth paying for ([M1, when to train and when to stop](../concepts/m1-hill-climbing-machine.md#7-when-to-train-and-when-to-stop)).
+
+| Step | Rung (R0 to R3) | Decision (promote, reject, hold, stop) | The gate that decided it, with its numbers and evidence link | Cost of the rung | Priced reason to stop or go on |
+|---|---|---|---|---|---|
+| | | | | | |
+
 ## 8. The 12-week MVP plan
 
 Agree the success thresholds before you start. Do not move them after you see results.
@@ -126,7 +134,7 @@ Agree the success thresholds before you start. Do not move them after you see re
 ## Sources
 
 - Workshop plan, sections 6 and 7 (internal build note omitted)
-- [M1 When to fine-tune](../concepts/01-when-to-fine-tune.md)
+- [M1 The hill-climbing machine](../concepts/m1-hill-climbing-machine.md) and [When to fine-tune](../concepts/01-when-to-fine-tune.md)
 - [M3 Governance and risk](../concepts/03-governance-and-risk.md)
 - [Reading the evidence](../concepts/04-reading-the-evidence.md)
 - [Lab 5 Serving choices and the break-even calculator](../labs/lab05.md)

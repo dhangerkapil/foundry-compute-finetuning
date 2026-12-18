@@ -17,6 +17,10 @@ by the split contracts). Today this reads one fact:
 - 3D submissions: ``years`` in ``submission._build``, the number of policy
   terms in the loss runs, including terms without a loss. It is the ingress
   fact ``loss_years_reported``.
+- 3C complaints: ``dates`` and ``locale`` in ``complaint._make``: the date of
+  each document in the file (the first is the customer's first contact) and
+  the channel's jurisdiction. They give the ingress facts ``received_date``
+  and ``jurisdiction``.
 """
 from __future__ import annotations
 
@@ -29,7 +33,8 @@ SEED = 20261214
 SPLITS = {"optimizer": (("hc3", "optimizer"), "hillclimb/optimizer"),
           "development": (("hc4", "development"), "hc4/development")}
 # (pack, subtask) -> (builder module, builder function, locals to read)
-CAPTURE = {("b-extract", "submission"): ("submission", "_build", ("years",))}
+CAPTURE = {("b-extract", "submission"): ("submission", "_build", ("years",)),
+           ("b-extract", "complaint"): ("complaint", "_make", ("dates", "locale"))}
 
 
 def _generators():

@@ -91,7 +91,16 @@ class RouteAParity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         tasks, _, _ = splits.build_split("optimizer")
-        cls.tasks = tasks[:6] + tasks[-6:]
+        # Two tasks per subtask and jurisdiction, so every bucket (including both
+        # complaint jurisdictions) goes through the message environment.
+        picked = {}
+        for task in tasks:
+            key = (task["subtask"], task["public"]["context"].get("jurisdiction"))
+            picked.setdefault(key, [])
+            if len(picked[key]) < 2:
+                picked[key].append(task)
+        cls.tasks = [t for group in picked.values() for t in group]
+        cls.keys = set(picked)
 
     def test_policies_match_grade(self):
         for task in self.tasks:
@@ -129,9 +138,9 @@ class RouteAParity(unittest.TestCase):
         for task in self.tasks:
             prompt = pt_adapter.system_prompt(task)
             self.assertNotIn(task["case_id"], prompt)
-            by_subtask.setdefault(task["subtask"], set()).add(prompt)
+            by_subtask.setdefault((task["subtask"], task["public"]["context"].get("jurisdiction")), set()).add(prompt)
             self.assertIn("source_document", prompt)
-            self.assertIn(json.dumps(cases.code_schema(task["subtask"]), separators=(",", ":")), prompt)
+            self.assertIn(json.dumps(cases.code_schema(task["subtask"], task["public"]["context"].get("jurisdiction")), separators=(",", ":")), prompt)
         self.assertTrue(all(len(v) == 1 for v in by_subtask.values()))
         dispute = next(t for t in self.tasks if t["subtask"] == "dispute")
         for word in ("transaction_codes", "card_rail", "consistency"):
@@ -238,15 +247,30 @@ class RouteAParity(unittest.TestCase):
         self.assertAlmostEqual(result.reward, expected, places=6)
 
     def test_failed_episodes_report_zero_components(self):
-        task = self.tasks[0]
-        result, _ = asyncio.run(_replay(task, [], text_exit=True))
-        for key in pt_adapter.COMPONENTS:
-            self.assertEqual(result.metrics[f"desk/{key}"], 0.0)
-        oracle, _ = asyncio.run(_replay(task, policies.oracle(task)))
-        reported = {k for k in oracle.metrics if k.startswith("desk/")} - {"desk/tool_calls", "desk/completion_tokens"}
-        self.assertEqual(reported, set(pt_adapter.PARSE_FAILURE_METRICS))
+        for task in self.tasks:
+            expected_keys = set(pt_adapter.parse_failure_metrics(task))
+            result, _ = asyncio.run(_replay(task, [], text_exit=True))
+            for key in pt_adapter.COMPONENTS:
+                if f"desk/{key}" in expected_keys:
+                    self.assertEqual(result.metrics[f"desk/{key}"], 0.0)
+            oracle, _ = asyncio.run(_replay(task, policies.oracle(task)))
+            reported = {k for k in oracle.metrics if k.startswith("desk/")} - {"desk/tool_calls", "desk/completion_tokens"}
+            self.assertEqual(reported, expected_keys, task["case_id"])
+            self.assertEqual(oracle.metrics["desk/parse_or_overflow"], 0.0)
         self.assertEqual(pt_adapter.PARSE_FAILURE_METRICS["desk/parse_or_overflow"], 1.0)
-        self.assertEqual(oracle.metrics["desk/parse_or_overflow"], 0.0)
+
+    def test_every_subtask_and_jurisdiction_replays(self):
+        self.assertEqual({s for s, _ in self.keys}, {"dispute", "settlement", "complaint", "fnol", "submission"})
+        self.assertEqual({j for s, j in self.keys if s == "complaint"}, {"US", "UK"})
+        for task in self.tasks:
+            result, _ = asyncio.run(_replay(task, policies.oracle(task)))
+            self.assertGreater(result.reward, 0.99, task["case_id"])
+            if pt_adapter.coding_measured(task):
+                self.assertEqual(result.metrics["desk/coding"], 1.0, task["case_id"])
+            else:
+                # Unmeasured coding is never reported, neither as 0 nor as 1.
+                self.assertNotIn("desk/coding", result.metrics, task["case_id"])
+                self.assertNotIn("desk/coding", pt_adapter.parse_failure_metrics(task))
 
     def test_pilot_schedule_is_balanced(self):
         tasks, _, _ = splits.build_split("train")
@@ -254,10 +278,13 @@ class RouteAParity(unittest.TestCase):
         self.assertEqual(sorted(t["case_id"] for t in order), sorted(t["case_id"] for t in tasks))
         dataset = pt_adapter.DeskDataset(None, tasks, group_size=4, groups_per_batch=8)
         pilot = [b.task for i in range(20) for b in dataset.get_batch(i)]
-        self.assertEqual(Counter(t["subtask"] for t in pilot), {"dispute": 80, "fnol": 40, "submission": 40})
+        # Eight groups per step over three buckets: each step and the whole pilot
+        # are within one group of equal, and each bucket's subtasks within one.
+        self.assertEqual(Counter(t["subtask"] for t in pilot),
+                         {"complaint": 54, "dispute": 27, "settlement": 26, "fnol": 27, "submission": 26})
         for i in range(20):
-            batch = Counter(b.task["subtask"] for b in dataset.get_batch(i))
-            self.assertEqual(batch, {"dispute": 4, "fnol": 2, "submission": 2}, i)
+            batch = Counter(b.task["bucket"] for b in dataset.get_batch(i))
+            self.assertEqual(sorted(batch.values()), [2, 3, 3], i)
 
     def test_text_exit_is_detected(self):
         task = self.tasks[0]
@@ -265,6 +292,16 @@ class RouteAParity(unittest.TestCase):
         trace, ended = pt_adapter.trace_from_history(history)
         self.assertTrue(ended)
         self.assertEqual([s["tool"] for s in trace], ["get_case_context"])
+
+
+@unittest.skipIf(pt_adapter is None, "needs the programmed-training runtime")
+class PromptTest(unittest.TestCase):
+    def test_system_prompt_names_every_workflow_it_serves(self):
+        words = {"dispute": "dispute", "settlement": "settlement", "complaint": "complaint",
+                 "fnol": "first notice of loss", "submission": "submission"}
+        for task in splits.load("development"):
+            head = pt_adapter.system_prompt(task).split("\n\n")[0]
+            self.assertIn(words[task["subtask"]], head, task["case_id"])
 
 
 if __name__ == "__main__":

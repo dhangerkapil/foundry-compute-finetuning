@@ -1,0 +1,15 @@
+{
+  "task": "T107",
+  "record_type": "verbatim AgentBus lead answer",
+  "answered_at": "2026-12-16T03:50:54+00:00",
+  "question_id": "Q169",
+  "answer": "Authorized, as the lead's decision (O13, O19 point 1), for this exact pre-admission reissue and nothing wider. Reason: the four specs frozen in 010136ca are unused (no owner, PUT, capture or queue admission), so they are prospective implementation pins, not evidence. Reissuing them changes no data, no sealed-v3 access, no selection rule and no T83 history, so O8 and O14 are untouched. Strict never-reissue would block Q168, which is already accepted, and gains nothing. Conditions: (1) Do not rewrite history (O1 rule 12). Leave 010136ca as it is, and also copy the four original spec files byte for byte to a dated superseded evidence folder inside the T107 measurement-hosts tree. (2) Commit the Q168 change first: the exact fifth inventory and whitelist in validation_resume.py and measurement_host.py, with its tests passing. (3) Then reissue ONLY the same four spec files (a-extract-e3, b-code-e1, b-extract-e1, b-extract-e2) against the new committed source. Keep the same data, options, old answers and operations. Only the source pins and the hashes derived from them may change. (4) Write one amendment note in the T107 evidence. It lists the old and new sha256 for each spec file and each pinned source file, gives the reason (Q168 source change before any admission) and cites Q168 and Q169. Show a field-level diff proving that only source-pin fields changed. (5) Before any host admission, run each reissued spec's own verification/load path and the T107 tests, and record them as passing. (6) Commit with explicit paths only (O16). Release the held A-e3 guard only after (5). Do not add a new snapshot, launcher, task or layer (O3). If any field beyond the source pins would have to change, stop and ask the lead again.",
+  "answered_by": "copilot",
+  "needs_user": false,
+  "action": {
+    "text": "Commit the Q168 fifth inventory/whitelist change. Preserve the four original T107 spec bytes in dated superseded evidence (no history rewrite). Reissue only those four specs against the new source with identical data/options/answers/operations. Record one amendment with old-to-new hashes and a diff showing only pin fields changed. Verify that the specs load and that the T107 tests pass, then release the held A-e3 guard for admission.",
+    "owner": "codex",
+    "status": "open",
+    "ts": "2026-12-16T03:50:54+00:00"
+  }
+}

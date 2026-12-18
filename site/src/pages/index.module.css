@@ -120,3 +120,19 @@
   .actionsMenu { left: 0; right: auto; min-width: 0; width: min(15rem, calc(100vw - 2rem)); }
   .legendList > div { flex-direction: column; gap: .15rem; }
 }
+
+/* Hill-climb board: one card per use case, one row per rung, a status chip from a closed list. */
+.climbGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.climbCard { border: 1px solid var(--ifm-color-emphasis-200); border-radius: 8px; padding: .85rem 1rem; background: var(--ifm-background-surface-color); }
+.climbTitle { font-size: 1rem; margin: 0 0 .2rem; }
+.climbLane { font-size: .8rem; color: var(--ifm-color-emphasis-700); margin: 0 0 .6rem; }
+.rungs { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.rung { display: grid; grid-template-columns: 1fr auto; gap: .15rem .5rem; font-size: .84rem; border-top: 1px solid var(--ifm-color-emphasis-200); padding-top: .45rem; }
+.rungName { font-weight: 600; }
+.rungDetail { grid-column: 1 / -1; color: var(--ifm-color-emphasis-800); }
+.chip { font-size: .72rem; font-weight: 600; border-radius: 4px; padding: .05rem .4rem; white-space: nowrap; align-self: start; }
+.toneGood { background: var(--hub-green-soft); color: var(--hub-green-text); }
+.toneInfo { background: var(--hub-blue-soft); color: var(--hub-blue-text); }
+.toneWarn { background: #fff4ce; color: #7a4a00; }
+.toneNeutral { background: var(--ifm-color-emphasis-200); color: var(--ifm-color-emphasis-800); }
+:global([data-theme='dark']) .toneWarn { background: #3d2e00; color: #f5c86b; }

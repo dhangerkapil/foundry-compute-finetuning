@@ -1,0 +1,45 @@
+{
+  "task": "T107",
+  "kind": "complete-b-extract-grid-admission-check",
+  "checked_at": "2026-12-16T07:51:04.957822+00:00",
+  "priority": "After confirmed A-code cleanup. A-pack offline selection retains a free job slot.",
+  "quota_reference": {
+    "path": "evidence/round3/t107/developer-usage-after-a-code.json",
+    "sha256": "6ef84d2c962034cb61fd30fb2d7018e117cb51235618f8a9f8a309ffa3b177b5"
+  },
+  "quota_scope": {
+    "settings": ".env.round3-secondary",
+    "region": "eastus2",
+    "pool": "GlobalStandard GPT-OSS-20B-Finetune",
+    "used": 0,
+    "limit": 1000,
+    "unit": "Count"
+  },
+  "durable_jobs_observed_running": [
+    "J1874"
+  ],
+  "per_continuation_slots": 3,
+  "repository_slot_limit": 6,
+  "mode": "sequential",
+  "operations": [
+    {
+      "operation": "b-extract-e2-t107",
+      "capacity": 200,
+      "lifetime_seconds": 21600,
+      "conservative_owner_admission_by": "2026-12-16T08:15:00+00:00",
+      "full_bound_cleanup_by": "2026-12-16T14:15:00+00:00"
+    },
+    {
+      "operation": "b-extract-e1-t107",
+      "capacity": 200,
+      "lifetime_seconds": 5400,
+      "conservative_owner_admission_by": "2026-12-16T14:45:00+00:00",
+      "full_bound_cleanup_by": "2026-12-16T16:15:00+00:00"
+    }
+  ],
+  "between_operations_allowance_seconds": 1800,
+  "validation_cleanup_cutoff": "2026-12-16T17:10:00+00:00",
+  "selection_commit_deadline": "2026-12-16T18:00:00+00:00",
+  "observed_early_future_cleanup_assumed": false,
+  "gate": "Only the existing guard/owner live admission and immutable forecast may admit each operation. This check creates no host. Reassess if the conservative schedule is missed."
+}

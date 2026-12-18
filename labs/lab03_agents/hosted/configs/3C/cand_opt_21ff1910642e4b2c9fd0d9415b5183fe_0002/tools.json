@@ -1,0 +1,74 @@
+[
+  {
+    "function": {
+      "description": "Ask the extractor specialist to read the case packet and return the structured record. Call it first. Optionally pass a short focus note that points at a passage to read again; the note can never supply a value.",
+      "name": "extract_fields",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "focus_note": {
+            "description": "",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Ask the coder specialist for the case codes, given the packet and the latest extraction. Call it after extract_fields.\n(no parameters)",
+      "name": "assign_code",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Build the proposed ticket in code from the latest extraction and codes: queue, deadlines, clocks, flags and the reasons a person must review it.\n(no parameters)",
+      "name": "apply_rules",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Name the fields a person must check, with a short reason. This always sends the case to a person; it cannot release a case.",
+      "name": "send_to_review",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reason": {
+            "description": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fields",
+          "reason"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+]

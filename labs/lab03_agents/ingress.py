@@ -24,6 +24,14 @@ The same object feeds the agent's ``apply_rules`` and the gold ticket.
   with a byte check and reads them. They equal the live instruction, so on gold
   no comparison differs; an extraction that picks up a superseded (amended or
   cancelled) value does.
+- **3C complaints (fallback B, Q176).** ``jurisdiction`` is the channel's
+  locale (US or UK), which chooses the coder. ``received_date`` is the date
+  the firm's complaint log holds for the customer's first contact: the first
+  document date in the generator's scenario state, read by regenerating the
+  row with a byte check (``scenario.regenerate``). The generator models no
+  post delay for that first contact, so every clock starts at the earliest
+  date the file supports. ``prior_flags`` is empty: the generator keeps no
+  earlier flags for these customers.
 """
 from __future__ import annotations
 
@@ -51,4 +59,10 @@ def ingress(lab: str, subtask: str, meta: dict, state: dict | None = None) -> di
             raise ValueError(meta["id"] + ": regenerated market differs from the row metadata")
         return {"expected_pset": state["pset"], "expected_counterparty_bic": state["cpty_bic"],
                 "expected_quantity": str(state["qty"]), "market": state["market"]}
+    if (lab, subtask) == ("3C", "complaint"):
+        if not state or set(state) != {"dates", "locale"} or not state["dates"]:
+            raise ValueError(meta["id"] + ": complaint ingress needs the regenerated document dates and locale")
+        if state["locale"] != facts["locale"] or state["locale"] not in ("US", "UK"):
+            raise ValueError(meta["id"] + ": regenerated locale differs from the row metadata")
+        return {"jurisdiction": state["locale"], "received_date": state["dates"][0].isoformat(), "prior_flags": []}
     raise NotImplementedError(f"Ingress for {lab} {subtask} is not built yet")

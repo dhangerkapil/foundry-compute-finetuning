@@ -4,6 +4,13 @@ Participant guides: [3C complaints and notices](../labs/lab03c.md) and
 [3D claims and submissions](../labs/lab03d.md). Run each for 60 minutes in
 the 120-minute workflow slot (agenda (internal build note omitted)).
 
+**Hosted agent hill-climb (V2).** Each guide now ends with the same workflow run as a
+Microsoft Foundry hosted agent, improved one measured step at a time. Teams spend the
+last 15 minutes of their lab reading its gate report; deploying and measuring a rung is
+facilitator-only or optional. Talk tracks, the pre-check and common errors are in the
+[runbook](RUNBOOK.md#both-tracks-the-hosted-agent-hill-climb), and each lab's rung
+statuses are on the hub's hill-climb board.
+
 ## Evidence status and delivery gate
 
 The current status lives in [Lab 3C evidence](../../evidence/lab03c/README.md)

@@ -1,0 +1,15 @@
+{
+  "task": "T107",
+  "kind": "lead-decision",
+  "question_id": "Q177",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-16T08:55:13+00:00",
+  "answer": "Confirmed. Your reading matches the code: measurement_host.guard() and run() both call load_spec -> prepare -> artifact(rebuild=True) -> heldout._selection, the guard sets launch_until_epoch = now + grace only after its own replay, the round3 role gets START_GRACE=300 (Q93_START_GRACE=900 is validation-only by startup_grace()), and run() calls guard_ready(admission=True) only after its own replay with no wait. load_spec exposes no rebuild flag (rebuild=False exists only in heldout.py's scoring path at line 390 and heldout_recovery.load_selection), so there is no existing authorized preload or no-rebuild route for hosting. Concurrent guard/owner launch is not an approved workaround; do not use it. Disposition: after the qualified committed A-code selection, run the existing offline tuned prepare and one timed load_spec through O59 and keep the real timings. If owner reconstruction alone is 300s or more (allow for guard heartbeat and lookup margin, so treat anything near 300s as failing), leave the held-out host unadmitted. Do not launch, and do not change proof, grace, lifetime or sealing. Record the timing blocker in T107 evidence (RESULTS-R3 / T107-PLAN) with the J-ids and measured seconds, and tell the lead on the bus. Any fix (for example a reviewed source change that lets the owner reuse a guard-verified selection digest, or a round3 grace tied to measured replay time) is a separate lead decision with its own review. It is not part of this step. If the timing comes in under the bound, proceed with the normal sequential guard-then-owner launch. Keep B validation and A selection running meanwhile.",
+  "action": {
+    "text": "Run the offline tuned prepare and one timed load_spec via O59 after the A-code selection commits. If owner replay is near or above 300s, leave the host unadmitted and report the measured timing blocker to the lead with evidence. Otherwise launch guard then owner as normal.",
+    "owner": "agent_b",
+    "status": "open",
+    "ts": "2026-12-16T08:55:13+00:00"
+  },
+  "scope": "Offline preparation and one timed existing load_spec after qualified committed A-code selection. No model request or hosting admission in this decision record."
+}

@@ -215,13 +215,50 @@ def pilot_plan() -> list[list[dict]]:
     return [[g.task for g in data.get_batch(step)] for step in range(PILOT["steps"])]
 
 
+def _sha(value: Any) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def bindings(tasks: list[dict]) -> dict[str, str]:
+    """What the model and the grader actually see for these cases: the frozen
+    task digests (packet, context and gold), the rendered system prompts, the
+    tool definitions and the grader source fingerprint."""
+    tools = [[tool.to_spec() for tool in pa.DeskEpisode(t, None).tools()] for t in tasks]
+    return {"grader_fingerprint": desk.grader_fingerprint(),
+            "tasks": _sha([splits.task_digest(t) for t in tasks]),
+            "prompts": _sha([pa.system_prompt(t) for t in tasks]), "tools": _sha(tools)}
+
+
 def stage_manifest(stage: str) -> dict[str, Any]:
-    sets = {"development": [t["case_id"] for t in eval_plan()]}
+    development = eval_plan()
+    sets = {"development": [t["case_id"] for t in development]}
+    bound = {"development": bindings(development)}
     if stage == "pilot":
-        sets["train_batches"] = [[t["case_id"] for t in batch] for batch in pilot_plan()]
+        batches = pilot_plan()
+        sets["train_batches"] = [[t["case_id"] for t in batch] for batch in batches]
+        bound["train_batches"] = bindings([t for batch in batches for t in batch])
     return {"grader": desk.GRADER_VERSION, "schedule_seed": pa.SCHEDULE_SEED, "eval_seed_base": EVAL_SEED,
-            "stage": stage, "sets": sets,
-            "sha256": {k: hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest() for k, v in sets.items()}}
+            "eval_rollouts": EVAL_ROLLOUTS, "stage": stage, "sets": sets, "bindings": bound,
+            "sha256": {k: _sha(v) for k, v in sets.items()}}
+
+
+def expected_attempts(case_ids: list[str]) -> list[tuple[str, int, int]]:
+    """One (case, rollout, seed) per scheduled development episode."""
+    return [(c, r, eval_seed(i, r)) for i, c in enumerate(case_ids) for r in range(EVAL_ROLLOUTS)]
+
+
+def schedule_problems(rows: list[dict], case_ids: list[str], arm: str) -> list[str]:
+    """Exactly one recorded attempt (ok or error) per scheduled episode."""
+    from collections import Counter
+    want = Counter(expected_attempts(case_ids))
+    got = Counter((r.get("case_id"), r.get("rollout"), r.get("seed")) for r in rows)
+    problems = []
+    missing, extra = want - got, got - want
+    if missing:
+        problems.append(f"{arm}: {sum(missing.values())} scheduled attempts missing")
+    if extra:
+        problems.append(f"{arm}: {sum(extra.values())} attempts outside the schedule or duplicated")
+    return problems
 
 
 class Ledger:
@@ -292,7 +329,8 @@ async def _exercise_g1(session, output):
                           Ledger(output / "episodes.jsonl"), G1["concurrency"])
     summary = {"status": "completed", "stage": "g1", "model": pa.MODEL, "renderer": pa.RENDERER,
                "limits": STAGE_LIMITS["g1"], "base": summarize(rows), "token_reservations": budget.used,
-               "elapsed_seconds": round(time.monotonic() - started, 1)}
+               "elapsed_seconds": round(time.monotonic() - started, 1),
+               "episodes_sha256": _file_sha(output / "episodes.jsonl")}
     lifecycle._dump(output / "metrics.json", summary)
     return summary
 
@@ -406,15 +444,18 @@ async def _exercise_pilot(session, output):
         summary["segment"] = (f"partial segment: steps {SEGMENT['start_step']}-{summary['last_step']} of "
                               f"{PILOT['steps']}; resume from resume_from, evaluate after step {PILOT['steps']}")
     summary.update(status="completed", token_reservations=budget.used,
-                   elapsed_seconds=round(time.monotonic() - started, 1))
+                   elapsed_seconds=round(time.monotonic() - started, 1),
+                   episodes_sha256=_file_sha(output / "episodes.jsonl"))
     lifecycle._dump(output / "metrics.json", summary)
     return summary
 
 
-def paired(base_rows: list[dict], trained_rows: list[dict], resamples: int = 10_000, seed: int = 20261215) -> dict:
+def paired(base_rows: list[dict], trained_rows: list[dict], resamples: int = 10_000, seed: int = 20261215,
+           expected: list[str] | None = None) -> dict:
     """Case-level paired difference (trained minus base) of the mean reward over
     each case's ok rollouts, with a case-bootstrap 95% percentile CI. Cases
-    without an ok rollout in both arms are dropped and counted."""
+    without an ok rollout in both arms are dropped and counted, including cases
+    that failed in both arms (from ``expected`` or every case id seen)."""
     import random
 
     def per_case(rows):
@@ -425,20 +466,199 @@ def paired(base_rows: list[dict], trained_rows: list[dict], resamples: int = 10_
         return {k: sum(v) / len(v) for k, v in acc.items()}
     base, trained = per_case(base_rows), per_case(trained_rows)
     cases = sorted(set(base) & set(trained))
+    universe = set(expected) if expected is not None else {r["case_id"] for r in base_rows + trained_rows}
     diffs = [trained[c] - base[c] for c in cases]
     rng = random.Random(seed)
     boots = sorted(sum(rng.choice(diffs) for _ in diffs) / len(diffs) for _ in range(resamples)) if diffs else []
     lo, hi = (boots[int(0.025 * resamples)], boots[int(0.975 * resamples) - 1]) if boots else (None, None)
     mean_diff = sum(diffs) / len(diffs) if diffs else None
-    verdict = ("improvement" if lo is not None and lo > 0 else "regression" if hi is not None and hi < 0
-               else "no significant difference")
-    return {"cases_paired": len(cases), "cases_dropped": len(set(base) | set(trained)) - len(cases),
+    verdict = ("unavailable (no paired cases)" if not cases else "improvement" if lo > 0
+               else "regression" if hi < 0 else "no significant difference")
+    return {"cases_paired": len(cases), "cases_dropped": len(universe | set(base) | set(trained)) - len(cases),
             "base_mean": round(sum(base[c] for c in cases) / len(cases), 4) if cases else None,
             "trained_mean": round(sum(trained[c] for c in cases) / len(cases), 4) if cases else None,
             "mean_difference": None if mean_diff is None else round(mean_diff, 4),
             "ci95": [None if lo is None else round(lo, 4), None if hi is None else round(hi, 4)],
             "method": f"case bootstrap, {resamples} resamples, seed {seed}, percentile interval",
             "verdict": verdict}
+
+
+def paired_strata(base_rows: list[dict], trained_rows: list[dict], expected: dict[str, str] | None = None,
+                  key: str = "bucket") -> dict:
+    """paired() within each bucket or subtask, with the same bootstrap seed.
+    ``expected`` maps case_id to its stratum so cases that failed in both arms
+    still count as dropped."""
+    labels = {r["case_id"]: r[key] for r in base_rows + trained_rows if key in r}
+    if expected:
+        labels.update(expected)
+    out = {}
+    for value in sorted(set(labels.values())):
+        ids = {c for c, v in labels.items() if v == value}
+        result = paired([r for r in base_rows if r["case_id"] in ids],
+                        [r for r in trained_rows if r["case_id"] in ids], expected=sorted(ids))
+        if len(ids) < 30:
+            result["note"] = f"{len(ids)} cases: wide interval; read with caution"
+        out[value] = result
+    return out
+
+
+def _arm_manifest(episodes: Path) -> dict:
+    """The stage manifest (data.json) written next to an episodes file by the run that produced it."""
+    path = episodes.parent / "data.json"
+    if not path.exists():
+        raise SystemExit(f"--compare: no run manifest {path}; refusing to pair unbound episodes")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+ARM_SOURCES = {"base": ("g1", "base"), "trained": ("pilot", "trained_eval")}
+
+# Runs that finished before metrics.json carried an episodes digest, pinned retrospectively (F1056).
+# Basis: the digests J1959's own --compare wrote into evidence/v2/rle/t104/paired-eval.json at
+# 2026-12-16T20:44:51Z, before any later read of the files; see evidence/v2/rle/t104/README.md.
+PINNED_EPISODES = {
+    "outputs/t104-live/g1-2/episodes.jsonl": "b82bc43f48524090e963df57b8fea081720f094dead53a3962111b0a28aaa4bf",
+    "outputs/t104-live/pilot-5/episodes.jsonl": "5c173be8553a585c4940bafe9e2e5934caa30a92969a3ce2f4211ca746a8a613",
+    # Committed byte-identical copies of the same two files (F1099), so --compare runs in any clone.
+    "evidence/v2/rle/t104/g1/episodes.jsonl": "b82bc43f48524090e963df57b8fea081720f094dead53a3962111b0a28aaa4bf",
+    "evidence/v2/rle/t104/pilot/segment-5/episodes.jsonl": "5c173be8553a585c4940bafe9e2e5934caa30a92969a3ce2f4211ca746a8a613",
+}
+
+
+def _file_sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verified_arm(episodes: Path, arm: str, live: dict | None = None) -> tuple[list[dict], dict, str]:
+    """Load one completed arm and prove it belongs to the frozen run it claims.
+
+    The episodes file must be the ``episodes.jsonl`` its own run wrote, beside
+    that run's manifest (data.json) and completed metrics.json. The manifest's
+    development list, its hash and its task, prompt, tool and grader bindings
+    are recomputed against the installed frozen split, and the arm's summary
+    in metrics.json must equal the summary recomputed from the scheduled rows,
+    so rows from another run or grader cannot be paired under this manifest.
+    Returns (rows, manifest, sha256 of the episodes file)."""
+    stage, key = ARM_SOURCES[arm]
+    live = live or stage_manifest("g1")
+    problems = []
+    if episodes.name != "episodes.jsonl" or not episodes.exists():
+        raise SystemExit(f"{arm}: {episodes} is not a run's episodes.jsonl")
+    run = _arm_manifest(episodes)
+    dev = run.get("sets", {}).get("development")
+    if run.get("stage") != stage:
+        problems.append(f"{arm}: run stage {run.get('stage')} is not {stage}")
+    if run.get("grader") != live["grader"]:
+        problems.append(f"{arm}: grader {run.get('grader')} is not the installed {live['grader']}")
+    if dev != live["sets"]["development"]:
+        problems.append(f"{arm}: development case list differs from the frozen split")
+    if run.get("sha256", {}).get("development") != _sha(dev) or _sha(dev) != live["sha256"]["development"]:
+        problems.append(f"{arm}: development hash does not match its case list and the frozen split")
+    if run.get("bindings", {}).get("development") != live["bindings"]["development"]:
+        problems.append(f"{arm}: tasks, prompts, tools or grader fingerprint differ from the installed ones")
+    if (run.get("eval_seed_base"), run.get("eval_rollouts")) != (EVAL_SEED, EVAL_ROLLOUTS):
+        problems.append(f"{arm}: eval seeds or rollouts per case differ from the frozen plan")
+    raw = episodes.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    metrics_path = episodes.parent / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
+    receipt = metrics.get("episodes_sha256") or PINNED_EPISODES.get(_repo_relative(episodes))
+    if receipt is None:
+        problems.append(f"{arm}: no completion digest for {episodes} (metrics.json episodes_sha256 or a pin)")
+    elif receipt != digest:
+        problems.append(f"{arm}: {episodes} changed after its run completed (sha256 {digest[:12]} != {receipt[:12]})")
+    rows = [r for r in (json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip())
+            if r.get("arm") == arm]
+    problems += schedule_problems(rows, live["sets"]["development"], arm)
+    if metrics.get("status") != "completed" or metrics.get("stage") != stage:
+        problems.append(f"{arm}: {metrics_path} is not a completed {stage} run")
+    elif metrics.get(key) != summarize(rows):
+        problems.append(f"{arm}: {key} in metrics.json does not match the summary of the episodes file")
+    if problems:
+        raise SystemExit("refused: " + "; ".join(problems))
+    return rows, run, digest
+
+
+def _repo_relative(path: Path) -> str:
+    """Repo-relative POSIX path, so committed evidence carries no local machine paths."""
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(Path(__file__).resolve().parents[2]).as_posix()
+    except ValueError:
+        return resolved.name
+
+
+def compare(base_path: Path, trained_path: Path) -> dict:
+    """Pair a G1 base arm with a pilot trained arm, refusing incompatible inputs."""
+    live = stage_manifest("g1")
+    try:
+        base, mb, base_sha = verified_arm(base_path, "base", live)
+        trained, mt, trained_sha = verified_arm(trained_path, "trained", live)
+    except SystemExit as exc:
+        raise SystemExit(f"--compare {exc}") from None
+    problems = []
+    if mb.get("grader") != mt.get("grader"):
+        problems.append(f"grader differs: base {mb.get('grader')} vs trained {mt.get('grader')}")
+    for k in ("development",):
+        if mb.get("sha256", {}).get(k) != mt.get("sha256", {}).get(k):
+            problems.append(f"{k} case-set hash differs between arms")
+    if mb.get("eval_seed_base") != mt.get("eval_seed_base"):
+        problems.append("eval rollout seeds differ between arms")
+    bb, bt = mb.get("bindings", {}).get("development"), mt.get("bindings", {}).get("development")
+    if not bb or bb != bt:
+        problems.append("development task, prompt, tool or grader bindings are missing or differ between arms")
+    if mb.get("sets", {}).get("development") != mt.get("sets", {}).get("development"):
+        problems.append("development case order differs between arms")
+    if problems:
+        raise SystemExit("--compare refused: " + "; ".join(problems))
+    expected = mb["sets"]["development"]
+    by_case = {}
+    for t in eval_plan():
+        by_case[t["case_id"]] = t
+    strata = {key: {c: by_case[c][key] for c in expected if c in by_case and key in by_case[c]}
+              for key in ("bucket", "subtask")}
+    return {"what": "Paired base-vs-trained eval on the development split", "grader": mb.get("grader"),
+            "inputs": {"base": _repo_relative(base_path), "trained": _repo_relative(trained_path),
+                       "base_episodes_sha256": base_sha, "trained_episodes_sha256": trained_sha,
+                       "development_sha256": mb.get("sha256", {}).get("development"),
+                       "bindings": mb.get("bindings", {}).get("development")},
+            "base": summarize(base), "trained": summarize(trained),
+            "paired": paired(base, trained, expected=expected),
+            "paired_by_bucket": paired_strata(base, trained, strata["bucket"] or None, "bucket"),
+            "paired_by_subtask": paired_strata(base, trained, strata["subtask"] or None, "subtask")}
+
+
+G1_GATE = {"min_failure": 0.25, "max_failure": 0.50, "min_observations": 60, "min_cases": 20, "min_rollouts": 3}
+
+
+def g1_gate(metrics_path: Path) -> dict:
+    """PLAN G1: the pilot may start only after a completed G1 on the same frozen
+    cases, prompts and grader leaves headroom. Failure is 1 - mean reward of the
+    base arm (the reward is continuous), and must fall in 25-50%."""
+    if not metrics_path.exists() or metrics_path.name != "metrics.json":
+        raise SystemExit(f"Pilot refused: no G1 metrics at {metrics_path}")
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    try:
+        rows, run, _ = verified_arm(metrics_path.parent / "episodes.jsonl", "base")
+    except SystemExit as exc:
+        raise SystemExit(f"Pilot refused by G1 gate: {exc}") from None
+    problems = []
+    # The decision uses values recomputed from the scheduled rows, never the stored summary.
+    ok_rows = [r for r in rows if r.get("status") == "ok"]
+    ok, cases = len(ok_rows), len({r["case_id"] for r in ok_rows})
+    mean = sum(r["reward"] for r in ok_rows) / ok if ok else None
+    failure = None if mean is None else round(1 - mean, 4)
+    if ok < G1_GATE["min_observations"] or cases < G1_GATE["min_cases"]:
+        problems.append(f"G1 has {ok} ok observations over {cases} cases with an ok rollout")
+    if metrics.get("limits", {}).get("rollouts_per_case", 0) < G1_GATE["min_rollouts"] or \
+            run.get("eval_rollouts", 0) < G1_GATE["min_rollouts"]:
+        problems.append("G1 used fewer than 3 rollouts per case")
+    if failure is None or not G1_GATE["min_failure"] <= failure <= G1_GATE["max_failure"]:
+        problems.append(f"G1 base failure {failure} is outside 25-50%")
+    decision = {"g1_metrics": str(metrics_path), "base_failure": failure, "observations": ok, "cases": cases,
+                "rule": G1_GATE, "decision": "pass" if not problems else "fail", "problems": problems}
+    if problems:
+        raise SystemExit("Pilot refused by G1 gate: " + "; ".join(problems))
+    return decision
 
 
 def preflight() -> dict[str, Any]:
@@ -472,22 +692,29 @@ def main():
     parser.add_argument("--start-step", type=int, default=1, help="Pilot: first step of this segment")
     parser.add_argument("--resume-session", help="Pilot: source session of the saved training state")
     parser.add_argument("--resume-checkpoint", help="Pilot: checkpoint id of the saved training state")
+    parser.add_argument("--owner-task", default="T102", help="Task id recorded in the session metadata")
+    parser.add_argument("--g1-metrics", type=Path,
+                        help="Pilot from step 1: the completed G1 metrics.json that must pass the G1 gate")
     parser.add_argument("--compare", nargs=2, type=Path, metavar=("BASE_EPISODES", "TRAINED_EPISODES"),
                         help="Offline: paired case-bootstrap CI from two episodes.jsonl files; writes --output")
     args = parser.parse_args()
     if args.compare:
-        def load(path):
-            return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        base = [r for r in load(args.compare[0]) if r.get("arm") == "base"]
-        trained = [r for r in load(args.compare[1]) if r.get("arm") == "trained"]
-        result = {"what": "Paired base-vs-trained eval on the development split", "grader": desk.GRADER_VERSION,
-                  "base": summarize(base), "trained": summarize(trained), "paired": paired(base, trained)}
+        result = compare(*args.compare)
         lifecycle._dump(args.output, result)
         print(json.dumps(result["paired"]))
         return
     if args.stage != "admission":
         if not (args.execute and args.approve_billable and args.watchdog_state):
             parser.error(f"--stage {args.stage} needs --execute --approve-billable and --watchdog-state")
+        if args.stage == "pilot" and not 1 <= args.start_step <= PILOT["steps"]:
+            parser.error(f"--start-step must be 1-{PILOT['steps']}")
+        if args.stage == "pilot" and args.start_step > 1 and not (args.resume_session and args.resume_checkpoint):
+            parser.error("--start-step > 1 needs --resume-session and --resume-checkpoint")
+        if args.stage == "pilot" and args.start_step == 1:
+            if not args.g1_metrics:
+                parser.error("--stage pilot from step 1 needs --g1-metrics from a completed G1 run")
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            lifecycle._dump(Path(str(args.output) + ".g1-gate.json"), g1_gate(args.g1_metrics))
         cfg = PILOT if args.stage == "pilot" else G1
         resume = None
         if args.stage == "pilot" and args.start_step > 1:
@@ -501,7 +728,7 @@ def main():
             watchdog_state=args.watchdog_state, text_only=False,
             exercise_fn=exercise_pilot if args.stage == "pilot" else exercise_g1,
             manifest_factory=lambda: stage_manifest(args.stage), training_type=args.training_type, model=pa.MODEL,
-            owner_task="T102", name_prefix=f"fsi-rle-{args.stage}", limits=STAGE_LIMITS[args.stage],
+            owner_task=args.owner_task, name_prefix=f"fsi-rle-{args.stage}", limits=STAGE_LIMITS[args.stage],
             # Task planning gate on summed allowances (not billed cost; O19 removed approval thresholds).
             # 600 covers G1 plus a multi-segment pilot with retries.
             deadline_minutes=cfg["watchdog_minutes"], cumulative_cap_usd=600, from_checkpoint=resume)
@@ -518,7 +745,7 @@ def main():
     lifecycle._dump(Path(str(args.output) + ".preflight.json"), readiness)
     lifecycle.run_live(args.output, estimate_usd=args.estimate_usd, cumulative_before_usd=args.task_spend_before_usd,
         watchdog_state=args.watchdog_state, text_only=False, exercise_fn=exercise, manifest_factory=manifest,
-        training_type=args.training_type, model=pa.MODEL, owner_task="T102", name_prefix="fsi-rle",
+        training_type=args.training_type, model=pa.MODEL, owner_task=args.owner_task, name_prefix="fsi-rle",
         limits=LIMITS, deadline_minutes=WATCHDOG_MINUTES, cumulative_cap_usd=300)
     lifecycle._dump(args.output / "preflight.json", readiness)
 

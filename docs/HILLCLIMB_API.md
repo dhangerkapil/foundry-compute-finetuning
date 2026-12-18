@@ -32,7 +32,7 @@ flowchart TB
 
 The contract binds each file's SHA-256, seed, size, row count and normalized input membership. It also binds generator and metadata sources. Duplicate detection normalizes Unicode, case and whitespace in the task input; changing labels or row IDs does not evade the check. It does not prove independence of paraphrases or shared templates. Review semantic overlap separately.
 
-The four pattern packs have complete mappings under `data/packs/<pack>/hillclimb/`. Their train and validation files are the current round-3 files, development is the original frozen `test.jsonl`, and final is `sealed-v3/sealed.jsonl`. These generations use different output schemas. A compatible, frozen grader and measurement contract are required before scoring across them; disjoint inputs alone do not establish that compatibility. Banking77 has a new optimizer set but no sealed-v3 set. The archived MAI packs have neither an independent optimizer set nor a sealed-v3 set. Their status files are incomplete. Development checks verify the available inputs they need; sealed evaluation requires all five splits and remains blocked. The MAI recalibration work must supply fresh independent data.
+The four pattern packs have complete mappings under `data/packs/<pack>/hillclimb/`. Their train and validation files are the current round-3 files, development is the original frozen `test.jsonl`, and final is `sealed-v3/sealed.jsonl`. These generations use different output schemas. A compatible, frozen grader and measurement contract are required before scoring across them; disjoint inputs alone do not establish that compatibility. Banking77 has a new optimizer set but no sealed-v3 set. The archived MAI packs have neither an independent optimizer set nor a sealed-v3 set. Their status files are incomplete. Development checks verify the available inputs they need; sealed evaluation requires all five splits and remains blocked. The MAI recalibration work must supply fresh independent data. The MAI agent lane ([MAI-3](mai/mai-03-mai-agent-hill-climb.md)) has since added an optimizer split and a sealed-final split for `mai-code-repair-r2` in a complete five-split contract (`data/packs/mai-code-repair-r2/hillclimb/contract.json`). Its sealed set is synthetic, and the sealed run accepts only a realistic sealed set, so that lane's sealed check is not run.
 
 Before measuring candidates, freeze an evaluation-policy file. It binds the split contract, metric, at least two metadata-derived slices, thresholds, sampling settings, SLA limits and escalation applicability. Record a baseline under that policy before comparing a candidate. Attempt files supply measured cost, latency and safety outcomes; they cannot override the frozen rules. This journal records the workflow order, but cannot prove when an external scorer ran outside the harness.
 
@@ -62,23 +62,25 @@ The sealed journal writes `final_test_started` before the callback executes. It 
 
 Historical round-2 imports retain all six candidate recipes, the round-1 reference and available realistic results. Those experiments lacked V2 repeats, complete five-split contracts and some safety and cost measurements. Their charts demonstrate reporting; they do not establish a V2 gate pass. Intervals describing differences across serving configurations retain that limitation. A paired difference interval is never drawn as if it were an absolute score interval.
 
+The public workshop leaves the sealed examples out. The [development rehearsal](../harness/fsi_ft/workshop_splits.py) checks four UC2-B splits and compares the sealed references with the [published hashes](../data/packs/SEALED-V3.sha256). A hash alone cannot tell you whether a final example also appears in training. Keep G6 unavailable until a complete independent evaluation is possible. Allow about 15 minutes for the [offline rehearsal](concepts/m1-hill-climbing-machine.md#10-time-and-cost). It uses local files and incurs no model charges.
+
 The design rejects treating rollouts as independent cases, reporting missing costs as zero, silently weakening required gates, or regenerating frozen final data. Those choices would make a result look more certain or cheaper without supporting evidence.
 
 ## Do
 
-### 1. Verify a complete split contract
+### 1. Verify the available UC2-B inputs
 
-**Do this.** From the repository root, run [`verify_contract`](../harness/fsi_ft/splits.py):
+**Do this** From the full workshop root, run [`rehearsal_contract`](../harness/fsi_ft/workshop_splits.py).
 
 ```powershell
-python -m fsi_ft.splits --verify data/packs/b-code/hillclimb/contract.json --root .
+python -m fsi_ft.workshop_splits --output outputs/workshop-contract.json
 ```
 
-**You should see.** `status: passed`, five split hashes and their row counts.
+**You should see** The public copy reports `passed` for the optimizer, training, validation and development inputs. The saved contract reports `incomplete` and lists `sealed_final` under `missing_splits`. A source checkout with all five inputs verifies all five.
 
-**What just happened.** The verifier reread the inputs and provenance files and checked them against the frozen contract. To reproduce the new optimizer sets, `python -m fsi_ft.splits --prepare` calls the existing seeded generators; identical files are reused and changed files are refused.
+**What just happened** [`verify_contract`](../harness/fsi_ft/splits.py) checked file hashes, row counts, provenance and overlap among the available inputs. The saved inventory has its own digest. The original frozen contract stays intact.
 
-**If it goes wrong.** An incomplete contract cannot be used for promotion. A hash mismatch needs investigation of the changed file. Preserve the old contract and evidence.
+**If it goes wrong** Missing sealed rows are expected in the public copy. For other missing files or a changed hash, preserve your work and restore the full workshop in a new folder.
 
 ### 2. Freeze the evaluation policy
 
@@ -89,7 +91,7 @@ python -m fsi_ft.splits --verify data/packs/b-code/hillclimb/contract.json --roo
 ```
 
 ```powershell
-python -m fsi_ft hillclimb-policy --contract data/packs/b-code/hillclimb/contract.json --config policy.json --output outputs/my-use-case --root .
+python -m fsi_ft hillclimb-policy --contract outputs/workshop-contract.json --config policy.json --output outputs/my-use-case --root .
 ```
 
 **You should see.** `evaluation-policy.json`, with its own hash, the contract hash and slice membership derived from bound metadata.
@@ -141,17 +143,17 @@ The complete offline example in [`test_complete_offline_attempt_builds_all_evide
 
 ### 5. Rebuild the historical examples
 
-**Do this.** Run [`build_round2_evidence`](../harness/fsi_ft/hillclimb_reports.py):
+**Do this** From the workshop root, run [`rebuild`](../scripts/rebuild_history.py) with a new output folder.
 
 ```powershell
-python -m fsi_ft.hillclimb_reports --repo . --output outputs/hillclimb-history
+python -m scripts.rebuild_history --output outputs/hillclimb-history
 ```
 
-**You should see.** `a-extract` and `b-code` directories, each with both ledgers, both charts and `gates.md`. Review the measured realistic results beside validation scores.
+**You should see** The `a-extract` and `b-code` folders each contain seven attempts, both ledger formats, two charts and `gates.md`. Review the measured realistic results beside validation scores.
 
-**What just happened.** The importer verified existing provenance and reformatted historical evidence. It made no model calls. Unknown V2 fields remain unknown.
+**What just happened** The runner checked the stored and decoded hashes for each compressed input. It passed temporary JSON files to [`build_round2_evidence`](../harness/fsi_ft/hillclimb_reports.py) without changing the evidence. Each gzip link in `gates.md` shows the hash of the decoded JSON. No model ran.
 
-**If it goes wrong.** Preserve the existing source and output. A changed source or attempt causes an error instead of replacing the prior record. Restore any archived source files using the repository's restore instructions before rebuilding.
+**If it goes wrong** An existing output folder is refused. Choose a new folder under `outputs`. If a digest differs, preserve the files and check the original download before you retry.
 
 ### 6. Integrate the sealed and billable boundaries
 

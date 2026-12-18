@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "candidate_id": "b-extract-e3-lr03-bs1-r1",
+  "attempt_id": "e611972ad6604f09a5f046e00916ee51",
+  "started_at": "2026-12-16T03:46:28.963243+00:00",
+  "max_runtime_seconds": 15000,
+  "samples": [
+    {
+      "sample_index": 0,
+      "status": "complete",
+      "n": 300,
+      "receipt": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/sample0-receipt.json",
+        "sha256": "4bcd43a222e467ba607a2c6d2b7586ecdc8bde6c3cb693c6a9fcd8e6af0dd294"
+      },
+      "selection_candidate": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/candidate.json",
+        "sha256": "833da1f9086a6339c173920b38c815aa5f6b4c1e0a28116b8254d08ba4a0f72c"
+      }
+    },
+    {
+      "sample_index": 1,
+      "status": "complete",
+      "n": 300,
+      "receipt": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/sample1-receipt.json",
+        "sha256": "4f654800518d14508c78c6e2ddbdf046408433bee801868a67a90fc8c5641dd5"
+      }
+    }
+  ],
+  "failures": [],
+  "cleanup": {
+    "status": "deleted",
+    "confirmed_absent": true,
+    "owner_joined": true,
+    "intent": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/b-extract-e3-lr03-bs1-r1/intent.json",
+      "sha256": "9916600aa4582fdc9f6f338317a073c96c9d3b6d14a761a4be2d3c117ea28b42"
+    },
+    "receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/b-extract-e3-lr03-bs1-r1/state.json",
+      "sha256": "6f09c6b33133933da7d6d37730746334cedcfdc8c9dbce6fe69dc89aeabc2848"
+    },
+    "absent_at": "2026-12-16T05:25:13.171538+00:00"
+  },
+  "execution_owner": "T107",
+  "sku": {
+    "name": "DeveloperTier",
+    "capacity": 200
+  },
+  "binding": {
+    "lineage": {
+      "model": "gpt-oss-20b-11.ft-c290f0f8bd2f4135b53fdb8b0ef8af79-fsi-r3-b-extract-e3-lr03-bs1-83q80",
+      "job_id": "ftjob-c290f0f8bd2f4135b53fdb8b0ef8af79",
+      "candidate_id": "b-extract-e3-lr03-bs1-r1",
+      "original_candidate_id": "b-extract-e3-lr03",
+      "batch_size": 1,
+      "amendment_sha256": "7cf31e9b59b0ea22b9a09444467d96e5f9bfedb5e40e4f9afdc2f1b61f9504bf",
+      "recovery_contract_sha256": "05fa62eae5932f9cf3a2914ecaa930d8ebbc87268c12bf6d60159620becbb813",
+      "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+      "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+      "training_bindings": {
+        "intent.json": "283db74f8b6d1c7579650ee0f2213370142354850ceadf32926592a1df433b72",
+        "submit.json": "9cbe6a64b323ce427f213613f765074fb57d393ee933ca0a8b2ef8009e8b120e",
+        "status.json": "790ad9e1dc7a0e06c7bd9148d1cb88abf5e7276c9ded42639742d34e6d21143a",
+        "summary.json": "5221fed345ae12afc7bd49d3f3e892c9eae13d5c5d32263923c9e26dc4ab7b96"
+      },
+      "resource_amendment_sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+      "training_account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "training_endpoint_sha256": "6008a9848241c7f7cca2c5ee4e26dc6c9fe7659958da21378bfab1074ce13342",
+      "training_endpoint_identity_sha256": "d3e478a3f39fd49e4046e322261588ab581586d6983897344eac069a8544c0a3"
+    },
+    "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+    "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+    "source_hashes": {
+      "labs/round3/capture.py": "9c8a5d52252db3b7a04c395afa59824fd8c924906e820d1202444da813dac63a",
+      "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+      "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+      "labs/round3/host.py": "67e1904fdf37b653dad7b135f77835c42dd1ed9fc40d189f98e6b2185e4515f2",
+      "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+      "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+      "labs/round3/candidate_lineage.py": "1cabcbb9aebc000f775685ac739eb512ef824c5ab3e472a488962729b70f5f45",
+      "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+      "labs/round3/resource_recovery.py": "af37b883af0afa2c47fbe7a04e102c5e3e47c8307ace3c379951a105383834e8",
+      "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+      "labs/round3/validate_one.py": "62b686e01489ecc0a180099ffa3f6106074272f7b13526a9d6080755e2af1ef8"
+    },
+    "implementation_commits": {
+      "labs/round3/capture.py": "935c0ac401772c01fe8c9534fd4a8d7757310c1c",
+      "labs/round3/evaluate.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/score.py": "cf0b760f9757374f15a0bfe7f3b61b4fa00613f3",
+      "labs/round3/host.py": "935c0ac401772c01fe8c9534fd4a8d7757310c1c",
+      "labs/round2/infer.py": "66d2f8d8da68d71b0d6654d6086a422fb8a7a393",
+      "harness/fsi_ft/clients.py": "5c02eac51ba091f77c09d19e57e0fe4be857c59b",
+      "labs/round3/candidate_lineage.py": "c7f2c3c8eda23d7d068a20e637d939cb608b0e0e",
+      "labs/round3/recovery_validation.py": "d8b734745f7ee8c0aa3ddba19d7fe5aae066585a",
+      "labs/round3/resource_recovery.py": "c7f2c3c8eda23d7d068a20e637d939cb608b0e0e",
+      "labs/round3/train.py": "87bae4cec15faefc2272bf6929f6a129de21a8ca",
+      "labs/round3/validate_one.py": "379eaa3206207d82bc97903b6b9eed5cdac51893"
+    },
+    "validation_records_sha256": "db02a5c2becd613d34c9f32e38312972a7874d9d6432502bdbfd9e242782491d",
+    "capacity_200_forecast": {
+      "records": 300,
+      "samples": 2,
+      "requests": 600,
+      "rates_per_second": {
+        "request": 3.3333333333333335,
+        "token": 3333.3333333333335
+      },
+      "reserved_tokens_per_sample": 7042569,
+      "per_sample_pacing_seconds": 2112.7707,
+      "pacing_seconds": 4225.5414,
+      "latency_margin_seconds": 845.10828,
+      "required_seconds": 5070.64968,
+      "available_seconds": 13159.988995199965,
+      "fits_remaining_window": true,
+      "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee",
+      "quota_assumption": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 200
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 200000
+        }
+      ],
+      "quota_basis": "Conservative planning assumption from prior capacity-100 observations; capture's live ARM quota preflight remains authoritative"
+    }
+  },
+  "status": "complete",
+  "finished_at": "2026-12-16T05:25:13.207065+00:00",
+  "elapsed_seconds": 5924.243838399998
+}

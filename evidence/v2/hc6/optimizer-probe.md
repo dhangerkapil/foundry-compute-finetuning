@@ -37,6 +37,10 @@ The plan's route was a hosted agent deployed with `azd deploy`, like HC-1.
 On this machine on 15 December, `azd` could not sign in: its Azure CLI
 credential exited with status 1 (`azd auth token` failed the same way), while
 `az account get-access-token` for the same account and tenant worked. The
+likely cause is load, not sign-in: a wrapper showed `azd` running
+`az account get-access-token` and getting no result, and the same command
+took 51 seconds on the loaded machine, longer than the Azure SDK for Go's
+default 10-second limit for that call (UNVERIFIED for this `azd` build). The
 optimizer also supports prompt agents ([optimizer overview, Supported agent
 types](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview#supported-agent-types)),
 so the probe asked the same question of a prompt agent. The overview says

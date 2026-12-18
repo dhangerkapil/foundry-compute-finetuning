@@ -10,7 +10,7 @@ Run all uses the saved-evidence path by default (`LIVE = False`). It needs no Az
 | 2 Load test | [`operations.run_load_test`](operations.py) | Base versus one adapter at fixed concurrency; latency, tokens, throughput and retained errors |
 | 3 Azure Monitor | [`operations.collect_metrics`](operations.py) | Token/GPU metric definitions and samples, or explicit missing-evidence status |
 | 4 Break-even | [`economics.load_default_rates`, `compare_scenario`](economics.py) | Serving-only list-price estimates with source dates, units and assumptions |
-| 5 Package Pareto | [`historical_comparison.compare`](historical_comparison.py), [`economics.pareto_report`](economics.py) | Historical matched packages with declared cost policies, plus a separate pending round-3 chart |
+| 5 Package Pareto | [`historical_comparison.compare`](historical_comparison.py), [`economics.pareto_report`](economics.py) | Historical matched packages with declared cost policies, plus a separate round-3 chart with no plotted package |
 | 6 Distillation | [`distillation.prepare_prompts`, `capture_teacher`, `write_student`](distillation.py) | Open-weight teacher labels and a student SFT dataset with provenance |
 | 7 Safety and cleanup | [`operations.content_safety`](operations.py), [`mc02.teardown`](../mc02/mc02.py) | Explicit safety checks; owned adapters deleted before the target |
 
@@ -22,8 +22,8 @@ The saved MC-2 target is already deleted. Every new run needs fresh names and ou
 
 Read the [measured operations report](../../evidence/v2/mc/mc03/measured/README.md) and [latency/throughput chart](../../evidence/v2/mc/mc03/measured/latency-throughput.png) for the saved live results. The [historical matched-package comparison](../../evidence/v2/mc/mc03/historical/README.md) is descriptive, with no quality-gain, model-size causality, deployment-selection or business-release claim.
 
-The default cost scenario is illustrative. Round-3 quality/cost-down evidence is
-[not completed (time-boxed)](../../evidence/round3/TIMEBOXED-RESULTS.md); no final round-3 package is available for a
+The default cost scenario is illustrative. In round 3, A-code selected epoch 2 on validation data, but the paired held-out comparison was
+[not completed (time-boxed)](../../evidence/round3/RESULTS-R3.md), so no round-3 package has a held-out result for a
 Pareto comparison. Distillation dataset preparation does not claim that a student has been trained or evaluated.
 
 Commands from the repository root:
@@ -42,4 +42,4 @@ adapters-first cleanup rules as [MC-2](../../docs/managed-compute/mc-02-lora-mul
 - [MC-1 and MC-2 measured evidence](../../evidence/v2/mc/README.md).
 - [Historical matched-package comparison](../../evidence/v2/mc/mc03/historical/README.md).
 - [MC-3 measured operations report](../../evidence/v2/mc/mc03/measured/README.md).
-- [Round-3 evidence status](../../evidence/round3/TIMEBOXED-RESULTS.md).
+- [Final round-3 report](../../evidence/round3/RESULTS-R3.md).

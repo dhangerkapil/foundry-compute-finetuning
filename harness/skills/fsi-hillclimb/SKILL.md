@@ -94,10 +94,14 @@ per rung.
    python <SKILL_ROOT>\scripts\climb.py plan --use-case uc2-b
    ```
 
-3. Rehearse offline. This verifies the real contract and freezes the bundled
-   policy (placeholder SLA limits), then exercises the ledger and gates with
-   **SIMULATED** scores, and proves `train` refuses without the billable flags.
-   No cloud call is made. `--output` must be a new folder inside the repository.
+3. Rehearse offline. [Step 3](README.md#step-3-rehearse-the-climb-offline)
+   checks the available inputs and freezes the bundled practice policy.
+   In the public copy, `checked-contract.json` is explicitly `incomplete`.
+   Four UC2-B splits are verified. The sealed final has a hash reference
+   only. Never claim a G6 result from the rehearsal. A source checkout
+   with all five splits checks the full contract. The scores are
+   **SIMULATED** and training stops before upload. No cloud call is made.
+   `--output` must be a new folder inside the repository.
 
    ```powershell
    python <SKILL_ROOT>\scripts\climb.py dry-run --use-case uc2-b --output outputs\hillclimb\uc2-b-dry-run

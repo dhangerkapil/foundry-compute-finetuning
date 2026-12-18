@@ -1,0 +1,37 @@
+{
+  "task": "T107",
+  "question_id": "Q177",
+  "job_id": "J1904",
+  "status": "done",
+  "exit_code": 0,
+  "started_at": "2026-12-16T10:35:56+00:00",
+  "ended_at": "2026-12-16T10:48:51+00:00",
+  "job_elapsed_seconds": 775,
+  "load_spec_elapsed_seconds": 771.4008542000083,
+  "startup_grace_seconds": 300,
+  "spec_reference": {
+    "path": "evidence/round3/measurement-hosts/a-code-selected-t107/spec.json",
+    "sha256": "8151410f81d1ff398051632ad52dc1ceaab5a899eed5838d3c17b22646a51f7f"
+  },
+  "specification_commit": "9741eb5f2f2b2c647a7fddccbbf774b98568c942",
+  "selection_commit": "d51e3818",
+  "references": [
+    {
+      "path": "evidence/round3/t107/q177-load-J1904/timing.json",
+      "sha256": "a8141078887e747a3889398c5e74c5c3d33c7fc914799e082844787325ec7ac1",
+      "bytes": 821
+    },
+    {
+      "path": "evidence/round3/t107/q177-load-J1904/job-output.log",
+      "sha256": "8c7a3933f22153916a60af13c2527a43d5ea2cad6a46d7cdfa6357903bce04da",
+      "bytes": 135
+    }
+  ],
+  "cloud_mutations": 0,
+  "model_requests": 0,
+  "heldout_items_opened": false,
+  "host_admitted": false,
+  "admission_disposition": "unadmitted: existing owner reconstruction exceeds the 300-second startup window under Q177",
+  "outcome": "Load reproduced the exact committed specification, but timing does not admit hosting. No repeat load, concurrent guard/owner, proof reuse, source change or grace/lifetime change is authorized. This is not an observed cloud hosting failure.",
+  "checked_at": "2026-12-16T10:50:20.724919+00:00"
+}

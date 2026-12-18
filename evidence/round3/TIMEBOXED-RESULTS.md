@@ -1,5 +1,11 @@
 # Round 3: time-boxed results
 
+> **Historical report (15 December 2026).** This page is superseded by the final
+> outcome in [RESULTS-R3.md](RESULTS-R3.md) (17 December 2026): A-code selected
+> epoch 2; A-extract and B-code are `fallback_required`; B-extract's grid is
+> incomplete; and the A-code paired held-out comparison is not completed. Where this
+> page says no epoch was selected, the final report governs.
+
 Evidence cutoff: 15 December 2026. This report preserves the completed
 measurements and records the unfinished work as **not completed
 (time-boxed)**. It does not claim a round-3 model gain.
@@ -282,3 +288,373 @@ No invoice total or new billing reconciliation is claimed here.
 - [Q133 incomplete fixture-only verification](verification/Q133/fixture-outcome.json) and [late-XML clarification](verification/Q133/late-xml-clarification.json).
 - [J1749 deployment absence](verification/Q125-initial/J1749-absence.json), [terminal closeout](verification/Q125-initial/J1749/closeout.json), [spend estimates](../SPEND.md), and [resource ledger](../RESOURCES.md).
 - [Microsoft Learn: evaluate generative AI applications](https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app), already cited in the workshop plan.
+
+## T107 update, 16 December 2026
+
+T107 is continuing evaluation of the twelve trained round-3 models under
+the unchanged selection rules. The T83 outcomes above remain historical
+records. At 02:15 UTC, no T107 epoch selection or held-out capture has
+occurred. Existing-code repairs and their verification are in progress;
+passing fixture tests are not model-performance evidence.
+
+The new [paired-results page](RESULTS-R3.md) remains pending. T107 must
+commit each complete-grid selection before held-out access, compare the
+fresh untuned base with each selected model on both registered sets, and
+report paired intervals or an explicit time-boxed incomplete outcome.
+T107 plan (internal build note omitted), [lead scope decision](t107/Q167-decision.json).
+
+
+## T107 update, 16 December 2026, 03:35 UTC
+
+A-code epoch 3 stopped with 175 saved validation answers and 425 positions
+still missing. Its deployment was confirmed absent at 03:05:52 UTC.
+A-extract epoch 2 received its first score from 600 previously saved
+responses. This is not equality with a prior score, a ranking or a
+held-out result. The historical replay and measurement-spec preparation
+failed; their causes and retained evidence are in the
+[execution checkpoint](t107/execution-checkpoint-20261216T0335.json).
+
+No epoch has been selected and no held-out request has occurred under
+T107. Complete validation grids, paired comparisons and final resource
+closeout remain pending. The historical T83 record above is unchanged.
+T107 plan (internal build note omitted), [paired-results status](RESULTS-R3.md).
+
+
+## T107 update, 16 December 2026, 04:29 UTC
+
+The corrected historical replay reproduced both A-code epoch-1 and epoch-2
+candidates byte-for-byte from their 600 saved validation records each.
+A-extract epoch 1 timed out during offline verification. Its failed attempt
+is preserved, and a single verification using the existing longer offline
+API option is queued. No model request is repeated by this verification.
+[Replay outcomes](t107/historical-replay-J1851/preservation.json).
+
+The one authorized A-code epoch-3 continuation now has a committed
+registration and hosting specification. It preserves 175 answers and admits
+only 425 never-requested positions. Hosting is held for sufficient live
+quota. B-code epoch 2 and B-extract epoch 3 validation remain running.
+The four unused prospective registration pins were reissued with exact
+field diffs; their specifications and load/test verification are pending.
+[Q168 specification](measurement-hosts/a-code-e3-t107/spec.json),
+[quota hold](t107/q168-developer-usage.json),
+[registration amendment](t107/registration-reissue-q170.json).
+
+No epoch has been selected and no held-out request has occurred. Historical
+validation timing was independently verified for baseline planning, but
+current full dispatch latency and paired evaluation remain unverified.
+[Current results status](RESULTS-R3.md),
+[timing verification](t107/managed-latency-verification.json).
+
+## T107 update, 16 December 2026, 04:56 UTC
+
+J1860 reproduced A-extract epoch 1 byte-for-byte from all 600 saved records
+and exited successfully after 1,317 seconds. It used the existing offline
+timeout option and made no model request. The earlier 1,200-second timeout
+remains preserved. All four prospective hosting specifications are reissued
+and committed with exact field diffs. Their load/test verification is queued;
+the continuation hosts remain held. No epoch selection or held-out request
+has occurred. The two existing B validation captures remain in progress.
+[Replay receipt](t107/historical-replay-J1860/preservation.json),
+[specification amendment](t107/Q168-Q170-pre-admission-amendment.json),
+[current results](RESULTS-R3.md).
+
+
+## T107 update, 16 December 2026, 05:29 UTC
+
+J1847 and J1848 completed B-code epoch 2 and B-extract epoch 3 validation.
+Each retained both samples of 300 responses. Their first samples have 3
+and 22 invalid answers respectively, so both candidates fail the registered
+maximum of 2. No answer or error was discarded. Both deployments are
+confirmed deleted, at 05:22:40 and 05:25:13 UTC.
+[Independent audit](t107/completed-b-captures-audit-20261216.json).
+
+The remaining admission order is A-extract, A-code, B-extract, then B-code.
+The accounts share one regional quota pool. A-code needs all 1,000 units
+and follows A-extract cleanup. Under complete frozen lifecycle bounds,
+both B grids are expected to miss required admission cutoffs and remain
+not completed (time-boxed). Confirmed early cleanup may create an earlier
+window, subject to the same bounds and priority. These are anticipated
+dispositions, not selected epochs or final paired outcomes.
+[Scheduling record](t107/admission-order-20261216.json),
+execution plan (internal build note omitted).
+
+Q170 verification remains queued. No continuation guard, epoch selection
+or held-out request has run in this resumed session.
+
+
+## T107 update, 16 December 2026, 05:40 UTC
+
+J1864 passed all eight committed registration/specification loads and all
+45 required tests. The receipt and exact test evidence are committed before
+any continuation guard. No model request, selection or held-out access
+occurred in this verification. A-extract remains first in the recorded
+admission order. [Verification](t107/reissue-verification-q170.json),
+[preserved test evidence](t107/q170-verification/preservation.json).
+
+
+## T107 update, 16 December 2026, 06:57 UTC
+
+J1872 saved all 301 missing A-extract epoch-3 responses and exited 0.
+The existing guard J1867 confirmed deletion at 06:36:00 UTC and closed.
+Owner J1870 exited 1 with `ProcessLockBusy`; that failure remains recorded,
+and the exact contended lock is unverified. All 301 response hashes and
+642 registration-bound artifact hashes match. Candidate verification and the
+fresh shared-quota GET are queued through the existing path. No epoch
+selection, repeated capture or held-out request has occurred.
+[Capture and cleanup audit](t107/a-extract-e3-capture-cleanup-20261216.json),
+[current results](RESULTS-R3.md).
+
+
+## T107 update, 16 December 2026, 07:11 UTC
+
+J1879 completed A-extract epoch-3 verification with 600 positions in 213
+seconds. Its first sample has 15 invalid outputs, zero empty outputs and
+zero request errors. The exact candidate and verification are committed
+in `4270f469`. Epochs 1, 2 and 3 have 10, 16 and 15 invalid first answers
+under the registered gate; epoch 2 includes 14 request errors and 2 invalid
+outputs. All exceed the maximum of 2. The complete grid awaits the existing
+registered selector; there is no selected model or held-out result.
+[Verified candidate](recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-t107/candidate.json),
+[complete selector inputs](t107/a-extract-selection-inputs.json).
+
+J1880's fresh quota GET used `.env.round3-secondary` in `eastus2` and
+confirmed 0 used of 1,000 GlobalStandard Count units at 06:59:18 UTC.
+The exact receipt is committed in `5bbeec84`. The existing A-code guard
+J1881 is ready and the owner is queued; no new deployment or capture has
+begun at this checkpoint. The A-code lifecycle needs three durable slots.
+The offline A-extract selector will start when another slot is available.
+The selection deadline remains 18:00 UTC.
+[Quota receipt](t107/q168-developer-usage-after-a-extract.json),
+[current results](RESULTS-R3.md).
+
+
+## T107 update, 16 December 2026, 07:30 UTC
+
+A-code epoch 3's single authorized missing-only capture J1884 began at
+07:26:02 UTC. Its exact segment was committed in `682dd5ca` before any new
+dispatch: 125 sample-zero and 300 sample-one positions, disjoint from the
+175 preserved original answers and their intents. Owner J1882 and guard
+J1881 retain the immutable 11:25:42 UTC deletion deadline. This is an
+in-progress validation capture, not a complete candidate or held-out result.
+[Committed segment](recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/continuations/a-code-e3-t107/segment-plan.json),
+[host intent](measurement-hosts/a-code-e3-t107/intent.json).
+
+A freed durable-job slot allowed the existing A-extract selector J1885 to
+start at 07:26:03 UTC from the committed complete three-candidate map. It
+requires fresh historical reconstruction; prior replay receipts do not
+replace that proof. No formal selection result exists at this checkpoint.
+[Selector inputs](t107/a-extract-selection-inputs.json),
+execution plan (internal build note omitted).
+
+
+## T107 update, 16 December 2026, 07:58 UTC
+
+A-code epoch 3 captured all 425 new positions under J1884. Its owner
+confirmed deployment absence at 07:46:22 UTC; owner J1882 and guard J1881
+both exited successfully. J1886 verified all 600 positions in 60 seconds.
+The complete candidate and selector input map are committed in `dcef746d`.
+Epoch 3 has 10 invalid first answers, including 9 empty outputs. Epochs 1
+and 2 have 4 and 1 invalid first answers. These are validation results,
+not an epoch selection or held-out comparison.
+[Candidate](recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/continuations/a-code-e3-t107/candidate.json),
+[selector inputs](t107/a-code-selection-inputs.json),
+[cleanup](measurement-hosts/a-code-e3-t107/state.json).
+
+A-extract selector J1885 failed before publication at a Git provenance
+check after both historical workers returned. The selector looked for
+1,046 later archived request/response files in an older snapshot commit.
+Independent verification matched all 1,046 files to the committed main
+archive. A narrow correction is being verified; the failed attempt is
+preserved, and there is still no formal selection result.
+[Selector implementation](../../labs/round3/recovery_select.py),
+execution plan (internal build note omitted).
+
+The fresh regional GET observed 0 of 1,000 GlobalStandard Count units used
+at 07:48:41 UTC with `.env.round3-secondary` in `eastus2`. The complete
+remaining B-extract grid fits its unchanged bounds after confirmed early
+A-code cleanup. Its epoch-2 guard is ready and its owner is queued.
+[Quota receipt](t107/developer-usage-after-a-code.json),
+[full-grid admission check](t107/b-extract-grid-admission-20261216.json).
+
+
+## T107 update, 16 December 2026, 08:16 UTC
+
+The narrow Q102 archive-origin correction is committed in `c210c500`.
+It binds only the exact later cont3 sample archive to committed main bytes,
+while retaining the historical snapshot and dependency checks. The 57
+existing selector tests passed. All eight new real-Git archive tests pass;
+two Windows fixture failures remain preserved. J1895 is still checking the
+real saved-proof dependencies. That metadata check does not perform ranking
+or replace the fresh replay needed for formal selection. No epoch has been
+selected and no held-out request has run.
+[Repair and test history](t107/selector-q102-archive-repair/verification.json),
+[preserved J1885 failure](t107/selection-J1885/preservation.json).
+
+B-extract epoch 2 capture J1894 began at 08:10 UTC. Segment `cd0c6aa9`
+preceded every new request and covers 441 new positions, with 159 earlier
+answers preserved. Owner J1889 and guard J1888 keep the immutable
+14:00:14 UTC delete-by. Capture and cleanup remain in progress. A-code's
+600-position candidate and successful cleanup remain complete; its formal
+selection is pending.
+[B-extract binding audit](t107/b-extract-e2-binding-20261216.json),
+[A-code capture and cleanup](t107/a-code-e3-capture-cleanup-20261216.json).
+
+
+## T107 update, 16 December 2026, 08:20 UTC
+
+J1895 completed successfully at 08:20:07 UTC, exit 0, after 595 seconds.
+The eight new provenance tests passed. The real saved-proof metadata check
+verified 5,872 dependency files, including all 1,046 later Q102 main archive
+files, against the committed selector source. No ranking, fresh replay,
+cloud call or held-out access occurred. The next formal selection still
+requires fresh process-local proof. B-extract capture J1894 remains active
+under owner J1889 and guard J1888 with the fixed 14:00:14 UTC delete-by.
+[Exact metadata receipt](t107/selector-q102-archive-repair/J1895-metadata-check.json),
+[test and failure history](t107/selector-q102-archive-repair/verification.json).
+
+## T107 update, 16 December 2026, 09:32 UTC
+
+A-extract now has a formal, committed `fallback_required` disposition. All
+three complete candidates fail the registered invalid-output gate (10, 16
+and 15 first answers, maximum 2). J1897 passed fresh reconstruction and
+selection in 2,450 seconds. Commit `cfed2e74` precedes any held-out call.
+The LR0.1 fallback is not run (T107 time-box/scope), and no substitute model
+is selected. [Selection](recovery/bs1-r1/selection/a-extract.json),
+[exact receipts](t107/selection-J1897/preservation.json).
+
+B-extract epoch 2 remains incomplete: 384 new and 159 unchanged prior
+responses cover 543 of 600 positions. There are 57 never-requested positions
+and no unresolved intents. Capture J1894, owner J1889 and guard J1888 failed;
+their exact outcomes are retained. Existing cleanup J1899 confirmed deletion
+at 09:31:17 UTC, before the fixed deadline. No repeat capture or isolated
+epoch-1 host is admitted. This partial grid supplies no selection or quality
+claim. [Partial audit](t107/b-extract-e2-interruption-20261216/partial-audit.json),
+[cleanup reconciliation](t107/b-extract-e2-interruption-20261216/closeout.json).
+
+A-code fresh selection J1900 is running. After a qualified committed choice,
+Q177 requires an offline measurement of the existing host-loading path;
+if it cannot fit the 300-second admission window with margin, the host stays
+unadmitted. No proof, grace, lifetime or sealing rule changes. No held-out
+call or round-3 paired result exists at this checkpoint.
+[Decision](t107/Q177-decision.json), [current report](RESULTS-R3.md).
+
+
+## T107 update, 16 December 2026, 09:42 UTC
+
+A-code now has a qualified, committed selection: epoch 2. J1900 completed
+at 09:40:37 UTC, exit 0, after 578 seconds. Fresh reconstruction and the
+registered selector covered the complete three-epoch grid. Epochs 1, 2
+and 3 have 4, 1 and 10 invalid first answers respectively; only epoch 2
+passes the maximum of 2. Commit `d51e3818` preserves the exact selection
+and publication before any held-out call. The selection records
+`heldout_eligible: true`; no held-out outcome is implied.
+[Selection](recovery/bs1-r1/selection/a-code.json),
+[exact publication reference](recovery/bs1-r1/selection/a-code-publication.json),
+[job and fresh replay receipts](t107/selection-J1900/preservation.json).
+
+Q177 offline preparation was queued once at 09:42 UTC, after that commit.
+Its duration and the subsequent timed `load_spec` remain pending. No
+held-out host is admitted and no held-out request has occurred. B-code
+priority decision Q178 remains pending. A-extract's `fallback_required`
+disposition and B-extract's incomplete grid remain unchanged. There is
+still no round-3 paired result. The historical updates above are preserved.
+[Q177 decision](t107/Q177-decision.json),
+[current report](RESULTS-R3.md), execution plan (internal build note omitted).
+
+## T107 update, 16 December 2026, 10:35 UTC
+
+Offline preparation J1902 completed successfully at 10:04:08 UTC, with
+1,043 job seconds and 1,038.872 seconds measured inside `prepare`.
+Commit `9741eb5f` preserves its exact specification, timing and job log,
+after the qualified A-code selection in `d51e3818`. The single timed
+`load_spec` required by Q177 is queued. Preparation time does not replace
+that separate measurement. No held-out host or request has been admitted.
+[Exact preparation evidence](t107/q177-prepare-J1902/preservation.json),
+[committed specification](measurement-hosts/a-code-selected-t107/spec.json),
+[timing decision](t107/Q177-decision.json).
+
+Q178 resolved the priority question at 09:43:43 UTC: A-code held-out hosting
+has priority. Both B-code operations remain held until Q177 settles A-code
+without a host. Any B admission must still meet the complete-grid, fresh
+quota, four-slot and cutoff requirements. No paired result is available.
+The earlier dated updates remain unchanged.
+[Priority decision](t107/Q178-decision.json), [current report](RESULTS-R3.md).
+
+
+## T107 update, 16 December 2026, 10:50 UTC
+
+The single timed load J1904 completed at 10:48:51 UTC, exit 0, after
+775 job seconds. It reproduced the specification committed in `9741eb5f`.
+The measured load took 771.401 seconds, exceeding the unchanged 300-second
+startup window. Q177 leaves A-code tuned hosting unadmitted. No guard,
+owner, model request or held-out capture was launched. The exact timing
+and original log are preserved. Q179 permits no second timing run or
+implementation, source, grace or proof change.
+[Timed-load evidence](t107/q177-load-J1904/preservation.json),
+[Q177](t107/Q177-decision.json), [Q179](t107/Q179-decision.json).
+
+Q178 now permits considering both remaining B-code validation operations
+together. The fresh quota GET is queued; admission still requires at least
+400 free regional units, four free durable slots and the unchanged cutoffs.
+No B host is yet admitted, and no round-3 paired result is available.
+[Q178](t107/Q178-decision.json), [current report](RESULTS-R3.md).
+
+## T107 update, 16 December 2026, 11:22 UTC
+
+Both remaining B-code validation operations were admitted together after
+Q177 settled A-code without a host. J1905's fresh quota GET observed 0 of
+1,000 shared regional units used at 10:52:16 UTC; 400 were required.
+The job inventory had zero running jobs against a six-slot limit, with
+four required. Admission evidence was committed in `8dee8897`.
+[Admission check](t107/b-code-grid-admission-q178.json),
+[quota receipt](t107/developer-usage-q178.json), [Q178](t107/Q178-decision.json).
+
+Epoch 3's full lifecycle J1907 started at 10:58:05 UTC. Epoch 1 uses guard
+J1906, owner J1908 and capture J1910. Its host intent was committed in
+`da08c440` before bind J1909. The bind succeeded at 11:15:23 UTC. The exact
+382-position segment (82 sample zero and 300 sample one) excludes all 218
+retained positions and was committed in `b283bfd7` before J1910 started
+at 11:20:23 UTC. Both captures remain active at this checkpoint.
+[Observed job snapshot](t107/b-code-capture-starts-20261216.json),
+[binding audit](t107/b-code-e1-binding-20261216.json),
+[committed segment](recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-t107/segment-plan.json).
+
+The two T107 hosts use DeveloperTier, capacity 200. Their immutable deletion
+deadlines are 14:59:00.510935 UTC for epoch 3 and 16:06:57.458455 UTC for
+epoch 1. Capture completion, confirmed cleanup, committed raw evidence and
+existing candidate verification remain required. An epoch-3 sample-zero
+candidate file alone does not prove both samples or cleanup. No partial
+grid is selected. [Resources](../RESOURCES.md), [spend](../SPEND.md),
+execution plan (internal build note omitted).
+
+A-code's tuned host remains unadmitted after the measured 771.401-second
+load exceeded the unchanged 300-second window. The existing evaluator
+requires both primary roles to have real ready identities. It therefore
+cannot supply a base-only A-code run to establish the 400 successful calls
+required by Q173 for B-code's baseline forecast. B-code validation may
+finish, but its paired result remains incomplete under that dependency.
+No held-out request or round-3 quality claim exists. Earlier dated bytes
+are preserved unchanged. [Timing evidence](t107/q177-load-J1904/preservation.json),
+[Q172 and Q173](t107/Q172-decision.json), [current report](RESULTS-R3.md).
+
+### T109 update (16 December 2026, 15:40 UTC)
+
+T109 continues T107 while agent_b is unavailable (O70), under O67 and O69.
+
+B-code's grid is complete:
+- Epoch 1: verified by J1913, committed in `be8e72fa`.
+- Epoch 2: committed earlier.
+- Epoch 3: J1907 finished, with cleanup confirmed at 12:13:05 UTC.
+
+The existing selector (J1928) returned `fallback_required`. Epochs 1, 2 and 3 have 5, 3 and 3 invalid first answers against the registered maximum of 2. This was committed in `13f4f177`, and no B-code held-out run follows.
+
+The O67 1,800-second round3 startup grace is now committed in `7cf5309c`, as an in-process wrapper (`labs/round3/o67_grace.py`). It does not edit `measurement_host.py`, because T107 continuation registrations pin that file's hash. The first attempt, `fbf23198`, edited the file and broke reconstruction (J1926); that has been reverted byte-for-byte.
+
+A-code's tuned specification is being prepared under the new grace (J1927). No held-out request or round-3 quality claim exists at this update. Earlier dated bytes are preserved unchanged.
+[Current report](RESULTS-R3.md#t109-update-16-december-1540-utc),
+[B-code selection](recovery/bs1-r1/selection/b-code.json).
+
+### T109 final update (17 December 2026, 09:00 UTC)
+
+T109 closes T107's round-3 scope at the time-box. The A-code paired held-out comparison is not completed (time-boxed) after seven attempts. The last attempt (o67r7) measured the untuned base on sealed-v3 (100 of 100), but the tuned host's owner went stale and the guard deleted it before any tuned request. The base frozen-round1-test cell failed its hosting-window check. A-extract and B-code are `fallback_required`, and B-extract is not completed (time-boxed). Round 3 has no held-out before/after result for any pack, and no round-3 quality claim is made. Both o67r7 hosts are deleted.
+[Final outcome](RESULTS-R3.md#t109-final-outcome-17-december-0900-utc).

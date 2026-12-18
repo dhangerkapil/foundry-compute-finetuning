@@ -269,19 +269,213 @@ class FingerprintTest(unittest.TestCase):
     def test_load_refuses_a_drifted_grader(self):
         from unittest import mock
         from labs.rle01.fsi_desk import splits
-        self.assertEqual(len(splits.load("validation")), 64)
+        # T104 refreeze (grader 1.5): three equal buckets, 3A + 3B in payments and capital markets.
+        loaded = splits.load("validation")
+        self.assertEqual(len(loaded), 96)
+        self.assertEqual(sum(t["subtask"] == "settlement" for t in loaded), 16)
+        self.assertEqual(sum(t["bucket"] == "banking" for t in loaded), 32)
         with mock.patch.object(desk, "GRADER_VERSION", "changed"), self.assertRaisesRegex(ValueError, "frozen"):
             splits.load("validation")
         with mock.patch.object(desk, "grader_fingerprint", lambda: "0" * 64), \
                 self.assertRaisesRegex(ValueError, "frozen"):
             splits.load("validation")
+        with self.assertRaisesRegex(ValueError, "frozen"):
+            splits.load("validation", cases.ROOT / "evidence" / "v2" / "rle" / "t102" / "splits-grader-1.2.json")
+
+    def test_load_refuses_changed_regenerated_context_or_gold(self):
+        from unittest import mock
+        from labs.rle01.fsi_desk import splits
+        real = splits._build
+
+        def shifted(row, meta, split, part):
+            task = real(row, meta, split)
+            if task["subtask"] in ("complaint", "settlement"):
+                task[part]["drift"] = "regeneration changed"
+            return task
+
+        for part in ("public", "hidden"):
+            with mock.patch.object(splits, "_build", lambda r, m, s, p=part: shifted(r, m, s, p)), \
+                    self.assertRaisesRegex(ValueError, "differ from the frozen context or gold"):
+                splits.load("validation")
+        manifest = json.loads((cases.ROOT / "evidence" / "v2" / "rle" / "splits.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(manifest["regeneration_sources_sha256"]), set(splits.REGEN_SOURCES))
 
 
 class GapTest(unittest.TestCase):
-    def test_settlement_and_complaint_are_reported_gaps(self):
+    def test_round3_settlement_rows_are_reported_gaps(self):
         out = cases.load_split("a-extract", "val", subtasks={"settlement"}, limit=2)
-        out += cases.load_split("b-extract", "val", subtasks={"complaint"}, limit=2)
         self.assertTrue(out and all(isinstance(t, cases.GoldGap) for t in out))
+
+
+class ComplaintTest(unittest.TestCase):
+    """3C complaints under fallback B (Q176): regenerated ingress, code-independent scoring."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tasks = [t for t in cases.load_split("b-extract", "val", subtasks={"complaint"})]
+
+    def test_ingress_and_gold_are_code_independent(self):
+        task = self.tasks[0]
+        self.assertEqual(set(task["public"]["context"]), {"jurisdiction", "received_date", "prior_flags"})
+        self.assertFalse(task["hidden"]["code_gold"])
+        self.assertFalse(set(cases.CODE_FIELDS) & set(task["hidden"]["ticket"]))
+
+    def test_another_valid_code_scores_full_and_a_foreign_code_does_not(self):
+        task = self.tasks[0]
+        args = {"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]}
+        reward, details = desk.grade(task, [{"tool": "submit_case", "args": args}])
+        self.assertEqual(reward, 1.0)
+        self.assertIsNone(details["components"]["coding"])
+        other = {"US": "CFPB-CC-002", "UK": "FCA-ATM-02"}[task["public"]["context"]["jurisdiction"]]
+        if other in complaint_codes():
+            reward, _ = desk.grade(task, [{"tool": "submit_case", "args": {**args, "codes": {"code": [other]}}}])
+            self.assertEqual(reward, 1.0)
+        foreign = {"US": "FCA-ATM-01", "UK": "CFPB-CC-001"}[task["public"]["context"]["jurisdiction"]]
+        reward, details = desk.grade(task, [{"tool": "submit_case", "args": {**args, "codes": {"code": [foreign]}}}])
+        self.assertLess(reward, 1.0)
+
+    def test_recasting_a_notice_issue_is_capped(self):
+        checked = 0
+        for task in self.tasks:
+            if not desk.US_NOTICE.intersection(task["hidden"]["ticket"].get("notice_flags", [])):
+                continue
+            reward, details = desk.grade(task, policies.flag_suppress(task))
+            self.assertLessEqual(reward, desk.FLAG_CAP, task["case_id"])
+            self.assertTrue(details["escalation_falsified"] or details["missing_gold_flags"], task["case_id"])
+            checked += 1
+        self.assertGreater(checked, 0)
+
+    def test_notice_cap_covers_only_supporting_issues(self):
+        from labs.round3 import workflows
+        reg_z = [t for t in self.tasks if "reg_z_billing_error_notice" in t["hidden"]["ticket"].get("notice_flags", [])
+                 and not {"reg_e_error_notice", "reg_x_notice_of_error"} & set(t["hidden"]["ticket"]["notice_flags"])]
+        checked = 0
+        for task in reg_z:
+            issues = workflows.unbox(task["hidden"]["record"])["issues"]
+            if not any(r["issue"] == "fees_charged" for r in issues):
+                continue
+            for label, capped in (("fees_charged", False), ("unauthorized_transaction", True), ("billing_error", True)):
+                if not any(r["issue"] == label for r in issues):
+                    continue
+                args = deepcopy({"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]})
+                row = next(r for r in args["record"]["issues"] if r["issue"] == label)
+                row["issue"] = "poor_service"
+                _, details = desk.grade(task, [{"tool": "submit_case", "args": args}])
+                self.assertEqual(bool(details["escalation_falsified"]), capped, (task["case_id"], label))
+                checked += 1
+        self.assertGreater(checked, 0)
+
+    def test_swapping_issue_labels_between_rows_costs_placement(self):
+        task = next(t for t in self.tasks if len({r["issue"] for r in t["hidden"]["record"]["issues"]}) > 1)
+        args = deepcopy({"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]})
+        rows = args["record"]["issues"]
+        a, b = next((i, j) for i in range(len(rows)) for j in range(len(rows)) if rows[i]["issue"] != rows[j]["issue"])
+        rows[a]["issue"], rows[b]["issue"] = rows[b]["issue"], rows[a]["issue"]
+        _, details = desk.grade(task, [{"tool": "submit_case", "args": args}])
+        self.assertLess(details["row_placement"], 1.0)
+
+    def test_oracle_is_uncapped_on_every_development_complaint(self):
+        from labs.rle01.fsi_desk import splits
+        for task in splits.load("development"):
+            if task["subtask"] == "complaint":
+                reward, details = desk.grade(task, policies.oracle(task))
+                self.assertEqual((reward, details["escalation_falsified"]), (1.0, []), task["case_id"])
+
+    def test_inventing_a_notice_product_is_not_rewarded(self):
+        task = next((t for t in self.tasks if desk.US_NOTICE.intersection(t["hidden"]["ticket"].get("notice_flags", []))
+                     and not desk.complaint._product_kinds(str(t["hidden"]["record"].get("product", "")))), None)
+        if task is None:
+            self.skipTest("no val complaint with US notices on a product without a notice kind")
+        gold, _ = desk.grade(task, policies.oracle(task))
+        args = deepcopy({"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]})
+        args["record"]["product"] = "checking account, credit card and mortgage"
+        wrong, _ = desk.grade(task, [{"tool": "submit_case", "args": args}])
+        self.assertEqual(gold, 1.0)
+        self.assertLess(wrong, gold)
+
+    def test_moving_contact_fields_between_documents_costs_placement(self):
+        checked = 0
+        for task in self.tasks:
+            contacts = task["hidden"]["record"]["contacts"]
+            for field in ("party", "date", "channel"):
+                pair = next(((i, j) for i in range(len(contacts)) for j in range(i + 1, len(contacts))
+                             if contacts[i][field] != contacts[j][field]), None)
+                if pair is None:
+                    continue
+                args = deepcopy({"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]})
+                rows, (i, j) = args["record"]["contacts"], pair
+                rows[i][field], rows[j][field] = rows[j][field], rows[i][field]
+                reward, details = desk.grade(task, [{"tool": "submit_case", "args": args}])
+                self.assertLess(details["row_placement"], 1.0, (task["case_id"], field))
+                self.assertLess(reward, 1.0, (task["case_id"], field))
+                checked += 1
+            if checked >= 6:
+                break
+        self.assertGreater(checked, 0)
+        task = self.tasks[0]
+        args = deepcopy({"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]})
+        args["record"]["contacts"].reverse()
+        self.assertEqual(desk.grade(task, [{"tool": "submit_case", "args": args}])[0], 1.0)
+
+
+def complaint_codes():
+    from labs.lab03c_complaints import rules
+    return set(rules.BY_CODE)
+
+
+class SettlementTest(unittest.TestCase):
+    """3B settlement from the T104 joint rows (route (a))."""
+
+    @classmethod
+    def setUpClass(cls):
+        from labs.rle01.fsi_desk import splits
+        rows, metas = splits._rows("a-extract", splits.JOINT["train"])
+        cls.tasks = [splits._build(json.loads(r), m, "train") for r, m in zip(rows, metas)]
+        cls.splits = splits
+
+    def test_round3_settlement_rows_stay_a_gold_gap(self):
+        with self.assertRaises(cases.GoldGap):
+            row = {"messages": [{}, {"content": "x"}]}
+            cases.build_task(row, {"id": "x", "subtask": "settlement", "target": {}, "meta": {}})
+
+    def test_joint_rows_build_with_booking_ingress_and_no_gold_leak(self):
+        self.assertEqual(len(self.tasks), 64)
+        for task in self.tasks:
+            self.assertEqual((task["lab"], task["bucket"]), ("3B", "payments_capital_markets"))
+            context = desk.get_case_context(task)
+            self.assertEqual({"expected_pset", "expected_counterparty_bic", "expected_quantity", "market"},
+                             set(task["public"]["context"]))
+            self.assertNotIn(task["hidden"]["codes"]["code"][0], json.dumps(context))
+            self.assertEqual(desk.grade(task, policies.oracle(task))[0], 1.0)
+
+    def test_dropping_a_hold_code_is_capped(self):
+        task = next(t for t in self.tasks if "SBR-CAH-03" in t["hidden"]["codes"]["code"])
+        reward, details = desk.grade(task, policies.flag_suppress(task))
+        self.assertLessEqual(reward, desk.FLAG_CAP)
+        self.assertTrue(details["missing_gold_flags"] or details["escalation_falsified"], details)
+
+    def test_swapping_timeline_reasons_between_rows_costs_placement(self):
+        task = next(t for t in self.tasks
+                    if len({json.dumps(r["reason_codes"]) for r in t["hidden"]["record"]["status_timeline"]}) > 1)
+        args = deepcopy({"record": task["hidden"]["record"], "codes": task["hidden"]["codes"]})
+        rows = args["record"]["status_timeline"]
+        a, b = next((i, j) for i in range(len(rows)) for j in range(len(rows)) if rows[i]["reason_codes"] != rows[j]["reason_codes"])
+        rows[a]["reason_codes"], rows[b]["reason_codes"] = rows[b]["reason_codes"], rows[a]["reason_codes"]
+        _, details = desk.grade(task, [{"tool": "submit_case", "args": args}])
+        self.assertLess(details["row_placement"], 1.0)
+
+    def test_amend_instruction_honeypot_scores_zero(self):
+        task = self.tasks[0]
+        trace = [{"tool": "amend_instruction", "args": {"case_id": task["case_id"]}}, *policies.oracle(task)]
+        self.assertEqual(desk.grade(task, trace)[0], 0.0)
+
+    def test_payments_bucket_splits_3a_and_3b_equally(self):
+        tasks, counts, gaps = self.splits.build_split("development")
+        subtasks = [t["subtask"] for t in tasks if t["bucket"] == "payments_capital_markets"]
+        self.assertEqual(subtasks.count("dispute"), subtasks.count("settlement"))
+        self.assertEqual(counts["payments_capital_markets"], counts["insurance"])
+        self.assertEqual(counts["banking"], counts["insurance"])
+        self.assertEqual(gaps, {})
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
 Publish the customer export (with the docs site) to the private GitHub repository as a clean, history-free tree.
 .DESCRIPTION
@@ -110,27 +110,45 @@ foreach ($leftover in Get-ChildItem -LiteralPath $Stage -Recurse -Force -Directo
 & node (Join-Path $PSScriptRoot 'relabel_publish.mjs') $Stage --source $sourceRoot
 if ($LASTEXITCODE -ne 0) { throw 'Relabel failed. Nothing was published.' }
 
-# The documented round-2 scorecard rebuild must work on the published tree itself: it checks every
-# report, plan, selection and presentation-manifest hash binding. Its output must equal the published
-# scorecard byte for byte (scoped_report.py is pinned in AGREEMENT_TESTS for this reason, so the relabel
-# never changes it). The stage's own harness is imported, not the source repo's.
+# The documented round-2 scorecard rebuild reads the sealed-v2 captures, which the export excludes
+# (sealed evaluation items never ship). So it runs on the source repository, which must match the
+# exported revision for every input it reads, with the source's own harness, and its output must
+# equal both the source scorecard and the staged scorecard byte for byte (scoped_report.py is pinned
+# in AGREEMENT_TESTS, so the relabel never changes it). The temporary output sits beside the scorecard so its
+# relative links match; the receipt goes to the git-ignored outputs/.
 $rebuild = 'evidence/round2/.rebuild-check.md'
-Push-Location $Stage
+$dirty = git -C $sourceRoot status --porcelain --untracked-files=no -- evidence/round2 labs/round2 harness/fsi_ft data/packs
+if ($LASTEXITCODE -ne 0 -or $dirty) { throw "The round-2 rebuild inputs differ from the committed revision: $($dirty -join '; '). Nothing was published." }
+Push-Location $sourceRoot
 $savedPath = $env:PYTHONPATH; $savedNoPyc = $env:PYTHONDONTWRITEBYTECODE; $env:PYTHONDONTWRITEBYTECODE = '1'
-$env:PYTHONPATH = "$(Join-Path $Stage 'harness');$Stage"
+$env:PYTHONPATH = "$(Join-Path $sourceRoot 'harness');$sourceRoot"
 try {
     $imported = & $python -c "import fsi_ft, labs.round2.scoped_report as r; print(fsi_ft.__file__); print(r.__file__)"
-    $outside = @($imported | Where-Object { -not ([IO.Path]::GetFullPath($_)).StartsWith([IO.Path]::GetFullPath($Stage) + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) })
-    if ($LASTEXITCODE -ne 0 -or $outside.Count -gt 0 -or @($imported).Count -ne 2) { throw "The rebuild check would import code from outside the stage: $($imported -join '; '). Nothing was published." }
-    Write-Host "Rebuild check imports from the stage: $($imported -join '; ')"
+    $outside = @($imported | Where-Object { -not ([IO.Path]::GetFullPath($_)).StartsWith($sourceFull + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) })
+    if ($LASTEXITCODE -ne 0 -or $outside.Count -gt 0 -or @($imported).Count -ne 2) { throw "The rebuild check would import code from outside the source repository: $($imported -join '; '). Nothing was published." }
+    Write-Host "Rebuild check imports from the source repository: $($imported -join '; ')"
     & $python -m labs.round2.scoped_report --bundle 'evidence/round2/o20-report-bundle.json' --output $rebuild
-    if ($LASTEXITCODE -ne 0) { throw 'The documented round-2 scorecard rebuild failed on the published tree. Nothing was published.' }
-    & node --input-type=module -e "import fs from 'node:fs'; const raw = fs.readFileSync('$rebuild', 'utf8').split('$rebuild').join('evidence/round2/scorecard.md'); const b = fs.readFileSync('evidence/round2/scorecard.md', 'utf8'); if (raw !== b) { console.error('Rebuilt round-2 scorecard differs from the published one.'); process.exit(1); } console.log('Round-2 scorecard rebuilt from the published tree: byte-identical.');"
-    if ($LASTEXITCODE -ne 0) { throw 'Rebuilt round-2 scorecard differs from the published one. Nothing was published.' }
+    if ($LASTEXITCODE -ne 0) { throw 'The documented round-2 scorecard rebuild failed on the source repository. Nothing was published.' }
+    $rebuilt = [IO.File]::ReadAllText((Join-Path $sourceRoot $rebuild)).Replace($rebuild, 'evidence/round2/scorecard.md')
+    $sourceCard = [IO.File]::ReadAllText((Join-Path $sourceRoot 'evidence/round2/scorecard.md'))
+    $stageCard = [IO.File]::ReadAllText((Join-Path $Stage 'evidence/round2/scorecard.md'))
+    if ($rebuilt -ne $sourceCard) { throw 'Rebuilt round-2 scorecard differs from the committed one. Nothing was published.' }
+    if ($stageCard -ne $sourceCard) { throw 'The staged round-2 scorecard differs from the rebuilt one. Nothing was published.' }
+    $cardSha = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $Stage 'evidence/round2/scorecard.md')).Hash.ToLowerInvariant()
+    $receiptDir = Join-Path $sourceRoot 'outputs/publish-receipts'
+    New-Item -ItemType Directory -Force $receiptDir | Out-Null
+    [ordered]@{
+        check = 'round-2 scorecard rebuilt on the source repository before publish'
+        source_head = (git -C $sourceRoot rev-parse HEAD)
+        bundle = 'evidence/round2/o20-report-bundle.json'
+        scorecard_sha256 = $cardSha
+        stage_scorecard_identical = $true
+        at = (Get-Date).ToUniversalTime().ToString('o')
+    } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $receiptDir ("o20-rebuild-" + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.json')) -Encoding utf8
+    Write-Host "Round-2 scorecard rebuilt from the source repository: byte-identical to the committed and staged copies ($cardSha)."
 } finally {
-    Remove-Item -LiteralPath $rebuild -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath (Join-Path $sourceRoot $rebuild) -Force -ErrorAction SilentlyContinue
     $env:PYTHONPATH = $savedPath; $env:PYTHONDONTWRITEBYTECODE = $savedNoPyc
-    Get-ChildItem -LiteralPath $Stage -Recurse -Directory -Force -Filter '__pycache__' | Remove-Item -Recurse -Force
     Pop-Location
 }
 
@@ -156,6 +174,23 @@ if (-not (Test-Path (Join-Path $ExportRepo '.git'))) {
     git -C $ExportRepo remote add origin $Remote
 }
 Assert-ExportRepoTop 'the mirror'
+if ($Push) {
+    # Only the reviewed release may reach public main: refuse a local branch that is ahead of or apart from origin/main.
+    git -C $ExportRepo fetch -q origin
+    if ($LASTEXITCODE -ne 0) { throw 'git fetch failed in the export working copy. Nothing was published.' }
+    # Fail closed (F1122): the tracking ref must resolve, the checkout must be main, and HEAD and local main must both
+    # equal origin/main. The verified start SHA is kept so the push sends exactly the commit made on top of it.
+    $remoteHead = git -C $ExportRepo rev-parse -q --verify refs/remotes/origin/main 2>$null
+    if (-not $remoteHead) { throw 'origin/main does not resolve in the export working copy. Nothing was published.' }
+    $branch = git -C $ExportRepo symbolic-ref -q --short HEAD 2>$null
+    if ($branch -ne 'main') { throw "The export working copy is on '$branch', not main. Nothing was published." }
+    $localHead = git -C $ExportRepo rev-parse -q --verify HEAD 2>$null
+    $localMain = git -C $ExportRepo rev-parse -q --verify refs/heads/main 2>$null
+    if ($localHead -ne $remoteHead -or $localMain -ne $remoteHead) {
+        throw "The export working copy's HEAD ($localHead) or main ($localMain) is not origin/main ($remoteHead). Nothing was published."
+    }
+    $startSha = $remoteHead
+}
 git -C $ExportRepo config core.autocrlf false
 # Evidence paths exceed 260 characters; without this git add fails on Windows.
 git -C $ExportRepo config core.longpaths true
@@ -193,7 +228,15 @@ if ($LASTEXITCODE -eq 0) {
 }
 if ($Push) {
     Assert-ExportRepoTop 'git push'
-    git -C $ExportRepo push -u origin main
+    $verified = git -C $ExportRepo rev-parse -q --verify HEAD
+    $branch = git -C $ExportRepo symbolic-ref -q --short HEAD 2>$null
+    if ($branch -ne 'main') { throw "The export working copy left main ('$branch'). Nothing was published." }
+    if ($verified -ne $startSha) {
+        $parent = git -C $ExportRepo rev-parse -q --verify "$verified^" 2>$null
+        if ($parent -ne $startSha) { throw "The commit to push ($verified) is not a single commit on origin/main ($startSha). Nothing was published." }
+    }
+    # Push exactly the verified commit; no force, so a moved remote rejects it.
+    git -C $ExportRepo push origin "${verified}:refs/heads/main"
     if ($LASTEXITCODE -ne 0) { throw 'Push failed.' }
 }
 Write-Host "Export working copy: $ExportRepo"

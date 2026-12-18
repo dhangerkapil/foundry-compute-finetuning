@@ -23,7 +23,7 @@ stays at 0%. An earlier run with the untuned gpt-oss-120b as a prompted
 stand-in is kept for reference only
 ([evidence](../../evidence/lab03b/README.md)).
 
-Work through [the Lab 3B notebook](../../labs/lab03b_settlement/lab03b_settlement_intake.ipynb) or run the commands below from a terminal. The notebook runs the same commands; its cloud cells stay off until you set `LIVE = True`.
+Work through [the Lab 3B notebook](../../labs/lab03b_settlement/lab03b_settlement_intake.ipynb) or run the commands below from a terminal. The notebook uses the same scoring functions. Its cloud cells stay off until you set `LIVE = True`.
 
 ## Learn
 
@@ -141,11 +141,103 @@ contract (packet specification (internal build note omitted)).
 Allow five minutes to read the final report offline. No model call or cloud
 resource is needed for that reading step.
 
+### The hosted agent version: a measured hill-climb
+
+The same settlement workflow also runs as a Microsoft Foundry **hosted
+agent**: your own agent code, packaged and run by Microsoft Foundry, answering
+on the Responses protocol
+([hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)).
+The worked example is securities settlement exceptions, but the method fits
+any intake where a model prepares a case and a person decides. Lab 3A explains
+the method in full
+([Lab 3A, the hosted agent version](lab03a.md#the-hosted-agent-version-a-measured-hill-climb));
+this section gives what differs for settlement and the measured results.
+
+**What it is.** An orchestrator model reads one exception packet (the
+instruction, custodian and depository advices and messages) and calls four
+function tools: the extractor specialist, the coder specialist (the break
+reason), the rules (the comparison with the firm's booking and standing
+settlement instructions, hold flags and the desk queue, all in code) and a
+tool that sends named fields to a person. The orchestrator never writes a
+field value, a code or an amount itself. No tool cancels, amends or releases
+an instruction, moves cash or securities, or changes a trade.
+
+```mermaid
+flowchart LR
+  P[Exception packet and<br/>booking and SSI record] --> O[Hosted agent<br/>orchestrator model]
+  O -->|extract_fields| X[Extractor specialist]
+  O -->|assign_code| C[Coder specialist]
+  O -->|apply_rules| R[Rules in code<br/>field comparison,<br/>hold flags, desk queue]
+  O -->|send_to_review| H[Fields for a person]
+  R --> T[Proposed ticket<br/>for a settlements analyst]
+  H --> T
+```
+
+The agent code is shared by all four workflow labs:
+[agent.py](../../labs/lab03_agents/agent.py) (`run_case`),
+[tools.py](../../labs/lab03_agents/tools.py) and
+[hosted/main.py](../../labs/lab03_agents/hosted/main.py).
+
+**The cases.** The settlement cases for this version are drawn so that one
+scenario gives the packet, the extraction target and the linked break code
+together, so the code is never guessed after the fact. The firm's booking and
+standing settlement instructions are the system-of-record facts the rules
+compare against. **Coverage limit:** these cases leave out 2 of the 43 primary
+break codes (SBR-STA-03 and SBR-OPS-04). A rejected instruction never reaches
+matching, and the extraction schema cannot express its "rejected" status; a
+schema change that could was rejected, because it would change the extraction
+contract that other labs and the frozen evaluation splits use
+([case contract](../../data/packs/a-extract/joint-3b/contract.json)).
+
+**What we measured.** On development, 120 cases with 3 runs each
+([gate report](../../evidence/v2/hc5/3B/gates.md),
+[ledger](../../evidence/v2/hc5/3B/ledger.md)):
+
+| Measure | R0 baseline (untuned specialists) | R1 Agent Optimizer candidate |
+|---|---|---|
+| Ticket accuracy | 76.7% | 75.0% |
+| Correct straight-through | 1.7% (ceiling with perfect specialists: 1.7%, 2 of 120 cases) | 1.7% |
+| Escaped errors | 0.0% | 0.0% |
+| Escalation-flag recall | 100.0% | 100.0% |
+| Answers valid under the frozen schemas | 98.9% | 98.3% |
+| Cases released at 95% precision | none (each fold has 1 or 2 eligible cases, under the 10-case floor) | none |
+| Cost per case (token list prices) | USD 0.035 | USD 0.096 |
+
+Almost every case needs a person by design: an instruction that has not
+settled states no settled or remaining amounts, so the rules ask for
+reconciliation facts. The agent reached the ceiling. The fields it got wrong
+most often were the desks, the primary break code and the secondary codes.
+
+**R1 and R2.** Agent Optimizer tried three candidates on the 40 optimizer
+rows. The best moved the orchestrator from gpt-5.4-mini to gpt-5.4 and scored
+0.525 against the baseline's 0.498 on the optimizer's own scale, a gain under
+the 0.03 that Microsoft Learn describes as noise
+([optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview#models),
+[optimizer receipt](../../evidence/v2/hc5/R1-optimizer-route.json)). We
+measured it on the 120 development cases anyway. Correct straight-through
+stayed at the 1.7% ceiling, ticket accuracy was 75.0% against 76.7% (95%
+interval -5.0 to +1.7 points: no significant difference), escaped errors and
+flag recall did not move, and schema validity fell from 98.9% to 98.3%, which
+the flag-and-schema gate (G4) blocks. Cost per case rose from USD 0.035 to
+USD 0.096, because the larger model costs more per token. The gates said
+**hold**, and the baseline stays
+([gate report](../../evidence/v2/hc5/3B/gates.md),
+[hill-climb chart](../../evidence/v2/hc5/3B/hillclimb.png),
+[cost chart](../../evidence/v2/hc5/3B/pareto.png)). Here the rules, not the
+model, set the limit, so a bigger orchestrator only adds cost. The
+tuned-adapter rung (R2) was not run: the adapter training step trained no
+adapter within its time-box, so no tuned-adapter gain is claimed.
+
+**Time and cost.** The R0 development pass (360 runs) took about 25 minutes
+and cost about USD 4.20 in tokens. The optimizer job took about 2 hours 20 minutes
+and about USD 7.03, and the R1 development pass 27 minutes and USD 11.57. Hosted-agent compute was not priced
+separately (UNVERIFIED) ([spend log](../../evidence/SPEND.md)).
+
 ## Do
 
 Each step names the file and function it runs. The
 [Lab 3B notebook](../../labs/lab03b_settlement/lab03b_settlement_intake.ipynb)
-runs the same commands in its numbered sections.
+shows the comparisons in memory and saves your examples in `evidence/lab03b/notebook-examples.md`.
 
 ### 1. Check the lab offline
 
@@ -158,7 +250,7 @@ equivalent is section **1. Setup and offline check**:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest labs.lab03b_settlement.tests.test_rules
-.\.venv\Scripts\python.exe -m labs.lab03_common.run score --lab 3b --run oracle --oracle --status "offline rules check"
+.\.venv\Scripts\python.exe -m labs.lab03_common.run score --lab 3b --run notebook-oracle --oracle --status "offline rules check"
 ```
 
 **You should see.** The tests pass. The oracle summary shows
@@ -434,9 +526,71 @@ no inference and creates no resource.
 **If it goes wrong.** Do not relabel the earlier scorecard as round 3 or use
 validation-only extractor and coder scores as an end-to-end workflow gain.
 
+### 11. Read the hosted agent's gate report
+
+**Do this.** Open the saved gate report for this lab, built by
+[gates_report.py](../../labs/lab03_agents/gates_report.py) from the run
+receipts:
+
+```powershell
+Get-Content evidence/v2/hc5/3B/gates.md
+```
+
+**You should see.** The R0 row, the scope note on the two excluded break
+codes, the gold-input ceiling of 2 of 120 cases, and five folds that did not
+release.
+
+**What just happened.** You read a result that is bounded by the rules, not
+by the models: with perfect specialists only 2 cases could go straight
+through, so the useful measures here are ticket accuracy and escaped errors.
+
+**If it goes wrong.** If a number here differs from the table above, trust
+the gate report and tell the facilitator: the guide was written from it.
+
+### 12. Measure a rung yourself (facilitator or optional)
+
+**Do this.** Set up the `azd` project folder and environment once, with
+steps 1 and 2 of
+[Lab 3A step 12](lab03a.md#12-package-and-deploy-the-agent-facilitator-or-optional).
+Then build and deploy the 3B agent into the same folder, give its identity
+the Foundry User role, and measure it on development as in Lab 3A step 13:
+
+```powershell
+$p = "outputs\lab03-agents"
+.\.venv\Scripts\python.exe -m labs.lab03_agents.package --lab 3B --out $p
+azd deploy fsi-lab03b-agent-91a --no-prompt --cwd $p
+$principal = azd env get-value AGENT_FSI_LAB03B_AGENT_91A_INSTANCE_IDENTITY_PRINCIPAL_ID --cwd $p
+$account = az cognitiveservices account show --name <foundry-account-name> --resource-group <resource-group> --query id -o tsv
+az role assignment create --assignee-object-id $principal --assignee-principal-type ServicePrincipal --role "Foundry User" --scope $account
+.\.venv\Scripts\python.exe -m labs.lab03_agents.rollout run --lab 3B --split development --rung R0 --repeats 3
+.\.venv\Scripts\python.exe -m labs.lab03_agents.rollout score --lab 3B --split development --rung R0 --run-dir outputs\lab03-runs
+.\.venv\Scripts\python.exe -m labs.lab03_agents.gates_report --lab 3B --run-dir outputs\lab03-runs --configs $p\lab3b\.agent_configs --price <orchestrator-deployment>=<model>,<USD per 1M input tokens>,<USD per 1M output tokens>
+.\.venv\Scripts\python.exe -m labs.lab03_agents.charts --lab 3B --run-dir outputs\lab03-runs
+```
+
+Your results go into `outputs\lab03-runs\3B`, separate from the published
+evidence, which these commands never overwrite. The report shows R0 alone
+until an R1 receipt exists in that folder. Give one `--price` for each
+orchestrator deployment your runs used, at your current token prices.
+
+**You should see.** 360 answered runs and a gate report like the saved one.
+Run-to-run numbers vary a little, because the orchestrator samples.
+
+**What just happened.** Scoring draws each case again from its recorded seed
+and checks it byte for byte before reading the booking record, so the rules
+compare against the same facts every time.
+
+**If it goes wrong.** Scoring this lab takes longer than the others because
+of that check; on a busy machine, run it as a background job. Delete the
+agent, its role assignment and any deployments you created, and record each
+deletion.
+
 ## Sources
 
 - [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md) and packet specification (internal build note omitted).
+- [Microsoft Learn: hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Microsoft Learn: Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview)
+- [Hosted agent hill-climb evidence for this lab: gate report](../../evidence/v2/hc5/3B/gates.md), [ledger](../../evidence/v2/hc5/3B/ledger.md), [serving](../../evidence/v2/hc5/3B/serving.md) and [case contract](../../data/packs/a-extract/joint-3b/contract.json)
 
 - Workshop plan: Lab 3 and the evidence standard (internal build note omitted)
 - [Settlement break reasons (original list)](../../data/taxonomies/settlement_break_reasons.json)

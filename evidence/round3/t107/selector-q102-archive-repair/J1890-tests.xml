@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="8" failures="0" skipped="0" tests="65" time="151.227" timestamp="2026-12-16T02:59:28.730282-05:00" hostname="msft-device-2"><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_mixed_historical_and_current_candidates_keep_registered_rank_and_invalid_gate" time="5.963" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_serialized_or_mutated_replay_never_authorizes_ranking[dictionary]" time="2.411" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_serialized_or_mutated_replay_never_authorizes_ranking[wrong_seal]" time="2.626" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_serialized_or_mutated_replay_never_authorizes_ranking[mutated_candidate]" time="2.700" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_serialized_or_mutated_replay_never_authorizes_ranking[mutated_receipt]" time="2.486" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[omitted_raw]" time="3.776" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[changed_raw]" time="3.009" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[wrong_source]" time="3.377" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[wrong_candidate]" time="6.537" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[incomplete]" time="3.070" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[unrelated_journal]" time="3.427" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_replay_receipt_and_raw_dependencies_are_rechecked[sealed_journal]" time="2.657" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_explicit_candidate_map_is_exact_and_cannot_reroute_a_candidate[missing_epoch]" time="2.304" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_explicit_candidate_map_is_exact_and_cannot_reroute_a_candidate[extra_epoch]" time="2.805" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_explicit_candidate_map_is_exact_and_cannot_reroute_a_candidate[wrong_path]" time="2.965" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_explicit_candidate_map_is_exact_and_cannot_reroute_a_candidate[wrong_hash]" time="2.388" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_manifest_membership_requires_both_complete_samples" time="1.200" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_manifest_membership_rejects_removed_second_sample_and_extra_files[removed_public_sample1]" time="0.028" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_manifest_membership_rejects_removed_second_sample_and_extra_files[removed_private_sample1]" time="0.020" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_manifest_membership_rejects_removed_second_sample_and_extra_files[extra_private]" time="0.023" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_manifest_membership_rejects_removed_second_sample_and_extra_files[unexpected_file]" time="0.059" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_admission_metadata_checks_dependencies_without_a_fresh_replay_or_ranking" time="3.374" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_metadata_admission_uses_explicit_paths_and_exact_dependency_union" time="3.368" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_admission_rejects_extra_and_missing_dependencies_without_reranking[missing_source]" time="7.567" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_admission_rejects_extra_and_missing_dependencies_without_reranking[extra_source]" time="3.421" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_admission_rejects_extra_and_missing_dependencies_without_reranking[extra_historical_source]" time="3.546" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_admission_rejects_extra_and_missing_dependencies_without_reranking[missing_historical_input]" time="6.350" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_admission_rejects_extra_and_missing_dependencies_without_reranking[missing_artifact]" time="2.915" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_heldout_admission_rejects_extra_and_missing_dependencies_without_reranking[partial_extension]" time="2.818" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q93_private_sample_cannot_change_even_when_receipt_hash_is_recomputed" time="2.244" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_requires_first_scoring_before_a_source_bound_replay" time="0.002" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_first_score_receipt_cannot_claim_prior_equality_or_change_inputs[prior_equality]" time="0.002" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_first_score_receipt_cannot_claim_prior_equality_or_change_inputs[incomplete]" time="0.002" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_first_score_receipt_cannot_claim_prior_equality_or_change_inputs[source]" time="0.001" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_first_score_receipt_cannot_claim_prior_equality_or_change_inputs[artifact]" time="0.001" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_first_score_receipt_cannot_claim_prior_equality_or_change_inputs[registration]" time="0.001" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_first_score_receipt_cannot_claim_prior_equality_or_change_inputs[heldout]" time="0.001" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_manifest_keeps_three_public_origins_and_only_actual_private_origin" time="1.333" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_manifest_rejects_a_new_private_folder_for_an_archived_origin" time="0.001" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q93_guard_metadata_remains_hash_bound_without_a_sample_archive_counterpart[guard-intent.json]" time="4.808" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q93_guard_metadata_remains_hash_bound_without_a_sample_archive_counterpart[guard-state.json]" time="3.893" /><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_later_capture_requires_main_commit_without_changing_historical_tree" time="0.688"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_later_capture_requir0')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_later_capture_requir0/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_changed_uncommitted_main_archive_is_rejected" time="4.667"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_changed_uncommitted_0')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_changed_uncommitted_0/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_archive_exception_cannot_cover_another_origin[mode]" time="0.771"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca0')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca0/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_archive_exception_cannot_cover_another_origin[candidate]" time="1.840"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca1')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca1/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_archive_exception_cannot_cover_another_origin[snapshot]" time="1.538"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca2')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca2/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_archive_exception_cannot_cover_another_origin[sample]" time="1.182"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca3')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca3/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_archive_exception_cannot_cover_another_origin[namespace]" time="1.207"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca4')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca4/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_source_aware_selection" name="test_q102_archive_exception_cannot_cover_another_origin[filename]" time="1.031"><error message="failed on setup with &quot;subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.&quot;">tmp_path = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca5')
+
+    @pytest.fixture
+    def q102_committed_archive(tmp_path):
+        """Reproduce later MAIN capture files absent from the historical Git tree."""
+        import subprocess
+        root, old = tmp_path / "main", tmp_path / "snapshot"
+        def git(where, *args):
+            result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+                "-c", "user.email=fixture@example.test", *args], cwd=where, capture_output=True, check=True)
+            return result.stdout
+        for directory in (root, old):
+            directory.mkdir()
+            git(directory, "init", "--quiet")
+            git(directory, "commit", "--quiet", "--allow-empty", "-m", "snapshot")
+        name = select.Q102_BASE + "sample0/responses/" + "f" * 64 + ".json"
+        content = b'{"saved":"exact response"}'
+        for directory in (root, old):
+            path = directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+&gt;       git(root, "add", "--", name)
+
+labs\round3\tests\test_source_aware_selection.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\tests\test_source_aware_selection.py:409: in git
+    result = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "user.name=Fixture",
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', ...],)
+kwargs = {'cwd': WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5622/test_q102_archive_exception_ca5/main'), 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', '-c', 'core.autocrlf=false', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'add', '--', 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json']' returned non-zero exit status 128.
+
+..\..\..\AppData\Local\Python\pythoncore-3.14-arm64\Lib\subprocess.py:578: CalledProcessError</error></testcase><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_continuation_handoff_retains_invalid_gate_full_grid_and_fewest_epoch_tie" time="2.640" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_plain_grid_preserves_existing_verifier_and_source_set" time="2.323" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_malformed_continuation_never_falls_back_to_plain_verifier[half]" time="1.914" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_malformed_continuation_never_falls_back_to_plain_verifier[none]" time="2.511" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_malformed_continuation_never_falls_back_to_plain_verifier[wrong_candidate]" time="2.005" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_malformed_continuation_never_falls_back_to_plain_verifier[different_operation]" time="1.751" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_malformed_continuation_never_falls_back_to_plain_verifier[traversal]" time="1.708" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_malformed_continuation_never_falls_back_to_plain_verifier[hash]" time="1.685" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_failed_candidate_cannot_use_continuation_proof" time="0.593" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_changed_scores_require_exact_rebuild_even_with_recomputed_candidate_hash" time="1.947" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_continuation_cannot_relax_complete_pool_or_case_requirements[missing_epoch]" time="1.666" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_continuation_cannot_relax_complete_pool_or_case_requirements[missing_row]" time="1.911" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_continuation_cannot_relax_complete_pool_or_case_requirements[duplicate_row]" time="2.545" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_continuation_cannot_relax_complete_pool_or_case_requirements[cancelled_original]" time="2.250" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_uncommitted_or_changed_continuation_verifier_blocks_selection" time="2.027" /><testcase classname="labs.round3.tests.test_recovery_select_continuation" name="test_publication_binds_conditional_verifier_and_unchanged_grid" time="2.925" /></testsuite></testsuites>

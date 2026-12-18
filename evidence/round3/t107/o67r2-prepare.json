@@ -1,0 +1,48 @@
+{
+  "cloud_mutations": 0,
+  "decision": "O67",
+  "ended_at": "2026-12-16T17:46:21.054514+00:00",
+  "heldout_items_opened": false,
+  "host_admitted": false,
+  "measurement_host_unchanged_sha256": "fcd757fbadcd01e7f343c3b0f01fdeb1d0bd555fdf300b0f0d77d86ffe233af3",
+  "model_requests": 0,
+  "o67_grace_source": {
+    "path": "labs/round3/o67_grace.py",
+    "sha256": "35d249433c4a44c3bf6c7cbb64e87fc795d06bd791849866e94ede8a912b405b"
+  },
+  "operation_id": "a-code-selected-o67r2",
+  "prepare_elapsed_seconds": 788.7465176999685,
+  "selection_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/selection/a-code.json",
+    "sha256": "4e230878dcbc376083156e5c5c984627708d971f25f35fdcec2161bbd06ab79c"
+  },
+  "spec_reference": {
+    "path": "evidence/round3/measurement-hosts/a-code-selected-o67r2/spec.json",
+    "sha256": "5a9669e43ae41acfc9a6ce97b08f2ac95100942ff12fa21c8c87385de98ffc29"
+  },
+  "started_at": "2026-12-16T17:33:12.288388+00:00",
+  "startup_grace_seconds": 1800,
+  "status": "prepared_offline_only",
+  "task": "T109",
+  "workload": {
+    "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee.",
+    "dispatch_spacing_seconds": 1.81818,
+    "latency_seconds": 30,
+    "message_bytes_ceiling": 21087,
+    "rate_limits": [
+      {
+        "count": 1000,
+        "key": "request",
+        "renewalPeriod": 60
+      },
+      {
+        "count": 1000000,
+        "key": "token",
+        "renewalPeriod": 60
+      }
+    ],
+    "requests": 400,
+    "required_seconds": 13927.271999999999
+  },
+  "workload_basis": "Identical to a-code-selected-o67 (spec SHA256 cd5198d5593de0b9e7497e27f268cfa6526dc7acc5ea4b825b8f09dcc56c89f6) except the new operation ID. a-code-selected-o67 is closed: its owner J1933 reached ready, then failed with ProcessLockBusy on the state lock and the host was deleted with no capture (commit 3d1c1dbd adds bounded state-lock patience)."
+}

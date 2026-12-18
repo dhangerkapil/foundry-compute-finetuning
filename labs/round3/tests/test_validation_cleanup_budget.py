@@ -13,7 +13,8 @@ def test_cleanup_reserve_is_subtracted_before_admission(tmp_path, monkeypatch):
     monkeypatch.setattr(validation.time, "monotonic", lambda: 100.0)
     monkeypatch.setattr(validation, "lock", lambda path: nullcontext())
 
-    def stop_before_admission(settings, cid, root, available):
+    def stop_before_admission(settings, cid, root, available, *, capacity=100):
+        assert capacity == 100
         seen.append(available)
         raise RuntimeError("fixture ends before any host admission")
 

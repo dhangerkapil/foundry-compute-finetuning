@@ -30,6 +30,11 @@ ids, scores, usage and timings, never packet text or ticket text.
 
 ``folds`` writes ``evidence/v2/hc5/<lab>/folds.json`` from the case ids alone,
 before any development run.
+
+``--run-dir`` sends a participant's receipts to their own folder (for example
+``outputs/lab03-runs``), so a new run never overwrites or joins the published
+evidence (F1047); a folder at or below the published evidence is refused. ``latency`` recovers the p95 rollout time of a receipt
+scored before p95 was recorded (F1051), from the same rows ``score`` used.
 """
 from __future__ import annotations
 
@@ -39,6 +44,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 import threading
@@ -49,10 +55,16 @@ if str(ROOT / "harness") not in sys.path:
     sys.path.insert(0, str(ROOT / "harness"))
 
 from labs.lab03_agents import agent, gold, score  # noqa: E402
+from labs.lab03_agents.run_dir import participant as participant_dir  # noqa: E402
 
-AGENTS = {"3A": "fsi-lab03a-agent-91a", "3D": "fsi-lab03d-agent-91a"}
+AGENTS = {"3A": "fsi-lab03a-agent-91a", "3B": "fsi-lab03b-agent-91a", "3C": "fsi-lab03c-agent-91a",
+          "3D": "fsi-lab03d-agent-91a"}
 SCOPE = "https://ai.azure.com/.default"
 EVIDENCE = ROOT / "evidence" / "v2" / "hc5"
+# Where ``score`` writes receipts: the published evidence unless --run-dir names a participant's own folder.
+RUNS = EVIDENCE
+# Candidate configurations by lab (an applied candidate's metadata.yaml names the orchestrator it runs on).
+CONFIGS = [Path(__file__).resolve().parent / "hosted" / "configs"]
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 API_VERSION, TIMEOUT, ATTEMPTS = "v1", 900, 3
 # Captures made before run manifests existed (F942): their rows carry no binding. They are scored only with the
@@ -128,14 +140,33 @@ def agent_identity(project_endpoint: str, agent_name: str, token, *, get=None) -
                 "version_selection_rules")}
 
 
-def serving_identity(environment: dict) -> dict:
+def candidate_deployment(lab: str, environment: dict) -> str | None:
+    """The orchestrator deployment an applied candidate names in its metadata.yaml (it overrides the agent's
+    AZURE_AI_MODEL_DEPLOYMENT_NAME, hosted/main.py); None without a candidate or a model line (F1045)."""
+    candidate = environment.get("OPTIMIZATION_CANDIDATE_ID")
+    if not candidate:
+        return None
+    for root in CONFIGS:
+        for path in (root / lab / candidate / "metadata.yaml", root / candidate / "metadata.yaml"):
+            if path.exists():
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    if line.startswith("model:"):
+                        return line.split(":", 1)[1].strip() or None
+                return None
+    raise SystemExit(f"Candidate {candidate} has no metadata.yaml under {[str(c) for c in CONFIGS]}: pass --configs "
+                     "with the folder the candidate was applied to (the azd project's .agent_configs)")
+
+
+def serving_identity(environment: dict, extra: tuple[str, ...] = ()) -> dict:
     """The live lifecycle of every deployment the agent names (its intent and creation times), so a redeployment
-    under the same name changes the manifest. None where the deployment has no T91 serving receipt.
+    under the same name changes the manifest. None where the deployment has no T91 serving receipt. ``extra``
+    adds a deployment the environment does not name: an applied candidate's orchestrator (F1045).
 
     The lifecycle comes from the T91 serving receipts (``serving.py``), not from a live read of the service: a
     deployment recreated outside ``serving.py`` under the same name is not seen here."""
     out = {}
-    for name in sorted({v for k, v in environment.items() if k.endswith(("DEPLOYMENT", "DEPLOYMENT_NAME"))}):
+    for name in sorted({v for k, v in environment.items() if k.endswith(("DEPLOYMENT", "DEPLOYMENT_NAME"))}
+                       | set(extra)):
         path = EVIDENCE / "serving" / f"{name}.json"
         items = json.loads(path.read_text(encoding="utf-8"))["lifecycles"] if path.exists() else []
         live = items[-1] if items and "deleted" not in items[-1] else None
@@ -174,7 +205,7 @@ def bind(lab: str, split: str, rung: str, repeats: int, limit: int | None, cases
         raise SystemExit(f"{agent_now['name']}: the endpoint does not route all traffic to @latest through one rule "
                          f"({agent_now.get('routing')}), so the served version is not known; nothing was sent")
     value = {"lab": lab, "split": split, "rung": rung, "repeats": repeats, "limit": limit, "agent": agent_now,
-             "serving": serving_identity(agent_now["environment_variables"]),
+             "serving": serving_identity(agent_now["environment_variables"], _extra(lab, agent_now)),
              "request": {"path": f"/agents/{agent_now['name']}/endpoint/protocols/openai/responses",
                          "api_version": API_VERSION, "body": "{input: agent.case_input(case)}, one new session",
                          "timeout_seconds": TIMEOUT, "attempts": ATTEMPTS, "retry_status": sorted(RETRY_STATUS)},
@@ -193,6 +224,11 @@ def bind(lab: str, split: str, rung: str, repeats: int, limit: int | None, cases
     return digest
 
 
+def _extra(lab: str, agent_now: dict) -> tuple[str, ...]:
+    name = candidate_deployment(lab, agent_now["environment_variables"])
+    return (name,) if name else ()
+
+
 def end_check(path: Path, identify) -> bool:
     """Record whether the endpoint still serves the manifest's agent version when the run ends. A lookup that
     fails is recorded as unresolved (matches None), never as a match."""
@@ -205,7 +241,7 @@ def end_check(path: Path, identify) -> bool:
         return False
     # The deployments the agent calls are checked too: a deployment deleted and recreated under the same name
     # during the run (O60) changes its lifecycle, and its rows are then not scoreable (F947).
-    serving_now = serving_identity(agent_now["environment_variables"])
+    serving_now = serving_identity(agent_now["environment_variables"], _extra(frozen["identity"]["lab"], agent_now))
     matches = agent_now == frozen["identity"]["agent"] and serving_now == frozen["identity"]["serving"]
     frozen["checks"].append({"at": stamp(), "event": "end", "agent_version": agent_now["version"],
                              "serving": serving_now, "matches": matches})
@@ -410,19 +446,31 @@ def report(lab: str, split: str, rung: str, repeats: int) -> dict:
     accuracy, fields = {}, {}
     for family in sorted({r["family"] for r in rows}):
         picked = [r for r in rows if r["family"] == family]
+        # Fallback B (3C, Q176): no business gold, so its accuracy and fields are None (not measured).
+        measured = all(r["correct_business"] is not None for r in picked)
         accuracy[family] = {"tickets": len(picked), "scored_gold": sum(r["correct"] for r in picked) / len(picked),
-                            "business_gold": sum(r["correct_business"] for r in picked) / len(picked)}
-        fields[family] = {name: dict(sorted(Counter(f for r in picked for f in r[key]).items()))
+                            "business_gold": (sum(r["correct_business"] for r in picked) / len(picked)
+                                              if measured else None)}
+        fields[family] = {name: (dict(sorted(Counter(f for r in picked for f in r[key]).items()))
+                                 if measured or name == "scored_gold" else None)
                           for name, key in (("scored_gold", "differing_fields"),
                                             ("business_gold", "differing_fields_business"))}
-    seconds = sorted(r["seconds"] for r in raw)
+    seconds = timings(raw)
     tried = retries(lines, raw)
+    missing = sum("SPECIALIST_ANSWERS_MISSING" in r["answer"].get("abstentions", []) for r in raw)
+    validity = {"rate": sum(r["schema_valid"] for r in rows) / len(rows) if rows else None,
+                "valid": sum(r["schema_valid"] for r in rows), "scored_rollouts": len(rows),
+                "specialist_answers_missing": missing,
+                "scope": "answered rollouts whose final extraction and code answers passed the frozen schemas; "
+                "a rollout without both answers counts as invalid (specialist_answers_missing). Request failures "
+                "are failed_rollouts, counted separately (F995)"}
     value = {"lab": lab, "split": split, "rung": rung, "agent": AGENTS[lab], "repeats": repeats, "at": stamp(),
              "gold": gold.CAVEAT, "route": "hosted agent Responses endpoint, one new session per rollout",
              "fold_policies": {str(k): v for k, v in sorted(policies.items())},
              "summary": score.summarize(rows, flags), "by_family": by_family, **gaps,
-             "scoring_rules": {"3D fnol": gold.TOOL_SCOPE_RULE} if lab == "3D" else {},
-             "ticket_accuracy": accuracy, "differing_fields": fields,
+             "scoring_rules": ({"3D fnol": gold.TOOL_SCOPE_RULE} if lab == "3D" else
+                               {"3C complaint": gold.FALLBACK_B_RULE} if lab == "3C" else {}),
+             "ticket_accuracy": accuracy, "differing_fields": fields, "schema_validity": validity,
              "capture": binding, "gold_sha256": gold_identity(gold.cases(lab, split)), "retries": tried,
              "usage": _usage_totals(raw),
              "usage_observed": _usage_totals([r for r in lines if r["ok"]]),
@@ -430,12 +478,43 @@ def report(lab: str, split: str, rung: str, repeats: int) -> dict:
              "rollout in the file, including answered repeats of incomplete cases (F948). Neither includes failed "
              f"attempts: {tried['failed_attempts']} failed attempts may have run orchestrator and specialist calls "
              "inside the hosted container before failing, and their tokens are not observable from the client (F941)",
-             "seconds": {"median": seconds[len(seconds) // 2] if seconds else None,
-                         "max": seconds[-1] if seconds else None},
+             "seconds": seconds,
              "tickets": [{**r, "fold": folds[r["case_id"]], "released": f} for r, f in zip(rows, flags)]}
-    target = EVIDENCE / lab / f"{rung}-{split}.json"
+    target = RUNS / lab / f"{rung}-{split}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes((json.dumps(value, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+    return value
+
+
+def timings(raw: list[dict]) -> dict:
+    """Median, nearest-rank p95 and maximum seconds per scored rollout, retries included (F1051)."""
+    seconds = sorted(r["seconds"] for r in raw)
+    if not seconds:
+        return {"median": None, "p95": None, "max": None}
+    return {"median": seconds[len(seconds) // 2], "p95": seconds[math.ceil(0.95 * len(seconds)) - 1],
+            "max": seconds[-1]}
+
+
+def latency(lab: str, split: str, rung: str, repeats: int) -> dict:
+    """The p95 of a receipt scored before p95 was recorded (F1051), from the rows ``score`` used: the answered
+    repeats of every case answered in all repeats. It refuses when the count, median or maximum differ from the
+    receipt's, so the recovered p95 describes the same rollouts. Written beside the receipt, which is not rewritten."""
+    receipt_path = RUNS / lab / f"{rung}-{split}.json"
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    latest = {}
+    for row in read_lines(out_path(rung, lab, split)):
+        key = (row["case_id"], row["repeat_id"])
+        if row["ok"] or key not in latest:
+            latest[key] = row
+    answered = {k: r for k, r in latest.items() if r["ok"] and int(k[1]) < repeats}
+    complete = {c for c, _ in answered if all((c, str(r)) in answered for r in range(repeats))}
+    raw = [r for (c, _), r in sorted(answered.items()) if c in complete]
+    value = {**timings(raw), "rollouts": len(raw), "rule": "nearest-rank p95 over the scored rollouts' seconds",
+             "receipt": receipt_path.name, "receipt_seconds": receipt["seconds"]}
+    if len(raw) != len(receipt["tickets"]) or any(value[k] != receipt["seconds"][k] for k in ("median", "max")):
+        raise SystemExit(f"{receipt_path.name}: the rows give {len(raw)} rollouts, median {value['median']} and max "
+                         f"{value['max']}, not the receipt's; the p95 would describe other rollouts")
+    _write(RUNS / lab / f"{rung}-{split}.latency.json", value)
     return value
 
 
@@ -474,14 +553,18 @@ def qualify(lab: str, split: str, rung: str, *, identify=None) -> dict:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("run", "score", "qualify"):
+    for name in ("run", "score", "qualify", "latency"):
         p = sub.add_parser(name)
         p.add_argument("--lab", choices=sorted(AGENTS), required=True)
         p.add_argument("--split", choices=["optimizer", "development"] if name == "run" else ["development"],
                        required=True)
         p.add_argument("--rung", required=True)
+        p.add_argument("--configs", type=Path, action="append", default=[],
+                       help="the folder a candidate was applied to (the azd project's .agent_configs)")
         if name == "qualify":
             continue
+        if name in ("score", "latency"):
+            p.add_argument("--run-dir", type=Path, help="write receipts here, not into the published evidence")
         p.add_argument("--repeats", type=int, default=3)
         if name == "run":
             p.add_argument("--workers", type=int, default=8)
@@ -489,12 +572,18 @@ def main(argv=None):
     p = sub.add_parser("folds")
     p.add_argument("--lab", choices=sorted(AGENTS), required=True)
     args = parser.parse_args(argv)
+    global RUNS
+    if getattr(args, "run_dir", None):
+        RUNS = participant_dir(args.run_dir, EVIDENCE)  # never at or below the published evidence (F1047)
+    CONFIGS[:0] = [c.resolve() for c in getattr(args, "configs", [])]
     if args.command == "run":
         run(args.lab, args.split, args.repeats, args.workers, args.rung, limit=args.limit)
         print("EXIT=0", flush=True)
     elif args.command == "score":
         value = report(args.lab, args.split, args.rung, args.repeats)
         print(json.dumps({k: value[k] for k in ("summary", "incomplete_cases", "failed_rollouts", "usage")}, indent=1))
+    elif args.command == "latency":
+        print(json.dumps(latency(args.lab, args.split, args.rung, args.repeats), indent=1))
     elif args.command == "qualify":
         print(json.dumps(qualify(args.lab, args.split, args.rung)["post_hoc_check"], indent=1))
     else:

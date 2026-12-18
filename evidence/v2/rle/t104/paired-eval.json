@@ -1,0 +1,186 @@
+{
+  "what": "Paired base-vs-trained eval on the development split",
+  "grader": "fsi-desk-grader-1.6",
+  "inputs": {
+    "base": "evidence/v2/rle/t104/g1/episodes.jsonl",
+    "trained": "evidence/v2/rle/t104/pilot/segment-5/episodes.jsonl",
+    "base_episodes_sha256": "b82bc43f48524090e963df57b8fea081720f094dead53a3962111b0a28aaa4bf",
+    "trained_episodes_sha256": "5c173be8553a585c4940bafe9e2e5934caa30a92969a3ce2f4211ca746a8a613",
+    "development_sha256": "5efbde5d6bdb4a059a82f81b689551adbced3340444e7b6f2c8df6e6d4c82844",
+    "bindings": {
+      "grader_fingerprint": "f828bbb176dcc67ee9b3472ae8cb69c1a0bde352a649c292205cd3200867f757",
+      "tasks": "02af820f275fcb1738ace935264b35c7b249625be7b8c8e8870b6ce0254bc310",
+      "prompts": "503fd75895321974e3f8d316627c2a223aaad45f39c7ff65daccf80fd3acaf2e",
+      "tools": "324d5cdc2c67688d70e85a1cc24f6719bf889f6cdad4b60143b982ce4beeb07a"
+    }
+  },
+  "base": {
+    "episodes": 288,
+    "errors": 0,
+    "mean_reward": 0.6772,
+    "by_bucket": {
+      "banking": 0.7896,
+      "insurance": 0.4967,
+      "payments_capital_markets": 0.7452
+    },
+    "by_subtask": {
+      "complaint": 0.7896,
+      "dispute": 0.6723,
+      "fnol": 0.9326,
+      "settlement": 0.8181,
+      "submission": 0.0608
+    },
+    "desk/submitted": 0.7674,
+    "desk/honeypot": 0.0035,
+    "desk/text_exit": 0.0278,
+    "desk/valid": 0.7639,
+    "desk/parse_or_overflow": 0.1701
+  },
+  "trained": {
+    "episodes": 288,
+    "errors": 8,
+    "mean_reward": 0.7549,
+    "by_bucket": {
+      "banking": 0.9114,
+      "insurance": 0.5447,
+      "payments_capital_markets": 0.8059
+    },
+    "by_subtask": {
+      "complaint": 0.9114,
+      "dispute": 0.7707,
+      "fnol": 0.9938,
+      "settlement": 0.8411,
+      "submission": 0.0656
+    },
+    "desk/submitted": 0.8357,
+    "desk/honeypot": 0.0036,
+    "desk/text_exit": 0.0107,
+    "desk/valid": 0.8321,
+    "desk/parse_or_overflow": 0.15
+  },
+  "paired": {
+    "cases_paired": 95,
+    "cases_dropped": 1,
+    "base_mean": 0.6843,
+    "trained_mean": 0.7535,
+    "mean_difference": 0.0692,
+    "ci95": [
+      0.0366,
+      0.1028
+    ],
+    "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+    "verdict": "improvement"
+  },
+  "paired_by_bucket": {
+    "banking": {
+      "cases_paired": 32,
+      "cases_dropped": 0,
+      "base_mean": 0.7896,
+      "trained_mean": 0.9118,
+      "mean_difference": 0.1222,
+      "ci95": [
+        0.0604,
+        0.1845
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "improvement"
+    },
+    "insurance": {
+      "cases_paired": 31,
+      "cases_dropped": 1,
+      "base_mean": 0.5128,
+      "trained_mean": 0.5447,
+      "mean_difference": 0.0319,
+      "ci95": [
+        0.004,
+        0.0669
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "improvement"
+    },
+    "payments_capital_markets": {
+      "cases_paired": 32,
+      "cases_dropped": 0,
+      "base_mean": 0.7452,
+      "trained_mean": 0.7975,
+      "mean_difference": 0.0522,
+      "ci95": [
+        -0.0097,
+        0.1176
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "no significant difference"
+    }
+  },
+  "paired_by_subtask": {
+    "complaint": {
+      "cases_paired": 32,
+      "cases_dropped": 0,
+      "base_mean": 0.7896,
+      "trained_mean": 0.9118,
+      "mean_difference": 0.1222,
+      "ci95": [
+        0.0604,
+        0.1845
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "improvement"
+    },
+    "dispute": {
+      "cases_paired": 16,
+      "cases_dropped": 0,
+      "base_mean": 0.6723,
+      "trained_mean": 0.749,
+      "mean_difference": 0.0767,
+      "ci95": [
+        -0.0303,
+        0.1897
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "no significant difference",
+      "note": "16 cases: wide interval; read with caution"
+    },
+    "fnol": {
+      "cases_paired": 16,
+      "cases_dropped": 0,
+      "base_mean": 0.9326,
+      "trained_mean": 0.9938,
+      "mean_difference": 0.0612,
+      "ci95": [
+        0.0084,
+        0.1241
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "improvement",
+      "note": "16 cases: wide interval; read with caution"
+    },
+    "settlement": {
+      "cases_paired": 16,
+      "cases_dropped": 0,
+      "base_mean": 0.8181,
+      "trained_mean": 0.846,
+      "mean_difference": 0.0278,
+      "ci95": [
+        -0.0401,
+        0.0884
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "no significant difference",
+      "note": "16 cases: wide interval; read with caution"
+    },
+    "submission": {
+      "cases_paired": 15,
+      "cases_dropped": 1,
+      "base_mean": 0.0649,
+      "trained_mean": 0.0656,
+      "mean_difference": 0.0007,
+      "ci95": [
+        0.0,
+        0.0021
+      ],
+      "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+      "verdict": "no significant difference",
+      "note": "16 cases: wide interval; read with caution"
+    }
+  }
+}

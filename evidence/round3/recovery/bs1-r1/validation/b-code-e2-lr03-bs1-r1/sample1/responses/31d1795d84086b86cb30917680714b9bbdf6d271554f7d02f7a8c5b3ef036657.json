@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "a8ddf296740c10cf05ccf612bc79fdc72a7f28c9b1391aeb567cd7a85f9e2196",
+    "record_id": "b-code-r3val-0256",
+    "source_sha256": "60d50c88ca04937d7bcc61eda2ffd134a0ff5789e74aca1823faf7b474c5c275",
+    "binding_sha256": "9b0fb61602fea17c2991407334eb361c181b0fc64218d706f5869adca15c3fb2",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Task: read a commercial insurance submission packet (broker covering email, schedule of values, one or more loss runs, prior coverage summary, sometimes a follow-up email or a duplicate attachment) and code the lines of business the broker asks to quote now.\n\nReturn the line of business codes requested in the broker's covering email, as one list sorted by code. A submission can request one line or several (for example property, general liability and umbrella).\n\nRules:\n- Code only the lines the broker asks to quote in this submission. Lines on the prior coverage summary, lines the email says stay with the incumbent or are placed elsewhere, and loss runs for other lines do not add a code.\n- A written name maps to its line: \"Property\" and \"Building and Contents\" are commercial property; \"CGL\" is general liability; \"Excess Liability\" is umbrella; \"WC/EL\" is workers compensation; \"Business Auto\" is commercial auto; \"Equipment Floater\" and contractors equipment are inland marine.\n- Never invent a code. Use only codes from the list below.\n\nThe user message is a packet of documents. Each document starts with a header line \"=== Document k of n: <type>, <date>, <source> ===\". The header date is when the document was received, logged or uploaded; it is not a fact about the case unless the task says so.\n\nGeneral rules:\n- Return only one JSON object with one key, \"code\", whose value is a list of allowed codes sorted by code. No other text, no markdown.\n- Do not compute totals, regulatory outcomes, deadlines or flags.\n\nAllowed codes:\nLOB-BOP: Business owners policy\nLOB-CA: Commercial auto\nLOB-CP: Commercial property\nLOB-CR: Crop\nLOB-CY: Cyber\nLOB-GL: General liability\nLOB-HO: Homeowners\nLOB-IM: Inland marine\nLOB-OM: Ocean marine and cargo\nLOB-PA: Personal auto\nLOB-PET: Pet\nLOB-PL: Professional liability\nLOB-RN: Renters\nLOB-TRV: Travel\nLOB-UMB: Umbrella and excess liability\nLOB-WC: Workers compensation\n\nJSON schema:\n{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"LOB-BOP\",\"LOB-CA\",\"LOB-CP\",\"LOB-CR\",\"LOB-CY\",\"LOB-GL\",\"LOB-HO\",\"LOB-IM\",\"LOB-OM\",\"LOB-PA\",\"LOB-PET\",\"LOB-PL\",\"LOB-RN\",\"LOB-TRV\",\"LOB-UMB\",\"LOB-WC\"]},\"uniqueItems\":true,\"maxItems\":16}},\"required\":[\"code\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "=== Document 1 of 5: Broker covering email, 2026-07-27, submissions inbox ===\nFrom: Arlo Fictor <afictor@lanternhill.example.com>\nTo: submissions@example.com\nDate: 2026-07-27\nSubject: New business submission - Fakenham-Lowe Cold Storage Co. - eff 2026-09-01\n\nHi Vik,\n\nPlease find attached our new business submission for Fakenham-Lowe Cold Storage Co., which operates temperature-controlled storage from 7 locations.\n\nLines requested: General Liability\nProposed effective date: 2026-09-01\nRequesting limits of $2,000,000.00 per occurrence / $4,000,000.00 general aggregate.\nThe workers compensation stays with the incumbent and is not part of this submission.\nThe property is insured separately; the schedule of values is attached for the premises.\n\nExposures:\n- General liability: annual gross sales $472,500,000.00; 7 premises.\n\nRisk details:\n- Contracts include hold-harmless wording in the insured's favor.\n- Floors are inspected and logged every two hours during opening hours.\n- Certificates of insurance are collected from all subcontractors and vendors.\n\nAttachments: Schedule of values; General Liability loss runs (current and prior carrier); Prior coverage summary.\nAll loss runs attached are currently valued.\n\nThanks,\nArlo Fictor\nLanternhill Insurance Brokers LLC\n(617) 555-0195\n\n=== Document 2 of 5: Schedule of values, 2026-07-27, email attachment ===\nFakenham-Lowe Cold Storage Co. - SOV for new business submission\nValues in USD 000s (thousands)\n\nLoc | Address                                           | Const                   | Occ          | Yr   | Stry | Spr     | Bldg    | BPP     | BI/EE  | TIV    \n----+---------------------------------------------------+-------------------------+--------------+------+------+---------+---------+---------+--------+--------\n001 | 8381 Trial Parkway, Notrealton, NC 00003          | Non-Combustible         | Cold Storage | 1968 | 1    | Partial | 19,142  | 12,405  | 5,647  | 37,194 \n002 | 6540 Mock Boulevard, Synthfield, IL 00046         | ISO 2 - Joisted Masonry | Cold Storage | 1929 | 2    | 100%    | 20,522  | 19,387  | 2,816  | 42,725 \n003 | 2465 Dummy Terrace, Placeholder Springs, CO 00036 | Tilt-up Concrete        | Cold Storage |      | 1    | 100%    | 23,691  | 28,146  | 9,125  | 60,962 \n004 | 9273 Sample Lane, Placeholder Springs, CO 00016   | ISO 3 - Non-Combustible | Cold Storage | 1976 | 1    | 100%    | 27,956  | 24,507  | 3,345  | 55,808 \n005 | 7982 Test Court, Placeholder Springs, CO 00023    | Tilt-up Concrete        | Cold Storage | 1972 | 1    | 100%    | 20,265  | 16,090  | 0      | 36,355 \n006 | 5886 Fixture Way, Synthfield, IL 00008            | Joisted Masonry         | Cold Storage | 1999 | 1    | Partial | 34,070  | 35,409  | 13,225 | 82,704 \n007 | 6584 Placeholder Avenue, Synthfield, IL 00097     | Tilt-up Concrete        | Cold Storage | 1986 | 1    | Unk     | 34,478  | 22,448  | 4,086  | 61,012 \n    | TOTAL                                             |                         |              |      |      |         | 180,124 | 158,392 | 38,244 | 376,760\n\nValues per insured; not appraised.\n\n=== Document 3 of 5: General Liability loss run, 2026-07-02, Demo Fire and Marine Insurance Co. ===\nDemo Fire and Marine Insurance Co.\nLOSS RUN REPORT - GENERAL LIABILITY\nNamed insured: Fakenham-Lowe Cold Storage Co.\nPolicy: GLP1599387   Terms: 2025-09-01 to 2026-09-01\nValued as of: 2026-07-02\n\nSUMMARY BY TERM\nTerm      | Claims | Paid       | Reserve    | Incurred  \n----------+--------+------------+------------+-----------\n2025-2026 | 10     | 111,165.52 | 284,705.50 | 395,871.02\n\nCLAIM DETAIL\nClaim No  | Term      | Date of Loss | Description                             | Status | Paid      | Reserve    | Incurred  \n----------+-----------+--------------+-----------------------------------------+--------+-----------+------------+-----------\nGL-136223 | 2025-2026 | 2026-01-17   | Customer slipped on ice at entrance     | CLOSED | 28,604.00 | 0.00       | 28,604.00 \nGL-149943 | 2025-2026 | 2026-05-18   | Delivery driver slipped on loading dock | OPEN   | 0.00      | 64,101.00  | 64,101.00 \nGL-292079 | 2025-2026 | 2025-11-10   | Visitor tripped on floor mat            | OPEN   | 0.00      | 21,650.00  | 21,650.00 \nGL-346009 | 2025-2026 | 2025-11-07   | Trip and fall in parking lot            | CLOSED | 43,134.75 | 0.00       | 43,134.75 \nGL-459979 | 2025-2026 | 2026-02-11   | Visitor tripped on floor mat            | CLOSED | 9,633.00  | 0.00       | 9,633.00  \nGL-561630 | 2025-2026 | 2025-12-04   | Customer slipped on ice at entrance     | OPEN   | 0.00      | 46,329.00  | 46,329.00 \nGL-580095 | 2025-2026 | 2026-02-26   | Trip and fall in parking lot            | OPEN   | 9,947.77  | 13,082.80  | 23,030.57 \nGL-646793 | 2025-2026 | 2026-01-27   | Fall on stairs - handrail loose         | OPEN   | 0.00      | 123,978.70 | 123,978.70\nGL-890306 | 2025-2026 | 2025-10-21   | Fall on stairs - handrail loose         | CLOSED | 19,846.00 | 0.00       | 19,846.00 \nGL-982844 | 2025-2026 | 2025-12-30   | Delivery driver slipped on loading dock | OPEN   | 0.00      | 15,564.00  | 15,564.00 \n\nClaims: 10   Total paid: 111,165.52   Total reserve: 284,705.50\n\n=== Document 4 of 5: General Liability loss run, 2026-07-02, Sample Indemnity Company ===\nSample Indemnity Company\nLOSS RUN REPORT - GENERAL LIABILITY\nNamed insured: Fakenham-Lowe Cold Storage Co.\nPolicy: GLP7306353   Terms: 2023-09-01 to 2025-09-01\nValued as of: 2026-07-02\n\nNo claims reported for the policy terms shown.\n\n=== Document 5 of 5: Prior coverage summary, 2026-07-27, broker ===\nLine                 | Carrier                            | Expiring term from | Limit                   | Premium    \n---------------------+------------------------------------+--------------------+-------------------------+------------\nGeneral Liability    | Demo Fire and Marine Insurance Co. | 2025-09-01         | $1,000,000 / $2,000,000 | $610,500.00\nWorkers Compensation | Placeholder Casualty Insurance Co. | 2025-09-01         | Statutory / $1,000,000  | $500,200.00"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-b-code-e2-bs1-107v1",
+    "identity_sha256": "78b2cc931118f84c5ddceb8f6ae2086da1d1c40ab2a12f1941110d4b615fcbee"
+  },
+  "response": {
+    "output": "{\"code\": [\"LOB-GL\"]}",
+    "error": null,
+    "latency_seconds": 29.849665599991567,
+    "prompt_tokens": 2515,
+    "completion_tokens": 60,
+    "total_tokens": 2575,
+    "finish_reason": "stop",
+    "request_id": "0d40739a-c0fb-480b-802c-e930270d710d",
+    "response_id": "chatcmpl-0d40739a-c0fb-480b-802c-e930270d710d",
+    "model_reported": "rp-a6ff52bc350f040eeb4741c1b37d7a78-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We read the broker covering email: only \"Lines requested: General Liability\" So the only code is \"LOB-GL\". There's no other request. So output {\"code\": [\"LOB-GL\"]}",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "31d1795d84086b86cb30917680714b9bbdf6d271554f7d02f7a8c5b3ef036657",
+    "sample_index": 1
+  },
+  "response_sha256": "4f9bcb72265e392ef2f876dd519737e65f49733e87d6be60d4740c611d27346f"
+}

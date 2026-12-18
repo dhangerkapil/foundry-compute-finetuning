@@ -1,0 +1,50 @@
+{
+  "task": "T107",
+  "checked_at": "2026-12-16T02:48:00Z",
+  "status": "in-progress",
+  "validation": {
+    "job": "J1834",
+    "candidate": "a-code-e3-lr03-bs1-r1",
+    "host": "fsi-r3-a-code-e3-bs1-107v1",
+    "sku": "DeveloperTier",
+    "capacity": 200,
+    "delete_by": "2026-12-16T06:33:34.775928+00:00",
+    "last_observed_saved_sample0_responses": 59,
+    "response_count_observed_at": "2026-12-16T02:46:25Z",
+    "sample1": "not started at count observation",
+    "cleanup": "pending; existing bounded owner and finally path"
+  },
+  "retained_failures": [
+    {
+      "job": "J1835",
+      "exit_code": 1,
+      "elapsed_seconds": 9,
+      "error": "Python SyntaxError before execution: Windows PowerShell native -c argument removed embedded literal quotes",
+      "candidate_written": false,
+      "first_score_receipt_written": false,
+      "cloud_calls": 0,
+      "disposition": "Original spec and log retained. Corrected invocation passes identical Python code by stdin. No captured request is repeated."
+    }
+  ],
+  "historical_source_correction": {
+    "original_catalog": "outputs/T107/q102-proposed-catalog.json",
+    "original_hash_basis": "Working-tree bytes; seven of 48 files had Windows CRLF conversion",
+    "corrected_catalog": "outputs/T107/q102-blob-catalog.json",
+    "corrected_hash_basis": "Exact Git blob bytes at the recorded source commit",
+    "restoration_receipt": "evidence/round3/t107/q102-source-restoration.json",
+    "files_restored": 7,
+    "change": "CRLF-only checkout conversion removed; original bytes preserved separately",
+    "capture_metadata_files_rechecked_unchanged": 9,
+    "verifier_byte_equality_rule_changed": false,
+    "answers_or_data_changed": false
+  },
+  "runtime_work": {
+    "historical_replay": "J1836 running, no passing runtime result claimed",
+    "continuation_registration_publication": "J1837 running; exact output references must be committed before measurement-spec preparation",
+    "first_scoring": "Corrected catalog and stdin invocation prepared; no candidate score produced yet"
+  },
+  "epoch_selection": "not performed",
+  "heldout_access": false,
+  "paired_results": "pending",
+  "remaining_full_candidate_specs": "Three B-pack specs deferred outside the queue to preserve continuation job capacity"
+}

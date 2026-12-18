@@ -47,12 +47,18 @@ class ExportRepoGuardTest(unittest.TestCase):
 
     def assert_stage_refused(self, stage: str):
         sibling = str(ROOT.parent / "t99-guard-sibling-never-created")
-        before = (ROOT / ".gitignore").read_bytes()
+        # A clean delivery omits Git metadata. A refused stage must neither
+        # create these files nor change them in a source checkout.
+        def protected_files():
+            return {name: (ROOT / name).read_bytes() if (ROOT / name).exists() else None
+                    for name in (".gitignore", ".gitattributes", "README.md", "scripts/publish-site-repo.ps1")}
+
+        before = protected_files()
         result = self.run_script(sibling, stage)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("-Stage", result.stdout + result.stderr)
         self.assertIn("build repository", result.stdout + result.stderr)
-        self.assertEqual((ROOT / ".gitignore").read_bytes(), before)
+        self.assertEqual(protected_files(), before)
 
     def test_stage_source_root_refused(self):
         self.assert_stage_refused(".")
@@ -64,6 +70,7 @@ class ExportRepoGuardTest(unittest.TestCase):
         self.assert_stage_refused("scripts")
 
     def test_stage_under_outputs_passes_guard(self):
+        (ROOT / "outputs").mkdir(exist_ok=True)
         stage = tempfile.mkdtemp(prefix="t99-guard-stage-", dir=ROOT / "outputs")
         self.addCleanup(shutil.rmtree, stage, True)
         result = self.run_script(str(ROOT.parent / "t99-guard-sibling-never-created"), stage)

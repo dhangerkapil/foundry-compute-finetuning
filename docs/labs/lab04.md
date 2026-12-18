@@ -486,6 +486,15 @@ Answer these three self-check questions:
 
 ## Switch when MAI-Code-2-Flash access arrives
 
+**Update, 16 December 2026.** The model catalog lists `mai-code-2-flash`
+version 2026-11-17 in East US 2 (preview, Global Standard), and a base
+deployment answered a test request in the build's subscription, although the
+response reported a different model name, whose meaning is UNVERIFIED
+([catalog check](../../evidence/v2/hc6/mai-catalog-r1.json),
+[access probe](../../evidence/v2/hc6/code2-access-probe.json)). Fine-tuning
+it was not tested, so the steps below still apply before any MAI-Code-2-Flash
+training run. MAI-3 compares it as the agent's model.
+
 **Do this.** Read the latest result of the six-hour
 [read-only access probe](../../labs/lab04/probe_access.py). Only the facilitator
 refreshes it, and only in the build repository, because the probe needs the
@@ -567,7 +576,7 @@ review; it does not prove deployment or authorize repeating T75's paid job.
 > **Round 2 result: no significant difference.** On 40 frozen, harder
 > code-repair tasks, the base model passed 17 and the tuned model passed 16.
 > The paired 95% interval of the difference is -12.5 to +5.0 percentage
-> points, which includes zero. This result is pending review. The round-1
+> points, which includes zero. The build's reviewers accepted this result. The round-1
 > results above stay unchanged beside it
 > ([round-1 report](../../evidence/lab04/scorecard.md),
 > [T79 evidence](../../evidence/lab04/t79/README.md#result-on-the-frozen-test-split)).
@@ -678,21 +687,44 @@ offline notebook:
 - [MAI-3: MAI agent hill-climb](../mai/mai-03-mai-agent-hill-climb.md) puts
   the tuned model in a tool-using repair agent with a `run_tests` tool, and
   climbs one gated step at a time: a baseline with 3 rollouts, Agent Optimizer,
-  then RFT only if gate 1 passes, and one sealed check at the end.
+  then RFT only if gate 1 passes, and one sealed check at the end for a
+  promoted package. In this build the sealed check does not run, because its
+  sealed tasks are synthetic, which the sealed gate does not accept
+  ([disposition](../../evidence/v2/hc6/dispositions.md)).
 
-MAI-3's results are pending. So far the agent has run a descriptive calibration
-on the 20 calibration tasks, 3 rollouts each: a failure rate of 0.45, inside the
-25 to 50 percent band that RFT needs
-([serving record](../../evidence/v2/hc6/serving.md#calibration-descriptive-validation-only)).
-The formal baseline runs on this lab's 40 frozen test tasks, which become
-MAI-3's development split.
+MAI-3 has measured results. On this lab's 40 frozen test tasks, which
+are MAI-3's development split, the agent running the Round 2 tuned model scored
+a mean repair reward of 0.400 (95% interval 0.275 to 0.533) over 3 rollouts per
+task, and 60 percent of the attempts failed
+([serving record](../../evidence/v2/hc6/serving.md#r0-and-g1-development-3-rollouts)).
+That is above the 25 to 50 percent failure band that gate 1 needs before RFT,
+so MAI-3 skips the RFT rung for this agent. It does not reshape the test tasks
+to pass the gate. The earlier calibration on 20 validation tasks had previewed
+a failure rate of 0.45, which shows why a preview never replaces the formal
+gate.
+
+Agent Optimizer then searched instruction rewrites on a separate optimizer
+split. Its best candidate was the original instructions
+([optimizer record](../../evidence/v2/hc6/serving.md#r1-agent-optimizer-job)).
+Rescored with the hidden unit tests on the development split, its one
+rewritten candidate scored 0.425 against 0.400: a paired difference of +0.025
+(95% interval -0.050 to +0.100), no significant difference. It also failed the
+improvement and regression gates, so it was rejected and the baseline stays
+([dispositions](../../evidence/v2/hc6/dispositions.md#select-r0-stays-the-incumbent)).
+Two comparisons used the same agent with only the model changed, on the same
+tasks: MAI-Code-2-Flash scored 0.490, a difference of +0.091 (-0.017 to
++0.199), no significant difference; MAI-Thinking-1 scored 0.117 under the same
+settings, lower than the baseline
+([comparators](../../evidence/v2/hc6/serving.md#ac10-comparators-the-same-agent-with-only-the-model-changed)).
+These are descriptive development-set results on synthetic tasks, not held-out
+claims. MAI-3 explains each one.
 
 ## The MAI landscape to discuss
 
 | Option | What this workshop can say |
 |---|---|
 | MAI-Code-1.1-Flash | Documented self-service preview RFT on Global and Developer; tuned Global Standard serving. Admission still has to succeed in your subscription ([supported models](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#supported-models)). |
-| MAI-Code-2-Flash | The public announcement describes limited-access preview in Microsoft Foundry. The current page refresh returned 403 here, so current access terms are **UNVERIFIED** in this run ([announcement](https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/), [research record](../../evidence/lab04/research.md)). |
+| MAI-Code-2-Flash | The public announcement describes limited-access preview in Microsoft Foundry ([announcement](https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/)). On 16 December 2026 a base deployment answered requests in the build's subscription (Global Standard, East US 2; [access probe](../../evidence/v2/hc6/code2-access-probe.json)), but the probe's response reported a different model name, whose meaning is UNVERIFIED. As the agent's model on MAI-3's development tasks it showed no significant difference from the tuned MAI-Code-1.1-Flash ([MAI-3](../mai/mai-03-mai-agent-hill-climb.md#swapping-the-model-descriptive-comparators)). Fine-tuning access and general access terms are **UNVERIFIED** ([research record](../../evidence/lab04/research.md)). |
 | Custom MAI models | Microsoft AI describes an engagement route for licensed custom models. Current terms need confirmation; the page refresh returned 403. An engagement is not a self-service button in this lab ([custom models](https://microsoft.ai/models/custom-models/)). |
 | MAI-Thinking-1 | A prompted preview reasoning option. It is not listed as a fine-tuning model here ([model guide](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-thinking), [fine-tuning table](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#supported-models)). |
 | Microsoft-Decision-1.1 | A generally available option for typed numerical judgments such as classification and routing. Validate thresholds on your own labelled set; do not assume scores are calibrated probabilities ([model guide](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision)). |

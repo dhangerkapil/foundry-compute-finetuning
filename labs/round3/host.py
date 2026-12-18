@@ -70,9 +70,28 @@ def paths(cid):
     return LOCAL / cid, PUBLIC / cid
 
 
-def name_for(cid):
+def hosting_options(owner_task="T83", sku="GlobalStandard", capacity=100):
+    """Validate execution ownership without changing the T83 experiment ID."""
+    if (owner_task not in {"T83", "T107"} or sku not in {"GlobalStandard", "DeveloperTier"}
+            or type(capacity) is not int or not 1 <= capacity <= 1000):
+        raise ValueError("Use T83/T107, GlobalStandard/DeveloperTier and capacity 1 to 1000")
+    return {"execution_owner": owner_task, "sku": {"name": sku, "capacity": capacity}}
+
+
+def intent_options(intent):
+    if ("execution_owner" in intent) != ("sku" in intent):
+        raise ValueError("Execution ownership and SKU must be bound together")
+    sku = intent.get("sku", {"name": "GlobalStandard", "capacity": 100})
+    if not isinstance(sku, dict) or set(sku) != {"name", "capacity"}:
+        raise ValueError("Hosting intent needs its exact deployment SKU and capacity")
+    return hosting_options(intent.get("execution_owner", "T83"), sku["name"], sku["capacity"])
+
+
+def name_for(cid, owner_task="T83"):
     pack, epochs = candidate(cid)
-    suffix = "bs1-83v1" if candidate_lineage.parse(cid)["recovery"] else "83v1"
+    hosting_options(owner_task)
+    task_number = owner_task.removeprefix("T")
+    suffix = f"bs1-{task_number}v1" if candidate_lineage.parse(cid)["recovery"] else f"{task_number}v1"
     return f"fsi-r3-{pack}-e{epochs}-{suffix}"
 
 
@@ -249,25 +268,30 @@ def persist(settings, cid, state):
 def account_start(intent):
     """One estimate and one owner/deadline row, before the possible paid PUT."""
     registry, spend = ROOT / "evidence/RESOURCES.md", ROOT / "evidence/SPEND.md"
+    options = intent_options(intent)
+    owner_task = options["execution_owner"]
     with resource_lock():
         rows = [r for r in read_registry(registry) if r.name == intent["name"]]
-        if any(r.owner_task != "T83" or r.type != "deployment" or r.delete_by != intent["delete_by"]
+        if any(r.owner_task != owner_task or r.type != "deployment" or r.delete_by != intent["delete_by"]
                or r.status in CLOSED for r in rows) or len(rows) > 1:
             raise ValueError("Hosting registry ownership or immutable deadline differs")
         if not rows:
-            record_resource(intent["name"], "deployment", owner_task="T83",
+            record_resource(intent["name"], "deployment", owner_task=owner_task,
                             delete_by=intent["delete_by"], registry=registry)
     # Match the training/capture ledger lock. Never hold the registry lock
     # while acquiring the spend lock, so accounting cannot invert lock order.
     with resource_lock("spend.lock"):
         raw = spend.read_bytes() if spend.exists() else b"# Workshop spend\n"
-        marker = f"<!-- T83 validation hosting {intent['candidate_id']} -->"
+        marker = f"<!-- {owner_task} validation hosting {intent['candidate_id']} -->"
         if marker.encode() not in raw:
             amount = (intent["delete_by_epoch"] - intent["requested_epoch"]) / 3600 * HOSTING_USD_PER_HOUR
             addition = (f"\n\n{marker}\nValidation host `{intent['name']}`: estimate up to USD {amount:.2f} "
-                        f"at USD {HOSTING_USD_PER_HOUR:.2f}/hour, owner T83, delete by {intent['delete_by']}. "
+                        f"at USD {HOSTING_USD_PER_HOUR:.2f}/hour, owner {owner_task}, delete by {intent['delete_by']}. "
                         "Inference is logged separately. Estimate, not an invoice. "
                         "[Dated rate](lab00/prices.json).\n")
+            if options["sku"]["name"] == "DeveloperTier":
+                addition += ("DeveloperTier hosting uses the dated GlobalStandard rate as a conservative "
+                             "planning proxy; the DeveloperTier hourly rate is UNVERIFIED.\n")
             spend.parent.mkdir(parents=True, exist_ok=True)
             spend.write_bytes(raw + addition.encode())
 
@@ -277,9 +301,10 @@ def account_end(intent, state):
     if state.get("status") not in CLOSED or not state.get("absent_at"):
         raise ValueError("Cannot close hosting accounting without confirmed absence")
     registry, spend = ROOT / "evidence/RESOURCES.md", ROOT / "evidence/SPEND.md"
+    owner_task = intent_options(intent)["execution_owner"]
     with resource_lock():
         rows = [r for r in read_registry(registry) if r.name == intent["name"]]
-        if any(r.owner_task != "T83" or r.type != "deployment" or r.delete_by != intent["delete_by"]
+        if any(r.owner_task != owner_task or r.type != "deployment" or r.delete_by != intent["delete_by"]
                for r in rows) or len(rows) > 1:
             raise ValueError("Cannot close another resource owner or deadline")
         for row in rows:
@@ -288,7 +313,7 @@ def account_end(intent, state):
                 _mark(registry, row, desired)
     with resource_lock("spend.lock"):
         raw = spend.read_bytes() if spend.exists() else b"# Workshop spend\n"
-        marker = f"<!-- T83 validation hosting settled {intent['candidate_id']} -->"
+        marker = f"<!-- {owner_task} validation hosting settled {intent['candidate_id']} -->"
         if marker.encode() not in raw:
             started = (datetime.fromisoformat(state["created_at"].replace("Z", "+00:00")).timestamp()
                        if state.get("created_at") else None)
@@ -321,6 +346,7 @@ def get(settings, name, runner=None):
 
 
 def verify(settings, intent, state, value):
+    options = intent_options(intent)
     expected_id = deploy.account_path(settings) + "/deployments/" + intent["name"]
     created = value.get("systemData", {}).get("createdAt")
     props, sku, tags = value.get("properties", {}), value.get("sku", {}), value.get("tags", {})
@@ -329,8 +355,8 @@ def verify(settings, intent, state, value):
             or str(value.get("id", "")).casefold() != expected_id.casefold()
             or props.get("model", {}).get("name") != intent["model"]
             or props.get("model", {}).get("format") != "OpenAI-OSS"
-            or sku.get("name") != "GlobalStandard" or sku.get("capacity") != 100
-            or tags.get("workshop") != "fsi-ft" or tags.get("owner-task") != "T83"
+            or sku.get("name") != options["sku"]["name"] or sku.get("capacity") != options["sku"]["capacity"]
+            or tags.get("workshop") != "fsi-ft" or tags.get("owner-task") != options["execution_owner"]
             or tags.get(TAG) != canonical_hash(intent) or not isinstance(created, str)
             or state.get("created_at") is not None and state["created_at"] != created):
         raise ValueError("Live host is not the exact T83 deployment incarnation")
@@ -344,8 +370,9 @@ def verify(settings, intent, state, value):
 def checked_state(settings, cid):
     local, public = paths(cid)
     intent, state = read(public / "intent.json"), read(local / "state.json")
+    options = intent_options(intent)
     if (intent.get("task") != "T83" or intent.get("candidate_id") != cid
-            or intent.get("name") != name_for(cid)
+            or intent.get("name") != name_for(cid, options["execution_owner"])
             or intent.get("account_sha256") != train.account_hash(settings)
             or state.get("intent_sha256") != canonical_hash(intent)
             or any(state.get(k) != v for k, v in intent.items())
@@ -360,7 +387,7 @@ def checked_state(settings, cid):
 def live_identity(settings, intent, state, value):
     verify(settings, intent, state, value)
     props = value["properties"]
-    return {"deployment": intent["name"],
+    identity = {"deployment": intent["name"],
             "model": {k: props["model"][k] for k in ("name", "format", "version") if k in props["model"]},
             "created_at": state["created_at"], "sku": value["sku"],
             "account_sha256": train.account_hash(settings),
@@ -368,6 +395,9 @@ def live_identity(settings, intent, state, value):
             "tenant_sha256": canonical_hash(settings.tenant_id),
             "rate_limits": [{k: row[k] for k in ("key", "renewalPeriod", "count") if k in row}
                             for row in props.get("rateLimits", [])]}
+    if intent_options(intent)["execution_owner"] != "T83":
+        identity["execution_owner"] = intent_options(intent)["execution_owner"]
+    return identity
 
 
 def identity(settings, cid, *, runner=None, minimum_remaining=150):
@@ -449,15 +479,18 @@ def cleanup(settings, cid, *, runner=None, sleep=time.sleep):
         raise
 
 
-def run(settings, cid, *, runner=None, sleep=time.sleep):
+def run(settings, cid, *, runner=None, sleep=time.sleep, owner_task="T83", sku="GlobalStandard", capacity=100):
     """Own one immutable serverless lifetime and always attempt exact cleanup."""
     enabled(ROOT)
+    options = hosting_options(owner_task, sku, capacity)
     lineage = checked_model(settings, cid)
     local, public = paths(cid)
     with lock(cid):
         path = public / "intent.json"
         if path.exists():
             intent, state = checked_state(settings, cid)
+            if intent_options(intent) != options:
+                raise ValueError("Existing host cannot change its execution owner or SKU")
             if state.get("status") in CLOSED:
                 raise ValueError("A closed T83 host cannot be recreated")
             if any(intent.get(k) != v for k, v in lineage.items()):
@@ -465,7 +498,7 @@ def run(settings, cid, *, runner=None, sleep=time.sleep):
         else:
             if (local / "stop.json").exists():
                 raise ValueError("Stop marker forbids a new T83 host")
-            name = name_for(cid)
+            name = name_for(cid, owner_task)
             if get(settings, name, runner) is not None:
                 raise ValueError("Hosting name already exists without its creation intent")
             now = time.time()
@@ -473,6 +506,10 @@ def run(settings, cid, *, runner=None, sleep=time.sleep):
                       **lineage, "account_sha256": train.account_hash(settings),
                       "requested_epoch": now, "delete_by_epoch": now + LIFETIME,
                       "delete_by": date(now + LIFETIME)}
+            # Leave historical default receipts unchanged. New options are
+            # bound in the immutable intent and checked by capture and cleanup.
+            if options != hosting_options():
+                intent.update(options)
             public_once(path, intent)
             state = {**intent, "intent_sha256": canonical_hash(intent), "status": "planned",
                      "put_dispatched": False, "heartbeat_epoch": now}
@@ -493,8 +530,8 @@ def run(settings, cid, *, runner=None, sleep=time.sleep):
                 state.update(status="put_pending", put_dispatched=True,
                              put_dispatched_at=date(time.time()), heartbeat_epoch=time.time())
                 persist(settings, cid, state)
-                body = {"sku": {"name": "GlobalStandard", "capacity": 100},
-                        "tags": {"workshop": "fsi-ft", "owner-task": "T83", TAG: canonical_hash(intent)},
+                body = {"sku": options["sku"],
+                        "tags": {"workshop": "fsi-ft", "owner-task": owner_task, TAG: canonical_hash(intent)},
                         "properties": {"model": {"format": "OpenAI-OSS", "name": intent["model"]}}}
                 try:
                     value = deploy.arm_request(inherited(settings), "PUT", deploy.account_path(settings)
@@ -541,6 +578,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("action", choices=("run", "request-stop", "delete", "identity"))
     ap.add_argument("--candidate", required=True)
+    ap.add_argument("--owner-task", choices=("T83", "T107"), default="T83")
+    ap.add_argument("--sku", choices=("GlobalStandard", "DeveloperTier"), default="GlobalStandard")
+    ap.add_argument("--capacity", type=int, default=100)
+    ap.add_argument("--env-file", default=".env")
     args = ap.parse_args()
     local, _ = paths(args.candidate)
     if args.action == "request-stop":
@@ -548,10 +589,11 @@ def main():
         print(json.dumps({"status": "stop_requested", "candidate_id": args.candidate}))
         return
     from fsi_ft.config import Settings
-    settings = Settings.load(ROOT / ".env")
+    from .capture import env_file_path
+    settings = Settings.load(env_file_path(args.env_file, root=ROOT))
     try:
         if args.action == "run":
-            result = run(settings, args.candidate)
+            result = run(settings, args.candidate, owner_task=args.owner_task, sku=args.sku, capacity=args.capacity)
         elif args.action == "identity":
             result = identity(settings, args.candidate)
         else:

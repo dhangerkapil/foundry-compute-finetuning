@@ -1,0 +1,74 @@
+{
+  "contract_sha256": "c834156579c528792b8aaa53771218f4c2a4bebe3fffba94d34a66271c4b24a1",
+  "identity_version": "user-input-nfkc-casefold-whitespace-v1",
+  "isolation": {
+    "checked": true,
+    "cross_split_overlaps": 0,
+    "limitation": "Normalized input equality does not detect semantic paraphrases or shared templates.",
+    "within_split_duplicates": 0
+  },
+  "provenance": {
+    "development_dataset_type": "synthetic",
+    "development_mapping": "T79's frozen test.jsonl, the RFT validation file of T79 main2 (decision D5).",
+    "labels": "Workshop codebases with seeded defects; hidden unit tests written from each SPEC.md by AI agents; none is human gold.",
+    "pack": "mai-code-repair-r2",
+    "sealed_final_dataset_type": "synthetic",
+    "sealed_note": "sealed_final is written by a second author, blind to the optimizer and training-data author, and checked by a third reviewer; the optimizer author never opens it (D3).",
+    "seed_note": "Splits are assigned and composed in SHA-256 order (build_pack.py, build_optimizer.py), with no random generator; seeds are 0.",
+    "train_note": "T79 train followed by the optimizer codebases' reserve train tasks; no bug site is shared with any other split."
+  },
+  "schema_version": 1,
+  "source_hash_policy": "Raw SHA-256, except Python .py source normalizes CRLF to LF before hashing",
+  "source_sha256": {
+    "data/packs/mai-code-repair-r2/hillclimb/optimizer-manifest.json": "d7dd8f8add60e12709b7a43435041293d7fdc0c4508f001e18841d054e2d7ddc",
+    "data/packs/mai-code-repair-r2/manifest.json": "a92e873307bba941b5820d3336e9fffc1fe70297c2702c24297e2ea78f1dae85",
+    "data/packs/mai-code-repair-r2/test.meta.jsonl": "f058fe9fd67c7de369f1205cd9a15b682f7fb294bc7d6931fe6eb99e57dcbd37",
+    "evidence/v2/hc6/sealed-final-manifest.json": "0836b21b909f4bda0244bc286a1516bcaadfcee417116e8186251448e43118c9",
+    "labs/lab04/r2/build_pack.py": "63807be353704fda055abe1151abdbf60b8a3fa8124dc38c477c2a687d839e83",
+    "labs/lab04/r2/repo_grader.py": "6fc0cd76a1f4b82f840321f0efa4cce09f263e2c3436244657c00df5f58e3c7d",
+    "labs/mai03/build_optimizer.py": "27fab1ec31885fecf75ca6b8ff7901eebd8ac7d607fd6588fa01a1eb55a5d6df"
+  },
+  "splits": {
+    "development": {
+      "bytes": 2546668,
+      "input_membership_sha256": "58e8a52a1a2c2eac415bb3b1276efc92bbdb7cba760608ab7af62843a098f7ea",
+      "path": "data/packs/mai-code-repair-r2/test.jsonl",
+      "rows": 40,
+      "seed": 0,
+      "sha256": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4"
+    },
+    "optimizer": {
+      "bytes": 1412731,
+      "input_membership_sha256": "729ed197ed132f3edb48c953be83b655d3cbce6ed628ee488d8a1b4f8904a5c7",
+      "path": "data/packs/mai-code-repair-r2/hillclimb/optimizer.jsonl",
+      "rows": 20,
+      "seed": 0,
+      "sha256": "4272e58c3cefba10adcba46572f26f5752329e9fa3aa1e73c769a486a1d03ea4"
+    },
+    "sealed_final": {
+      "bytes": 1336625,
+      "input_membership_sha256": "0967f5b9af70f109e25ff28a6d7fdef3c015289e8abe0067181e20a7357f34f1",
+      "path": "outputs/t92-sealed-final-q137-r1/sealed_final.jsonl",
+      "rows": 24,
+      "seed": 0,
+      "sha256": "0de12b574557995450120c093c3b91b19245ada3cac1b78c71300ed033a4c233"
+    },
+    "train": {
+      "bytes": 6990588,
+      "input_membership_sha256": "8338348e4e1796c251b914e58a2ab3d5ce55711cb9a209588b1ed9b329a39af7",
+      "path": "data/packs/mai-code-repair-r2/hillclimb/train.jsonl",
+      "rows": 113,
+      "seed": 0,
+      "sha256": "2e92c3731f3f8614e527d7bfcf48e12c01f681f6ea6a97cc8a1888a123d40fbf"
+    },
+    "validation": {
+      "bytes": 1250401,
+      "input_membership_sha256": "c773bc1c00dccf2037722d4785833fddd7a7a8a1a598aadf75c164e59a93dc7c",
+      "path": "data/packs/mai-code-repair-r2/validation.jsonl",
+      "rows": 20,
+      "seed": 0,
+      "sha256": "2978d7166fbb3a4c580cf345a575532778b9c42901e5e08216d602552e60683b"
+    }
+  },
+  "status": "complete"
+}

@@ -18,6 +18,8 @@ const BRANCH = process.env.SITE_REPO_BRANCH || 'main';
 const PUBLISHED = {
   'docs/AGENDA.md': 'get-started/agenda.md',
   'setup/README.md': 'get-started/setup.md',
+  'docs/concepts/m1-hill-climbing-machine.md': 'concepts/m1-hill-climbing-machine.md',
+  'docs/concepts/m2-customization-stack.md': 'concepts/m2-customization-stack.md',
   'docs/concepts/01-when-to-fine-tune.md': 'concepts/01-when-to-fine-tune.md',
   'docs/concepts/02-training-types-and-where-they-run.md': 'concepts/02-training-types-and-where-they-run.md',
   'docs/concepts/03-governance-and-risk.md': 'concepts/03-governance-and-risk.md',
@@ -32,13 +34,15 @@ const PUBLISHED = {
   'docs/labs/lab03b.md': 'labs/lab03b.md',
   'docs/labs/lab03c.md': 'labs/lab03c.md',
   'docs/labs/lab03d.md': 'labs/lab03d.md',
-  'docs/labs/lab04.md': 'labs/lab04.md',
-  'docs/labs/lab04-cost-model.md': 'labs/lab04-cost-model.md',
-  'docs/labs/lab05.md': 'labs/lab05.md',
+  'docs/labs/lab04.md': 'mai/lab04-mai-code-repair.md',
+  'docs/labs/lab04-cost-model.md': 'mai/lab04-cost-model.md',
+  'docs/labs/lab05.md': 'managed-compute/lab05-serving-choices.md',
   'docs/labs/day03-preview.md': 'labs/day03-preview.md',
   'docs/labs/lab06.md': 'labs/lab06.md',
   'docs/labs/rle-preview.md': 'labs/rle-preview.md',
   'docs/mai/mai-01-meet-the-mai-models.md': 'mai/mai-01-meet-the-mai-models.md',
+  'docs/mai/mai-02-fine-tune-mai-code-with-rft.md': 'mai/mai-02-fine-tune-mai-code-with-rft.md',
+  'docs/mai/mai-03-mai-agent-hill-climb.md': 'mai/mai-03-mai-agent-hill-climb.md',
   'docs/managed-compute/mc-01-deploy-and-call.md': 'managed-compute/mc-01-deploy-and-call.md',
   'docs/managed-compute/mc-02-lora-multi-lora.md': 'managed-compute/mc-02-lora-multi-lora.md',
   'docs/managed-compute/mc-03-operations-economics.md': 'managed-compute/mc-03-operations-economics.md',
@@ -53,12 +57,22 @@ const PUBLISHED = {
   'docs/capstone/decision-record.md': 'facilitator/capstone-decision-record.md',
   'docs/capstone/worked-example.md': 'facilitator/capstone-worked-example.md',
   'docs/sources.md': 'reference/sources.md',
+  'docs/platform-status.md': 'reference/platform-status.md',
   'docs/HARNESS_API.md': 'reference/harness-api.md',
   'harness/README.md': 'reference/harness-cli.md',
+};
+// Hub progress is saved in the browser by card ID. A page that moved keeps the ID of its first
+// published path, so a participant's saved status and older progress exports still apply.
+const PROGRESS_IDS = {
+  'managed-compute/lab05-serving-choices.md': 'labs/lab05',
+  'mai/lab04-mai-code-repair.md': 'labs/lab04',
+  'mai/lab04-cost-model.md': 'labs/lab04-cost-model',
 };
 
 // Scorecards published as results pages (one per lab and round that has landed).
 const PAIRED_OVERVIEW = 'This page reproduces the scorecard from the lab\'s evidence pack. Build-environment names are replaced with neutral wording; nothing else is changed. It compares the model you can run without fine-tuning with the model you run after fine-tuning, on the same frozen test set and prompt. A paired 95% confidence interval that includes zero is reported as **no significant difference**. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) first if these tables are new to you.';
+// Round 3 closed time-boxed (T109); R3_LINK is replaced with the evidence link when the page is written.
+const R3_ROUND = 'Round 3 has closed, time-boxed, with no measured round-3 gain, no-gain result or regression for any pack: see R3_LINK.';
 const RESULTS = [
   { src: 'evidence/lab00/run2/scorecard.md', out: 'results/lab00.md', title: 'Lab 0 results: banking intents', lab: 'labs/lab00.md' },
   { src: 'evidence/lab01/trackA/scorecard.md', out: 'results/lab01-track-a.md', title: 'Lab 1 results: Track A extraction', lab: 'labs/lab01.md', round2: true },
@@ -67,7 +81,7 @@ const RESULTS = [
   { src: 'evidence/lab02/trackB/scorecard.md', out: 'results/lab02-track-b.md', title: 'Lab 2 results: Track B coding', lab: 'labs/lab02.md', round2: true },
   {
     src: 'evidence/round2/scorecard.md', out: 'results/round2-scoped.md', title: 'Round 2 results: Track A extraction and Track B coding', lab: 'labs/lab01.md',
-    round: 'round 2, scoped to two packs: Track A extraction (Lab 1) and Track B coding (Lab 2). The other packs and round 3 are pending.',
+    round: 'round 2, scoped to two packs: Track A extraction (Lab 1) and Track B coding (Lab 2). The other packs were not run in round 2. ' + R3_ROUND,
     description: 'Scoped round-2 results for Track A extraction and Track B coding, beside round 1. Track A is exploratory after a failed validation gate; the tuning effect is not isolated.',
     overview: 'This page reproduces the round-2 scorecard. Build-environment names are replaced with neutral wording; nothing else is changed. It covers only two packs: Track A extraction (Lab 1) and Track B coding (Lab 2). Read three qualifications before the numbers. First, the Track A recipe failed its pre-registered validation gate for invalid outputs, so its results are **exploratory**. Second, the untuned model runs on Managed Compute and the tuned model runs serverless, so this compares the model you can run without fine-tuning with the model you run after fine-tuning; it does not isolate the effect of fine-tuning. Third, synthetic test sets were not measured in this round, and missing results are not zero scores. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) first if these tables are new to you.',
   },
@@ -77,7 +91,7 @@ const RESULTS = [
   { src: 'evidence/lab03c/scorecard.md', out: 'results/lab03c.md', title: 'Lab 3C results: complaints and notices', lab: 'labs/lab03c.md', runs: ['evidence/lab03c/base/scorecard.md', 'evidence/lab03c/tuned/scorecard.md'] },
   { src: 'evidence/lab03d/scorecard.md', out: 'results/lab03d.md', title: 'Lab 3D results: claims and submissions', lab: 'labs/lab03d.md', runs: ['evidence/lab03d/base/scorecard.md', 'evidence/lab03d/tuned/scorecard.md'] },
   {
-    src: 'evidence/lab04/scorecard.md', out: 'results/lab04.md', title: 'Lab 4 results: MAI code repair', lab: 'labs/lab04.md',
+    src: 'evidence/lab04/scorecard.md', out: 'results/lab04.md', title: 'Lab 4 results: MAI code repair', lab: 'mai/lab04-mai-code-repair.md',
     description: 'Tuned MAI code-repair results against a frontier reference, with individual Wilson intervals. No deployed base score, so no paired fine-tuning effect is claimed.',
     overview: 'This page reproduces the Lab 4 scorecard. Build-environment names are replaced with neutral wording; nothing else is changed. **It is not a base-versus-tuned comparison.** The untuned MAI base had no deployed score in this environment, so there is no paired test and no fine-tuning improvement claim. The deployed results compare the tuned model with a different frontier reference using individual Wilson 95% intervals, beside the service validation telemetry. Read [Reading the evidence](../concepts/04-reading-the-evidence.md) for the difference between individual and paired intervals.',
   },
@@ -212,7 +226,7 @@ const IMAGE_EXT = new Set(['.png', '.svg', '.jpg', '.jpeg', '.gif']);
 const posix = (p) => p.split(path.sep).join('/');
 const relFrom = (fromOut, to) => { const r = path.posix.relative(path.posix.dirname(fromOut), to); return r.startsWith('.') ? r : `./${r}`; };
 // Mirrors the customer export's exclusions so a working-copy build links only to files the export publishes.
-const INTERNAL = /^(docs\/PLAN\.md|docs\/ROUND3-SPEC\.md|docs\/WORKFLOW_AUTH_PLAN\.md|docs\/T\d+[-_][^/]*\.md|docs\/.*T\d+[-_][^/]*IMPLEMENTATION[^/]*\.md|docs\/facilitator\/FRESH-EYES\.md|(?!README\.md$)[^/]+\.md|outputs(\/.*)?)$|(^|\/)\./;
+const INTERNAL = /^(docs\/PLAN\.md|docs\/ROUND3-SPEC\.md|docs\/WORKFLOW_AUTH_PLAN\.md|docs\/T\d+[-_][^/]*\.md|docs\/.*T\d+[-_][^/]*IMPLEMENTATION[^/]*\.md|docs\/facilitator\/FRESH-EYES\.md|(?!README\.md$)[^/]+\.md|outputs(\/.*)?|internal(\/.*)?)$|(^|\/)\./;
 const exists = (rel) => !INTERNAL.test(rel) && fs.existsSync(path.join(ROOT, rel));
 const isDir = (rel) => exists(rel) && fs.statSync(path.join(ROOT, rel)).isDirectory();
 const githubUrl = (rel, anchor = '') => `${REPO_URL}/${isDir(rel) ? 'tree' : 'blob'}/${BRANCH}/${rel.split('/').map(encodeURIComponent).join('/')}${anchor}`;
@@ -345,8 +359,10 @@ const LAB_CODE = {
   'labs/lab00.md': ['labs/lab00'], 'labs/lab01.md': ['labs/lab01'], 'labs/lab02.md': ['labs/lab02'],
   'labs/lab02-preview.md': ['labs/lab02'], 'labs/lab03a.md': ['labs/lab03a_disputes'],
   'labs/lab03b.md': ['labs/lab03b_settlement'], 'labs/lab03c.md': ['labs/lab03c_complaints'],
-  'labs/lab03d.md': ['labs/lab03d_claims'], 'labs/lab04.md': ['labs/lab04'], 'labs/lab05.md': ['labs/lab05'],
+  'labs/lab03d.md': ['labs/lab03d_claims'], 'mai/lab04-mai-code-repair.md': ['labs/lab04'], 'managed-compute/lab05-serving-choices.md': ['labs/lab05'],
   'mai/mai-01-meet-the-mai-models.md': ['labs/mai01'],
+  'mai/mai-02-fine-tune-mai-code-with-rft.md': ['labs/mai02'],
+  'mai/mai-03-mai-agent-hill-climb.md': ['labs/mai03'],
   'managed-compute/mc-01-deploy-and-call.md': ['labs/mc01'],
   'managed-compute/mc-02-lora-multi-lora.md': ['labs/mc02'],
   'managed-compute/mc-03-operations-economics.md': ['labs/mc03'],
@@ -456,7 +472,7 @@ const LAB_META = {
       'Why does a drop in schema-valid answers on realistic messages matter more than a small accuracy change?',
       'Which step would you tune next, and what evidence would you need first?',
     ],
-    next: ['Lab 4: MAI fine-tuning for finance code repair', 'lab04.md'],
+    next: ['MAI-2: fine-tune MAI-Code-1.1-Flash with RFT', '../mai/mai-02-fine-tune-mai-code-with-rft.md'],
   },
   'labs/lab03c.md': {
     description: 'Put the Track B extractor and coder inside a complaint and regulatory-notice workflow with evidence quotes and clocks.',
@@ -484,13 +500,13 @@ const LAB_META = {
       'Why is the appetite recommendation reviewed by an underwriter rather than automated?',
       'How do you read a realistic-set interval of [-0.40, +0.40]?',
     ],
-    next: ['Lab 4: MAI fine-tuning for finance code repair', 'lab04.md'],
+    next: ['MAI-2: fine-tune MAI-Code-1.1-Flash with RFT', '../mai/mai-02-fine-tune-mai-code-with-rft.md'],
   },
-  'labs/lab04.md': {
+  'mai/lab04-mai-code-repair.md': {
     description: 'Run reinforcement fine-tuning on an MAI code model for finance code repair, and read honestly what the evidence can and cannot claim.',
     time: '60 minutes',
     cost: 'USD 50.00 estimated for the corrected Developer RFT run (USD 40 per job-hour, retail list rate dated 11 December 2026), plus USD 0.36 per hour tuned hosting. See [step 7](#7-price-the-experiment) for every rate and its source.',
-    prereqs: '[Lab 0](lab00.md) complete; [Training types](../concepts/02-training-types-and-where-they-run.md) read.',
+    prereqs: '[Lab 0](../labs/lab00.md) complete; [Training types](../concepts/02-training-types-and-where-they-run.md) read.',
     build: 'A bounded RFT run with a graded code-repair task set, and a deployed tuned model.',
     evidence: 'Tuned results with individual Wilson intervals against a frontier reference. No deployed base score exists, so no paired fine-tuning effect is claimed ([Lab 4 results](../results/lab04.md)).',
     questions: [
@@ -500,11 +516,11 @@ const LAB_META = {
     ],
     next: ['What does MAI reinforcement fine-tuning cost?', 'lab04-cost-model.md'],
   },
-  'labs/lab04-cost-model.md': {
+  'mai/lab04-cost-model.md': {
     description: 'Work out what MAI reinforcement fine-tuning costs from billed job-hours, and add the cost of using the result.',
     time: '20 minutes',
     cost: 'USD 0 (a reading and arithmetic exercise). Rates are dated in [step 1](#1-pick-the-available-tier-and-its-rate).',
-    prereqs: '[Lab 4](lab04.md) read.',
+    prereqs: '[Lab 4](lab04-mai-code-repair.md) read.',
     build: 'A cost estimate for a larger RFT dataset and for serving the tuned model.',
     evidence: 'A dated, sourced cost table you can rerun with your own volumes.',
     questions: [
@@ -512,13 +528,13 @@ const LAB_META = {
       'Which costs continue after training finishes?',
       'Why is a larger-dataset estimate only a range?',
     ],
-    next: ['Lab 5: serving choices', 'lab05.md'],
+    next: ['Lab 5: serving choices', '../managed-compute/lab05-serving-choices.md'],
   },
-  'labs/lab05.md': {
+  'managed-compute/lab05-serving-choices.md': {
     description: 'Choose how to serve a tuned model: Developer, serverless Global Standard or Managed Compute, with a break-even calculation.',
     time: '60 minutes',
     cost: `Under USD 1 for the guided calls (three calls cost about USD 0.00025; a Developer deployment for 24 hours about USD 0.075). ${RATES}.`,
-    prereqs: '[Lab 0](lab00.md) complete, with a tuned model available.',
+    prereqs: '[Lab 0](../labs/lab00.md) complete, with a tuned model available.',
     build: 'Calls to an untuned and a tuned deployment, and a break-even table across serving options.',
     evidence: 'Token usage, latency and a volume at which Managed Compute becomes cheaper than serverless.',
     questions: [
@@ -526,7 +542,7 @@ const LAB_META = {
       'At roughly what monthly volume does a dedicated Managed Compute host beat serverless in the table?',
       'What changes in the break-even if you run the host only during working hours?',
     ],
-    next: ['Optional preview: learn from an exact-code reward', 'lab02-preview.md'],
+    next: ['Optional preview: learn from an exact-code reward', '../labs/lab02-preview.md'],
   },
   'labs/day03-preview.md': {
     description: 'Optional: preview grounded extraction with Programmed Training, offline first, with a bounded facilitator-only cloud run.',
@@ -570,6 +586,8 @@ const LAB_META = {
 
 // Concept chapters end with 'Check your understanding' (their own self-check) and 'Next'.
 const CHAPTER_NEXT = {
+  'concepts/m1-hill-climbing-machine.md': ['M2: The customization stack', 'm2-customization-stack.md'],
+  'concepts/m2-customization-stack.md': ['When to fine-tune', '01-when-to-fine-tune.md'],
   'concepts/01-when-to-fine-tune.md': ['Training types and where they run', '02-training-types-and-where-they-run.md'],
   'concepts/02-training-types-and-where-they-run.md': ['Governance and risk', '03-governance-and-risk.md'],
   'concepts/03-governance-and-risk.md': ['Reading the evidence', '04-reading-the-evidence.md'],
@@ -578,6 +596,16 @@ const CHAPTER_NEXT = {
   'concepts/glossary.md': ['Use case UC1: document-to-data extraction', '../use-cases/uc1-extraction.md'],
 };
 const CHAPTER_QUESTIONS = {
+  'concepts/m1-hill-climbing-machine.md': [
+    'Why is the package, not the model, the unit you compare?',
+    'Which split decides whether a candidate is promoted, and which split is opened only once?',
+    'A candidate gains 4 points but suppresses one escalation flag. Which gate rejects it?',
+  ],
+  'concepts/m2-customization-stack.md': [
+    'Why can Agent Optimizer not improve an agent whose model is a Managed Compute deployment?',
+    'Name two limits on LoRA adapters served on one Managed Compute target.',
+    'Which costs more per GPU-hour, Global or Data Zone Managed Compute, and roughly by how much?',
+  ],
   'concepts/real-world-complexity.md': [
     'Name two ways real business documents are harder than single-template synthetic ones.',
     'Why must the untuned base score below 90% for a lab to demonstrate anything?',
@@ -597,15 +625,16 @@ const LAB_EXTRA = {
   'labs/lab03b.md': ['Lab 3B: Settlement exceptions', 'Track A'],
   'labs/lab03c.md': ['Lab 3C: Complaints and notices', 'Track B'],
   'labs/lab03d.md': ['Lab 3D: Claims and submissions', 'Track B'],
-  'labs/lab04.md': ['Lab 4: MAI code repair', 'Both tracks (shared)'],
-  'labs/lab04-cost-model.md': ['Lab 4: RFT cost model', 'Both tracks (shared)'],
-  'labs/lab05.md': ['Lab 5: Serving choices', 'Both tracks (shared)'],
+  'mai/lab04-mai-code-repair.md': ['Lab 4: MAI code repair', 'Both tracks (shared)'],
+  'mai/lab04-cost-model.md': ['Lab 4: RFT cost model', 'Both tracks (shared)'],
+  'managed-compute/lab05-serving-choices.md': ['Lab 5: Serving choices', 'Both tracks (shared)'],
   'labs/lab02-preview.md': ['Preview: RFT exact-code reward', 'Both tracks, optional'],
   'labs/day03-preview.md': ['Preview: Programmed Training', 'Both tracks, optional (Day 3)'],
   'labs/lab06.md': ['Lab 6: Optional previews', 'Both tracks, optional'],
   'labs/rle-preview.md': ['Preview: RL environment', 'Both tracks, optional'],
 };
-for (const [rel, [label, track]] of Object.entries(LAB_EXTRA)) Object.assign(LAB_META[rel], { label, track, position: Object.keys(LAB_EXTRA).indexOf(rel) + 1 });
+// A lab page that moved into the Managed Compute or MAI section sorts after that section's own pages.
+for (const [rel, [label, track]] of Object.entries(LAB_EXTRA)) Object.assign(LAB_META[rel], { label, track, position: Object.keys(LAB_EXTRA).indexOf(rel) + 1 + (rel.startsWith('labs/') ? 0 : 100) });
 
 // Every other guide page: a short sidebar label, a card description, and the bold block under its H1.
 // Concepts: Reading time (computed from the page), Who it's for, You'll be able to.
@@ -617,6 +646,8 @@ const PAGE_META = {
   'get-started/setup.md': { label: 'Setup and readiness', position: 2, description: 'Module 0: check your Microsoft Foundry project, roles and region, build the Python environment and run the offline readiness checks.', who: 'Every participant, and the facilitator who prepares the shared project.', when: '60 to 90 minutes before the event, and again if a readiness check fails.' },
   'get-started/cost-and-cleanup.md': { label: 'Cost and clean-up', position: 3, who: 'Facilitators and budget owners.', when: 'Before the event to set a budget, and after it to delete what you created.' },
   'get-started/environments.md': { label: 'Environments', position: 4, who: 'Facilitators and platform teams preparing the Microsoft Foundry project.', when: 'Before the event, to see how your subscription may differ from the build environment.' },
+  'concepts/m1-hill-climbing-machine.md': { label: 'M1: The hill-climbing machine', description: 'Improve one use case a measured step at a time: the package as the unit of comparison, rungs R0 to R3, five data splits, gates G1 to G7 and the ledger.', who: 'Everyone: business, risk and engineering readers.', able: 'explain how a climb decides to keep or reject a change, and when it should stop.' },
+  'concepts/m2-customization-stack.md': { label: 'M2: The customization stack', description: 'Prompt, retrieval, Managed Training and custom loops; serverless, Managed Compute and your own cluster; LoRA adapters, the MAI family and a break-even worksheet.', who: 'Architects and engineers; business readers can skim the tables.', able: 'place a change on the right layer and size where the tuned model should run.' },
   'concepts/01-when-to-fine-tune.md': { label: '1. When to fine-tune', description: 'Climb the ladder from prompting to fine-tuning only when a measured gap remains, with value measures and worked financial-services examples.', who: 'Everyone, including business and risk readers. No fine-tuning experience needed.', able: 'decide whether a workflow step needs fine-tuning at all, and name the measured gap that justifies it.' },
   'concepts/02-training-types-and-where-they-run.md': { label: '2. Training types', description: 'SFT, DPO and RFT; Global, Data Zone and Developer training tiers; deployment options; and which model lanes support what.', who: 'Engineers and architects; business readers can skim the decision tree.', able: 'pick a training technique, tier and deployment option for a model, and check it against the current catalog.' },
   'concepts/03-governance-and-risk.md': { label: '3. Governance and risk', description: 'Model-risk evidence mapped to SR 11-7, data residency, licences, safety evaluation, lifecycle and regulatory hooks for fine-tuned models.', who: 'Risk, compliance and model-validation readers, and the engineers who give them evidence.', able: 'list the evidence a model-risk reviewer needs for a fine-tuned model and plan for model retirement.' },
@@ -632,6 +663,7 @@ const PAGE_META = {
   'facilitator/lab04-notes.md': { label: 'Lab 4 notes', position: 7, description: 'Preparing and teaching Lab 4, MAI code repair with reinforcement fine-tuning, and explaining what its evidence cannot claim.', who: FACILITATOR, when: 'Before and during Lab 4.' },
   'facilitator/capstone-decision-record.md': { label: 'Capstone decision record', position: 8, description: 'The template each team fills in for one workflow: baseline ladder, tuned results, cost per accepted record, risks and a 12-week MVP plan.', who: 'Participant teams, with a facilitator.', when: 'In the closing capstone session.' },
   'facilitator/capstone-worked-example.md': { label: 'Capstone worked example', position: 9, description: 'The capstone decision record filled in from the workshop\'s own Track A dispute-intake evidence.', who: 'Facilitators, and teams who want a model answer.', when: 'Before the capstone, to show what a complete record looks like.' },
+  'reference/platform-status.md': { label: 'Platform status', position: 6, description: 'A dated table of what the workshop checked live in Microsoft Foundry: Managed Compute, adapters, fine-tuning jobs, Agent Optimizer, MAI models and previews.', who: 'Facilitators and architects preparing a delivery.', when: 'Before a delivery, to see what was verified and when, then recheck it in your own project.' },
   'reference/sources.md': { label: 'Sources', position: 1, description: 'Every external source cited in the concept modules and diagrams, grouped by type: Microsoft Learn, announcements, regulation, statistics and licences.', who: 'Anyone checking a claim.', when: 'When you need the primary source behind a statement on these pages.' },
   'reference/prices-and-limits.md': { label: 'Prices and limits', position: 2, who: 'Budget owners and facilitators.', when: 'Before you estimate a run, to find the dated rate or limit and its source.' },
   'reference/harness-api.md': { label: 'Harness API', position: 3, description: 'The request shapes the workshop harness sends to Microsoft Foundry for files, fine-tuning jobs, deployments, monitoring and clean-up.', who: 'Engineers extending or debugging the harness.', when: 'When a lab call fails, or when you adapt the harness to your own project.' },
@@ -843,7 +875,7 @@ function publishResult(r, position) {
     `**Lab guide:** [${LAB_META[r.lab]?.label || r.lab.replace('labs/', '').replace('.md', '')}](${lab})  `,
     `**Scorecard source:** [${r.src}](${githubUrl(r.src)})  `,
     `**Scorecard generated:** ${generated ? generated[1] : 'see the source file'}  `,
-    `**Round:** ${r.round || (r.round2 ? 'round 1 (the published evidence pack). Round 2 has landed for this track: see [Round 2 results](round2-scoped.md). Round 3 is pending.' : 'round 1 (the published evidence pack). Round 2 and round 3 results are pending and are added here when their frozen evaluations finish.')}`,
+    `**Round:** ${(r.round || (r.round2 ? 'round 1 (the published evidence pack). Round 2 has landed for this track: see [Round 2 results](round2-scoped.md). ' + R3_ROUND : ['labs/lab01.md', 'labs/lab02.md'].includes(r.lab) ? 'round 1 (the published evidence pack). ' + R3_ROUND : 'round 1 (the published evidence pack). The round-2 and round-3 hill-climbs covered only the Lab 1 and Lab 2 packs.')).replace('R3_LINK', `[the final round-3 results](${githubUrl('evidence/round3/RESULTS-R3.md')})`)}`,
     '',
     '## Overview',
     '',
@@ -979,9 +1011,14 @@ const fmValue = (fm, key) => {
 const docUrl = (rel, fm) => fmValue(fm, 'slug') || `/${rel.replace(/\.md$/, '')}`;
 const readDoc = (rel) => stripFrontMatter(fs.readFileSync(path.join(OUT, rel), 'utf8'));
 const boardTabOf = {};
+// A page a tab lists by name (for example the capstone in Fine-tuning) stays there even when another tab walks its folder.
+const namedPage = new Set(HUB_TABS.flatMap((t) => t.pages || []));
 for (const tab of HUB_TABS) {
   for (const rel of tab.pages || []) boardTabOf[rel] = tab;
-  for (const d of tab.dirs) for (const f of walk(path.join(OUT, d), (x) => x.endsWith('.md'))) boardTabOf[posix(path.relative(OUT, f))] = tab;
+  for (const d of tab.dirs) for (const f of walk(path.join(OUT, d), (x) => x.endsWith('.md'))) {
+    const rel = posix(path.relative(OUT, f));
+    if (!namedPage.has(rel)) boardTabOf[rel] = tab;
+  }
 }
 for (const rel of Object.keys(HUB_PAGES)) if (!boardTabOf[rel]) hubErrors.push(`hub board: ${rel} has metadata but no page in a board tab`);
 // A tab's section link must be the generated-index route of its folder: link.slug when set, otherwise the
@@ -1002,8 +1039,9 @@ for (const [rel, tab] of Object.entries(boardTabOf)) {
   if (!m) { hubErrors.push(`hub board: ${rel} has no hub metadata in scripts/hub-meta.mjs (effort, track)`); continue; }
   if (!['L', 'M', 'H'].includes(m.effort)) hubErrors.push(`hub board: ${rel} effort must be L, M or H`);
   if (!['A', 'B', 'both'].includes(m.track)) hubErrors.push(`hub board: ${rel} track must be A, B or both`);
-  if (tab.groups && !tab.groups.includes(m.group)) hubErrors.push(`hub board: ${rel} group must be one of ${tab.groups.join(', ')}`);
-  if (tab.id === 'labs') {
+  const group = m.group || tab.groupOf?.[rel.split('/')[0]];
+  if (tab.groups && !tab.groups.includes(group)) hubErrors.push(`hub board: ${rel} group must be one of ${tab.groups.join(', ')}`);
+  if (rel.startsWith('labs/')) {
     if (!m.cost) hubErrors.push(`hub board: ${rel} has no short cost`);
     else for (const f of usd(m.cost)) if (!usd(LAB_META[rel]?.cost || '').includes(f)) hubErrors.push(`hub board: ${rel} cost '${f}' is not in the lab's Estimated cost`);
   } else if (m.cost) {
@@ -1013,7 +1051,7 @@ for (const [rel, tab] of Object.entries(boardTabOf)) {
   for (const n of m.notebooks || []) if (!fs.existsSync(path.join(OUT, n))) hubErrors.push(`hub board: ${rel} notebook ${n} is not a built page`);
   const { fm, body } = readDoc(rel);
   const time = m.time || LAB_META[rel]?.time || `${readingTime(body).replace(/^1 minutes$/, '1 minute')} read`;
-  const fields = { hub_tab: tab.id, hub_group: m.group, hub_effort: m.effort, hub_track: m.track, hub_time: time, hub_cost: m.cost, hub_notebooks: (m.notebooks || []).join(',') };
+  const fields = { hub_tab: tab.id, hub_group: group, hub_effort: m.effort, hub_track: m.track, hub_time: time, hub_cost: m.cost, hub_notebooks: (m.notebooks || []).join(',') };
   const add = Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(String(v))}`).join('\n');
   fs.writeFileSync(path.join(OUT, rel), `---\n${fm}\n${add}\n---\n${body}`);
 }
@@ -1027,7 +1065,7 @@ for (const tab of HUB_TABS) {
 for (const rel of Object.keys(boardTabOf).filter((r) => HUB_PAGES[r] && fs.existsSync(path.join(OUT, r)))) {
   const { fm } = readDoc(rel);
   const card = {
-    id: rel.replace(/\.md$/, ''), title: fmValue(fm, 'sidebar_label') || fmValue(fm, 'title'), description: fmValue(fm, 'description'), url: docUrl(rel, fm),
+    id: PROGRESS_IDS[rel] || rel.replace(/\.md$/, ''), title: fmValue(fm, 'sidebar_label') || fmValue(fm, 'title'), description: fmValue(fm, 'description'), url: docUrl(rel, fm),
     time: fmValue(fm, 'hub_time'), cost: fmValue(fm, 'hub_cost') || null, effort: fmValue(fm, 'hub_effort'), track: fmValue(fm, 'hub_track'), group: fmValue(fm, 'hub_group') || null,
     notebooks: (fmValue(fm, 'hub_notebooks') || '').split(',').filter(Boolean).map((n) => { const nfm = readDoc(n).fm; return { title: fmValue(nfm, 'sidebar_label'), url: docUrl(n, nfm) }; }),
     order: (boardTabOf[rel].pages || []).includes(rel) ? 0 : Number(fmValue(fm, 'sidebar_position') || 99),
@@ -1036,6 +1074,9 @@ for (const rel of Object.keys(boardTabOf).filter((r) => HUB_PAGES[r] && fs.exist
   board.find((t) => t.id === fmValue(fm, 'hub_tab')).cards.push(card);
 }
 for (const t of board) t.cards.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+for (const rel of Object.keys(PROGRESS_IDS)) if (!HUB_PAGES[rel]) hubErrors.push(`hub board: progress ID for ${rel}, which is not a hub card`);
+const cardIds = board.flatMap((t) => t.cards.map((c) => c.id));
+for (const id of new Set(cardIds.filter((id, i) => cardIds.indexOf(id) !== i))) hubErrors.push(`hub board: two cards share the progress ID ${id}`);
 // Section links of the former root Home page (now /overview), forwarded by the hub.
 const legacyAnchors = (readDoc('intro.md').body.match(/^#{2,3} .+$/gm) || []).map((h) => h.replace(/^#+ /, '').toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-'));
 
@@ -1069,10 +1110,51 @@ for (const [key, heading] of [['aExtract', '#### a-extract: field_f1'], ['bCode'
   hubResults[key] = { sealed: scorecardRow(r2, heading, 'Sealed v2'), realistic: scorecardRow(r2, heading, 'Realistic') };
   if (!hubResults[key].sealed || !hubResults[key].realistic) hubErrors.push(`hub results: could not read ${heading} rows from evidence/round2/scorecard.md`);
 }
+// MAI-2: the RFT job's own Step 0 (the base) and final-step evaluations on the frozen test tasks, paired per task.
+{
+  const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'evidence/lab04/t79/main2/scorecard.json'), 'utf8')).service || {};
+  const pb = s.paired_bootstrap || {};
+  const [basePass, n] = s.step0_pass || [];
+  const [tunedPass, nTuned] = s.final_pass || [];
+  if (!s.primary || !n || n !== nTuned || pb.n !== n || ![pb.difference, pb.ci_low, pb.ci_high].every(Number.isFinite)) hubErrors.push('hub results: could not read the MAI-2 service result from evidence/lab04/t79/main2/scorecard.json');
+  else hubResults.mai2 = { n, basePass, tunedPass, base: basePass / n, tuned: tunedPass / n, diff: pb.difference, lo: pb.ci_low, hi: pb.ci_high, assessment: pb.conclusion, significant: pb.ci_low > 0 || pb.ci_high < 0 };
+}
+// Hill-climb board: one card per use case, one row per rung. Every status must be in the closed list and every
+// page and evidence link must resolve, so a renamed evidence file fails the build instead of leaving a dead link.
+const climb = JSON.parse(fs.readFileSync(path.join(SITE, 'src/data/hillclimb.json'), 'utf8'));
+// A board path is public only after normalising: no absolute paths, no '..', nothing under internal/ or another INTERNAL path.
+const publicRepoPath = (rel) => {
+  if (typeof rel !== 'string' || !rel || /^[\\/]|^[A-Za-z]:/.test(rel)) return null;
+  const norm = path.posix.normalize(rel.replace(/\\/g, '/'));
+  if (norm.startsWith('..') || /^internal(\/|$)/i.test(norm) || INTERNAL.test(norm)) return null;
+  return norm;
+};
+for (const probe of ['internal/rle/README.md', './internal/rle/README.md', 'docs/../internal/rle/README.md', 'Internal/x.md', '../x.md', '/etc/x', 'docs/PLAN.md']) {
+  if (publicRepoPath(probe) !== null) hubErrors.push(`hill-climb board: self-check accepted internal path ${probe}`);
+}
+const repoLink = (raw, what) => {
+  const rel = publicRepoPath(raw);
+  if (rel && pageMap[rel]) { const out = pageMap[rel]; return fs.existsSync(path.join(OUT, out)) ? docUrl(out, readDoc(out).fm) : null; }
+  if (rel && exists(rel)) return githubUrl(rel);
+  hubErrors.push(`hill-climb board: ${what} ${raw} does not exist or is internal`);
+  return null;
+};
+const hubClimb = {
+  asOf: climb.asOf, intro: climb.intro, statuses: climb.statuses,
+  cards: climb.cards.map((c) => ({
+    id: c.id, title: c.title, lane: c.lane, pageLabel: c.pageLabel, page: repoLink(c.page, `${c.id} page`),
+    rungs: c.rungs.map((r) => {
+      if (!climb.statuses[r.status]) hubErrors.push(`hill-climb board: ${c.id} '${r.rung}' has unknown status ${r.status}`);
+      return { rung: r.rung, status: r.status, detail: r.detail, evidence: repoLink(r.evidence, `${c.id} '${r.rung}' evidence`) };
+    }),
+  })),
+};
 if (hubErrors.length) {
   for (const e of hubErrors) console.error(`prepare-docs: ${e}`);
   process.exit(1);
 }
+fs.mkdirSync(path.join(SITE, 'src/data/generated'), { recursive: true });
+fs.writeFileSync(path.join(SITE, 'src/data/generated/hub-hillclimb.json'), JSON.stringify(hubClimb, null, 2) + '\n');
 fs.mkdirSync(path.join(SITE, 'src/data/generated'), { recursive: true });
 fs.writeFileSync(path.join(SITE, 'src/data/generated/hub-results.json'), JSON.stringify(hubResults, null, 2) + '\n');
 fs.writeFileSync(path.join(SITE, 'src/data/generated/hub-board.json'), JSON.stringify({ tabs: board, legacyAnchors }, null, 2) + '\n');

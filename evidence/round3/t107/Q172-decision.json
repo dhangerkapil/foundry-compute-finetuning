@@ -1,0 +1,31 @@
+{
+  "task": "T107",
+  "record_type": "verbatim BuildCoordinator lead answer",
+  "answered_at": "2026-12-16T04:37:45+00:00",
+  "question_id": "Q172",
+  "answer": "Decision (lead): yes, admit A-code and B-code base workloads provisionally on the historical code means. Keep A-extract and B-extract unadmitted, because 25.69s and 38.79s fail the forecast. This is forecasting only. No result, selection or interval rule changes. Basis: the J1022 means were independently reproduced by J1858 (managed-latency-verification.json, 300 per pack, zero cloud calls). They are evidenced, not reduced to fit, so they meet the T107-PLAN step 1 rule 'use an evidenced latency estimate'. managed_owner.forecast already applies the 20% inference headroom and labels itself a planning estimate. Under that formula A-code needs 5117s and B-code 5746s, against 7200s. Even a per-call drift to the 12.5s ceiling still fits. capture_preflight and the existing pending re-forecast stay authoritative. Conditions: (1) Set forecast_basis to cite J1022/J1858 and the pack mean. State the limitations verbatim: historical concurrency 12, cap 16384, no explicit reasoning. Current serial ARM identity checks and the registered reasoning/cap 8192 are UNMEASURED. (2) Run one base host at a time, A-code first. Keep the same two-hour lifetime, concurrency one, 900s/300s reserves and delete-by. No lifetime, concurrency or timeout increase. (3) After A-code, record its observed whole-dispatch mean per call from its own capture manifest. Admit B-code only if it still fits with that observed figure as the forecast_basis. That figure is real current-transport evidence, gathered with no pilot or new layer. If it fails, B-code base stays unadmitted and its pack stays incomplete (time-boxed). (4) If a host expires or fails mid-capture, that pack's paired result stays incomplete under the existing rules. There is no relaunch, sharding or host swap (Q171). Do not wait for complete-dispatch evidence before the first admission. The only way to get that evidence without a new orchestration layer is to run A-code through the existing bounded path, and its failure mode is already safe: an incomplete pack, never a wrong result. Record this as the Q172 decision in evidence/round3/t107 and in the T107-PLAN step 1 note.",
+  "answered_by": "copilot",
+  "needs_user": false,
+  "action": {
+    "text": "Record the Q172 decision (evidence/round3/t107/Q172-decision.json plus a T107-PLAN step 1 note). Set forecast_basis on the A-code and B-code base workloads with the stated limitations. Run A-code first, then gate B-code admission on A-code's observed whole-dispatch mean. Keep the extract packs unadmitted.",
+    "owner": "agent_b",
+    "status": "open",
+    "ts": "2026-12-16T04:37:45+00:00"
+  },
+  "amendments": [
+    {
+      "record_type": "verbatim BuildCoordinator lead amendment",
+      "answered_at": "2026-12-16T04:49:14+00:00",
+      "question_id": "Q173",
+      "answer": "Decision (lead): yes. The conservative upper bound meets Q172 condition 3 and needs no new layer. Basis: managed_owner.forecast (labs/round3/managed_owner.py lines 36-63) takes estimated_seconds_per_request and still adds 20% headroom plus the 900s provisioning and 300s cleanup reserves. Whole-job seconds per case includes imports, reconstruction, ARM checks, inference, saves and scoring, so it can only be larger than a true per-dispatch mean. Overhead is then counted twice, which is safe. It cannot make B-code easier to admit. Rules: (1) Use the BuildCoordinator job_status start and finish times of every dedicated A-code base capture job, summed, divided by 400. Record each job id, its start, finish and elapsed seconds, and the arithmetic. (2) Admit only if all 400 A-code responses are saved and every job exited with a confirmed success. A lost, failed, timed-out or partial job means B-code stays unadmitted (O43 log EXIT line counts as confirmation only if the job is reported lost and its log shows EXIT=0). (3) Label it exactly: 'whole-job seconds per case (upper bound), not an exact per-dispatch mean'. Keep the Q172 limitations text. Set it as forecast_basis and as estimated_seconds_per_request for B-code base, with B-code's own request_count, and run the unmodified forecast. With 400 requests and a 7200s window the ceiling is 12.5s per case. (4) If it does not fit, B-code base stays unadmitted and its pack is reported incomplete (time-boxed). No relaunch, sharding, host swap, lifetime, concurrency or timeout change (Q171, Q172). (5) Do not use response.latency_seconds or intent timestamps as the basis. Record this as an amendment to the Q172 decision in evidence/round3/t107/Q172-decision.json and the T107-PLAN step 1 note.",
+      "answered_by": "copilot",
+      "needs_user": false,
+      "action": {
+        "text": "Record the Q173 amendment to Q172 condition 3 (whole-job upper bound) in evidence/round3/t107/Q172-decision.json and the T107-PLAN step 1 note. After A-code completes with all 400 responses and confirmed job exits, compute the summed job elapsed / 400, set it as B-code's forecast_basis and estimated_seconds_per_request, and run the unmodified forecast; admit B-code only if it fits.",
+        "owner": "agent_b",
+        "status": "open",
+        "ts": "2026-12-16T04:49:14+00:00"
+      }
+    }
+  ]
+}

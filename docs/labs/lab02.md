@@ -109,10 +109,14 @@ not invoices. [Paid-operation ledger](../../evidence/SPEND.md),
 
 Round 3 is **not completed (time-boxed)**. Training produced candidates after
 batch-size recovery. All registered outcomes, including failures, remain
-reported. Some validation captures completed, but the full validation and
-selection process did not. No round-3 epoch was validly selected. The
-sealed-v3 and frozen-test paired comparisons were not run, so no round-3
-gain is claimed ([time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
+reported. The final report (17 December 2026) records each pack's
+selection outcome on validation data: A-code selected epoch 2; A-extract and
+B-code are `fallback_required`; B-extract's grid is incomplete. The A-code
+paired held-out comparison was not completed: the untuned model answered
+100 of 100 sealed-v3 items and the tuned model 0, so no round-3 gain, no-gain
+result or regression is claimed for any pack
+([final round-3 report](../../evidence/round3/RESULTS-R3.md),
+[earlier time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
 
 The round-3 design uses document packets and multiple labels where the
 scenario needs them. A coder may need to reconcile a message sequence or
@@ -126,11 +130,47 @@ it does not establish a tuning gain
 |---|---|---|
 | 1 | [Track A](../../evidence/lab02/trackA/scorecard.md) and [Track B](../../evidence/lab02/trackB/scorecard.md), synthetic and realistic results | Keep the original serving qualification and small realistic-set limits |
 | 2 | [Scoped scorecard](../../evidence/round2/scorecard.md), B-code | Favorable sealed-v2 comparison did not carry over to the small realistic set; A-code was outside the measured scope |
-| 3 | [Time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md), both coding packs | Validation-only evidence; no selected model or held-out paired interval |
+| 3 | [Final round-3 report](../../evidence/round3/RESULTS-R3.md), both coding packs | A-code selected epoch 2 on validation data, but its held-out comparison captured no tuned answers; B-code `fallback_required`; no held-out paired interval |
 
 Allow five minutes to read the final report offline. This reading step buys
 no inference and creates no resource. Validation scores cannot substitute
 for a held-out result or establish an auto-coding gain.
+
+### The same-serving climb on gpt-oss-120b
+
+The steps below use the serverless gpt-oss-20b lane, where the untuned base and
+the tuned model are served differently. The workshop's V2 method, the
+[hill-climbing machine](../concepts/m1-hill-climbing-machine.md), removes the
+serving difference. It deploys one LoRA-enabled gpt-oss-120b **target** on
+Managed Compute, calls the target's name for the untuned base and an adapter's
+name for each tuned model ([Deploy LoRA adapters on Managed
+Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute)),
+and climbs one rung at a time: R0 baseline, R1 prompt search, R2 SFT adapter, R3
+RFT adapter. Each step is gated (G1 to G7) and every attempt is written to a
+ledger.
+
+What the build recorded for coding:
+
+| Track | R0 baseline on synthetic development | R1 prompt search | R2 SFT and R3 RFT adapters |
+|---|---|---|---|
+| Track A | Exact-code mean 0.754 on 300 cases, 900 observations, but one empty final answer invalidated headroom admission under the frozen rule, so it cannot authorize training ([slot 4 gates](../../evidence/v2/hc4/slots/slot-4/gates.md)) | Not run | Not completed (time-boxed): no adapter trained ([slot 4](../../evidence/v2/hc4/slots/slot-4/gates.md), [slot 6](../../evidence/v2/hc4/slots/slot-6/gates.md)) |
+| Track B | Exact-code mean 0.528 on 300 cases, 900 observations; a failure rate of 0.47, inside the 25 to 50% band where RFT can learn ([slot 5 gates](../../evidence/v2/hc4/slots/slot-5/gates.md)) | Best challenger rejected on development; the original prompt stayed ([R1 disposition](../../evidence/v2/hc4/r1-90f/b-code/disposition.json)) | Not completed (time-boxed): no adapter trained ([slot 5](../../evidence/v2/hc4/slots/slot-5/gates.md), [slot 7](../../evidence/v2/hc4/slots/slot-7/gates.md)) |
+
+Track B coding is the use case where the machine found real headroom: about half
+the development cases fail, which is the range RFT with a code grader is meant
+for ([M1, the gates](../concepts/m1-hill-climbing-machine.md#5-the-gates)). The
+training rungs were time-boxed before any job ran, so that headroom is measured
+but not yet closed.
+
+**What this means for you.** The build trained no gpt-oss-120b adapter for this
+lab, so it claims no gain from this climb, and the working Do path below is
+still the gpt-oss-20b lane. The records still show the method at work: it
+measured the base with an interval, refused an admission that broke the frozen
+rule, and kept the original prompt when the challenger did not beat it. Track
+B's training rungs stopped for time, not because of a gate. For a same-serving
+before-and-after that ran end to end, with paired intervals and gates, see
+[MC-2](../managed-compute/mc-02-lora-multi-lora.md). The hub's hill-climb board
+shows every rung's status with its evidence.
 
 ## Do
 
@@ -398,12 +438,12 @@ documents the original capture and cleanup entry points.
 
 ### 8. Read the round-3 outcome
 
-**Do this.** Open the [time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)
-and read the A-code and B-code rows beside the round-1 and round-2 evidence.
+**Do this.** Open the [final round-3 results](../../evidence/round3/RESULTS-R3.md)
+and read the A-code and B-code outcomes beside the round-1 and round-2 evidence.
 From the repository root:
 
 ```powershell
-Get-Content evidence/round3/TIMEBOXED-RESULTS.md
+Get-Content evidence/round3/RESULTS-R3.md
 ```
 
 **You should see.** Training and validation outcomes, their limits, and

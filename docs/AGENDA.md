@@ -21,15 +21,15 @@ Pick an example track at the welcome session. **Track A** is payments and capita
 | 3 weeks before | Facilitator and customer admin | Request roles and quota for every team project. See [Module 0](../setup/README.md#1-check-the-project-roles-and-region) for the exact roles and the [RBAC page](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) |
 | 72 hours before | Facilitator | Start the pre-training jobs and create the fallback deployments ([runbook, T-72 hours](facilitator/RUNBOOK.md#t-72-hours-pre-train-and-pre-deploy)) |
 | 1 day before | Facilitator | Run every pre-check in the [runbook](facilitator/RUNBOOK.md#t-1-day-verify-everything) |
-| Self-paced, 60 to 90 minutes | Every participant | [Module 0: setup and readiness](../setup/README.md), then read [M1 When to fine-tune](concepts/01-when-to-fine-tune.md) |
+| Self-paced, 60 to 90 minutes | Every participant | [Module 0: setup and readiness](../setup/README.md), then read [When to fine-tune](concepts/01-when-to-fine-tune.md) |
 
 ## Day 1: foundations and the two patterns
 
 | Time | Session | Format | Material |
 |---|---|---|---|
 | 09:00 | Welcome, outcomes, choose Track A or B | Talk | [Runbook](facilitator/RUNBOOK.md#day-1-0900-welcome) |
-| 09:20 | **M1 When to fine-tune, and when not.** The ladder, the two triggers, FSI value measures | Talk and examples | [M1](concepts/01-when-to-fine-tune.md) |
-| 10:05 | **M2 Training types and where they run.** Decision tree, techniques, tiers, deployment options, model lanes including MAI | Talk and diagrams | [M2](concepts/02-training-types-and-where-they-run.md) |
+| 09:20 | **M1 The hill-climbing machine.** The improvement loop, the package as the unit of comparison, rungs, splits and gates, when to train, value measures | Talk and examples | [M1](concepts/m1-hill-climbing-machine.md), [When to fine-tune](concepts/01-when-to-fine-tune.md) |
+| 10:05 | **M2 The customization stack.** Training types and tiers, Managed Compute templates and LoRA adapters, Global and Data Zone, the MAI family, the decision tree and a break-even worksheet | Talk and diagrams | [M2](concepts/m2-customization-stack.md), [Training types](concepts/02-training-types-and-where-they-run.md) |
 | 11:05 | Break | | |
 | 11:20 | **Lab 0 Evaluate first.** Score the model with no fine-tuning, submit a job, compare with the pre-trained tuned model, read the first evidence pack | Hands-on | [Lab 0](labs/lab00.md) |
 | 12:30 | Lunch | | |
@@ -48,7 +48,7 @@ Lab 0 is planned as 75 minutes in the plan (internal build note omitted) and has
 | 09:00 | Recap of Day 1 evidence | Group | Results wall |
 | 09:15 | **Lab 3 workflow labs, in parallel rooms.** Track A: 3A disputes and 3B settlement exceptions. Track B: 3C complaints and notices, 3D claims and submissions | Hands-on | [3A](labs/lab03a.md), [3B](labs/lab03b.md), [3C](labs/lab03c.md), [3D](labs/lab03d.md) |
 | 11:15 | Break | | |
-| 11:30 | **Lab 4 MAI fine-tuning:** reinforcement fine-tuning for finance code repair, and the MAI model landscape | Hands-on and demo | [Lab 4](labs/lab04.md) |
+| 11:30 | **Lab 4 MAI hill-climb:** MAI-2, reinforcement fine-tuning on MAI-Code-1.1-Flash with its before/after replayed offline, then MAI-3, the MAI code-repair agent climb, as a demo | Hands-on and demo | [MAI-2](mai/mai-02-fine-tune-mai-code-with-rft.md), [MAI-3](mai/mai-03-mai-agent-hill-climb.md), [Lab 4, the first run](labs/lab04.md) |
 | 12:30 | Lunch | | |
 | 13:15 | **Lab 5 Serving choices:** the deployment with no fine-tuning, the Developer deployment, Managed Compute and adapters, and the cost break-even | Hands-on and demo | [Lab 5](labs/lab05.md) |
 | 14:15 | **M3 Governance and risk clinic** | Talk and discussion | [M3](concepts/03-governance-and-risk.md) |
@@ -57,7 +57,9 @@ Lab 0 is planned as 75 minutes in the plan (internal build note omitted) and has
 | 16:30 | Readouts and next steps | Group | |
 | 17:00 | Close | | |
 
-In Lab 3, each team runs one workflow lab and reads the other lab's evidence pack. A team that finishes early runs the second lab.
+In Lab 3, each team runs one workflow lab and reads the other lab's evidence pack. A team that finishes early runs the second lab. The last 15 minutes of each lab read its hosted agent hill-climb: the same workflow run as a Microsoft Foundry hosted agent and improved one measured step at a time, from the saved gate reports. Deploying and measuring a rung is facilitator-only or optional ([runbook](facilitator/RUNBOOK.md#both-tracks-the-hosted-agent-hill-climb)).
+
+Lab 4 has 60 minutes. Teams run MAI-2's offline notebook (45 minutes), then the facilitator shows MAI-3's results as a 15-minute demo. [MAI-1](mai/mai-01-meet-the-mai-models.md) is optional reading before the session. The [Lab 4 guide](labs/lab04.md) records the first MAI fine-tuning run and is background for MAI-2.
 
 ## Optional Day 3: preview lanes for the Engineer path
 
@@ -80,13 +82,13 @@ Use this when the customer can give only one day. Track choice still applies.
 | Time | Session | Material |
 |---|---|---|
 | 09:00 | Welcome and track choice | |
-| 09:15 | M1 and M2, condensed: the ladder, the two triggers, the decision tree and the model lanes | [M1](concepts/01-when-to-fine-tune.md), [M2](concepts/02-training-types-and-where-they-run.md) |
+| 09:15 | M1 and M2, condensed: the ladder, the two triggers, the decision tree and the model lanes | [M1](concepts/m1-hill-climbing-machine.md), [M2](concepts/m2-customization-stack.md) |
 | 10:15 | Break | |
 | 10:30 | Lab 0 Evaluate first | [Lab 0](labs/lab00.md) |
 | 11:45 | Lunch | |
 | 12:30 | Lab 1 **or** Lab 2. The team chooses: extraction or coding | [Lab 1](labs/lab01.md), [Lab 2](labs/lab02.md) |
 | 14:15 | Break | |
-| 14:30 | Lab 4 as a demo: MAI reinforcement fine-tuning and the MAI landscape | [Lab 4](labs/lab04.md) |
+| 14:30 | Lab 4 as a demo: MAI reinforcement fine-tuning and the MAI landscape | [MAI-2](mai/mai-02-fine-tune-mai-code-with-rft.md), [MAI-1](mai/mai-01-meet-the-mai-models.md) |
 | 15:00 | Capstone, shortened to the decision table and the MVP thresholds | [Template](capstone/decision-record.md) |
 | 16:00 | Readouts and close | |
 
@@ -96,9 +98,9 @@ No hands-on work. The facilitator drives every demo from saved evidence.
 
 | Minutes | Session | Material |
 |---|---|---|
-| 0 to 25 | M1: when fine-tuning pays, and when prompting, retrieval or [Agent Optimizer](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview) is enough | [M1](concepts/01-when-to-fine-tune.md) |
+| 0 to 25 | M1: when fine-tuning pays, and when prompting, retrieval or [Agent Optimizer](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview) is enough | [M1](concepts/m1-hill-climbing-machine.md), [When to fine-tune](concepts/01-when-to-fine-tune.md) |
 | 25 to 60 | A live before/after evidence demo: open a scorecard, read the paired interval, then show one workflow's priced decision | [Reading the evidence](concepts/04-reading-the-evidence.md), [Lab 3A evidence](../evidence/lab03a/README.md) |
-| 60 to 80 | MAI: what is self-service today, what goes through an engagement | [Lab 4](labs/lab04.md), [M2 MAI facts](concepts/02-training-types-and-where-they-run.md#mai-facts-to-teach) |
+| 60 to 80 | MAI: what is self-service today, what goes through an engagement | [MAI-1](mai/mai-01-meet-the-mai-models.md), [MAI-2](mai/mai-02-fine-tune-mai-code-with-rft.md), [M2 MAI facts](concepts/02-training-types-and-where-they-run.md#mai-facts-to-teach) |
 | 80 to 105 | The decision framework: the capstone record, governance and the 12-week MVP | [Worked example](capstone/worked-example.md), [M3](concepts/03-governance-and-risk.md) |
 | 105 to 120 | Questions and next steps | |
 

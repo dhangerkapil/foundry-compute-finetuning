@@ -90,6 +90,72 @@ def test_relative_links_check_files_anchors_and_notebook_markdown(tmp_path):
     assert report["network_requests"] == 0
 
 
+def test_historical_link_requires_exact_external_binding_and_excluded_target(tmp_path):
+    from types import SimpleNamespace
+
+    name = "evidence/report.md"
+    path = tmp_path / name
+    path.parent.mkdir()
+    path.write_bytes(b"[History](../docs/T11-PLAN.md)\n")
+    digest = validation.sha(path)
+    citation = "evidence/external.json"
+    receipt = tmp_path / citation
+    receipt.write_text(json.dumps({name: digest}), encoding="utf-8")
+    link = SimpleNamespace(source=name, target="../docs/T11-PLAN.md")
+    missing = tmp_path / "docs/T11-PLAN.md"
+    proof = {"restored": [{"path": name, "sha256": digest, "cited_by": [citation]}]}
+    assert validation.historical_link(tmp_path, link, missing, proof)["cited_by"] == citation
+    assert not validation.historical_link(tmp_path, link, missing, {})
+    assert not validation.historical_link(tmp_path, link, tmp_path / "docs/missing.md", proof)
+    assert not validation.historical_link(tmp_path, link, tmp_path.parent / "docs/T11-PLAN.md", proof)
+    receipt.write_text("{}", encoding="utf-8")
+    assert not validation.historical_link(tmp_path, link, missing, proof)
+    receipt.write_text(json.dumps({name: digest}), encoding="utf-8")
+    path.write_bytes(path.read_bytes() + b" ")
+    assert not validation.historical_link(tmp_path, link, missing, proof)
+
+
+def test_site_links_need_a_bound_build_and_unchanged_authored_pages(tmp_path):
+    workspace = tmp_path / "workshop"
+    (workspace / "setup").mkdir(parents=True)
+    shutil.copy2(validation.ROOT / "setup/check_links.py", workspace / "setup/check_links.py")
+    name = "site/content/intro.md"
+    authored = workspace / name
+    authored.parent.mkdir(parents=True)
+    authored.write_bytes(b"[Assembled guide](guides/page.md)\n")
+    output = tmp_path / "links.json"
+    assert validation.relative_links_worker(workspace, output)["status"] == "failed"
+    manifest = tmp_path / "core/WORKSHOP.json"
+    manifest.parent.mkdir()
+    manifest.write_bytes(b"{}")
+    index = {name: {"sha256": validation.sha(authored)}, "labs/lab/example.ipynb": {}}
+    report = {"status": "passed", "warnings": 0, "changed_inputs": 0, "files": 2,
+              "manifest_sha256": validation.sha(manifest), "checks": {},
+              "notebooks": 1, "guides": 1, "results": 1, "links": 12, "pages": 4}
+    for label in validation.SITE_CHECKS:
+        log = tmp_path / (label + ".log")
+        log.write_bytes(b"check completed\n")
+        report["checks"][label] = {"exit_code": 0, "log_sha256": validation.sha(log)}
+    site = tmp_path / "site.json"
+    validation.dump(site, report)
+    with pytest.raises(ValueError, match="Page missing"):
+        validation.rendered_inputs(site, tmp_path, index)
+    page = tmp_path / "tree/site/docs/intro.md"
+    page.parent.mkdir(parents=True)
+    page.write_bytes(b"Generated page")
+    _, covered = validation.rendered_inputs(site, tmp_path, index)
+    verified = validation.relative_links_worker(workspace, output, covered)
+    assert verified["status"] == "passed" and verified["pages_checked_in_build"] == 1
+    authored.write_bytes(b"An edited source file")
+    assert validation.relative_links_worker(workspace, output, covered)["status"] == "failed"
+    (tmp_path / "build.log").write_bytes(b"edited")
+    with pytest.raises(ValueError, match="Unverified site step"):
+        validation.rendered_inputs(site, tmp_path, index)
+    manifest.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="mismatched site"):
+        validation.rendered_inputs(site, tmp_path, index)
+
+
 def test_delivery_manifest_must_bind_transformed_artifact_bytes(tmp_path):
     directory = tmp_path / "evidence/example"
     directory.mkdir(parents=True)
@@ -168,6 +234,24 @@ def test_existing_export_requires_exact_unrestored_bytes(tmp_path):
     (tmp_path / "README.md").write_text("Changed guide!", encoding="utf-8")
     with pytest.raises(RuntimeError, match="bytes differ"):
         validation.delivery_snapshot(tmp_path)
+
+
+def test_notebook_outputs_do_not_exempt_published_oracles(tmp_path):
+    lab = tmp_path / "evidence/lab03a"
+    old = lab / "oracle/scorecard.md"
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b"published")
+    protected = validation.files_under(tmp_path)
+    assert set(protected) == {"evidence/lab03a/oracle/scorecard.md"}
+    new = lab / "notebook-oracle/scorecard.md"
+    new.parent.mkdir()
+    new.write_bytes(b"learner")
+    assert validation.preservation(tmp_path, protected) == {"protected_files": 1, "changed": []}
+    old.write_bytes(b"learner")
+    assert validation.preservation(tmp_path, protected)["changed"] == list(protected)
+    old.unlink()
+    assert validation.preservation(tmp_path, protected)["changed"] == list(protected)
+    assert lab / "examples.md" in validation.generated_output_inventory(tmp_path, "3a")
 
 
 def test_diagnostic_never_passes_acceptance_and_collected_test_failures_count():
@@ -464,3 +548,171 @@ def test_amendment_worker_rejects_incomplete_historical_artifact_inventory_befor
     assert not (tmp_path / "receipts").exists()
     with pytest.raises(ValueError, match="outside the customer"):
         validation.amendment_worker(root, root / "receipt.json")
+
+
+def test_v2_discovery_enumerates_every_book_track_and_test_folder():
+    names = (set(validation.TRACK_BOOKS) | {validation.PROGRAMMED_BOOK}
+             | {f"labs/ex{i}/demo.ipynb" for i in range(16)}
+             | {folder + "/test_offline.py" for folder in validation.PROGRAMMED_TESTS}
+             | {"scripts/tests/test_one.py", "scripts/tests/test_two.py", "docs/setup.md"})
+    folders, tasks = validation.execution_inventory(names, names)
+    assert folders == sorted(validation.PROGRAMMED_TESTS | {"scripts/tests"})
+    assert len(tasks) == 21
+    for book in validation.TRACK_BOOKS:
+        assert [track for path, track in tasks if path == book] == ["A", "B"]
+    assert (validation.PROGRAMMED_BOOK, None) in tasks
+    for change in [names - {"labs/ex0/demo.ipynb"}, names - {"scripts/tests/test_one.py"},
+                   names | {"labs/new/book.ipynb"}]:
+        with pytest.raises(ValueError, match="differs"):
+            validation.execution_inventory(names, change)
+    with pytest.raises(ValueError, match="incomplete"):
+        validation.execution_inventory([], [])
+    extended = names | {"labs/new/book.ipynb"}
+    assert len(validation.execution_inventory(extended, extended)[1]) == 22
+
+
+def test_split_gate_rejects_skipped_suites_and_missing_executions(tmp_path):
+    from scripts import customer_reports as reports
+
+    xml = tmp_path / "cases.xml"
+    assert validation.test_counts(xml)["collected"] == 0
+    xml.write_text("<testsuites><testsuite><testcase/><testcase><skipped/></testcase>"
+                   "</testsuite></testsuites>", encoding="utf-8")
+    row = {"path": "suite", "exit_code": 0, **validation.test_counts(xml)}
+    assert row["collected"] == 2 and row["skipped"] == 1
+    exact = reports.compare(b"report", b"report")
+    checks = {k: {"status": "passed", "kernel": k, "checks": {
+        name: {"status": "passed", "files": {name: exact}} for name in reports.expected_checks(k)}}
+        for k in ("main", "programmed")}
+    receipt = {"execution_inventory": {"folders": ["suite"], "executions": [["book", "B"]]},
+               "site": {"status": "passed"},
+               "rebuilt_relative_links": {"reading_reports": {"report.md": {}}},
+               "report_replays": checks,
+               "notebooks": [{"path": "book", "track": "B"}], "test_folders": [row],
+               "build_comparisons": dict.fromkeys(validation.PACKS)}
+    assert not validation.split_incomplete(receipt)
+    assert validation.split_incomplete({**receipt, "rebuilt_relative_links": {}})
+    assert validation.split_incomplete({**receipt, "site": {"status": "failed"}})
+    for key, value in [("exit_code", 1), ("failed", 1), ("skipped", 2), ("collected", 0)]:
+        assert validation.split_incomplete({**receipt, "test_folders": [{**row, key: value}]})
+    for key in ["notebooks", "test_folders", "build_comparisons", "report_replays"]:
+        assert validation.split_incomplete({**receipt, key: []})
+    checks["main"]["checks"].pop("hc5/3A")
+    assert validation.split_incomplete(receipt)
+
+
+def test_raw_comparison_reproduces_the_exact_publication_edit_and_binds_sources(tmp_path):
+    name = validation.PREVIEW + "README.md"
+    source = "labs/lab02/preview_index.py"
+    label = b"Required evidence standard"
+    link = b"[" + label + b"](../../../../" + validation.SECTION_SEVEN + b")"
+    left, right = b"Score 0.50\n" + link, b"Score 0.50\n" + label
+    before, after, old, new = pair(tmp_path, left, right, name)
+    for root, value in ((before, link), (after, label)):
+        (root / source).parent.mkdir(parents=True)
+        (root / source).write_bytes(b"citation = '" + value + b"'\n")
+    entry = {"path": source, "source_sha256": validation.sha(before / source),
+             "published_sha256": validation.sha(after / source)}
+    proof = {"kind": "published_copy_neutral_relabel", "files": [entry]}
+
+    def compare():
+        return validation.compare_artifacts(before, after, old, new, [], publication=proof)
+
+    result = compare()
+    assert result["status"] == "passed" and result["exact_files"] == 0
+    assert result["presentation_only_files"][0]["path"] == name
+    (after / name).write_bytes(right.replace(b"0.50", b"0.51"))
+    with pytest.raises(ValueError, match="worker receipt"):
+        compare()
+    new["artifacts"][name] = validation.sha(after / name)
+    assert compare()["status"] == "failed"
+    (after / name).write_bytes(right)
+    new["artifacts"][name] = validation.sha(after / name)
+    entry["source_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="publication edit"):
+        compare()
+    entry["source_sha256"] = validation.sha(before / source)
+    (after / source).write_bytes(label + b"\nmetric = 0.51\n")
+    entry["published_sha256"] = validation.sha(after / source)
+    with pytest.raises(ValueError, match="publication edit"):
+        compare()
+
+
+def test_raw_hash_change_requires_both_bound_inputs_and_all_other_bytes(tmp_path):
+    name, source = "evidence/lab00/run2/independent-audit.json", "labs/lab00/evaluate_run2.py"
+    before, after, old, new = pair(tmp_path, {}, {}, name)
+    for root, suffix, receipt in [(before, b"AgentBus", old), (after, b"BuildCoordinator", new)]:
+        (root / source).parent.mkdir(parents=True)
+        (root / source).write_bytes(b"Run paid scoring through " + suffix)
+        validation.dump(root / name, {"score": 0.5, "source_sha256": {source: validation.sha(root / source)}})
+        receipt["artifacts"][name] = validation.sha(root / name)
+    proof = {"kind": "published_copy_neutral_relabel", "files": [
+        {"path": source, "source_sha256": validation.sha(before / source),
+         "published_sha256": validation.sha(after / source)}]}
+
+    def compare():
+        new["artifacts"][name] = validation.sha(after / name)
+        return validation.compare_artifacts(before, after, old, new, [], publication=proof)
+
+    assert compare()["provenance_only_files"][0]["path"] == name
+    raw = (after / name).read_bytes()
+    (after / name).write_bytes(raw + b"\n")
+    assert compare()["status"] == "failed"
+    (after / name).write_bytes(raw.replace(validation.sha(after / source).encode(), b"0" * 64))
+    with pytest.raises(ValueError, match="actual file"):
+        compare()
+
+
+def test_reading_view_is_sparse_preserves_raw_bytes_and_checks_every_link(tmp_path):
+    root = tmp_path / "workspace"
+    (root / "setup").mkdir(parents=True)
+    shutil.copyfile(validation.ROOT / "setup/check_links.py", root / "setup/check_links.py")
+    md = "evidence/fixture/scorecard.md"
+    html = "evidence/lab03c/notebook-oracle/scorecard.html"
+    unchanged = "evidence/fixture/decision.md"
+    target = b"../../" + validation.SECTION_SEVEN
+    title = b"Workshop evidence contract"
+    source = {
+        md: b"# Score\r\n[" + title + b"](" + target + b")\r\n[Decision](decision.md)\r\n",
+        html: b'<a href="../' + target + b'">' + title + b'</a>\n'
+              b'[Workshop evidence standard](../' + target + b')\n<img src="absent.png">',
+        unchanged: b"[Score](scorecard.md#score)\n",
+    }
+    for name, raw in source.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_bytes(raw)
+    reports = {name: validation.sha(root / name) for name in source}
+    report = validation.relative_links_worker(root, tmp_path / "links.json", raw_reports=reports)
+    assert report["status"] == "failed" and [r["target"] for r in report["failures"]] == ["absent.png"]
+    view = tmp_path / "rebuilt-reading"
+    assert (view / md).read_bytes() == (b"# Score\r\nWorkshop evidence contract (internal build note omitted)"
+                                         b"\r\n[Decision](decision.md)\r\n")
+    assert not (view / unchanged).exists()
+    assert {name: row["substitutions"] for name, row in report["reading_reports"].items()} == {
+        md: 1, html: 2, unchanged: 0}
+    for name, row in report["reading_reports"].items():
+        assert (root / name).read_bytes() == source[name]
+        assert row["raw_sha256"] == reports[name]
+        assert row["reading_sha256"] == validation.sha((view if name != unchanged else root) / name)
+    (root / md).write_bytes(source[md] + b"unverified")
+    with pytest.raises(ValueError, match="Raw report changed"):
+        validation.reading_reports(root, tmp_path / "other", reports)
+
+
+def test_reading_label_cannot_hide_other_omitted_links_or_edit_extra_bytes(monkeypatch):
+    from scripts import customer_copy
+
+    name = "evidence/fixture/scorecard.md"
+    other = b"[Unrelated](../../docs/PLAN.md#3-other)"
+    assert validation.reading_document(name, other) == (other, 0)
+    with pytest.raises(ValueError, match="section 7"):
+        validation.reading_document(name, b"[Workshop evidence standard](../" + validation.SECTION_SEVEN + b")")
+    original = customer_copy.omit_internal_links
+
+    def altered(*args):
+        text, edits = original(*args)
+        return text + b" ", edits
+
+    monkeypatch.setattr(customer_copy, "omit_internal_links", altered)
+    with pytest.raises(ValueError, match="substitution"):
+        validation.reading_document(name, b"[Workshop evidence standard](../../" + validation.SECTION_SEVEN + b")")

@@ -12,6 +12,8 @@ For each pack it checks, over data/packs/<pack>/sealed-v3/sealed.meta.jsonl and 
 - exact o200k_harmony token counts (via .venv-measure) of the complete case (system prompt,
   packet and gold answer together) stay at or below 12,000.
 
+--tokenizer-python PATH uses another interpreter with tiktoken (for example the main tree's
+.venv-measure when checking a clean clone).
 If .venv-measure is missing the check fails. Pass --unchecked-tokens to skip the token
 budget on purpose; the output then says so and the token check is not reported as passed.
 
@@ -129,7 +131,15 @@ def check(pack: str, unchecked_tokens: bool = False) -> dict:
 
 
 def main() -> int:
+    global MEASURE_PY
     args = sys.argv[1:]
+    if "--tokenizer-python" in args:
+        i = args.index("--tokenizer-python")
+        if i + 1 >= len(args):
+            print("ERROR: --tokenizer-python needs a path", file=sys.stderr)
+            return 2
+        MEASURE_PY = Path(args[i + 1])
+        del args[i:i + 2]
     unchecked = "--unchecked-tokens" in args
     packs = [a for a in args if a != "--unchecked-tokens"] or PACKS
     if unchecked:

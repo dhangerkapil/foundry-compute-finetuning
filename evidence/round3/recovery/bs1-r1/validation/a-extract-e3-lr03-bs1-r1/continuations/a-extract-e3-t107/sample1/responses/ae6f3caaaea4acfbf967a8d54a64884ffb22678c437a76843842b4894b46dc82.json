@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "2e61670d87fc7c61a499860d36adfb308d88ed12f410893f21108c5818a77e25",
+    "record_id": "a-extract-r3val-0070",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "23da1dcadf6d57ca4d5d1f6586387ac438ab90244ae8ae6f0d4ba97756f7121f",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                             | Amount  \n-----------+---------------------------------------------------------+---------\n2026-07-03 | PREVIOUS BALANCE                                        | 2,253.57\n2026-07-20 | PAYMENT - THANK YOU                                     | -226.16 \n2026-07-23 | MPAY*FIXTURESON PHARMACY EXAMPLE.COM/FIXTURESONPHARMACY | 11.96   \n2026-07-25 | INTEREST CHARGE PURCHASES                               | 2.04    "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e3-t107",
+    "identity_sha256": "8f356fb5755423da7489f866fd1ce9167c5ab54d0ce9451bc4931052cbf88250"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Fixtureson Pharmacy\", \"aggregator\": \"MPAY\", \"city\": \"UNKNOWN\", \"state\": \"UNKNOWN\", \"country\": \"UNKNOWN\", \"phone\": \"UNKNOWN\", \"url\": \"example.com/fixturesonpharmacy\", \"store_number\": \"UNKNOWN\", \"channel\": \"online\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 2.692530500004068,
+    "prompt_tokens": 754,
+    "completion_tokens": 288,
+    "total_tokens": 1042,
+    "finish_reason": "stop",
+    "request_id": "1a5ec7e9-e027-4927-a8dd-ae2bf617b553",
+    "response_id": "chatcmpl-1a5ec7e9-e027-4927-a8dd-ae2bf617b553",
+    "model_reported": "rp-97eba13265bae1509caa18c2bb1f6194-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have a raw transaction descriptor: \"MPAY*FIXTURESON PHARMACY EXAMPLE.COM/FIXTURESONPHARMACY\". Likely aggregator prefix MPAY. merchant_name: \"Fixtureson Pharmacy\". Merchants: Example.com is website, domain. The address may be included? The descriptor shows the domain.\n\nWe need fields:\n\nmerchant_name: Title Case, no aggregator prefix. So \"Fixtureson Pharmacy\".\n\naggregator: the prefix before asterisk: \"MPAY\". So aggregator = \"MPAY\".\n\ncity: UNKNOWN, no city.\n\nstate: UNKNOWN.\n\ncountry: UNKNOWN.\n\nphone: UNKNOWN.\n\nurl: \"example.com/fixturesonpharmacy\" presumably the URL. Should be lower case. Provided \"EXAMPLE.COM/FIXTURESONPHARMACY\". So url = \"example.com/fixturesonpharmacy\".\n\nstore_number: UNKNOWN.\n\nchannel: online because URL appears. So channel = \"online\".\n\ndescriptor_type: aggregated because aggregator prefix present.\n\nWe output these.\n\nThus JSON object.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "ae6f3caaaea4acfbf967a8d54a64884ffb22678c437a76843842b4894b46dc82",
+    "sample_index": 1
+  },
+  "response_sha256": "19511d231ed9dd0d0828679f2207b8d61609292de0c8c625753de0b85c19114d"
+}

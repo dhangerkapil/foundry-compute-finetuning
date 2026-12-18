@@ -94,7 +94,6 @@ def _recovery(value, reference, packs, *, root, rebuild, files):
     bundle = recovery_select.load_terminal_pool(pack, root=root)
     contract, pool = bundle["contract"], bundle["pool"]
     if (value.get("terminal_receipts") != bundle["receipt_sha256"]
-            or value.get("source_sha256") != bundle["source_sha256"]
             or value.get("terminal_pool_sha256") != pool["pool_sha256"]
             or value.get("recovery_contract_sha256") != contract["contract_sha256"]
             or value.get("amendment_sha256") != contract["amendment_sha256"]):
@@ -109,7 +108,7 @@ def _recovery(value, reference, packs, *, root, rebuild, files):
         raise ValueError("Recovery selection resource lineage differs from its contract")
     # load_terminal_pool already constructs and validates these exact metadata
     # and source paths; never use arbitrary paths supplied only by a receipt.
-    for relative, expected in {**bundle["receipt_sha256"], **bundle["source_sha256"]}.items():
+    for relative, expected in bundle["receipt_sha256"].items():
         if _sha(_read(root, relative, files)) != expected:
             raise ValueError("Recovery selection dependency bytes changed")
     for relative in (recovery_validation.REGISTRATION, recovery_validation.AMENDMENT):
@@ -120,19 +119,59 @@ def _recovery(value, reference, packs, *, root, rebuild, files):
     expected_ids = {recovery_validation.candidate_id(pack, epoch) for epoch in (1, 2, 3)}
     if len(refs) != 3 or {ref.get("candidate_id") for ref in refs} != expected_ids:
         raise ValueError("Recovery selection needs all three distinct candidate references")
+    replay_keys = {"candidate_artifacts", "historical_replays", "historical_source_sha256", "historical_input_sha256",
+                   "execution_owner", "validation_serving_deviation"}
+    present = replay_keys & set(value)
+    if present and present != replay_keys:
+        raise ValueError("Source-aware selection is missing exact replay dependencies")
+    artifacts = value.get("candidate_artifacts") if present else None
+    if present and (not isinstance(artifacts, dict) or set(artifacts) != expected_ids):
+        raise ValueError("Explicit candidate artifacts must cover exactly the complete grid")
     candidates = {}
     for ref in refs:
         cid = ref["candidate_id"]
         relative = f"evidence/round3/recovery/bs1-r1/validation/{cid}/candidate.json"
-        candidate = json.loads(_read(root, relative, files))
+        if artifacts is not None:
+            artifact = artifacts[cid]
+            pattern = (re.escape(f"evidence/round3/recovery/bs1-r1/validation/{cid}/")
+                       + r"(?:continuations/[a-z0-9][a-z0-9-]{2,38}/)?candidate\.json")
+            if (not isinstance(artifact, dict) or set(artifact) != {"path", "sha256"}
+                    or re.fullmatch(pattern, str(artifact.get("path"))) is None
+                    or SHA.fullmatch(str(artifact.get("sha256"))) is None):
+                raise ValueError("Explicit candidate path or file hash is invalid")
+            relative = artifact["path"]
+        raw = _read(root, relative, files)
+        if artifacts is not None and _sha(raw) != artifacts[cid]["sha256"]:
+            raise ValueError("Explicit candidate artifact bytes changed")
+        candidate = json.loads(raw)
         if (candidate.get("candidate_id") != cid or candidate.get("pack") != pack
                 or candidate.get("candidate_sha256") != ref.get("sha256")
                 or candidate.get("candidate_sha256") != canonical_hash(
                     {key: item for key, item in candidate.items() if key != "candidate_sha256"})):
             raise ValueError("Recovery validation candidate content changed")
         candidates[cid] = candidate
+    context = (recovery_select.replay_context(list(candidates.values()), artifacts, root=root,
+        receipts=value["historical_replays"], execute=False) if artifacts is not None else None)
+    historic = set(value.get("historical_replays", {}))
+    continuation_sources = recovery_select._continuation_sources(
+        [candidate for cid, candidate in candidates.items() if cid not in historic], root)
+    sources = {**bundle["source_sha256"], **continuation_sources,
+               **(context["source_sha256"] if context else {})}
+    if value.get("source_sha256") != sources:
+        raise ValueError("Recovery selection source dependency map differs from its exact union")
+    if context is not None:
+        if any(value.get(key) != expected for key, expected in context["metadata"].items()):
+            raise ValueError("Source-aware selection replay dependency map differs from its exact union")
+        for relative, digest in context["files"].items():
+            if relative in files and files[relative] != digest:
+                raise ValueError("Historical and current selection dependencies disagree")
+            files[relative] = digest
+    for relative, expected in sources.items():
+        if _sha(_read(root, relative, files)) != expected:
+            raise ValueError("Recovery selection dependency bytes changed")
     _qualified(selections[pack], candidates, spec, pack)
-    if rebuild and recovery_select.select_candidates(list(candidates.values()), pack, root=root) != value:
+    kwargs = {"candidate_references": artifacts} if artifacts is not None else {}
+    if rebuild and recovery_select.select_candidates(list(candidates.values()), pack, root=root, **kwargs) != value:
         raise ValueError("Recovery selection does not reproduce from validation-only first answers")
     return value, spec, files
 

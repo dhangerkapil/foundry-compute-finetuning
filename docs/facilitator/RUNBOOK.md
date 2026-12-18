@@ -90,7 +90,7 @@ At the portal estimate from our test subscription of USD 3.95 per A100 GPU-hour 
 
 ### Each notebook's default mode
 
-Every notebook starts with no cloud calls. Labs 3C and 3D run offline checks and read saved evidence only. The other notebooks offer a cloud switch, named below.
+Every notebook starts with no cloud calls. Labs 3C and 3D, MAI-2 and MAI-3 run offline checks and read saved evidence only. The other notebooks offer a cloud switch, named below.
 
 | Lab | Notebook | Switch (safe default) |
 |---|---|---|
@@ -102,6 +102,8 @@ Every notebook starts with no cloud calls. Labs 3C and 3D run offline checks and
 | 3C | `labs/lab03c_complaints/lab03c.ipynb` | Offline oracle and saved paired evidence |
 | 3D | `labs/lab03d_claims/lab03d.ipynb` | Offline oracle and saved paired evidence |
 | 4 | `labs/lab04/lab04_mai_code_repair.ipynb` | `CLOUD_ACTION = None` |
+| MAI-2 | `labs/mai02/mai02_rft_mai_code.ipynb` | Offline only; no cloud switch |
+| MAI-3 | `labs/mai03/mai03_agent_hillclimb.ipynb` | Offline only; no cloud switch |
 | 5 | `labs/lab05/lab05_serving_choices.ipynb` | `RUN_CLOUD = False` |
 
 ### Fallbacks at a glance
@@ -113,7 +115,7 @@ Every notebook starts with no cloud calls. Labs 3C and 3D run offline checks and
 | Lab 2 RFT variant | Facilitator demo | Say the line in [the Lab 2 RFT fallback](#lab-2-rft-variant-demo-5-minutes-inside-lab-2) |
 | Labs 3A and 3B | Base and tuned runs | Saved runs in `evidence/lab03a/` and `evidence/lab03b/`; reruns resume from `outputs/lab03a/<run>/calls.jsonl` |
 | Labs 3C and 3D | Saved base, tuned and two single-step variants | Default path works offline; packaged receipts rebuild the mixed variants without sign-in |
-| Lab 4 | MAI RFT | The notebook's review mode and the saved [scorecard](../../evidence/lab04/scorecard.md); never show a score that does not exist |
+| Lab 4 | MAI-2 and MAI-3 notebooks, offline | The rendered notebooks on the site and the saved [MAI-2 scorecard](../../evidence/lab04/t79/main2/scorecard.json); never show a score that does not exist |
 | Lab 5 | One call to a serverless deployment | `RUN_CLOUD = False` and the saved receipts; portal screenshots in [docs/images/lab05](../images/lab05/README.md) |
 
 ## Day 1
@@ -128,35 +130,65 @@ Every notebook starts with no cloud calls. Labs 3C and 3D run offline checks and
 
 **Pre-check:** every participant finished Module 0. Ask for a show of hands for `ok: true` from `setup/check_env.py`. Pair anyone without it with a neighbour; fix roles at the break using the [troubleshooting appendix](TROUBLESHOOTING.md#1-sign-in-and-roles).
 
-### Day 1, 09:20 M1 When to fine-tune
+### Day 1, 09:20 M1 The hill-climbing machine
 
-**Timing:** 45 minutes. **Guide:** [M1](../concepts/01-when-to-fine-tune.md).
-
-**What to say:**
-
-- The ladder: prompt, retrieval, Agent Optimizer, then fine-tuning. Climb only when a measured gap remains ([M1, the ladder](../concepts/01-when-to-fine-tune.md#2-the-ladder-climb-only-when-a-measured-gap-remains)).
-- Two triggers: the current model misses the quality bar, or a working solution costs too much at scale.
-- FSI value measures: cost per accepted record, review minutes, straight-through rate. The worked example in M1 uses made-up numbers; say so.
-
-**What to point at:** the [decision tree diagram](../images/diagrams/01-training-and-hosting-decision-tree.png), then M1's "When not to fine-tune" list.
-
-**Close with** the M1 self-check, three questions.
-
-### Day 1, 10:05 M2 Training types and where they run
-
-**Timing:** 60 minutes. **Guide:** [M2](../concepts/02-training-types-and-where-they-run.md).
+**Timing:** 45 minutes. **Guide:** [M1](../concepts/m1-hill-climbing-machine.md), with [When to fine-tune](../concepts/01-when-to-fine-tune.md) as the background reading.
 
 **What to say:**
 
-- The decision tree: built-in fine-tuning first, then Programmed Training (preview), then your own infrastructure ([M2, decision tree](../concepts/02-training-types-and-where-they-run.md#1-the-decision-tree)).
-- The techniques: SFT, DPO, RFT, distillation, Programmed Training.
-- The training tiers and what each means for where data goes ([training types](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#training-types)).
-- The model lanes. If the diagram and the table differ, the table wins.
-- MAI facts as they stand today ([M2, MAI facts](../concepts/02-training-types-and-where-they-run.md#mai-facts-to-teach)).
+- "We improve one use case one lever at a time, on one serving path, and we keep a change only when it beats the current best on the same data with a paired interval." Point at the [hill-climbing machine diagram](../images/diagrams/05-hill-climbing-machine.png).
+- The package is the unit of comparison: model and version, prompt, reasoning setting, fine-tuning method and grader. Change one, and you compare packages, not models ([M1, how it works](../concepts/m1-hill-climbing-machine.md#2-how-it-works)).
+- The rungs: R0 baseline, R1 prompt and configuration search, R2 SFT adapter, R3 RFT adapter. Training needs G1 headroom first and a person's approval (G7).
+- The five splits and why the sealed final is opened once.
+- G4 in one sentence: "A model that is more accurate but suppresses one escalation flag is rejected." In financial services this is the model-risk point. For a banking audience you may name SR 11-7 and its 2026 replacement SR 26-2, but say that the replacement puts generative and agentic AI out of scope, so firms use its vocabulary voluntarily; the guidance does not mandate these checks ([M1, section 1](../concepts/m1-hill-climbing-machine.md#1-what-a-hill-climb-is-and-why-it-matters); [M3, what changed in 2026](../concepts/03-governance-and-risk.md#what-changed-in-2026)).
+- When to stop: no headroom, or a failed gate. G2 fails when there are too few repeats, the paired lower bound is not above the minimum gain, or the gain is not larger than the spread between runs. The "within optimizer noise" label on gains under 3 points is a description, not a veto ([M1, the gates](../concepts/m1-hill-climbing-machine.md#5-the-gates)). "A climb that stops at R0 is a good result when the evidence says so."
+- Be honest about the build: open the hub's **Hill-climb board** and say which rungs passed, which found no gain and which were time-boxed. Do not present a time-boxed rung as a result.
 
-**What to point at:** the [model lanes diagram](../images/diagrams/02-model-lanes.png).
+**What to click:** the workshop home page, scroll to **Hill-climb board**; open the MC-2 card's **evidence** link to show a paired gain with its interval, and say its limits in one clause: "a development-gate gain on 50 cases from a partial (step 10) checkpoint; the sealed final was not run, so it is not a release decision"; then open the Extraction, Track A card to show a climb that stopped at G1.
 
-**Pre-check before the session:** re-check the lanes table against the live catalog the week before. Preview models and dates change.
+#### Optional offline demo (5 minutes)
+
+**Learn**
+
+Use [M1, step 2](../concepts/m1-hill-climbing-machine.md#step-2-rebuild-the-example-ledgers-and-charts) to show how a reviewer can trace a historical score to its inputs. The earlier experiments had no repeats or complete five-split contract. Their [ledger](../../evidence/v2/hc3/b-code/ledger.md) keeps the measurements, but they cannot establish a gate pass. This demo makes no model calls and costs nothing.
+
+**Do**
+
+1. Rebuild both ledgers with [`rebuild`](../../scripts/rebuild_history.py).
+
+   **Do this** Run the following command from the full workshop root. Open `outputs/hillclimb-history/b-code/gates.md`.
+
+   ```powershell
+   python -m scripts.rebuild_history --output outputs/hillclimb-history
+   ```
+
+   **You should see** Each example has one reference and six candidates. Point to `not evaluated` in the gate table.
+
+   **What just happened** The report builder verified the saved inputs and drew the charts offline. Each gzip link identifies the original JSON by its hash.
+
+   **If it goes wrong** Choose a new folder under `outputs` if the path exists. If a file is missing, restore the complete workshop before the session. Use the [saved report](../../evidence/v2/hc3/b-code/gates.md) for the demo.
+
+**Close with** the [M1 self-check](../concepts/m1-hill-climbing-machine.md#check-your-understanding), three questions with answers.
+
+### Day 1, 10:05 M2 The customization stack
+
+**Timing:** 60 minutes. **Guide:** [M2](../concepts/m2-customization-stack.md), with [Training types and where they run](../concepts/02-training-types-and-where-they-run.md) as the detailed reading.
+
+**What to say:**
+
+- Two decisions, kept apart: how the model is trained, and where it runs. Point at the [customization stack diagram](../images/diagrams/06-customization-stack.png).
+- The four layers: prompt and configuration, retrieval and tools, Managed Training, custom training loops. Agent Optimizer cannot optimize an agent whose model is a Managed Compute deployment ([M2, the four layers](../concepts/m2-customization-stack.md#2-the-four-layers)).
+- Training tiers and where data goes ([training types](https://learn.microsoft.com/azure/foundry/fine-tuning/overview#training-types)). Ask the room which tier their data rules allow.
+- Managed Compute: templates, GPU quota per accelerator and scope, one target with up to eight LoRA adapters, the exact base-version match, no built-in content filter, and the roughly 10% Data Zone premium ([M2, Managed Compute in detail](../concepts/m2-customization-stack.md#5-managed-compute-in-detail)).
+- The MAI family in one paragraph, and why the MAI model is a setting in this workshop.
+- The break-even worksheet: fixed GPU-hours against per-token serving, and why hosted hours (create, run, delete) are often the bigger lever.
+- Facts change: show the [platform status table](../platform-status.md) and its dates.
+
+**What to click:** the decision tree diagram in M2 section 7, then the worksheet table in section 8.
+
+**Live demo (optional, 5 minutes, offline):** `python -m labs.mc03.economics --output outputs/m2/economics.json`, then change the volume as in [M2, Do step 2](../concepts/m2-customization-stack.md#step-2-change-the-workload-and-see-where-managed-compute-pays-off). Say that the crossing compares different models and is arithmetic only until throughput is measured.
+
+**Pre-check before the session:** re-check the [platform status table](../platform-status.md) and the [model lanes](../concepts/02-training-types-and-where-they-run.md#5-model-lanes) against the live catalog the week before. Preview models and dates change.
 
 ### Day 1, 11:20 Lab 0 Evaluate first
 
@@ -285,7 +317,7 @@ The notebook builds the participant's pack under `outputs/`. As in Lab 1, the `r
 
 ### Day 2, 09:15 Lab 3 workflow labs
 
-**Timing:** 120 minutes. Each team runs one lab (60 minutes) and reads the other lab's evidence pack. The deterministic rules stay in code in every lab. Money movement, trade changes and claim or credit outcomes are never automated (plan, Lab 3 (internal build note omitted)).
+**Timing:** 120 minutes. Each team runs one lab (60 minutes, the last 15 on [the hosted agent hill-climb](#both-tracks-the-hosted-agent-hill-climb)) and reads the other lab's evidence pack. The deterministic rules stay in code in every lab. Money movement, trade changes and claim or credit outcomes are never automated (plan, Lab 3 (internal build note omitted)).
 
 **Pre-checks:** for Track B, open the saved paired reports and run the offline notebook checks; its baseline deployment is deleted. For an explicitly planned live Track A session, verify its base lease, delete-by and tuned deployments ([Lab 3A and 3B notes](lab03ab-notes.md), [Lab 3C and 3D notes](lab03cd-notes.md)).
 
@@ -335,23 +367,53 @@ Use `lab03d_claims` and `--lab 3d` for 3D.
 
 **Clean-up:** the Track B offline path creates no cloud resource. Any separately planned live session deletes its Managed Compute base the same day and records it in [RESOURCES.md](../../evidence/RESOURCES.md) and [SPEND.md](../../evidence/SPEND.md). Keep shared tuned deployments until their owning tasks authorize cleanup.
 
-### Day 2, 11:30 Lab 4 MAI fine-tuning
+#### Both tracks: the hosted agent hill-climb
 
-**Timing:** 60 minutes. **Guide:** [Lab 4](../labs/lab04.md). **Notes:** [Lab 4 notes](lab04-notes.md).
+**Timing:** the last 15 minutes of each team's 60 minutes. Each guide ends with the same workflow run as a Microsoft Foundry hosted agent: an orchestrator model calls the extractor and coder as function tools, and the rules and the review queue stay in code ([hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents); [3A, the hosted agent version](../labs/lab03a.md#the-hosted-agent-version-a-measured-hill-climb)). Participants follow a read-only path. For 3A, they run [step 11](../labs/lab03a.md#11-run-the-hosted-agents-code-offline) (the offline tests), then open the saved results directly: the [gate report](../../evidence/v2/hc5/3A/gates.md), the [hill-climb chart](../../evidence/v2/hc5/3A/hillclimb.png) and the [optimizer route receipt](../../evidence/v2/hc5/R1-optimizer-route.json). For the other labs, they read [3B step 11](../labs/lab03b.md#11-read-the-hosted-agents-gate-report), [3C step 10](../labs/lab03c.md#10-read-the-hosted-agents-gate-report) and [3D step 11](../labs/lab03d.md#11-read-the-hosted-agents-gate-report). The commands in 3A steps 12, 13 and 14 (package and deploy the agent, measure a rung, run Agent Optimizer and deploy its candidate), and the "Measure a rung yourself" step in 3B, 3C and 3D, are the optional live path, for the facilitator only: they create a hosted agent and model deployments, and one development pass for 3A took about 30 minutes and USD 6 to 7 in tokens in the build ([3A time and cost](../labs/lab03a.md#the-hosted-agent-version-a-measured-hill-climb)).
 
-**Pre-checks:** re-run readiness; recheck the MAI training and hosting rates; read [evidence/lab04/README.md](../../evidence/lab04/README.md) first.
+**Pre-check:** from the repository root, `.\.venv\Scripts\python.exe -m pytest labs/lab03_agents/tests -q` passes (128 tests in about two minutes on 16 Dec). It drives the real agent loop with fake specialists, so it calls no model.
 
-**What to say:** "RFT trains on a reward from hidden tests on finance functions. Training completed here, but validation reward fell. Keep that telemetry separate from the deployed test result."
+**What to click:** the workshop home page, scroll to **Hill-climb board**, and open the card for the team's lab (Card disputes, Settlement exceptions, Complaints and notices, or Claims and submissions). Open its **evidence** link to show the gate report, then the lab's hill-climb chart: [3A](../../evidence/v2/hc5/3A/hillclimb.png), [3B](../../evidence/v2/hc5/3B/hillclimb.png), [3C](../../evidence/v2/hc5/3C/hillclimb.png) or [3D](../../evidence/v2/hc5/3D/hillclimb.png).
 
-**Numbers:** the first attempt failed with no model and 0.000 billed hours, because the service required a grader pass threshold. The one authorized corrected retry succeeded. Mean reward on ten validation tasks fell from 0.8961 at step 0 to 0.7986 at final step 5. These aggregate means support no paired significance test. The service reports 1.250 billed hours, or USD 50.00 at the dated Developer rate, before hosting and inference ([telemetry](../../evidence/lab04/t75-retry1/telemetry.json), [accounting](../../evidence/lab04/t75-retry1/accounting-summary.json)). On the 20 frozen tasks, the tuned deployment passed 20 of 20 (Wilson 95% interval 83.9% to 100.0%), and so did the frontier reference. Both passed all 10 ordinary and all 10 realistic-style tasks ([scorecard](../../evidence/lab04/scorecard.md)).
+**What to say (all four):** "Agent Optimizer proposes changes to the instructions, the tool descriptions or the model, scored on a small optimizer split. The decision is made on development cases it never saw, with paired intervals and the same gates as the model lane. A tuned-adapter rung was planned and not run: no adapter was trained within its time-box, so no tuned-adapter gain is claimed" ([Agent Optimizer](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview); [3A ledger](../../evidence/v2/hc5/3A/ledger.md)).
 
-**Then say:** "Both models passed every task, so this test set is too easy to show a difference. The base model could not be deployed, so there is no base score, and the frontier is a different model. None of this shows a fine-tuning gain." A harder round-2 task set is planned for that reason; see [Round 2 results](#round-2-results).
+**What to say (3A):** "The optimizer's best candidate rewrote the tool descriptions. On development, correct straight-through stayed at 10.6%, +0.0 points (-1.2 to +1.5), and on two cases it raised a clock flag less often. Two gates failed, so the baseline stays" ([3A gates](../../evidence/v2/hc5/3A/gates.md)).
 
-**What to point at:** the MAI landscape table in the guide: what is self-service today, and what goes through an engagement.
+**What to say (3B):** "Here the rules, not the models, set the limit: with perfect specialists only 2 of 120 cases could go straight through, and the baseline agent's rate, 1.7%, equals that ceiling. So read ticket accuracy, 76.7%, and escaped errors, 0.0%" ([3B gates](../../evidence/v2/hc5/3B/gates.md)). Say the scope limit in one clause: two of the 43 primary break codes are left out, because a rejected instruction never reaches matching. Then the optimizer rung: "Its best candidate swapped the orchestrator for the larger gpt-5.4. On development, correct straight-through stayed at the ceiling, ticket accuracy moved -1.7 points with a 95% interval of -5.0 to +1.7, so no significant difference, and schema validity fell from 98.9% to 98.3%. Two gates failed, so the baseline stays, and the bigger model cost USD 0.096 a case against 0.035. When the rules set the ceiling, a bigger model only adds cost" ([3B gates, R1 section](../../evidence/v2/hc5/3B/gates.md)).
 
-**Fallback:** the notebook's review mode (`CLOUD_ACTION = None`). Never show a pass rate that does not exist.
+**What to say (3C):** "The first agent here that releases cases. Each fold's release policy was set to reach 95% precision on the other four folds, and it met that target in every fold. On the tickets it actually released, 63 of 64 were correct: 98.4%, with a 95% interval of 94.7% to 100%. One fold, 13 of 14, came in at 92.9%, which is why we report the measured number and not the target. Correct straight-through is 28.0% against a 34.7% ceiling, and each accepted case costs about USD 0.105. Issue codes are not scored, because these complaint rows carry no linked code gold, so this result leaves out the hardest part" ([3C gates](../../evidence/v2/hc5/3C/gates.md); [released tickets per fold](../../evidence/v2/hc5/3C/R0-development.json)). Then the optimizer rung: "Its best candidate rewrote the instructions. Correct straight-through rose 4.0 points, with a 95% interval of +0.9 to +7.6, so the improvement gate passed. But on 3 cases it raised the clock and notice flags less often, so the flag gate failed and the baseline stays. A real gain on one metric does not outweigh a dropped escalation" ([3C gates, R1 section](../../evidence/v2/hc5/3C/gates.md)).
 
-**Clean-up:** follow the exact-run cleanup in the [Lab 4 guide](../labs/lab04.md), then inspect `evidence/lab04/t75-retry1/artifact-cleanup.json` and the resource ledger. The first attempt's cleanup receipts stay separate.
+**What to say (3D):** "Claims reach 35.6% correct straight-through against a 48.0% ceiling, and every submission goes to a person by design. Escaped errors are 5.6%, so nothing is released. None of the optimizer's three candidates beat the baseline, so there was nothing new to measure" ([3D gates](../../evidence/v2/hc5/3D/gates.md)). If asked about the claim tickets: they are scored against the tickets the tools can produce, because no coder proposes peril codes; against the full business ticket, 10.2% match.
+
+**Fallback:** the participant path above is already read-only: the offline tests and the saved reports. Do not create hosted agents or deployments in the room; the build's are recorded in the [serving receipts](../../evidence/v2/hc5/serving/). For a planned live demo, deploy the day before with 3A step 12, and delete the agent, its role assignment and its deployments the same day, recording each deletion in [RESOURCES.md](../../evidence/RESOURCES.md).
+
+**Common errors:** an HTTP 500 on the first call usually means the agent's Foundry User role is missing or has not propagated, or the package is missing a schema or prompt (in the build, a package missing one coder's files failed this way). `azd ai agent optimize deploy` is refused for a code-deployed agent: use `azd ai agent optimize apply`, then `azd deploy` ([route receipt](../../evidence/v2/hc5/R1-optimizer-route.json)). A rung run that stops part-way resumes with the same command; a changed agent version stops the resume by design.
+
+### Day 2, 11:30 Lab 4 MAI hill-climb
+
+**Timing:** 60 minutes: MAI-2 hands-on for 45 minutes, then a 15-minute MAI-3 demo. **Guides:** [MAI-2](../mai/mai-02-fine-tune-mai-code-with-rft.md) and [MAI-3](../mai/mai-03-mai-agent-hill-climb.md). **Background:** the [Lab 4 guide](../labs/lab04.md), which records the first MAI fine-tuning run. **Notes:** [Lab 4 notes](lab04-notes.md).
+
+**Pre-checks:** re-run readiness. From the repository root, `.\.venv\Scripts\python.exe -m pytest labs/mai02/tests -q` passes (11 tests, about 15 seconds in the build) and `.\.venv\Scripts\python.exe -m pytest labs/mai03/tests/test_agent_loop.py labs/mai03/tests/test_run_tests.py -q` passes (20 tests, a few seconds). Read the [T79 evidence pack](../../evidence/lab04/t79/README.md) and the [MAI-3 dispositions](../../evidence/v2/hc6/dispositions.md) first.
+
+**Where to click:** in VS Code, open `labs/mai02/mai02_rft_mai_code.ipynb`, select **Select Kernel**, then **Python Environments**, then the workshop `.venv`. Run the cells in order with **Shift+Enter**; each notebook section is one numbered Do step in MAI-2. For the MAI-3 demo, open the site's hub, the **MAI models** tab, then **MAI-3: MAI agent hill-climb**. Show the result box at the top, then the rungs table, then the [ledger chart](../../evidence/v2/hc6/ledger/hillclimb.png) and the [gate report](../../evidence/v2/hc6/ledger/gates.md).
+
+**What to say (MAI-2):** "Reinforcement fine-tuning learns from a grader, not from example answers. MAI-Code-1.1-Flash cannot be deployed untuned, so the base score is the training job's own Step 0 evaluation, on the same 40 frozen tasks with the same grader, paired per task."
+
+**Numbers (MAI-2):** the base at Step 0 passed 17 of 40 frozen test tasks (42.5%); the tuned model at the final step passed 16 of 40 (40.0%). The paired difference is -2.5 points (95% interval -12.5 to +5.0): no significant difference ([scorecard](../../evidence/lab04/t79/main2/scorecard.json)). The build's training run cost USD 900 ([spend log](../../evidence/SPEND.md)). Serving lesson: with role `system` and no reasoning effort, 39 of 40 answers spent every token on reasoning and returned nothing; role `developer` with effort `low` let every answer finish ([MAI-2, serving the tuned model](../mai/mai-02-fine-tune-mai-code-with-rft.md#serving-the-tuned-model-the-lesson)).
+
+**Then say:** "No significant difference is a result, and we report it. The first task set was too easy: the tuned model and a different frontier reference both passed 20 of 20, and there was no base score. The second set was built to leave headroom, and RFT still did not move it. Keep the base and look for a better lever."
+
+**What to say (MAI-3):** "We climb the whole agent: model, instructions, tool and reasoning setting. A rung is promoted only when it beats the incumbent on development with a paired interval and passes the gates."
+
+**Numbers (MAI-3):** the baseline agent scored a mean repair reward of 0.400 on 40 development tasks with 3 rollouts. Gate 1 failed (60 percent of attempts failed, above the 25 to 50 percent band), so the RFT rung was skipped. Agent Optimizer's one candidate scored 0.425: +0.025 (-0.050 to +0.100), no significant difference, rejected at G2 and G3. Swapping the model to MAI-Code-2-Flash gave 0.490 (+0.091, interval -0.017 to +0.199), no significant difference; MAI-Thinking-1 gave 0.117, lower. Nothing was promoted, so the baseline stays, and the sealed final check was not run. All of these are synthetic development-set results ([dispositions](../../evidence/v2/hc6/dispositions.md)).
+
+**Then say:** "The model swaps are comparators, not candidates. We saw them on the same development rows, so choosing one would need a held-out check this lane does not have."
+
+**What to point at:** what you can tune and what you can only call, in [MAI-1](../mai/mai-01-meet-the-mai-models.md); MAI-2's serving table.
+
+**Fallback:** every MAI-2 and MAI-3 step runs offline from committed evidence, with no Azure sign-in. If a kernel fails, show the rendered notebooks on the site (**Notebooks (read-only)**, then MAI-2 or MAI-3). Never show a score the evidence does not contain.
+
+**Clean-up:** none for the session: it creates no Azure resource. The build's MAI deployments, hosted agent and role assignment are recorded as deleted in the [resource ledger](../../evidence/RESOURCES.md).
 
 ### Day 2, 13:15 Lab 5 Serving choices
 
@@ -401,9 +463,11 @@ Use `lab03d_claims` and `--lab 3d` for 3D.
 
 **Timing:** 75 minutes. **Template:** [decision record](../capstone/decision-record.md). **Model answer:** [worked example](../capstone/worked-example.md).
 
-**What to say:** "Fill in one record for one workflow. Every number links to an evidence file. Choose for each step: keep the prompt, add retrieval, tune the extractor, tune the coder, or stop."
+**What to say:** "Fill in one record for one workflow. Every number links to an evidence file. Choose for each step: keep the prompt, add retrieval, tune the extractor, tune the coder, or stop." Then: "Under section 7, fill in the climb behind each decision: one row per attempt from your ledger, the gate that decided it, and the priced reason to stop or go on. A rung you did not run says so."
 
-**What to watch for:** a claimed improvement whose interval includes zero; a synthetic score with no realistic result beside it; success thresholds set after seeing the results.
+**What to click:** the worked example's [climb behind each decision](../capstone/worked-example.md#the-climb-behind-each-decision): an extraction climb that stopped at G1 because the base had no headroom, and coding rungs that were not completed. Point out that no gain is claimed for either, and that the decisions above it still rest on the earlier paired comparison.
+
+**What to watch for:** a claimed improvement whose interval includes zero; a synthetic score with no realistic result beside it; success thresholds set after seeing the results; a ledger that lists only the attempts that worked.
 
 ### Day 2, 16:30 Readouts and next steps
 
@@ -427,17 +491,17 @@ $py = ".\.venv\Scripts\python.exe"
 
 ## Round 2 results
 
-> **Round 2 results: not yet available (12 December 2026).** This section is the only place for round-2 numbers. Until a row below links to an approved evidence pack, teach from round 1 only.
-
-A second training round is under way. For the four Lab 1 and Lab 2 packs it uses a larger, more varied training set (2,400 training and 200 validation items per pack), with epochs and learning rate chosen on validation data only. It is scored on the same frozen test sets and realistic sets as round 1, plus a sealed realistic set (round-2 plan (internal build note omitted)). For Lab 4, a harder code-repair task set is planned, because in round 1 both models passed every task.
+> **Round 2 results (updated 16 December 2026).** Round 2 is published for two packs only: Track A extraction and Track B coding, in the [scoped round-2 scorecard](../../evidence/round2/scorecard.md) (on the site: Results, Round 2). The other two packs were outside that scoped measurement. The untuned model ran on Managed Compute and the tuned model serverless, so say "the model you can run without fine-tuning compared with the model you run after fine-tuning". Round 3 closed time-boxed on 17 December 2026: A-code selected epoch 2 on validation data, A-extract and B-code are `fallback_required`, and B-extract's grid is incomplete. The A-code held-out comparison captured the untuned model (100 of 100 sealed-v3 items) but no tuned answers, so round 3 claims no gain, no-gain result or regression ([final round-3 report](../../evidence/round3/RESULTS-R3.md)).
 
 | Lab | Round 1 result (stays as published) | Round 2 result |
 |---|---|---|
-| Lab 1 | [Lab 1 session](#day-1-1315-lab-1-document-to-data-extraction) | Not yet available |
-| Lab 2 | [Lab 2 session](#day-1-1515-lab-2-large-taxonomy-coding) | Not yet available |
-| Lab 4 | [Lab 4 session](#day-2-1130-lab-4-mai-fine-tuning) | Not yet available |
+| Lab 1 | [Lab 1 session](#day-1-1315-lab-1-document-to-data-extraction) | Track A extraction: [scoped round-2 scorecard](../../evidence/round2/scorecard.md). Track B: not measured in round 2 |
+| Lab 2 | [Lab 2 session](#day-1-1515-lab-2-large-taxonomy-coding) | Track B coding: [scoped round-2 scorecard](../../evidence/round2/scorecard.md). Track A: not measured in round 2 |
+| Lab 4 | [Lab 4 guide](../labs/lab04.md): the first run, tuned 20 of 20, no base score | [MAI-2](../mai/mai-02-fine-tune-mai-code-with-rft.md): no significant difference on 40 frozen tasks; taught in the [Lab 4 session](#day-2-1130-lab-4-mai-hill-climb) |
 
-When round-2 results arrive, keep the same rules: put the round-1 result beside the round-2 result, report runs that did not improve, claim an improvement only when the paired 95% interval excludes zero, and put the realistic-set result beside every synthetic score.
+For the V2 same-serving climb on gpt-oss-120b, use the hub's **Hill-climb board**: it shows each rung's status with its evidence, including the rungs that were time-boxed.
+
+Keep the same rules for every round: put the round-1 result beside the later result, report runs that did not improve, claim an improvement only when the paired 95% interval excludes zero, and put the realistic-set result beside every synthetic score.
 
 ## After the event: clean-up
 

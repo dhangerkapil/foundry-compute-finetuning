@@ -6,6 +6,13 @@ Participant guides: [Lab 3A disputes](../labs/lab03a.md) and
 `labs/lab03b_settlement/rules.py`. Evidence: [3A](../../evidence/lab03a/README.md)
 and [3B](../../evidence/lab03b/README.md).
 
+**Hosted agent hill-climb (V2).** Each guide now ends with the same workflow run as a
+Microsoft Foundry hosted agent, improved one measured step at a time. Teams spend the
+last 15 minutes of their lab reading its gate report; deploying and measuring a rung is
+facilitator-only or optional. Talk tracks, the pre-check and common errors are in the
+[runbook](RUNBOOK.md#both-tracks-the-hosted-agent-hill-climb), and each lab's rung
+statuses are on the hub's hill-climb board.
+
 ## Current build state (11 December 2026)
 
 - **Measured, base and tuned.** Both labs ran end to end in our test subscription on the

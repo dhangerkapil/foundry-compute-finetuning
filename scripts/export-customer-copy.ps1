@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Create a clean customer folder with a lossless data archive and a size report.
+Create a workshop core, an offline evidence and data supplement, and a size report.
 .EXAMPLE
 pwsh -File scripts/export-customer-copy.ps1 -Destination outputs/customer-copy
 #>
@@ -10,7 +10,8 @@ param(
     [string] $Python = '',
     [string] $Revision = '',
     [string] $PngProofMatrix = '',
-    [string] $PngProofSha256 = ''
+    [string] $PngProofSha256 = '',
+    [switch] $SingleFolder
 )
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path -Parent $PSScriptRoot
@@ -24,7 +25,8 @@ if ([string]::IsNullOrWhiteSpace($Python)) {
 if ([string]::IsNullOrWhiteSpace($Destination)) {
     $Destination = Join-Path $sourceRoot 'outputs/customer-copy'
 }
-$exportArguments = @((Join-Path $PSScriptRoot 'customer_copy.py'), 'export', '--source', $sourceRoot, '--destination', $Destination)
+$script = if ($SingleFolder) { 'customer_copy.py' } else { 'customer_delivery.py' }
+$exportArguments = @('-B', (Join-Path $PSScriptRoot $script), 'export', '--source', $sourceRoot, '--destination', $Destination)
 if (-not [string]::IsNullOrWhiteSpace($Revision)) {
     $exportArguments += @('--revision', $Revision)
 }
@@ -34,6 +36,7 @@ if ($hasPngMatrix -xor $hasPngHash) {
     throw 'Supply both -PngProofMatrix and -PngProofSha256 for the optional proved PNG fallback.'
 }
 if ($hasPngMatrix) {
+    if (-not $SingleFolder) { throw 'PNG proof applies only to -SingleFolder. The split delivery keeps original PNG files.' }
     $exportArguments += @('--png-proof-matrix', $PngProofMatrix, '--png-proof-sha256', $PngProofSha256.ToLowerInvariant())
 }
 & $Python @exportArguments

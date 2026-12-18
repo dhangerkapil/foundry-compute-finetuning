@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "offline-managed-workload-forecast",
+  "decision": "Q172",
+  "workload_reference": {
+    "path": "evidence/round3/managed/fsi-lab03-a-code-base-107a/workload.json",
+    "sha256": "da9dbe7dbc0d4453f72582522e97fd745459ee10ec7e046e18119238c69d22de"
+  },
+  "forecast": {
+    "request_count": 400,
+    "concurrency": 1,
+    "estimated_inference_seconds": 3264.2132869334896,
+    "required_seconds": 5117.055944320187,
+    "available_seconds": 7200,
+    "fits": true,
+    "basis": "Q172 provisional A-code basis: J1022 captured 300 validation inference timings on gpt-oss-20b asset version 10 and one A100_80GB; the mean is 8.160533217333723 seconds. J1858 independently reproduced this mean with zero cloud calls. Sources: evidence/round3/t107/managed-latency-prior.json and evidence/round3/t107/managed-latency-verification.json. historical concurrency 12, cap 16384, no explicit reasoning. Current serial ARM identity checks and the registered reasoning/cap 8192 are UNMEASURED. The existing forecast and remaining-window capture_preflight remain authoritative.",
+    "limitation": "Planning estimate with 20% inference headroom, not a runtime guarantee"
+  },
+  "cloud_calls": 0,
+  "hosting_prepared": false,
+  "heldout_opened": false,
+  "selection_exists": false,
+  "admission_hold": "Commit a qualified A-code selection, reserve the existing owner/guard/capture job slots, and recheck live quota before starting the existing managed owner. No B-code workload is frozen."
+}

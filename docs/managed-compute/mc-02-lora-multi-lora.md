@@ -5,6 +5,8 @@ description: "How LoRA adapters are served on Managed Compute in Microsoft Found
 
 # MC-2: LoRA adapters and multi-LoRA serving
 
+**Offline replay** uses the [workshop Python environment](../../setup/README.md) and the recorded scores and deployment history. Keep `RUN_LIVE = False` to run it without adapters, GPU quota or charges. The estimates and prerequisites below apply to a live run.
+
 **Time:** 60 minutes (15 to read, 35 to 50 to run the notebook, most of it waiting for the GPUs)  
 **Estimated cost:** about USD 9 to 13 per run (USD 11.06 and 8.78 in the two build runs): two H100 80 GB GPUs at USD 7.91 per GPU-hour each, from create to delete. The adapters add no separate meter ([spend log](../../evidence/SPEND.md)).  
 **Prerequisites:** [MC-1](mc-01-deploy-and-call.md); at least 2 GPUs of Global H100 80 GB Managed Compute quota; one to eight LoRA adapters registered in your Foundry project and trained on `gpt-oss-120b` version 7 (see [Which adapters to use](#which-adapters-to-use)); the workshop Python environment from [setup](../../setup/README.md).  
@@ -150,9 +152,18 @@ Target provisioning took 21 and 27 minutes in two build runs, each adapter about
 
 ## Do
 
-Open [`labs/mc02/mc02_lora_multi_lora.ipynb`](../../labs/mc02/mc02_lora_multi_lora.ipynb) in VS Code or Jupyter
-with the workshop's `.venv` kernel, from the `labs/mc02` folder. Set `MC_EXECUTE=1` and `MC_APPROVE_BILLABLE=1` in
-the terminal before you start Jupyter. Each step below is one section of the notebook; the saved outputs are from the build run.
+Open [the MC-2 notebook](../../labs/mc02/mc02_lora_multi_lora.ipynb) in VS Code or Jupyter
+with the workshop's `.venv` kernel from the `labs/mc02` folder.
+
+**Replay offline** Leave `RUN_LIVE = False` in the setup cell and run every step.
+Check the saved deployment names, recompute the [scores and gates](../../evidence/v2/mc/mc02/scores.json)
+from [300 recorded calls](../../evidence/v2/mc/mc02/rows.jsonl), then verify that both
+adapters were removed before the target. The replay is free. You need no GPU or registered adapters.
+
+**Run live** The instructions below describe a live session. Before starting Jupyter,
+set `MC_EXECUTE=1` and `MC_APPROVE_BILLABLE=1` in the terminal and configure your adapters.
+Set `RUN_LIVE = True` in the first code cell. Keep live mode on through Step 6,
+including if you restart the kernel to clean up. The saved cell outputs show the original live run.
 
 ### 1. Plan and check the base
 

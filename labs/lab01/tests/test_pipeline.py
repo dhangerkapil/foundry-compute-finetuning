@@ -177,6 +177,8 @@ def test_expired_incomplete_gate_never_waits_or_admits(pipeline_fixture, monkeyp
 
 
 def test_pending_notice_does_not_repost(tmp_path, monkeypatch):
+    (tmp_path / ".agents/coord").mkdir(parents=True)
+    monkeypatch.setattr(pipeline, "ROOT", tmp_path)
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     state = {"gate": {}, "notices": {"T900": "pending"}}
     monkeypatch.setattr(pipeline.subprocess, "run", lambda *a, **k: pytest.fail("reposted unknown notice"))
@@ -219,6 +221,7 @@ def test_transient_managed_receipt_lock_still_completes_gate(tmp_path, monkeypat
 @pytest.mark.parametrize("failure", [False, True])
 def test_lease_release_is_best_effort_and_journalled_once(tmp_path, monkeypatch, failure):
     (tmp_path / ".agents/coord").mkdir(parents=True)
+    monkeypatch.setattr(pipeline, "ROOT", tmp_path)
     import subprocess
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     calls = []

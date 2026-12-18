@@ -1,6 +1,6 @@
 # Capstone worked example: card dispute intake (Track A)
 
-This is the [decision-record template](decision-record.md) filled in from the workshop's real evidence. Every measured number links to the evidence file it came from. The evidence was produced in the build environment on 10 and 11 December 2026. Numbers marked **assumed** are inputs a real team replaces with its own.
+This is the [decision-record template](decision-record.md) filled in from the workshop's real evidence. Every measured number links to the evidence file it came from. The workflow comparison behind sections 1 to 7 was produced in the build environment on 10 and 11 December 2026. The climb table in section 7 adds two later records: the round-2 training runs of 12 December and the gpt-oss-120b calibration of 15 December 2026 (UTC). Numbers marked **assumed** are inputs a real team replaces with its own.
 
 Read it as a model answer for the capstone, not as advice for any real bank. The data is synthetic, and workshop numbers are smoke tests (plan, section 7 (internal build note omitted)).
 
@@ -114,6 +114,17 @@ No case is accepted automatically: straight-through is 0% in both runs. The mode
 | End to end | **Do not switch on straight-through yet** | Gate precision 88.1%, below the 95% target | Gate precision at or above 95% on 300 or more cases agreed in advance |
 
 Source: [3A priced decision](../../evidence/lab03a/README.md#priced-decision-for-each-step-measured).
+
+### The climb behind each decision
+
+The decisions above rest on the earlier paired comparison, in which the untuned model ran on Managed Compute and the tuned model serverless. The build's same-serving climb on gpt-oss-120b recorded the following for the same Track A extract and code steps. No adapter was trained, so it adds no gain and changes none of the decisions above; it shows what the ledger section of a record looks like.
+
+| Step | Rung | Decision | The gate that decided it | Cost of the rung | Priced reason |
+|---|---|---|---|---|---|
+| Extract | Round-2 SFT recipes on gpt-oss-20b (cross-serving) | Historical only | Gates not evaluated: the runs had no repeats and no five-split contract ([a-extract ledger](../../evidence/v2/hc3/a-extract/ledger.md)) | About USD 55.78 to train the three pilot recipes, a token-based estimate; validation hosting is extra ([spend ledger](../../evidence/SPEND.md)) | Measurements to learn from, not a gate decision; an MVP spend needs a gated climb |
+| Extract | R0, untuned gpt-oss-120b on one LoRA target | Stop: no headroom | G1: structured field F1 0.908 on 300 synthetic development cases, at or above 0.90 ([slot 2 gates](../../evidence/v2/hc4/slots/slot-2/gates.md)) | About USD 40 for one calibration that scored five packs on the same target: USD 24.71 hosting (93.7 minutes on 2 H100 GPUs) and USD 15 Content Safety, both estimates ([calibration](../../evidence/v2/hc4/CALIBRATION.md), [spend ledger](../../evidence/SPEND.md)) | No training spend: there is no measured gap on this data to buy back. The realistic set was not run |
+| Code | R0, untuned gpt-oss-120b on one LoRA target | Hold: admission invalid | G1 not admitted: one empty final answer in 900 observations broke the frozen admission rule ([slot 4 gates](../../evidence/v2/hc4/slots/slot-4/gates.md)) | Shared with the Extract R0 row: the same calibration | Rerun R0 before pricing any coder training |
+| Code | R2 SFT and R3 RFT adapters | Not completed (time-boxed) | No training job was created ([slot outcomes](../../evidence/v2/hc4/slot-outcomes.md)) | USD 0: no job created | No gain claimed |
 
 ## 8. The 12-week MVP plan
 

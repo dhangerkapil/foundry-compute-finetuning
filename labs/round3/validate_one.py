@@ -78,8 +78,21 @@ def lock(path):
 
 
 def failure(phase, error):
-    # Never publish exception messages, requests, settings or tracebacks.
-    return {"phase": phase, "error_type": type(error).__name__}
+    # Publish source locations only, never messages, locals or formatted traces.
+    frames, trace = [], error.__traceback__
+    root = ROOT.resolve()
+    while trace is not None:
+        code = trace.tb_frame.f_code
+        try:
+            path = Path(code.co_filename).resolve()
+            if path.is_relative_to(root) and path.is_file():
+                frames.append({"file": path.relative_to(root).as_posix(),
+                               "function": code.co_name, "line": trace.tb_lineno})
+        except (OSError, ValueError):
+            pass
+        trace = trace.tb_next
+    return {"phase": phase, "error_type": type(error).__name__,
+            **({"frames": frames} if frames else {})}
 
 
 def reference(path, root):
@@ -91,9 +104,10 @@ def unchanged(root, source_hashes):
         raise ValueError("Committed validation implementation changed")
 
 
-def preflight(settings, cid, root, available_seconds):
+def preflight(settings, cid, root, available_seconds, *, capacity=100):
     """Offline admission and planning only. No deployment can precede this."""
     enabled(root)
+    host.hosting_options(capacity=capacity)
     pack, _ = host.candidate(cid)
     source_paths = sources_for(cid, root=root)
     source_hashes = {name: hash_file(root / name) for name in source_paths}
@@ -123,24 +137,26 @@ def preflight(settings, cid, root, available_seconds):
     local, _ = capture.paths(cid, root=root)
     for index in (0, 1):
         capture.assert_resolved(local / f"sample{index}")
-    forecast = host.pacing_preflight(records, CAPACITY_100_LIMITS,
+    assumed_limits = [{**row, "count": row["count"] * capacity // 100} for row in CAPACITY_100_LIMITS]
+    forecast = host.pacing_preflight(records, assumed_limits,
         options=spec["request_options"][pack], samples=2,
         available_seconds=min(host.LIFETIME - host.READINESS_TIMEOUT - host.CLEANUP_MARGIN,
                               available_seconds - host.READINESS_TIMEOUT))
     if not forecast["fits_remaining_window"]:
-        raise ValueError("Capacity-100 forecast cannot fit both samples before cleanup")
+        raise ValueError(f"Capacity-{capacity} forecast cannot fit both samples before cleanup")
     unchanged(root, source_hashes)
     return {"lineage": lineage, **registration, "source_hashes": source_hashes,
             "implementation_commits": source_commits,
             "validation_records_sha256": canonical_hash([r["binding_sha256"] for r in records]),
-            "capacity_100_forecast": {**forecast,
-                "quota_assumption": CAPACITY_100_LIMITS,
+            f"capacity_{capacity}_forecast": {**forecast,
+                "quota_assumption": assumed_limits,
                 "quota_basis": "Conservative planning assumption from prior capacity-100 observations; "
                                "capture's live ARM quota preflight remains authoritative"}}
 
 
 class Owner:
-    def __init__(self, settings, cid):
+    def __init__(self, settings, cid, *, owner_task="T83", sku="GlobalStandard", capacity=100):
+        self.options = host.hosting_options(owner_task, sku, capacity)
         self.done = threading.Event()
         self.error = None
         self.thread = threading.Thread(target=self._run, args=(settings, cid),
@@ -148,7 +164,11 @@ class Owner:
 
     def _run(self, settings, cid):
         try:
-            host.run(settings, cid)
+            if self.options == host.hosting_options():
+                host.run(settings, cid)
+            else:
+                host.run(settings, cid, owner_task=self.options["execution_owner"],
+                         sku=self.options["sku"]["name"], capacity=self.options["sku"]["capacity"])
         except BaseException as error:
             self.error = failure("host", error)
         finally:
@@ -341,8 +361,10 @@ def finish_host(settings, cid, owner, root, deadline):
     return result
 
 
-def run(settings, cid, *, concurrency=4, root=ROOT, max_seconds=MAX_RUNTIME):
+def run(settings, cid, *, concurrency=4, root=ROOT, max_seconds=MAX_RUNTIME,
+        owner_task="T83", sku="GlobalStandard", capacity=100):
     host.candidate(cid)
+    options = host.hosting_options(owner_task, sku, capacity)
     if (type(max_seconds) not in (int, float) or not math.isfinite(max_seconds)
             or not 0 < max_seconds <= MAX_RUNTIME):
         raise ValueError("Runtime must be positive and no more than 250 minutes")
@@ -358,16 +380,18 @@ def run(settings, cid, *, concurrency=4, root=ROOT, max_seconds=MAX_RUNTIME):
         "started_at": host.date(started), "max_runtime_seconds": max_seconds,
         "samples": [{"sample_index": i, "status": "not_started"} for i in (0, 1)],
         "failures": [], "cleanup": {"status": "not_started", "confirmed_absent": False}}
+    if options != host.hosting_options():
+        receipt.update(options)
     owner, phase = None, "preflight"
     with lock(local / "lifecycle.lock"):
         try:
-            binding = preflight(settings, cid, root, work_deadline - time.monotonic())
+            binding = preflight(settings, cid, root, work_deadline - time.monotonic(), capacity=capacity)
             receipt["binding"] = binding
             if time.monotonic() >= work_deadline:
                 raise TimeoutError("Preflight exhausted the validation work budget")
             phase = "host_start"
             unchanged(root, binding["source_hashes"])
-            owner = Owner(settings, cid)
+            owner = Owner(settings, cid, owner_task=owner_task, sku=sku, capacity=capacity)
             owner.start()
             phase = "readiness"
             wait_ready(cid, owner, work_deadline)
@@ -377,7 +401,8 @@ def run(settings, cid, *, concurrency=4, root=ROOT, max_seconds=MAX_RUNTIME):
                 error = run_capture(settings, cid, index, concurrency, root,
                                     binding["source_hashes"], owner, work_deadline)
                 if error:
-                    receipt["failures"].append({"phase": phase, "error_type": error["error_type"]})
+                    receipt["failures"].append({"phase": phase, "error_type": error["error_type"],
+                        **({"frames": error["frames"]} if "frames" in error else {})})
                     receipt["samples"][index]["status"] = "failed"
                     break
                 receipt["samples"][index] = sample_receipt(cid, index, binding, root)
@@ -409,9 +434,13 @@ def main():
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--env-file", default=".env")
+    parser.add_argument("--owner-task", choices=("T83", "T107"), default="T83")
+    parser.add_argument("--sku", choices=("GlobalStandard", "DeveloperTier"), default="GlobalStandard")
+    parser.add_argument("--capacity", type=int, default=100)
     args = parser.parse_args()
     try:
-        value = run(Settings.load(capture.env_file_path(args.env_file, root=ROOT)), args.candidate, concurrency=args.concurrency)
+        value = run(Settings.load(capture.env_file_path(args.env_file, root=ROOT)), args.candidate,
+                    concurrency=args.concurrency, owner_task=args.owner_task, sku=args.sku, capacity=args.capacity)
         print(json.dumps({k: value[k] for k in ("candidate_id", "status", "receipt", "failures", "cleanup")}), flush=True)
         raise SystemExit(0 if value["status"] == "complete" else 1)
     except Exception as error:

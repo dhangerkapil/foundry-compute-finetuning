@@ -137,6 +137,8 @@ def dispatch_plan_check(reference, plan, snapshot, *, root=ROOT):
         "evidence/round3/preregistration.json": plan["preregistration_sha256"],
         plan["selection_reference"]["path"]: plan["selection_reference"]["sha256"],
         **plan["source_hashes"]}
+    if plan.get("scope_decision"):
+        bindings[plan["scope_decision"]["path"]] = plan["scope_decision"]["sha256"]
     if any(hash_file(heldout._path(root, relative)) != sha for relative, sha in bindings.items()):
         raise ValueError("Frozen plan, source changed, or registration/selection bytes changed")
     if set(snapshot) != set(plan["validation_candidate_files"]):
@@ -207,12 +209,13 @@ def record_spend(plan, pack, split, role, records, *, root=ROOT):
     input_estimate = sum(len(json.dumps(r["messages"], ensure_ascii=False).encode()) / 2 for r in records)
     output_estimate = len(records) * plan["packs"][pack]["options"]["max_completion_tokens"]
     estimate = (input_estimate * rate["input_per_million"] + output_estimate * rate["output_per_million"]) / 1e6
-    marker = f"<!-- T83 heldout {plan['id']} {pack} {split} {role} -->"
+    owner_task = plan.get("execution_owner", "T83")
+    marker = f"<!-- {owner_task} heldout {plan['id']} {pack} {split} {role} -->"
     with resource_lock("spend.lock"):
         path = root / "evidence/SPEND.md"
         raw = path.read_bytes()
         if marker.encode() not in raw:
-            addition = (f"\n{marker}\n- {stamp()}: T83 `{plan['id']}/{pack}/{split}/{role}`, "
+            addition = (f"\n{marker}\n- {stamp()}: {owner_task} `{plan['id']}/{pack}/{split}/{role}`, "
                         f"{len(records)} first requests, USD {estimate:.6f} planning estimate. "
                         "Input bytes/2 and maximum output budget; hosting logged by its owner. "
                         "[Dated rate](lab00/prices.json). Saved token telemetry supplies the capture receipt estimate.\n")
@@ -416,7 +419,7 @@ def report(reference, *, root=ROOT):
             cells, complete = {}, {}
             for role, model in cell["models"].items():
                 local, public = locations(plan, pack, split, role, root=root)
-                if model["status"] in {"historical", "unavailable"}:
+                if model["status"] in {"historical", "unavailable", "not_run"}:
                     cells[role] = deepcopy(model)
                     continue
                 if (public / "result.json").is_file():

@@ -1,0 +1,23 @@
+{
+  "task": "T97",
+  "reason": "The customer-copy confidentiality scan (scan_publish guid rule) blocked 384 service-generated tool-call ids in GUID form in this comparator episodes file. Each id is replaced by call_ plus the first 24 hex of the SHA-256 of the lower-case id: one-to-one and deterministic. No other field changed (final, final_sha256, row_sha256, score, outcome, case and repeat ids are identical). Re-gzipped as in labs/mai03/serving.py write_episodes (sort_keys, mtime=0). Decoded text round-trips losslessly; the compressed bytes differ by gzip implementation (zlib-ng here).",
+  "replaced_ids": 384,
+  "id_paths": [
+    "trace/[]/tool_calls/[]/id"
+  ],
+  "decoded_sha256": {
+    "before": "c24c1dbcf160b0df54fdc5af7e9d6f63f11da37998994f54e390e6a56a324b73",
+    "after": "f1219509fc1a43f484f043513add11cbf5f4aadaf96d466794aced2b82f2dd33"
+  },
+  "files": {
+    "evidence/v2/hc6/comparators/thinking1/development-2de8cc40f42804a5.episodes.jsonl.gz": {
+      "sha256_before": "bff1edf5a843e8fe2d299aec6a05237bd3d56e543327f0dd8919d75f4fbe9648",
+      "sha256_after": "1a8ed2c5414f5b2105b921250482d15312aad668d8fffccf5ae8ab3a4ce48127"
+    },
+    "evidence/v2/hc6/comparators/thinking1/development-2de8cc40f42804a5.json": {
+      "sha256_before": "c184ba614f9cbfcf75446a1b6f90bf3acbcb961a8e4849ebf88a24cb42d91876",
+      "sha256_after": "ee224267e7f575255325dd799bd3d1f5b5883df19ccf9097a17ccfa458eab243",
+      "change": "episodes_sha256 rebound"
+    }
+  }
+}

@@ -82,6 +82,44 @@ and run 2 rescores both models with
 harness in [harness/fsi_ft](../../harness/README.md) submits the SFT job and
 computes the paired interval.
 
+### The same-serving climb on gpt-oss-120b
+
+The steps below use the serverless gpt-oss-20b lane: the untuned base runs on
+Managed Compute and the tuned model serverless, so the serving path differs
+between them. The workshop's V2 method, the [hill-climbing
+machine](../concepts/m1-hill-climbing-machine.md), removes the serving
+difference. It deploys one LoRA-enabled gpt-oss-120b **target** on Managed
+Compute, calls the target's name for the untuned base and an adapter's name for
+each tuned model ([Deploy LoRA adapters on Managed
+Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute)),
+and climbs one rung at a time: R0 baseline, R1 prompt search, R2 SFT adapter, R3
+RFT adapter. Each step is gated (G1 to G7) and every attempt is written to a
+ledger.
+
+What the build recorded for banking intents:
+
+| Rung | What it does | Build outcome |
+|---|---|---|
+| R0 Baseline | Untuned gpt-oss-120b, called by the target's name, scored on the development split | Accuracy 0.813 (95% interval 0.770 to 0.855) on 300 cases, 600 observations; G1 headroom passed ([slot 1 gates](../../evidence/v2/hc4/slots/slot-1/gates.md)) |
+| R1 Prompt search | Proposes prompts on the optimizer split and gates the best one on development | Best challenger rejected on development; the original prompt stayed ([R1 disposition](../../evidence/v2/hc4/r1-90f/banking77/disposition.json)) |
+| R2 SFT adapter | One SFT adapter on the same target | Not completed (time-boxed): the launch failed before a job was created, so no adapter was trained ([slot outcomes](../../evidence/v2/hc4/slot-outcomes.md)) |
+
+**What this means for you.** The build trained no gpt-oss-120b adapter for this
+lab, so it claims no gain from this climb, and the working Do path below is
+still the gpt-oss-20b lane. The records still show the method at work: it
+measured the base with an interval, found headroom, and kept the original prompt
+when the challenger did not beat it on development. The training rung did not
+stop at a gate: its launch failed before any job was created, and the slot was
+then closed under the time box. For a same-serving before-and-after that ran end
+to end, with paired intervals and gates, see
+[MC-2](../managed-compute/mc-02-lora-multi-lora.md). The hub's hill-climb board
+shows every rung's status with its evidence. To build the target yourself on the
+engineer path, [MC-1, step
+2](../managed-compute/mc-01-deploy-and-call.md#2-plan-the-deployment) prints the
+Azure CLI `managed-compute-deployment create` command, and [MC-2, steps 2 to
+4](../managed-compute/mc-02-lora-multi-lora.md#2-create-the-target) create a
+LoRA target, deploy adapters and call each by name.
+
 ### Design choices and trade-offs
 
 - **Score the base before training.** Rejected: training first and reading

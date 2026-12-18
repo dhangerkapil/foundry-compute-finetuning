@@ -7,7 +7,7 @@ Python environment; approved preview access only for the facilitator's live
 run. Open [the notebook](../../labs/lab06/lab06_optional.ipynb).
 
 **Integration demonstration: mechanics only, no quality claim.** The workshop
-lead approved this boundary (Q157/F908). The full before/after quality evidence
+sets this boundary on purpose. The full before/after quality evidence
 pack is outside this demonstration's scope. Its two-item validation is
 selection telemetry, **not a quality result**.
 
@@ -101,13 +101,15 @@ five-split gates. See [reading the evidence](../concepts/04-reading-the-evidence
 
 The dated [status receipt](../../evidence/v2/hc10/status.json) records what was
 actually exercised for this workshop. Access is specific to the account,
-model and route; check it before each delivery.
+model and route; check it before each delivery. The workshop's dated
+[platform status table](../platform-status.md#previews) carries the same rows
+beside the other platform checks.
 
 | Route | Delivery | Public access or next step |
 |---|---|---|
 | Programmed Training | Integration completed on 15 December 2026: 28 samples, two optimizer calls and three validation points. No learning signal; see the observed result below. | [Training access request](https://aka.ms/foundry-interactive-training-signup) |
 | Frontier Tuning | Public-source talk track; approval for this workshop is unverified | [Preview sign-up](https://aka.ms/frontiertuning), linked by the [public announcement](https://devblogs.microsoft.com/microsoft365dev/frontier-tuning-opens-to-more-customers-with-new-tools-for-your-teams/) |
-| Imported weights on Managed Compute | Talk track; no supported generic import route established by the checked public docs | Read the [catalog-based overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview) and [adapter provenance restriction](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview). No Managed Compute BYO sign-up route is established by these sources. |
+| Imported weights on Managed Compute | Talk track. Bring your own full weights is documented as a public preview (checked 16 December 2026); the build did not register or deploy its own weights, so it is UNVERIFIED here | Full-weight SafeTensors checkpoints fine-tuned from a compatible catalog model ([bring your own weights](https://learn.microsoft.com/azure/foundry/concepts/custom-weights-managed-compute), [deployment steps](https://learn.microsoft.com/azure/foundry/how-to/deploy-custom-weights-managed-compute)). An adapter trained outside Foundry is merged into full weights first; adapter deployments accept only Foundry fine-tuning outputs ([adapter overview](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview)). |
 
 ### Observed integration result
 
@@ -168,6 +170,17 @@ it is not a Managed Compute import command. Registration alone does not
 create an inference deployment. No import or Fireworks deployment was tested
 for this lab, so its latency, access and cost here are **UNVERIFIED**.
 [Import guide](https://learn.microsoft.com/azure/foundry/how-to/fireworks/import-custom-models)
+
+On Managed Compute, bring your own weights is a public preview for
+**full-weight** SafeTensors checkpoints fine-tuned from a compatible catalog
+model: same architecture, configuration and tokenizer, on a base whose
+templates use vLLM or SGLang. An adapter trained outside Foundry is merged into
+the base weights first and brought as a full-weight model. Foundry checks the
+files' structure only, not quality or safety
+([bring your own weights](https://learn.microsoft.com/azure/foundry/concepts/custom-weights-managed-compute),
+[deployment steps](https://learn.microsoft.com/azure/foundry/how-to/deploy-custom-weights-managed-compute)). The build did not
+register or deploy its own weights, so access, provisioning time and cost here
+are **UNVERIFIED**.
 
 For the pinned cookbook's Fireworks checkpoint-deployment helper, obtain
 [Fireworks inference consent](https://aka.ms/fireworks-consent) separately.
@@ -291,4 +304,6 @@ service access?
 - [Managed Compute overview](https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview)
 - [Adapter overview](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview)
 - [Fireworks custom import](https://learn.microsoft.com/azure/foundry/how-to/fireworks/import-custom-models)
+- [Bring your own weights to Managed Compute](https://learn.microsoft.com/azure/foundry/concepts/custom-weights-managed-compute) and [Deploy your own model weights on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-custom-weights-managed-compute) (public preview)
+- [Workshop platform status, previews](../platform-status.md#previews)
 - [Workshop status receipt](../../evidence/v2/hc10/status.json)

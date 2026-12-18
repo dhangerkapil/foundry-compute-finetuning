@@ -1,6 +1,6 @@
-# M1. When to fine-tune, and when not
+# When to fine-tune, and when not
 
-Level 100. Session M1 on Day 1 (45 minutes), and the pre-work primer for Module 0. No technical background needed.
+Level 100. The detailed reading behind [M1, the hill-climbing machine](m1-hill-climbing-machine.md), and the pre-work primer for Module 0. No technical background needed.
 
 **You will be able to:**
 

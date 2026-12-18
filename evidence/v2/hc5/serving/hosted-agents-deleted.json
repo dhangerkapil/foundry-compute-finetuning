@@ -1,0 +1,80 @@
+{
+ "owner_task": "T91",
+ "step": "plan step 5 clean-up after R1 was recorded (F933, F934)",
+ "how": "agent GET for the instance identity's principal; az role assignment list --assignee <principal> --role \"Foundry User\" --scope <account resource id> --query [].name returned one name, whose SHA-256 matched role-assignments.json; az role assignment delete --ids <account resource id>/providers/Microsoft.Authorization/roleAssignments/<name>; the same list then returned none; DELETE /agents/<name>?api-version=v1&force=true; GET then returned 404",
+ "ids": "no principal, assignment or resource IDs are recorded; assignment names are bound by SHA-256",
+ "registry": "evidence/RESOURCES.md rows fsi-lab03a-agent-91a, fsi-lab03d-agent-91a, fsi-lab03a-role-91a, fsi-lab03d-role-91a closed as deleted",
+ "redeploy": "a later run (G6 or another rung) redeploys the agent with azd deploy and assigns the role again, with new receipts",
+ "agents": [
+  {
+   "agent": "fsi-lab03a-agent-91a",
+   "started_at": "2026-12-16T08:07:57+00:00",
+   "agent_get_before": 200,
+   "role_assignments_found": 1,
+   "role_assignment_matches_receipt": [
+    true
+   ],
+   "role_assignment_deleted_at": "2026-12-16T08:08:09+00:00",
+   "role_assignment_name_sha256": "d7cfa8ba5d4c6dca0decc7a1f72d30a9da2e7e87f547f9e33817df8eb39eb77b",
+   "role_assignments_after": 0,
+   "agent_delete_status": 200,
+   "agent_deleted_at": "2026-12-16T08:08:20+00:00",
+   "agent_get_after": 404,
+   "outcome": "deleted"
+  },
+  {
+   "agent": "fsi-lab03d-agent-91a",
+   "started_at": "2026-12-16T08:08:21+00:00",
+   "agent_get_before": 200,
+   "role_assignments_found": 1,
+   "role_assignment_matches_receipt": [
+    true
+   ],
+   "role_assignment_deleted_at": "2026-12-16T08:08:32+00:00",
+   "role_assignment_name_sha256": "a3004a1a8ef5fca10c92a6dbf903a2c6038d9559a9c1a4dd5b30f39e63821e93",
+   "role_assignments_after": 0,
+   "agent_delete_status": 200,
+   "agent_deleted_at": "2026-12-16T08:08:40+00:00",
+   "agent_get_after": 404,
+   "outcome": "deleted"
+  },
+  {
+   "agent": "fsi-lab03c-agent-91a",
+   "started_at": "2026-12-16T14:58:50+00:00",
+   "agent_get_before": 200,
+   "role_assignments_found": 1,
+   "role_assignment_matches_receipt": [
+    true
+   ],
+   "role_assignment_deleted_at": "2026-12-16T14:58:59+00:00",
+   "role_assignment_name_sha256": "996071e7a7b40aa80a0c799409ac1b820baffa5864ef0b1451f6d18a2c01c100",
+   "role_assignments_after": 0,
+   "agent_delete_status": 200,
+   "agent_deleted_at": "2026-12-16T14:59:07+00:00",
+   "agent_get_after": 404,
+   "outcome": "deleted",
+   "step": "3C clean-up after R1 was recorded (decision hold, 16 December)"
+  },
+  {
+   "agent": "fsi-lab03b-agent-91a",
+   "started_at": "2026-12-16T15:23:09+00:00",
+   "agent_get_before": 200,
+   "role_assignments_found": 1,
+   "role_assignment_matches_receipt": [
+    true
+   ],
+   "role_assignment_deleted_at": "2026-12-16T15:23:22+00:00",
+   "role_assignment_name_sha256": "59106994b431153986034e0144353b5da5ea5e39ea498c14e0b80713b00616ad",
+   "role_assignments_after": 0,
+   "agent_delete_status": 200,
+   "agent_deleted_at": "2026-12-16T15:23:32+00:00",
+   "agent_get_after": 404,
+   "outcome": "deleted",
+   "step": "3B clean-up after R1 was recorded (decision hold, 16 December)"
+  }
+ ],
+ "later": [
+  "fsi-lab03c-agent-91a and fsi-lab03c-role-91a deleted 16 Dec 14:59 UTC by the same route; RESOURCES rows closed",
+  "fsi-lab03b-agent-91a and fsi-lab03b-role-91a deleted 16 Dec 15:23 UTC by the same route; RESOURCES rows closed"
+ ]
+}

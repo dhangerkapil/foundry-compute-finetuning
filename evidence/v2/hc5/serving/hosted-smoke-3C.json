@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-16T12:38:50+00:00",
+ "agent": "fsi-lab03c-agent-91a",
+ "case_id": "b-extract-optimizer-0000",
+ "route": "hosted agent Responses endpoint, one new session",
+ "ok": true,
+ "client_seconds": 37.8,
+ "failed_attempts": 0,
+ "identity": {
+  "name": "fsi-lab03c-agent-91a",
+  "version": "2",
+  "version_created_at": "2026-12-16T12:36:40+00:00",
+  "content_hash": "d6a7a0fd5c74fa77d1d4b88ff6d6189bd018f91bc59de81e5b6ffa1399d88202",
+  "environment_variables": {
+   "AZURE_AI_MODEL_DEPLOYMENT_NAME": "fsi-lab03-orch-91a",
+   "LAB": "3C",
+   "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+   "PYTHONNOUSERSITE": "1",
+   "SPECIALIST_CODE_DEPLOYMENT": "fsi-lab03-oss120b-91a",
+   "SPECIALIST_CODE_OPTIONS": "{\"reasoning_effort\": \"high\", \"max_completion_tokens\": 8192, \"temperature\": 1}",
+   "SPECIALIST_EXTRACT_DEPLOYMENT": "fsi-lab03-oss120b-91a",
+   "SPECIALIST_EXTRACT_OPTIONS": "{\"reasoning_effort\": \"medium\", \"max_completion_tokens\": 8192, \"temperature\": 1}"
+  },
+  "routing": [
+   {
+    "type": "FixedRatio",
+    "agent_version": "@latest",
+    "traffic_percentage": 100
+   }
+  ]
+ },
+ "tools_called": [
+  "extract_fields",
+  "assign_code",
+  "apply_rules"
+ ],
+ "abstentions": [],
+ "specialist_usage": {
+  "fsi-lab03-oss120b-91a": {
+   "calls": 2,
+   "completion_tokens": 4065,
+   "prompt_tokens": 6698,
+   "total_tokens": 10763
+  }
+ },
+ "eligible": false,
+ "correct": true,
+ "schema_valid": true
+}

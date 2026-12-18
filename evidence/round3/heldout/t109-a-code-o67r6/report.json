@@ -1,0 +1,185 @@
+{
+  "task": "T83",
+  "plan_sha256": "f4ccb67f8f5b647a6f67408d2ee76fff5343a2f274c0866587177844d92dc9f2",
+  "phase": "pattern",
+  "workflow_claim": false,
+  "statistics": {
+    "confidence": 0.95,
+    "resamples": 2000,
+    "seed": 42,
+    "unit": "case",
+    "multiple_comparisons": "nominal descriptive intervals"
+  },
+  "packs": {
+    "a-code": {
+      "controls": {
+        "dispute": {
+          "code_exact": {
+            "value": 0.9714285714285714,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9714285714285714,
+              0.9714285714285714
+            ],
+            "designation": "control: no gain expected"
+          },
+          "code_set_f1": {
+            "value": 0.9714285714285714,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9714285714285714,
+              0.9714285714285714
+            ],
+            "designation": "control: no gain expected"
+          }
+        },
+        "mcc": {
+          "code_exact": {
+            "value": 0.4666666666666667,
+            "n": 90,
+            "planned_n": 90,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.4666666666666667,
+              0.4666666666666667
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.4666666666666667,
+            "n": 90,
+            "planned_n": 90,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.4666666666666667,
+              0.4666666666666667
+            ],
+            "designation": "gain target"
+          }
+        },
+        "settlement_break": {
+          "code_exact": {
+            "value": 0.7523809523809524,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.7523809523809524,
+              0.7523809523809524
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.8111111111111111,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.8111111111111111,
+              0.8111111111111111
+            ],
+            "designation": "gain target"
+          }
+        }
+      },
+      "splits": {
+        "sealed-v3": {
+          "roles": {
+            "base-managed": {
+              "status": "missing",
+              "expected_n": 100,
+              "captured_n": 0,
+              "archived_n": 0,
+              "unresolved_dispatch_n": 0,
+              "note": "No complete paired claim until every predeclared first answer is preserved"
+            },
+            "round3": {
+              "status": "missing",
+              "expected_n": 100,
+              "captured_n": 0,
+              "archived_n": 0,
+              "unresolved_dispatch_n": 0,
+              "note": "No complete paired claim until every predeclared first answer is preserved"
+            },
+            "round1": {
+              "status": "not_run",
+              "reason": "not run (T107 time-box/scope, lead decision Q167)",
+              "decision": "Q167",
+              "paired": false
+            },
+            "round2": {
+              "status": "unavailable",
+              "reason": "No round-2 model was trained"
+            },
+            "oss120b": {
+              "status": "not_run",
+              "reason": "not run (T107 time-box/scope, lead decision Q167)",
+              "decision": "Q167",
+              "paired": false
+            },
+            "frontier": {
+              "status": "not_run",
+              "reason": "not run (T107 time-box/scope, lead decision Q167)",
+              "decision": "Q167",
+              "paired": false
+            }
+          },
+          "paired_against_base": {}
+        },
+        "frozen-round1-test": {
+          "roles": {
+            "base-managed": {
+              "status": "missing",
+              "expected_n": 300,
+              "captured_n": 0,
+              "archived_n": 0,
+              "unresolved_dispatch_n": 0,
+              "note": "No complete paired claim until every predeclared first answer is preserved"
+            },
+            "round3": {
+              "status": "missing",
+              "expected_n": 300,
+              "captured_n": 0,
+              "archived_n": 0,
+              "unresolved_dispatch_n": 0,
+              "note": "No complete paired claim until every predeclared first answer is preserved"
+            },
+            "round1": {
+              "status": "not_run",
+              "reason": "not run (T107 time-box/scope, lead decision Q167)",
+              "decision": "Q167",
+              "paired": false
+            },
+            "round2": {
+              "status": "unavailable",
+              "reason": "No round-2 model was trained"
+            },
+            "oss120b": {
+              "status": "not_run",
+              "reason": "not run (T107 time-box/scope, lead decision Q167)",
+              "decision": "Q167",
+              "paired": false
+            },
+            "frontier": {
+              "status": "not_run",
+              "reason": "not run (T107 time-box/scope, lead decision Q167)",
+              "decision": "Q167",
+              "paired": false
+            }
+          },
+          "paired_against_base": {}
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Pattern metrics only; no end-to-end workflow or workflow straight-through claim.",
+    "Untuned gpt-oss-20b uses Managed Compute; tuned models use serverless. Serving routes differ and weight identity is not established.",
+    "Historical round-1 references are unpaired; unavailable round-2 cells were not trained."
+  ],
+  "report_sha256": "c57499975586c55f075f3be5948fad4b63fe7527d4e129470fc1dd1d9a3e2ae1"
+}

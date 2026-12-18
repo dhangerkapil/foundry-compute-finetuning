@@ -5,6 +5,8 @@ description: "What each MAI model in Microsoft Foundry does, what it costs, whic
 
 # MAI-1: Meet the MAI models
 
+**Offline replay** uses the [workshop Python environment](../../setup/README.md) and the recorded catalog and calls. Keep `RUN_LIVE = False` to run it without an Azure account or charges. The estimates and prerequisites below apply to a live run.
+
 **Time:** 30 minutes (15 to read, 15 to run the notebook)  
 **Estimated cost:** about USD 0.01 per run. The build runs cost about USD 0.003 to 0.010, mostly MAI-Thinking-1 reasoning tokens ([spend log](../../evidence/SPEND.md)).  
 **Prerequisites:** a Microsoft Foundry resource in East US 2 (or another region that lists the models), `az login`, and the workshop Python environment from [setup](../../setup/README.md).  
@@ -121,9 +123,17 @@ hosting by the hour, as the MAI-Code-1.1-Flash row shows.
 
 ## Do
 
-Open [`labs/mai01/mai01_meet_the_mai_models.ipynb`](../../labs/mai01/mai01_meet_the_mai_models.ipynb) in VS Code or
-Jupyter with the workshop's `.venv` kernel, from the `labs/mai01` folder. Each step below is one section of the
-notebook. The saved outputs are from the build run.
+Open [the MAI-1 notebook](../../labs/mai01/mai01_meet_the_mai_models.ipynb) in VS Code or
+Jupyter with the workshop's `.venv` kernel from the `labs/mai01` folder.
+
+**Replay offline** Leave `RUN_LIVE = False` in the setup cell and run the notebook in order.
+Each step reads the [saved run](../../evidence/v2/mai/mai01-run-12141613-853ce9.json).
+Check the refused request as well as the successes. At the end, match all four attempts to the
+cleanup record. The replay costs nothing and shows the original region and quota.
+
+**Run live** The instructions below describe a live session. After setup and sign-in, change
+`RUN_LIVE` to `True` in the first code cell. This can incur charges. Keep the same setting
+through cleanup. The outputs already saved in the notebook came from the workshop's original run.
 
 ### 1. List the catalog, lifecycle and quota
 

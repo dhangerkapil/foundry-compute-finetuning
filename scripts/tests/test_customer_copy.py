@@ -359,6 +359,43 @@ def test_internal_links_have_explicit_transformation_receipts(source, tmp_path):
     assert report["files"]["README.md"]["bytes"] == len(delivered)
 
 
+def test_split_delivery_omits_flagged_duplicate_but_never_a_cited_original(tmp_path, monkeypatch):
+    import shutil
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1]))
+    import customer_delivery as delivery
+
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "outputs").mkdir()
+    shutil.copyfile(Path(__file__).parents[1] / "scan_publish.mjs", tmp_path / "scripts/scan_publish.mjs")
+    (tmp_path / "outputs/publish-terms.txt").write_text("private_test_word\n", encoding="utf-8")
+    name, target = "evidence/report.md", "docs/T74-IMPLEMENTATION.md"
+    raw = b"Metric 0.51. [Note](../docs/T74-IMPLEMENTATION.md)\n"
+    files, changes, originals = copy.prepare_delivery({name: raw}, {target: "internal task documentation"})
+    member, = originals
+    flagged = delivery.scan_duplicates(tmp_path, files, originals)
+    assert flagged == {member: {"internal-file": 1}}
+    monkeypatch.setattr(delivery, "OMITTED_PATHS_SHA256", copy.sha256((name + "\n").encode()))
+    with pytest.raises(ValueError, match="external citation"):
+        delivery.omit_duplicates(files, changes, originals, {member}, flagged)
+    # A new citation that suppresses a previous finding also stops the export.
+    with pytest.raises(ValueError, match="new citations"):
+        delivery.omit_duplicates(files, changes, originals, {member}, {})
+    assert files[member] == raw
+    summary = delivery.omit_duplicates(files, changes, originals, set(), flagged)
+    assert summary == {"before": 1, "kept": 0, "omitted": 1, "cited_verbatim": 0}
+    assert member not in files and not originals and b"Metric 0.51." in files[name]
+    receipt = delivery.public_changes(files, changes)[name]
+    assert receipt["original_copy_omitted_reason"] and "original_copy" not in receipt
+    assert receipt["source_sha256"] == copy.sha256(raw)
+    assert receipt["delivered_sha256"] == copy.sha256(files[name])
+    assert receipt["removed_targets"][0]["count"] == 1
+    assert target not in json.dumps(receipt)
+    assert b"omitted 1 uncited" in delivery.index_text(files, set(), summary["omitted"])
+    with pytest.raises(ValueError, match="Unexpected confidentiality"):
+        delivery.scan_duplicates(tmp_path, {member: raw + b"private_test_word"}, {member})
+
+
 def test_transformed_evidence_rebinds_only_artifact_maps_and_retains_originals(source, tmp_path):
     report_path = source / "evidence/lab04/README.md"
     report_path.parent.mkdir(parents=True)
@@ -392,6 +429,28 @@ def test_excluded_private_preview_paths_are_counted_not_named(source, tmp_path):
     assert marker not in report["excluded"]
     assert report["excluded_private_preview_paths"] == 1
     assert marker not in (destination / copy.REPORT).read_text(encoding="utf-8")
+
+
+def test_sealed_items_are_excluded_but_readme_and_hash_lists_ship(source, tmp_path):
+    files = {
+        "data/packs/a-code/sealed-v3/items.jsonl": b'{"input":"sealed"}\n',
+        "data/packs/a-code/sealed-v3/author.py": b"print('author')\n",
+        "data/packs/a-code/sealed-v3/README.md": b"Sealed set, cited by hash.\n",
+        "data/packs/a-code/sealed-v3/items.sha256": b"0" * 64 + b"  items.jsonl\n",
+        "evidence/round2/scoped/a-extract/base/sealed-v2/result.json": b'{"rows":[]}\n',
+        "data/packs/SEALED-V3.sha256": b"0" * 64 + b"  a-code/sealed-v3/items.jsonl\n",
+    }
+    for relative, value in files.items():
+        (source / relative).parent.mkdir(parents=True, exist_ok=True)
+        (source / relative).write_bytes(value)
+    subprocess.run(["git", "-C", str(source), "add", *files], check=True)
+    destination, report = export(source, tmp_path)
+    for relative in ("data/packs/a-code/sealed-v3/items.jsonl", "data/packs/a-code/sealed-v3/author.py",
+                     "evidence/round2/scoped/a-extract/base/sealed-v2/result.json"):
+        assert report["excluded"][relative] == "sealed evaluation item"
+    for relative in ("data/packs/a-code/sealed-v3/README.md", "data/packs/a-code/sealed-v3/items.sha256",
+                     "data/packs/SEALED-V3.sha256"):
+        assert copy.exclusion_reason(relative) is None
 
 
 def test_customer_plan_omits_process_sections_and_rewrites_removed_anchors(source, tmp_path):

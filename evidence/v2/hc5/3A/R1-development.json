@@ -1,0 +1,8608 @@
+{
+ "agent": "fsi-lab03a-agent-91a",
+ "at": "2026-12-16T07:59:34+00:00",
+ "by_family": {
+  "dispute": {
+   "cases": 135,
+   "correct_straight_through_rate": 0.10617283950617284,
+   "coverage": 0.0,
+   "escaped_error_rate": 0.022222222222222223,
+   "fixed_precision_note": "nothing released",
+   "flag_recall": 0.9928571428571429,
+   "observed_precision": null,
+   "observed_precision_interval": null,
+   "observed_target_met": null,
+   "released_tickets": 0,
+   "straight_through_at_fixed_precision": null,
+   "target": 0.95,
+   "tickets": 405
+  }
+ },
+ "capture": {
+  "checks": [
+   {
+    "agent_version": "4",
+    "at": "2026-12-16T03:13:03+00:00",
+    "event": "start",
+    "matches": true
+   },
+   {
+    "agent_version": "4",
+    "at": "2026-12-16T03:40:09+00:00",
+    "event": "end",
+    "matches": true,
+    "serving": {
+     "fsi-lab03-orch-91a": {
+      "created_at": "2026-12-15T19:56:27.3022227Z",
+      "intent_at": "2026-12-15T19:55:28+00:00"
+     },
+     "fsi-lab03-oss120b-91a": {
+      "created_at": "2026-12-15T19:55:08.4702489Z",
+      "intent_at": "2026-12-15T19:54:37+00:00"
+     }
+    }
+   }
+  ],
+  "identity": {
+   "agent": {
+    "content_hash": "e9a179bd0517f72918fcf8599932098664b2d0c5600c5c2c73fac4b17ecfbb45",
+    "environment_variables": {
+     "AZURE_AI_MODEL_DEPLOYMENT_NAME": "fsi-lab03-orch-91a",
+     "LAB": "3A",
+     "OPTIMIZATION_CANDIDATE_ID": "cand_opt_0633003d60a34392b08669d8764c0bfa_0001",
+     "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+     "PYTHONNOUSERSITE": "1",
+     "SPECIALIST_CODE_DEPLOYMENT": "fsi-lab03-oss120b-91a",
+     "SPECIALIST_CODE_OPTIONS": "{\"reasoning_effort\": \"high\", \"max_completion_tokens\": 8192, \"temperature\": 1}",
+     "SPECIALIST_EXTRACT_DEPLOYMENT": "fsi-lab03-oss120b-91a",
+     "SPECIALIST_EXTRACT_OPTIONS": "{\"reasoning_effort\": \"medium\", \"max_completion_tokens\": 8192, \"temperature\": 1}"
+    },
+    "name": "fsi-lab03a-agent-91a",
+    "routing": [
+     {
+      "agent_version": "@latest",
+      "traffic_percentage": 100,
+      "type": "FixedRatio"
+     }
+    ],
+    "version": "4",
+    "version_created_at": "2026-12-16T03:06:34+00:00"
+   },
+   "inputs": {
+    "cases": 135,
+    "inputs_sha256": "bf016949a2c80cdd0556f5fa9de8b45cd1ee701198950c263660aaf9a4138d2f"
+   },
+   "lab": "3A",
+   "limit": null,
+   "repeats": 3,
+   "request": {
+    "api_version": "v1",
+    "attempts": 3,
+    "body": "{input: agent.case_input(case)}, one new session",
+    "path": "/agents/fsi-lab03a-agent-91a/endpoint/protocols/openai/responses",
+    "retry_status": [
+     408,
+     429,
+     500,
+     502,
+     503,
+     504
+    ],
+    "timeout_seconds": 900
+   },
+   "rung": "R1",
+   "serving": {
+    "fsi-lab03-orch-91a": {
+     "created_at": "2026-12-15T19:56:27.3022227Z",
+     "intent_at": "2026-12-15T19:55:28+00:00"
+    },
+    "fsi-lab03-oss120b-91a": {
+     "created_at": "2026-12-15T19:55:08.4702489Z",
+     "intent_at": "2026-12-15T19:54:37+00:00"
+    }
+   },
+   "split": "development"
+  },
+  "manifest_sha256": "dc5fadf1d21a39a03b8247c1f3ebf8ff0d89448f02fd0fdf602e1c6aeab4c3be",
+  "status": "bound"
+ },
+ "differing_fields": {
+  "dispute": {
+   "business_gold": {
+    "flags": 12,
+    "stp": 19,
+    "transactions": 185
+   },
+   "scored_gold": {
+    "flags": 12,
+    "stp": 19,
+    "transactions": 185
+   }
+  }
+ },
+ "failed_rollouts": 0,
+ "fold_policies": {
+  "0": {
+   "correct_eligible_tickets": 33,
+   "eligible_cases": 16,
+   "eligible_tickets": 41,
+   "floor_met": true,
+   "min_cases": 10,
+   "min_tickets": 20,
+   "pool_cases": 108,
+   "pool_tickets": 324,
+   "precision": 0.8048780487804879,
+   "release": false,
+   "target": 0.95
+  },
+  "1": {
+   "correct_eligible_tickets": 41,
+   "eligible_cases": 20,
+   "eligible_tickets": 50,
+   "floor_met": true,
+   "min_cases": 10,
+   "min_tickets": 20,
+   "pool_cases": 108,
+   "pool_tickets": 324,
+   "precision": 0.82,
+   "release": false,
+   "target": 0.95
+  },
+  "2": {
+   "correct_eligible_tickets": 25,
+   "eligible_cases": 14,
+   "eligible_tickets": 34,
+   "floor_met": true,
+   "min_cases": 10,
+   "min_tickets": 20,
+   "pool_cases": 108,
+   "pool_tickets": 324,
+   "precision": 0.7352941176470589,
+   "release": false,
+   "target": 0.95
+  },
+  "3": {
+   "correct_eligible_tickets": 39,
+   "eligible_cases": 17,
+   "eligible_tickets": 42,
+   "floor_met": true,
+   "min_cases": 10,
+   "min_tickets": 20,
+   "pool_cases": 108,
+   "pool_tickets": 324,
+   "precision": 0.9285714285714286,
+   "release": false,
+   "target": 0.95
+  },
+  "4": {
+   "correct_eligible_tickets": 34,
+   "eligible_cases": 17,
+   "eligible_tickets": 41,
+   "floor_met": true,
+   "min_cases": 10,
+   "min_tickets": 20,
+   "pool_cases": 108,
+   "pool_tickets": 324,
+   "precision": 0.8292682926829268,
+   "release": false,
+   "target": 0.95
+  }
+ },
+ "gold": "Rules-derived gold: the gold ticket and the prediction use the same rules code, so a rules defect is counted as correct in every arm; ticket accuracy measures model-driven differences only",
+ "gold_sha256": "ebc88868d2897cb1968e662c76c5b0b0616df22f0e65120640237feaf18603ab",
+ "incomplete_cases": [],
+ "lab": "3A",
+ "repeats": 3,
+ "retries": {
+  "answered_after_retry": 0,
+  "failed_attempts": 0,
+  "failed_attempts_by_type": {}
+ },
+ "route": "hosted agent Responses endpoint, one new session per rollout",
+ "rung": "R1",
+ "schema_validity": {
+  "rate": 1.0,
+  "scope": "answered rollouts whose final extraction and code answers passed the frozen schemas; a rollout without both answers counts as invalid (specialist_answers_missing). Request failures are failed_rollouts, counted separately (F995)",
+  "scored_rollouts": 405,
+  "specialist_answers_missing": 0,
+  "valid": 405
+ },
+ "scoring_rules": {},
+ "seconds": {
+  "max": 89.6,
+  "median": 29.0
+ },
+ "split": "development",
+ "summary": {
+  "cases": 135,
+  "correct_straight_through_rate": 0.10617283950617284,
+  "coverage": 0.0,
+  "escaped_error_rate": 0.022222222222222223,
+  "fixed_precision_note": "nothing released",
+  "flag_recall": 0.9928571428571429,
+  "observed_precision": null,
+  "observed_precision_interval": null,
+  "observed_target_met": null,
+  "released_tickets": 0,
+  "straight_through_at_fixed_precision": null,
+  "target": 0.95,
+  "tickets": 405
+ },
+ "ticket_accuracy": {
+  "dispute": {
+   "business_gold": 0.5407407407407407,
+   "scored_gold": 0.5407407407407407,
+   "tickets": 405
+  }
+ },
+ "tickets": [
+  {
+   "case_id": "a-extract-hc4-development-0045",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0045",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0045",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0046",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0046",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0046",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0047",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0047",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0047",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0048",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0048",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0048",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0049",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0049",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0049",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0050",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0050",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0050",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0051",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0051",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0051",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0052",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0052",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0052",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0053",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0053",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0053",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0054",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0054",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0054",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0055",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0055",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0055",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0056",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0056",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0056",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0057",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0057",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0057",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0058",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0058",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0058",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0059",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0059",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0059",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0060",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0060",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0060",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0061",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0061",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0061",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0062",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0062",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0062",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0063",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0063",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0063",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0064",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0064",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0064",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0065",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0065",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0065",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0066",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0066",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0066",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0067",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0067",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0067",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0068",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0068",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0068",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0069",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0069",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0069",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0070",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0070",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0070",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0071",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0071",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0071",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0072",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0072",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0072",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0073",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0073",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0073",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0074",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0074",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0074",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0075",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0075",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0075",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0076",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0076",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0076",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0077",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0077",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0077",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0078",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0078",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0078",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0079",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0079",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0079",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0080",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0080",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0080",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0081",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0081",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0081",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0082",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0082",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0082",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0083",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0083",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0083",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0084",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0084",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0084",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0085",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0085",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0085",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0086",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0086",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0086",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0087",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0087",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0087",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0088",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0088",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0088",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0089",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0089",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0089",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0090",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0090",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0090",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0091",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0091",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0091",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0092",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0092",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0092",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0093",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0093",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0093",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0094",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0094",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0094",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0095",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0095",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0095",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0096",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0096",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0096",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0097",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0097",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0097",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0098",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0098",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0098",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0099",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0099",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0099",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0100",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0100",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0100",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0101",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0101",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0101",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0102",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0102",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0102",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0103",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0103",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0103",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0104",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0104",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0104",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0105",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0105",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0105",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0106",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0106",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0106",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0107",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0107",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0107",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0108",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0108",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0108",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0109",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0109",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0109",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0110",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0110",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0110",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0111",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0111",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0111",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0112",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0112",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0112",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0113",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0113",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0113",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0114",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0114",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0114",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0115",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0115",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0115",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0116",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0116",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0116",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0117",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0117",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0117",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0118",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0118",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0118",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0119",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0119",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0119",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0120",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0120",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0120",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0121",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0121",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0121",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0122",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0122",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0122",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0123",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0123",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0123",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0124",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0124",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0124",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0125",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0125",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0125",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0126",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0126",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0126",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0127",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0127",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0127",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0128",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0128",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0128",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0129",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0129",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0129",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0130",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0130",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0130",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0131",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0131",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0131",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0132",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0132",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0132",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0133",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0133",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0133",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0134",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0134",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0134",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0135",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0135",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0135",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0136",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0136",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0136",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0137",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0137",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0137",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0138",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0138",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0138",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0139",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0139",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0139",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0140",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0140",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0140",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0141",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0141",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0141",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0142",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0142",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0142",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0143",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0143",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0143",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0144",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0144",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0144",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0145",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0145",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0145",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0146",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0146",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0146",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0147",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0147",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0147",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0148",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0148",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0148",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0149",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0149",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0149",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0150",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0150",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0150",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0151",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0151",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0151",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0152",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0152",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0152",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0153",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0153",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0153",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0154",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0154",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0154",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0155",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0155",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0155",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0156",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0156",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0156",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0157",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0157",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0157",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0158",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0158",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0158",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0159",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0159",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "stp",
+    "transactions"
+   ],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0159",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0160",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0160",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0160",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0161",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0161",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0161",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0162",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0162",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0162",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0163",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0163",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0163",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0164",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0164",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0164",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0165",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0165",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0165",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "stp",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "stp",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0166",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0166",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0166",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0167",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0167",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0167",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0168",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0168",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0168",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0169",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0169",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0169",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0170",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0170",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0170",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0171",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0171",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0171",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0172",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0172",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0172",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0173",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0173",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0173",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 3,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0174",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0174",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0174",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0175",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0175",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "flags",
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "flags",
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0175",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0176",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0176",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": true,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0176",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "stp"
+   ],
+   "differing_fields_business": [
+    "stp"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 2,
+   "gold_flags": [],
+   "predicted_flags": [],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0177",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0177",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0177",
+   "correct": true,
+   "correct_business": true,
+   "differing_fields": [],
+   "differing_fields_business": [],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 0,
+   "gold_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0178",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0178",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0178",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 4,
+   "gold_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "predicted_flags": [
+    "FRAUD_REVIEW",
+    "LATE_NOTICE"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0179",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "0",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0179",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "1",
+   "schema_valid": true
+  },
+  {
+   "case_id": "a-extract-hc4-development-0179",
+   "correct": false,
+   "correct_business": false,
+   "differing_fields": [
+    "transactions"
+   ],
+   "differing_fields_business": [
+    "transactions"
+   ],
+   "eligible": false,
+   "family": "dispute",
+   "fold": 1,
+   "gold_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "predicted_flags": [
+    "CLOCK_UNKNOWN",
+    "FRAUD_REVIEW"
+   ],
+   "released": false,
+   "repeat_id": "2",
+   "schema_valid": true
+  }
+ ],
+ "usage": {
+  "orchestrator": {
+   "input_tokens": 6570396,
+   "output_tokens": 49534
+  },
+  "specialists": {
+   "calls": 812,
+   "completion_tokens": 1721889,
+   "prompt_tokens": 3734051
+  }
+ },
+ "usage_observed": {
+  "orchestrator": {
+   "input_tokens": 6570396,
+   "output_tokens": 49534
+  },
+  "specialists": {
+   "calls": 812,
+   "completion_tokens": 1721889,
+   "prompt_tokens": 3734051
+  }
+ },
+ "usage_scope": "usage: the scored rollouts (complete cases only); usage_observed: every answered rollout in the file, including answered repeats of incomplete cases (F948). Neither includes failed attempts: 0 failed attempts may have run orchestrator and specialist calls inside the hosted container before failing, and their tokens are not observable from the client (F941)"
+}

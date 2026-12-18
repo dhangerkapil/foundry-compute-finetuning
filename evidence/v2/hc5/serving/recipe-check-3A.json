@@ -1,0 +1,94 @@
+{
+ "owner_task": "T91",
+ "finding": "F1027",
+ "what": "The Lab 3A guide's step 12 run as written, in a new azd project folder built from the repository, with a new azd environment. azd 1.40.1. Identifiers came from the owner's environment and are not recorded.",
+ "steps": [
+  {
+   "step": "package",
+   "command": "python -m labs.lab03_agents.package --lab 3A --out outputs\\lab03-agents",
+   "result": "azure.yaml with one service (fsi-lab03a-agent-91a) and lab3a/ (38 files)"
+  },
+  {
+   "step": "environment",
+   "command": "azd env new lab03 --subscription <id> --location <region>; azd env set <key> <value> for each key, run in the project folder",
+   "keys": [
+    "AZURE_RESOURCE_GROUP",
+    "AZURE_AI_ACCOUNT_NAME",
+    "AZURE_AI_PROJECT_NAME",
+    "AZURE_AI_PROJECT_ID",
+    "FOUNDRY_PROJECT_ENDPOINT",
+    "USE_EXISTING_AI_PROJECT",
+    "ENABLE_HOSTED_AGENTS",
+    "T91_ORCHESTRATOR_DEPLOYMENT",
+    "T91_EXTRACT_DEPLOYMENT",
+    "T91_CODE_DEPLOYMENT",
+    "T91_EXTRACT_OPTIONS",
+    "T91_CODE_OPTIONS"
+   ],
+   "values_used": {
+    "T91_ORCHESTRATOR_DEPLOYMENT": "fsi-lab03-orch-91a (gpt-5.4-mini)",
+    "T91_EXTRACT_DEPLOYMENT": "fsi-lab03-oss120b-91a (gpt-oss-120b)",
+    "T91_CODE_DEPLOYMENT": "fsi-lab03-oss120b-91a (gpt-oss-120b)",
+    "T91_EXTRACT_OPTIONS": {
+     "reasoning_effort": "medium",
+     "max_completion_tokens": 8192,
+     "temperature": 1
+    },
+    "T91_CODE_OPTIONS": {
+     "reasoning_effort": "high",
+     "max_completion_tokens": 8192,
+     "temperature": 1
+    }
+   },
+   "result": "every command exited 0",
+   "settings_file_check": "azd env set --file <absolute path of labs/lab03_agents/hosted/agent-settings.env> into a second, throwaway environment wrote USE_EXISTING_AI_PROJECT, ENABLE_HOSTED_AGENTS and both option values identical to the ones above (parsed and compared); that environment was then removed"
+  },
+  {
+   "step": "preview",
+   "command": "azd deploy fsi-lab03a-agent-91a --preview --no-prompt",
+   "result": "exit 0: 'Would create the hosted agent', with every T91 setting resolved",
+   "note": "run in the project folder (the guide passes --cwd to stay at the repository root)"
+  },
+  {
+   "step": "deploy",
+   "command": "azd deploy fsi-lab03a-agent-91a --no-prompt",
+   "result": "exit 0 in 1 minute 3 seconds; agent version 1 created 2026-12-16T14:33:50+00:00",
+   "note": "run in the project folder (the guide passes --cwd to stay at the repository root)"
+  },
+  {
+   "step": "role",
+   "command": "az role assignment create --assignee-object-id <principal> --assignee-principal-type ServicePrincipal --role \"Foundry User\" --scope <account resource id>",
+   "result": "created 2026-12-16T14:35:22+00:00",
+   "assignment_name_sha256": "66bdabc612b988481f15ddd216077078558578fce5e23c34124ca0563218bcd6"
+  },
+  {
+   "step": "smoke",
+   "command": "python -m labs.lab03_agents.rollout run --lab 3A --split optimizer --rung recipe --repeats 1 --limit 1 --workers 1",
+   "result": {
+    "case_id": "a-extract-optimizer-0015",
+    "ok": true,
+    "seconds": 20.8,
+    "failed_attempts": 0,
+    "tools_called": [
+     "extract_fields",
+     "assign_code",
+     "apply_rules"
+    ],
+    "at": "2026-12-16T14:36:44+00:00"
+   },
+   "note": "run about one minute after the role assignment; not scored. The guide uses --rung smoke; the rung name only names the output folder"
+  },
+  {
+   "step": "clean-up",
+   "result": {
+    "role_assignments_after": 0,
+    "agent_delete_status": 200,
+    "agent_get_after": 404,
+    "agent_deleted_at": "2026-12-16T14:37:44+00:00",
+    "outcome": "deleted"
+   },
+   "registry": "evidence/RESOURCES.md rows fsi-lab03a-agent-91a and fsi-lab03a-role-91a created 16 Dec 14:33 and 14:35 UTC, marked deleted"
+  }
+ ],
+ "guide": "docs/labs/lab03a.md step 12"
+}

@@ -130,7 +130,7 @@ A real exception is therefore a **sequence** of messages about one instruction (
 ### FSI engineering code (Lab 4)
 
 **Why it is valid.** Payment and treasury engineering teams maintain validation, conversion and accrual code where a one-character bug moves money.
-- Cross-border MT and ISO 20022 coexistence ended on 22 November 2025 under CBPR+ ([pacs.008 and CBPR+, secondary source](https://mt-mx-parser.zagtrader.com/mx/pacs.008)), and Fedwire moved to ISO 20022 on 14 July 2025 ([Federal Reserve Financial Services](https://www.frbservices.org/news/fed360/issues/iso-20022-exploring-impact-fedwire-funds-service-dan-deluca/)).
+- Cross-border MT and ISO 20022 coexistence ended on 22 November 2025 under CBPR+ ([pacs.008 and CBPR+, secondary source](https://mt-mx-parser.zagtrader.com/mx/pacs.008)), and Fedwire completed its move to ISO 20022 in July 2025 ([Federal Reserve Financial Services press release, 15 July 2025](https://www.frbservices.org/news/press-releases/071525-iso20022-migration-announcement/)).
 - A pacs.008 credit transfer has a group header and per-transaction blocks with references, parties, amounts, accounts and routing ([pacs.008, secondary source](https://mt-mx-parser.zagtrader.com/mx/pacs.008)).
 - Payment validation checks such as the IBAN mod-97 checksum and the 8- or 11-character BIC format are routine ([BIC structure, secondary source](https://iso-library.com/standard/9362/)).
 - Accrual engines must implement day-count conventions such as Actual/360, 30/360 and Actual/Actual ISDA, which differ in how they count days and years ([day-count conventions, secondary source](https://support.treasurysystems.com/support/solutions/articles/103000058036-day-count-conventions)). The ISDA definitions themselves are not public, so the exact rules are **UNVERIFIED** against ISDA.
@@ -175,7 +175,7 @@ Round 3 fixes these gaps with realistic multi-document packets, tables and messa
 - [CFPB, create a loan application packet](https://www.consumerfinance.gov/owning-a-home/prepare/create-a-loan-application-packet/)
 - [Fannie Mae, Uniform Residential Loan Application](https://singlefamily.fanniemae.com/delivering/uniform-mortgage-data-program/uniform-residential-loan-application)
 - [Fannie Mae Selling Guide B1-1-03, allowable age of documents](https://selling-guide.fanniemae.com/sel/b1-1-03/allowable-age-credit-documents-and-federal-income-tax-returns)
-- [Federal Reserve Financial Services, Fedwire ISO 20022](https://www.frbservices.org/news/fed360/issues/iso-20022-exploring-impact-fedwire-funds-service-dan-deluca/)
+- [Federal Reserve Financial Services, Fedwire ISO 20022 migration press release (15 July 2025)](https://www.frbservices.org/news/press-releases/071525-iso20022-migration-announcement/)
 - [pacs.008 and CBPR+ (secondary)](https://mt-mx-parser.zagtrader.com/mx/pacs.008)
 - [ISO 9362 BIC (secondary)](https://iso-library.com/standard/9362/)
 - [Day-count conventions (secondary)](https://support.treasurysystems.com/support/solutions/articles/103000058036-day-count-conventions)

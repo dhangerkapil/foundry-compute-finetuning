@@ -17,7 +17,9 @@ agents get, so 3A and 3D FNOL counts are exact. 3A has no billing-cycle end
 stay UNKNOWN and those cases go to a person. 3D submissions are never
 straight-through by design (the appetite advisory always asks for a person).
 3B is counted by ``joint_ceiling`` on its joint rows (gold.cases, with the
-regenerated booking and SSI ingress); 3C's joint rows do not exist yet.
+regenerated booking and SSI ingress). 3C (fallback B, Q176) is counted by
+the same function on its HC-3 and HC-4 rows, on the code-independent gold
+ticket (``gold.FALLBACK_B``).
 """
 from __future__ import annotations
 
@@ -112,7 +114,10 @@ if __name__ == "__main__":
 
 
 def joint_ceiling(lab: str = "3B") -> dict:
-    """The same ceiling for the joint rows, from ``gold.cases`` (adapt() on gold with regenerated ingress).
+    """The same ceiling for the joint rows (3B) or the fallback-B rows (3C), from ``gold.cases``.
+
+    adapt() runs on gold with regenerated ingress. 3C has no business gold ticket, so its scored,
+    code-independent ticket is counted.
 
     Judgeability is decided here, before any model sees the rows: a four-fold calibration pool holds about
     four fifths of the development ceiling, and the release policy needs at least ``score.MIN_CASES``
@@ -123,16 +128,20 @@ def joint_ceiling(lab: str = "3B") -> dict:
     for split in ("optimizer", "development"):
         cases = gold.cases(lab, split)
         blocks = Counter()
-        for case in cases:
-            if not case["ticket_gold"]["stp"]:
-                blocks.update({"flag:" + f for f in case["ticket_gold"]["flags"]})
+        tickets = [case["ticket_gold"] or case["ticket_scored"] for case in cases]
+        for case, ticket in zip(cases, tickets):
+            if not ticket["stp"]:
+                blocks.update({"flag:" + f for f in ticket["flags"]})
                 blocks.update({"abstain:" + a.split(":")[-1] for a in set(case["gold_abstentions"])})
-        released = sum(bool(case["ticket_gold"]["stp"]) for case in cases)
+        released = sum(bool(ticket["stp"]) for ticket in tickets)
         splits[split] = {"cases": len(cases), "gold_straight_through": released,
                          "rate": round(released / len(cases), 3) if cases else None,
-                         "cases_blocked_by": dict(sorted(blocks.items(), key=lambda kv: (-kv[1], kv[0]))),
-                         "gold_differences": sum(bool(c["ticket_gold"]["differences"]) for c in cases)}
+                         "cases_blocked_by": dict(sorted(blocks.items(), key=lambda kv: (-kv[1], kv[0])))}
+        if lab == "3B":
+            splits[split]["gold_differences"] = sum(bool(t["differences"]) for t in tickets)
     pool = splits["development"]["gold_straight_through"] * (score.FOLDS - 1) / score.FOLDS
-    return {"lab": lab, "what": "Gold-input straight-through ceiling on the joint rows, decided before any model "
-            "sees them", "splits": splits, "four_fold_pool_ceiling": round(pool, 1), "floor_cases": score.MIN_CASES,
+    what = ("Gold-input straight-through ceiling on the joint rows, decided before any model sees them" if lab == "3B"
+            else "Gold-input straight-through ceiling on the HC-3 optimizer and HC-4 development rows, on the "
+            "code-independent gold ticket (fallback B, Q176), decided before any model sees them")
+    return {"lab": lab, "what": what, "splits": splits, "four_fold_pool_ceiling": round(pool, 1), "floor_cases": score.MIN_CASES,
             "release_policy_judgeable": pool >= score.MIN_CASES}

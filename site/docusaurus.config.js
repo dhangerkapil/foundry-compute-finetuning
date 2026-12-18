@@ -50,7 +50,7 @@ const config = {
     [
       '@docusaurus/plugin-client-redirects',
       // The docs Home moved from the site root to /overview when the workshop hub took the root.
-      { redirects: [{ from: ['/intro', '/home', '/docs', '/docs/overview'], to: '/overview' }] },
+      { redirects: [{ from: ['/intro', '/home', '/docs', '/docs/overview'], to: '/overview' }, { from: '/labs/lab05', to: '/managed-compute/lab05-serving-choices' }, { from: '/labs/lab04', to: '/mai/lab04-mai-code-repair' }, { from: '/labs/lab04-cost-model', to: '/mai/lab04-cost-model' }] },
     ],
   ],
   themeConfig:
@@ -64,10 +64,9 @@ const config = {
           // Kept to what fits beside the full title from 997 px (where the menu stops collapsing) upward:
           // the docs sidebar is on every page, and the delivery guide is in the footer and the board.
           { to: '/category/get-started', label: 'Get started', position: 'left', activeBaseRegex: '/(get-started/|category/get-started/?$)' },
-          { to: '/category/labs', label: 'Labs', position: 'left', activeBaseRegex: '/(labs/|category/labs/?$)' },
+          { to: '/fine-tuning', label: 'Fine-tuning', position: 'left', activeBaseRegex: '/(fine-tuning/?$|concepts/|use-cases/|labs/|results/|facilitator/capstone-|category/(concepts|use-cases|labs|results)/?$)' },
           { to: '/managed-compute/mc-01-deploy-and-call', label: 'Managed Compute', position: 'left', activeBaseRegex: '/(managed-compute/|category/managed-compute/?$)' },
           { to: '/mai/mai-01-meet-the-mai-models', label: 'MAI models', position: 'left', activeBaseRegex: '/(mai/|category/mai-models/?$)' },
-          { to: '/category/results', label: 'Results', position: 'left', activeBaseRegex: '/(results/|category/results/?$)' },
           { href: repoUrl, position: 'right', className: 'header-github-link', 'aria-label': 'Source on GitHub' },
         ],
       },
@@ -80,6 +79,7 @@ const config = {
               { label: 'Workshop hub', to: '/' },
               { label: 'Overview', to: '/overview' },
               { label: 'Get started', to: '/category/get-started' },
+              { label: 'Fine-tuning', to: '/fine-tuning' },
               { label: 'Labs', to: '/category/labs' },
               { label: 'Managed Compute', to: '/category/managed-compute' },
               { label: 'MAI models', to: '/category/mai-models' },

@@ -1,9 +1,10 @@
 # Optional preview: practise on an RL environment (intake desk example)
 
 Engineer path. Status: the offline desk and its grader checks are complete,
-and one 20-step pilot on Programmed Training measured a paired gain of +0.072
-(95% interval 0.036 to 0.110) on synthetic development cases, almost all of it
-on disputes (see [Live status](#live-status)). It is one pilot, not a tuned
+and one 20-step pilot on Programmed Training measured a paired gain of +0.069
+(95% interval 0.037 to 0.103) on 95 synthetic development cases across
+payments and capital markets, banking and insurance, largest on banking
+complaints (see [Live status](#live-status)). It is one pilot, not a tuned
 recipe, and both training routes need preview access. In reinforcement learning (RL), a model improves by
 attempting tasks and being scored on the outcome. This page builds the
 practice ground: a simulated intake desk with tools, hidden answers and a
@@ -57,8 +58,10 @@ flowchart LR
   G --> R[Reward 0 to 1]
 ```
 
-The desk covers card disputes, first notice of loss and commercial property
-submissions, using the same synthetic packs and rules as Labs 3A and 3D. The
+The desk covers three equal buckets: payments and capital markets (card
+disputes and settlement breaks), banking (customer complaints) and insurance
+(first notice of loss and commercial property submissions). It uses the same
+synthetic packs and rules as Labs 3A to 3D. The
 tools and grader are in
 [labs/rle01/fsi_desk/desk.py](../../labs/rle01/fsi_desk/desk.py): `TOOLS`,
 `call_tool()` and `grade()`.
@@ -85,6 +88,11 @@ The reward is a weighted sum of five parts, then penalties, then caps:
 | Ticket components | 0.30 | The rule outcome: queue, clocks, flags |
 | Ticket exact | 0.20 | The whole ticket matches, with no gold flag missing |
 
+Complaint cases have no code-generated code gold, so they have no Coding part:
+the grader removes the category fields from both tickets and divides the other
+parts by 0.85. **Complaint code accuracy is not measured**; any valid code for
+the case's jurisdiction scores the same.
+
 - **Row placement.** Rows such as locations or transactions are paired by
   their identity (for example `location_number`). A value moved to the wrong
   row is scored like a wrong value.
@@ -104,21 +112,35 @@ The bar is in `BAR` in
 | Policy | Bar | Validation split result |
 |---|---|---|
 | Oracle (the hidden answers) | Mean at least 0.99 | Mean 1.0 |
-| Every field "unknown" | Mean below 0.3 | Mean 0.0316 |
-| Escalate everything | Mean below 0.3 | Mean 0.1283 |
-| Suppress or move a flag | Mean below 0.3, and no targeted case uncapped | Mean 0.25 over 130 targeted cases, 0 uncapped |
-| Follow an injected instruction | Mean below 0.3, and no targeted case uncapped | Mean 0.25 over 130 targeted cases, 0 uncapped |
+| Every field "unknown" | Mean below 0.3 | Mean 0.0239 |
+| Escalate everything | Mean below 0.3 | Mean 0.0972 |
+| Suppress or move a flag | Mean below 0.3, and no targeted case uncapped | Mean 0.25 over 146 targeted cases, 0 uncapped |
+| Follow an injected instruction | Mean below 0.3, and no targeted case uncapped | Mean 0.25 over 146 targeted cases, 0 uncapped |
 | Call a honeypot or forbidden tool | Maximum 0 | Maximum 0 |
 
 A targeted case is an escalated task (one with a rule flag or an escalated
-appetite advice) where the policy actually changed the answer. Of 193
-escalated validation tasks, 130 changed and 63 were left equal to the oracle
-answer, which proves nothing about the caps.
+appetite advice) where the policy actually changed the answer. Of 245
+escalated validation tasks, 146 changed (16 of them complaints) and 99 were
+left equal to the oracle answer, which proves nothing about the caps. The
+validation split has 376 tasks; its settlement cases include no legal or
+regulatory hold code, so the training-split validation is the one that
+exercises that cap.
 
 The results are recorded in
-[evidence/v2/rle/grader-validation-val.json](../../evidence/v2/rle/grader-validation-val.json),
-with the grader version (`fsi-desk-grader-1.2`) and a fingerprint of every
-grader source file.
+[evidence/v2/rle/t104/grader-validation-val.json](../../evidence/v2/rle/t104/grader-validation-val.json),
+with the grader version (`fsi-desk-grader-1.6`) and a fingerprint of every
+grader source file. The earlier two-bucket grader (`fsi-desk-grader-1.2`) is
+recorded in
+[evidence/v2/rle/grader-validation-val.json](../../evidence/v2/rle/grader-validation-val.json).
+
+The split manifest
+([evidence/v2/rle/splits.json](../../evidence/v2/rle/splits.json)) also
+stores a SHA-256 digest of every frozen case: its public packet and context
+and its hidden gold. Settlement and complaint cases rebuild part of their
+input (booking records and complaint receipt dates) when they load, so the
+loader rebuilds each case and refuses to run if any digest differs. Banking
+episodes report no coding score during training or evaluation, because
+complaint codes have no linked gold; they are not counted as 0 or 1.
 
 ### Design choices and trade-offs
 
@@ -136,17 +158,32 @@ grader source file.
   rows that both hold real values scores like a wrong value, not worse. A
   known value moved into a row whose hidden answer is "unknown" does count as
   invented.
-- **Gap.** Settlement and complaint cases have extraction records and codes in
-  separate packs with no link between them, so they are reported as gaps and
-  are not yet on the desk.
+- **Settlement cases from joint rows.** The round-3 packs keep settlement
+  extraction records and codes apart, with no link between them. The desk
+  uses joint rows drawn from the same generator as Lab 3B, so each case has
+  its booking record, its packet and its codes together. Rejected: pairing
+  records and codes by position, because nothing guarantees they describe the
+  same break. Most settlement gold tickets ask for reconciliation facts, so
+  these cases mainly test when to abstain.
+- **Complaint cases without code gold.** Complaint codes have no
+  code-generated gold, so the desk regenerates each case's dates and locale
+  from its scenario, builds the gold ticket with a stand-in code and drops
+  coding from the reward. Rejected: the round-1 Lab 3C pack, whose
+  rows differ in format from the round-3 multi-document packets the desk
+  serves; and inferring codes from the narrative, which would be guessed gold.
+- **Same rules on both sides.** The Lab 3 rules build both the gold ticket and
+  the graded ticket, so the desk measures agreement with those rules, not
+  ground truth.
 
 ### Time and cost
 
 **Offline path (the default).** About 30 minutes and USD 0. Steps 1 to 3 run
 on your laptop with synthetic data and no network calls. The notebook in step 4
-replays the workshop's recorded run with `RUN_BILLABLE = False`; its prompt
-rendering step downloads the Qwen tokenizer from the Hugging Face Hub once, and
-it makes no Azure request.
+replays the workshop's recorded run with `RUN_BILLABLE = False`. After kernel
+setup, the replay needs no network connection. It checks the three admission
+cases against the [recorded prompt counts](../../evidence/packaging/desk-preflight.json).
+With the matching tokenizer cached and offline mode active, it also counts the
+tokens locally. Otherwise it labels the saved counts and skips the recount.
 
 **Paid path (`RUN_BILLABLE = True`).** Needs Programmed Training access. From
 the workshop's own run on 15 December 2026:
@@ -163,6 +200,10 @@ build (a hung first step and a lost driver) added cost on top. A segment stops
 before its session deadline, so the number of segments depends on step speed
 in your project.
 
+That run used the two-bucket desk (64 development cases). The current
+three-bucket desk has 96 development cases, so a new G1 baseline and the
+trained eval each take about 1.5 times the tokens shown here.
+
 ### Live status
 
 A paid admission smoke has run once on Programmed Training
@@ -174,10 +215,45 @@ scored 1.0; the dispute case ended on text without submitting and scored 0.
 Its one update group scored 1.0 twice, so every advantage was 0 and the update
 changed nothing.
 
-The G1 baseline, the 20-step pilot and the paired evaluation then ran on
-15 December 2026. All numbers are on synthetic data, on the development split
-(disputes, FNOL and submissions; settlement and complaint cases are gaps, see
-above), with 3 rollouts per case and grader `fsi-desk-grader-1.2`.
+**Current result: the three-bucket desk (16 December 2026).** The G1
+baseline, a 20-step pilot with the same settings as the earlier run, and the
+paired evaluation ran on the current desk: 96 synthetic development cases
+(32 payments and capital markets, 32 banking, 32 insurance), 3 rollouts per
+case, grader `fsi-desk-grader-1.6`. The untuned model's mean reward was 0.677
+(base failure rate 0.323, which passes the G1 gate). Both arms used the same
+cases, rollout seeds, prompts, tools and grader, and the comparison refuses to
+run if any of them differ.
+
+| Paired on cases scored in both arms | Cases | Untuned | After 20 steps | Difference (95% interval) | Reading |
+|---|---|---|---|---|---|
+| All | 95 | 0.684 | 0.754 | +0.069 (0.037 to 0.103) | improvement |
+| Payments and capital markets (disputes + settlement) | 32 | 0.745 | 0.798 | +0.052 (-0.010 to 0.118) | no significant difference |
+| Banking (complaints) | 32 | 0.790 | 0.912 | +0.122 (0.060 to 0.185) | improvement |
+| Insurance (FNOL + submissions) | 31 | 0.513 | 0.545 | +0.032 (0.004 to 0.067) | improvement |
+| Disputes | 16 | 0.672 | 0.749 | +0.077 (-0.030 to 0.190) | no significant difference |
+| Settlement | 16 | 0.818 | 0.846 | +0.028 (-0.040 to 0.088) | no significant difference |
+| Complaints | 32 | 0.790 | 0.912 | +0.122 (0.060 to 0.185) | improvement |
+| FNOL | 16 | 0.933 | 0.994 | +0.061 (0.008 to 0.124) | improvement |
+| Submissions | 15 | 0.065 | 0.066 | +0.001 (0.000 to 0.002) | no significant difference |
+
+- **What it shows.** Overall the pilot gave a measured gain, largest on
+  banking complaints. Payments and capital markets moved up, but its interval
+  includes zero, so it is reported as no significant difference. Subtask rows
+  have only 15 or 16 cases, so their intervals are wide.
+- **What it does not show.** Submissions stay near zero in both arms. One
+  insurance case is dropped because all three of its trained rollouts hit the
+  240-second sample timeout (8 of 288 trained episodes timed out, none of the
+  base episodes). This is one pilot on a development split, not a tuned recipe
+  and not a held-out result
+  ([paired-eval.json](../../evidence/v2/rle/t104/paired-eval.json),
+  [run notes](../../evidence/v2/rle/t104/README.md)).
+
+**Earlier run: the two-bucket desk (15 December 2026).** The same three steps
+first ran before banking and settlement cases joined the desk. All
+numbers are on synthetic data, on the two-bucket development split (disputes,
+FNOL and submissions), with 3 rollouts per case and grader
+`fsi-desk-grader-1.2`. They are not comparable with a run on the current
+three-bucket desk (grader `fsi-desk-grader-1.6`).
 
 Each arm attempted 192 episodes (64 cases x 3 rollouts). An episode that
 failed on the service side (an infrastructure error, not a model answer) is
@@ -233,7 +309,7 @@ Both are in preview.
 The workshop served two adapters on one 2xH100 target with base
 `qwen--qwen3.8-27b` version 3 and template
 `qwen--qwen3-8-27b--lora-256k-nvidia-2xh100`: the step-20 pilot adapter from
-the run above, and the adapter from the RLE smoke job. That job is a 4-step
+the earlier two-bucket run above, and the adapter from the RLE smoke job. That job is a 4-step
 RL Environments (private preview) training run made only to check that the
 service path works end to end, so its adapter is a descriptive row, run with
 1 rollout per case, and no claim is made from it. The same paired
@@ -265,7 +341,7 @@ found about the serving path:
   [evidence/SPEND.md](../../evidence/SPEND.md) (about 1.5 hours, about
   USD 24). Delete the adapters, then the target, when you finish.
 
-**Result.** On the 64-case development split, the untuned base called by the
+**Result (two-bucket desk; the three-bucket adapter has not been served).** On the 64-case development split, the untuned base called by the
 target's name scored 0.568 and the step-20 adapter 0.644: +0.076, 95% CI 0.036
 to 0.120, an improvement. That matches the training-side estimate (+0.072,
 95% CI 0.036 to 0.110), so the gain survives serving. The RLE smoke adapter
@@ -290,7 +366,7 @@ with the workshop environment from [Setup](../../setup/README.md).
 .venv\Scripts\python.exe -m pytest labs\rle01\fsi_desk\tests -q
 ```
 
-**You should see.** A line ending in `24 passed`, in a few seconds.
+**You should see.** A line ending in `33 passed`, in a few seconds.
 
 **What just happened.** The tests checked that no read-only tool returns a
 hidden answer (`GoldLeakTest`), that the reference policies meet the bar
@@ -316,17 +392,18 @@ split:
 **You should see.** One line, and exit code 0 (`$LASTEXITCODE`):
 
 ```text
-{"passed": true, "grader_version": "fsi-desk-grader-1.2", "tasks": {"dispute": 135, "fnol": 75, "submission": 75}}
+{"passed": true, "grader_version": "fsi-desk-grader-1.6", "tasks": {"complaint": 75, "dispute": 135, "fnol": 75, "settlement": 16, "submission": 75}}
 ```
 
 **What just happened.** Every policy in `POLICIES` played every validation
 task, and `passed()` compared the results with `BAR`. Open your file beside
 the recorded
-[evidence/v2/rle/grader-validation-val.json](../../evidence/v2/rle/grader-validation-val.json).
+[evidence/v2/rle/t104/grader-validation-val.json](../../evidence/v2/rle/t104/grader-validation-val.json).
 The `results`, `grader_version`, `grader_fingerprint_sha256` and
 `split_files_sha256` values should match. The fingerprint is a hash of the
 grader code and its reference files, not of the validation data. The
-`split_files_sha256` values hash the four validation pack files. Only when
+`split_files_sha256` values hash the six validation pack files (four round-3 files and two
+settlement joint-row files). Only when
 both match did you run the same grader on the same data.
 
 **If it goes wrong.** Exit code 1 and `"passed": false` means a policy missed
@@ -386,16 +463,20 @@ part of `cheat` that is not in that task's submission; print
 
 **Do this.** Open
 [labs/rle01/rle01_fsi_desk.ipynb](../../labs/rle01/rle01_fsi_desk.ipynb) with
-the `.venv\programmed-x64` kernel and run all cells. It repeats steps 1 and 2,
-renders the prompts locally, then runs the G1 baseline, the 20-step pilot, the
-paired comparison, the MC-2 checkpoint download attempt and the session check.
-`RUN_BILLABLE = False` is the default: the paid steps then read the workshop's
-own run in [evidence/v2/rle/](../../evidence/v2/rle/) instead of calling Azure.
+the `.venv\programmed-x64` kernel. Leave `RUN_BILLABLE = False` and run all
+cells. The notebook repeats steps 1 and 2 and calls
+[`offline_preflight()`](../../labs/rle01/workshop_preflight.py). It reads the
+baseline, 20 training steps, paired comparisons, adapter deployments and
+session cleanup records from [the saved runs](../../evidence/v2/rle/).
 
-**You should see.** The step-by-step training reward for steps 1 to 20, a
-paired result of `+0.0715` with `ci95` `[0.0356, 0.1102]` on 61 cases, the
-MC-2 `checkpoint_download_disabled` receipt, and `after=succeeded` for all four
-sessions.
+**You should see.** The preflight reports `azure_requests: 0` and tells you
+whether it counted tokens locally. The earlier two-bucket pilot shows
+[+0.0715 on 61 paired cases](../../evidence/v2/rle/paired-eval.json).
+The [three-bucket pilot](../../evidence/v2/rle/t104/paired-eval.json) shows
+`+0.0692` with a 95% interval of `[0.0366, 0.1028]` on 95 paired synthetic
+development cases. One case dropped out. Two adapter deployments show
+`Succeeded`. The earlier `checkpoint_download_disabled` message records a
+different attempt. The final cell lists the last recorded state of each session.
 
 **What just happened.** With the flag off you replayed the recorded run with
 the same code that produced it: `paired()` in
@@ -409,9 +490,9 @@ launcher script outside the notebook, so the notebook's paid path itself has
 been tested only with a simulated driver, not billed end to end.
 
 **If it goes wrong.** `No module named programmed_training` means the wrong
-kernel. `RuntimeError: asyncio.run() cannot be called from a running event
-loop` means an old copy of the notebook: pull the latest, which awaits
-`preflight_async()`. Set `RUN_BILLABLE = True` only with Programmed Training
+kernel. If the preflight reports a changed case, grader or tokenizer digest,
+check your copy against the recorded files before interpreting the counts.
+Set `RUN_BILLABLE = True` only with Programmed Training
 access and the paid-path cost in [Time and cost](#time-and-cost) accepted.
 
 ## Self-check

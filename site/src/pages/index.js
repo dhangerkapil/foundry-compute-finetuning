@@ -7,6 +7,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import hub from '@site/src/data/hub.json';
 import board from '@site/src/data/generated/hub-board.json';
 import results from '@site/src/data/generated/hub-results.json';
+import climb from '@site/src/data/generated/hub-hillclimb.json';
 import styles from './index.module.css';
 
 const STORE = 'fsi-ft-workshop-board-v1';
@@ -287,6 +288,7 @@ function AgendaStrip({ track }) {
 function Highlights() {
   const b = results.bCode;
   const a = results.aExtract;
+  const m = results.mai2;
   const invalid = (r) => (r.tunedInvalid > 0 || r.baseInvalid > 0 ? ` Invalid answers: ${r.baseInvalid}% untuned, ${r.tunedInvalid}% fine-tuned.` : '');
   return (
     <div className={styles.results}>
@@ -300,13 +302,47 @@ function Highlights() {
         <p className={styles.resultBig}>{a.sealed.significant ? `${pts(a.sealed.diff)} points` : 'No significant difference'}</p>
         <p>Field F1 {pct(a.sealed.base)} to {pct(a.sealed.tuned)}, paired 95% interval {pts(a.sealed.lo)} to {pts(a.sealed.hi)} points; the untuned model is already near the ceiling.{invalid(a.sealed)} Realistic set of {a.realistic.n}: {pts(a.realistic.diff)} ({pts(a.realistic.lo)} to {pts(a.realistic.hi)}), {a.realistic.assessment}. The recipe failed its pre-registered validation gate.</p>
       </article>
+      <article className={styles.result}>
+        <p className={styles.resultKicker}>MAI-2 · RFT on MAI-Code-1.1-Flash · {m.n} frozen code-repair tasks</p>
+        <p className={clsx(styles.resultBig, m.significant && styles.good)}>{m.significant ? `${pts(m.diff)} points` : 'No significant difference'}</p>
+        <p>pass@1 {pct(m.base)} for the base, measured at the training job's Step 0, and {pct(m.tuned)} after fine-tuning; paired 95% interval {pts(m.lo)} to {pts(m.hi)} points: {m.assessment}. Synthetic tasks. <Link to="/mai/mai-02-fine-tune-mai-code-with-rft">Read MAI-2</Link>.</p>
+      </article>
       <article className={clsx(styles.result, styles.resultPending)}>
-        <p className={styles.resultKicker}>Still running</p>
-        <p><span className={styles.pending}>Pending</span> Round 3: realistic multi-document packets for every lab.</p>
-        <p><span className={styles.pending}>Pending</span> MAI round 2 (Lab 4). Lab 4 has no deployed untuned base, so it claims no fine-tuning gain.</p>
+        <p className={styles.resultKicker}>Not yet a result</p>
+        <p><span className={styles.pending}>Time-boxed</span> Round 3 trained models on realistic multi-document packets. One pack (A-code) selected an epoch on validation data, but its held-out comparison captured no tuned answers, so round 3 claims no gain. See the <a href="#hill-climb-board">hill-climb board</a>.</p>
       </article>
       <p className={styles.resultsFoot}>Labs 0 to 3D score the model you can run without fine-tuning against the model you run after fine-tuning, on the same frozen test set and prompt, and claim a gain only when the paired 95% interval excludes zero. The two run on different serving paths, so the tuning effect is not isolated. Figures are read from the scorecard when the site is built. <Link to="/results/round2-scoped">Read the round-2 scorecard</Link> or <Link to="/concepts/04-reading-the-evidence">how to read the evidence</Link>.</p>
     </div>
+  );
+}
+
+const TONE = { good: 'toneGood', info: 'toneInfo', warn: 'toneWarn', neutral: 'toneNeutral' };
+
+function ClimbBoard() {
+  return (
+    <>
+      <p className={styles.bandIntro}>{climb.intro} Status as of {climb.asOf}. <Link to="/concepts/m1-hill-climbing-machine">How a climb works</Link>.</p>
+      <div className={styles.climbGrid}>
+        {climb.cards.map((c) => (
+          <article key={c.id} className={styles.climbCard} aria-labelledby={`climb-${c.id}`}>
+            <h3 id={`climb-${c.id}`} className={styles.climbTitle}>{c.title}</h3>
+            <p className={styles.climbLane}>{c.lane}{c.page && <> · <Link to={c.page}>{c.pageLabel}</Link></>}</p>
+            <ol className={styles.rungs}>
+              {c.rungs.map((r) => {
+                const st = climb.statuses[r.status];
+                return (
+                  <li key={r.rung} className={styles.rung}>
+                    <span className={styles.rungName}>{r.rung}</span>
+                    <span className={clsx(styles.chip, styles[TONE[st.tone]])}>{st.label}</span>
+                    <span className={styles.rungDetail}>{r.detail}{r.evidence && <> (<Link to={r.evidence} aria-label={`Evidence for ${c.title}, ${r.rung}`}>evidence</Link>)</>}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -373,6 +409,10 @@ export default function Home() {
           <p className={styles.message} role="status" aria-live="polite">{message}</p>
           <Tabs tab={tab} setTab={setTab} counts={counts} />
           <Panel t={current} track={track} statuses={statuses} setStatus={setStatus} />
+        </section>
+        <section className={clsx('container', styles.section)} aria-labelledby="hill-climb-board">
+          <h2 id="hill-climb-board">Hill-climb board</h2>
+          <ClimbBoard />
         </section>
         <section className={styles.band} aria-labelledby="path">
           <div className="container">

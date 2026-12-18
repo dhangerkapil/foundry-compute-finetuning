@@ -1,5 +1,5 @@
 ---
-sidebar_label: "MAI-2: Fine-tune MAI-Code-1.1-Flash with RFT"
+sidebar_label: "MAI-2: RFT on MAI-Code-1.1-Flash"
 description: "How reinforcement fine-tuning works on MAI-Code-1.1-Flash, how to measure a base model you cannot deploy, and an honest before/after on repository-level code repair, replayed offline in a notebook."
 ---
 
@@ -194,7 +194,7 @@ answer at the final step) is UNVERIFIED: the service does not report its sampler
 Both are honest results, and a model-risk team would want to see both. Before you pay for RFT, check headroom on a
 calibration split, prove the grader on known good and bad answers, fix the evaluated step in advance, and plan for
 more training data or epochs chosen on validation data if the first run shows nothing. The next page in this section,
-MAI-3 (in preparation), climbs the same kind of tasks with an agent and a `run_tests` tool before trying RFT again.
+[MAI-3](mai-03-mai-agent-hill-climb.md), climbs the same kind of tasks with an agent and a `run_tests` tool before trying RFT again.
 
 ### How it works
 

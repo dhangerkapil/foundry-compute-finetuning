@@ -40,6 +40,8 @@ Run from the repository root:
     python labs/mai03/serving.py release
     python labs/mai03/serving.py sweep
     python labs/mai03/serving.py replay --summary evidence/v2/hc6/calibration/validation-<package>.json
+    python labs/mai03/serving.py deploy --model code2 --hours 6        # a comparator lane (AC10), then
+    python labs/mai03/serving.py baseline --model code2 --release      # the same R0 with only the model changed
 """
 import argparse
 import gzip
@@ -86,7 +88,29 @@ JOBS = ROOT / ".agents" / "coord" / "jobs"
 RUNNING = ("starting", "running", "queued", "pending")
 KIND = {"validation": "descriptive calibration on validation, not a gate record; the formal G1 is the R0 record on development",
         "development": "R0 episodes on development; baseline.py records them once as the R0 baseline and the RFT G1"}
+CANDIDATE_KIND = ("R1 candidate episodes on development: an Agent Optimizer candidate's instructions and tool "
+                  "descriptions, rescored by the unit-test grader")
 FILES = {"development": "test"}  # development is T79's frozen test file (D5)
+# R1 (Q139): an Agent Optimizer candidate's instructions, which replace the frozen system prompt in every row. None
+# runs the incumbent. Set only through use_instructions(), so the package and the rows always change together.
+CANDIDATE = None
+# R1: a candidate's tool definitions (the hosted agent sends the configuration's tools.json). None runs the incumbent's.
+# Set only through use_tools(), which swaps agent_loop.TOOLS, so the package's tools and the calls change together.
+INCUMBENT_TOOLS = al.TOOLS
+CANDIDATE_TOOLS = None
+# The model is one setting (AC10): the incumbent, or a comparator scored on development with the same agent, tools,
+# prompt and grader. A comparator lane has its own deployment, receipts and worker file, so its lifecycle never
+# touches the incumbent's. Comparators are evaluation only, never training data (O1 rule 6), and never a gate record.
+LANES = {
+    "incumbent": {"name": NAME, "model": MODEL, "model_version": None, "label": LABEL},
+    "code2": {"name": "fsi-mai03-code2-92b", "model": "mai-code-2-flash", "model_version": "2026-11-17",
+              "label": "MAI-Code-2-Flash base, the model swap: a comparator, never training data"},
+    "thinking1": {"name": "fsi-mai03-think1-92a", "model": "MAI-Thinking-1", "model_version": "2026-06-01",
+                  "label": "MAI-Thinking-1: a comparator only, never training data"},
+}
+LANE = "incumbent"
+MODEL_VERSION = None
+COMPARATOR_KIND = "comparator episodes on {split} ({label}); descriptive, never a gate record or training data"
 
 
 def settings():
@@ -98,12 +122,57 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def use_model(lane):
+    """Switch the lane (AC10): its model, deployment name, label, receipts folder and worker file change together.
+    The incumbent's keep their original places, so its receipts, package and sweep are unchanged."""
+    global LANE, NAME, MODEL, MODEL_VERSION, LABEL, SERVING, PATHS, WORKER
+    spec = LANES[lane]
+    LANE, NAME, MODEL, MODEL_VERSION, LABEL = lane, spec["name"], spec["model"], spec["model_version"], spec["label"]
+    SERVING = EVIDENCE / "serving" if lane == "incumbent" else EVIDENCE / "comparators" / lane
+    PATHS = tuple(SERVING / n for n in ("deployment-intent.json", "deployment-create.json", "deployment-delete.json"))
+    WORKER = ROOT / "outputs" / ("t92-worker.json" if lane == "incumbent" else "t92-worker-" + lane + ".json")
+
+
 def package():
     """Everything besides the row that can change an episode (F797, F799): the model and deployment called,
-    the runtime settings, the tools, and the prompt, tool and grader code (hashed with LF line endings)."""
-    return {"model": MODEL, "deployment": NAME, "settings": SETTINGS, "tools": al.TOOLS,
-            "sources": {path.relative_to(ROOT).as_posix():
-                        hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for path in SOURCES}}
+    the runtime settings, the tools, and the prompt, tool and grader code (hashed with LF line endings). A
+    candidate's instructions add their SHA-256, and a comparator its model version; the incumbent's package is
+    unchanged."""
+    value = {"model": MODEL, "deployment": NAME, "settings": SETTINGS, "tools": al.TOOLS,
+             "sources": {path.relative_to(ROOT).as_posix():
+                         hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for path in SOURCES}}
+    if MODEL_VERSION is not None:
+        value["model_version"] = MODEL_VERSION
+    if CANDIDATE is not None:
+        value["instructions_sha256"] = hashlib.sha256(CANDIDATE.encode("utf-8")).hexdigest()
+    return value
+
+
+def use_instructions(text):
+    """Score an optimizer candidate: its instructions replace the frozen system prompt (None: the incumbent)."""
+    global CANDIDATE
+    if text is not None and not text.strip():
+        raise ValueError("a candidate's instructions are empty")
+    CANDIDATE = text
+
+
+def tool_shape(value):
+    """Tool definitions without their description texts: the part a candidate may not change, because the
+    run_tests code behind the tool stays the incumbent's (names, parameters, types, required fields)."""
+    if isinstance(value, dict):
+        return {k: tool_shape(v) for k, v in value.items() if not (k == "description" and isinstance(v, str))}
+    if isinstance(value, list):
+        return [tool_shape(v) for v in value]
+    return value
+
+
+def use_tools(tools):
+    """Score an optimizer candidate's tool definitions (None: the incumbent's). Only descriptions may differ."""
+    global CANDIDATE_TOOLS
+    if tools is not None and tool_shape(tools) != tool_shape(INCUMBENT_TOOLS):
+        raise ValueError("a candidate's tools differ from the incumbent's beyond their descriptions")
+    CANDIDATE_TOOLS = tools
+    al.TOOLS = INCUMBENT_TOOLS if tools is None else tools
 
 
 class Stopped(RuntimeError):
@@ -275,6 +344,8 @@ def deploy(conf, hours, capacity):
     delete_by = (datetime.now(UTC) + timedelta(hours=hours)).isoformat(timespec="seconds")
     spec = {"name": NAME, "model": MODEL, "model_format": "Microsoft", "sku": "GlobalStandard",
             "capacity": capacity, "delete_by": delete_by, "owner_task": OWNER, "label": LABEL}
+    if MODEL_VERSION is not None:
+        spec["model_version"] = MODEL_VERSION
     SERVING.mkdir(parents=True, exist_ok=True)
     save(intent_path, {"at": stamp(), **spec})
     accepted = []
@@ -283,8 +354,8 @@ def deploy(conf, hours, capacity):
         accepted.append(stamp())
         record_resource(NAME, "deployment", owner_task=OWNER, delete_by=delete_by)
     try:
-        result = d.create_deployment(conf, NAME, model=MODEL, model_format="Microsoft", sku="GlobalStandard",
-                                     capacity=capacity, on_created=on_created)
+        result = d.create_deployment(conf, NAME, model=MODEL, model_version=MODEL_VERSION, model_format="Microsoft",
+                                     sku="GlobalStandard", capacity=capacity, on_created=on_created)
     except BaseException as error:
         outcome = "created" if accepted else "refused" if isinstance(error, d.DeploymentExists) else "unknown"
         save(create_path, {"at": stamp(), **spec, "outcome": outcome,
@@ -332,8 +403,15 @@ def split_path(split):
 
 
 def rows(split):
-    return [json.loads(line) for line in split_path(split).read_text(encoding="utf-8").splitlines()
-            if line.strip()]
+    """The split's rows; with a candidate, its instructions replace each row's system prompt and nothing else."""
+    found = [json.loads(line) for line in split_path(split).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if CANDIDATE is None:
+        return found
+    for row in found:
+        if row["messages"][0]["role"] not in ("system", "developer"):
+            raise ValueError(row["id"] + " has no system prompt to replace")
+        row["messages"][0] = {**row["messages"][0], "content": CANDIDATE}
+    return found
 
 
 def timed(call):
@@ -451,7 +529,8 @@ def verify_live(conf):
     intent, created = receipt(PATHS[0]), receipt(PATHS[1])
     live = d.get_deployment(conf, NAME)
     model = live.get("properties", {}).get("model", {})
-    if (intent or {}).get("model") != MODEL or model.get("name") != MODEL or not owns(live, intent, created):
+    if (intent or {}).get("model") != MODEL or model.get("name") != MODEL or not owns(live, intent, created) or (
+            MODEL_VERSION is not None and model.get("version") != MODEL_VERSION):
         raise SystemExit("The live deployment is not this lane's instance of MODEL; refusing to score")
     return {"name": NAME, "model": model.get("name"), "version": model.get("version"), "sku": live.get("sku"),
             "state": live.get("properties", {}).get("provisioningState"),
@@ -561,7 +640,10 @@ def run(split, repeats, workers, limit, out, *, lifecycle=None, release_after=Fa
     keep = ("case_id", "row_sha256", "repeat_id", "score", "outcome", "passed", "total", "turns", "tool_calls", "finish_reason",
             "empty_answer", "final_sha256", "usage", "unknown_usage_calls", "seconds", "error")
     summary = {"at": stamp(), "owner_task": OWNER, "deployment": NAME, "model": MODEL, "label": LABEL,
-               "settings": SETTINGS, "kind": KIND[split], "package_sha256": identity, "package": value,
+               "settings": SETTINGS,
+               "kind": (COMPARATOR_KIND.format(split=split, label=LABEL) if LANE != "incumbent"
+                        else KIND[split] if CANDIDATE is None and CANDIDATE_TOOLS is None else CANDIDATE_KIND),
+               "package_sha256": identity, "package": value,
                "live_deployment": live, "delete_by": latest["delete_by"],
                "episodes_file": raw.name, "episodes_sha256": write_episodes(raw, observations),
                "split_file": split_path(split).relative_to(ROOT).as_posix(),
@@ -578,10 +660,30 @@ def run(split, repeats, workers, limit, out, *, lifecycle=None, release_after=Fa
     return summary
 
 
-def replay(out):
+def scored_instructions(out, recorded, path=None):
+    """The candidate instructions a summary was scored with (F1020), or None for the incumbent's prompt. They come
+    from path, or else from the retained candidate beside the summary (candidates/*/instructions.md), and their
+    SHA-256 must equal the package's instructions_sha256."""
+    if recorded is None:
+        if path is not None:
+            raise SystemExit(f"{out.name} was scored with the incumbent's prompt: replay it without --instructions")
+        return None
+    for found in [path] if path is not None else sorted(out.parent.glob("candidates/*/instructions.md")):
+        text = found.read_text(encoding="utf-8")
+        if sha(text) == recorded:
+            return text
+    if path is not None:
+        raise SystemExit(f"{path} is not the instructions {out.name} was scored with (instructions_sha256 {recorded})")
+    raise SystemExit(f"{out.name} was scored with candidate instructions (instructions_sha256 {recorded}) and no "
+                     "candidates/*/instructions.md beside it matches: pass them with --instructions")
+
+
+def replay(out, instructions=None):
     """Regrade every graded episode of a summary from its episodes file alone (F812): the same row (by its hash),
-    the same graded answer and the same grader, whose source must match the summary's package (F817). A graded
-    episode without its answer is a mismatch, never skipped. Returns the counts and any mismatch."""
+    the same graded answer and the same grader, whose source must match the summary's package (F817). A candidate's
+    summary is replayed with its instructions, from instructions or the retained candidate beside it, checked
+    against the package (F1020). A graded episode without its answer or its row is a mismatch, never skipped.
+    Returns the counts and any mismatch."""
     import repo_grader
     summary = receipt(out)
     raw = out.with_name(summary["episodes_file"])
@@ -590,7 +692,13 @@ def replay(out):
     key = GRADER.relative_to(ROOT).as_posix()
     if package()["sources"][key] != ((summary.get("package") or {}).get("sources") or {}).get(key):
         raise SystemExit(f"{key} differs from the grader {out.name} was scored with; refusing to replay")
-    by_hash = {digest(row): row for row in rows(summary["split"])}
+    text = scored_instructions(out, (summary.get("package") or {}).get("instructions_sha256"), instructions)
+    before = CANDIDATE
+    use_instructions(text)
+    try:
+        by_hash = {digest(row): row for row in rows(summary["split"])}
+    finally:
+        use_instructions(before)
     episodes = [json.loads(line) for line in gzip.decompress(raw.read_bytes()).decode("utf-8").splitlines() if line]
     regraded, skipped, mismatches = 0, 0, []
     for e in episodes:
@@ -602,6 +710,9 @@ def replay(out):
             continue
         if sha(e["final"]) != e.get("final_sha256"):
             mismatches.append({"case_id": e["case_id"], "repeat_id": e["repeat_id"], "reason": "final_sha256"})
+            continue
+        if e.get("row_sha256") not in by_hash:
+            mismatches.append({"case_id": e["case_id"], "repeat_id": e["repeat_id"], "reason": "row_sha256 not in the split"})
             continue
         graded = repo_grader.evaluate(e["final"], by_hash[e["row_sha256"]])
         regraded += 1
@@ -621,9 +732,32 @@ def main(argv=None):
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--out", type=Path, help="calibrate or baseline: the summary file (default: one file per package)")
     parser.add_argument("--summary", type=Path, help="replay: the summary whose episodes to regrade")
+    parser.add_argument("--instructions", type=Path,
+                        help="baseline: rescore an Agent Optimizer candidate whose instructions are in this file (R1); "
+                             "replay: the instructions a candidate's summary was scored with (default: the retained "
+                             "candidates/*/instructions.md beside it)")
+    parser.add_argument("--tools", type=Path,
+                        help="baseline: with --instructions, the candidate's tools.json (only descriptions may differ)")
     parser.add_argument("--release", action="store_true",
                         help="smoke, calibrate or baseline: release the deployment afterwards, whatever the outcome (F800)")
+    parser.add_argument("--model", choices=sorted(LANES), default="incumbent",
+                        help="the lane (AC10): the incumbent, or a comparator scored with the same agent; sweep checks every lane")
     args = parser.parse_args(argv)
+    if args.tools and not args.instructions:
+        raise SystemExit("--tools needs the candidate's --instructions too (its instructions.md)")
+    if args.model != "incumbent":
+        if args.instructions or args.action == "calibrate":
+            raise SystemExit("a comparator runs the incumbent's agent unchanged: no --instructions and no calibrate")
+        use_model(args.model)
+    if args.action == "replay" and args.tools:
+        raise SystemExit("replay regrades answers against their rows, which tools do not change: pass --instructions only")
+    if args.instructions and args.action != "replay":
+        if args.action != "baseline":
+            raise SystemExit("--instructions rescores a candidate on development, or replays its summary: "
+                             "use it with baseline or replay only")
+        use_instructions(args.instructions.read_text(encoding="utf-8"))
+        if args.tools:
+            use_tools(json.loads(args.tools.read_text(encoding="utf-8")))
     try:
         if args.action == "deploy":
             result = deploy(settings(), args.hours, args.capacity)
@@ -631,9 +765,11 @@ def main(argv=None):
         elif args.action == "release":
             print(json.dumps(release(settings())))
         elif args.action == "sweep":
-            sweep()
+            for lane in LANES:
+                use_model(lane)
+                sweep()
         elif args.action == "replay":
-            result = replay(args.summary)
+            result = replay(args.summary, args.instructions)
             print(json.dumps(result))
             if result["mismatches"]:
                 raise SystemExit(1)
@@ -642,6 +778,10 @@ def main(argv=None):
             print(json.dumps({k: summary[k] for k in ("outcomes", "finish_reasons", "tool_calls", "mean_turns")}))
         else:
             split, folder = ("validation", "calibration") if args.action == "calibrate" else ("development", "r0")
+            if args.instructions:
+                folder = "r1"
+            if LANE != "incumbent":
+                folder = "comparators/" + LANE
             out = args.out or EVIDENCE / folder / (split + "-" + digest(package())[:16] + ".json")
             summary = run(split, args.repeats, args.workers, None, out, release_after=args.release)
             print(json.dumps({k: summary[k] for k in ("episodes", "failure_rate", "outcomes", "tool_calls")}))

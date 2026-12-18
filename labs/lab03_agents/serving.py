@@ -155,16 +155,20 @@ def signed_in() -> str:
 
 
 def write_events(name: str, start: datetime, end: datetime) -> list[dict]:
-    """The ARM activity log's deployment writes for this name between start and end, in service time."""
+    """The ARM activity log's deployment writes for this deployment between start and end, in service time.
+
+    The query and the filter use the deployment's full resource ID under this account, so a deployment of the
+    same name under another account in the resource group never counts as a write on ours."""
     conf = settings()
+    resource_id = f"{conf.account_resource_id}/deployments/{name}"
     out = RUN([shutil.which("az") or "az", "monitor", "activity-log", "list", "--subscription", conf.subscription_id,
-               "--resource-group", conf.resource_group, "--start-time", start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "--resource-id", resource_id, "--start-time", start.strftime("%Y-%m-%dT%H:%M:%SZ"),
                "--end-time", end.strftime("%Y-%m-%dT%H:%M:%SZ"), "--query",
                "[?operationName.value=='Microsoft.CognitiveServices/accounts/deployments/write']", "-o", "json"],
               capture_output=True, text=True, timeout=300, check=True)
     events = []
     for item in json.loads(out.stdout or "[]"):
-        if (item.get("resourceId") or "").lower().endswith("/deployments/" + name.lower()):
+        if (item.get("resourceId") or "").lower() == resource_id.lower():
             events.append({"t": item["eventTimestamp"], "status": (item.get("status") or {}).get("value"),
                            "substatus": (item.get("subStatus") or {}).get("value"),
                            "caller": (item.get("caller") or "").lower(), "operation": item.get("correlationId")})
@@ -395,7 +399,7 @@ def main(argv=None):
     p.add_argument("--role", choices=sorted(ROLES), required=True)
     sub.add_parser("sweep")
     p = sub.add_parser("smoke")
-    p.add_argument("--lab", choices=["3A", "3D"], required=True)
+    p.add_argument("--lab", choices=["3A", "3B", "3C", "3D"], required=True)
     args = parser.parse_args(argv)
     if args.command == "deploy":
         print(json.dumps(deploy(args.role, args.hours), indent=1))

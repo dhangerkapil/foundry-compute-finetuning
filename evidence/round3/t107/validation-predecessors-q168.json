@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "frozen-validation-predecessors",
+  "authority_reference": {
+    "path": "evidence/round3/t107/Q168-decision.json",
+    "sha256": "62c8ebd9628bf1a70f9e36c7ec37c0358babb4e51ff53f0dee9c9895cde56620"
+  },
+  "method": "One Q168 missing-only continuation. Byte-exact J1834 archive and historical Git sources; no inference, scoring or held-out access.",
+  "selection_deadline": "2026-12-16T18:00:00+00:00",
+  "capture_delete_by": "2026-12-16T17:10:00+00:00",
+  "latest_admission_by": "2026-12-16T13:00:00+00:00",
+  "maximum_lifetime_seconds": 15000,
+  "candidates": {
+    "a-code-e3-lr03-bs1-r1": {
+      "operation_id": "a-code-e3-t107",
+      "remaining_by_sample": [
+        125,
+        300
+      ],
+      "predecessor_registrations": [],
+      "origins": [
+        {
+          "origin": "original",
+          "plan_reference": {
+            "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/plan.json",
+            "sha256": "7d6157484f500920ca3ea530ffd306e2e7561c517a5be24c88a86907e249b398"
+          },
+          "host_intent_reference": {
+            "path": "evidence/round3/recovery/bs1-r1/hosting/a-code-e3-lr03-bs1-r1/intent.json",
+            "sha256": "4a3f3ace6e74d41152d0df309c0eca39388cf7326d33dbc2168105a32e14c0fb"
+          },
+          "host_state_reference": {
+            "path": "evidence/round3/recovery/bs1-r1/hosting/a-code-e3-lr03-bs1-r1/state.json",
+            "sha256": "9b1c6996634943f7b393381762c0e8d32a835aa17ca5a3e07c13a24554708233"
+          },
+          "journal_sha256": "dda2a9e4e56d24c2dfc23f2b767aaa68a029c564e56a156841b1f8cc2bba8a9f",
+          "response_n": 175,
+          "unresolved_n": 0
+        }
+      ],
+      "archive_reference": {
+        "path": "evidence/round3/t107/a-code-e3-partial-archive.json",
+        "sha256": "94ee43a2e8896abebad98b64d689f4678fb4ee9859cfc23da4a6cbf4c4e0b030"
+      },
+      "zero_dispatch_operations": [],
+      "closure_reference": null,
+      "closeout_references": [
+        {
+          "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/lifecycle/5a306477544646989252099b2f88b103.json",
+          "sha256": "2fe5b744d64b53f61913bbf5b39d11ae3e0d1d9c63f391c05c474cab80055f44"
+        }
+      ],
+      "historical_source_blobs": {
+        "5c02eac51ba091f77c09d19e57e0fe4be857c59b:harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+        "66d2f8d8da68d71b0d6654d6086a422fb8a7a393:labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+        "87bae4cec15faefc2272bf6929f6a129de21a8ca:labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+        "88b42779385d7f1ec44b3d085a4b6a5d81d8585f:labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+        "935c0ac401772c01fe8c9534fd4a8d7757310c1c:labs/round3/capture.py": "9c8a5d52252db3b7a04c395afa59824fd8c924906e820d1202444da813dac63a",
+        "935c0ac401772c01fe8c9534fd4a8d7757310c1c:labs/round3/host.py": "67e1904fdf37b653dad7b135f77835c42dd1ed9fc40d189f98e6b2185e4515f2",
+        "c7f2c3c8eda23d7d068a20e637d939cb608b0e0e:labs/round3/candidate_lineage.py": "1cabcbb9aebc000f775685ac739eb512ef824c5ab3e472a488962729b70f5f45",
+        "c7f2c3c8eda23d7d068a20e637d939cb608b0e0e:labs/round3/resource_recovery.py": "af37b883af0afa2c47fbe7a04e102c5e3e47c8307ace3c379951a105383834e8",
+        "c7f2c3c8eda23d7d068a20e637d939cb608b0e0e:labs/round3/validate_one.py": "a1d4683fb6048bece2cdd03b95587d0cd86bc4f78384e42648296b37c62bded8",
+        "cf0b760f9757374f15a0bfe7f3b61b4fa00613f3:labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+        "d8b734745f7ee8c0aa3ddba19d7fe5aae066585a:labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b"
+      },
+      "recorded_failure": {
+        "source_job": "J1834",
+        "error_type": "ValueError",
+        "cause": "UNVERIFIED"
+      }
+    }
+  }
+}

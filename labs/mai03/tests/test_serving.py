@@ -623,6 +623,86 @@ def test_replay_refuses_a_grader_other_than_the_scored_one(tmp_path, receipts, t
         s.replay(out)
 
 
+INSTRUCTIONS = "Repair the defects the ticket reports. Use run_tests before you answer."
+
+
+def candidate_summary(tmp_path, receipts, train_row, monkeypatch):
+    """A candidate's summary, scored with INSTRUCTIONS in place of the row's system prompt, as R1 was."""
+    s.use_instructions(INSTRUCTIONS)
+    try:
+        changed = {**train_row, "messages": [{**train_row["messages"][0], "content": INSTRUCTIONS}] + train_row["messages"][1:]}
+        answer = {"content": repair(train_row), "finish_reason": "stop", "tool_calls": [], "usage": {}}
+        offline_run(monkeypatch, tmp_path, receipts, changed, [answer])
+        out = tmp_path / "r1" / "development-candidate.json"
+        s.run("validation", 1, 1, None, out)
+    finally:
+        s.use_instructions(None)
+    monkeypatch.setattr(s, "rows", lambda split: [json.loads(json.dumps(train_row))] if s.CANDIDATE is None else
+                        [{**train_row, "messages": [{**train_row["messages"][0], "content": s.CANDIDATE}] + train_row["messages"][1:]}])
+    return out
+
+
+def retain(out, text, name="cand_opt_1"):
+    path = out.parent / "candidates" / name / "instructions.md"
+    path.parent.mkdir(parents=True)
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_a_candidates_summary_replays_with_its_retained_instructions(tmp_path, receipts, train_row, monkeypatch):
+    """F1020: a candidate's rows carry its instructions, so replay finds them beside the summary by their SHA-256,
+    regrades every episode, and leaves the incumbent's prompt in place afterwards."""
+    out = candidate_summary(tmp_path, receipts, train_row, monkeypatch)
+    with pytest.raises(SystemExit, match="no candidates/\\*/instructions.md beside it matches"):
+        s.replay(out)
+    retain(out, "Another candidate's instructions.", "cand_opt_0")
+    retain(out, INSTRUCTIONS)
+    assert s.replay(out) == {"summary": out.name, "episodes": 1, "regraded": 1, "ungraded_episodes": 0, "mismatches": []}
+    assert s.CANDIDATE is None
+
+
+def test_replay_checks_given_instructions_against_the_package(tmp_path, receipts, train_row, monkeypatch):
+    """F1020: --instructions must be the ones the summary's package records, and an incumbent's summary takes none."""
+    out = candidate_summary(tmp_path, receipts, train_row, monkeypatch)
+    given = tmp_path / "given.md"
+    given.write_text(INSTRUCTIONS, encoding="utf-8")
+    s.main(["replay", "--summary", str(out), "--instructions", str(given)])
+    given.write_text(INSTRUCTIONS + " Be brief.", encoding="utf-8")
+    with pytest.raises(SystemExit, match="is not the instructions"):
+        s.main(["replay", "--summary", str(out), "--instructions", str(given)])
+    summary = json.loads(out.read_text(encoding="utf-8"))
+    del summary["package"]["instructions_sha256"]
+    incumbent = out.with_name("development-incumbent.json")
+    incumbent.write_text(json.dumps(summary), encoding="utf-8")
+    with pytest.raises(SystemExit, match="incumbent's prompt"):
+        s.replay(incumbent, given)
+    with pytest.raises(SystemExit, match="--instructions only"):
+        s.main(["replay", "--summary", str(out), "--instructions", str(given), "--tools", str(given)])
+    assert s.CANDIDATE is None
+
+
+def test_an_episode_whose_row_is_not_in_the_split_is_a_mismatch(tmp_path, receipts, train_row, monkeypatch):
+    """F1020: an episode whose row hash is not among the replayed rows is reported, never a crash."""
+    out, summary = scored_summary(tmp_path, receipts, train_row, monkeypatch)
+    raw = out.with_name(summary["episodes_file"])
+    (episode,) = [json.loads(line) for line in s.gzip.decompress(raw.read_bytes()).decode("utf-8").splitlines()]
+    summary["episodes_sha256"] = s.write_episodes(raw, [{**episode, "row_sha256": "0" * 64}])
+    out.write_text(json.dumps(summary), encoding="utf-8")
+    assert s.replay(out)["mismatches"] == [{"case_id": train_row["id"], "repeat_id": 0,
+                                            "reason": "row_sha256 not in the split"}]
+
+
+R1 = s.EVIDENCE / "r1" / "development-34eb436e7438d011.json"
+
+
+@pytest.mark.skipif(not R1.exists(), reason="the committed R1 summary is not in this copy")
+def test_the_committed_r1_summary_replays_with_its_retained_candidate():
+    """F1020: the documented command regrades all 120 R1 episodes from the retained candidate bundle."""
+    assert s.replay(R1) == {"summary": R1.name, "episodes": 120, "regraded": 120, "ungraded_episodes": 0,
+                            "mismatches": []}
+    assert s.CANDIDATE is None
+
+
 @pytest.fixture
 def swept(receipts, monkeypatch):
     released = []
@@ -689,3 +769,167 @@ def test_the_sweep_waits_for_delete_by_otherwise(receipts, swept, case):
         value = json.loads(s.WORKER.read_text(encoding="utf-8"))
         s.save(s.WORKER, {**value, "lifecycle_at": "2026-12-15T04:51:24+00:00"})
     assert s.sweep(note=lambda text: None) is None and swept == []
+
+
+@pytest.fixture
+def candidate():
+    yield s.use_instructions
+    s.use_instructions(None)
+
+
+def test_the_incumbent_package_and_rows_are_unchanged_without_a_candidate():
+    assert s.CANDIDATE is None and "instructions_sha256" not in s.package()
+    frozen = [json.loads(line) for line in s.split_path("development").read_text(encoding="utf-8").splitlines()
+              if line.strip()]
+    assert s.rows("development") == frozen
+
+
+def test_a_candidate_changes_the_package_and_only_the_system_prompt(candidate):
+    incumbent, frozen = s.digest(s.package()), s.rows("development")
+    candidate("Repair the defects the ticket reports. Use run_tests before you answer.")
+    assert s.package()["instructions_sha256"] and s.digest(s.package()) != incumbent
+    changed = s.rows("development")
+    assert len(changed) == len(frozen)
+    for new, old in zip(changed, frozen):
+        assert new["messages"][0] == {**old["messages"][0], "content": s.CANDIDATE}
+        assert new["messages"][1:] == old["messages"][1:]
+        assert {k: v for k, v in new.items() if k != "messages"} == {k: v for k, v in old.items() if k != "messages"}
+
+
+def test_a_candidate_is_rescored_only_on_development_and_never_empty(candidate, tmp_path):
+    path = tmp_path / "candidate.md"
+    path.write_text("Fix it.", encoding="utf-8")
+    for action in ("calibrate", "smoke", "deploy"):
+        with pytest.raises(SystemExit, match="baseline or replay only"):
+            s.main([action, "--instructions", str(path)])
+    with pytest.raises(ValueError):
+        candidate("  \n")
+
+
+def described(tools, text):
+    """The tools with new description texts only, as an optimizer candidate rewrites them."""
+    value = json.loads(json.dumps(tools))
+    value[0]["function"]["description"] = text
+    value[0]["function"]["parameters"]["properties"]["files"]["description"] = text
+    return value
+
+
+def test_a_candidates_tool_descriptions_change_the_package_and_the_calls():
+    incumbent = s.digest(s.package())
+    tools = described(s.INCUMBENT_TOOLS, "Run your own tests on your changed files before you answer.")
+    try:
+        s.use_tools(tools)
+        assert s.al.TOOLS is tools and s.package()["tools"] == tools and s.digest(s.package()) != incumbent
+    finally:
+        s.use_tools(None)
+    assert s.al.TOOLS is s.INCUMBENT_TOOLS and s.CANDIDATE_TOOLS is None and s.digest(s.package()) == incumbent
+
+
+@pytest.mark.parametrize("change", [
+    lambda t: t[0]["function"].update(name="run_all_tests"),
+    lambda t: t[0]["function"]["parameters"]["required"].pop(),
+    lambda t: t[0]["function"]["parameters"]["properties"]["tests"].update(maxItems=200),
+    lambda t: t.append(json.loads(json.dumps(t[0]))),
+])
+def test_a_candidate_may_change_tool_descriptions_only(change):
+    tools = json.loads(json.dumps(s.INCUMBENT_TOOLS))
+    change(tools)
+    with pytest.raises(ValueError, match="beyond their descriptions"):
+        s.use_tools(tools)
+    assert s.al.TOOLS is s.INCUMBENT_TOOLS and s.CANDIDATE_TOOLS is None
+
+
+def test_candidate_tools_need_the_candidates_instructions(tmp_path):
+    path = tmp_path / "tools.json"
+    path.write_text(json.dumps(s.INCUMBENT_TOOLS), encoding="utf-8")
+    with pytest.raises(SystemExit, match="--instructions"):
+        s.main(["baseline", "--tools", str(path)])
+
+
+@pytest.fixture
+def lane():
+    yield s.use_model
+    s.use_model("incumbent")
+
+
+def test_the_incumbent_lane_keeps_its_deployment_receipts_and_package(lane):
+    before = (s.NAME, s.MODEL, s.LABEL, s.SERVING, s.PATHS, s.WORKER, s.digest(s.package()))
+    lane("code2")
+    lane("incumbent")
+    assert (s.NAME, s.MODEL, s.LABEL, s.SERVING, s.PATHS, s.WORKER, s.digest(s.package())) == before
+    assert s.NAME == "fsi-mai03-agent-92a" and s.SERVING == s.EVIDENCE / "serving" and "model_version" not in s.package()
+
+
+@pytest.mark.parametrize("key", ["code2", "thinking1"])
+def test_a_comparator_lane_has_its_own_deployment_receipts_worker_and_package(lane, key):
+    incumbent = (s.NAME, s.PATHS, s.WORKER, s.digest(s.package()))
+    lane(key)
+    assert s.NAME != incumbent[0] and s.NAME.startswith("fsi-mai03-") and s.MODEL == s.LANES[key]["model"]
+    assert all(p.parent == s.EVIDENCE / "comparators" / key for p in s.PATHS) and s.WORKER != incumbent[2]
+    assert s.package()["model_version"] == s.LANES[key]["model_version"] and s.digest(s.package()) != incumbent[3]
+    assert "never training data" in s.LABEL and "never the base" not in s.LABEL
+
+
+def test_a_comparator_deploy_sends_its_model_version(lane, tmp_path, monkeypatch):
+    lane("code2")
+    monkeypatch.setattr(s, "SERVING", tmp_path)
+    monkeypatch.setattr(s, "PATHS", tuple(tmp_path / n for n in ("intent.json", "create.json", "delete.json")))
+    import fsi_ft.deploy as d
+    sent = {}
+
+    def create(conf, name, **kwargs):
+        sent.update(name=name, **kwargs)
+        return {"properties": {"provisioningState": "Succeeded"}, "systemData": {"createdAt": "2026-12-16T07:00:00Z"}}
+    monkeypatch.setattr(d, "create_deployment", create)
+    monkeypatch.setattr("fsi_ft.cleanup.record_resource", lambda *a, **k: None)
+    s.deploy(object(), 6, 100)
+    assert sent["name"] == "fsi-mai03-code2-92b" and sent["model"] == "mai-code-2-flash"
+    assert sent["model_version"] == "2026-11-17" and sent["capacity"] == 100
+    intent = json.loads(s.PATHS[0].read_text(encoding="utf-8"))
+    assert intent["model_version"] == "2026-11-17" and intent["owner_task"] == "T92"
+
+
+def test_a_comparator_with_another_live_version_is_refused(lane, tmp_path, monkeypatch):
+    lane("code2")
+    paths = tuple(tmp_path / n for n in ("intent.json", "create.json", "delete.json"))
+    monkeypatch.setattr(s, "PATHS", paths)
+    intent = {"at": "2026-12-16T07:00:00+00:00", "name": s.NAME, "model": s.MODEL, "model_format": "Microsoft",
+              "sku": "GlobalStandard", "capacity": 100, "delete_by": "2099-01-01T00:00:00+00:00"}
+    paths[0].write_text(json.dumps(intent), encoding="utf-8")
+    paths[1].write_text(json.dumps({**intent, "at": "2026-12-16T07:00:05+00:00", "outcome": "created",
+                                    "created_at": "2026-12-16T07:00:02Z"}), encoding="utf-8")
+    import fsi_ft.deploy as d
+    live = {"properties": {"model": {"name": "mai-code-2-flash", "version": "2026-11-17", "format": "Microsoft"},
+                           "provisioningState": "Succeeded"},
+            "sku": {"name": "GlobalStandard", "capacity": 100}, "tags": {"workshop": "fsi-ft"},
+            "systemData": {"createdAt": "2026-12-16T07:00:02Z"}}
+    monkeypatch.setattr(d, "get_deployment", lambda conf, name: live)
+    assert s.verify_live(object())["version"] == "2026-11-17"
+    live["properties"]["model"]["version"] = "2027-01-01"
+    with pytest.raises(SystemExit, match="not this lane's instance"):
+        s.verify_live(object())
+
+
+@pytest.mark.parametrize("argv", [["baseline", "--model", "code2", "--instructions", "x.md"],
+                                  ["calibrate", "--model", "thinking1"]])
+def test_a_comparator_runs_the_incumbents_agent_unchanged(lane, argv):
+    with pytest.raises(SystemExit, match="comparator runs the incumbent's agent unchanged"):
+        s.main(argv)
+    assert s.LANE == "incumbent"
+
+
+def test_a_comparator_summary_is_descriptive_and_kept_apart(lane, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(s, "run", lambda split, repeats, workers, limit, out, release_after=False: seen.update(
+        split=split, out=out, kind=s.COMPARATOR_KIND.format(split=split, label=s.LABEL)) or {
+        "episodes": 0, "failure_rate": 0, "outcomes": {}, "tool_calls": 0})
+    s.main(["baseline", "--model", "thinking1"])
+    assert seen["split"] == "development" and seen["out"].parent == s.EVIDENCE / "comparators" / "thinking1"
+    assert seen["kind"].startswith("comparator episodes on development") and "never a gate record" in seen["kind"]
+
+
+def test_the_sweep_checks_every_lane(lane, monkeypatch):
+    swept = []
+    monkeypatch.setattr(s, "sweep", lambda: swept.append((s.LANE, s.PATHS[0].parent.name)))
+    s.main(["sweep"])
+    assert swept == [("incumbent", "serving"), ("code2", "code2"), ("thinking1", "thinking1")]

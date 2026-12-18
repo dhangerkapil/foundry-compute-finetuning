@@ -148,6 +148,9 @@ def approve(step: str, summary: str, args, current: dict) -> None:
 
 
 def git_state(root: Path) -> dict:
+    if not (root / ".git").exists():
+        return {"head": None, "tracked_changes": None}
+
     def run(*cmd):
         try:
             return subprocess.run(["git", *cmd], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
@@ -308,12 +311,14 @@ def command_dry_run(args) -> int:
         record("S0", "passed", root=str(root), python=sys.version.split()[0], git_head=state["head"],
                tracked_changes=state["tracked_changes"])
 
-        approve("S1 contract", f"verify all five splits in {use_case['split_contract']} (hashes only, no scoring)", args, current)
-        contract_path = root / use_case["split_contract"]
-        contract = json.loads(contract_path.read_text(encoding="utf-8"))
-        checked = splits.verify_contract(contract, root=root, required_splits=tuple(splits.SPLIT_NAMES))
+        approve("S1 contract", f"verify available inputs for {use_case['split_contract']} (no scoring)", args, current)
+        from fsi_ft.workshop_splits import rehearsal_contract
+        contract, checked = rehearsal_contract(root, use_case["split_contract"])
+        contract_path = output / "checked-contract.json"
+        splits.write_contract(contract_path, contract)
         record("S1", "passed", contract_sha256=checked["contract_sha256"],
-               splits=",".join(sorted(checked["split_hashes"])),
+               contract_status=contract["status"], splits=",".join(sorted(checked["counts"])),
+               sealed_final=checked.get("sealed_final", "file verified"),
                schema_limitation=contract.get("provenance", {}).get("schema_limitation", "none recorded"))
 
         approve("S2 policy", "freeze the bundled policy (placeholder SLA limits) before any measurement", args, current)

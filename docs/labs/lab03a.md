@@ -20,7 +20,7 @@ ticket correctness show no significant difference, and every interval on the
 with the untuned gpt-oss-120b as a prompted stand-in is kept for reference only
 ([evidence](../../evidence/lab03a/README.md)).
 
-Work through [the Lab 3A notebook](../../labs/lab03a_disputes/lab03a_dispute_intake.ipynb) or run the commands below from a terminal. The notebook runs the same commands; its cloud cells stay off until you set `LIVE = True`.
+Work through [the Lab 3A notebook](../../labs/lab03a_disputes/lab03a_dispute_intake.ipynb) or run the commands below from a terminal. The notebook uses the same scoring functions. Its cloud cells stay off until you set `LIVE = True`.
 
 ## Learn
 
@@ -141,11 +141,116 @@ contract (packet specification (internal build note omitted)).
 Allow five minutes to read the final report offline. No model call or cloud
 resource is needed for that reading step.
 
+### The hosted agent version: a measured hill-climb
+
+The same dispute workflow also runs as a Microsoft Foundry **hosted agent**:
+your own agent code, packaged and run by Microsoft Foundry, answering on the
+Responses protocol
+([hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)).
+It shows how to improve an agent one measured step at a time, which is the
+pattern customers ask about most. The worked example is card disputes, but the
+method fits any workflow where a model prepares a case and a person decides.
+
+**What it is.** An orchestrator model reads the case and calls four function
+tools. Two tools call the specialist models (the extractor and the coder).
+One tool applies the same fixed rules as above. One tool sends named fields to
+a person. The orchestrator never writes a field value, a code or a date
+itself: every value comes from a tool. This keeps the rules, the clocks and
+the review queue in code, where a model cannot change them.
+
+```mermaid
+flowchart LR
+  P[Case packet and<br/>ingress facts] --> O[Hosted agent<br/>orchestrator model]
+  O -->|extract_fields| X[Extractor specialist]
+  O -->|assign_code| C[Coder specialist]
+  O -->|apply_rules| R[Rules in code<br/>Reg E and Reg Z clocks,<br/>flags, queue]
+  O -->|send_to_review| H[Fields for a person]
+  R --> T[Proposed ticket<br/>for an investigator]
+  H --> T
+```
+
+The agent code is in [labs/lab03_agents/](../../labs/lab03_agents/): the loop
+in [agent.py](../../labs/lab03_agents/agent.py) (`run_case`), the tools in
+[tools.py](../../labs/lab03_agents/tools.py), and the hosted entry point in
+[hosted/main.py](../../labs/lab03_agents/hosted/main.py). The tools reuse the
+round-3 adapter, so the agent and the earlier pipeline apply identical rules.
+
+**The climb.** Each rung changes one thing and is measured the same way:
+
+| Rung | What changes | How it is chosen |
+|---|---|---|
+| R0 | Baseline: the orchestrator with untuned specialists (gpt-oss-120b) | Written by hand |
+| R1 | Instructions, tool descriptions or the orchestrator model | Agent Optimizer proposes candidates; the best one is measured |
+| R2 | Tuned specialist adapters swapped in | Planned; not run, see below |
+
+Agent Optimizer runs the agent on a small optimizer split, scores each
+candidate with an evaluator model, and can change the instructions, the tool
+descriptions and the model
+([Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview)).
+The agent must be optimizer-ready: instructions and tools in separate files,
+loaded at start-up
+([make an agent optimizer-ready](https://learn.microsoft.com/azure/foundry/agents/how-to/make-agent-optimizer-ready)).
+Microsoft Learn describes optimizer gains under 0.03 as noise
+([models](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview#models)).
+So the optimizer only proposes. The decision is made on a separate
+development split by the exact ticket scorer, with gates.
+
+**Design choices.**
+
+- *Evidence-bound orchestrator, not a free one.* A free orchestrator could
+  write fields itself, and a large model would then hide what the specialists
+  contribute. A fixed pipeline would leave the optimizer nothing to change.
+- *Untuned specialists on serverless for R0 and R1.* The optimizer can call
+  the agent at any time without holding GPU capacity, and R0 and R1 run on the
+  same deployments, so their comparison is fair.
+- *Gold tickets from the rules.* The gold ticket is the rules applied to the
+  generator's gold facts and codes. A defect in the rules would count as
+  correct in every rung, so ticket accuracy measures what the models change,
+  not whether the rules are right.
+
+**What good looks like and how it is measured.** Every rung runs each of the
+135 development cases 3 times. The gates compare a candidate with the
+incumbent, paired by case, with a 95% case-clustered bootstrap interval. A
+gain counts only when the interval excludes zero. Escalation-flag recall must
+never fall, on any case. A release policy fitted at 95% precision decides
+which cases could skip the intake check, using five-fold cross-fitting so no
+case judges its own policy. The ceiling is what perfect specialists would
+reach with these rules: 21 of 135 cases (15.6%), because many cases need a
+person by design (for example, Reg Z resolution clocks stay unknown without
+a billing-cycle end).
+
+**What we measured.** On development
+([gate report](../../evidence/v2/hc5/3A/gates.md),
+[charts](../../evidence/v2/hc5/3A/hillclimb.png)):
+
+| Measure | R0 baseline | R1 optimizer candidate | R1 minus R0 (95% interval) |
+|---|---|---|---|
+| Ticket accuracy | 50.9% | 54.1% | +3.2 points (0.0 to +6.7): no significant difference |
+| Correct straight-through | 10.6% | 10.6% | 0.0 points (-1.2 to +1.5): no significant difference |
+| Escaped errors | 2.0% | 2.2% | +0.2 points (-1.5 to +1.7): no significant difference |
+| Escalation-flag recall | 99.3% | 99.3% | On two cases R1 raised a clock flag in 2 of 3 runs where R0 raised it in all 3 |
+| Cases released at 95% precision | none | none | Calibration precision was 74% to 93% |
+| Cost per case (token list prices) | USD 0.045 | USD 0.050 | Longer tool descriptions |
+
+The optimizer's best candidate rewrote the tool descriptions. Its own score
+rose by 0.011, inside the noise band. On development it showed no significant
+difference, and flag recall fell on two cases. So the decision is **hold**:
+R0 stays the incumbent. The tuned-adapter rung (R2) was not run: the adapter
+training step trained no adapter within its time-box, so no tuned-adapter
+gain is claimed
+([ledger](../../evidence/v2/hc5/3A/ledger.md)).
+
+**Time and cost.** Each development pass (405 runs) took about 30 minutes and
+cost about USD 6 to 7 in tokens. The optimizer job (a baseline and 3
+candidates on 45 rows) took about 2.4 hours and cost about USD 8. Hosted-agent
+compute was not priced separately (UNVERIFIED)
+([spend log](../../evidence/SPEND.md)).
+
 ## Do
 
 Each step names the file and function it runs. The
 [Lab 3A notebook](../../labs/lab03a_disputes/lab03a_dispute_intake.ipynb)
-runs the same commands in its numbered sections.
+shows the comparisons in memory and saves your examples in `evidence/lab03a/notebook-examples.md`.
 
 ### 1. Check the lab offline
 
@@ -160,7 +265,7 @@ equivalent is section **1. Setup and offline check**.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest labs.lab03a_disputes.tests.test_rules labs.lab03b_settlement.tests.test_rules
-.\.venv\Scripts\python.exe -m labs.lab03_common.run score --lab 3a --run oracle --oracle --status "offline rules check"
+.\.venv\Scripts\python.exe -m labs.lab03_common.run score --lab 3a --run notebook-oracle --oracle --status "offline rules check"
 ```
 
 **You should see.** The test run ends with `OK` (every test passes). The oracle summary shows
@@ -501,6 +606,251 @@ no inference and creates no resource.
 **If it goes wrong.** Do not relabel the earlier scorecard as round 3 or use
 validation-only extractor and coder scores as an end-to-end workflow gain.
 
+### 11. Run the hosted agent's code offline
+
+**Do this.** Run the agent's offline tests. They drive the real loop in
+[agent.py](../../labs/lab03_agents/agent.py) (`run_case`) with fake
+specialists and a scripted orchestrator, so nothing calls a model. From the
+repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest labs/lab03_agents/tests -q
+```
+
+**You should see.** About 100 tests pass in one to two minutes.
+
+**What just happened.** You checked that the tools build tickets with the
+fixed rules, that the orchestrator can send a case to a person but never make
+one straight-through, and that no tool has a write path.
+
+**If it goes wrong.** An import error usually means the repository's virtual
+environment is not active. Run the setup steps in Lab 0 again.
+
+### 12. Package and deploy the agent (facilitator or optional)
+
+You need an existing Microsoft Foundry project that can run hosted agents,
+the Azure Developer CLI (`azd`) with its AI agents extension, the Azure CLI,
+and three model deployments in that project: a GPT-5-family model for the
+orchestrator (we used gpt-5.4-mini) and gpt-oss-120b for the extractor and
+the coder (one deployment can serve both). Run every command from the
+repository root in PowerShell.
+
+**Do this.**
+
+1. Build the `azd` project folder with
+   [package.py](../../labs/lab03_agents/package.py) (`main`). It writes
+   `azure.yaml` and a `lab3a` folder into `outputs\lab03-agents`.
+   `--baseline-model` writes your orchestrator deployment into
+   `lab3a\.agent_configs\baseline\metadata.yaml` (`set_baseline_model`),
+   which Agent Optimizer's model search needs in step 14.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.package --lab 3A --out outputs\lab03-agents --baseline-model <orchestrator-deployment>
+   $p = "outputs\lab03-agents"
+   ```
+
+2. Create an `azd` environment in that folder and bind it to your project
+   and deployments. The fixed settings (an existing project, hosted agents
+   on, and the specialists' request options) come from
+   [agent-settings.env.example](../../labs/lab03_agents/hosted/agent-settings.env.example),
+   so no JSON is typed on the command line.
+
+   ```powershell
+   azd env new lab03 --subscription <subscription-id> --location <region> --cwd $p
+   azd env set --file (Resolve-Path labs\lab03_agents\hosted\agent-settings.env.example) --cwd $p
+   azd env set AZURE_RESOURCE_GROUP <resource-group> --cwd $p
+   azd env set AZURE_AI_ACCOUNT_NAME <foundry-account-name> --cwd $p
+   azd env set AZURE_AI_PROJECT_NAME <project-name> --cwd $p
+   azd env set AZURE_AI_PROJECT_ID <project-resource-id> --cwd $p
+   azd env set FOUNDRY_PROJECT_ENDPOINT <project-endpoint> --cwd $p
+   azd env set T91_ORCHESTRATOR_DEPLOYMENT <orchestrator-deployment> --cwd $p
+   azd env set T91_EXTRACT_DEPLOYMENT <gpt-oss-120b-deployment> --cwd $p
+   azd env set T91_CODE_DEPLOYMENT <gpt-oss-120b-deployment> --cwd $p
+   ```
+
+3. Preview, then deploy. The service name is fixed,
+   `fsi-lab03a-agent-91a`, because
+   [rollout.py](../../labs/lab03_agents/rollout.py) (`AGENTS`) calls the
+   agent by that name.
+
+   ```powershell
+   azd deploy fsi-lab03a-agent-91a --preview --no-prompt --cwd $p
+   azd deploy fsi-lab03a-agent-91a --no-prompt --cwd $p
+   ```
+
+4. Give the agent's identity the Foundry User role on your Microsoft
+   Foundry account. `azd` stores the identity after the deployment.
+
+   ```powershell
+   $principal = azd env get-value AGENT_FSI_LAB03A_AGENT_91A_INSTANCE_IDENTITY_PRINCIPAL_ID --cwd $p
+   $account = az cognitiveservices account show --name <foundry-account-name> --resource-group <resource-group> --query id -o tsv
+   az role assignment create --assignee-object-id $principal --assignee-principal-type ServicePrincipal --role "Foundry User" --scope $account
+   ```
+
+5. Send one case through the hosted agent. The rollout code reads your
+   project endpoint from the repository's `.env` file, as in Lab 0.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.rollout run --lab 3A --split optimizer --rung smoke --repeats 1 --limit 1 --workers 1
+   ```
+
+**You should see.** The preview says `Would create the hosted agent`. The
+deployment ends with `SUCCESS` in one to three minutes. The smoke run ends
+with `finished: {'ok': 1} of 1`, and its answer in
+`outputs\t91-smoke\3A-optimizer.jsonl` lists `extract_fields`,
+`assign_code` and `apply_rules` under `tools_called`. We ran these steps as
+written in a new folder on 16 December 2026: deployment in 1 minute 3
+seconds, one case answered in 21 seconds with all three tools
+([recipe check](../../evidence/v2/hc5/serving/recipe-check-3A.json)).
+
+**What just happened.** The package holds only the files the agent opens,
+measured by a probe run, plus pinned dependencies. `azure.yaml` declares no
+model deployments: the agent reads their names from the environment, so it
+uses the deployments you already have. The agent calls those deployments
+with its own identity, so it needs a role on the account
+([hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)).
+To deploy the 3B, 3C or 3D agent, build that lab into the same folder
+(`--lab 3B --out outputs\lab03-agents`) and deploy its service
+(`fsi-lab03b-agent-91a`, and so on) with the same environment.
+
+**If it goes wrong.** `no project exists` means `azd` ran outside the
+project folder: keep `--cwd $p` on every `azd` command. An HTTP 500 on the
+first call usually means the role is missing or has not propagated yet; wait
+a few minutes and run the smoke again. If it persists, check that the package
+contains every schema and prompt the agent needs. In our test subscription, a
+package missing one coder's files failed exactly this way
+([test receipts](../../evidence/v2/hc5/serving/)). When you finish, delete
+the agent and its role assignment, and record each deletion.
+
+### 13. Measure a rung on development
+
+**Do this.** Run every development case 3 times through the hosted agent with
+[rollout.py](../../labs/lab03_agents/rollout.py) (`run`, and `report` for the
+`score` command), then build the gate report and charts with
+[gates_report.py](../../labs/lab03_agents/gates_report.py) and
+[charts.py](../../labs/lab03_agents/charts.py):
+
+```powershell
+.\.venv\Scripts\python.exe -m labs.lab03_agents.rollout run --lab 3A --split development --rung R0 --repeats 3
+.\.venv\Scripts\python.exe -m labs.lab03_agents.rollout score --lab 3A --split development --rung R0 --run-dir outputs\lab03-runs
+.\.venv\Scripts\python.exe -m labs.lab03_agents.gates_report --lab 3A --run-dir outputs\lab03-runs --configs $p\lab3a\.agent_configs --price <orchestrator-deployment>=<model>,<USD per 1M input tokens>,<USD per 1M output tokens>
+.\.venv\Scripts\python.exe -m labs.lab03_agents.charts --lab 3A --run-dir outputs\lab03-runs
+```
+
+Your receipts, gate report and charts go into `outputs\lab03-runs\3A`,
+separate from the published evidence, and the report shows R0 alone until
+an R1 receipt exists in that folder. Give one `--price` for each orchestrator
+deployment your runs used (the code prices only the workshop's two
+deployments). `--configs` points at the agent configurations in your project
+folder, so the report can find which deployment an applied candidate used.
+
+To read the saved results without running anything, open
+[gates.md](../../evidence/v2/hc5/3A/gates.md) and
+[hillclimb.png](../../evidence/v2/hc5/3A/hillclimb.png).
+
+**You should see.** 405 answered runs, then a table with ticket accuracy,
+correct straight-through, escaped errors, flag recall and cost per case. The
+workshop's published R0 evidence shows 50.9%, 10.6%, 2.0%, 99.3% and
+USD 0.045; your own figures will differ from run to run.
+
+**What just happened.** Each run is a new session, so runs do not share
+memory. The release policy for each fold is fitted on the other four folds,
+so no case grades its own policy. The run manifest binds the agent version
+and the deployments, and scoring refuses a mismatch.
+
+**If it goes wrong.** A run that stops part-way can be resumed with the same
+command; it skips the runs already answered. A changed agent version stops
+the resume, by design: start a new rung instead. `--run-dir` refuses the
+published evidence folder (`evidence\v2\hc5`) and any folder inside it, so
+your runs never mix with the workshop's: use a folder of your own, such as
+`outputs\lab03-runs`.
+
+### 14. Let Agent Optimizer propose, and let the gates decide
+
+**Do this.** Model search needs two things before the job starts: the
+baseline model in the project folder's `metadata.yaml` (step 12 wrote it with
+`--baseline-model`) and the rows as a registered project dataset.
+
+1. Check the baseline model. The file should end with
+   `model: <orchestrator-deployment>`.
+
+   ```powershell
+   Get-Content $p\lab3a\.agent_configs\baseline\metadata.yaml
+   ```
+
+2. Build the optimizer rows from the optimizer split only, with
+   [optimizer_set.py](../../labs/lab03_agents/optimizer_set.py) (`write`),
+   and register them as a project dataset (`register`). It uses your project
+   endpoint from `.env` and your Azure sign-in, and prints the dataset as
+   `name:version`.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.optimizer_set --lab 3A --out outputs\optimizer --register lab03-opt-3a:1
+   ```
+
+3. Start the optimizer on that dataset:
+
+   ```powershell
+   azd ai agent optimize fsi-lab03a-agent-91a --dataset lab03-opt-3a:1 --evaluator builtin.task_completion --eval-model <evaluator-deployment> --optimize-model <gpt-5.x-deployment> --target-model <orchestrator-deployment>,<gpt-5.x-deployment> --max-candidates 3 --no-wait --cwd $p
+   ```
+
+4. When it finishes, apply the best candidate in the step 12 project
+   folder and deploy it as a new agent version:
+
+   ```powershell
+   azd ai agent optimize apply --agent fsi-lab03a-agent-91a --candidate <best-candidate-id> --no-prompt --cwd $p
+   azd deploy fsi-lab03a-agent-91a --no-prompt --cwd $p
+   ```
+
+5. Measure the applied candidate as rung R1 in the same folder as R0, then
+   rebuild the gate report and charts. `rollout run` needs `--configs`
+   here: the agent now runs a candidate, and the run looks up which
+   orchestrator deployment that candidate's `metadata.yaml` names, so the
+   run manifest checks it too. The gate report also needs the dataset the
+   optimizer saw, and a `--price` for the candidate's orchestrator
+   deployment if it is not the one you priced for R0:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.rollout run --lab 3A --split development --rung R1 --repeats 3 --configs $p\lab3a\.agent_configs
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.rollout score --lab 3A --split development --rung R1 --run-dir outputs\lab03-runs
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.gates_report --lab 3A --run-dir outputs\lab03-runs --configs $p\lab3a\.agent_configs --optimizer-dataset outputs\optimizer\optimizer-3a.jsonl --price <orchestrator-deployment>=<model>,<USD per 1M input tokens>,<USD per 1M output tokens> --price <candidate-deployment>=<model>,<USD per 1M input tokens>,<USD per 1M output tokens>
+   .\.venv\Scripts\python.exe -m labs.lab03_agents.charts --lab 3A --run-dir outputs\lab03-runs
+   ```
+
+   `score` needs no `--configs`: it reads the deployments from the run
+   manifest that `run` froze.
+
+**You should see.** The registration prints `"dataset": "lab03-opt-3a:1"`
+and 45 rows. In the workshop's published evidence for 3A, the optimizer
+returned three candidates. The best rewrote the tool descriptions and scored
+0.653 against the baseline's 0.642 on the optimizer's own scale. On
+development the gates said **hold**.
+
+**What just happened.** The optimizer searched on 45 rows it was allowed to
+see; the decision came from 135 development cases it never saw, with paired
+intervals. A candidate that looks better on its own scale can still lose an
+escalation flag, and the flag gate catches that
+([optimize targets](https://learn.microsoft.com/azure/foundry/agents/how-to/optimize-agent-targets)).
+The dataset is registered, not passed as a local file, because a local file
+sends only the query column; the registered dataset sends every column.
+
+**If it goes wrong.** In our test subscription, `azd ai agent optimize
+deploy` was refused for a code-deployed agent, and the per-row rubric
+evaluator failed inside the optimizer. What worked: `builtin.task_completion`,
+a registered dataset, `azd ai agent optimize apply` and then `azd deploy`
+([route receipt](../../evidence/v2/hc5/R1-optimizer-route.json)). If model
+search (`--target-model`) fails at preparation, check that the
+`metadata.yaml` in check 1 names your current orchestrator deployment, and
+rebuild step 12 with `--baseline-model` if it does not. The first dataset
+request can time out with HTTP 408; `register` retries it. If the R1 run
+stops at once with `Candidate ... has no metadata.yaml ... pass --configs`,
+the `--configs $p\lab3a\.agent_configs` option is missing from `rollout
+run`; nothing was sent, so add it and run the same command again. If the gate
+report says R1 is `not comparable`, read its reason in `gates.md`: R0 and R1
+must use the same specialist deployments, inputs and repeats. Delete the
+agent, its role assignment and any deployments you created when you finish,
+and record each deletion.
+
 ## Sources
 
 - [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md) and packet specification (internal build note omitted).
@@ -518,3 +868,8 @@ validation-only extractor and coder scores as an end-to-end workflow gain.
 - [Portal check in our test subscription: Managed Compute A100 hourly estimate](../../evidence/CHECKS.md#portal-checks)
 - [Azure OpenAI pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)
 - [Track A extraction pack](../../data/packs/a-extract/README.md) and [dispute categories](../../data/taxonomies/dispute_categories.json)
+- [Microsoft Learn: hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Microsoft Learn: Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview)
+- [Microsoft Learn: make your agent optimizer-ready](https://learn.microsoft.com/azure/foundry/agents/how-to/make-agent-optimizer-ready)
+- [Microsoft Learn: optimize agent instructions, skills, tools and models](https://learn.microsoft.com/azure/foundry/agents/how-to/optimize-agent-targets)
+- [Hosted agent hill-climb evidence for this lab: gate report](../../evidence/v2/hc5/3A/gates.md), [ledger](../../evidence/v2/hc5/3A/ledger.md), [serving](../../evidence/v2/hc5/3A/serving.md) and [optimizer route](../../evidence/v2/hc5/R1-optimizer-route.json)

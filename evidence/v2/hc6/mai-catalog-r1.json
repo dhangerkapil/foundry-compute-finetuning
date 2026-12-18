@@ -1,0 +1,82 @@
+{
+ "checked_at": "2026-12-16T04:53:56+00:00",
+ "owner_task": "T92",
+ "why": "R1 milestone catalog check for the MAI-Code-2-Flash swap (the plan checks the catalog at the start of each milestone and before FINAL)",
+ "request": "az cognitiveservices model list -l eastus2 (location catalog, read-only), filtered to names containing 'mai' in any case",
+ "environment": "build subscription (primary)",
+ "mutations": 0,
+ "paid_operations": 0,
+ "catalog_entries": 368,
+ "models": [
+  {
+   "name": "MAI-Code-1.1-Flash",
+   "version": "2026-09-15",
+   "lifecycle": "Preview",
+   "deprecation": {
+    "deprecationStatus": null,
+    "fineTune": "2027-12-09T00:00:00Z",
+    "inference": "2027-02-09T00:00:00Z"
+   },
+   "skus": [
+    "DeveloperTier",
+    "GlobalStandard"
+   ],
+   "listed_for_kinds": [
+    "AIServices",
+    "MAI"
+   ]
+  },
+  {
+   "name": "mai-code-2-flash",
+   "version": "2026-11-17",
+   "lifecycle": "Preview",
+   "deprecation": {
+    "deprecationStatus": null,
+    "fineTune": "2029-02-01T00:00:00Z",
+    "inference": "2028-01-01T00:00:00Z"
+   },
+   "skus": [
+    "GlobalStandard"
+   ],
+   "listed_for_kinds": [
+    "AIServices",
+    "MAI"
+   ]
+  },
+  {
+   "name": "MAI-Thinking-1",
+   "version": "2026-06-01",
+   "lifecycle": "Preview",
+   "deprecation": {
+    "deprecationStatus": null,
+    "fineTune": null,
+    "inference": "2027-03-02T00:00:00Z"
+   },
+   "skus": [
+    "GlobalStandard"
+   ],
+   "listed_for_kinds": [
+    "AIServices",
+    "MAI"
+   ]
+  },
+  {
+   "name": "MAI-Transcribe-2-Streaming",
+   "version": "2026-08-06",
+   "lifecycle": "Preview",
+   "deprecation": {
+    "deprecationStatus": null,
+    "fineTune": null,
+    "inference": "2027-03-31T00:00:00Z"
+   },
+   "skus": [
+    "GlobalStandard"
+   ],
+   "listed_for_kinds": [
+    "AIServices",
+    "MAI"
+   ]
+  }
+ ],
+ "finding": "mai-code-2-flash version 2026-11-17 is listed (Preview, GlobalStandard only; fine-tune retirement 2029-02-01, inference retirement 2028-01-01). Its catalog name is lower case. The earlier checks (HC-1 on 14 Dec, evidence/v2/hc1/mai-catalog.json, and T92 on 15 Dec, evidence/v2/hc6/mai-catalog.json) filtered on 'MAI' and reported it not listed, so they may have missed it: whether it was listed then is UNVERIFIED. Listing is not access: no deployment was tried in this check."
+}

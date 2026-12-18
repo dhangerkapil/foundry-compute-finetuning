@@ -1,0 +1,37 @@
+enabled
+.........................................F.......................        [100%]
+================================== FAILURES ===================================
+_ test_q102_later_capture_requires_main_commit_without_changing_historical_tree _
+
+q102_committed_archive = namespace(root=WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5626/test_q102_late...': 'q102_chain'}, bridge=namespace(git_read=<function q102_committed_archive.<locals>.git_read at 0x0000024B0E4ABA00>))
+
+    def test_q102_later_capture_requires_main_commit_without_changing_historical_tree(q102_committed_archive):
+        import subprocess
+        q = q102_committed_archive
+        with pytest.raises(subprocess.CalledProcessError):
+            q.git(q.old, "show", q.proof["snapshot_head"] + ":" + q.name)
+>       raw, main_archive = select._historical_public_content(q.entry, q.snapshot, q.proof, q.name,
+            root=q.root, bridge=q.bridge)
+
+labs\round3\tests\test_source_aware_selection.py:440: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+labs\round3\recovery_select.py:212: in _historical_public_content
+    return recovery._committed(root, name), True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('<user-profile>/AppData/Local/Temp/pytest-of-<user>/pytest-5626/test_q102_later_capture_requir0/main')
+relative = 'evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json'
+
+    def _committed(root, relative):
+        raw = (root / relative).read_bytes()
+        result = subprocess.run(["git", "show", "HEAD:" + relative], cwd=root, capture_output=True, check=False)
+        if result.returncode or result.stdout != raw:
+>           raise ValueError("Recovery evidence must be committed with exact bytes: " + relative)
+E           ValueError: Recovery evidence must be committed with exact bytes: evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/sample0/responses/ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff.json
+
+labs\round3\recovery_validation.py:225: ValueError
+=========================== short test summary info ===========================
+FAILED labs/round3/tests/test_source_aware_selection.py::test_q102_later_capture_requires_main_commit_without_changing_historical_tree
+1 failed, 64 passed in 172.39s (0:02:52)
+EXIT=1

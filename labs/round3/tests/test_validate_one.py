@@ -13,6 +13,31 @@ from labs.round3 import validate_one as v
 CID = "a-extract-e1-lr03"
 
 
+def test_capture_failure_retains_only_safe_repository_frame_locations(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    inside = root / "labs/round3/diagnostic_fixture.py"
+    inside.parent.mkdir(parents=True)
+    inside.write_text("def diagnostic_inner(*args, **kwargs):\n"
+                      "    request = 'private-request-data'\n"
+                      "    raise ValueError('private-exception-message')\n", encoding="utf-8")
+    outside = tmp_path / "private-external.py"
+    outside.write_text("def external_call(*args, **kwargs):\n"
+                       "    diagnostic_inner(*args, **kwargs)\n", encoding="utf-8")
+    namespace = {}
+    for path in (inside, outside):
+        exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), namespace)
+    monkeypatch.setattr(v, "ROOT", root)
+    monkeypatch.setattr(v, "unchanged", lambda *args: None)
+    monkeypatch.setattr(v.capture, "capture", namespace["external_call"])
+    messages = []
+    connection = SimpleNamespace(send=messages.append, close=lambda: messages.append("closed"))
+    v.capture_child(connection, None, CID, 0, 1, root, {})
+    assert messages == [{"status": "failed", "phase": "sample0", "error_type": "ValueError",
+        "frames": [{"file": "labs/round3/diagnostic_fixture.py", "function": "diagnostic_inner", "line": 3}]}, "closed"]
+    serialized = json.dumps(messages)
+    assert "private-" not in serialized and str(tmp_path) not in serialized
+
+
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     settings = Settings(project_endpoint="https://project-fixture.example/api/projects/fixture",
@@ -121,6 +146,17 @@ def world(tmp_path, monkeypatch):
 
 def run(world, **kwargs):
     return v.run(world.settings, CID, root=world.root, **kwargs)
+
+
+def test_capacity_200_preflight_retains_deadline_and_live_quota_requirement(world):
+    small = v.preflight(world.settings, CID, world.root, v.MAX_RUNTIME)
+    large = v.preflight(world.settings, CID, world.root, v.MAX_RUNTIME, capacity=200)
+    expected = [{**row, "count": row["count"] * 2} for row in v.CAPACITY_100_LIMITS]
+    forecast = large["capacity_200_forecast"]
+    assert forecast["quota_assumption"] == expected
+    assert forecast["available_seconds"] == small["capacity_100_forecast"]["available_seconds"]
+    assert forecast["pacing_seconds"] < small["capacity_100_forecast"]["pacing_seconds"]
+    assert "live ARM quota preflight remains authoritative" in forecast["quota_basis"]
 
 
 @pytest.fixture
@@ -232,7 +268,9 @@ def test_both_samples_then_stop_confirmed_cleanup_and_bound_receipt(world):
     assert "selection_candidate" not in result["samples"][1]
     forecast = result["binding"]["capacity_100_forecast"]
     assert forecast["samples"] == 2 and forecast["requests"] == 600
-    assert forecast["available_seconds"] == v.host.LIFETIME - v.host.READINESS_TIMEOUT - v.host.CLEANUP_MARGIN
+    assert 0 < forecast["available_seconds"] <= v.host.LIFETIME - v.host.READINESS_TIMEOUT - v.host.CLEANUP_MARGIN
+    assert (v.host.READINESS_TIMEOUT + forecast["available_seconds"] + v.CLEANUP_WAIT
+            + v.PROCESS_STOP_WAIT + v.FINALIZATION_MARGIN <= v.MAX_RUNTIME)
     assert forecast["quota_assumption"] == v.CAPACITY_100_LIMITS
     receipt = world.root / result["receipt"]["path"]
     assert v.hash_file(receipt) == result["receipt"]["sha256"]

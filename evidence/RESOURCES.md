@@ -575,9 +575,9 @@ Sources: [original retention](lab01/terminal-retention.json),
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 | --- | --- | --- | --- | --- | --- |
-| round3-training-secondary | AIServices account (S0) | 2026-12-13T20:08:42+00:00 | T83 | 2026-12-21T19:30:00+00:00 | active; project and training-list readiness verified |
-| round3-training-secondary-project | Foundry child project | 2026-12-13T21:49:43+00:00 | T83 | 2026-12-21T19:30:00+00:00 | active; remove with owned account |
-| round3-training-secondary-access | scoped data-role assignment | 2026-12-13T21:51:09+00:00 | T83 | 2026-12-21T19:30:00+00:00 | active; remove with owned account |
+| round3-training-secondary | AIServices account (S0) | 2026-12-13T20:08:42+00:00 | T83 | 2026-12-21T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown: project deleted, account deleted 09:18Z and purged 09:27Z, then no account, soft-deleted account or role assignment at its scope remained (evidence/v2/t97/teardown.json) |
+| round3-training-secondary-project | Foundry child project | 2026-12-13T21:49:43+00:00 | T83 | 2026-12-21T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown: project deleted, account deleted 09:18Z and purged 09:27Z, then no account, soft-deleted account or role assignment at its scope remained (evidence/v2/t97/teardown.json) |
+| round3-training-secondary-access | scoped data-role assignment | 2026-12-13T21:51:09+00:00 | T83 | 2026-12-21T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown: project deleted, account deleted 09:18Z and purged 09:27Z, then no account, soft-deleted account or role assignment at its scope remained (evidence/v2/t97/teardown.json) |
 
 Q80 secondary account alias only. Exact identity and cleanup target remain in the ignored `.env.round3-secondary`. [Provisioning and readiness receipt](round3/secondary-capacity/provisioning.json) confirms the account and child project succeeded, Entra-only access, scoped data access and a successful training-list GET at 2026-12-13 21:52 UTC. No training or serving deployment was created during provisioning. Delete the exact owned account after T83 releases it, by the date above.
 
@@ -609,7 +609,7 @@ These rows track result files and recovery admissions. Use the candidate admissi
 | file-f9f764080ca947718328456ce20886b4 | file | 2026-12-13T22:23:21+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
 | ftjob-060b93a593a44297a33dfa1cb2e31370 | job | 2026-12-13T22:24:22+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 | file-f0e7501028ef44b789c4ce41858408da | file | 2026-12-14T04:21:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-060b93a593a44297a33dfa1cb2e31370-fsi-r3-b-extract-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T04:21:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-060b93a593a44297a33dfa1cb2e31370-fsi-r3-b-extract-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T04:21:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
@@ -622,7 +622,7 @@ These rows track result files and recovery admissions. Use the candidate admissi
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
-| gpt-oss-20b-11.ft-1026c384267144db9190a04bdb853376-fsi-r3-a-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-13T23:42:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-1026c384267144db9190a04bdb853376-fsi-r3-a-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-13T23:42:18+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | ftjob-da47d7615c52452a856fbba1780f2b7f | job | 2026-12-14T00:20:38+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 | ftjob-471bb9edbbad4fcfbbc29d3d6ba2421b | job | 2026-12-14T00:22:06+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
 | ftjob-7d1d06e77214445aa171d41d9f2a4767 | job | 2026-12-14T00:23:05+00:00 | T83 | 2026-12-20T19:30:00+00:00 | terminal |
@@ -633,33 +633,33 @@ These rows track result files and recovery admissions. Use the candidate admissi
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
 | file-b2c00c4cb8134c428f2266b943112092 | file | 2026-12-14T00:42:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-6f2e601cea3c4ce5b72c6b83b5ebb9b3-fsi-r3-a-extract-e1-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T00:42:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-6f2e601cea3c4ce5b72c6b83b5ebb9b3-fsi-r3-a-extract-e1-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T00:42:24+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-1 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | fsi-r3-a-extract-e1-bs1-83v1 | deployment | 2026-12-14T01:31:56+00:00 | T83 | 2026-12-14T05:31:56.119694+00:00 | deleted |
 | fsi-r3-a-code-e1-bs1-83v1 | deployment | 2026-12-14T01:32:09+00:00 | T83 | 2026-12-14T05:32:09.748719+00:00 | deleted |
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
 | file-4ca9afa84601453296bdf16f70139329 | file | 2026-12-14T03:38:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-99c339127db74a79b6fd1241bc0da787-fsi-r3-a-extract-e2-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T03:38:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-99c339127db74a79b6fd1241bc0da787-fsi-r3-a-extract-e2-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T03:38:26+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-1 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
 | file-2e163f641c104707a8bfafdc40407cd2 | file | 2026-12-14T03:42:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-36e6eb9ce3dd4e9d8fa25ecb76c29c10-fsi-r3-b-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T03:42:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-36e6eb9ce3dd4e9d8fa25ecb76c29c10-fsi-r3-b-code-e1-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T03:42:27+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | fsi-r3-a-extract-e2-bs1-83v1 | deployment | 2026-12-14T04:04:05+00:00 | T83 | 2026-12-14T08:04:05.071562+00:00 | deleted |
 | fsi-r3-b-code-e1-bs1-83v1 | deployment | 2026-12-14T04:04:09+00:00 | T83 | 2026-12-14T08:04:09.799417+00:00 | deleted |
 | file-1ddfc83e1013420fbed115c5386e9ba4 | file | 2026-12-14T08:17:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-da47d7615c52452a856fbba1780f2b7f-fsi-r3-b-extract-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T08:17:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-da47d7615c52452a856fbba1780f2b7f-fsi-r3-b-extract-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T08:17:37+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | file-0702b42418b3447ab200dd15076fd3c7 | file | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-471bb9edbbad4fcfbbc29d3d6ba2421b-fsi-r3-a-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-471bb9edbbad4fcfbbc29d3d6ba2421b-fsi-r3-a-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T09:38:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | file-d6633a4ab58b45d3be82c60443968116 | file | 2026-12-14T11:18:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-7d1d06e77214445aa171d41d9f2a4767-fsi-r3-b-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T11:18:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-7d1d06e77214445aa171d41d9f2a4767-fsi-r3-b-code-e2-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T11:18:51+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | file-97fc10a753f84a768b86c4394fe234b6 | file | 2026-12-14T13:08:34+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-94d9ec30dc5840d4a275ce12347f2b0c-fsi-r3-a-code-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T13:08:34+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-94d9ec30dc5840d4a275ce12347f2b0c-fsi-r3-a-code-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T13:08:34+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | file-93a4307179784a388664f8b563d7b2e4 | file | 2026-12-14T18:14:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-6b0572dc4c9c4cbe9025de05fef0aff2-fsi-r3-b-code-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T18:14:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-6b0572dc4c9c4cbe9025de05fef0aff2-fsi-r3-b-code-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T18:14:28+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | file-bd1693ab2be14b8382ee706c8072f347 | file | 2026-12-14T16:04:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-c290f0f8bd2f4135b53fdb8b0ef8af79-fsi-r3-b-extract-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T16:04:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-c290f0f8bd2f4135b53fdb8b0ef8af79-fsi-r3-b-extract-e3-lr03-bs1-83q80 | fine-tuned model | 2026-12-14T16:04:42+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-2 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 
 ## T87: V2 HC-1 verification spike, 14 December 2026
 
@@ -686,7 +686,7 @@ A durable guard deletes adapters first, then the target, at target creation + 10
 | file-ef8e5d3826e346aab86e80184982fb9e | file | 2026-12-14T06:21:43+00:00 | T79 | 2026-12-15T14:20:38+00:00 | deleted |
 | ftjob-c174e6c485c24513876ac8aa07a75220 | job | 2026-12-14T06:21:44+00:00 | T79 | 2026-12-15T14:20:38+00:00 | terminal |
 | file-fcf7351d2b8a46099fc41187f2e5eb06 | file | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
-| gpt-oss-20b-11.ft-cec16fd730224cb5b84b38b97de64ffb-fsi-r3-a-extract-e3-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | active |
+| gpt-oss-20b-11.ft-cec16fd730224cb5b84b38b97de64ffb-fsi-r3-a-extract-e3-lr03-bs1-83r1 | fine-tuned model | 2026-12-14T06:23:16+00:00 | T83 | 2026-12-20T19:30:00+00:00 | deleted 2026-12-17 by T97 teardown on ACC-1 (fine-tuning job DELETE, then model GET 404; evidence/v2/t97/teardown.json) |
 | fsi-r3-b-extract-e1-bs1-83v1 | deployment | 2026-12-14T07:06:10+00:00 | T83 | 2026-12-14T11:06:10.847372+00:00 | deleted |
 
 
@@ -804,7 +804,7 @@ T90 `fsi-hc4-r0-90a`: `create_rejected` means never created. HTTP 400 refused th
 | ftjob-7459a36c96754521b9dbcdb4baf79e72 | fine_tuning_job (rl_environment, Qwen3.8-27B LoRA r32, 4 GRPO steps) | 2026-12-15T11:46Z | T102 | terminal state | Route B (internal) smoke train, running at 11:59Z; delete any resulting deployment at cleanup |
 | session_b52a4ec2 | programmed_training_session | 2026-12-15T11:30Z | T102 | watchdog 60 min | pilot segment attempt 5 from step 9; launched by chain.ps1; see outputs/t102-live/pilot-5/lifecycle.json for cleanup |
 | session_f01c5b36 | programmed_training_session | 2026-12-15T12:13Z | T102 | watchdog 60 min | pilot segment attempt 6 from step 15; launched by chain.ps1; see outputs/t102-live/pilot-6/lifecycle.json for cleanup |
-| fsirleacr06283 (and image the fsi-desk:1.0.0 environment image) | container_registry | 2026-12-15T11:11Z | T102 | deleted 2026-12-15T13:56Z | az acr delete EXIT=0 at 13:56:18Z; az acr list no longer returns it. The internal RLE environment fsi_desk 1.0.0 stays registered in the project (the extension has no delete command); its image is gone |
+| fsirleacr06283 (and image the fsi-desk:1.0.0 environment image) | container_registry | 2026-12-15T11:11Z | T102 | deleted 2026-12-15T13:56Z | az acr delete EXIT=0 at 13:56:18Z; az acr list no longer returns it. The internal RLE environment fsi_desk 1.0.0 stays registered in the project (the CLI extension used has no delete command); its source registry is deleted, and whether the version could still run is UNVERIFIED (see the C4 row for row 803) |
 | ftjob-7459a36c96754521b9dbcdb4baf79e72 model qwen3.8-27b.ft-7459...-fsi-desk-smoke | fine_tuned_model (registered, not deployed) | 2026-12-15T13:32Z | T102 | no deployment created | Route B smoke train succeeded 13:31:40Z; no deployment was made, so nothing is billed for hosting. Update 15 Dec (T106): its job record names `model_817539fe-final` as the source model, which was served as adapter `fsi-rle-rlesmoke-c3e1a` (row below, deleted) |
 | T102 Programmed Training sessions (a0b0248c, fe83bd12, 225575d6, 7f0d0c8f, 8386f164, b52a4ec2, f01c5b36) | programmed_training_session | 2026-12-15 | T102 | closed 2026-12-15T13:56Z | all unloaded by the watchdog; the project's session list shows 17 sessions, all succeeded, none active (evidence/v2/rle/session-list-after-cleanup.json) |
 | fsi-mai03-agent-92a | deployment | 2026-12-15T16:36:53+00:00 | T92 | 2026-12-15T18:05:35+00:00 | already_absent |
@@ -827,13 +827,13 @@ The four historical T93 rows below describe one target and one adapter, each acc
 | fsi-rle-mc2-c3e1a | managed_compute_deployment | 2026-12-15T18:47:11+00:00 | T106 | 2026-12-15T21:17:11+00:00 | deleted |
 | fsi-rle-step20-c3e1a | adapter_deployment | 2026-12-15T19:07:33+00:00 | T106 | 2026-12-15T21:17:11+00:00 | deleted |
 | fsi-rle-rlesmoke-c3e1a | adapter_deployment | 2026-12-15T19:09:08+00:00 | T106 | 2026-12-15T21:17:11+00:00 | deleted |
-| fsi-lab03-oss120b-91a | deployment | 2026-12-15T19:54:37+00:00 | T91 | 2026-12-17T11:54:37+00:00 | active |
-| fsi-lab03-orch-91a | deployment | 2026-12-15T19:55:28+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+| fsi-lab03-oss120b-91a | deployment | 2026-12-15T19:54:37+00:00 | T91 | 2026-12-17T11:54:37+00:00 | deleted |
+| fsi-lab03-orch-91a | deployment | 2026-12-15T19:55:28+00:00 | T91 | 2026-12-17T11:55:28+00:00 | deleted |
 | fsi-lab06-judge-native-a6ae605b / session_87762e1b | programmed_training_session | 2026-12-15T20:20:41+00:00 | T96 | 2026-12-15T20:50:41+00:00 | deleted 2026-12-15T20:29:55Z; J1797 completed, J1796 independently observed unload, J1802 archived metadata then DELETE 200 and session/checkpoint GET 404; [receipt](v2/hc10/live1/deletion.json); no serving deployment |
-| fsi-lab03a-agent-91a | hosted agent (code deploy, Responses; Lab 3A workflow agent; versions 1-3 by azd deploy; delete with force=true, then GET 404) | 2026-12-15T20:17:00+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
-| fsi-lab03d-agent-91a | hosted agent (code deploy, Responses; Lab 3D workflow agent; version 1 by azd deploy; delete with force=true, then GET 404) | 2026-12-15T20:31:00+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
-| fsi-lab03a-role-91a | role assignment (Foundry User on the Foundry account for fsi-lab03a-agent-91a's instance identity; assignment name SHA-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-15T20:41:22+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
-| fsi-lab03d-role-91a | role assignment (Foundry User on the Foundry account for fsi-lab03d-agent-91a's instance identity; assignment name SHA-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-15T20:41:40+00:00 | T91 | 2026-12-17T11:55:28+00:00 | active |
+| fsi-lab03a-agent-91a | hosted agent (code deploy, Responses; Lab 3A workflow agent; versions 1-3 by azd deploy, version 4 the R1 candidate by optimize apply and azd deploy; delete with force=true, then GET 404) | 2026-12-15T20:17:00+00:00 | T91 | 2026-12-17T11:55:28+00:00 | deleted |
+| fsi-lab03d-agent-91a | hosted agent (code deploy, Responses; Lab 3D workflow agent; version 1 by azd deploy; delete with force=true, then GET 404) | 2026-12-15T20:31:00+00:00 | T91 | 2026-12-17T11:55:28+00:00 | deleted |
+| fsi-lab03a-role-91a | role assignment (Foundry User on the Foundry account for fsi-lab03a-agent-91a's instance identity; assignment name SHA-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-15T20:41:22+00:00 | T91 | 2026-12-17T11:55:28+00:00 | deleted |
+| fsi-lab03d-role-91a | role assignment (Foundry User on the Foundry account for fsi-lab03d-agent-91a's instance identity; assignment name SHA-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-15T20:41:40+00:00 | T91 | 2026-12-17T11:55:28+00:00 | deleted |
 
 ## T90 final resource disposition, 15 December 2026
 
@@ -846,4 +846,179 @@ All seven slots are **not completed (time-boxed)** under Q158/O49, with zero tra
 
 | Name | Type | Created (UTC) | Owner task | Delete by (UTC) | Status |
 |---|---|---|---|---|---|
-| fsi-lab03-optmodel-91a | deployment | 2026-12-15T23:16:21+00:00 | T91 | 2026-12-17T11:16:21+00:00 | active |
+| fsi-lab03-optmodel-91a | deployment | 2026-12-15T23:16:21+00:00 | T91 | 2026-12-17T11:16:21+00:00 | deleted |
+| fsi-mai03-agent-92a | deployment | 2026-12-16T01:31:32+00:00 | T92 | 2026-12-16T06:31:04+00:00 | deleted |
+| fsi-mai03-hosted-92a | hosted agent (code deploy, Responses; MAI-3 code-repair agent for R1; version 1 by azd deploy; calls fsi-mai03-agent-92a through Chat Completions; delete with force=true, then get 404) | 2026-12-16T01:53:30+00:00 | T92 | 2026-12-17T02:00:00+00:00 | deleted |
+| fsi-mai03-role-92a | role assignment (Foundry User on the Foundry account for fsi-mai03-hosted-92a's instance identity; assignment name SHA-256 in v2/hc6/serving/role-assignment.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-16T01:54:22+00:00 | T92 | 2026-12-17T02:00:00+00:00 | deleted |
+| T108 RL environments training job (internal), MAI-Code-2-Flash smoke | fine_tuning_job (not created) | 2026-12-16T02:09Z | T108 | closed 2026-12-16T02:10Z | refused by the service with HTTP 400 before a job was created; no job ID, no upload (files reused), nothing to delete. Internal receipts only. |
+| fsi-r3-a-code-e3-bs1-107v1 | deployment | 2026-12-16T02:33:34+00:00 | T107 | 2026-12-16T06:33:34.775928+00:00 | deleted |
+| fsi-r3-b-code-e2-bs1-107v1 | deployment | 2026-12-16T03:48:04+00:00 | T107 | 2026-12-16T07:48:04.322346+00:00 | deleted |
+| fsi-r3-b-extract-e3-bs1-107v1 | deployment | 2026-12-16T03:48:13+00:00 | T107 | 2026-12-16T07:48:13.512248+00:00 | deleted |
+| fsi-mai03-agent-92a | deployment | 2026-12-16T04:11:10+00:00 | T92 | 2026-12-16T12:10:42+00:00 | deleted |
+| fsi-mai03-optmodel-92a | deployment | 2026-12-16T04:15:45+00:00 | T92 | 2026-12-16T12:15:18+00:00 | deleted |
+| fsi-mai03-code2-92a | deployment | 2026-12-16T04:55:49+00:00 | T92 | 2026-12-16T05:55:15+00:00 | deleted |
+| fsi-r3-measure-a-extract-e3-t107 | deployment | 2026-12-16T05:49:47+00:00 | T107 | 2026-12-16T09:49:46.841708+00:00 | deleted |
+| fsi-mai03-code2-92b | deployment | 2026-12-16T06:15:48+00:00 | T92 | 2026-12-16T10:15:28+00:00 | deleted |
+| fsi-mai03-think1-92a | deployment | 2026-12-16T06:16:13+00:00 | T92 | 2026-12-16T10:15:57+00:00 | deleted |
+| fsi-r3-measure-a-code-e3-t107 | deployment | 2026-12-16T07:15:42+00:00 | T107 | 2026-12-16T11:25:42.150138+00:00 | deleted |
+| fsi-r3-measure-b-extract-e2-t107 | deployment | 2026-12-16T08:00:14+00:00 | T107 | 2026-12-16T14:00:14.639118+00:00 | deleted |
+| fsi-lab03-oss120b-91a | deployment | 2026-12-16T08:29:34+00:00 | T91 | 2026-12-17T08:29:34+00:00 | deleted |
+| fsi-lab03-orch-91a | deployment | 2026-12-16T08:29:46+00:00 | T91 | 2026-12-17T08:29:46+00:00 | deleted |
+| fsi-lab03b-agent-91a | hosted agent (code deploy, responses; lab 3b workflow agent; version 1 by azd deploy; delete with force=true, then get 404) | 2026-12-16T08:31:24+00:00 | T91 | 2026-12-17T08:29:34+00:00 | deleted |
+| fsi-lab03b-role-91a | role assignment (foundry user on the foundry account for fsi-lab03b-agent-91a's instance identity; assignment name sha-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-16T08:33:05+00:00 | T91 | 2026-12-17T08:29:34+00:00 | deleted |
+| fsi-r3-b-code-e3-bs1-107v1 | deployment | 2026-12-16T10:59:00+00:00 | T107 | 2026-12-16T14:59:00.510935+00:00 | deleted |
+| fsi-r3-measure-b-code-e1-t107 | deployment | 2026-12-16T11:07:00+00:00 | T107 | 2026-12-16T16:06:57.458455+00:00 | deleted |
+| fsi-lab03-optmodel-91a | deployment | 2026-12-16T12:17:00+00:00 | T91 | 2026-12-17T08:17:00+00:00 | deleted |
+| fsi-lab03c-agent-91a | hosted agent (code deploy, responses; lab 3c workflow agent; version 1 by azd deploy; delete with force=true, then get 404) | 2026-12-16T12:29:29+00:00 | T91 | 2026-12-17T08:29:34+00:00 | deleted |
+| fsi-lab03c-role-91a | role assignment (foundry user on the foundry account for fsi-lab03c-agent-91a's instance identity; assignment name sha-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-16T12:31:01+00:00 | T91 | 2026-12-17T08:29:34+00:00 | deleted |
+| fsi-lab03a-agent-91a | hosted agent (code deploy, responses; lab 3a workflow agent; f1027 recipe check from a fresh azd project folder; delete with force=true, then get 404) | 2026-12-16T14:33:50+00:00 | T91 | 2026-12-16T17:00:00+00:00 | deleted |
+| fsi-lab03a-role-91a | role assignment (foundry user on the foundry account for fsi-lab03a-agent-91a's instance identity; assignment name sha-256 in v2/hc5/serving/role-assignments.json, name in the owner's git-ignored local copy; delete before or with the agent) | 2026-12-16T14:35:22+00:00 | T91 | 2026-12-16T17:00:00+00:00 | deleted |
+| fsirleacr21755 | container registry (Basic; RLE fsi_desk 1.1.0 publish, Route B internal O44; tag workshop=fsi-ft) | 2026-12-16T16:13:48+00:00 | T104 | 2026-12-16T22:00:00+00:00 | deleted 2026-12-16T16:48:17Z (az acr delete; az acr show then returned not found); its two AcrPull role assignments were scoped to the registry and went with it |
+| fsi-rle-t104-pol | model deployment (gpt-4.1-mini 2025-04-14, GlobalStandard cap 20, on the workshop Foundry account; temporary RLE eval policy, Route B internal O44; capacity raised to 250 at about 16:45Z, after the last evaluation's rollouts had been saved, time from the session log, UNVERIFIED) | 2026-12-16T16:18:02+00:00 | T104 | 2026-12-16T22:00:00+00:00 | deleted 2026-12-16T16:48:02Z; deployment list then showed only gpt-6-astra and gpt-6.3-astra |
+| session_c8c2a685 | programmed_training_session | 2026-12-16T16:16Z | T104 | watchdog 60 min | unloaded by the watchdog after the G1 baseline (attempt 1); receipt evidence/v2/rle/t104/superseded/watchdog-g1-1-cleanup.json |
+| session_2916047d | programmed_training_session | 2026-12-16T16:16Z | T104 | watchdog 60 min | unloaded 2026-12-16T16:43Z with programmed_watchdog --check-now after pilot attempt 1 stopped at step 5 (J1939 cancelled, F1055); receipt evidence/v2/rle/t104/superseded/watchdog-pilot-1-cleanup.json |
+| fsi-r3-measure-a-code-selected-o67 | deployment | 2026-12-16T16:47:43+00:00 | T107 | 2026-12-16T20:47:40.550459+00:00 | deleted |
+| fsi-r3-measure-a-code-selected-o67r2 | deployment | 2026-12-16T18:11:25+00:00 | T107 | 2026-12-16T22:11:21.333238+00:00 | deleted |
+| session_0487b5e5 | programmed_training_session | 2026-12-16T18:25Z | T104 | watchdog 50 min | G1 attempt 2 (grader 1.6, J1954), 288 base episodes; unloaded 2026-12-16T18:38Z, receipt evidence/v2/rle/t104/g1/watchdog-g1-2-cleanup.json |
+| session_9cc82fc5 | programmed_training_session | 2026-12-16T18:39Z | T104 | watchdog 60 min | pilot segment attempt 2 from step 1 (grader 1.6), steps 1 to 9, stopped at the training-time budget with state fsi-desk-pilot-step-9-state; unloaded 2026-12-16T19:23Z, receipt evidence/v2/rle/t104/pilot/segment-2/watchdog-pilot-2-cleanup.json |
+| (none) | programmed_training_session | 2026-12-16T19:23Z | T104 | n/a | pilot segment attempt 3 from step 10: session create failed (ServiceRequestError, TLS unexpected EOF), no session ID returned; a session listing afterwards showed none from it running (evidence/v2/rle/t104/pilot/segment-3/pilot-3-reconcile.json). Nothing to clean up. |
+| session_4394d7a9 | programmed_training_session | 2026-12-16T19:32Z | T104 | watchdog 60 min | pilot segment attempt 4 from step 10 (grader 1.6, J1959), steps 10 to 19, saved fsi-desk-pilot-step-19-state; unloaded 2026-12-16T20:19Z, receipt evidence/v2/rle/t104/pilot/segment-4/watchdog-pilot-4-cleanup.json (terminal, billing unverified) |
+| session_ef145367 | programmed_training_session | 2026-12-16T20:19Z | T104 | watchdog 60 min | pilot segment attempt 5 from step 20 (grader 1.6, J1959), step 20 and the trained eval (288 episodes); unloaded 2026-12-16T20:44Z, receipt evidence/v2/rle/t104/pilot/segment-5/watchdog-pilot-5-cleanup.json (terminal, billing unverified) |
+| fsi-r3-measure-a-code-selected-o67r4 | deployment | 2026-12-16T23:26:26+00:00 | T107 | 2026-12-17T03:26:24.618651+00:00 | deleted |
+| fsi-lab03-a-code-base-109a | managed_compute_deployment | 2026-12-16T23:33:27+00:00 | T107 | 2026-12-17T01:27:50.596450+00:00 | deleted |
+| fsi-r3-measure-a-code-selected-o67r5 | deployment | 2026-12-17T01:10:19+00:00 | T107 | 2026-12-17T05:10:17.366873+00:00 | deleted |
+| fsi-lab03-a-code-base-109b | managed_compute_deployment | 2026-12-17T01:12:45+00:00 | T107 | 2026-12-17T03:11:28.292790+00:00 | deleted |
+| fsi-r3-measure-a-code-selected-o67r6 | deployment | 2026-12-17T03:12:00+00:00 | T107 | 2026-12-17T07:11:57.966787+00:00 | deleted |
+| fsi-lab03-a-code-base-109c | managed_compute_deployment | 2026-12-17T03:17:07+00:00 | T107 | 2026-12-17T05:13:21.278443+00:00 | deleted |
+| fsi-r3-measure-a-code-selected-o67r7 | deployment | 2026-12-17T06:33:07+00:00 | T107 | 2026-12-17T10:32:54.879146+00:00 | deleted |
+| fsi-lab03-a-code-base-109d | managed_compute_deployment | 2026-12-17T06:40:12+00:00 | T107 | 2026-12-17T08:34:25.712806+00:00 | deleted |
+
+## T97 C4 reconciliation (2026-12-18)
+
+Every row above whose outcome was not terminal, closed against the post-cleanup listing collected 2026-12-18 02:36:00Z to 02:37:07Z
+(git-ignored raw listings in outputs/t97/inventory/post2/; summary in [v2/t97/final-inventory.json](v2/t97/final-inventory.json)).
+T97 deleted 56 files and 88 evaluations on ACC-1 (decision logged; receipts in the git-ignored outputs/t97/inventory/c4/delete-receipts.json).
+Post-cleanup: deployments 2 (kept, O72), managed compute 0, files 0, evaluations 0, hosted agents 0, assistants 0, fine-tuning jobs 59 (all terminal), RLE environment versions 3 (1.0.0, 1.1.0 and 1.1.1; retained-registered, in the keep list), ACC-2 absent, tagged resources 0.
+
+| Ledger line | Resource | Type | T97 disposition |
+| --- | --- | --- | --- |
+| 32 | fsi-lab00-oss120b-b77a | deployment | deleted by owner under O60; absent from the deployment list (only gpt-6-astra and gpt-6.3-astra) |
+| 62 | file-8b1d10fd7b5247f7b4b02a38f6563f41 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 63 | file-67678b0a26f6412282fcb69b170bf381 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 65 | file-8eea3aa2b7664d0484641371e019365f | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 66 | file-f81730db40954622b21fa14a866b27f0 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 68 | file-678673ce81a4431bb02bce1d88146407 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 69 | file-309729be1abd44808cbcecf5bfd4d090 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 71 | file-89a436ed2e774c6898d60a646650a01c | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 72 | file-85e2238bec0f4a9aa4dc3e5d0df0e445 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 75 | eval_cae6358891bc4777bce233e1fd5e1eac | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 76 | eval_8a03c62bdd1a458687cc4ba88b4f73a5 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 77 | evalrun_c6c860ffaa8043a6ba4a236d583268a6 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 78 | evalrun_d6e0617f0579481fb1818fd32782835b | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 79 | evalrun_8b1dcea1e8c64fbd8847c3493218a1ed | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 80 | evalrun_4240d4a30bba4331a922c470baaf7568 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 81 | eval_6e7a399b286244628c143d2834405c7c | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 82 | eval_0416d4927ca04f3a8a6b26fb3d8f9ab9 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 83 | evalrun_4693167d4dd54605b8039720c98cb802 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 84 | evalrun_422e75ef0cf14f4e99de5a973909f150 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 85 | evalrun_c05816bbec5d4c618c61118eb1800ed9 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 86 | evalrun_abcbb5772db046f4a1a22e9bf18c8d8f | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 87 | file-94a2b7eea97e4d10b4f9cb706eeedf78 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 89 | file-fcebcbdef7614fbc98d64bd22d5e2724 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 91 | file-9a6e196e7c384066a1b8ed0ddf6b80a8 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 93 | file-dfaf2fab0d114a5a98f5b9bced5068aa | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 95 | eval_6e2d94176b5c491bb46be60b36618908 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 96 | evalrun_ad55f2943ffb4918ae37ce1ef74418f9 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 97 | evalrun_9bd6a6a53383465aba19f68ba788e39a | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 98 | eval_213c7462846d4870b466aeb48d6a4d24 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 99 | evalrun_9af149e441eb4071842e0f48a904ff92 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 100 | evalrun_f260dd1dd68a42b8ae416d4abb9226e7 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 101 | eval_3032a849ea764f959a3e340bf4015ecf | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 102 | evalrun_dfa9d2582e2d4d18a47a08b2a7b87d82 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 103 | evalrun_79bba65e5fc6428c85ea8bfbc1246107 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 104 | eval_03511f6bfcca4322bab103a08dd99886 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 105 | evalrun_8977ce2721fc4a6cbefb944993639ee9 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 106 | evalrun_83db546052c14322bb3cf9f7284c3c14 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 107 | eval_a418429a76974bec92ffcc3ae57eda16 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 108 | eval_bc0b759c6188490fb72cd5dc9563d0e5 | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 109 | evalrun_2034060289984819945773ec0ad7c365 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 110 | evalrun_1bf85ece10be48cf8e4f2357488f0a7f | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 111 | evalrun_736688daac0a44aeb9c3ad99cc59d64f | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 112 | evalrun_d90512b00b134648a9eae0986c890a95 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 113 | eval_f58ade587d45483d8b3cfc36c60926de | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 114 | eval_251ea092e6084f8aaeacfdfafc0c2f6a | evaluation | absent from the post-cleanup eval listing (0); no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 115 | evalrun_3fbdafe4d0154beaac101ba45cab0ce2 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 116 | evalrun_4c9eb4a17b6742c4a050714e320925ae | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 117 | evalrun_92641f63e79c45e5847c6d9b10c8c246 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 118 | evalrun_d724068e82b54c248747d07660a0cc00 | evaluation_run | deleted with its parent evaluation (post-cleanup eval listing: 0) |
+| 266 | model_aaca72ba-fsi-native-step-0 | registered LoRA model | retained: registered model, no billed runtime; C2 keep (cited adapter source) |
+| 267 | model_aaca72ba-fsi-native-step-1 | registered LoRA model | retained: registered model, no billed runtime; C2 keep (cited adapter source) |
+| 268 | model_aaca72ba-fsi-native-step-2 | registered LoRA model | retained: registered model, no billed runtime; C2 keep (cited adapter source) |
+| 269 | model_381d4bf8-5 | registered LoRA model | retained: registered model, no billed runtime; C2 keep (cited adapter source) |
+| 270 | model_381d4bf8-10 | registered LoRA model | retained: registered model, no billed runtime; C2 keep (cited adapter source) |
+| 290 | fsi-lab04-rft-t75a (submission suffix) | Developer RFT job | terminal: the t75a submission failed (job listing: no t75a job non-terminal; all 59 jobs terminal) |
+| 291 | fsi-lab04-train-t75a | training input, 40 tasks | deleted: post-cleanup file listing shows 0 files |
+| 292 | fsi-lab04-validation-t75a | validation input, 10 tasks | deleted: post-cleanup file listing shows 0 files |
+| 293 | fsi-lab04-tuned-t75a-<sku> | tuned deployment | never created (t75a produced no model) |
+| 315 | fsi-lab04-rft-t75-retry1 (suffix) | Developer RFT job | terminal: ftjob-e2c79e98... succeeded; model retained under C2 |
+| 316 | t75-retry1 train and validation uploads | exact run input files | deleted: post-cleanup file listing shows 0 files |
+| 317 | fsi-lab04-tuned-t75-retry1a-<sku> | tuned deployment | created as fsi-lab04-tuned-t75-retry1a-globalstandard and deleted 2026-12-12T01:03Z (row above) |
+| 387 | file-1a74e91345ad4a3bad82e13e9d2c492c | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 388 | file-8d316c1e0c8242d29ef0106dea252466 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 392 | file-153cb32e2c5a45e1b9eb7dfe86c6b34b | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 393 | file-faaa2299e7b243e3b7c7ae19b68576f4 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 544 | file-bc4dd04a1be8478aad0c61d721e03fcb | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 545 | file-a802c836c3f042b399518a3d0f68caa0 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 549 | file-eec427875b1d4e1694c49f7d9e664021 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 550 | file-8cc029c91f65465fb253eafcf8f5b5bf | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 554 | file-04da3113adaf4611bc3a34a53dd38544 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 555 | file-f45a50c089f643bca0d2c55fd483bf1d | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 559 | file-b9a1558209054d24aa69e4d237030d30 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 560 | file-bc2a1d86c7bf4038be64d020b6d47392 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 564 | file-3a0c8581ac9e4bea834d0199fb72f972 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 565 | file-52ee02efc0b545378bb0a4d3e544b87a | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 566 | file-ac49ec2a9c96490fb55c455dd19ba612 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 567 | file-b283ab88e4464d959e166228e418dcc4 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 571 | file-3e1a4733789c411182bb56fef9b9f0ff | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 572 | file-872c848ea1cb4401aaa5e97768192e5f | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 593 | file-5be6cd725a8941f8b20e427ed12ee9f6 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 594 | file-a194dc24af5247b7a8fb12aa0330c8fa | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 595 | file-90a0144b17f242248cc0915cbb53d255 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 596 | file-9713bd2287c64885acbc20b4a8e7d818 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 597 | file-61b63d3965e54da7a83487c36f456436 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 601 | file-6e961e98d99245b9ae3ca13e7f432fa7 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 602 | file-1c0c98c16c83474489bab738161230a3 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 603 | file-e220fe62d0aa40e386784ef922a022dd | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 605 | file-56c0aaae9fe8478ebe98b9a5a2d79d9b | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 606 | file-741fdbb998584acba314d62ce0966fc8 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 608 | file-1d6f6d03f4b34eeeb158f2714fd27075 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 609 | file-f9f764080ca947718328456ce20886b4 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 611 | file-f0e7501028ef44b789c4ce41858408da | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 616 | file-511396b5c0994c39b0eef4ae01b52afd | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 620 | file-8339d7a3e54545b19b2e1e81a70cd33d | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 621 | file-13c0a9dd05f44ac0944ab1642abb3a4f | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 635 | file-b2c00c4cb8134c428f2266b943112092 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 642 | file-4ca9afa84601453296bdf16f70139329 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 647 | file-2e163f641c104707a8bfafdc40407cd2 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 651 | file-1ddfc83e1013420fbed115c5386e9ba4 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 653 | file-0702b42418b3447ab200dd15076fd3c7 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 655 | file-d6633a4ab58b45d3be82c60443968116 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 657 | file-97fc10a753f84a768b86c4394fe234b6 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 659 | file-93a4307179784a388664f8b563d7b2e4 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 661 | file-bd1693ab2be14b8382ee706c8072f347 | file | absent from the post-cleanup file listing (0 files); id no T97 receipt, so removed before T97 (when and by whom is not recorded) |
+| 688 | file-fcf7351d2b8a46099fc41187f2e5eb06 | file | deleted by T97 C4 2026-12-18 (receipt ok) |
+| 737 | fsi-mai01-codebase-12141316 | deployment attempt | never created (already recorded); absent from the deployment list |
+| 746 | fsi-mai01-codebase-12141406-03c1fc | deployment attempt | never created (already recorded); absent from the deployment list |
+| 755 | fsi-mai01-codebase-12141527-715c9f | deployment attempt | never created (already recorded); absent from the deployment list |
+| 759 | fsi-mai01-codebase-12141529-8a2e53 | deployment attempt | never created (already recorded); absent from the deployment list |
+| 763 | fsi-mai01-codebase-12141613-853ce9 | deployment attempt | never created (already recorded); absent from the deployment list |
+| 774 | fsi-hc4-r0-90a | managed_compute_deployment | never created: the create was rejected; absent from the managed compute list (0) |
+| 800 | fsirleacr06283 | container_registry | deleted 2026-12-15T13:56:18Z with the registry (row 807); post-cleanup tag query: 0 tagged resources |
+| 801 | pilot-5 session (resumes session_8386f164 step-8 checkpoint) | programmed_training_session | terminal: every programmed session in the post-cleanup job listing is succeeded (21 sessions, 0 non-terminal) |
+| 802 | the fsi-desk:1.0.0 environment image in fsirleacr06283 | container_image | deleted 2026-12-15T13:56:18Z with the registry (row 807); post-cleanup tag query: 0 tagged resources |
+| 803 | RLE environment fsi_desk 1.0.0 (workshop project) | rle_environment | retained-registered (keep list): the post-cleanup listing shows versions 1.0.0 (this row, T102) and 1.1.0 and 1.1.1 (T104 Route B, published through registry fsirleacr21755, row 876). Retention reason: the CLI extension used offers no delete command for environment versions (whether the service API can delete them is UNVERIFIED). Both source image registries are deleted (rows 807 and 876); whether a version could still run is UNVERIFIED |
+| 804 | ftjob-7459a36c96754521b9dbcdb4baf79e72 | fine_tuning_job | terminal: succeeded; its fsi-desk-smoke model is registered with no deployment; retained (C2 keep, no deployment to delete) |
+| 805 | session_b52a4ec2 | programmed_training_session | terminal: every programmed session in the post-cleanup job listing is succeeded (21 sessions, 0 non-terminal) |
+| 806 | session_f01c5b36 | programmed_training_session | terminal: every programmed session in the post-cleanup job listing is succeeded (21 sessions, 0 non-terminal) |
+| 807 | fsirleacr06283 (and image the fsi-desk:1.0.0 environment image) | container_registry | deleted 2026-12-15T13:56:18Z with the registry (row 807); post-cleanup tag query: 0 tagged resources |
+| 853 | T108 RL environments training job (internal), MAI-Code-2-Flash smoke | fine_tuning_job | never created (HTTP 400) |

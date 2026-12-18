@@ -106,7 +106,10 @@ def assert_resolved(directory):
 
 def record_spend(cid, sample_index, plan, records, *, root=ROOT):
     """One estimate per inference cell; no reservation or allowance ledger."""
-    marker = f"<!-- T83 validation {cid} sample{sample_index} -->"
+    owner_task = plan["identity"].get("execution_owner", "T83")
+    if owner_task not in {"T83", "T107"}:
+        raise ValueError("Unknown validation execution owner")
+    marker = f"<!-- {owner_task} validation {cid} sample{sample_index} -->"
     # Planning estimate, deliberately distinct from provider token telemetry.
     rate = read(root / "evidence/lab00/prices.json")["prices"]["tuned"]
     input_estimate = sum(len(json.dumps(r["messages"], ensure_ascii=False).encode()) / 2 for r in records)
@@ -116,7 +119,7 @@ def record_spend(cid, sample_index, plan, records, *, root=ROOT):
         path = root / "evidence/SPEND.md"
         raw = path.read_bytes()
         if marker.encode() not in raw:
-            text = (f"\n{marker}\n- {stamp()}: T83 `{cid}` validation sample {sample_index}, "
+            text = (f"\n{marker}\n- {stamp()}: {owner_task} `{cid}` validation sample {sample_index}, "
                     f"{len(records)} first requests, USD {estimate:.6f} planning estimate. "
                     "Input bytes/2; maximum output budget; hosting accounted separately. "
                     "[Dated rate](lab00/prices.json). Actual token estimate recorded in the capture receipt.\n")

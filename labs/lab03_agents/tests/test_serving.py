@@ -301,3 +301,28 @@ def test_release_keeps_an_unproven_skewed_lifecycle_and_its_deployment(lane, mon
                                                                          "2026-12-15T23:16:24.04Z", substatus="OK"))
     assert serving.release("optimizer")["status"] == "ownership_unknown" and name in live
     assert serving.lifecycles("optimizer")[-1]["ownership_reconciliation"]["result"] == "not_proven"
+
+
+def test_write_events_counts_only_this_accounts_deployment(monkeypatch):
+    """A same-name deployment under another account in the resource group is never a write on ours."""
+    class Conf:
+        subscription_id, resource_group = "sub", "rg"
+        account_resource_id = "/subscriptions/sub/resourceGroups/rg/providers/Microsoft.CognitiveServices/accounts/ours"
+    sent = []
+
+    def run(command, **kwargs):
+        sent.append(command)
+        item = {"eventTimestamp": "2026-12-15T23:16:21Z", "status": {"value": "Succeeded"},
+                "subStatus": {"value": "Created"}, "caller": "us@example.test", "correlationId": "op"}
+        other = Conf.account_resource_id.replace("/ours", "/theirs")
+        return subprocess.CompletedProcess(command, 0, json.dumps([
+            {**item, "resourceId": f"{Conf.account_resource_id}/deployments/fsi-lab03-optmodel-91a"},
+            {**item, "resourceId": f"{other}/deployments/fsi-lab03-optmodel-91a", "correlationId": "theirs"}]), "")
+    monkeypatch.setattr(serving, "settings", Conf)
+    monkeypatch.setattr(serving, "RUN", run)
+    now = datetime.now(UTC)
+    events = serving.write_events("fsi-lab03-optmodel-91a", now, now)
+    assert [e["operation"] for e in events] == ["op"]
+    command = sent[0]
+    assert command[command.index("--resource-id") + 1] == f"{Conf.account_resource_id}/deployments/fsi-lab03-optmodel-91a"
+    assert "--resource-group" not in command

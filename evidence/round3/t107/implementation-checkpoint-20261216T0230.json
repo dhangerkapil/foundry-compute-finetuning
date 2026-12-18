@@ -1,0 +1,35 @@
+{
+  "task": "T107",
+  "kind": "implementation-checkpoint",
+  "checked_at": "2026-12-16T02:30:00Z",
+  "status": "work-in-progress",
+  "passing_checks": [
+    {"scope": "existing saved-answer replay driver", "tests": 23, "xml": "outputs/T107/replay-driver-tests.xml"},
+    {"scope": "Q167 pattern heldout metadata admission", "job": "J1823", "tests": 32, "xml": "outputs/T107/heldout-scope-tests.xml"},
+    {"scope": "existing measurement-host owner, SKU and cleanup", "job": "J1824", "tests": 198, "xml": "outputs/T107/measurement-host-tests.xml"},
+    {"scope": "Windows replay boundary regression", "job": "J1828", "tests": 19, "xml": "outputs/T107/replay-boundary-fixed-tests.xml"},
+    {"scope": "bounded validation lifecycle", "job": "J1829", "tests": 106, "xml": "outputs/T107/lifecycle-diagnostic-tests.xml"},
+    {"scope": "historical training provenance and resource adapters", "job": "J1830", "tests": 87, "xml": "outputs/T107/training-provenance-diagnostic-tests.xml"},
+    {"scope": "existing Managed Compute ownership and transport", "job": "J1832", "tests": 88, "xml": "outputs/T107/managed-owner-tests.xml"},
+    {"scope": "corrected Windows continuation Git-blob fixture", "tests": 1, "xml": "outputs/T107/continuation-blob-fixed-test.xml"}
+  ],
+  "retained_failures": [
+    {"job": "J1820", "result": "timed_out", "observed_before_timeout": "232 of 248 tests, nine failures", "disposition": "Two stale lifecycle and seven historical-source test fixtures corrected. J1829 and J1830 passed their repaired scopes; J1820 remains a timeout."},
+    {"job": "J1821", "passed": 82, "failed": 1, "disposition": "Windows lock fingerprint read preceded native liveness check. Minimal boundary correction verified by J1828; original failure retained."},
+    {"job": "J1826", "passed": 55, "failed": 1, "disposition": "F967 fixture hashed working-tree CRLF instead of committed Git blob. Corrected fixture passed isolated rerun; production continuation logic unchanged."}
+  ],
+  "running_checks": [
+    {"job": "J1825", "scope": "source-aware selection and heldout admission"},
+    {"job": "J1831", "scope": "real offline preparation of four interrupted candidates", "verified_so_far": ["a-extract-e3-lr03-bs1-r1", "b-code-e1-lr03-bs1-r1"]}
+  ],
+  "queued_operations": [
+    {"spec": "outputs/jobq/pending/T107-a-code-e3-validation.json", "scope": "first full validation lifecycle for A-code epoch 3", "live_sources_frozen": true},
+    {"spec": "outputs/jobq/pending/T107-historical-replay.json", "scope": "existing source-bound replay of three scored historical candidates"},
+    {"spec": "outputs/jobq/pending/T107-q102-firstscore.json", "scope": "first scoring of 600 retained A-extract epoch 2 responses", "first_scoring": true, "byte_identical_to_prior_candidate": null, "source_catalog_commit": "00624be5"},
+    {"spec": "outputs/jobq/pending/T107-managed-model-inventory.json", "scope": "GET-only model version 10 via Azure ML CLI"}
+  ],
+  "runtime_evidence_is_not_inferred_from_tests": true,
+  "epoch_selection": "not performed",
+  "heldout_access": false,
+  "paired_evaluation": "not started"
+}

@@ -35,6 +35,7 @@ SOURCES = ("labs/round3/managed_owner.py", "labs/round3/managed_transport.py",
 
 def forecast(workload):
     """Prospective scheduling estimate; actual latency can still exhaust a host."""
+    transport.execution_owner(workload)
     if (workload.get("schema_version") != 1 or workload.get("task") != "T83"
             or workload.get("kind") != "round3-managed-workload"
             or not re.fullmatch(r"fsi-lab03-[a-z0-9-]{1,40}", str(workload.get("name", "")))):
@@ -96,7 +97,8 @@ def immutable(path, value):
 
 def reserve_hosting(intent, *, root=ROOT):
     """One pre-PUT line per host; later captures refer to this shared operation."""
-    marker = "<!-- T83 managed-host " + intent["name"] + " -->"
+    owner = transport.execution_owner(intent)
+    marker = "<!-- " + owner + " managed-host " + intent["name"] + " -->"
     with resource_lock("spend.lock"):
         path = Path(root) / "evidence/SPEND.md"
         raw = path.read_bytes()
@@ -104,7 +106,7 @@ def reserve_hosting(intent, *, root=ROOT):
             newline = b"\r\n" if b"\r\n" in raw else b"\n"
             amount = intent["maximum_estimated_usd"]
             relative = f"round3/managed/{intent['name']}/intent.json"
-            line = (f"{marker}\n- T83 `{intent['name']}` dedicated hosting, USD {amount:.6f} fixed-window estimate. "
+            line = (f"{marker}\n- {owner} `{intent['name']}` dedicated hosting, USD {amount:.6f} fixed-window estimate. "
                 f"One A100 GPU at USD {managed.RATE_PER_GPU_HOUR:.2f}/hour; provisioning and idle time included. "
                 f"[Immutable intent]({relative}); [dated rate]({transport.RATE_SOURCE}). "
                 "No token charge or repeated per-cell allocation. Reconcile after confirmed deletion.\n")
@@ -139,12 +141,16 @@ def preserve_uncertain_creation(path):
 
 class ReconciledArm:
     """Do not let legacy cleanup equate temporary absence with a failed PUT."""
-    def __init__(self, inner, path):
-        self.inner, self.path = inner, path
+    def __init__(self, inner, path, *, owner_task=None):
+        self.inner, self.path, self.owner_task = inner, path, owner_task
 
     def get(self):
         value = self.inner.get()
         current = preserve_uncertain_creation(self.path)
+        owner = transport.execution_owner(current)
+        if (self.owner_task is not None and owner != self.owner_task
+                or not str(current.get("ownership", "")).startswith(owner + " ")):
+            raise ValueError("Managed reconciliation receipt belongs to another execution owner")
         if not current.get("create_requested_at") or current.get("status") == "rejected":
             return value
         if value is None:
@@ -174,9 +180,10 @@ class ReconciledArm:
 
 
 @contextmanager
-def configured(name, local):
+def configured(name, local, *, owner_task="T83"):
+    transport.execution_owner({"execution_owner": owner_task})
     old = managed.NAME, managed.OWNER_TASK, managed.MAX_ACCELERATORS, managed.PUBLIC_RECEIPT
-    managed.NAME, managed.OWNER_TASK, managed.MAX_ACCELERATORS = name, "T83", 1
+    managed.NAME, managed.OWNER_TASK, managed.MAX_ACCELERATORS = name, owner_task, 1
     managed.PUBLIC_RECEIPT = local / "shadow.json"
     try: yield
     finally:
@@ -189,14 +196,26 @@ def prepare(settings, reference, *, root=ROOT):
     root = Path(root).resolve()
     workload = load_workload(reference, root=root)
     name = workload["name"]
+    owner = transport.execution_owner(workload)
     local, public = root / "outputs/round3/managed" / name, root / "evidence/round3/managed" / name
     source_hashes = {name: hashlib.sha256(_committed(root, name)).hexdigest() for name in SOURCES}
-    with configured(name, local), owner_lock(local / "prepare.lock"):
+    with configured(name, local, owner_task=owner), owner_lock(local / "prepare.lock"):
         path = local / "managed.json"
         if (local / "stop.json").exists():
             raise ValueError("A stopped Managed Compute owner cannot prepare another admission")
         receipt = managed.prepare_receipt(path, settings,
             lifetime_seconds=workload["lifetime_seconds"], template=workload["template"])
+        # Recover a crash after the legacy receipt's first write, but never
+        # relabel a dispatched create or a receipt bearing another owner.
+        if ("execution_owner" in workload and "execution_owner" not in receipt
+                and "create_requested_at" not in receipt
+                and str(receipt.get("ownership", "")).startswith(owner + " ")):
+            receipt["execution_owner"] = owner
+            managed.write_receipt(path, receipt)
+        if (transport.execution_owner(receipt) != owner
+                or ("execution_owner" in receipt) != ("execution_owner" in workload)
+                or not str(receipt.get("ownership", "")).startswith(owner + " ")):
+            raise ValueError("Managed workload cannot adopt another execution owner's receipt")
         intent = {"task": "T83", "kind": "round3-managed-host", "name": name,
             "account_sha256": managed.account_fingerprint(settings),
             "endpoint_sha256": canonical_hash(settings.openai_endpoint),
@@ -204,6 +223,8 @@ def prepare(settings, reference, *, root=ROOT):
             "created_at": receipt["created_at"], "delete_by": receipt["delete_by"],
             "request": receipt["request"], "max_accelerators": 1,
             "maximum_estimated_usd": receipt["maximum_estimated_usd"], "source_hashes": source_hashes}
+        if "execution_owner" in workload:
+            intent["execution_owner"] = owner
         immutable(public / "intent.json", intent)
         intent_reference = {"path": (public / "intent.json").relative_to(root).as_posix(),
                             "sha256": hash_file(public / "intent.json")}
@@ -223,6 +244,8 @@ def checked_intent(settings, reference, *, root=ROOT):
     path = public / "intent.json"
     intent = json.loads(path.read_bytes())
     if (intent.get("task") != "T83" or intent.get("kind") != "round3-managed-host"
+            or transport.execution_owner(intent) != transport.execution_owner(workload)
+            or ("execution_owner" in intent) != ("execution_owner" in workload)
             or intent.get("name") != name or intent.get("workload_reference") != reference
             or intent.get("account_sha256") != managed.account_fingerprint(settings)
             or intent.get("endpoint_sha256") != canonical_hash(settings.openai_endpoint)
@@ -252,7 +275,8 @@ class GuardedArm(ReconciledArm):
     """The independent guard must still be present at the exact PUT boundary."""
     def __init__(self, inner, intent, root):
         self.intent, self.root = intent, root
-        super().__init__(inner, Path(root) / "outputs/round3/managed" / intent["name"] / "managed.json")
+        super().__init__(inner, Path(root) / "outputs/round3/managed" / intent["name"] / "managed.json",
+                         owner_task=transport.execution_owner(intent))
     def request(self, method, *args, **kwargs):
         if method.upper() == "PUT":
             local = Path(self.root) / "outputs/round3/managed" / self.intent["name"]
@@ -268,8 +292,8 @@ def guard(settings, reference, *, root=ROOT, sleep=time.sleep, arm_factory=Scope
     local = root / "outputs/round3/managed" / intent["name"]
     public = root / "evidence/round3/managed" / intent["name"]
     final = transport.instant(intent["delete_by"]).timestamp()
-    with configured(intent["name"], local), owner_lock(local / "guard.lock"):
-        arm = ReconciledArm(arm_factory(settings), local / "managed.json")
+    with configured(intent["name"], local, owner_task=transport.execution_owner(intent)), owner_lock(local / "guard.lock"):
+        arm = ReconciledArm(arm_factory(settings), local / "managed.json", owner_task=transport.execution_owner(intent))
         def state(status, error_type=None):
             value = {"task": "T83", "status": status, "intent_sha256": intent_sha,
                 "delete_by": intent["delete_by"], "heartbeat_epoch": time.time(), "error_type": error_type}
@@ -283,6 +307,9 @@ def guard(settings, reference, *, root=ROOT, sleep=time.sleep, arm_factory=Scope
             while time.time() < final + 600:
                 current = preserve_uncertain_creation(local / "managed.json")
                 if (current.get("name") != intent["name"] or current.get("account_sha256") != intent["account_sha256"]
+                        or transport.execution_owner(current) != transport.execution_owner(intent)
+                        or ("execution_owner" in current) != ("execution_owner" in intent)
+                        or not str(current.get("ownership", "")).startswith(transport.execution_owner(intent) + " ")
                         or current.get("delete_by") != intent["delete_by"] or current.get("request") != intent["request"]
                         or current.get("t83_intent_reference") != {"path": (public / "intent.json").relative_to(root).as_posix(), "sha256": intent_sha}):
                     raise ValueError("Managed cleanup receipt no longer matches its frozen owner")
@@ -339,6 +366,10 @@ def capture_preflight(model, pending_count, *, root=ROOT, dispatcher_concurrency
             or transport.receipt_binding(receipt) != model.get("identity", {}).get("managed_compute")):
         raise ValueError("Managed pending forecast differs from its frozen host incarnation")
     workload = load_workload(intent["workload_reference"], root=root)
+    if (transport.execution_owner(workload) != transport.execution_owner(intent)
+            or transport.execution_owner(receipt) != transport.execution_owner(intent)
+            or any(("execution_owner" in item) != ("execution_owner" in intent) for item in (receipt, workload))):
+        raise ValueError("Managed pending workload differs from its execution owner")
     if workload["concurrency"] != dispatcher_concurrency or pending_count > workload["request_count"]:
         raise ValueError("Managed pending workload exceeds its declared dispatcher or count")
     required = pending_count * workload["estimated_seconds_per_request"] * 1.2
@@ -363,7 +394,7 @@ def run(settings, reference, *, root=ROOT, sleep=time.sleep, arm_factory=ScopedM
     old = (managed.NAME, managed.OWNER_TASK, managed.MAX_ACCELERATORS, managed.PUBLIC_RECEIPT)
     # This owner runs in its own durable process. Retain global compatibility
     # only within this call, and restore the legacy module on every exit.
-    managed.NAME, managed.OWNER_TASK, managed.MAX_ACCELERATORS = name, "T83", 1
+    managed.NAME, managed.OWNER_TASK, managed.MAX_ACCELERATORS = name, transport.execution_owner(intent), 1
     managed.PUBLIC_RECEIPT = local / "shadow.json"
     try:
         with owner_lock(local / "owner.lock"):

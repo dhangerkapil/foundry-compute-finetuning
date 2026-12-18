@@ -5,6 +5,8 @@ description: "What Managed Compute is in Microsoft Foundry, how it differs from 
 
 # MC-1: Deploy and call an open model on Managed Compute
 
+**Offline replay** uses the [workshop Python environment](../../setup/README.md) and the recorded deployment, calls and metrics. Keep `RUN_LIVE = False` to run it without GPU quota or charges. The estimates and prerequisites below apply to a live run.
+
 **Time:** 50 minutes (15 to read, about 35 to run the notebook, most of it waiting for the GPU)  
 **Estimated cost:** about USD 1.5 to 3 per run (USD 2.32 and 1.56 in the two build runs): one A100 80 GB GPU at USD 3.95 per GPU-hour from create to delete ([spend log](../../evidence/SPEND.md)).  
 **Prerequisites:** a Microsoft Foundry resource in East US 2 (or another region with Managed Compute), at least 1 GPU of Global A100 80 GB Managed Compute quota, the [roles](#roles) below (including Reader on the subscription to read GPU quota), `az login`, and the workshop Python environment from [setup](../../setup/README.md).  
@@ -153,9 +155,18 @@ harness does for every lab.
 
 ## Do
 
-Open [`labs/mc01/mc01_deploy_and_call.ipynb`](../../labs/mc01/mc01_deploy_and_call.ipynb) in VS Code or Jupyter
-with the workshop's `.venv` kernel, from the `labs/mc01` folder. Set `MC_EXECUTE=1` and `MC_APPROVE_BILLABLE=1`
-in the terminal before you start Jupyter. Each step below is one section of the notebook; the saved outputs are from the build run.
+Open [the MC-1 notebook](../../labs/mc01/mc01_deploy_and_call.ipynb) in VS Code or Jupyter
+with the workshop's `.venv` kernel from the `labs/mc01` folder.
+
+**Replay offline** Leave `RUN_LIVE = False` in the setup cell. Run every step to check
+the recorded quota, inspect the two calls and recalculate the cost from the
+[create and delete times](../../evidence/v2/mc/mc01/receipt.json).
+The replay is free. It creates no deployment and needs no guard.
+
+**Run live** The instructions below describe a live session. Before starting Jupyter,
+set `MC_EXECUTE=1` and `MC_APPROVE_BILLABLE=1` in the terminal. Set `RUN_LIVE = True`
+in the first code cell. Keep live mode on through Step 6, including if you restart the
+kernel to clean up. The saved cell outputs show the workshop's original live run.
 
 ### 1. Check quota and price
 

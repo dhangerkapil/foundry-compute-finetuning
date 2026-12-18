@@ -1,0 +1,87 @@
+{
+  "task": "T107",
+  "kind": "complete-b-code-grid-admission-check",
+  "checked_at": "2026-12-16T10:53:47.363738+00:00",
+  "authority": [
+    "Q177",
+    "Q178",
+    "Q179"
+  ],
+  "a_code_disposition": {
+    "job_id": "J1904",
+    "exit_code": 0,
+    "load_spec_elapsed_seconds": 771.4008542000083,
+    "startup_grace_seconds": 300,
+    "host_admitted": false,
+    "evidence_commit": "b4c134a1"
+  },
+  "quota_job": {
+    "job_id": "J1905",
+    "exit_code": 0,
+    "started_at": "2026-12-16T10:52:14+00:00",
+    "ended_at": "2026-12-16T10:52:22+00:00"
+  },
+  "quota_reference": {
+    "path": "evidence/round3/t107/developer-usage-q178.json",
+    "sha256": "fc3ad6d57b996373b8b3b0599ae67ba1d6a22765852264ebf566ef8041d88570"
+  },
+  "quota_scope": {
+    "settings": ".env.round3-secondary",
+    "region": "eastus2",
+    "account_binding": {
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "endpoint_sha256": "d3e478a3f39fd49e4046e322261588ab581586d6983897344eac069a8544c0a3",
+      "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864"
+    },
+    "pool": "GlobalStandard GPT-OSS-20B-Finetune",
+    "used": 0,
+    "limit": 1000,
+    "required_free": 400,
+    "unit": "Count",
+    "shared_regional_pool": true
+  },
+  "durable_jobs_observed_running": [],
+  "repository_slot_limit": 6,
+  "required_durable_slots": 4,
+  "mode": "complete grid with overlapping existing operations",
+  "operations": [
+    {
+      "operation": "b-code-e1-t107",
+      "candidate": "b-code-e1-lr03-bs1-r1",
+      "capacity": 200,
+      "durable_slots": 3,
+      "lifetime_seconds": 18000,
+      "latest_admission_by": "2026-12-16T12:10:00+00:00",
+      "conservative_owner_admission_by": "2026-12-16T11:15:00+00:00",
+      "full_bound_cleanup_by": "2026-12-16T16:15:00+00:00",
+      "retained_positions": 218,
+      "new_positions": 382,
+      "new_positions_by_sample": [
+        82,
+        300
+      ]
+    },
+    {
+      "operation": "b-code-e3 existing validate_one",
+      "candidate": "b-code-e3-lr03-bs1-r1",
+      "capacity": 200,
+      "durable_slots": 1,
+      "complete_lifecycle_bound_seconds": 15000,
+      "latest_admission_by": "2026-12-16T13:00:00+00:00",
+      "conservative_job_start_by": "2026-12-16T11:05:00+00:00",
+      "full_bound_cleanup_by": "2026-12-16T15:15:00+00:00",
+      "new_positions": 600
+    }
+  ],
+  "validation_cleanup_cutoff": "2026-12-16T17:10:00+00:00",
+  "selection_commit_deadline": "2026-12-16T18:00:00+00:00",
+  "observed_early_future_cleanup_assumed": false,
+  "static_checks": {
+    "e1_bound_files": 508,
+    "exact_head_references": 16,
+    "source_pin_mismatches": 0,
+    "e1_spec_sha256": "c6712f00f23dc5158a80ad38e5db0b589639c2ec7e8f72a7642642815c57a898",
+    "e1_registration_sha256": "283ce0313c6998be3fbc38bb5cc2b74f9e662ddc932b78e3c838308bc983b6ab"
+  },
+  "gate": "Both operations considered together, never an isolated partial-grid candidate. This check creates no host and reserves no cloud capacity. Existing guard-then-owner, live offer/quota, deadline and forecast checks remain authoritative. Commit host intent before bind, and exact segment before one capture. Preserve all prior responses/errors. Reassess if either conservative start is missed; no deadline, proof or retry changes."
+}

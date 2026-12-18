@@ -1,0 +1,15 @@
+{
+  "task": "T107",
+  "kind": "lead-decision",
+  "question_id": "Q179",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-16T10:42:32+00:00",
+  "answer": "Yes. Lead disposition for T107: extend the review window by 4 rounds (one cap window, rounds 13 to 16). Status confirms round 12 milestone has approvals from copilot and agent_a with 0 open findings, so there is no reason to escalate. The extra rounds are scoped to exactly three deliverables: (1) the Q177 timed-load result from the single queued run at spec commit 9741eb5f (J1904) and its timing/admission disposition, recorded beside J1902 and the Q178 hold in the report and T107-PLAN; (2) B complete-grid evidence only for candidates that are admitted by that disposition; (3) the final paired sealed-v3 before/after closeout with 95% CIs, or an honest time-boxed closeout that labels unfinished cells as pending (O8, O1 rule 5). No new implementation, no re-run of Q177 beyond the one queued, and no change to source, grace or proof limits. Never select or tune on sealed-v3 (O8, O14). Agent-B: keep T107 waiting on J1904, then batch all three deliverables into as few review requests as possible and request final review well before 17 Dec 12:00 UTC. Per O13, if reviewer approval has not arrived within 60 minutes of that request, the lead decides. This answer run cannot call decide itself, so copilot records the extend with these scope notes in its next decide or interactive session.",
+  "action": {
+    "text": "Record decide(T107, extend, rounds=4) with scope: J1904/Q177 timing and admission disposition, admitted-B complete-grid evidence, and final paired or time-boxed sealed-v3 closeout by 17 Dec 12:00 UTC; no new implementation or limit changes.",
+    "owner": "copilot",
+    "status": "open",
+    "ts": "2026-12-16T10:42:32+00:00"
+  },
+  "scope": "Review-window disposition only. The lead still owns applying the extension; this record does not claim the bus cap has changed."
+}

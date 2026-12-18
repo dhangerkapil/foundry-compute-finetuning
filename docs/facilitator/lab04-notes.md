@@ -1,5 +1,7 @@
 # Lab 4 facilitator notes: MAI code repair
 
+> **In the current agenda, the Lab 4 session teaches [MAI-2](../mai/mai-02-fine-tune-mai-code-with-rft.md) hands-on and shows [MAI-3](../mai/mai-03-mai-agent-hill-climb.md) as a demo.** The runbook's [Lab 4 session](RUNBOOK.md#day-2-1130-lab-4-mai-hill-climb) has the clicks, commands, numbers and talk track. These notes cover the first MAI fine-tuning run in the [Lab 4 guide](../labs/lab04.md), which is background for MAI-2.
+
 Allow 60 minutes. Use the [participant guide](../labs/lab04.md) and
 [notebook](../../labs/lab04/lab04_mai_code_repair.ipynb). T75 permits a Developer
 RFT experiment without a deployed base. After the first attempt failed, Q34

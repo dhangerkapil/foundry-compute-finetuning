@@ -28,7 +28,15 @@ WORKFLOW_PACKS = {"3A": ("a-extract", "a-code"), "3B": ("a-extract", "a-code"),
                   "3C": ("b-extract", "b-code"), "3D": ("b-extract", "b-code")}
 STATISTICS = {"confidence": 0.95, "resamples": 2000, "seed": 42,
               "unit": "case", "multiple_comparisons": "nominal descriptive intervals"}
+# Sealed-v3.3 (T81, frozen 12 Dec) predates the Q71 MCC 5561 prompt-line fix
+# (T82 f59badc5, 13 Dec) that round-3 training and validation used. Only this
+# exact line may differ; the model is sent the frozen corrected prompt. Gold
+# labels are unchanged.
+SEALED_PROMPT_ERRATA = {("a-code", "sealed-v3", "mcc"): (
+    ("\n5561: Motorcycle Shops, Dealers\n", "\n5561: Camper, Recreational and Utility Trailer Dealers\n"),)}
 SAMPLE_POLICY = "First final answer; no retries or reasoning substitution; first sample supplies primary metrics"
+T107_SCOPE = "evidence/round3/t107/Q167-decision.json"
+T107_NOT_RUN = "not run (T107 time-box/scope, lead decision Q167)"
 
 
 def _path(root, relative):
@@ -177,10 +185,34 @@ def dataset_contract(pack, split, preregistration, *, root=ROOT):
             "schema_generation": "round3" if split == "sealed-v3" else "round1"}
 
 
-def _models(models, pack, choice, preregistration, *, root):
+def _scope(reference, *, root):
+    """Bind the lead's narrower T107 reporting scope, without opening items."""
+    if reference is None:
+        return None
+    if not isinstance(reference, dict) or reference.get("path") != T107_SCOPE:
+        raise ValueError("T107 scope needs the exact Q167 decision receipt")
+    value = _reference(root, reference)
+    _committed(root, reference)
+    if (value.get("task") != "T107" or value.get("question_id") != "Q167"
+            or value.get("answered_by") != "copilot"
+            or value.get("required_roles") != ["base-managed", "round3-selected"]
+            or set(value.get("required_splits", [])) != set(SPLITS)
+            or value.get("unrun_role_label") != T107_NOT_RUN):
+        raise ValueError("T107 scope differs from the Q167 lead decision")
+    return value
+
+
+def _models(models, pack, choice, preregistration, *, root, scope=None):
     if set(models) != set(ROLES):
         raise ValueError("Every model role must be declared, including unavailable round 2")
     for role, value in models.items():
+        if value.get("status") == "not_run":
+            if (scope is None or role not in {"round1", "round2", "oss120b", "frontier"}
+                    or (role == "round2" and pack in {"a-code", "b-extract"})
+                    or value != {"status": "not_run", "reason": T107_NOT_RUN,
+                                 "decision": "Q167", "paired": False}):
+                raise ValueError("Only Q167 secondary roles may be explicitly not run")
+            continue
         if value.get("status") == "unavailable":
             if role != "round2" or pack not in {"a-code", "b-extract"} or not value.get("reason"):
                 raise ValueError("Only the explicitly untrained round-2 cells may be unavailable")
@@ -283,7 +315,7 @@ def _phase(plan, *, root):
 
 
 def prepare_plan(selection_reference, models_by_pack, *, plan_id, phase="pattern", splits=None,
-                 workflows=None, gates=None, joint_gold_approval=None, root=ROOT):
+                 workflows=None, gates=None, joint_gold_approval=None, scope_decision=None, root=ROOT):
     """Prepare a reviewable plan without opening any sealed/frozen item file."""
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,80}", plan_id):
         raise ValueError("Use a safe immutable plan ID")
@@ -293,6 +325,9 @@ def prepare_plan(selection_reference, models_by_pack, *, plan_id, phase="pattern
     splits = list(splits or SPLITS)
     if not splits or len(set(splits)) != len(splits) or not set(splits) <= set(SPLITS):
         raise ValueError("Only sealed-v3 and original frozen round-1 test are supported")
+    scope = _scope(scope_decision, root=root)
+    if scope is not None and (phase != "pattern" or set(splits) != set(SPLITS)):
+        raise ValueError("T107 requires pattern measurement on both registered splits")
     selected, spec, candidate_files = _selection(selection_reference, packs, root=root, rebuild=True)
     plan = {"schema_version": 1, "task": "T83", "id": plan_id, "phase": phase,
             "workflow_claim": phase == "workflow", "samples_per_item": 2 if phase == "workflow" else 1,
@@ -303,11 +338,13 @@ def prepare_plan(selection_reference, models_by_pack, *, plan_id, phase="pattern
             "packs": {}, "workflows": list(workflows or []), "gates": deepcopy(gates or {}),
             "joint_gold_approval": deepcopy(joint_gold_approval),
             "joint_gold_files": {}, "sample_policy": SAMPLE_POLICY, "statistics": deepcopy(STATISTICS)}
+    if scope is not None:
+        plan.update(execution_owner="T107", scope_decision=deepcopy(scope_decision))
     if phase == "workflow":
         plan["joint_gold_files"] = deepcopy(_reference(root, joint_gold_approval).get("files", {}))
     for pack in packs:
         choice = selected["selections"][pack]
-        _models(models_by_pack[pack], pack, choice, spec, root=root)
+        _models(models_by_pack[pack], pack, choice, spec, root=root, scope=scope)
         plan["packs"][pack] = {"selected_candidate_id": choice["selected_candidate_id"],
             "options": deepcopy(choice["request_options"]), "models": deepcopy(models_by_pack[pack]),
             "controls": deepcopy(spec["baseline_design_evidence"][pack]["subtasks"]),
@@ -344,6 +381,13 @@ def _validate(plan, *, root):
             or plan.get("statistics") != STATISTICS or plan.get("sample_policy") != SAMPLE_POLICY
             or plan.get("plan_sha256") != canonical_hash({k: v for k, v in plan.items() if k != "plan_sha256"})):
         raise ValueError("Evaluation plan changed")
+    if ("execution_owner" in plan) != ("scope_decision" in plan):
+        raise ValueError("Execution owner and scope decision must be bound together")
+    scope = _scope(plan.get("scope_decision"), root=root)
+    if (scope is not None and (plan.get("execution_owner") != "T107"
+            or plan.get("phase") != "pattern" or set(plan.get("splits", [])) != set(SPLITS))
+            or "execution_owner" in plan and scope is None):
+        raise ValueError("T107 requires its explicit pattern scope and both registered splits")
     packs = plan.get("packs", {})
     splits = plan.get("splits", [])
     if (not packs or not set(packs) <= set(evaluate.PACKS) or not splits
@@ -363,7 +407,7 @@ def _validate(plan, *, root):
                 or contract.get("controls") != spec["baseline_design_evidence"][pack]["subtasks"]
                 or set(contract.get("datasets", {})) != set(splits)):
             raise ValueError("Selected settings, controls or datasets changed")
-        _models(contract["models"], pack, choice, spec, root=root)
+        _models(contract["models"], pack, choice, spec, root=root, scope=scope)
         for split in splits:
             if contract["datasets"][split] != dataset_contract(pack, split, spec, root=root):
                 raise ValueError("Frozen dataset/schema/prompt dependency map changed")
@@ -419,8 +463,11 @@ def load_records(reference, pack, split, *, role=None, root=ROOT):
     records, seen = [], set()
     for chat, meta in zip(chats, metadata, strict=True):
         iid, sub = meta.get("id"), meta.get("subtask")
-        if (not isinstance(iid, str) or not iid or iid in seen or meta.get("pack") != pack
-                or meta.get("split") != contract["metadata_split"] or sub not in contract["contracts"]):
+        # Sealed-v3 metadata (T81) omits pack/split; its hash-bound path already
+        # binds both, so only a present-but-different value is rejected.
+        if (not isinstance(iid, str) or not iid or iid in seen or meta.get("pack", pack) != pack
+                or meta.get("split", contract["metadata_split"]) != contract["metadata_split"]
+                or sub not in contract["contracts"]):
             raise ValueError("Held-out identity, subtask or metadata split differs")
         seen.add(iid)
         messages = chat.get("messages", [])
@@ -430,8 +477,13 @@ def load_records(reference, pack, split, *, role=None, root=ROOT):
         definitions = contract["contracts"][sub]
         schema = json.loads(raw[definitions["schema"]])
         prompt = raw[definitions["prompt"]].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n").rstrip("\n")
-        if messages[0]["content"] != prompt:
+        sent = messages[0]["content"].replace("\r\n", "\n").replace("\r", "\n").rstrip("\n")
+        for old, new in SEALED_PROMPT_ERRATA.get((pack, split, sub), ()):
+            if sent.count(old) == 1:
+                sent = sent.replace(old, new)
+        if sent != prompt:
             raise ValueError("Held-out system prompt differs from its frozen generation")
+        messages = [{**messages[0], "content": prompt}, *messages[1:]]
         gold = parse_json_object(messages[2]["content"])
         if gold is None or canonical_hash(gold) != canonical_hash(meta.get("target")):
             raise ValueError("Held-out assistant gold and metadata disagree")

@@ -1,0 +1,74 @@
+[
+  {
+    "function": {
+      "description": "Read the full case packet first and produce the structured extraction record that all later tools depend on. Use this to identify the disputed transaction set and the factual attributes needed for coding and rule application, based only on information present in the packet and ingress. Extract transaction candidates, notice dates, card product clues (for example debit card, Visa Debit, Debit Mastercard), merchant names/descriptors, amounts, posted and transaction dates, statement/closing dates, delivery or service dates/promises, refund promises and refund processed dates, card-present vs remote/e-commerce indicators, pending-vs-posted status, merchant responses, customer explanations, prior follow-up contacts, order or booking references, receipt numbers, refund references, and any evidence already present or expressly mentioned as available. Distinguish original customer allegations from merchant rebuttals and from bank-authored acknowledgements. Prefer packet-supported facts over customer paraphrases when both exist, but preserve both where they matter for downstream coding. Match claimed disputes to ledger transactions as precisely as possible, including multi-transaction packets and repeated notice dates. If a packet contains follow-up contacts that do not add facts, still preserve the earliest relevant notice date from ingress or packet chronology for each disputed transaction. Do not assign dispute codes, queues, clocks, deadlines, release decisions, or review routing here; this tool is only for factual extraction. If something is unclear, leave it uncertain in the extraction rather than inventing values.",
+      "name": "extract_fields",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "focus_note": {
+            "description": "Optional pointer to a passage or ambiguity in the packet that deserves extra attention on re-read, such as a likely transaction match, a statement date, a refund-processing sentence, a merchant response, or evidence mention. The note may highlight where to look or what kind of fact to verify, but it must never supply or suggest a field value that is not already in the packet.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Using the latest extraction and the packet facts already captured, assign the appropriate dispute code or codes for each disputed transaction. Call only after extract_fields. This tool should classify each transaction into the correct dispute taxonomy using the extracted facts, including distinctions that materially affect regulation and routing, such as card-network dispute vs Reg E error-resolution treatment, goods/services issues, refund-not-processed scenarios, duplicate or paid-by-other-means/card-present error scenarios, subscription/free-trial-to-paid allegations, and merchandise/service not received issues. It should resolve issue-to-code fit from the factual record while preserving any genuine uncertainty that requires later human review. The output should support downstream rule application for queues, clocks, deadlines, flags, and STP eligibility. Do not compute queues, deadlines, or send a case to review here; only determine the best-supported code assignment from the extracted facts.\n(no parameters)",
+      "name": "assign_code",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Build the proposed ticket from the latest extraction and assigned codes. This tool is responsible for applying operational and regulatory rules to determine the case outcome structure, including top-level and per-transaction queue, deadlines, clocks, flags, reasons requiring human review, and whether the case is eligible for straight-through processing. Use it to derive the correct routing for each transaction and for the overall ticket, including mixed cases with multiple dispute types. Examples of downstream outputs this tool should determine include whether a transaction belongs in a network-dispute path or a Reg E error-resolution path; whether statement deadlines are NOT_APPLICABLE, known dates, or genuinely unknown; whether notice is timely; whether provisional credit and resolution deadlines apply; and when flags such as CLOCK_UNKNOWN or LATE_NOTICE are warranted. Keep transaction-level routing internally consistent with the ticket-level outcome, and avoid inventing review-only queues when the proper transaction queue is a substantive processing queue. This tool should produce the actionable proposal; if facts are missing or conflicting, mark the relevant uncertainties and reasons rather than forcing unsupported conclusions.\n(no parameters)",
+      "name": "apply_rules",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Escalate the case to a human reviewer by naming exactly which fields or decision points require confirmation and why. Use this only when a person must check something before the proposed ticket can be trusted or released. This tool always sends the case to a person; it never releases, closes, or straight-through processes a case. Use it for situations such as conflicting issue-vs-code fit, ambiguous transaction matching, unclear statement or timing facts, missing clock facts, uncertainty about card-present vs remote context, evidence-dependent distinctions, or any other packet inconsistency that prevents a confident automated decision. Keep the scope narrow: ask for review of the smallest set of fields that would unblock correct routing, coding, flags, or deadlines.",
+      "name": "send_to_review",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "description": "The specific field names, transaction field paths, or decision points a person must verify, such as a transaction index, claimed issue, code/issue match, statement deadline inputs, notice timeliness inputs, refund-processing date, transaction match, queue, or clock values. List only the fields that truly need human confirmation.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "reason": {
+            "description": "A concise explanation of why human review is required, tied to the packet evidence and downstream impact. State the ambiguity, conflict, or missing fact and why it matters for coding, routing, clocks, flags, deadlines, or STP eligibility.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fields",
+          "reason"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+]

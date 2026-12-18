@@ -142,12 +142,19 @@ def prepare(primary, target, *, root=ROOT):
     return value
 
 
-def load_amendment(*, root=ROOT):
+def load_amendment(*, root=ROOT, historical_sources=False):
+    if type(historical_sources) is not bool:
+        raise ValueError("Historical source verification must be explicitly enabled for evaluation")
     root = Path(root)
     path = amendment_path(root=root)
     value = _check_amendment(json.loads(_committed(root, path.relative_to(root).as_posix())))
     for name, digest in value["source_hashes"].items():
-        if hashlib.sha256(_committed(root, name)).hexdigest() != digest:
+        if historical_sources:
+            # Evaluation of completed jobs verifies the recorded training Git
+            # blobs. Training callers retain the current-source check below.
+            from . import candidate_lineage
+            candidate_lineage.historical_training_source(root, name, digest, value["source_commits"][name])
+        elif hashlib.sha256(_committed(root, name)).hexdigest() != digest:
             raise ValueError("Q80 source changed after its prospective amendment")
     if (hash_file(root / q79.AMENDMENT) != value["q79_amendment_sha256"]
             or hash_file(root / q79.REGISTRATION) != value["original_preregistration_sha256"]):
@@ -195,9 +202,9 @@ def _trigger(pack, amendment, *, root=ROOT, before=None):
     return min(values, key=lambda item: (item[0], item[1]))[2]
 
 
-def load_contract(pack, *, root=ROOT, oom_trigger=None):
+def load_contract(pack, *, root=ROOT, oom_trigger=None, historical_sources=False):
     amendment_path(pack, root=root)
-    value = load_amendment(root=root)
+    value = load_amendment(root=root, historical_sources=historical_sources)
     # Later OOMs cannot change an admitted grid's trigger. Every supplied
     # offline trigger is independently checked against primary-resource data.
     before = time.time()

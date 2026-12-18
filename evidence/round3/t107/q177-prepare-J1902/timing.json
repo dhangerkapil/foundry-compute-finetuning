@@ -1,0 +1,43 @@
+{
+  "cloud_mutations": 0,
+  "ended_at": "2026-12-16T10:04:07.240643+00:00",
+  "heldout_items_opened": false,
+  "host_admitted": false,
+  "model_requests": 0,
+  "operation_id": "a-code-selected-t107",
+  "prepare_elapsed_seconds": 1038.8719188999967,
+  "prepare_publish_elapsed_seconds": 1038.956371599983,
+  "question_id": "Q177",
+  "selection_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/selection/a-code.json",
+    "sha256": "4e230878dcbc376083156e5c5c984627708d971f25f35fdcec2161bbd06ab79c"
+  },
+  "spec_reference": {
+    "path": "evidence/round3/measurement-hosts/a-code-selected-t107/spec.json",
+    "sha256": "8151410f81d1ff398051632ad52dc1ceaab5a899eed5838d3c17b22646a51f7f"
+  },
+  "started_at": "2026-12-16T09:46:48.284278+00:00",
+  "status": "prepared_offline_only",
+  "task": "T107",
+  "workload": {
+    "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee.",
+    "dispatch_spacing_seconds": 1.81818,
+    "latency_seconds": 30,
+    "message_bytes_ceiling": 21087,
+    "rate_limits": [
+      {
+        "count": 1000,
+        "key": "request",
+        "renewalPeriod": 60
+      },
+      {
+        "count": 1000000,
+        "key": "token",
+        "renewalPeriod": 60
+      }
+    ],
+    "requests": 400,
+    "required_seconds": 13927.271999999999
+  },
+  "workload_basis": "Reuse the committed A-code validation scenario: 21087 input JSON bytes, 30 seconds whole-dispatch latency and DeveloperTier capacity 1000. Change only request count from 425 to the required 400, and use the existing round3 maximum lifetime of 14400 seconds. Source: evidence/round3/measurement-hosts/a-code-e3-t107/spec.json (SHA256 be656b67584460dc8fd75631757ee9d436a130b13eb7fa3156a59145ce3f0e26). The scenario is not a measured held-out bound. Actual pacing and runtime forecasts remain mandatory. The offer is documented by evidence/round3/t107/inventory.json; matching served SKU/rates are preserved in the committed A-code continuation segment plan. J1884 completed 425 new validation calls in 1181 job seconds, recorded in evidence/round3/t107/a-code-e3-capture-cleanup-20261216.json; this does not establish held-out latency. The full 1000-unit regional quota must be free before any later host admission."
+}

@@ -1,0 +1,90 @@
+{
+  "source_revision": "b337d05579573deb3afca25d486194391f1c59ec",
+  "format": "Zero-based line slices in the LF workshop sources. Apply from last to first. Both byte sequences are verified before use.",
+  "sources": {
+    "labs/mc03/build_evidence.py": {
+      "current_sha256": "cd3b33885d7520f67712b1e421e6e5170584fb08dd2c66530f9a0e7fc262d369",
+      "original_sha256": "deda96614a316dd70e79f9646793fea9bb0937aa796a4d7e9e75997aa93e007f",
+      "slices": [
+        {
+          "start": 94,
+          "end": 95,
+          "lines": [
+            "## Cost-down comparison\n"
+          ]
+        },
+        {
+          "start": 96,
+          "end": 99,
+          "lines": [
+            "[package-manifest.json](package-manifest.json) records both required lanes as pending because no compatible completed final-package records were supplied. [package-report.json](package-report.json) therefore contains no eligible comparisons. [pareto.png](pareto.png) displays that pending status with no invented points. The historical partial RFT checkpoints are deliberately excluded from the final-package comparison. T83 round-3 results can be added only with the matched dataset hash, quality metric, acceptance policy, priced period, complete measured usage and latency, and reviewable evidence sources. No winning model or distillation quality gain is asserted.\n"
+          ]
+        },
+        {
+          "start": 154,
+          "end": 155,
+          "lines": [
+            "            \"reason\": \"Stopped-pilot partial RFT checkpoints are serving examples, not finished cost-down candidates.\",\n"
+          ]
+        },
+        {
+          "start": 156,
+          "end": 157,
+          "lines": []
+        }
+      ]
+    },
+    "labs/mc03/operations.py": {
+      "current_sha256": "bd05657abd56d2966bf307ace21d09696a19d5f5ce3f07950ecff60d0e9e865f",
+      "original_sha256": "0c4d87063e37156f5ffd9747c4696847f6eecd3eef408e2bfc15c4ae1cfb0ef8",
+      "slices": [
+        {
+          "start": 245,
+          "end": 247,
+          "lines": [
+            "                    *, get: Callable | None = None) -> dict:\n",
+            "    \"\"\"GET-only Monitor capture at account and target scopes; no billing API.\n"
+          ]
+        },
+        {
+          "start": 251,
+          "end": 255,
+          "lines": [
+            "    are distinct outcomes. There is no polling or automatic retry.\n"
+          ]
+        },
+        {
+          "start": 256,
+          "end": 258,
+          "lines": []
+        },
+        {
+          "start": 266,
+          "end": 268,
+          "lines": [
+            "    result = {\"captured_at\": stamp(), \"target\": target, \"timespan\": f\"{fmt(lo)}/{fmt(hi)}\",\n"
+          ]
+        },
+        {
+          "start": 269,
+          "end": 275,
+          "lines": [
+            "    for scope, resource in ((\"account\", account), (\"target\", account + \"/managedComputeDeployments/\" + target)):\n"
+          ]
+        },
+        {
+          "start": 348,
+          "end": 349,
+          "lines": []
+        },
+        {
+          "start": 374,
+          "end": 375,
+          "lines": [
+            "            result = collect_metrics(s, credential, args.target, args.since, args.until)\n"
+          ]
+        }
+      ]
+    }
+  }
+}

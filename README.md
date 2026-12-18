@@ -1,20 +1,16 @@
 # Fine-tuning workshop on Microsoft Foundry
 
-A hands-on workshop for any industry. You learn which steps of a business workflow are worth fine-tuning in Microsoft Foundry, and you prove it with before/after numbers. The worked examples use financial-services scenarios (payments, capital markets, banking and insurance), and the same steps apply to your own documents, labels and graders. Sections on Managed Compute and on MAI models are being added. Every fine-tuning lab scores the same base model with no fine-tuning against the fine-tuned model, on the same frozen test set, with a paired 95% confidence interval (evidence standard (internal build note omitted)).
+A hands-on workshop for any industry. Learn which steps of a business workflow are worth fine-tuning in Microsoft Foundry. The examples cover payments, capital markets, banking and insurance. You can apply the same steps to your own documents, labels and graders. Explore [Managed Compute](docs/managed-compute/mc-01-deploy-and-call.md) and [MAI models](docs/mai/mai-01-meet-the-mai-models.md) alongside the fine-tuning labs.
+
+Use the [evidence guide](docs/concepts/04-reading-the-evidence.md) to compare the base model and the tuned model on the same frozen examples. Look for the paired 95% confidence interval and check which measurements are incomplete.
 
 All data is synthetic or public. The workshop builds a PoC, not a live system. In the financial-services examples, no model decides credit, underwriting, pricing, claims, AML or sanctions outcomes.
 
 ## Start here
 
-If you received a customer delivery folder, [restore its archived files](#prepare-the-delivered-folder)
-before setup, viewing evidence figures or running a notebook.
-
-For a delivery whose `CONTENTS.md` declares PNG archive stage 3, restore only on
-a runtime that packet's `CONTENTS.md` lists. The verified runtimes are Windows
-ARM64 with Python 3.12 or 3.14, and Windows x64 with Python 3.12. Other
-runtimes, including Linux and macOS, are UNVERIFIED and not supported for that
-packet. Check this prerequisite before creating the environment; the other
-archive stages do not impose this PNG restriction.
+If you received the workshop as a core and numbered supplement files,
+[restore the full workshop](#prepare-the-delivered-folder) before setup.
+The core alone supports reading. All labs need the supplement to run.
 
 | You are | Start with | Then |
 |---|---|---|
@@ -71,82 +67,157 @@ From the repository root in PowerShell, after [Module 0](setup/README.md#2-creat
 .\.venv\Scripts\python.exe setup\check_links.py --output outputs\link-check
 ```
 
-Live-check receipts from the build environment are in [evidence/CHECKS.md](evidence/CHECKS.md). The full plan, decisions and work breakdown are in the build plan (not published) (internal build note omitted).
+See [the recorded checks](evidence/CHECKS.md) for what ran in the build environment.
 
 ## Produce a customer copy
 
-From the source repository, run:
+The core lets you read the guides, notebook examples and summary reports.
+**Every lab needs all supplement volumes to run.** They hold the larger
+datasets and run records. Keeping the parts together preserves every
+public round and the original charts.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/export-customer-copy.ps1 -Destination outputs/customer-copy
+```text
+Core alone                    -> Restore with --core-only -> Reading copy
+Core + all supplement volumes -> Restore and verify       -> Workshop for labs
 ```
 
-The destination must be new. The script includes tracked workshop files and
-prints the delivery size and the expanded workspace size. Delivery must be
-below 40,000,000 bytes. Data, evidence and program files travel in a lossless archive.
-Git history, local credentials, coordination state and internal build notes
-are excluded. The participant API guide is included because the labs use it.
-The size report records exclusions, document transformations and file hashes.
-If needed, the exporter archives notebooks and generated reports first, then
-guides and other non-bootstrap assets. It stops at the first stage below the
-limit and preserves failed stage snapshots. The delivered `CONTENTS.md` lists
-archived paths, titles, byte counts and hashes before you restore anything.
-The README, licenses, setup README and restore bootstrap stay readable.
-For a repeatable delivery from a completed commit, add `-Revision <commit-SHA>`.
-This reads that commit's files and records its full SHA in the report. Later
-working-tree edits are excluded from that snapshot.
+The **17 December 2026 build** kept the core below 40 MB. The complete
+workshop includes the core and 2 supplement volumes, **74,353,306 bytes
+combined**. The original whole-folder target was not met. The earlier
+[single-folder trial](evidence/packaging/f1105-stage2.json) measured
+86,786,113 bytes. Even [compressing by category](evidence/packaging/f1105-sizes.json)
+exceeded the largest allowed folder by 27,833,609 bytes before the index
+and restore tools. The project lead changed the limit to less than
+40,000,000 bytes for the whole core and for each supplement volume.
 
-If those stages exceed the limit, opt in to the verified PNG archive encoding:
+| Part or workspace | Size in bytes |
+|---|---:|
+| Entire `core` folder | 20,177,086 |
+| `offline-evidence-and-data-supplement/evidence.tar.xz.001` | 39,000,000 |
+| `offline-evidence-and-data-supplement/evidence.tar.xz.002` | 15,176,220 |
+| Restored workshop, before Python environments | 877,819,100 |
+
+These sizes belong to `e3842941d81138bb03d18beb098b854998f6e6fc`.
+The [verification record](evidence/packaging/validation-split.json) was
+added after the two exports. A later checkout produces its own size report.
+
+### Build the two folders
+
+**Do this.** Use a clean maintainer checkout at the commit you want to
+deliver. To reproduce the sizes above, use a separate checkout at that
+exact commit. On Windows, enable long paths and use `core.autocrlf=false`
+when cloning. The build needs Git, Node.js, PowerShell, a Python
+environment with the pinned
+[restore dependency](setup/restore-requirements.txt), and the maintainer's
+nonempty local scan list at `outputs/publish-terms.txt`. Keep that list private.
+Run the [export script](scripts/export-customer-copy.ps1) from the root.
 
 ```powershell
-$pngProofSha = (Get-FileHash evidence/packaging/png-runtime-matrix.json -Algorithm SHA256).Hash.ToLowerInvariant()
-powershell -ExecutionPolicy Bypass -File scripts/export-customer-copy.ps1 -Destination outputs/customer-copy-png -PngProofMatrix evidence/packaging/png-runtime-matrix.json -PngProofSha256 $pngProofSha
+$pin = git rev-parse HEAD
+pwsh -NoProfile -File scripts/export-customer-copy.ps1 -Revision $pin -Destination outputs/customer-copy
 ```
 
-This additional stage runs only after the earlier stages fail. It restores
-every PNG to its original bytes and keeps unproved images verbatim. Its packet
-supports only the Windows Python runtimes named in its proof matrix and
-requires the pinned Pillow restore dependency. Linux and macOS restoration of
-this encoding is UNVERIFIED and unsupported. The bootstrap rejects undeclared
-runtimes before restoring files. A complete new size and clean-runtime check
-is still required before delivery; the runtime proof alone is not acceptance.
+**You should see** a size report and two folders inside `outputs/customer-copy`.
+Deliver both folders together. The generated `core/README.md` gives the
+volume count and total packed size. `core/WORKSHOP.json` lists the revision,
+filenames in order, byte counts and SHA-256 hashes. `core/CONTENTS.md`
+lists each restored path and its part.
+
+**What just happened.** The [exporter](scripts/customer_delivery.py) read
+committed files, compressed the large raw runs and tested both restores.
+It excluded history, credentials, internal plans and sealed evaluation items.
+It kept the API guide used by the labs and the original PNGs.
+
+**If it goes wrong**, check the first failed scan or missing prerequisite.
+Use a new destination for each build. Check the [verification steps](#validate-a-build-offline)
+before distributing a new version.
 
 ### Prepare the delivered folder
 
-**Do this.** Open a terminal in the delivered folder. Create a clean Python
-environment and install the small, pinned restore dependency before following
-[Module 0](setup/README.md). Restoration needs neither Git nor a cloud sign-in.
-
-The package uses the same pinned gzip encoder across Python versions. Restore
-checks encoder compatibility and exact original file hashes before writing.
+**Do this.** Open PowerShell in the folder containing both parts. Obtain the pinned
+`zlib-ng==1.1.0` wheel for your Python version and platform from the
+facilitator and put it in a local folder called `wheels`. The restore uses
+local files and needs no cloud sign-in or Git checkout. Allow room for
+both the packed and restored files, plus the Python environments. The
+first full restore took about six minutes on the test machine.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r setup/restore-requirements.txt
-.\.venv\Scripts\python.exe scripts/customer_copy.py restore --root .
+python -m venv .restore
+.\.restore\Scripts\python.exe -m pip install --no-index --find-links wheels -r core/setup/restore-requirements.txt
+.\.restore\Scripts\python.exe -B core/scripts/customer_delivery.py restore --packet . --workspace workshop
 ```
 
-**You should see.** A count of restored files and verified SHA-256 hashes.
-Running the command again verifies the existing files. The expanded workspace
-is larger than the delivery folder; the Python environment adds further space.
+**You should see** a verified file count and a new `workshop` folder.
+The measured build restores 16,738 files. Start [Module 0](setup/README.md)
+inside that folder.
 
-**What just happened.** The command restored the exact datasets, charts,
-program files and raw evidence used by the notebooks. Then follow Module 0 to
-install the full requirements before opening the labs. Evidence pages opened before this step
-can show missing images. Compressed model responses remain in `.json.gz` files;
-the workshop readers open them automatically. Training data hashes stay the
-same. The archive remains available for verification.
+**What just happened.** The restore checked the volumes, unpacked them in
+a temporary directory and verified every file before placing the result
+in `workshop`. Running the command again checks the existing files.
 
-**If it goes wrong.** A hash mismatch or changed destination file stops the
-restore. Keep your edited files and restore another fresh delivery folder.
-Do not bypass the integrity check. If the encoder is missing or has the wrong
-version, rerun the pinned restore-dependency installation command above.
+**If it goes wrong**, replace any missing or damaged volume from the
+same delivery. If you edited the workspace, choose a new destination to
+preserve your work.
 
-Maintainers validate a provisional copy with
-`python scripts/validate_customer_copy.py --baseline <pre-change-snapshot>`.
-The validation creates a fresh `.venv`, executes all notebooks offline and
-compares evidence rebuilds with the baseline. Its receipt distinguishes a
-tested snapshot from a final delivery containing all completed experiment rounds.
+Every lab needs the full supplement for execution.
+For a reading copy, use the last command with `--core-only` and
+`--workspace reading` in place of `--workspace workshop`. Notebook code is
+shown as examples and a message explains which supplement to obtain.
+When all volumes are available, run the full restore in a separate folder.
+
+We tested restoration on Windows with Python 3.12 on ARM64 and x64, and
+3.14 on ARM64. The x64 Python 3.14 environment ran the Programmed Training
+notebook. Restoration on x64 Python 3.14, Linux and macOS is UNVERIFIED
+for this build.
+
+### Validate a build offline
+
+Run these checks in the maintainer checkout. Use new output folders each
+time. The commands assume Windows, Node.js 26, a clean source snapshot at
+`f61e91d59d16d8d3f5508fd6a3388d49fbd1e4ec`, Python 3.14 and separate
+Windows x64 Python 3.14 for Programmed Training. Prepare local wheels for
+both sets of pinned requirements, the harness build tools, and Programmed
+Training 0.2.1 from the pinned cookbook. Set the paths to your local copies.
+
+**Prepare the site dependencies while connected.** Customer and CI installs
+with the shared `site/package-lock.json` need registry access. In a separate
+folder, copy `site/package.json` and `site/package-lock.json`, then run
+`npm ci --prefer-offline --no-audit --no-fund --ignore-scripts` there.
+Keep the installed reference tree and populated npm cache outside the
+delivery. The offline check requires the recorded reference tree, cached
+registry metadata and package archives described in the
+[packaging record](evidence/packaging/README.md#site-dependencies).
+
+**Build the site offline.** Restore the packet to a fresh folder first.
+The checker verifies that folder, creates a disposable install lock and
+fills only missing download locations and integrity fields. It checks
+each added archive, denies Node.js network access and runs `npm ci --offline`.
+It compares installed package names and versions to the reference install.
+It leaves the source and delivered lockfiles unchanged.
+
+```powershell
+.\.venv\Scripts\python.exe -B outputs/customer-copy/core/scripts/customer_delivery.py restore `
+  --packet outputs/customer-copy --workspace outputs/workshop
+.\.venv\Scripts\python.exe -B internal/packaging/check_site.py `
+  --packet outputs/customer-copy --workspace outputs/workshop --output outputs/site-check `
+  --cached-metadata --reference-install outputs/site-reference
+```
+
+**Check the complete workshop.** Use the site receipt from that exact packet.
+
+```powershell
+.\.venv\Scripts\python.exe -B scripts/validate_customer_copy.py `
+  --baseline outputs/pre-migration --existing-export outputs/customer-copy `
+  --wheels outputs/wheels --programmed-wheels outputs/wheels-x64 `
+  --programmed-python C:\Python314-x64\python.exe --site-receipt outputs/site-check/site.json
+```
+
+The validator checks a repeat restore, creates fresh environments, runs
+each test folder and notebook, verifies the site receipt and compares raw
+evidence rebuilds. It runs both tracks for Labs 1 and 2. Check the receipt in
+`outputs/t74-validation` together with the separate repeat-export and
+source-only report checks before treating a build as complete. See the
+[packaging record](evidence/packaging/README.md) for current limitations.
 
 ## Licence and attribution
 
@@ -154,7 +225,7 @@ Parts of the code adapt [microsoft-foundry/fine-tuning](https://github.com/micro
 
 ## Sources
 
-- Workshop plan (internal build note omitted)
+- [Workshop agenda](docs/AGENDA.md)
 - [Harness API sources](docs/HARNESS_API.md)
 - [All workshop citations](docs/sources.md)
 - [Reference repo microsoft-foundry/fine-tuning at commit 295bda3](https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6)

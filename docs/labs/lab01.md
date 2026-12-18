@@ -104,10 +104,14 @@ not invoices. [Paid-operation ledger](../../evidence/SPEND.md),
 
 Round 3 is **not completed (time-boxed)**. Training produced candidates after
 batch-size recovery. All registered outcomes, including failures, remain
-reported. Some validation captures completed, but the full validation and
-selection process did not. No round-3 epoch was validly selected. The
-sealed-v3 and frozen-test paired comparisons were not run, so no round-3
-gain is claimed ([time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
+reported. The final report (17 December 2026) records each pack's
+selection outcome on validation data: A-code selected epoch 2; A-extract and
+B-code are `fallback_required`; B-extract's grid is incomplete. The A-code
+paired held-out comparison was not completed: the untuned model answered
+100 of 100 sealed-v3 items and the tuned model 0, so no round-3 gain, no-gain
+result or regression is claimed for any pack
+([final round-3 report](../../evidence/round3/RESULTS-R3.md),
+[earlier time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)).
 
 The round-3 design adds multi-document packets, nested rows, source references
 and conflicting or superseded documents where the task needs them. Short
@@ -120,11 +124,47 @@ and reconciling facts across documents. They do not prove better performance
 |---|---|---|
 | 1 | [Track A](../../evidence/lab01/trackA/scorecard.md) and [Track B](../../evidence/lab01/trackB/scorecard.md), synthetic and realistic results | Keep the original serving qualification and small realistic-set limits |
 | 2 | [Scoped scorecard](../../evidence/round2/scorecard.md), A-extract | Exploratory model failed its validation invalid-output gate; B-extract was outside the measured scope |
-| 3 | [Time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md), both extraction packs | Validation-only evidence; no selected model or held-out paired interval |
+| 3 | [Final round-3 report](../../evidence/round3/RESULTS-R3.md), both extraction packs | A-extract `fallback_required`, B-extract grid incomplete; no selected model or held-out paired interval |
 
 Allow five minutes to read the final report offline. This reading step buys
 no inference and creates no resource. Validation scores cannot substitute
 for a held-out result or establish a straight-through gain.
+
+### The same-serving climb on gpt-oss-120b
+
+The steps below use the serverless gpt-oss-20b lane, where the untuned base and
+the tuned model are served differently. The workshop's V2 method, the
+[hill-climbing machine](../concepts/m1-hill-climbing-machine.md), removes the
+serving difference. It deploys one LoRA-enabled gpt-oss-120b **target** on
+Managed Compute, calls the target's name for the untuned base and an adapter's
+name for each tuned model ([Deploy LoRA adapters on Managed
+Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute)),
+and climbs one rung at a time: R0 baseline, R1 prompt search, R2 SFT adapter, R3
+RFT adapter. Each step is gated (G1 to G7) and every attempt is written to a
+ledger.
+
+What the build recorded for extraction:
+
+| Track | R0 baseline on synthetic development | Decision |
+|---|---|---|
+| Track A | Structured field F1 0.908 on 300 cases, 600 observations | Stopped at G1: the base already scores 90% or more, so no training was spent ([slot 2 gates](../../evidence/v2/hc4/slots/slot-2/gates.md)) |
+| Track B | Structured field F1 0.927 on 300 cases, 600 observations | Stopped at G1 for the same reason ([slot 3 gates](../../evidence/v2/hc4/slots/slot-3/gates.md)) |
+
+These are synthetic development scores. The realistic final set was not run, so
+they say the base leaves little headroom on this synthetic data, not that it is
+ready for real documents. Stopping at G1 is the machine doing its job: it
+refuses to pay for training when there is no gap to close ([M1, when to train
+and when to
+stop](../concepts/m1-hill-climbing-machine.md#7-when-to-train-and-when-to-stop)).
+
+**What this means for you.** The build trained no gpt-oss-120b adapter for this
+lab, so it claims no gain from this climb, and the working Do path below is
+still the gpt-oss-20b lane. The records still show the method at work: it
+measured the base with an interval and refused to spend on training where G1
+found no headroom. For a same-serving before-and-after that ran end to end, with
+paired intervals and gates, see
+[MC-2](../managed-compute/mc-02-lora-multi-lora.md). The hub's hill-climb board
+shows every rung's status with its evidence.
 
 ## Do
 
@@ -477,12 +517,12 @@ documents the original capture and cleanup entry points.
 
 ### 9. Read the round-3 outcome
 
-**Do this.** Open the [time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md)
-and read the A-extract and B-extract rows beside the round-1 and round-2
+**Do this.** Open the [final round-3 results](../../evidence/round3/RESULTS-R3.md)
+and read the A-extract and B-extract outcomes beside the round-1 and round-2
 evidence. From the repository root:
 
 ```powershell
-Get-Content evidence/round3/TIMEBOXED-RESULTS.md
+Get-Content evidence/round3/RESULTS-R3.md
 ```
 
 **You should see.** Training and validation outcomes, their limits, and

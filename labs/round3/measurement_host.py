@@ -49,6 +49,12 @@ Q93_START_GRACE = 900
 Q93_OPERATIONS = frozenset({"a-code-e1-resume2", "a-extract-e1-resume2"})
 Q94_OPERATIONS = frozenset({"a-extract-e2-cont1", "a-extract-e3-cont1",
     "b-code-e1-cont1", "b-extract-e1-cont1"})
+Q168_OPERATION = "a-code-e3-t107"
+Q168_CANDIDATE = "a-code-e3-lr03-bs1-r1"
+Q168_MAX_LIFETIME = 15000
+Q168_ADMIT_BY = "2026-12-16T13:00:00+00:00"
+T107_OPERATIONS = frozenset({"a-extract-e3-t107", "b-code-e1-t107",
+    "b-extract-e1-t107", "b-extract-e2-t107", Q168_OPERATION})
 INVENTORY = "evidence/round3/comparator-artifacts.json"
 PRICE_FILE = "evidence/lab00/prices.json"
 SOURCES = ("labs/round3/measurement_host.py", "labs/round3/host.py",
@@ -92,18 +98,28 @@ def lifetime_limit(role):
 
 
 def startup_grace(spec):
-    """Q93 and Q94 allow an opt-in grace for their named new operations.
+    """Q93, Q94 and T107 allow opt-in grace for their named new operations.
 
     The omitted field keeps existing specifications byte-compatible. A
     larger grace cannot renew an old guard or lengthen hosting after the
     owner's immutable admission time.
     """
     seconds = spec.get("startup_grace_seconds", START_GRACE)
+    approved = (spec.get("operation_id") in Q93_OPERATIONS | Q94_OPERATIONS
+        or spec.get("operation_id") in T107_OPERATIONS and spec.get("execution_owner") == "T107")
     if (type(seconds) is not int or seconds not in {START_GRACE, Q93_START_GRACE}
             or seconds != START_GRACE and (spec.get("role") != "validation"
-                or spec.get("operation_id") not in Q93_OPERATIONS | Q94_OPERATIONS)):
-        raise ValueError("Startup grace is limited to the approved new Q93/Q94 validation operations")
+                or not approved)):
+        raise ValueError("Startup grace is limited to the approved new Q93/Q94/T107 validation operations")
     return seconds
+
+
+def hosting_options(spec):
+    """Measurement specs already bind SKU; legacy specs retain owner T83."""
+    sku = spec.get("sku")
+    if not isinstance(sku, dict) or set(sku) != {"name", "capacity"}:
+        raise ValueError("Measurement hosting needs its exact deployment SKU and capacity")
+    return host.hosting_options(spec.get("execution_owner", "T83"), sku["name"], sku["capacity"])
 
 
 def validation_deadline(spec, *, now=None, delete_by=None):
@@ -112,6 +128,19 @@ def validation_deadline(spec, *, now=None, delete_by=None):
     Other roles retain their existing lifecycle. Cleanup does not use this
     admission check, so an owned resource can still be deleted after expiry.
     """
+    if spec.get("operation_id") == Q168_OPERATION:
+        lifetime = spec.get("lifetime_seconds")
+        admission = datetime.fromisoformat(Q168_ADMIT_BY).timestamp()
+        if (spec.get("role") != "validation" or spec.get("pack") != "a-code"
+                or spec.get("candidate_id") != Q168_CANDIDATE or spec.get("execution_owner") != "T107"
+                or spec.get("sku", {}).get("name") != "DeveloperTier"
+                or type(lifetime) is not int or not 1800 <= lifetime <= Q168_MAX_LIFETIME
+                or spec.get("maximum_lifetime_seconds") != Q168_MAX_LIFETIME
+                or spec.get("latest_admission_by") != Q168_ADMIT_BY
+                or spec.get("latest_admission_by_epoch") != admission):
+            raise ValueError("Q168 requires its exact Developer validation host and 250-minute lifecycle")
+        if now is not None and now > admission:
+            raise ValueError("Q168 single admission expired at 13:00 UTC")
     if spec.get("role") != "validation":
         return
     latest = spec.get("latest_delete_by_epoch")
@@ -232,6 +261,13 @@ def artifact(settings, pack, role, selection_reference, *, validation_reference=
     if role == "validation":
         result["validation_reference"] = deepcopy(validation_reference)
         result["latest_delete_by_epoch"] = resumed.get("latest_delete_by_epoch")
+        if "execution_owner" in resumed:
+            result["execution_owner"] = resumed["execution_owner"]
+        if "startup_grace_seconds" in resumed:
+            result["startup_grace_seconds"] = resumed["startup_grace_seconds"]
+        for key in ("latest_admission_by", "latest_admission_by_epoch", "maximum_lifetime_seconds"):
+            if key in resumed:
+                result[key] = resumed[key]
         validation_deadline({"role": role, "latest_delete_by_epoch": result["latest_delete_by_epoch"]})
     return result
 
@@ -264,18 +300,27 @@ def forecast(workload, options, lifetime):
 
 def prepare(settings, pack, role, *, operation_id, workload, selection_reference=None,
             validation_reference=None, capacity=100, lifetime=LIFETIME,
-            startup_grace_seconds=START_GRACE, root=ROOT):
+            startup_grace_seconds=START_GRACE, owner_task="T83", sku="GlobalStandard", root=ROOT):
     """Offline specification; publish and commit it before any hosting action."""
     paths(operation_id, root=root)
     startup_grace({"role": role, "operation_id": operation_id,
-        "startup_grace_seconds": startup_grace_seconds})
+        "startup_grace_seconds": startup_grace_seconds, "execution_owner": owner_task})
     if (type(capacity) is not int or not 1 <= capacity <= 1000
             or type(lifetime) is not int or not 1800 <= lifetime <= lifetime_limit(role)):
         raise ValueError("Hosting capacity or lifetime exceeds the bounded specification")
+    if operation_id == Q168_OPERATION and (role != "validation" or pack != "a-code"
+            or owner_task != "T107" or sku != "DeveloperTier" or lifetime > Q168_MAX_LIFETIME):
+        raise ValueError("Q168 requires its exact Developer validation host and 250-minute lifecycle")
+    options = host.hosting_options(owner_task, sku, capacity)
     selected = artifact(settings, pack, role, selection_reference,
         validation_reference=validation_reference, root=root)
     if role == "validation" and Path(validation_reference["path"]).parent.name != operation_id:
         raise ValueError("Validation hosting must use its continuation's unique operation ID")
+    if role == "validation" and selected.get("execution_owner", "T83") != owner_task:
+        raise ValueError("Validation hosting owner differs from its continuation registration")
+    if (role == "validation" and "startup_grace_seconds" in selected
+            and selected["startup_grace_seconds"] != startup_grace_seconds):
+        raise ValueError("Validation hosting startup grace differs from its continuation registration")
     files = selected["artifact_files"]
     price_raw = committed(root, PRICE_FILE, files)
     key, rate = infer.price_for({"model": selected["model"]}, price_file=Path(root) / PRICE_FILE)
@@ -286,12 +331,16 @@ def prepare(settings, pack, role, *, operation_id, workload, selection_reference
     sources = {name: hashlib.sha256(committed(Path(root), name, {})).hexdigest() for name in source_paths}
     value = {"schema_version": 1, "kind": KIND, "task": "T83", "operation_id": operation_id,
         "name": "fsi-r3-measure-" + operation_id, "pack": pack, "role": role, **selected, **binding(settings),
-        "sku": {"name": "GlobalStandard", "capacity": capacity}, "lifetime_seconds": lifetime,
+        "sku": options["sku"], "lifetime_seconds": lifetime,
         "workload": forecast(workload, selected["request_options"], lifetime), "source_hashes": sources,
         "price_key": key, "hosting_per_hour": rate["hosting_per_hour"],
         "price_reference": {"path": PRICE_FILE, "sha256": hashlib.sha256(price_raw).hexdigest()}}
+    if owner_task != "T83":
+        value["execution_owner"] = owner_task
     if startup_grace_seconds != START_GRACE:
         value["startup_grace_seconds"] = startup_grace_seconds
+    if operation_id == Q168_OPERATION:
+        validation_deadline(value)
     value["spec_sha256"] = canonical_hash(value)
     return value
 
@@ -321,6 +370,7 @@ def load_spec(settings, reference, *, root=ROOT):
     expected = prepare(settings, spec["pack"], spec["role"], operation_id=spec["operation_id"],
         workload=workload, selection_reference=spec["selection_reference"], capacity=spec["sku"]["capacity"],
         validation_reference=spec.get("validation_reference"), lifetime=spec["lifetime_seconds"],
+        owner_task=hosting_options(spec)["execution_owner"], sku=spec["sku"]["name"],
         startup_grace_seconds=startup_grace(spec), root=root)
     if expected != spec:
         raise ValueError("Measurement specification no longer reproduces from its bound metadata")
@@ -542,6 +592,7 @@ def persist(operation_id, state, *, root=ROOT):
 def checked_state(settings, operation_id, *, root=ROOT):
     local, public = paths(operation_id, root=root)
     intent, state = read(public / "intent.json"), read(local / "state.json")
+    hosting_options(intent)
     if (intent.get("task") != "T83" or intent.get("operation_id") != operation_id
             or intent.get("name") != "fsi-r3-measure-" + operation_id
             or any(intent.get(k) != v for k, v in binding(settings).items())
@@ -561,13 +612,14 @@ def get(settings, name, runner=None):
 
 
 def verify(settings, intent, state, value):
+    options = hosting_options(intent)
     expected = deploy.account_path(settings) + "/deployments/" + intent["name"]
     props, tags = value.get("properties", {}), value.get("tags", {})
     created = value.get("systemData", {}).get("createdAt")
     if (value.get("name") != intent["name"] or str(value.get("id", "")).casefold() != expected.casefold()
             or any(props.get("model", {}).get(k) != v for k, v in intent["model"].items())
             or value.get("sku") != intent["sku"] or tags.get("workshop") != "fsi-ft"
-            or tags.get("owner-task") != "T83" or tags.get(TAG) != canonical_hash(intent)
+            or tags.get("owner-task") != options["execution_owner"] or tags.get(TAG) != canonical_hash(intent)
             or not isinstance(created, str) or state.get("created_at") is not None and state["created_at"] != created):
         raise ValueError("Live measurement host is not its exact owned incarnation")
     at = datetime.fromisoformat(created.replace("Z", "+00:00"))
@@ -580,11 +632,14 @@ def verify(settings, intent, state, value):
 def live_identity(settings, intent, state, value):
     verify(settings, intent, state, value)
     props = value["properties"]
-    return {"deployment": intent["name"], "model": {k: props["model"][k]
+    result = {"deployment": intent["name"], "model": {k: props["model"][k]
         for k in ("name", "format", "version") if k in props["model"]},
         "created_at": state["created_at"], "sku": value["sku"], **binding(settings),
         "rate_limits": [{k: row[k] for k in ("key", "renewalPeriod", "count") if k in row}
                         for row in props.get("rateLimits", [])]}
+    if hosting_options(intent)["execution_owner"] != "T83":
+        result["execution_owner"] = hosting_options(intent)["execution_owner"]
+    return result
 
 
 def quota(intent, value):
@@ -603,27 +658,32 @@ def quota(intent, value):
 def accounting(intent, state=None, *, root=ROOT):
     """One in-place estimate/settlement; preserve unrelated ledger bytes."""
     registry, spend = Path(root) / "evidence/RESOURCES.md", Path(root) / "evidence/SPEND.md"
+    options = hosting_options(intent)
+    owner_task = options["execution_owner"]
     ended = state is not None
     if ended and (state.get("status") not in CLOSED or not state.get("absent_at")):
         raise ValueError("Hosting settlement needs confirmed absence")
     with resource_lock():
         rows = [row for row in read_registry(registry) if row.name == intent["name"]]
-        if len(rows) > 1 or any(row.owner_task != "T83" or row.type != "deployment"
+        if len(rows) > 1 or any(row.owner_task != owner_task or row.type != "deployment"
                 or row.delete_by != intent["delete_by"] for row in rows):
             raise ValueError("Measurement resource ledger has another owner or deadline")
         if not ended and any(row.status != "active" for row in rows):
             raise ValueError("Closed measurement registry row cannot be reused")
         if not rows:
-            record_resource(intent["name"], "deployment", owner_task="T83", delete_by=intent["delete_by"], registry=registry)
+            record_resource(intent["name"], "deployment", owner_task=owner_task, delete_by=intent["delete_by"], registry=registry)
             rows = [row for row in read_registry(registry) if row.name == intent["name"]]
         if ended:
             for row in rows:
                 _mark(registry, row, "deleted" if state["status"] == "deleted" else "already_absent")
     from .ledger import _replace
-    marker = f"<!-- T83 measurement hosting {intent['operation_id']} -->"
+    marker = f"<!-- {owner_task} measurement hosting {intent['operation_id']} -->"
     estimate = intent["lifetime_seconds"] / 3600 * intent["hosting_per_hour"]
-    line = (f"- T83 `{intent['name']}` ({intent['role']}, {intent['pack']}): hosting estimate USD {estimate:.6f}; "
+    line = (f"- {owner_task} `{intent['name']}` ({intent['role']}, {intent['pack']}): hosting estimate USD {estimate:.6f}; "
         f"delete by {intent['delete_by']}. [Dated rate](lab00/prices.json). Inference logged separately; not an invoice.")
+    if options["sku"]["name"] == "DeveloperTier":
+        line += (" DeveloperTier hosting uses the dated GlobalStandard rate as a conservative "
+                 "planning proxy; the DeveloperTier hourly rate is UNVERIFIED.")
     if ended:
         start = datetime.fromisoformat(state["created_at"].replace("Z", "+00:00")).timestamp() if state.get("created_at") else None
         finish = datetime.fromisoformat(state["absent_at"]).timestamp()
@@ -754,7 +814,8 @@ def run(settings, reference, *, root=ROOT, runner=None, sleep=time.sleep):
                                      heartbeat_epoch=time.time())
                         persist(operation_id, state, root=root)
                     body = {"sku": intent["sku"], "properties": {"model": intent["model"]},
-                        "tags": {"workshop": "fsi-ft", "owner-task": "T83", TAG: canonical_hash(intent)}}
+                        "tags": {"workshop": "fsi-ft", "owner-task": hosting_options(intent)["execution_owner"],
+                            TAG: canonical_hash(intent)}}
                     try:
                         value = deploy.arm_request(host.inherited(settings), "PUT", deploy.account_path(settings)
                             + "/deployments/" + intent["name"], body=body, runner=runner, timeout=60)

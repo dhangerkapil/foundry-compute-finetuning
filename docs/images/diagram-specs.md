@@ -104,6 +104,99 @@ File: `diagrams/04-before-after-evidence-flow.*`. Used in [Reading the evidence]
 
 **Status:** the current file was corrected to this three-outcome design on 10 December 2026 (T4, finding F35), keeping the lead's layout, styles, step numbers and footer note. The base box label was corrected on 11 December 2026 (T4, finding F79). Exports: `.png` at 2x and `.svg` with embedded images, from the draw.io desktop CLI.
 
+## Diagram 05. The hill-climbing machine
+
+File: `diagrams/05-hill-climbing-machine.*`. Used in [M1, section 2](../concepts/m1-hill-climbing-machine.md#2-how-it-works).
+
+**Message:** climb one lever at a time on one serving path; every attempt is a package scored on the development split, passed through gates and written to a ledger; the sealed final runs once.
+
+**Layout:** four columns (splits, ladder, decision gates, ledger), a serving row below the ladder and gates, a full-width G6 band, then the legend. The title names no models, so it carries no date. Gates are amber hexagons. Splits, rungs, ledger and charts are white boxes ("Workshop method step" in the legend), because they are the workshop's method, not Foundry features.
+
+| ID | Shape | Label | Style |
+|---|---|---|---|
+| S0 | Container with Storage Accounts icon | Five splits: seeded, hashed, disjoint | Method |
+| S1 | Rectangle | Optimizer: prompt and configuration search only | Method |
+| S2 | Rectangle | Train: training | Method |
+| S3 | Rectangle | Validation: checkpoint choice | Method |
+| S4 | Rectangle | Development: every gate decision | Method |
+| S5 | Rectangle, thick navy border | Sealed final: once per chosen package | Method, emphasised |
+| L0 | Container with two ladder rails | The ladder: one lever per rung | Method |
+| R0 | Rung with numbered badge (bottom) | R0 Baseline: the untuned base model. Second line: changes nothing: the first incumbent | Method |
+| R1 | Rung with numbered badge | R1 Prompt and configuration search. Second line: changes instructions, examples, reasoning setting | Method |
+| R2 | Rung with numbered badge | R2 Supervised fine-tuning (SFT) adapter. Second line: changes the weights, from labelled examples | Method |
+| R3 | Rung with numbered badge (top) | R3 Reinforcement fine-tuning (RFT) adapter. Second line: changes the weights, from a grader's reward | Method |
+| G1a | Hexagon between R1 and R2 | G1 Headroom: the base must leave a measurable gap | Gate |
+| G7a | Hexagon after G1a | G7 Billable approval: before any training job or GPU deployment | Gate |
+| G1b, G7b | Hexagons between R2 and R3 | G1 Headroom; G7 Billable approval (short labels, defined at G1a and G7a) | Gate |
+| D0 | Container | Decision gates for every candidate: scored on the development split | Method |
+| G2 | Hexagon | G2 Improvement: paired 95% lower bound above the minimum gain | Gate |
+| G3 | Hexagon | G3 No hidden regressions: no slice drops more than 5 points | Gate |
+| G4 | Hexagon | G4 Hard gates: escalation recall, schema validity, no unhandled errors, Content Safety | Gate |
+| G5 | Hexagon | G5 Cost and latency within the SLA | Gate |
+| P | Rectangle, green tint | Pass: the candidate becomes the new incumbent | Outcome |
+| X | Rectangle, red tint | Stop: Any gate fails (for G2: interval or run spread): keep the incumbent. The "within optimizer noise" label is not a check (revised 16 December 2026) | Outcome |
+| LG0 | Container with Table icon | Ledger: every attempt, pass or fail | Method |
+| LG1 | Rectangle | ledger.jsonl: one row per attempt: package, split hashes, metrics with intervals, cost, latency, gate outcomes, decision and reason | Method |
+| C1 | Rectangle with Metrics icon | hill-climb chart | Method |
+| C2 | Rectangle with Cost Analysis icon | Pareto chart (quality vs cost) | Method |
+| F0 | Container with Microsoft Foundry icon | Microsoft Foundry project: one target, one serving path | GA |
+| F1 | Rectangle with Machine Learning icon | Managed Compute LoRA target: call the target's name for the base | GA |
+| F2 | Stacked rectangles with AI model icon | PREVIEW: LoRA adapter deployments: call an adapter deployment's name for a tuned model (up to 8 adapters per target) | Preview |
+| N | Note, bottom right | Package = model + prompt + reasoning setting + fine-tuning method. The package, not the model, is the unit of comparison. | Note |
+| G6 | Full-width hexagon band | G6 Sealed final: runs once on the chosen package; any later change voids the sealed claim | Gate |
+| Legend | Strip at the bottom | Generally available; PREVIEW; Out of scope; Workshop method step; Gate | Legend |
+
+**Edges:** R0 to R1. R1 to G1a to G7a to R2. R2 to G1b to G7b to R3. R1, R2 and R3 to D0 (the three arrows merge into one). D0 to P and to X. D0 to LG1. LG1 to C1 and C2. L0 to F0, labelled "every rung calls this one serving path". S5 to G6, labelled "opened once, after selection". F1 to F2 (plain line).
+
+**Facts behind the labels:** R0 and R1 have no entry gate; R2 and R3 are entered through G1, then G7; G2 to G5 decide whether a candidate is promoted ([M1, sections 3 and 5](../concepts/m1-hill-climbing-machine.md#3-the-rungs)). One target holds up to eight adapters, and adapter serving on Managed Compute is preview while Managed Compute deployments carry no preview label ([adapter deployment overview](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview), [MC-2](../managed-compute/mc-02-lora-multi-lora.md)). "Out of scope" is in the legend for consistency with the other diagrams; no element of this diagram is out of scope.
+
+**Status:** produced on 15 December 2026. Additions beyond the original brief: the second line on each rung (from M1, section 3), the Pass box, and the three edge labels.
+
+## Diagram 06. The customization stack
+
+File: `diagrams/06-customization-stack.*`. Used in [M2, section 1](../concepts/m2-customization-stack.md#1-what-the-stack-is-and-why-it-matters).
+
+**Message:** customize from the cheapest layer up, and choose where the model runs separately from how it is trained.
+
+**Layout:** four layer bands stacked bottom (cheapest) to top (most effort), with an upward effort arrow on the left; a model-families column on the right; a dashed divider labelled as a separate decision; a full-width hosting band; then the legend. The title carries "December 2026" because the diagram names models.
+
+| ID | Shape | Label | Style |
+|---|---|---|---|
+| T | Note, top right | Climb only when a measured gap remains at the layer below. | Note |
+| A | Upward arrow with rotated label | Start at the bottom: each layer up costs more effort | Arrow |
+| L4 | Band with badge 4 (top) | Custom training loops: your own loop on managed GPUs | Neutral band |
+| L4a | Rectangle | PREVIEW: Programmed Training (sign-up) | Preview |
+| L4b | Rectangle | PREVIEW: Frontier Tuning (sign-up) | Preview |
+| L4c | Dashed rectangle with Virtual Machine and Kubernetes Services icons | Azure AI infrastructure: your own VMs or AKS (out of scope) | Out of scope |
+| L3 | Band with badge 3 | Managed Training (fine-tuning jobs): changes the weights | Neutral band |
+| L3a | Rectangle with Microsoft Foundry icon | SFT, DPO, RFT. Second line: RFT with tools: release status UNVERIFIED (revised 16 December 2026) | GA box; the second line is explicitly UNVERIFIED |
+| L3b | Rectangle | Training tiers: Global, Data Zone, Standard, Developer (options depend on the model) | GA |
+| L2 | Band with badge 2 | Retrieval and tools: what the model can look up or call at answer time | Neutral band |
+| L2a | Rectangle with Search Services icon | Grounding data | GA |
+| L2b | Rectangle with Code icon | Function tools | GA |
+| L1 | Band with badge 1 (bottom) | Prompt and configuration: the model is unchanged | Neutral band |
+| L1a | Rectangle | Instructions, few-shot examples, reasoning setting | GA |
+| L1b | Rectangle | Agent Optimizer: optimizes prompt and hosted agents; not agents whose model is a Managed Compute deployment | GA |
+| M0 | Container | Model families (examples) | Neutral |
+| M1 | Rectangle with AI model icon | Open-weight: gpt-oss-20b; gpt-oss-120b (fine-tuning PREVIEW); Qwen3.8-27B (fine-tuning PREVIEW) | GA, with inline preview marks |
+| M2 | Rectangle with AI model icon | MAI models: MAI-Code-1.1-Flash (fine-tune with RFT; PREVIEW) | Preview |
+| M3 | Rectangle with Azure OpenAI icon | Azure OpenAI models | GA |
+| M4 | Italic caption | Which layers and hosting options a model supports depends on the model: check the model catalog. | Caption |
+| D | Dashed divider with a pill | Separate decision: where the model runs | Divider |
+| H0 | Container | Where it runs | Neutral |
+| H1 | Rectangle with AI model icon | Serverless deployment: billed per token: Global Standard, Data Zone Standard, Standard, Developer (options depend on the model). Italic: Tuned models on Standard and Global Standard also pay an hourly hosting fee. | GA |
+| H2 | Rectangle with Machine Learning icon and a lavender chip | Managed Compute: dedicated GPUs billed per hour, Global or Data Zone. Chip: PREVIEW: LoRA adapters on one target | GA, chip Preview |
+| H3 | Dashed rectangle with Kubernetes Services icon | AKS: you run the serving stack (alternative, out of scope) | Out of scope |
+| Legend | Strip at the bottom | Generally available; PREVIEW; Out of scope | Legend |
+
+**Edges:** none between nodes. The effort arrow (A) and the dashed divider (D) are free lines.
+
+**Facts behind the labels:** the four layers, the Agent Optimizer limit and the hosting options follow [M2, sections 2 and 4](../concepts/m2-customization-stack.md#2-the-four-layers). Agent Optimizer optimizes prompt agents and hosted agents; the Learn overview read on 15 December 2026 shows no preview label for the optimizer itself, only for skill optimization ([Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview)). Frontier Tuning is a private preview with sign-up ([announcement](https://devblogs.microsoft.com/microsoft365dev/frontier-tuning-opens-to-more-customers-with-new-tools-for-your-teams/)). The preview marks on gpt-oss-120b and Qwen3.8-27B match the preview open-weight lane in diagram 02. UNVERIFIED: the release status of RFT with tools. The build saw it accepted only on preview models ([platform status](../platform-status.md)), so on 16 December 2026 its label was changed to say "release status UNVERIFIED" instead of sitting in the GA box unqualified.
+
+**Status:** produced on 15 December 2026. Additions beyond the original brief, each taken from M2: Data Zone in the training tiers (M2, section 3 lists four tiers), the hosting-fee line on serverless (M2, section 4), the inline preview marks on the open-weight models, the layer subtitles (M2, section 2, "What you change"), and the model-families caption.
+
+**Exports (diagrams 05 and 06):** `.png` at 2x and `.svg` from the draw.io desktop CLI. Export the SVG with `--embed-svg-images`. Without it, the built-in Azure icons are linked to local `file:///` paths that break on the site.
+
 ## Sources
 
 - [Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/)
@@ -111,4 +204,8 @@ File: `diagrams/04-before-after-evidence-flow.*`. Used in [Reading the evidence]
 - [Microsoft Learn: model retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
 - [Microsoft Learn: Foundry Models sold by Azure, gpt-oss](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-oss)
 - [Build check V1: untuned gpt-oss-20b route](../../evidence/CHECKS.md#v1-lab-0-base-route-10-december-2026)
+- [Microsoft Learn: adapter deployment overview](https://learn.microsoft.com/azure/foundry/concepts/adapter-deployment-overview) and [Deploy LoRA adapters on Managed Compute](https://learn.microsoft.com/azure/foundry/how-to/deploy-lora-managed-compute) (diagram 05)
+- [Microsoft Learn: Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview) (diagram 06)
+- [Frontier Tuning announcement](https://devblogs.microsoft.com/microsoft365dev/frontier-tuning-opens-to-more-customers-with-new-tools-for-your-teams/), Microsoft 365 Developer Blog (diagram 06)
+- Workshop: [M1, the hill-climbing machine](../concepts/m1-hill-climbing-machine.md) · [M2, the customization stack](../concepts/m2-customization-stack.md) (diagrams 05 and 06)
 - Workshop: [M2](../concepts/02-training-types-and-where-they-run.md) · [Reading the evidence](../concepts/04-reading-the-evidence.md) · plan, sections 4 and 7 (internal build note omitted)

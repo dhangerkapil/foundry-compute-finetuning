@@ -57,7 +57,7 @@ def world(tmp_path, monkeypatch):
     old_prompt_ref = write(f"data/prompts/{pack}.mcc.system.txt", "old scalar prompt\n", text=True)
     write(f"data/schemas/round3/{pack}.mcc.schema.json", new_schema)
     write(f"data/prompts/round3/{pack}.mcc.system.txt", "new packet prompt\n", text=True)
-    def datasets(*, sealed_n=100, test_n=300):
+    def datasets(*, sealed_n=100, test_n=300, sealed_meta=None, sealed_prompt="new packet prompt"):
         def rows(n, split, prompt, gold):
             metas = [{"id": f"fixture-{split}-{i}", "pack": pack, "split": split, "subtask": "mcc", "target": gold} for i in range(n)]
             chats = [{"messages": [{"role": "system", "content": prompt},
@@ -65,7 +65,9 @@ def world(tmp_path, monkeypatch):
                       {"role": "assistant", "content": json.dumps(gold)}]} for i in range(n)]
             return chats, metas
         old_chats, old_meta = rows(test_n, "test", "old scalar prompt", {"code": "A"})
-        new_chats, new_meta = rows(sealed_n, "sealed-v3", "new packet prompt", {"code": ["A"]})
+        new_chats, new_meta = rows(sealed_n, "sealed-v3", sealed_prompt, {"code": ["A"]})
+        if sealed_meta:
+            new_meta = [sealed_meta(dict(m)) for m in new_meta]
         old_files = {}
         for name, value in (("test.jsonl", old_chats), ("test.meta.jsonl", old_meta)):
             old_files[name] = write(f"data/packs/{pack}/{name}", value, lines=True)["sha256"]
@@ -117,6 +119,74 @@ def test_prepare_publish_and_freeze_read_metadata_only(world, monkeypatch):
     assert plan["phase"] == "pattern" and plan["workflow_claim"] is False
     assert plan["packs"][world.pack]["controls"] == world.spec["baseline_design_evidence"][world.pack]["subtasks"]
     assert ref["path"].endswith("fixture-heldout/plan.json")
+
+
+def t107_scope(world):
+    return world.write(ho.T107_SCOPE, {"task": "T107", "question_id": "Q167",
+        "answered_by": "copilot", "required_roles": ["base-managed", "round3-selected"],
+        "required_splits": list(ho.SPLITS), "unrun_role_label": ho.T107_NOT_RUN})
+
+
+def t107_models(world):
+    models = deepcopy(world.models)
+    for role in ("round1", "frontier", "oss120b"):
+        models[role] = {"status": "not_run", "reason": ho.T107_NOT_RUN,
+                        "decision": "Q167", "paired": False}
+    return models
+
+
+def test_t107_not_run_roles_require_bound_decision_and_cannot_capture(world, monkeypatch):
+    from labs.round3 import heldout_capture
+    forbid_item_reads(monkeypatch)
+    decision = t107_scope(world)
+    plan = ho.prepare_plan(world.selection_ref, {world.pack: t107_models(world)},
+        plan_id="t107-fixture", scope_decision=decision, root=world.root)
+    ref = ho.publish_plan(plan, root=world.root)
+    ho.freeze(ref, root=world.root)
+    assert plan["execution_owner"] == "T107" and set(plan["splits"]) == set(ho.SPLITS)
+    assert heldout_capture.admitted(ref, world.pack, "sealed-v3", "round3", root=world.root) == plan
+    with pytest.raises(ValueError, match="no live capture cell"):
+        heldout_capture.admitted(ref, world.pack, "sealed-v3", "frontier", root=world.root)
+    report = heldout_capture.report(ref, root=world.root)
+    for split in ho.SPLITS:
+        cell = report["packs"][world.pack]["splits"][split]
+        assert cell["roles"]["frontier"] == t107_models(world)["frontier"]
+        assert cell["paired_against_base"] == {}
+
+
+def test_not_run_roles_cannot_silently_change_legacy_scope(world):
+    with pytest.raises(ValueError, match="Only Q167 secondary roles"):
+        ho.prepare_plan(world.selection_ref, {world.pack: t107_models(world)},
+            plan_id="no-scope-fixture", root=world.root)
+
+
+@pytest.mark.parametrize("change", ["base", "tuned", "reason", "one_split", "workflow"])
+def test_t107_scope_keeps_required_pair_and_both_splits(world, change):
+    models = t107_models(world)
+    kwargs = {}
+    if change in {"base", "tuned"}:
+        models["base-managed" if change == "base" else "round3"] = deepcopy(models["frontier"])
+    elif change == "reason":
+        models["frontier"]["reason"] = "convenience"
+    elif change == "one_split":
+        kwargs["splits"] = ["sealed-v3"]
+    else:
+        kwargs["phase"] = "workflow"
+    with pytest.raises(ValueError, match="Only Q167 secondary roles|both registered splits"):
+        ho.prepare_plan(world.selection_ref, {world.pack: models}, plan_id="t107-fixture",
+            scope_decision=t107_scope(world), root=world.root, **kwargs)
+
+
+def test_t107_changed_scope_fails_before_items(world, monkeypatch):
+    decision = t107_scope(world)
+    plan = ho.prepare_plan(world.selection_ref, {world.pack: t107_models(world)},
+        plan_id="t107-fixture", scope_decision=decision, root=world.root)
+    ref = ho.publish_plan(plan, root=world.root)
+    ho.freeze(ref, root=world.root)
+    world.write(ho.T107_SCOPE, {"changed": True})
+    forbid_item_reads(monkeypatch)
+    with pytest.raises(ValueError, match="Receipt bytes changed"):
+        ho.load_records(ref, world.pack, "sealed-v3", root=world.root)
 
 
 def test_uncommitted_plan_rejected_before_any_item_open(world, monkeypatch):
@@ -175,6 +245,36 @@ def test_loader_uses_old_and_new_schema_and_identical_pair_prompts(world):
     # The at-ceiling control stays in all100 rows, with its original label.
     assert all(r["subtask"] == "mcc" for r in sealed)
     assert plan["packs"][world.pack]["controls"]["mcc"]["code_exact"]["designation"] == "control: no gain expected"
+
+
+@pytest.mark.parametrize("extra", ["", " changed"])
+def test_sealed_prompt_erratum_only_q71_line_and_sends_frozen_prompt(world, extra):
+    frozen = "Codes:\n5561: Camper, Recreational and Utility Trailer Dealers\n5571: Motorcycle Shops and Dealers"
+    world.write(f"data/prompts/round3/{world.pack}.mcc.system.txt", frozen + "\n", text=True)
+    world.datasets(sealed_prompt=frozen.replace("Camper, Recreational and Utility Trailer Dealers",
+                                                "Motorcycle Shops, Dealers") + extra + "\n")
+    _, ref = world.freeze()
+    if extra:
+        with pytest.raises(ValueError, match="system prompt differs"):
+            ho.load_records(ref, world.pack, "sealed-v3", root=world.root)
+        return
+    records = ho.load_records(ref, world.pack, "sealed-v3", root=world.root)
+    assert {r["messages"][0]["content"] for r in records} == {frozen}
+
+
+@pytest.mark.parametrize("wrong_pack", [False, True])
+def test_sealed_metadata_without_pack_split_loads_but_wrong_values_fail(world, wrong_pack):
+    # Real sealed-v3 metadata omits pack/split; the hash-bound path binds them.
+    def strip(meta):
+        del meta["pack"], meta["split"]
+        return {**meta, "pack": "b-code"} if wrong_pack else meta
+    world.datasets(sealed_meta=strip)
+    _, ref = world.freeze()
+    if not wrong_pack:
+        assert len(ho.load_records(ref, world.pack, "sealed-v3", root=world.root)) == 100
+        return
+    with pytest.raises(ValueError, match="metadata split differs"):
+        ho.load_records(ref, world.pack, "sealed-v3", root=world.root)
 
 
 def test_hash_and_count_mismatches_fail(world):

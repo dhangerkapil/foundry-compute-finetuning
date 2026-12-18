@@ -2,6 +2,7 @@
 from copy import deepcopy
 import hashlib
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -16,6 +17,17 @@ def resource_lineage(tmp_path, monkeypatch):
     """Real Q80 validation on a fixture filesystem; only Git reads are replaced."""
     from labs.round3 import resource_recovery as resource
     value = make_world(tmp_path, monkeypatch, pack="b-code")
+    # make_world replaces committed-byte and commit-id reads. Retrospective
+    # source verification is the same Git boundary, with exact fixture checks.
+    def historical_source(root, relative, digest, commit):
+        allowed = set(candidate_lineage.FROZEN_RECOVERY_SOURCES) | set(resource.ADMISSION_SOURCES)
+        if Path(root) != tmp_path or relative not in allowed or commit != "c" * 40:
+            raise ValueError("Historical training source fixture has a different path or commit")
+        raw = (tmp_path / relative).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError("Historical training source bytes differ from the admitted hash")
+        return raw
+    monkeypatch.setattr(candidate_lineage, "historical_training_source", historical_source)
     original_status_path = value.original_folder / "status.json"
     original_status = json.loads(original_status_path.read_bytes())
     original_status["hyperparameters"] = {"n_epochs": 1, "learning_rate_multiplier": .3}

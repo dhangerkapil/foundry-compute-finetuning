@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import html
 import json
@@ -8,8 +9,10 @@ from PIL import Image
 import pytest
 
 from fsi_ft.hillclimb_reports import (
-    _load_hashed, _pareto_frontier, _split_label, import_round2, render_hillclimb,
+    _load_hashed, _pareto_frontier, _split_label, render_hillclimb,
 )
+from scripts import customer_delivery as delivery
+from scripts.rebuild_history import import_round2, validation_bytes
 
 
 def attempt(identifier="one", *, score=.8, cost=.02):
@@ -196,6 +199,47 @@ def test_hashed_input_fails_on_changes_or_escape(tmp_path):
         _load_hashed(tmp_path, "../outside.json")
 
 
+def test_validation_reader_checks_storage_and_frozen_payload(tmp_path):
+    name = "evidence/round2/b-code/validation/run.json"
+    raw = b'{"score":0.9}'
+    expected = hashlib.sha256(raw).hexdigest()
+    plain, gz = tmp_path / name, tmp_path / (name + ".gz")
+    plain.parent.mkdir(parents=True)
+    plain.write_bytes(raw)
+    assert validation_bytes(tmp_path, name, expected, {}) == raw
+    with pytest.raises(ValueError, match="frozen selection"):
+        validation_bytes(tmp_path, name, "0" * 64, {})
+
+    packed = gzip.compress(raw, mtime=0)
+    gz.write_bytes(packed)
+    runs = {name: {"logical_path": name, "stored_path": name + ".gz", "encoder": delivery.ENCODER,
+                   "payload": delivery.binding(raw), "container": delivery.binding(packed),
+                   "git_blob": delivery.blob_id(raw, "0" * 40)}}
+    with pytest.raises(ValueError, match="Ambiguous"):
+        validation_bytes(tmp_path, name, expected, runs)
+    plain.unlink()
+    with pytest.raises(ValueError, match="Unregistered"):
+        validation_bytes(tmp_path, name, expected, {})
+    assert validation_bytes(tmp_path, name, expected, runs) == raw
+    with pytest.raises(ValueError, match="frozen selection"):
+        validation_bytes(tmp_path, name, "0" * 64, runs)
+    bad = {name: {**runs[name], "payload": delivery.binding(b'{"score":0.8}')}}
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        validation_bytes(tmp_path, name, expected, bad)
+    gz.write_bytes(packed[:-1])
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        validation_bytes(tmp_path, name, expected, runs)
+    gz.unlink()
+    with pytest.raises(FileNotFoundError):
+        validation_bytes(tmp_path, name, expected, runs)
+
+
+@pytest.mark.parametrize("path", ["../run.json", "evidence/../run.json", "C:/run.json", r"..\run.json"])
+def test_validation_reader_rejects_traversal(tmp_path, path):
+    with pytest.raises(ValueError, match="Unsafe relative path"):
+        validation_bytes(tmp_path, path, "0" * 64, {})
+
+
 @pytest.mark.parametrize("pack,selected,realistic", [
     ("b-code", "b-code-e1-lr03-high-8192", .85),
     ("a-extract", "a-extract-e1-lr03-medium-8192", None),
@@ -204,6 +248,11 @@ def test_real_round2_import_retains_every_configuration(pack, selected, realisti
     root = Path(__file__).resolve().parents[2]
     rows = import_round2(root, pack)
     assert len(rows) == 7
+    archived = root / "evidence/v2/hc3" / pack / "ledger.jsonl"
+    events = [json.loads(line) for line in archived.read_bytes().splitlines()]
+    journal_fields = {"sequence", "event", "event_id", "previous_hash", "schema_version",
+                      "recorded_at_utc", "event_hash", "package_hash"}
+    assert rows == [{k: v for k, v in event.items() if k not in journal_fields} for event in events]
     assert rows[0]["attempt_id"] == f"{pack}-round1-reference"
     assert "development" in rows[0]["metrics"]["splits"] and "realistic" in rows[0]["metrics"]["splits"]
     assert len({row["attempt_id"] for row in rows}) == 7

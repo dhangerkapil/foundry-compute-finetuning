@@ -139,7 +139,7 @@ Learn's [lifecycle policy](https://learn.microsoft.com/azure/foundry/openai/conc
 | Llama-3.3-70B-Instruct | GA; base model retires 2027-02-03 | | | [Schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
 | gpt-oss-120b | GA; base model retires 2027-09-15 | | | [Schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
 | Ministral-3B | Retirement date 2026-12-09 | | | [Schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) |
-| MAI-Code-1.1-Flash | Preview; inference retirement date 2026-12-09 in the catalog we observed, **already passed** ([M2, MAI facts](02-training-types-and-where-they-run.md#mai-facts-to-teach)) | Fine-tuning retirement date 2027-12-09 in the catalog we observed | | [Catalog snapshot from our test subscription](../../evidence/t4-catalog-snapshot-eastus2.json) |
+| MAI-Code-1.1-Flash | Preview. Inference retirement date 2026-12-09 in the catalog we observed on 10 December 2026; on 14 December 2026 the catalog showed **2027-02-09** instead ([platform status](../platform-status.md), [M2, MAI facts](02-training-types-and-where-they-run.md#mai-facts-to-teach)). Recheck before a delivery | Fine-tuning retirement date 2027-12-09 in the catalog we observed | | [Catalog snapshot from our test subscription](../../evidence/t4-catalog-snapshot-eastus2.json) |
 
 \* Learn's footnote: "For existing customers only. Otherwise, training retirement occurs at base model retirement" ([retirement schedule](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)). For a new subscription, training on these models ends when the base model retires. For o4-mini that date, 2026-11-19, has already passed.
 

@@ -56,6 +56,27 @@ def test_dry_run_without_approval_stops_before_any_step(repo_output, monkeypatch
     assert summary["steps"] == [] and "needs a human approval" in summary["stopped"]
 
 
+def test_workshop_inventory_never_replaces_the_sealed_final(tmp_path):
+    from fsi_ft import splits, workshop_splits as workshop
+
+    for name in (workshop.CONTRACT, workshop.MANIFEST, workshop.SEALED + "README.md"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / name, tmp_path / name)
+    contract = json.loads((tmp_path / workshop.CONTRACT).read_bytes())
+    public = workshop._public_inventory(tmp_path, contract)
+    assert "sealed_final" not in public["splits"] and "isolation" not in public
+    assert public["provenance"]["sealed_final_reference_sha256"] == contract["splits"]["sealed_final"]["sha256"]
+    with pytest.raises(ValueError, match="incomplete"):
+        splits.verify_contract(public, root=tmp_path)
+    with pytest.raises(ValueError, match="missing"):
+        workshop.rehearsal_contract(tmp_path)  # No publication record.
+    with pytest.raises(ValueError, match="contract changed"):
+        workshop._public_inventory(tmp_path, {**contract, "splits": {}})
+    (tmp_path / workshop.MANIFEST).write_bytes(b"")
+    with pytest.raises(ValueError, match="hash list"):
+        workshop._public_inventory(tmp_path, contract)
+
+
 def test_full_dry_run_then_guarded_training(repo_output, monkeypatch):
     climb = load_climb()
     assert climb.main(["dry-run", "--root", str(REPO), "--output", str(repo_output), "--yes"]) == 0
@@ -68,8 +89,18 @@ def test_full_dry_run_then_guarded_training(repo_output, monkeypatch):
     assert (ledger / "gates.md").read_text(encoding="utf-8").startswith("> **SIMULATED")
 
     hillclimb, splits, _ = climb.load_harness(REPO)
-    contract_path = REPO / "data" / "packs" / "b-code" / "hillclimb" / "contract.json"
+    contract_path = repo_output / "checked-contract.json"
     contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    step = next(s for s in summary["steps"] if s["step"] == "S1")
+    if (REPO / "PUBLISHED-COPY.json").exists():
+        assert step["contract_status"] == "incomplete" and "rows unavailable" in step["sealed_final"]
+        assert contract["missing_splits"] == ["sealed_final"]
+        assert set(contract["splits"]) == {"train", "validation", "development", "optimizer"}
+        with pytest.raises(ValueError, match="incomplete"):
+            splits.verify_contract(contract, root=REPO)
+    else:
+        assert step["contract_status"] == "complete"
+        assert contract == json.loads((REPO / "data/packs/b-code/hillclimb/contract.json").read_bytes())
     promoted = {"model": "SIMULATED-dry-run-base", "version": "none", "prompt_hash": "1" * 64,
                 "reasoning_setting": "low", "adapter_id": None, "job_id": None,
                 "hyperparameters": {}, "grader_version": "exact-code-v1"}
@@ -84,12 +115,13 @@ def test_full_dry_run_then_guarded_training(repo_output, monkeypatch):
         return subprocess.CompletedProcess(cmd, 0, stdout='{"id": "ftjob-test", "status": "pending"}\n', stderr="")
 
     paths = {name: entry["path"] for name, entry in contract["splits"].items()}
+    excluded = paths.get("sealed_final", "data/packs/b-code/sealed-v3/README.md")
     for attempt, train, validation, extra in (
             ("bad-dev", paths["development"], paths["train"], []),
-            ("bad-sealed", paths["train"], paths["sealed_final"], []),
+            ("bad-sealed", paths["train"], excluded, []),
             ("bad-missing", paths["train"], None, []),
             ("bad-abbrev-train", paths["train"], paths["validation"], ["--training-fi", paths["development"]]),
-            ("bad-abbrev-val", paths["train"], paths["validation"], [f"--validation-fi={paths['sealed_final']}"]),
+            ("bad-abbrev-val", paths["train"], paths["validation"], [f"--validation-fi={excluded}"]),
             ("bad-dup", paths["train"], paths["validation"], ["--training-file", paths["development"]])):
         args = ["--", "--training-file", train] + (["--validation-file", validation] if validation else []) + extra
         with pytest.raises(ValueError, match="frozen|exactly once|abbreviates"):

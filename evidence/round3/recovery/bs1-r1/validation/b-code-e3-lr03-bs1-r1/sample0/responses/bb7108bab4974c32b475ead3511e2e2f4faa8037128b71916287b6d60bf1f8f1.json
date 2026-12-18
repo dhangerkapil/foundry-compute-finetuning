@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "f55baccabaf27cd815380bd2f03abe0a5c6e55b9ccdba5178fe7be02f81195e6",
+    "record_id": "b-code-r3val-0076",
+    "source_sha256": "60d50c88ca04937d7bcc61eda2ffd134a0ff5789e74aca1823faf7b474c5c275",
+    "binding_sha256": "6efbff71ca780def64afa14133f3acb21724252ab6130753cc2fd79712097b90",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Task: read a commercial insurance submission packet (broker covering email, schedule of values, one or more loss runs, prior coverage summary, sometimes a follow-up email or a duplicate attachment) and code the lines of business the broker asks to quote now.\n\nReturn the line of business codes requested in the broker's covering email, as one list sorted by code. A submission can request one line or several (for example property, general liability and umbrella).\n\nRules:\n- Code only the lines the broker asks to quote in this submission. Lines on the prior coverage summary, lines the email says stay with the incumbent or are placed elsewhere, and loss runs for other lines do not add a code.\n- A written name maps to its line: \"Property\" and \"Building and Contents\" are commercial property; \"CGL\" is general liability; \"Excess Liability\" is umbrella; \"WC/EL\" is workers compensation; \"Business Auto\" is commercial auto; \"Equipment Floater\" and contractors equipment are inland marine.\n- Never invent a code. Use only codes from the list below.\n\nThe user message is a packet of documents. Each document starts with a header line \"=== Document k of n: <type>, <date>, <source> ===\". The header date is when the document was received, logged or uploaded; it is not a fact about the case unless the task says so.\n\nGeneral rules:\n- Return only one JSON object with one key, \"code\", whose value is a list of allowed codes sorted by code. No other text, no markdown.\n- Do not compute totals, regulatory outcomes, deadlines or flags.\n\nAllowed codes:\nLOB-BOP: Business owners policy\nLOB-CA: Commercial auto\nLOB-CP: Commercial property\nLOB-CR: Crop\nLOB-CY: Cyber\nLOB-GL: General liability\nLOB-HO: Homeowners\nLOB-IM: Inland marine\nLOB-OM: Ocean marine and cargo\nLOB-PA: Personal auto\nLOB-PET: Pet\nLOB-PL: Professional liability\nLOB-RN: Renters\nLOB-TRV: Travel\nLOB-UMB: Umbrella and excess liability\nLOB-WC: Workers compensation\n\nJSON schema:\n{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"LOB-BOP\",\"LOB-CA\",\"LOB-CP\",\"LOB-CR\",\"LOB-CY\",\"LOB-GL\",\"LOB-HO\",\"LOB-IM\",\"LOB-OM\",\"LOB-PA\",\"LOB-PET\",\"LOB-PL\",\"LOB-RN\",\"LOB-TRV\",\"LOB-UMB\",\"LOB-WC\"]},\"uniqueItems\":true,\"maxItems\":16}},\"required\":[\"code\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "=== Document 1 of 4: Broker covering email, 2026-07-27, submissions inbox ===\nFrom: Pia Ashgrove-Test <pashgrovetest@bluefieldrisk.example.com>\nTo: submissions@example.com\nDate: 2026-07-27\nSubject: New business submission - Testwood Hardware Co. - eff 2026-10-01\n\nHi Dee,\n\nPlease find attached our new business submission for Testwood Hardware Co., which operates a chain of hardware and building supply stores from 7 locations, including a central warehouse.\n\nLines requested: Building and Contents\nProposed effective date: 2026-10-01\nRequesting a blanket limit of $87,200,000.00 across all locations.\n\nExposures:\n- Property: building, contents and business income values per the attached schedule.\n\nRisk details:\n- Locs 1, 4, 5 and 6 are leased; the lease makes the insured responsible for insuring the building.\n- A facilities manager covers all 7 sites; preventive maintenance is logged in a work-order system.\n- The incumbent's loss control visit in April 2025 made 2 recommendations; all are complied with.\n- Fire and intrusion alarms are monitored by a UL-listed central station.\n\nAttachments: Schedule of values; Commercial Property loss run; Prior coverage summary.\nPlease call me with any questions.\n\nThanks,\nPia Ashgrove-Test\nBluefield Risk Partners\n(512) 555-0145\n\n=== Document 2 of 4: Schedule of values, 2026-07-27, email attachment ===\nSTATEMENT OF VALUES - Testwood Hardware Co.\nValues in USD 000s (thousands)\n\nLoc | Address                                               | Const                   | Occ          | Yr   | Stry | Spr     | Bldg   | BPP    | BI/EE  | TIV   \n----+-------------------------------------------------------+-------------------------+--------------+------+------+---------+--------+--------+--------+-------\n001 | 71 Mock Boulevard, Placeholder Springs, CO 00083 | Tilt-up Concrete | Warehouse | 2015 | 1 | None | 7,266 | 3,847 | 307 | 11,420\n002 | 3438 Specimen Place, Placeholder Springs, CO 00096 | ISO 3 - Non-Combustible | Retail Store |  | 1 | None | 4,706 | 3,915 | 1,415 | 10,036\n003 | 8192 Trial Parkway, Fixture City, AZ 00029            | ISO 3 - Non-Combustible | Retail Store | 1959 | 1    | 100%    | 1,374  | 909    | 383    | 2,666 \n004 | 8457 Demo Drive, Fixture City, AZ 00006               | Frame                   | Retail Store | 1963 | 2    | 100%    | 8,521  | 9,259  | 3,192  | 20,972\n005 | 9788 Stub Close, Fixture City, AZ 00022 | Masonry Non-Combustible | Retail Store | 1990 | 1 | 100% | 5,464 | 3,602 | 2,161 | 11,227\n006 | 736 Placeholder Avenue, Placeholder Springs, CO 00087 | ISO 2 - Joisted Masonry | Retail Store | 1940 | 1    | Partial | 3,059  | 2,817  | 385    | 6,261 \n007 | 134 Example Street, Placeholder Springs, CO 00018     | ISO 6 - Fire Resistive  | Retail Store | 1970 | 2    | Partial | 12,330 | 7,493  | 4,829  | 24,652\n    | TOTAL                                                 |                         |              |      |      |         | 42,720 | 31,842 | 12,672 | 87,234\n\nReplacement cost values as provided by the insured.\n\n=== Document 3 of 4: Commercial Property loss run, 2026-05-16, Mockingbird Assurance Co. ===\nMockingbird Assurance Co.\nLOSS RUN REPORT - COMMERCIAL PROPERTY\nNamed insured: Testwood Hardware Co.\nPolicy: CPP9935284   Terms: 2023-10-01 to 2026-10-01\nValued as of: 2026-05-16\n\nSUMMARY BY TERM\nTerm      | Claims | Paid       | Reserve | Incurred  \n----------+--------+------------+---------+-----------\n2023-2024 | 4      | 294,114.88 | 0.00    | 294,114.88\n2024-2025 | 5      | 145,645.86 | 0.00    | 145,645.86\n2025-2026 | 0      | 0.00       | 0.00    | 0.00      \n\nCLAIM DETAIL\nClaim No | Term      | Date of Loss | Description                                | Status | Paid       | Reserve | Incurred  \n---------+-----------+--------------+--------------------------------------------+--------+------------+---------+-----------\nPR216198 | 2023-2024 | 2024-02-10   | Arson - fire set at rear door overnight    | CLOSED | 136,425.26 | 0.00    | 136,425.26\nPR360138 | 2024-2025 | 2025-03-05   | Electrical fire in office area             | CLOSED | 48,285.86  | 0.00    | 48,285.86 \nPR517760 | 2024-2025 | 2025-05-21   | Golf-ball hail - roof and gutters          | CLOSED | 69,715.67  | 0.00    | 69,715.67 \nPR580942 | 2023-2024 | 2024-05-08   | Suspected arson at rear loading dock       | CLOSED | 150,104.62 | 0.00    | 150,104.62\nPR733496 | 2023-2024 | 2024-01-17   | Pipe burst in restroom                     | CLOSED | 2,260.00   | 0.00    | 2,260.00  \nPR772955 | 2024-2025 | 2024-10-28   | Smoke damage from fire at neighboring unit | CLOSED | 4,453.25   | 0.00    | 4,453.25  \nPR889188 | 2024-2025 | 2025-03-03   | Air handler fan motor failure              | CLOSED | 13,914.84  | 0.00    | 13,914.84 \nPR942166 | 2024-2025 | 2025-02-15   | Semi trailer struck dock door frame        | CLOSED | 9,276.24   | 0.00    | 9,276.24  \nPR978090 | 2023-2024 | 2024-03-05   | Electrical breakdown - switchgear failure  | CLOSED | 5,325.00   | 0.00    | 5,325.00  \n\nClaims: 9   Total paid: 439,760.74   Total reserve: 0.00\n\n=== Document 4 of 4: Prior coverage summary, 2026-07-27, broker ===\nLine                | Carrier                   | Expiring term from | Limit          | Premium    \n--------------------+---------------------------+--------------------+----------------+------------\nCommercial Property | Mockingbird Assurance Co. | 2025-10-01         | $87,200,000.00 | $185,600.00"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-b-code-e3-bs1-107v1",
+    "identity_sha256": "6c39cbeaa696107d101b06df18d9581b8633196a1758dd989b72ca51f3d14f7b"
+  },
+  "response": {
+    "output": "{\"code\": [\"LOB-CP\"]}",
+    "error": null,
+    "latency_seconds": 2.6264237000141293,
+    "prompt_tokens": 2316,
+    "completion_tokens": 90,
+    "total_tokens": 2406,
+    "finish_reason": "stop",
+    "request_id": "9fbcfee3-a04d-47c6-9abe-53d38b09b426",
+    "response_id": "chatcmpl-9fbcfee3-a04d-47c6-9abe-53d38b09b426",
+    "model_reported": "rp-606f59d962a6781f4279cda461a09577-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "The user wants the codes for the lines they request. The broker email: \"Lines requested: Building and Contents\". So \"Building and Contents\" is commercial property, code LOB-CP. So output: [\"LOB-CP\"].\n\nDouble-check for any other lines mentioned: The email says only building and contents. That's it. So final JSON.\n\n",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "bb7108bab4974c32b475ead3511e2e2f4faa8037128b71916287b6d60bf1f8f1",
+    "sample_index": 0
+  },
+  "response_sha256": "79db95af48f0d4a939f826b40ca144b87cfebd30cbe57a8892e509eebdb5b89a"
+}

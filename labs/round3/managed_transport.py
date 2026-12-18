@@ -39,6 +39,14 @@ INCARNATION_FIELDS = ("name", "api_version", "account_sha256", "created_at",
     "max_accelerators", "accelerators_per_instance")
 
 
+def execution_owner(value):
+    """Keep the T83 experiment identity while binding its hosting owner."""
+    owner = value.get("execution_owner", "T83")
+    if owner not in {"T83", "T107"}:
+        raise ValueError("Managed execution owner must be T83 or T107")
+    return owner
+
+
 def instant(value):
     if not isinstance(value, str):
         raise ValueError("Managed timestamps require timezone-aware strings")
@@ -67,12 +75,14 @@ def load_reference(root, reference):
 
 
 def receipt_binding(receipt):
+    execution_owner(receipt)
     if any(key not in receipt for key in INCARNATION_FIELDS):
         raise ValueError("Managed lifecycle receipt omitted an incarnation field")
     created = receipt.get("deployment", {}).get("systemData", {}).get("createdAt")
     if not created:
         raise ValueError("Managed receipt omitted service creation identity")
     return {**{key: deepcopy(receipt[key]) for key in INCARNATION_FIELDS},
+        **({"execution_owner": receipt["execution_owner"]} if "execution_owner" in receipt else {}),
         **({"t83_intent_reference": deepcopy(receipt["t83_intent_reference"])} if "t83_intent_reference" in receipt else {}),
         "service_created_at": created,
         "deployment_template": receipt["deployment"].get("properties", {}).get("deploymentTemplate")}
@@ -81,13 +91,14 @@ def receipt_binding(receipt):
 def validate_receipt(receipt, settings, *, name, delete_by, now=None, require_fresh=True):
     """Validate the exact untuned asset and original bounded host incarnation."""
     now = now or datetime.now(UTC)
+    owner = execution_owner(receipt)
     if (not isinstance(name, str) or not re.fullmatch(r"fsi-[a-z0-9-]+", name)
             or receipt.get("name") != name or receipt.get("status") != "ready"
             or receipt.get("api_version") != managed.API_VERSION
             or receipt.get("account_sha256") != managed.account_fingerprint(settings)
             or receipt.get("delete_by") != delete_by
             or receipt.get("model_asset_version") != "10"
-            or not str(receipt.get("ownership", "")).startswith("T83 ")):
+            or not str(receipt.get("ownership", "")).startswith(owner + " ")):
         raise ValueError("Managed baseline ownership, account, asset or deadline differs")
     request = receipt.get("request", {})
     template = request.get("properties", {}).get("deploymentTemplate")
@@ -98,11 +109,15 @@ def validate_receipt(receipt, settings, *, name, delete_by, now=None, require_fr
     deployment = receipt.get("deployment", {})
     managed.verify_owned(deployment, request)
     props = deployment.get("properties", {})
+    live_template = str(props.get("deploymentTemplate", ""))
+    # The service now requires labels/latest at create and echoes the label back
+    # (evidence/CHECKS.md, T109); the exact requested label is accepted, with the
+    # applied numeric template version recorded as UNVERIFIED in the receipt.
     if (deployment.get("name") != name or props.get("provisioningState") != "Succeeded"
             or props.get("versionUpgradeOption") != "NoAutoUpgrade"
-            or not re.fullmatch(re.escape(managed.TEMPLATE_PREFIX) + r"versions/[A-Za-z0-9_.-]+",
-                                str(props.get("deploymentTemplate", "")))):
-        raise ValueError("Managed live metadata needs a ready versioned template with NoAutoUpgrade")
+            or not (live_template == template or re.fullmatch(
+                re.escape(managed.TEMPLATE_PREFIX) + r"versions/[A-Za-z0-9_.-]+", live_template))):
+        raise ValueError("Managed live metadata needs a ready requested or versioned template with NoAutoUpgrade")
     count, maximum = receipt.get("accelerators_per_instance"), receipt.get("max_accelerators")
     if (type(count) is not int or type(maximum) is not int or not 1 <= count <= maximum <= 8
             or props.get("acceleratorsPerInstance") != count or props.get("totalAccelerators") != count):
@@ -123,7 +138,7 @@ def deployment_identity(settings, receipt):
     """Public model identity suitable for the held-out plan; no endpoint strings."""
     binding = validate_receipt(receipt, settings, name=receipt.get("name"),
         delete_by=receipt.get("delete_by"), require_fresh=False)
-    return {"deployment": receipt["name"], "model": {"name": "gpt-oss-20b", "version": "10",
+    result = {"deployment": receipt["name"], "model": {"name": "gpt-oss-20b", "version": "10",
         "format": "OpenAI-OSS", "asset_uri": managed.MODEL},
         "created_at": binding["service_created_at"], "sku": {"name": "GlobalManagedCompute", "capacity": 1},
         "account_sha256": managed.account_fingerprint(settings),
@@ -131,6 +146,9 @@ def deployment_identity(settings, receipt):
         "tenant_sha256": canonical_hash(settings.tenant_id), "rate_limits": [],
         "managed_compute": binding,
         "weight_lineage_equivalence": "UNVERIFIED against the serverless fine-tuning base"}
+    if "execution_owner" in receipt:
+        result["execution_owner"] = execution_owner(receipt)
+    return result
 
 
 def owner_alive(path):
@@ -265,14 +283,15 @@ def record_hosting_estimate(model, *, root=ROOT):
     snapshot = cost_snapshot(model, root=root)
     reference = snapshot["receipt_reference"]
     receipt = load_reference(root, reference)
-    marker = "<!-- T83 managed-host " + receipt["name"] + " -->"
+    owner = execution_owner(receipt)
+    marker = "<!-- " + owner + " managed-host " + receipt["name"] + " -->"
     with resource_lock("spend.lock"):
         path = Path(root) / "evidence/SPEND.md"
         raw = path.read_bytes()
         if marker.encode() not in raw:
             newline = b"\r\n" if b"\r\n" in raw else b"\n"
             amount = snapshot["maximum_host_window_usd"]
-            line = (f"{marker}\n- T83 `{receipt['name']}` dedicated hosting, USD {amount:.6f} fixed-window estimate; "
+            line = (f"{marker}\n- {owner} `{receipt['name']}` dedicated hosting, USD {amount:.6f} fixed-window estimate; "
                 "shared by its captures, with no token charge allocated. "
                 f"[Ready receipt]({reference['path'].removeprefix('evidence/')}); "
                 f"[dated rate source]({RATE_SOURCE}). Reconcile after confirmed deletion.\n")

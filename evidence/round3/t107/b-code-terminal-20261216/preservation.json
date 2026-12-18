@@ -1,0 +1,151 @@
+{
+  "task": "T107",
+  "kind": "terminal-validation-preservation",
+  "checked_at": "2026-12-16T12:26:56.130475+00:00",
+  "jobs": [
+    {
+      "id": "J1906",
+      "task": "T107",
+      "name": "T107 B-code e1 existing continuation guard",
+      "status": "done",
+      "rc": 0,
+      "agent": "agent_b",
+      "run": null,
+      "started": "2026-12-16T10:58:03+00:00",
+      "ended": "2026-12-16T12:07:30+00:00",
+      "log_reference": {
+        "path": "evidence/round3/t107/b-code-terminal-20261216/J1906-output.log",
+        "sha256": "7489abfb626ca53cc67608b62ceba2e222d4e386dbd08bd1f5f74b0d7dd7f676"
+      }
+    },
+    {
+      "id": "J1907",
+      "task": "T107",
+      "name": "T107 b-code-e3 existing validation lifecycle",
+      "status": "done",
+      "rc": 0,
+      "agent": "agent_b",
+      "run": null,
+      "started": "2026-12-16T10:58:05+00:00",
+      "ended": "2026-12-16T12:13:06+00:00",
+      "log_reference": {
+        "path": "evidence/round3/t107/b-code-terminal-20261216/J1907-output.log",
+        "sha256": "565987cf28156ae5dc620b50e9548fbc5da75412c5d777a94684d3a34343ba66"
+      }
+    },
+    {
+      "id": "J1908",
+      "task": "T107",
+      "name": "T107 B-code e1 existing continuation owner",
+      "status": "failed",
+      "rc": 1,
+      "agent": "agent_b",
+      "run": null,
+      "started": "2026-12-16T11:03:20+00:00",
+      "ended": "2026-12-16T12:07:29+00:00",
+      "log_reference": {
+        "path": "evidence/round3/t107/b-code-terminal-20261216/J1908-output.log",
+        "sha256": "a81c5726417fa3ebea06a3f345d33e3419ba0713e661f02c256167af661930ea"
+      }
+    },
+    {
+      "id": "J1910",
+      "task": "T107",
+      "name": "T107 B-code e1 existing continuation capture",
+      "status": "done",
+      "rc": 0,
+      "agent": "agent_b",
+      "run": null,
+      "started": "2026-12-16T11:20:23+00:00",
+      "ended": "2026-12-16T12:07:10+00:00",
+      "log_reference": {
+        "path": "evidence/round3/t107/b-code-terminal-20261216/J1910-output.log",
+        "sha256": "5d3319b749393a2bd2ff6c0dc996ec2e0b9261b2e0e08eafb20846bc2a9366be"
+      }
+    }
+  ],
+  "new_samples": {
+    "e1": [
+      {
+        "sample_index": 0,
+        "new_responses": 82,
+        "intents": 82,
+        "intent_directory": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-t107/sample0/intents",
+        "unresolved_intents": 0,
+        "orphan_responses": 0
+      },
+      {
+        "sample_index": 1,
+        "new_responses": 300,
+        "intents": 300,
+        "intent_directory": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-t107/sample1/intents",
+        "unresolved_intents": 0,
+        "orphan_responses": 0
+      }
+    ],
+    "e3": [
+      {
+        "sample_index": 0,
+        "new_responses": 300,
+        "intents": 300,
+        "intent_directory": "outputs/round3/recovery/bs1-r1/validation/b-code-e3-lr03-bs1-r1/sample0/intents",
+        "unresolved_intents": 0,
+        "orphan_responses": 0
+      },
+      {
+        "sample_index": 1,
+        "new_responses": 300,
+        "intents": 300,
+        "intent_directory": "outputs/round3/recovery/bs1-r1/validation/b-code-e3-lr03-bs1-r1/sample1/intents",
+        "unresolved_intents": 0,
+        "orphan_responses": 0
+      }
+    ]
+  },
+  "e1_prior_positions": 218,
+  "e1_total_positions": 600,
+  "e1_owner_failure_retained": {
+    "job_id": "J1908",
+    "exit_code": 1,
+    "error_type": "ProcessLockBusy",
+    "underlying_cause": "UNVERIFIED",
+    "disposition": "Capture completed; separate guard and state confirm deletion. Owner job remains failed."
+  },
+  "cleanup": [
+    {
+      "reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-t107/state.json",
+        "sha256": "1aa003939c4cd12c31400720ffa41b922b4893575faf3ca915f0e847b5b350a4"
+      },
+      "status": "deleted",
+      "absent_at": "2026-12-16T12:07:29.924213+00:00",
+      "delete_by": "2026-12-16T16:06:57.458455+00:00",
+      "absent_before_deadline": true
+    },
+    {
+      "reference": {
+        "path": "evidence/round3/recovery/bs1-r1/hosting/b-code-e3-lr03-bs1-r1/state.json",
+        "sha256": "4f3818d3953ea959620ab19f43398409f0ea561fe306b88b016e6aa26abc5e77"
+      },
+      "status": "deleted",
+      "absent_at": "2026-12-16T12:13:05.723360+00:00",
+      "delete_by": "2026-12-16T14:59:00.510935+00:00",
+      "absent_before_deadline": true
+    }
+  ],
+  "guard_reference": {
+    "path": "evidence/round3/measurement-hosts/b-code-e1-t107/guard-state.json",
+    "sha256": "72adc54719276aa8115b89decadf043f51ea7c4568c4df168eac82ce0205c563"
+  },
+  "e3_lifecycle_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e3-lr03-bs1-r1/lifecycle/e7bf99d3d9164d36a52479ee612c2387.json",
+    "sha256": "151641977b023385dfb5c67558a5e1fee0d14c85883dc5b99b0af318584623c5"
+  },
+  "e1_segment_receipt_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-t107/segment-receipt.json",
+    "sha256": "9acdd028060a73ba569bb3ee9e1acbc72a4e631a087a0a64ce16cd0b910a52d3"
+  },
+  "e1_verification": "pending existing verification, no candidate or epoch inferred",
+  "heldout_calls": 0,
+  "selection_performed": false
+}

@@ -1,0 +1,40 @@
+{
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "api_version": "2026-11-01",
+  "create_requested_at": "2026-12-16T18:15:15.561371+00:00",
+  "created_at": "2026-12-16T18:12:47.100099+00:00",
+  "delete_by": "2026-12-16T20:12:47.100099+00:00",
+  "durable_job_required": true,
+  "error": "ARM HTTP 400 InvalidResourceProperties: DeploymentTemplate must use the '/labels/latest' format (e.g., 'azureml://registries/{registry}/deploymenttemplates/{name}/labels/latest'). Versioned references (e.g., '/versions/4') are not supported.",
+  "execution_owner": "T107",
+  "lifecycle_error_type": "ArmFailure",
+  "lifecycle_failed_at": "2026-12-16T18:15:16.911638+00:00",
+  "lifetime_seconds": 7200,
+  "max_accelerators": 1,
+  "maximum_estimated_usd": 7.9,
+  "model_asset_version": "10",
+  "name": "fsi-lab03-a-code-base-107a",
+  "ownership": "T107 create receipt, fixed name, exact model/template and account fingerprint",
+  "request": {
+    "properties": {
+      "acceleratorType": "A100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/versions/16",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    }
+  },
+  "status": "rejected",
+  "t83_intent_reference": {
+    "path": "evidence/round3/managed/fsi-lab03-a-code-base-107a/intent.json",
+    "sha256": "a7d3d01cfee974a7a71f6eb284ee005a731d7361d87509a3b2ce2da14b4b2157"
+  },
+  "tag_support": "Unavailable: ManagedComputeDeployment ProxyResource schema has no tags field",
+  "template_version_status": "resolved URI requested",
+  "training_catalog_version": "11",
+  "updated_at": "2026-12-16T18:15:16.920550+00:00",
+  "weight_lineage_equivalence": "UNVERIFIED: different registry version systems"
+}

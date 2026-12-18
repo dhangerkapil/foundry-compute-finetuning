@@ -1,6 +1,6 @@
 """Scores-only overlap check of the Lab 3B joint rows against the realistic and sealed files (for their reviewer).
 
-Run from the repository root by the sealed sets' reviewer (agent_b) or the lead, never by the joint rows'
+Run from the repository root by the sealed sets' reviewer or the lead, never by the joint rows'
 author (O8, O14):
     python -m labs.lab03_agents.joint_overlap
 

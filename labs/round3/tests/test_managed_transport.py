@@ -83,6 +83,20 @@ def test_changed_or_stale_runtime_fails_before_arm(world, change):
     assert world.calls == []
 
 
+@pytest.mark.parametrize("live", ["labels/latest", "labels/other"])
+def test_label_request_accepts_only_the_echoed_label(world, live):
+    value = deepcopy(world.receipt)
+    label = mt.managed.TEMPLATE_PREFIX + "labels/latest"
+    value["request"] = mt.managed.deployment_body(label)
+    value["deployment"]["properties"]["deploymentTemplate"] = mt.managed.TEMPLATE_PREFIX + live
+    if live == "labels/latest":
+        assert mt.validate_receipt(value, world.settings, name=world.name, delete_by=value["delete_by"],
+            now=world.now)["deployment_template"] == label
+    else:
+        with pytest.raises(ValueError):
+            mt.validate_receipt(value, world.settings, name=world.name, delete_by=value["delete_by"], now=world.now)
+
+
 @pytest.mark.parametrize("reason", ["stopped", "lock_missing", "snapshot_changed"])
 def test_owner_or_immutable_receipt_failure_precedes_arm(world, monkeypatch, reason):
     if reason == "stopped": world.write(world.local.replace("managed.json", "stop.json"), {})

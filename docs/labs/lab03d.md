@@ -129,6 +129,91 @@ measured run does not test that new packet contract
 Allow five minutes to read the final report offline. No model call or cloud
 resource is needed for that reading step.
 
+### The hosted agent version: a measured hill-climb
+
+The same claims workflow also runs as a Microsoft Foundry **hosted agent**:
+your own agent code, packaged and run by Microsoft Foundry, answering on the
+Responses protocol
+([hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)).
+The worked example is insurance intake, but the method fits any workflow where
+a model prepares a case and a person decides. Lab 3A explains the method in
+full ([Lab 3A, the hosted agent version](lab03a.md#the-hosted-agent-version-a-measured-hill-climb));
+this section gives what differs for claims and the measured results.
+
+**What it is.** An orchestrator model reads one FNOL report or one commercial
+submission and calls four function tools: the extractor specialist, the coder
+specialist, the rules (completeness, injury review, the appetite guideline and
+the queue, all in code) and a tool that sends named fields to a person. The
+orchestrator never writes a field value or a code itself. No tool decides a
+claim, sets a reserve or binds cover.
+
+```mermaid
+flowchart LR
+  P[FNOL report or<br/>submission packet] --> O[Hosted agent<br/>orchestrator model]
+  O -->|extract_fields| X[Extractor specialist]
+  O -->|assign_code| C[Coder specialist]
+  O -->|apply_rules| R[Rules in code<br/>completeness, injury review,<br/>appetite advisory, queue]
+  O -->|send_to_review| H[Fields for a person]
+  R --> T[Proposed ticket<br/>for a claims or<br/>underwriting assistant]
+  H --> T
+```
+
+The agent code is shared by all four workflow labs:
+[agent.py](../../labs/lab03_agents/agent.py) (`run_case`),
+[tools.py](../../labs/lab03_agents/tools.py) and
+[hosted/main.py](../../labs/lab03_agents/hosted/main.py).
+
+**The climb.** R0 is the baseline with untuned specialists (gpt-oss-120b). R1
+is the best candidate that Agent Optimizer proposes: new instructions, new tool
+descriptions or another orchestrator model
+([Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview)).
+R2 swaps in tuned specialist adapters. The optimizer proposes on a small
+optimizer split; the decision is made on the development split by the exact
+ticket scorer, with paired 95% intervals and gates.
+
+**Two things specific to claims.**
+
+- *Submissions are never straight-through.* The fictional appetite guideline
+  always asks for a person, so every submission goes to an underwriter by
+  design. Only FNOL reports can go straight through: at most 36 of 75
+  development cases (48.0%) with perfect specialists.
+- *The workshop has no FNOL peril coder.* The round-3 peril coder codes the
+  perils in a submission's loss history and answers an empty list for an FNOL
+  report, so no coder proposes the FNOL loss's own peril. FNOL tickets are
+  therefore scored against the ticket that the rules build from the gold facts
+  and the coder's empty answer, and the accuracy against the full business
+  ticket (peril included) is shown beside it. So the FNOL score measures
+  extraction, rules and the coder's adherence, not peril coding.
+
+**What we measured.** On development, 150 cases with 3 runs each
+([gate report](../../evidence/v2/hc5/3D/gates.md),
+[charts](../../evidence/v2/hc5/3D/hillclimb.png)):
+
+| Measure | R0 baseline |
+|---|---|
+| FNOL ticket accuracy | 76.4% (10.2% against the full business ticket) |
+| Submission ticket accuracy | 68.4% |
+| Correct straight-through | 17.8% of all 150 cases, against a ceiling of 24.0% (36 of 150); FNOL alone 35.6%, ceiling 48.0%; submissions 0% by design |
+| Escaped errors | 5.6% (FNOL 11.1%) |
+| Escalation-flag recall | 81.7% (FNOL 100.0%, submissions 74.7%) |
+| Answers valid under the frozen schemas | 87.3% |
+| Cases released at 95% precision | none |
+| Cost per case (token list prices) | USD 0.051 |
+
+**R1: the optimizer kept the baseline.** Its baseline scored 0.837 on its own
+scale and none of its three candidates beat it (0.820, 0.794 and 0.811; one of
+them tried gpt-5.4 as the orchestrator). So the R1 package is the R0 package,
+and there is no new development run to compare. The tuned-adapter rung (R2)
+was not run: the adapter training step trained no adapter within its time-box,
+so no tuned-adapter gain is claimed
+([ledger](../../evidence/v2/hc5/3D/ledger.md)).
+
+**Time and cost.** The R0 development pass (450 runs) took about 43 minutes
+and cost about USD 7.66 in tokens. The optimizer job (a baseline and 3
+candidates on 50 rows) took about 3.6 hours and cost about USD 9.11.
+Hosted-agent compute was not priced separately (UNVERIFIED)
+([spend log](../../evidence/SPEND.md)).
+
 ## Do
 
 Each step names the file and function it runs. The
@@ -470,8 +555,74 @@ no inference and creates no resource.
 **If it goes wrong.** Do not relabel the earlier scorecard as round 3 or use
 validation-only extractor and coder scores as an end-to-end workflow gain.
 
+### 11. Read the hosted agent's gate report
+
+**Do this.** Open the saved gate report and charts for this lab. They are
+built by [gates_report.py](../../labs/lab03_agents/gates_report.py) and
+[charts.py](../../labs/lab03_agents/charts.py) from the run receipts:
+
+```powershell
+Get-Content evidence/v2/hc5/3D/gates.md
+```
+
+Then open [hillclimb.png](../../evidence/v2/hc5/3D/hillclimb.png) and
+[pareto.png](../../evidence/v2/hc5/3D/pareto.png).
+
+**You should see.** One measured rung, R0, with FNOL and submission rows, the
+gold-input ceiling beside each family, and the note that the optimizer kept
+the baseline.
+
+**What just happened.** You read a hill-climb that stopped honestly: the
+optimizer found nothing better than the baseline, and the adapter rung never
+ran. Reporting "no change" is part of the evidence.
+
+**If it goes wrong.** If a number here differs from the table above, trust
+the gate report and tell the facilitator: the guide was written from it.
+
+### 12. Measure a rung yourself (facilitator or optional)
+
+**Do this.** Set up the `azd` project folder and environment once, with
+steps 1 and 2 of
+[Lab 3A step 12](lab03a.md#12-package-and-deploy-the-agent-facilitator-or-optional).
+Then build and deploy the 3D agent into the same folder, give its identity
+the Foundry User role, and measure it on development as in Lab 3A step 13:
+
+```powershell
+$p = "outputs\lab03-agents"
+.\.venv\Scripts\python.exe -m labs.lab03_agents.package --lab 3D --out $p
+azd deploy fsi-lab03d-agent-91a --no-prompt --cwd $p
+$principal = azd env get-value AGENT_FSI_LAB03D_AGENT_91A_INSTANCE_IDENTITY_PRINCIPAL_ID --cwd $p
+$account = az cognitiveservices account show --name <foundry-account-name> --resource-group <resource-group> --query id -o tsv
+az role assignment create --assignee-object-id $principal --assignee-principal-type ServicePrincipal --role "Foundry User" --scope $account
+.\.venv\Scripts\python.exe -m labs.lab03_agents.rollout run --lab 3D --split development --rung R0 --repeats 3
+.\.venv\Scripts\python.exe -m labs.lab03_agents.rollout score --lab 3D --split development --rung R0 --run-dir outputs\lab03-runs
+.\.venv\Scripts\python.exe -m labs.lab03_agents.gates_report --lab 3D --run-dir outputs\lab03-runs --configs $p\lab3d\.agent_configs --price <orchestrator-deployment>=<model>,<USD per 1M input tokens>,<USD per 1M output tokens>
+.\.venv\Scripts\python.exe -m labs.lab03_agents.charts --lab 3D --run-dir outputs\lab03-runs
+```
+
+Your results go into `outputs\lab03-runs\3D`, separate from the published
+evidence, which these commands never overwrite. The report shows R0 alone
+until an R1 receipt exists in that folder. Give one `--price` for each
+orchestrator deployment your runs used, at your current token prices.
+
+**You should see.** 450 answered runs and a gate report like the saved one.
+Run-to-run numbers vary a little, because the orchestrator samples.
+
+**What just happened.** Every run is a new session, scored against the same
+gold with the same five-fold release policy. Submissions read the number of
+policy years in the loss history from the case's system-of-record facts, not
+from the model.
+
+**If it goes wrong.** A submission whose loss-history years are missing makes
+the rules ask for a person: that is the intended behaviour, not an error.
+Delete the agent, its role assignment and any deployments you created, and
+record each deletion.
+
 ## Sources
 
+- [Microsoft Learn: hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Microsoft Learn: Agent Optimizer overview](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview)
+- [Hosted agent hill-climb evidence for this lab: gate report](../../evidence/v2/hc5/3D/gates.md), [ledger](../../evidence/v2/hc5/3D/ledger.md) and [serving](../../evidence/v2/hc5/3D/serving.md)
 - [Round-3 time-boxed results](../../evidence/round3/TIMEBOXED-RESULTS.md) and packet specification (internal build note omitted).
 
 - Workshop plan (internal build note omitted)

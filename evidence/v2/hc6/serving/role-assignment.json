@@ -1,0 +1,14 @@
+{
+ "owner_task": "T92",
+ "agent": "fsi-mai03-hosted-92a",
+ "role": "Foundry User",
+ "role_definition": "built-in Foundry User role",
+ "scope": "the workshop's Foundry account",
+ "principal": "the hosted agent's instance_identity (azd environment)",
+ "assignment_name_sha256": "4a99cc49d06dc1f1bebd727ee98273f9c99b34795ab294fb58434fd47a6aaece",
+ "at": "2026-12-16T01:54:22+00:00",
+ "outcome": "created",
+ "assignment_names": "kept out of the repository; the owner's local copy is the git-ignored outputs/t92-role-assignment.private.json",
+ "registry": "evidence/RESOURCES.md row fsi-mai03-role-92a",
+ "undo": "Before or with the agent's deletion: az role assignment list --assignee <agent principal> --role \"Foundry User\" --scope <account resource id> --query [].name, check the name's SHA-256, then az role assignment delete --ids <account resource id>/providers/Microsoft.Authorization/roleAssignments/<name>"
+}

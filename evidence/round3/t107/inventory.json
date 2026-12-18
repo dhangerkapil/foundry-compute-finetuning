@@ -1,0 +1,197 @@
+{
+  "task": "T107",
+  "started_at": "2026-12-15T20:45:29.362944-05:00",
+  "method": "GET only; no inference or cloud mutation",
+  "accounts": [
+    {
+      "environment": "primary",
+      "models": {
+        "offers": [
+          {
+            "name": "gpt-oss-20b",
+            "version": "11",
+            "format": "OpenAI-OSS",
+            "capabilities": {
+              "FineTuneTokensMaxValue": "3000000000",
+              "area": "US",
+              "chatCompletion": "true",
+              "datazoneFineTune": "true",
+              "globalFineTune": "true"
+            },
+            "skus": [
+              {
+                "rateLimits": [
+                  {
+                    "count": 1,
+                    "key": "request",
+                    "renewalPeriod": 60
+                  },
+                  {
+                    "count": 1000,
+                    "key": "token",
+                    "renewalPeriod": 60
+                  }
+                ],
+                "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+                "capacity": {
+                  "default": 50,
+                  "maximum": 1000
+                },
+                "name": "GlobalStandard"
+              },
+              {
+                "rateLimits": [
+                  {
+                    "count": 1,
+                    "key": "request",
+                    "renewalPeriod": 60
+                  },
+                  {
+                    "count": 1000,
+                    "key": "token",
+                    "renewalPeriod": 60
+                  }
+                ],
+                "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune",
+                "capacity": {
+                  "default": 50,
+                  "maximum": 1000
+                },
+                "name": "DataZoneStandard"
+              },
+              {
+                "rateLimits": [
+                  {
+                    "count": 1,
+                    "key": "request",
+                    "renewalPeriod": 60
+                  },
+                  {
+                    "count": 1000,
+                    "key": "token",
+                    "renewalPeriod": 60
+                  }
+                ],
+                "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+                "capacity": {
+                  "default": 50,
+                  "maximum": 1000
+                },
+                "name": "DeveloperTier"
+              }
+            ],
+            "finetuneCapabilities": {
+              "FineTuneTokensMaxValue": "3000000000",
+              "area": "US",
+              "chatCompletion": "true",
+              "datazoneFineTune": "true",
+              "globalFineTune": "true"
+            }
+          }
+        ],
+        "complete": true
+      },
+      "deployments": {
+        "complete": true,
+        "t107": [],
+        "round3_names": []
+      }
+    },
+    {
+      "environment": "round3-training",
+      "models": {
+        "offers": [
+          {
+            "name": "gpt-oss-20b",
+            "version": "11",
+            "format": "OpenAI-OSS",
+            "capabilities": {
+              "FineTuneTokensMaxValue": "3000000000",
+              "area": "US",
+              "chatCompletion": "true",
+              "datazoneFineTune": "true",
+              "globalFineTune": "true"
+            },
+            "skus": [
+              {
+                "rateLimits": [
+                  {
+                    "count": 1,
+                    "key": "request",
+                    "renewalPeriod": 60
+                  },
+                  {
+                    "count": 1000,
+                    "key": "token",
+                    "renewalPeriod": 60
+                  }
+                ],
+                "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+                "capacity": {
+                  "default": 50,
+                  "maximum": 1000
+                },
+                "name": "GlobalStandard"
+              },
+              {
+                "rateLimits": [
+                  {
+                    "count": 1,
+                    "key": "request",
+                    "renewalPeriod": 60
+                  },
+                  {
+                    "count": 1000,
+                    "key": "token",
+                    "renewalPeriod": 60
+                  }
+                ],
+                "usageName": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune",
+                "capacity": {
+                  "default": 50,
+                  "maximum": 1000
+                },
+                "name": "DataZoneStandard"
+              },
+              {
+                "rateLimits": [
+                  {
+                    "count": 1,
+                    "key": "request",
+                    "renewalPeriod": 60
+                  },
+                  {
+                    "count": 1000,
+                    "key": "token",
+                    "renewalPeriod": 60
+                  }
+                ],
+                "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+                "capacity": {
+                  "default": 50,
+                  "maximum": 1000
+                },
+                "name": "DeveloperTier"
+              }
+            ],
+            "finetuneCapabilities": {
+              "FineTuneTokensMaxValue": "3000000000",
+              "area": "US",
+              "chatCompletion": "true",
+              "datazoneFineTune": "true",
+              "globalFineTune": "true"
+            }
+          }
+        ],
+        "complete": true
+      },
+      "deployments": {
+        "complete": true,
+        "t107": [],
+        "round3_names": []
+      }
+    }
+  ],
+  "finished_at": "2026-12-15T20:46:34.814187-05:00",
+  "redaction": "Public receipt omits catalog pricing offer identifiers; complete raw GET receipt retained in outputs/T107/inventory-raw.json."
+}
