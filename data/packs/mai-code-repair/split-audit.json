@@ -1,0 +1,660 @@
+{
+  "revision": "1.1.0",
+  "timing": "Before any base/tuned model quality evaluation. The admission probe used revision 1.0.0 and is not quality evidence.",
+  "pre_audit_content_sha256": "994ede237d288b1bec7a7302c2138965773ae44c1b0a109e5b32d75f95b4e0f6",
+  "final_content_sha256_excluding_split": "5746e43ab55ded4ec23e6f1ed6b088c64200695ecea6f75fa611dd228d439dd6",
+  "post_split_content_sha256_with_original_prompt": "994ede237d288b1bec7a7302c2138965773ae44c1b0a109e5b32d75f95b4e0f6",
+  "content_hash_definition": "Canonical JSON of all 70 rows sorted by ID, sort_keys=True and compact separators; remove only the split field. All prompts, contracts, source, tests, IDs, cohorts and provenance are included.",
+  "subsequent_prompt_revision": {
+    "version": "1.2.0",
+    "changed_field": "messages[0].content",
+    "reason": "Clarify callable-argument restrictions, late imports and deterministic work budgets after F83/F87.",
+    "previous_system_sha256": "f170c612ab574519e795a67703b6490806fd6b389f7f97a088877f12e3e6624b",
+    "current_system_sha256": "a7474cf2ecbbd25163bdee50c75d15ae289fdfc56aeb2939375237f246e1d526",
+    "all_other_content_preserved": true,
+    "verification": "Replacing only the system message with SYSTEM_V1_1 reproduces the pre-audit hash. Split memberships are still those audited in revision 1.1.0."
+  },
+  "definitions_preserved": 70,
+  "membership_changes": 15,
+  "membership": [
+    {
+      "id": "mai-day_count-01",
+      "function": "actual_days",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-day_count-02",
+      "function": "act_360",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-day_count-03",
+      "function": "act_365_fixed",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-day_count-04",
+      "function": "thirty_e_360",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-day_count-05",
+      "function": "year_basis",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-day_count-06",
+      "function": "actual_actual_isda",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-day_count-07",
+      "function": "portfolio_day_fractions",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-accrued_interest-01",
+      "function": "money_market_accrual",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-accrued_interest-02",
+      "function": "coupon_accrual",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-accrued_interest-03",
+      "function": "dirty_price",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-accrued_interest-04",
+      "function": "daily_balance_interest",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-accrued_interest-05",
+      "function": "net_interest",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-accrued_interest-06",
+      "function": "ex_coupon_accrual",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-accrued_interest-07",
+      "function": "amortizing_accrual",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-settlement-01",
+      "function": "t_plus_one",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-settlement-02",
+      "function": "is_business_day",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-settlement-03",
+      "function": "following_date",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-settlement-04",
+      "function": "business_days_between",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-settlement-05",
+      "function": "add_business_days",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-settlement-06",
+      "function": "modified_following",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-settlement-07",
+      "function": "cutoff_settlement",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-check_digits-01",
+      "function": "luhn_valid",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-check_digits-02",
+      "function": "luhn_check_digit",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-check_digits-03",
+      "function": "iban_remainder",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-check_digits-04",
+      "function": "iban_valid",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-check_digits-05",
+      "function": "isin_check_digit",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-check_digits-06",
+      "function": "isin_valid",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-check_digits-07",
+      "function": "iban_check_digits",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-minor_rounding-01",
+      "function": "currency_exponent",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-minor_rounding-02",
+      "function": "to_minor_units",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-minor_rounding-03",
+      "function": "from_minor_units",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-minor_rounding-04",
+      "function": "rounded_invoice",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-minor_rounding-05",
+      "function": "bankers_minor",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-minor_rounding-06",
+      "function": "allocate_minor",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-minor_rounding-07",
+      "function": "currency_invoice_minor",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-fx_rates-01",
+      "function": "cross_quote",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fx_rates-02",
+      "function": "invert_market",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fx_rates-03",
+      "function": "convert_amount",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fx_rates-04",
+      "function": "fx_mid",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fx_rates-05",
+      "function": "triangular_cross",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-fx_rates-06",
+      "function": "cross_bid_ask",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-fx_rates-07",
+      "function": "net_fx_settlement",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-premium_proration-01",
+      "function": "earned_premium",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-premium_proration-02",
+      "function": "unearned_premium",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-premium_proration-03",
+      "function": "endorsement_proration",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-premium_proration-04",
+      "function": "policy_overlap_days",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-premium_proration-05",
+      "function": "cancellation_refund",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-premium_proration-06",
+      "function": "extension_premium",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-premium_proration-07",
+      "function": "dated_endorsements",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-loss_ratio-01",
+      "function": "paid_loss_ratio",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-loss_ratio-02",
+      "function": "incurred_losses",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-loss_ratio-03",
+      "function": "net_loss_ratio",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-loss_ratio-04",
+      "function": "combined_ratio",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-loss_ratio-05",
+      "function": "aggregate_loss_ratio",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-loss_ratio-06",
+      "function": "ratio_percentage",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-loss_ratio-07",
+      "function": "calendar_incurred_ratio",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-fee_tiers-01",
+      "function": "flat_fee",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fee_tiers-02",
+      "function": "capped_fee",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fee_tiers-03",
+      "function": "two_tier_fee",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fee_tiers-04",
+      "function": "volume_fee",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-fee_tiers-05",
+      "function": "progressive_fee",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-fee_tiers-06",
+      "function": "fee_with_tax",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-fee_tiers-07",
+      "function": "account_fee_schedule",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-iso_mapping-01",
+      "function": "map_payment_ids",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-iso_mapping-02",
+      "function": "map_parties",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-iso_mapping-03",
+      "function": "map_amount",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-iso_mapping-04",
+      "function": "map_status",
+      "split": "train",
+      "cohort": "synthetic",
+      "previous_split": "train"
+    },
+    {
+      "id": "mai-iso_mapping-05",
+      "function": "map_agent_bics",
+      "split": "validation",
+      "cohort": "synthetic",
+      "previous_split": "validation"
+    },
+    {
+      "id": "mai-iso_mapping-06",
+      "function": "map_charges",
+      "split": "test",
+      "cohort": "synthetic",
+      "previous_split": "test"
+    },
+    {
+      "id": "mai-iso_mapping-07",
+      "function": "reconcile_status_batch",
+      "split": "test",
+      "cohort": "realistic",
+      "previous_split": "test"
+    }
+  ],
+  "isolated_families": {
+    "two_factor_multiplication": {
+      "members": [
+        "convert_amount",
+        "triangular_cross"
+      ],
+      "split": "train"
+    },
+    "decimal_scale_and_round": {
+      "members": [
+        "to_minor_units",
+        "bankers_minor"
+      ],
+      "split": "train"
+    },
+    "business_day_advancement": {
+      "members": [
+        "t_plus_one",
+        "following_date",
+        "add_business_days"
+      ],
+      "split": "train"
+    },
+    "simple_loss_ratio_and_percentage": {
+      "members": [
+        "paid_loss_ratio",
+        "ratio_percentage"
+      ],
+      "split": "train"
+    },
+    "proportional_premium": {
+      "members": [
+        "endorsement_proration",
+        "extension_premium"
+      ],
+      "split": "train"
+    },
+    "luhn_and_isin_kernel": {
+      "members": [
+        "luhn_valid",
+        "luhn_check_digit",
+        "isin_check_digit",
+        "isin_valid"
+      ],
+      "split": "train"
+    },
+    "iban_mod97_kernel": {
+      "members": [
+        "iban_remainder",
+        "iban_valid",
+        "iban_check_digits"
+      ],
+      "split": "test"
+    },
+    "one_minus_or_plus_rate": {
+      "members": [
+        "net_interest",
+        "fee_with_tax"
+      ],
+      "split": "validation"
+    }
+  },
+  "alpha_equivalent_algorithms_crossing_splits": 0,
+  "identical_complete_hidden_test_suites_crossing_splits": 0,
+  "alpha_distinct_algorithms": 69,
+  "closest_pairs_reviewed": [
+    {
+      "pair": [
+        "convert_amount",
+        "triangular_cross"
+      ],
+      "decision": "Same multiplication after renaming arguments. Both train."
+    },
+    {
+      "pair": [
+        "to_minor_units",
+        "bankers_minor"
+      ],
+      "decision": "Only rounding mode differs. Both train."
+    },
+    {
+      "pair": [
+        "t_plus_one",
+        "add_business_days"
+      ],
+      "decision": "Lag parameter generalizes T+1. Both train, with following_date."
+    },
+    {
+      "pair": [
+        "paid_loss_ratio",
+        "ratio_percentage"
+      ],
+      "decision": "Percentage only rescales ratio. Both train."
+    },
+    {
+      "pair": [
+        "endorsement_proration",
+        "extension_premium"
+      ],
+      "decision": "Equivalent proportional formula with rearranged factors. Both train."
+    },
+    {
+      "pair": [
+        "isin_check_digit",
+        "isin_valid"
+      ],
+      "decision": "Shared expansion and Luhn kernel. All Luhn/ISIN tasks train; all IBAN tasks test."
+    },
+    {
+      "pair": [
+        "net_interest",
+        "fee_with_tax"
+      ],
+      "decision": "One sign changes discount to surcharge. Both validation."
+    },
+    {
+      "pair": [
+        "coupon_accrual",
+        "ex_coupon_accrual"
+      ],
+      "decision": "Retained across train/test: conditional subtraction of a full coupon adds ex-coupon entitlement behavior. This is composition of a shared accrual primitive, not a parameter-only variant."
+    },
+    {
+      "pair": [
+        "add_business_days",
+        "cutoff_settlement"
+      ],
+      "decision": "Retained train/realistic-test: explicit intraday cutoff changes effective trade day and requires equality-at-cutoff handling. Business-day traversal is a shared primitive. No code/test rows are copied across splits."
+    },
+    {
+      "pair": [
+        "to_minor_units",
+        "currency_invoice_minor"
+      ],
+      "decision": "Retained train/realistic-test: multiple currencies need currency-specific scales, per-line rounding and keyed accumulation. Scalar rounding is a shared primitive."
+    },
+    {
+      "pair": [
+        "net_loss_ratio",
+        "combined_ratio"
+      ],
+      "decision": "Retained train/test: recoveries reduce gross losses whereas expenses increase the combined ratio. Distinct contracts/operators; only arithmetic primitives shared."
+    }
+  ],
+  "limits": [
+    "This is a code/contract audit, not a proof of semantic independence. Simple finance functions necessarily reuse arithmetic and calendar primitives.",
+    "No holdout claim is made for unseen finance domains. Report the small synthetic and realistic cohorts together, with paired uncertainty.",
+    "All ten original realistic tasks retain their cohort labels; none was relabelled to repair counts."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "cloud_mutations": 0,
+  "decision": "O67",
+  "ended_at": "2026-12-17T02:45:59.302194+00:00",
+  "heldout_items_opened": false,
+  "host_admitted": false,
+  "measurement_host_unchanged_sha256": "fcd757fbadcd01e7f343c3b0f01fdeb1d0bd555fdf300b0f0d77d86ffe233af3",
+  "model_requests": 0,
+  "o67_grace_source": {
+    "path": "labs/round3/o67_grace.py",
+    "sha256": "19eb0d29fb18fc13c774b3d958155c662d4653a709e21763cc78d8abd29434ba"
+  },
+  "operation_id": "a-code-selected-o67r6",
+  "prepare_elapsed_seconds": 741.9094374999986,
+  "selection_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/selection/a-code.json",
+    "sha256": "4e230878dcbc376083156e5c5c984627708d971f25f35fdcec2161bbd06ab79c"
+  },
+  "spec_reference": {
+    "path": "evidence/round3/measurement-hosts/a-code-selected-o67r6/spec.json",
+    "sha256": "2980aa950fd237bc490df2ccf9609b469afc0a47e6f79b4e07eea06744e9f9ce"
+  },
+  "started_at": "2026-12-17T02:33:37.365291+00:00",
+  "startup_grace_seconds": 1800,
+  "status": "prepared_offline_only",
+  "task": "T109",
+  "workload": {
+    "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee.",
+    "dispatch_spacing_seconds": 1.81818,
+    "latency_seconds": 30,
+    "message_bytes_ceiling": 21087,
+    "rate_limits": [
+      {
+        "count": 1000,
+        "key": "request",
+        "renewalPeriod": 60
+      },
+      {
+        "count": 1000000,
+        "key": "token",
+        "renewalPeriod": 60
+      }
+    ],
+    "requests": 400,
+    "required_seconds": 13927.271999999999
+  },
+  "workload_basis": "Identical to a-code-selected-o67r5 except the new operation ID. a-code-selected-o67r5 reached ready at 01:11 UTC on 17 Dec and its paired base fsi-lab03-a-code-base-109b reached ready at 01:36 UTC, but both sealed-v3 captures (J1975) failed pre-dispatch with ValueError whose message the capture CLI suppresses; no held-out answer was saved, and both hosts were deleted. The r6 pipeline records the repo-authored admission message and retries pre-dispatch admission."
+}

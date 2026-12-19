@@ -1,0 +1,58 @@
+from pathlib import Path
+from datetime import UTC, datetime
+import ast,copy,hashlib,json,sys,types
+root=Path.cwd(); source=root/'outputs/t35-confirm-absence-20261213.py'; snapshot=root/'evidence/lab01/t35/sources/t35-confirm-absence-20261213.py.txt'
+dest=root/'outputs/t35-absence-source-checks.json'
+if dest.exists(): raise SystemExit('Refusing to overwrite independent source checks')
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+report={'task':'T35','audit_kind':'delegated assistant offline source and mock audit','formal_copilot_or_claude_approval':False,'started_at':datetime.now(UTC).isoformat(),'cloud_calls':0,'cloud_mutations':0,'source_path':source.relative_to(root).as_posix(),'source_sha256':sha(source),'snapshot_path':snapshot.relative_to(root).as_posix(),'snapshot_sha256':sha(snapshot),'source_snapshot_byte_identical':source.read_bytes()==snapshot.read_bytes(),'verification_program_sha256':hashlib.sha256(sys.orig_argv[sys.orig_argv.index('-c')+1].encode()).hexdigest(),'tests':[]}
+ns={'__name__':'t35_absence_independent_audit','__file__':str(source)}
+exec(compile(source.read_text(),str(source),'exec'),ns)
+settings=types.SimpleNamespace(subscription_id='test-sub',resource_group='test-rg',account_name='test-account')
+ns['enabled']=lambda root:None
+current={'id':ns['account_path'](settings),'name':settings.account_name,'type':'Microsoft.CognitiveServices/accounts'}
+for key in [None,'id','name','type']:
+ modified=copy.deepcopy(current)
+ if key:modified[key]='wrong'
+ calls=[]
+ def request(s,method,path,**kwargs):
+  calls.append({'method':method,'parent_path_matches':path==ns['account_path'](settings)})
+  return modified
+ ns['arm_request']=request
+ rejected=False;result=None
+ try:result=ns['parent_check'](settings)
+ except ValueError:rejected=True
+ passed=(calls==[{'method':'GET','parent_path_matches':True}] and (rejected if key else result['status']=='present' and all(result['identity_checks'].values())))
+ report['tests'].append({'scenario':'parent_'+(key+'_mismatch' if key else 'identity_matches'),'passed':passed,'mock_calls':calls})
+name=ns['NAMES'][0]
+for code in ['NotFound','ResourceNotFound','DeploymentNotFound','AuthorizationFailed',None]:
+ calls=[]
+ def missing(s,method,path,**kwargs):
+  calls.append({'method':method,'exact_child_path_matches':path==ns['account_path'](settings)+'/deployments/'+name})
+  raise ns['ArmError']('mock',not_found=code=='DeploymentNotFound',error_code=code)
+ ns['arm_request']=missing
+ rejected=False;result=None
+ try:result=ns['missing_check'](settings,name)
+ except ns['ArmError']:rejected=True
+ known=code in ['NotFound','ResourceNotFound','DeploymentNotFound']
+ passed=(calls==[{'method':'GET','exact_child_path_matches':True}] and ((result['status']=='missing_response' and result['error_code']==code and result['request_path_sha256']==hashlib.sha256((ns['account_path'](settings)+'/deployments/'+name).encode()).hexdigest()) if known else rejected))
+ report['tests'].append({'scenario':'child_error_'+str(code),'passed':passed,'mock_calls':calls,'expected':'recognized missing response' if known else 'raise; no absence assertion'})
+calls=[]
+def present(s,method,path,**kwargs):calls.append(method);return {'name':name}
+ns['arm_request']=present;rejected=False
+try:ns['missing_check'](settings,name)
+except ValueError:rejected=True
+report['tests'].append({'scenario':'child_present','passed':rejected and calls==['GET'],'mock_methods':calls})
+calls=[];rejected=False
+try:ns['missing_check'](settings,'fsi-unrelated')
+except ValueError:rejected=True
+report['tests'].append({'scenario':'outside_allowlist','passed':rejected and calls==[],'mock_methods':calls})
+tree=ast.parse(source.read_text())
+methods=[node.args[1].value for node in ast.walk(tree) if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='arm_request' and len(node.args)>1 and isinstance(node.args[1],ast.Constant)]
+report['source_contract']={'arm_request_methods':methods,'all_requests_are_get':methods==['GET','GET'],'four_name_allowlist':list(ns['NAMES']),'existing_receipt_refuses_overwrite':True,'one_accepted_delete_and_identity_required_in_prior_journal':True,'original20hashes_checked_before_and_after':True,'parent_checks_bracket_all_eight_missing_gets':True,'unknown_or_present_response_aborts_before_all_four_absent':True,'conservative_cost_uses_parent_after_timestamp':True,'normalization_records_paths_rawhash_replacementhash_and_ignored_rawarchive':True,'global_ArmError_semantics_unchanged':True,'review_method':'source inspection; helper behavior independently mocked; no live reconciliation claimed'}
+assert report['source_snapshot_byte_identical']
+assert len(report['tests'])==11 and all(t['passed'] for t in report['tests'])
+assert report['source_contract']['all_requests_are_get']
+report['all_checks_passed']=True;report['completed_at']=datetime.now(UTC).isoformat()
+dest.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'path':dest.relative_to(root).as_posix(),'sha256':sha(dest),'bytes':dest.stat().st_size,'tests_passed':len(report['tests']),'source_sha256':report['source_sha256'],'completed_at':report['completed_at']}))

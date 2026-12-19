@@ -1,0 +1,124 @@
+{
+ "contract_sha256": "282750e95b6b79f447c947fe5e4fb28b8cdb5bdaedceeb838efec307179dd428",
+ "counts": {
+  "train": 64,
+  "validation": 16
+ },
+ "draws": {
+  "kept_rows": 80,
+  "rows_by_attempt": {
+   "0": 75,
+   "1": 5
+  },
+  "skipped_draws": 5
+ },
+ "exclusion_rule": "Q147: skip attempts whose primary code is SBR-STA-03 or SBR-OPS-04; keep the first other attempt",
+ "files": {
+  "train.jsonl": {
+   "bytes": 1015535,
+   "sha256": "3f7a77d09224d1a4cd480d975c5a4db01946fa4b0a3a3c54b939a342d2f867ca"
+  },
+  "train.meta.jsonl": {
+   "bytes": 140483,
+   "sha256": "2281d6863edb15ef58cb23b2ef2b8b5fc76de41958ea5472a7b2ff8f06c20d6c"
+  },
+  "validation.jsonl": {
+   "bytes": 260716,
+   "sha256": "a474a9e7f27e5c1ad095277845888f3b350377adee9d498dad6d01af2a96a0af"
+  },
+  "validation.meta.jsonl": {
+   "bytes": 36133,
+   "sha256": "732a0d3e608c3f5ac551a5e574567e68d4b141a3b081d992cf4189367ef9da6e"
+  }
+ },
+ "generator": "fsi_data.round3.joint.settlement_joint_row",
+ "generator_version": "1.7.8",
+ "isolation": {
+  "checked_files": {
+   "data/packs/a-code/hc4/development.jsonl": 300,
+   "data/packs/a-code/hillclimb/optimizer.jsonl": 100,
+   "data/packs/a-code/round2-c/train.jsonl": 2400,
+   "data/packs/a-code/round2-c/val.jsonl": 200,
+   "data/packs/a-code/round2/train.jsonl": 2400,
+   "data/packs/a-code/round2/val.jsonl": 200,
+   "data/packs/a-code/round3/train.jsonl": 2400,
+   "data/packs/a-code/round3/val.jsonl": 300,
+   "data/packs/a-code/test.jsonl": 300,
+   "data/packs/a-code/train.jsonl": 1000,
+   "data/packs/a-code/val.jsonl": 100,
+   "data/packs/a-extract/hc4/development.jsonl": 300,
+   "data/packs/a-extract/hillclimb/optimizer.jsonl": 100,
+   "data/packs/a-extract/joint-3b/development.jsonl": 120,
+   "data/packs/a-extract/joint-3b/optimizer.jsonl": 40,
+   "data/packs/a-extract/round2-c/train.jsonl": 2400,
+   "data/packs/a-extract/round2-c/val.jsonl": 200,
+   "data/packs/a-extract/round2/train.jsonl": 2400,
+   "data/packs/a-extract/round2/val.jsonl": 200,
+   "data/packs/a-extract/round3/train.jsonl": 2400,
+   "data/packs/a-extract/round3/val.jsonl": 300,
+   "data/packs/a-extract/test.jsonl": 300,
+   "data/packs/a-extract/train.jsonl": 900,
+   "data/packs/a-extract/val.jsonl": 100
+  },
+  "not_opened": "realistic.jsonl, sealed-v2 and sealed-v3 of both packs (O8, O14): overlap counted by their reviewer",
+  "overlaps": 0
+ },
+ "namespace": "t104-joint|<split>|settlement|<index>|<attempt>",
+ "primary_codes": {
+  "train": {
+   "SBR-CAH-03": 1,
+   "SBR-CAH-05": 1,
+   "SBR-CPM-01": 3,
+   "SBR-CPM-02": 1,
+   "SBR-CPM-05": 2,
+   "SBR-CSH-02": 4,
+   "SBR-CSH-03": 1,
+   "SBR-CSH-04": 2,
+   "SBR-OPS-01": 3,
+   "SBR-OPS-02": 4,
+   "SBR-OPS-03": 2,
+   "SBR-SEC-01": 2,
+   "SBR-SEC-02": 2,
+   "SBR-SEC-03": 2,
+   "SBR-SEC-04": 1,
+   "SBR-SEC-05": 3,
+   "SBR-SEC-06": 1,
+   "SBR-SSI-01": 2,
+   "SBR-SSI-02": 1,
+   "SBR-SSI-03": 3,
+   "SBR-SSI-04": 3,
+   "SBR-SSI-05": 1,
+   "SBR-STA-01": 1,
+   "SBR-STA-02": 2,
+   "SBR-STA-04": 2,
+   "SBR-TDM-02": 2,
+   "SBR-TDM-03": 1,
+   "SBR-TDM-04": 1,
+   "SBR-TDM-05": 1,
+   "SBR-TDM-06": 3,
+   "SBR-TDM-07": 4,
+   "SBR-TDM-08": 2
+  },
+  "validation": {
+   "SBR-CAH-04": 1,
+   "SBR-CPM-02": 1,
+   "SBR-CPM-04": 1,
+   "SBR-CPM-06": 1,
+   "SBR-CSH-01": 1,
+   "SBR-CSH-02": 1,
+   "SBR-CSH-03": 1,
+   "SBR-OPS-02": 1,
+   "SBR-OPS-03": 1,
+   "SBR-SEC-03": 1,
+   "SBR-SSI-05": 1,
+   "SBR-TDM-01": 1,
+   "SBR-TDM-02": 1,
+   "SBR-TDM-03": 1,
+   "SBR-TDM-04": 1,
+   "SBR-TDM-08": 1
+  }
+ },
+ "route": "(a) joint generator mode built by T91 (O61), reused unchanged",
+ "seed": 20261216,
+ "task": "T104"
+}

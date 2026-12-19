@@ -1,0 +1,103 @@
+{
+  "confidentiality": {
+    "findings": 0,
+    "relabel_receipt_sha256": "44b125a12ef9a370da0cab7c018478a5d83bddcefc457f64848098e008609565",
+    "scope": "25 publishable files in temporary tree after existing neutral-relabel pass"
+  },
+  "contracts": {
+    "a-code": {
+      "contract_sha256": "d6b38e0749357161411a4ce44b2d8d4cc0245d9f1060f75868579a0577f18a5e",
+      "development_sha256": "31697d9647002a854c128dcdc59f2feaaca4220dd774aac10a3e790915ddf7bb",
+      "family_counts": {
+        "dispute": 105,
+        "mcc": 90,
+        "settlement_break": 105
+      },
+      "path": "data/packs/a-code/hc4/contract.json",
+      "rows": 300
+    },
+    "a-extract": {
+      "contract_sha256": "e595e94155fa3a6420bf4749c53cf8cc0a13d1a967591833daf766ee100c9f1d",
+      "development_sha256": "2f0835f876d58c411e3e2278200e9c9ebf15c18ea13825abd0c6a4f52a2fa3cf",
+      "family_counts": {
+        "descriptor": 45,
+        "dispute": 135,
+        "settlement": 120
+      },
+      "path": "data/packs/a-extract/hc4/contract.json",
+      "rows": 300
+    },
+    "b-code": {
+      "contract_sha256": "2c2552c336671383a9776808fa90eaf8339453dda3afe3683e547c78da7ba899",
+      "development_sha256": "0d14a15e23a3071b03fa97ef4e700e74e8383a8794fe60b05160319136dc139b",
+      "family_counts": {
+        "complaint_uk": 75,
+        "complaint_us": 75,
+        "lob": 75,
+        "peril": 75
+      },
+      "path": "data/packs/b-code/hc4/contract.json",
+      "rows": 300
+    },
+    "b-extract": {
+      "contract_sha256": "f93110b6d4fd012761ad547862902b0dc8d0bf882e76374f07b5cd1db8459021",
+      "development_sha256": "5ef7aced828a3075a01fbcb232795fb9c354f3afa74624fdb2c5670779051111",
+      "family_counts": {
+        "complaint": 75,
+        "fnol": 75,
+        "kyc_loan": 75,
+        "submission": 75
+      },
+      "path": "data/packs/b-extract/hc4/contract.json",
+      "rows": 300
+    }
+  },
+  "gate_mapping": "Lead Q106 adopted prospectively; four HC4 contracts frozen in commit 3dcb137 before any model calls",
+  "live_attempt": {
+    "estimated_executed_spend_usd": 0,
+    "guard": "J1499",
+    "job": "J1500",
+    "model_calls": 0,
+    "receipt": "evidence/v2/hc4/numeric-template-refusal.json",
+    "status": "nothing_owned",
+    "target": "fsi-hc4-r0-90a"
+  },
+  "live_preflight": {
+    "read_only": true,
+    "unique_target_absent": true
+  },
+  "registration_sha256": "e8b93e51a1dda3091d0f54770afbf1f38eec2e354ebf8d238f63b82bfb31ea7f",
+  "registration_status": "Used by J1500; numeric-template create definitely refused. Fresh-run claim retained; never relaunch this registration.",
+  "rft_grader": {
+    "grader_source_sha256": "59b0fda8fd45345b4d6b5ba62101c7c5c24f2fbaf024e9fcd6db12f069a0fefa",
+    "status": "offline tests passed; service acceptance untested"
+  },
+  "serving_plan_sha256": "d5355490b476f175d3f2fcc2fb98412be4bb389f25b3be90d04609ad7f8bd155",
+  "source_hash_policy": "Python source normalizes CRLF to LF; other artifacts hash exact bytes",
+  "source_sha256": {
+    "harness/fsi_ft/cleanup.py": "841ce39c4c9cb5e05bd2f472953bca4960e4f1572a62759f4a2413bf6d4d514f",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "harness/fsi_ft/content_safety.py": "9b1abe7c52fbff0626bbe99a39802df9ee7d9a8d28edea92c291517c9a94f679",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/gates.py": "5eef067899b3cb4d7dd20a59c2b3122efb83f101fad6606482bf5061acc9fb87",
+    "harness/fsi_ft/hillclimb.py": "6534339d97144e39b7de03de0c822bb3447b783dec0aa5b21d7256e0b6ea57b0",
+    "harness/fsi_ft/hillclimb_reports.py": "dcc1b0dcbf8f1c8a409defa3404b8a3fa5b62faf7323ccc9f0d830b8cab9c79e",
+    "harness/fsi_ft/ledger.py": "1d310627a81350e33417d4849485141a968a3b86dad21974c3530163afdc9bb6",
+    "harness/fsi_ft/managed.py": "57182a69b3a39284bcdf77eb7565a8f8486666b413d6096d6eff9c9ba5151d4c",
+    "harness/fsi_ft/splits.py": "5b71419430b76aaaec8a8706cbb17ba78748b1181ee4606649533059842e790d",
+    "labs/hc4/r0.py": "b3d5902fcb4d89456df94319ea68e22bc5faad25ccf5db07fc0066f34a75575f",
+    "labs/lab05/hc2_dry_run.py": "9ca64ada6077987a9bf58f59917d7d8575c9254d39e7735fab46bc9a8bab4315",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad"
+  },
+  "split_choice": "Validation chooses checkpoints; development applies gates; optimizer chooses prompts; sealed final is once-only",
+  "status": "First calibration create refused; no model calls or training submissions; supported-label successor pending lead Q108",
+  "test_receipt_sha256": "d49296c83f8edb82267fa30f312ea3482125f12b8457c1fe84f25bc9b5163a90",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 209
+  },
+  "timing": "Mean full per-call duration divided by worker count, stratified by family; model and non-model overhead separated; 25 percent margin"
+}

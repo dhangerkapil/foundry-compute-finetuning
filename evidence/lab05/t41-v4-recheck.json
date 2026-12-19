@@ -1,0 +1,206 @@
+{
+  "checked_at": "2026-12-11T18:27:42+00:00",
+  "region": "eastus2",
+  "mutations": 0,
+  "paid_operations": 0,
+  "errors": {},
+  "quota": [
+    {
+      "name": "ManagedCompute.DataZone.A100_80GB",
+      "label": "A100_80GB Managed Compute Quota (US Data Zone)",
+      "used": 0,
+      "limit": 0,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.DataZone.H100_80GB",
+      "label": "H100_80GB Managed Compute Quota (US Data Zone)",
+      "used": 0,
+      "limit": 0,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.DataZone.H200_141GB",
+      "label": "H200_141GB Managed Compute Quota (US Data Zone)",
+      "used": 0,
+      "limit": 0,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.DataZone.MI300_192GB",
+      "label": "MI300_192GB Managed Compute Quota (US Data Zone)",
+      "used": 0,
+      "limit": 0,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.Global.A100_80GB",
+      "label": "A100_80GB Managed Compute Quota (Global)",
+      "used": 1,
+      "limit": 8,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.Global.H100_80GB",
+      "label": "H100_80GB Managed Compute Quota (Global)",
+      "used": 0,
+      "limit": 8,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.Global.H200_141GB",
+      "label": "H200_141GB Managed Compute Quota (Global)",
+      "used": 0,
+      "limit": 8,
+      "unit": "AcceleratorCount"
+    },
+    {
+      "name": "ManagedCompute.Global.MI300_192GB",
+      "label": "MI300_192GB Managed Compute Quota (Global)",
+      "used": 0,
+      "limit": 8,
+      "unit": "AcceleratorCount"
+    }
+  ],
+  "capacity_GlobalManagedCompute": [
+    {
+      "acceleratorType": "A100_80GB",
+      "offerScope": "Global",
+      "scopeId": "",
+      "availableAccelerators": 326
+    },
+    {
+      "acceleratorType": "H100_80GB",
+      "offerScope": "Global",
+      "scopeId": "",
+      "availableAccelerators": 61
+    },
+    {
+      "acceleratorType": "H200_141GB",
+      "offerScope": "Global",
+      "scopeId": "",
+      "availableAccelerators": 414
+    },
+    {
+      "acceleratorType": "MI300_192GB",
+      "offerScope": "Global",
+      "scopeId": "",
+      "availableAccelerators": 3623
+    }
+  ],
+  "capacity_DataZoneManagedCompute": [
+    {
+      "acceleratorType": "A100_80GB",
+      "offerScope": "DataZone",
+      "scopeId": "US",
+      "availableAccelerators": 326
+    },
+    {
+      "acceleratorType": "H100_80GB",
+      "offerScope": "DataZone",
+      "scopeId": "US",
+      "availableAccelerators": 61
+    },
+    {
+      "acceleratorType": "H200_141GB",
+      "offerScope": "DataZone",
+      "scopeId": "US",
+      "availableAccelerators": 15
+    },
+    {
+      "acceleratorType": "MI300_192GB",
+      "offerScope": "DataZone",
+      "scopeId": "US",
+      "availableAccelerators": 1396
+    }
+  ],
+  "managed_deployments": [
+    {
+      "name": "fsi-lab00-base-mc72",
+      "sku": "GlobalManagedCompute",
+      "capacity": 1,
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+      "template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+      "accelerator": "A100_80GB",
+      "state": "Succeeded"
+    }
+  ],
+  "catalog": [
+    {
+      "name": "gpt-oss-120b",
+      "version": "1",
+      "format": "OpenAI-OSS",
+      "lifecycle": "GenerallyAvailable",
+      "skus": [
+        "DataZoneStandard",
+        "DeveloperTier",
+        "GlobalStandard"
+      ]
+    },
+    {
+      "name": "gpt-oss-120b",
+      "version": "2",
+      "format": "OpenAI-OSS",
+      "lifecycle": "GenerallyAvailable",
+      "skus": [
+        "DataZoneStandard",
+        "DeveloperTier",
+        "GlobalStandard"
+      ]
+    },
+    {
+      "name": "gpt-oss-120b",
+      "version": "3",
+      "format": "OpenAI-OSS",
+      "lifecycle": "GenerallyAvailable",
+      "skus": [
+        "DataZoneStandard",
+        "DeveloperTier",
+        "GlobalStandard"
+      ]
+    },
+    {
+      "name": "gpt-oss-120b",
+      "version": "4",
+      "format": "OpenAI-OSS",
+      "lifecycle": "GenerallyAvailable",
+      "skus": [
+        "DataZoneStandard",
+        "DeveloperTier",
+        "GlobalStandard"
+      ]
+    },
+    {
+      "name": "gpt-oss-20b",
+      "version": "11",
+      "format": "OpenAI-OSS",
+      "lifecycle": "GenerallyAvailable",
+      "skus": [
+        "DataZoneStandard",
+        "DeveloperTier",
+        "GlobalStandard"
+      ]
+    }
+  ],
+  "verdict": {
+    "quota_exists": true,
+    "free": [
+      {
+        "name": "ManagedCompute.Global.A100_80GB",
+        "free_gpus": 7
+      },
+      {
+        "name": "ManagedCompute.Global.H100_80GB",
+        "free_gpus": 8
+      },
+      {
+        "name": "ManagedCompute.Global.H200_141GB",
+        "free_gpus": 8
+      },
+      {
+        "name": "ManagedCompute.Global.MI300_192GB",
+        "free_gpus": 8
+      }
+    ]
+  }
+}

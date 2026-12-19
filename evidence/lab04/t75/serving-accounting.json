@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-11T19:49:22+00:00",
+  "job_id": "ftjob-01027c3d0dd14a3eadbc219497c7cf3a",
+  "training_status": "failed",
+  "serving_status": "no_final_model",
+  "currency": "USD",
+  "inference": {
+    "tuned": {
+      "status": "not_run",
+      "attempted_requests": 0,
+      "reported_requests": 0,
+      "request_errors": 0,
+      "private_attempt_receipts": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reported_prompt_tokens": 0,
+      "reported_completion_tokens": 0,
+      "missing_token_rows": 0,
+      "latency_observations": 0,
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "inference_estimate_usd": 0.0,
+      "reported_usage_estimate_usd": 0.0,
+      "rate": {
+        "status": "dated_list_rate",
+        "evidence": "evidence/lab04/prices.json",
+        "as_of": "2026-12-11",
+        "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+        "input_per_million": 0.2,
+        "output_per_million": 1.2,
+        "hosting_per_hour": 0.36,
+        "assumption": "All input is priced at the uncached rate; cache-write surcharges and invoice adjustments are excluded."
+      }
+    },
+    "frontier": {
+      "status": "not_run",
+      "attempted_requests": 0,
+      "reported_requests": 0,
+      "request_errors": 0,
+      "private_attempt_receipts": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reported_prompt_tokens": 0,
+      "reported_completion_tokens": 0,
+      "missing_token_rows": 0,
+      "latency_observations": 0,
+      "latency_p50_seconds": null,
+      "latency_p95_seconds": null,
+      "inference_estimate_usd": 0.0,
+      "reported_usage_estimate_usd": 0.0,
+      "rate": {
+        "status": "dated_list_rate",
+        "evidence": "evidence/lab00/prices.json",
+        "as_of": "2026-12-10",
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "input_per_million": 10.0,
+        "output_per_million": 50.0,
+        "hosting_per_hour": 0.0,
+        "assumption": "All input is priced at the uncached rate; cache-write surcharges and invoice adjustments are excluded."
+      }
+    }
+  },
+  "owned_hosting": {
+    "status": "not_run",
+    "deployment_attempts": 0,
+    "deployments": [],
+    "hosting_estimate_usd": 0.0,
+    "rate": {
+      "status": "dated_list_rate",
+      "evidence": "evidence/lab04/prices.json",
+      "as_of": "2026-12-11",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+      "input_per_million": 0.2,
+      "output_per_million": 1.2,
+      "hosting_per_hour": 0.36,
+      "assumption": "All input is priced at the uncached rate; cache-write surcharges and invoice adjustments are excluded."
+    }
+  },
+  "serving_estimate_usd": 0.0,
+  "status": "proven_no_serving_operations",
+  "sources_sha256": {
+    "evidence/lab04/t75/training-status.json": "5d40abc8f013f7f594264c5a728ff64ea039df32cbaabe25307d250afc31dc8a",
+    "evidence/lab04/t75/serving-outcome.json": "a86ecd6c03c8ead4647a8f4280039da9ef096cc02f44fbf70adf24f0da53abd2",
+    "evidence/lab04/t75/preparation.json": "6ef9ade991b0402a6a05025a76df3348633ccf3c4cc64eb48d0f2aabeb337ab2",
+    "evidence/lab04/t75/intent.json": "74eb0211c6ae121e866edf1253d189e5f1e7dd92af0623435204507af5ecc6d1",
+    "evidence/lab04/prices.json": "fea0fe2bfce11b799aec9a3305a64999cdaf415007b4bea9fe748d28bb8f5a36",
+    "evidence/lab00/prices.json": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca"
+  },
+  "limitations": [
+    "Offline first-attempt receipts only. No inference calls, resampling or cloud inventory calls were made.",
+    "Missing token usage or unconfirmed deployment lifetimes are unknown, never zero.",
+    "All monetary values are dated list-price estimates, not invoices. Training is accounted for separately.",
+    "Hosting estimates apply the recorded MAI 1.1 rate to elapsed owned-deployment time; SKU billing, rounding and discounts remain unverified.",
+    "Latency uses reported response observations with linear-interpolated percentiles; failed requests with no latency are excluded."
+  ]
+}

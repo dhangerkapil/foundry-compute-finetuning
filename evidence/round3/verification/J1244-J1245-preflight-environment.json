@@ -1,0 +1,88 @@
+{
+  "task": "T83",
+  "recorded_at": "2026-12-14T07:02:59.041357+00:00",
+  "kind": "operational-preflight-environment-handoff",
+  "attempts": [
+    {
+      "job": "J1244",
+      "status": "cancelled_before_guard_or_host_admission",
+      "observed_before_cancellation": "Only the two spec.json files existed; no guard-intent.json, intent.json, host state, segment, or response had been created.",
+      "specifications": [
+        {
+          "path": "evidence/round3/measurement-hosts/a-code-e1-resume1/spec.json",
+          "sha256": "bbc8ba8589502e8ce996fb972ecd09cbc853cf4471b2df1e9896b7ab405c4c7a"
+        },
+        {
+          "path": "evidence/round3/measurement-hosts/a-extract-e1-resume1/spec.json",
+          "sha256": "dfbbbfcd3bf540d3e69581ecbadf135b87305d157800f2d336295954ab8a23ee"
+        }
+      ],
+      "cloud_requests": 0
+    },
+    {
+      "job": "J1245",
+      "status": "failed_before_cloud_admission",
+      "candidates": [
+        {
+          "candidate_id": "a-extract-e3-lr03-bs1-r1",
+          "failure": {
+            "task": "T83",
+            "status": "failed",
+            "error_type": "GateError",
+            "phase": "mapped_profile",
+            "message": "The inherited mapped Azure CLI profile is missing"
+          },
+          "private_log_sha256": "c5918ac4efb3e2a74aa6c0aadb34c15f23ea67adc950789b2d4147258b4c1899",
+          "launcher_receipt": {
+            "task": "T83",
+            "candidate_id": "a-extract-e3-lr03-bs1-r1",
+            "started_at": "2026-12-14T06:56:02.447603+00:00",
+            "launcher_sha256": "a7e1b4e886eb6d744f65e9cb972e4d6435e5c5e93cad8c6f866f15f87906518c",
+            "attempts": 1,
+            "automatic_retry": false,
+            "exit_code": 1,
+            "status": "failed",
+            "finished_at": "2026-12-14T06:56:16.863434+00:00"
+          }
+        },
+        {
+          "candidate_id": "b-extract-e1-lr03-bs1-r1",
+          "failure": {
+            "task": "T83",
+            "status": "failed",
+            "error_type": "GateError",
+            "phase": "mapped_profile",
+            "message": "The inherited mapped Azure CLI profile is missing"
+          },
+          "private_log_sha256": "c5918ac4efb3e2a74aa6c0aadb34c15f23ea67adc950789b2d4147258b4c1899",
+          "launcher_receipt": {
+            "task": "T83",
+            "candidate_id": "b-extract-e1-lr03-bs1-r1",
+            "started_at": "2026-12-14T06:56:02.520571+00:00",
+            "launcher_sha256": "a7e1b4e886eb6d744f65e9cb972e4d6435e5c5e93cad8c6f866f15f87906518c",
+            "attempts": 1,
+            "automatic_retry": false,
+            "exit_code": 1,
+            "status": "failed",
+            "finished_at": "2026-12-14T06:56:15.414505+00:00"
+          }
+        }
+      ],
+      "cloud_requests": 0
+    }
+  ],
+  "cause": "The MCP durable-job launch did not inherit AZURE_CONFIG_DIR, which was already present in the working shell.",
+  "generic_bus_issue": "ABI-x-40",
+  "correction": "Launch durable jobs with the coordinator CLI from the already mapped shell. The group wrapper now rejects a missing profile before preflight.",
+  "replacements": {
+    "continuation": "J1247",
+    "untouched_validation": "J1248"
+  },
+  "profile_assigned_by_this_task": false,
+  "new_sign_in": false,
+  "model_or_inference_changed": false,
+  "registered_data_changed": false,
+  "previous_answer_replayed": false,
+  "deadline_renewed": false,
+  "result": "Replacement jobs were admitted. Host readiness, validation completeness and cleanup are separate receipts; no quality result is inferred."
+}

@@ -1,0 +1,42 @@
+{
+  "auth_attempts": 0,
+  "cloud_operations": 0,
+  "environment_variables_assigned": false,
+  "limitations": [
+    "Boolean inheritance test only; no credentials, permissions, queue availability or service behavior were exercised.",
+    "The original MCP failure is preserved; use the tested CLI route from the existing mapped shell for future workers."
+  ],
+  "observations": [
+    {
+      "checks": {
+        "auth_attempts": 0,
+        "azure_profile_matches_primary": false,
+        "azure_profile_present": false,
+        "cloud_operations": 0,
+        "environment_changed": false,
+        "subscription_matches_primary": false,
+        "tenant_matches_primary": false
+      },
+      "job": "J1701",
+      "route": "MCP start_job",
+      "sha256": "f33a60d5835e1d482aeb1b25e7ac5a36f46c1bc59f1d0685f99fa99eb0241382"
+    },
+    {
+      "checks": {
+        "auth_attempts": 0,
+        "azure_profile_matches_primary": true,
+        "azure_profile_present": true,
+        "cloud_operations": 0,
+        "environment_changed": false,
+        "subscription_matches_primary": true,
+        "tenant_matches_primary": true
+      },
+      "job": "J1702",
+      "route": "CLI tool start_job from already mapped supervised shell",
+      "sha256": "2e7a8faf5f6fea4790b80ca6466dd0d83d9cfeeee62b29f9841f1f8d637e6d07"
+    }
+  ],
+  "schema_version": 1,
+  "status": "supported_mapped_worker_route_verified",
+  "task": "T90"
+}

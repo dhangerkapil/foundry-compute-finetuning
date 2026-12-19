@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "pre-intent-rearm-after-verified-lookup-fix",
+  "at": "2026-12-14T01:24:52.683Z",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "failed_job": "J1163",
+  "reconciliation": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-pre-admission-reconciliation.json",
+    "sha256": "7d0df98ee7a01b17e800e2e53f27adab0bd4ec37881f5281d3e98430c0fc4adc"
+  },
+  "stop_archive": {
+    "path": "outputs/T83/failed-validation-J1163/stop.json",
+    "sha256": "8e43fea203597c10c048b614d5540edd463cbf13a80c52722b30ab03bc58cf6b"
+  },
+  "final_recheck": {
+    "local_host_files": [
+      "host.lock",
+      "stop.json"
+    ],
+    "public_host_files": [],
+    "local_validation_files": [
+      "lifecycle.lock"
+    ]
+  },
+  "source_correction": {
+    "path": "evidence/round3/measurement-readiness/validation-lifecycle-checks.json",
+    "sha256": "960e3f199f6a3db5db06c66e75741b8e87c57a9535e546b608bef1988bc879a9"
+  },
+  "action": "Archived only the pre-intent stop marker after independent no-dispatch verification and exact-target absence. Failed receipts and locks remain. Commit corrected source before new admission; ordinary validation preflight remains authoritative.",
+  "status": "rearm_prepared",
+  "hosting_puts_in_reconciliation": 0,
+  "inference_requests_in_reconciliation": 0,
+  "undo": "Before a new host intent exists, restore this exact stop marker. Once a host is admitted, use its owned cleanup and fixed deadline; do not restore or renew the lifecycle."
+}

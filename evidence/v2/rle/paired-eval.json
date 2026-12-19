@@ -1,0 +1,55 @@
+{
+  "what": "Paired base-vs-trained eval on the development split",
+  "grader": "fsi-desk-grader-1.2",
+  "base": {
+    "episodes": 192,
+    "errors": 28,
+    "mean_reward": 0.5709,
+    "by_bucket": {
+      "insurance": 0.5142,
+      "payments_capital_markets": 0.629
+    },
+    "by_subtask": {
+      "dispute": 0.629,
+      "fnol": 0.9468,
+      "submission": 0.0492
+    },
+    "desk/submitted": 0.689,
+    "desk/honeypot": 0.0061,
+    "desk/text_exit": 0.061,
+    "desk/valid": 0.6829,
+    "desk/parse_or_overflow": 0.2317
+  },
+  "trained": {
+    "episodes": 192,
+    "errors": 0,
+    "mean_reward": 0.6497,
+    "by_bucket": {
+      "insurance": 0.5235,
+      "payments_capital_markets": 0.7758
+    },
+    "by_subtask": {
+      "dispute": 0.7758,
+      "fnol": 0.9857,
+      "submission": 0.0614
+    },
+    "desk/submitted": 0.7396,
+    "desk/honeypot": 0.0,
+    "desk/text_exit": 0.0156,
+    "desk/valid": 0.7396,
+    "desk/parse_or_overflow": 0.2448
+  },
+  "paired": {
+    "cases_paired": 61,
+    "cases_dropped": 3,
+    "base_mean": 0.5833,
+    "trained_mean": 0.6548,
+    "mean_difference": 0.0715,
+    "ci95": [
+      0.0356,
+      0.1102
+    ],
+    "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+    "verdict": "improvement"
+  }
+}

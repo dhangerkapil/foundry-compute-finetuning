@@ -1,0 +1,1278 @@
+{
+ "task": "T92 D1 (Agent Optimizer on a fine-tuned MAI deployment)",
+ "optimization_model": {
+  "name": "fsi-mai03-optmodel-92a",
+  "model": "gpt-5.4",
+  "model_version": "2026-03-05",
+  "model_format": "OpenAI",
+  "sku": "GlobalStandard",
+  "capacity": 100,
+  "delete_by": "2026-12-15T18:11:15+00:00",
+  "intent_at": "2026-12-15T16:41:15+00:00",
+  "created_at": "2026-12-15T16:41:56.1814144Z",
+  "state": "Succeeded"
+ },
+ "agent_create": {
+  "at": "2026-12-15T16:45:25+00:00",
+  "request_body": {
+   "name": "fsi-mai03-optagent-92a",
+   "definition": {
+    "kind": "prompt",
+    "model": "fsi-mai03-agent-92a",
+    "instructions": "You are a helpful customer support agent."
+   }
+  },
+  "method": "POST",
+  "path": "agents?api-version=v1",
+  "status": 200,
+  "request_id": "b1e70185dd19224eb53d1945079a6a1a",
+  "operation_location": false,
+  "body": {
+   "object": "agent",
+   "id": "fsi-mai03-optagent-92a",
+   "name": "fsi-mai03-optagent-92a",
+   "state": "enabled",
+   "configuration_state": "enabled",
+   "versions": {
+    "latest": {
+     "metadata": {},
+     "object": "agent.version",
+     "id": "fsi-mai03-optagent-92a:1",
+     "name": "fsi-mai03-optagent-92a",
+     "version": "1",
+     "description": "",
+     "created_at": 1797353120,
+     "definition": {
+      "kind": "prompt",
+      "model": "fsi-mai03-agent-92a",
+      "instructions": "You are a helpful customer support agent."
+     },
+     "draft": false,
+     "status": "active",
+     "instance_identity": {
+      "principal_id": "<redacted>",
+      "client_id": "<redacted>"
+     },
+     "blueprint": {
+      "principal_id": "<redacted>",
+      "client_id": "<redacted>"
+     },
+     "blueprint_reference": {
+      "type": "ManagedAgentIdentityBlueprint",
+      "blueprint_id": "fsi-mai03-optagent-92a-40f8c"
+     },
+     "agent_guid": "<redacted>"
+    }
+   },
+   "agent_endpoint": {
+    "version_selector": {
+     "version_selection_rules": [
+      {
+       "type": "FixedRatio",
+       "agent_version": "@latest",
+       "traffic_percentage": 100
+      }
+     ]
+    },
+    "protocols": [
+     "responses"
+    ],
+    "protocol_configuration": {
+     "responses": {}
+    },
+    "authorization_schemes": [
+     {
+      "type": "Entra",
+      "isolation_key_source": {
+       "kind": "Entra"
+      }
+     }
+    ]
+   },
+   "instance_identity": {
+    "principal_id": "<redacted>",
+    "client_id": "<redacted>"
+   },
+   "blueprint": {
+    "principal_id": "<redacted>",
+    "client_id": "<redacted>"
+   },
+   "blueprint_reference": {
+    "type": "ManagedAgentIdentityBlueprint",
+    "blueprint_id": "fsi-mai03-optagent-92a-40f8c"
+   }
+  }
+ },
+ "started_at": "2026-12-15T16:46:05+00:00",
+ "agent": "fsi-mai03-optagent-92a",
+ "agent_model_deployment": "fsi-mai03-agent-92a",
+ "agent_model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+ "optimization_and_eval_model_deployment": "fsi-mai03-optmodel-92a",
+ "watch_minutes": 30,
+ "request_body": {
+  "target_configuration": {
+   "type": "foundry_agent",
+   "name": "fsi-mai03-optagent-92a"
+  },
+  "optimization_model_configuration": {
+   "model": "fsi-mai03-optmodel-92a"
+  },
+  "optimization_configuration": {
+   "type": "agent_optimization",
+   "evaluation_configuration": {
+    "training_set": {
+     "type": "target_completion",
+     "source": {
+      "type": "inline",
+      "test_cases": [
+       {
+        "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it.",
+        "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store."
+       },
+       {
+        "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW.",
+        "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation."
+       },
+       {
+        "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?",
+        "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician."
+       }
+      ]
+     }
+    },
+    "evaluators": [
+     {
+      "name": "builtin.task_completion"
+     }
+    ],
+    "evaluation_model": {
+     "model": "fsi-mai03-optmodel-92a"
+    }
+   },
+   "candidate_search_configuration": {
+    "max_candidates": 1
+   },
+   "baseline_agent_configuration": {
+    "system_prompt": "You are a helpful customer support agent.",
+    "current_model": "fsi-mai03-agent-92a"
+   },
+   "agent_optimization_space": {
+    "target_attributes": [
+     "instructions"
+    ]
+   }
+  }
+ },
+ "requests": [
+  {
+   "method": "GET",
+   "path": "agents/fsi-mai03-optagent-92a?api-version=v1",
+   "status": 200,
+   "request_id": "a7f945a86d46a43c7770e1e75e7aef09",
+   "operation_location": false,
+   "body": {
+    "object": "agent",
+    "id": "fsi-mai03-optagent-92a",
+    "name": "fsi-mai03-optagent-92a",
+    "state": "enabled",
+    "configuration_state": "enabled",
+    "versions": {
+     "latest": {
+      "metadata": {},
+      "object": "agent.version",
+      "id": "fsi-mai03-optagent-92a:1",
+      "name": "fsi-mai03-optagent-92a",
+      "version": "1",
+      "description": "",
+      "created_at": 1797353120,
+      "definition": {
+       "kind": "prompt",
+       "model": "fsi-mai03-agent-92a",
+       "instructions": "You are a helpful customer support agent."
+      },
+      "draft": false,
+      "status": "active",
+      "instance_identity": {
+       "principal_id": "<redacted>",
+       "client_id": "<redacted>"
+      },
+      "blueprint": {
+       "principal_id": "<redacted>",
+       "client_id": "<redacted>"
+      },
+      "blueprint_reference": {
+       "type": "ManagedAgentIdentityBlueprint",
+       "blueprint_id": "fsi-mai03-optagent-92a-40f8c"
+      },
+      "agent_guid": "<redacted>"
+     }
+    },
+    "agent_endpoint": {
+     "version_selector": {
+      "version_selection_rules": [
+       {
+        "type": "FixedRatio",
+        "agent_version": "@latest",
+        "traffic_percentage": 100
+       }
+      ]
+     },
+     "protocols": [
+      "responses"
+     ],
+     "protocol_configuration": {
+      "responses": {}
+     },
+     "authorization_schemes": [
+      {
+       "type": "Entra",
+       "isolation_key_source": {
+        "kind": "Entra"
+       }
+      }
+     ],
+     "publish_approval_status": "not_published"
+    },
+    "instance_identity": {
+     "principal_id": "<redacted>",
+     "client_id": "<redacted>"
+    },
+    "blueprint": {
+     "principal_id": "<redacted>",
+     "client_id": "<redacted>"
+    },
+    "blueprint_reference": {
+     "type": "ManagedAgentIdentityBlueprint",
+     "blueprint_id": "fsi-mai03-optagent-92a-40f8c"
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "agent_optimization_jobs?api-version=v1",
+   "status": 201,
+   "request_id": "e7a5b01c-7706-4fdc-b6b0-ec3247579b98",
+   "operation_location": true,
+   "body": {
+    "id": "opt_3de7ac864b4e429986f700deaacc638c",
+    "status": "queued",
+    "target_configuration": {
+     "type": "foundry_agent",
+     "name": "fsi-mai03-optagent-92a"
+    },
+    "optimization_model_configuration": {
+     "model": "fsi-mai03-optmodel-92a"
+    },
+    "optimization_configuration": {
+     "type": "agent_optimization",
+     "evaluation_configuration": {
+      "training_set": {
+       "type": "target_completion",
+       "source": {
+        "type": "inline",
+        "test_cases": [
+         {
+          "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it.",
+          "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store."
+         },
+         {
+          "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW.",
+          "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation."
+         },
+         {
+          "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?",
+          "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician."
+         }
+        ]
+       }
+      },
+      "evaluators": [
+       {
+        "name": "builtin.task_completion"
+       }
+      ],
+      "evaluation_model": {
+       "model": "fsi-mai03-optmodel-92a"
+      }
+     },
+     "candidate_search_configuration": {
+      "max_candidates": 1
+     },
+     "baseline_agent_configuration": {
+      "system_prompt": "You are a helpful customer support agent.",
+      "current_model": "fsi-mai03-agent-92a"
+     },
+     "agent_optimization_space": {
+      "target_attributes": [
+       "instructions"
+      ]
+     }
+    },
+    "run_duration_ms": 0,
+    "created_at": 1797353236,
+    "updated_at": 1797353236
+   },
+   "sent_at": "2026-12-15T16:47:21+00:00"
+  }
+ ],
+ "polls": [
+  {
+   "at": "2026-12-15T16:47:52+00:00",
+   "http": 200,
+   "status": "in_progress"
+  },
+  {
+   "at": "2026-12-15T16:48:24+00:00",
+   "http": 200,
+   "status": "in_progress"
+  },
+  {
+   "at": "2026-12-15T16:48:56+00:00",
+   "http": 200,
+   "status": "failed"
+  }
+ ],
+ "job_id": "opt_3de7ac864b4e429986f700deaacc638c",
+ "last_job": {
+  "method": "GET",
+  "path": "agent_optimization_jobs/opt_3de7ac864b4e429986f700deaacc638c?api-version=v1",
+  "status": 200,
+  "request_id": "60ef7af4-29b0-4ecc-9609-d05db7a7c665",
+  "operation_location": false,
+  "body": {
+   "id": "opt_3de7ac864b4e429986f700deaacc638c",
+   "status": "failed",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   },
+   "target_configuration": {
+    "type": "foundry_agent",
+    "name": "fsi-mai03-optagent-92a",
+    "version": "1"
+   },
+   "optimization_model_configuration": {
+    "model": "fsi-mai03-optmodel-92a"
+   },
+   "optimization_configuration": {
+    "type": "agent_optimization",
+    "goal": "improve_quality",
+    "evaluation_configuration": {
+     "training_set": {
+      "type": "target_completion",
+      "source": {
+       "type": "dataset_reference",
+       "name": "opt-inline-bd78bdac1a3f47289efb34aa58a7cc64",
+       "version": "1"
+      }
+     },
+     "evaluators": [
+      {
+       "name": "task_completion"
+      }
+     ],
+     "evaluation_model": {
+      "model": "fsi-mai03-optmodel-92a"
+     }
+    },
+    "candidate_search_configuration": {
+     "max_candidates": 1
+    },
+    "baseline_agent_configuration": {
+     "system_prompt": "You are a helpful customer support agent.",
+     "skills": [],
+     "tools": []
+    },
+    "agent_optimization_space": {
+     "target_attributes": [
+      "instructions"
+     ]
+    }
+   },
+   "result": {
+    "candidate_summary": {
+     "completed_candidate_count": 0,
+     "baseline_id": "cand_opt_3de7ac864b4e429986f700deaacc638c_0000"
+    },
+    "token_usage": [],
+    "latency_metrics": []
+   },
+   "activity_progress": {
+    "tracking_status": "available",
+    "activities": [
+     {
+      "id": "create_optimization_job",
+      "attempt_number": 1,
+      "order": 0,
+      "title": "Create optimization job",
+      "status": "completed",
+      "started_at": 1797353236,
+      "completed_at": 1797353236,
+      "duration_ms": 103,
+      "detail_markdown": "Create an optimization job for the requested strategy.",
+      "references": []
+     },
+     {
+      "id": "prepare_for_optimization",
+      "attempt_number": 1,
+      "order": 1,
+      "title": "Prepare for optimization",
+      "status": "completed",
+      "started_at": 1797353251,
+      "completed_at": 1797353252,
+      "duration_ms": 618,
+      "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+      "references": []
+     },
+     {
+      "id": "run_optimization",
+      "attempt_number": 1,
+      "order": 2,
+      "title": "Run optimization",
+      "status": "failed",
+      "started_at": 1797353252,
+      "completed_at": 1797353330,
+      "duration_ms": 78725,
+      "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.\n\n**Execution notes**\n- Event 1\\: Baseline cand\\_opt\\_3de7ac864b4e429986f700deaacc638c\\_0000\\: Did not complete \\(candidate\\_evaluation\\_failed\\)\\. Candidate evaluation could not complete\\. Check the evaluation run for evaluator or simulation errors\\. [View evaluation run](activity-ref:event_1_evaluation_1) [View evaluation run](activity-ref:event_1_evaluation_2)",
+      "references": [
+       {
+        "type": "evaluation",
+        "evaluation_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "run_id": "evalrun_52fbe66dde9e4636b30f8c668782a747",
+        "key": "event_1_evaluation_1"
+       },
+       {
+        "type": "evaluation",
+        "evaluation_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "run_id": "evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+        "key": "event_1_evaluation_2"
+       }
+      ],
+      "error_code": "optimization_failed",
+      "error_message": "Optimization could not complete."
+     },
+     {
+      "id": "complete_job",
+      "attempt_number": 1,
+      "order": 3,
+      "title": "Job completion",
+      "status": "failed",
+      "started_at": 1797353330,
+      "completed_at": 1797353330,
+      "duration_ms": 0,
+      "detail_markdown": "Optimization job failed. See the job error for details.\n\n**Execution notes**\n- Ignored optimization\\_config key\\(s\\) \\[system\\_prompt\\, model\\] for prompt agent \\'fsi\\-mai03\\-optagent\\-92a\\@latest\\'\\: the agent\\'s origin definition is authoritative for instructions\\, model\\, and tools\\. Provide model\\_search\\_space to optimize the model\\.",
+      "references": []
+     }
+    ],
+    "updated_at": 1797353330,
+    "observed_at": 1797353331
+   },
+   "warnings": [
+    "Ignored optimization_config key(s) [system_prompt, model] for prompt agent 'fsi-mai03-optagent-92a@latest': the agent's origin definition is authoritative for instructions, model, and tools. Provide model_search_space to optimize the model."
+   ],
+   "run_duration_ms": 0,
+   "created_at": 1797353236,
+   "updated_at": 1797353330
+  }
+ },
+ "candidates": {
+  "method": "GET",
+  "path": "agent_optimization_jobs/opt_3de7ac864b4e429986f700deaacc638c/candidates?api-version=v1",
+  "status": 200,
+  "request_id": "8a79e44b-23c9-44a5-a4e4-13e2161c0cf8",
+  "operation_location": false,
+  "body": {
+   "data": [
+    {
+     "candidate_id": "cand_opt_3de7ac864b4e429986f700deaacc638c_0000",
+     "job_id": "opt_3de7ac864b4e429986f700deaacc638c",
+     "name": "baseline",
+     "status": "failed",
+     "error": {
+      "code": "candidate_evaluation_failed",
+      "message": "Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors."
+     },
+     "started_at": 1797353253
+    }
+   ],
+   "first_id": "cand_opt_3de7ac864b4e429986f700deaacc638c_0000",
+   "last_id": "cand_opt_3de7ac864b4e429986f700deaacc638c_0000",
+   "has_more": false
+  }
+ },
+ "finished_at": "2026-12-15T16:48:56+00:00",
+ "outcome": "failed",
+ "diagnosis": {
+  "at": "2026-12-15T16:51:36+00:00",
+  "evaluation_runs": [
+   {
+    "ref": {
+     "type": "evaluation",
+     "evaluation_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+     "run_id": "evalrun_52fbe66dde9e4636b30f8c668782a747",
+     "key": "event_1_evaluation_1"
+    },
+    "run": {
+     "method": "GET",
+     "path": "openai/v1/evals/eval_7db58784ad094a3eb724c43aaad68ec5/runs/evalrun_52fbe66dde9e4636b30f8c668782a747",
+     "status": 200,
+     "request_id": "7dc20392-54a3-429d-91e2-8c55a8f796f1",
+     "operation_location": false,
+     "body": {
+      "object": "eval.run",
+      "created_at": 1797353258,
+      "modified_at": 1797353276,
+      "duration": "PT16.0328401S",
+      "created_by": null,
+      "id": "evalrun_52fbe66dde9e4636b30f8c668782a747",
+      "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+      "status": "completed",
+      "data_source": {
+       "type": "azure_ai_target_completions",
+       "input_messages": {
+        "type": "template",
+        "template": [
+         {
+          "role": "user",
+          "content": "{{item.query}}",
+          "type": "message"
+         }
+        ]
+       },
+       "source": {
+        "type": "file_content",
+        "content": [
+         {
+          "item": {
+           "item_id": 0,
+           "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it.",
+           "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store."
+          }
+         },
+         {
+          "item": {
+           "item_id": 1,
+           "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW.",
+           "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation."
+          }
+         },
+         {
+          "item": {
+           "item_id": 2,
+           "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?",
+           "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician."
+          }
+         }
+        ]
+       },
+       "target": {
+        "type": "azure_ai_agent",
+        "name": "fsi-mai03-optagent-92a",
+        "version": "draft-1797353253384",
+        "tool_descriptions": []
+       },
+       "item_generation_params": {
+        "type": "target_completions",
+        "max_concurrency": 1
+       }
+      },
+      "metadata": {
+       "trigger_type": "oneoff"
+      },
+      "properties": {
+       "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+       "runType": "eval_run",
+       "_azureml.evaluation_run": "evaluation.service",
+       "_azureml.evaluate_artifacts": "[{\"path\": \"instance_results.jsonl\", \"type\": \"table\"}]",
+       "resolved_evaluator_versions": "{\"task_completion\":\"22\"}",
+       "DataSourceType": "TargetCompletions",
+       "TargetType": "AzureAIAgent",
+       "job_logs": "azureai://accounts/<account>/projects/<project>/evaluationresults/eval-result-evalrun_52fbe66dde9e4636b30f8c668782a747-SHZY/versions/1"
+      },
+      "name": "baseline",
+      "report_url": "https://ai.azure.com/nextgen/r/<subscription>,<rg>,,<account>,<project>/build/evaluations/eval_7db58784ad094a3eb724c43aaad68ec5/run/evalrun_52fbe66dde9e4636b30f8c668782a747",
+      "result_counts": {
+       "total": 3,
+       "passed": 0,
+       "failed": 0,
+       "errored": 3,
+       "skipped": 0
+      },
+      "per_model_usage": [],
+      "per_testing_criteria_results": [
+       {
+        "testing_criteria": "task_completion",
+        "passed": 0,
+        "failed": 0,
+        "errored": 3,
+        "skipped": 0
+       }
+      ],
+      "error": null
+     }
+    },
+    "items": {
+     "method": "GET",
+     "path": "openai/v1/evals/eval_7db58784ad094a3eb724c43aaad68ec5/runs/evalrun_52fbe66dde9e4636b30f8c668782a747/output_items?limit=3",
+     "status": 200,
+     "request_id": "32c949af-597c-4f48-9072-1fca6bc63e5a",
+     "operation_location": false,
+     "body": {
+      "data": [
+       {
+        "object": "eval.run.output_item",
+        "id": "1",
+        "run_id": "evalrun_52fbe66dde9e4636b30f8c668782a747",
+        "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "created_at": 1797353270,
+        "status": "completed",
+        "datasource_item_id": 0,
+        "datasource_item": {
+         "item_id": 0,
+         "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it.",
+         "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store.",
+         "sample.output_text": null,
+         "response_id": null,
+         "agent_id": "fsi-mai03-optagent-92a:draft-1797353253384",
+         "agent_name": "fsi-mai03-optagent-92a",
+         "agent_version": "draft-1797353253384",
+         "conversation_id": null,
+         "previous_response_id": null,
+         "sample.tool_calls": [],
+         "sample.tool_definitions": [],
+         "sample.output_items": [],
+         "trace_id": "",
+         "span_id": ""
+        },
+        "results": [
+         {
+          "type": "azure_ai_evaluator",
+          "name": "task_completion",
+          "metric": "task_completion",
+          "score": null,
+          "label": null,
+          "reason": null,
+          "threshold": null,
+          "passed": null,
+          "status": "error",
+          "sample": {
+           "error": {
+            "code": "TARGET_INVOCATION_FAILED",
+            "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'f4d900766478171ca2e57f81f0cfc935'}}"
+           }
+          }
+         }
+        ],
+        "sample": {
+         "error": {
+          "code": "TARGET_INVOCATION_FAILED",
+          "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'f4d900766478171ca2e57f81f0cfc935'}}"
+         },
+         "finish_reason": "",
+         "input": [],
+         "max_completion_tokens": null,
+         "model": "",
+         "output": [],
+         "seed": null,
+         "temperature": null,
+         "top_p": null,
+         "usage": null,
+         "latency_ms": null
+        }
+       },
+       {
+        "object": "eval.run.output_item",
+        "id": "2",
+        "run_id": "evalrun_52fbe66dde9e4636b30f8c668782a747",
+        "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "created_at": 1797353270,
+        "status": "completed",
+        "datasource_item_id": 1,
+        "datasource_item": {
+         "item_id": 1,
+         "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW.",
+         "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation.",
+         "sample.output_text": null,
+         "response_id": null,
+         "agent_id": "fsi-mai03-optagent-92a:draft-1797353253384",
+         "agent_name": "fsi-mai03-optagent-92a",
+         "agent_version": "draft-1797353253384",
+         "conversation_id": null,
+         "previous_response_id": null,
+         "sample.tool_calls": [],
+         "sample.tool_definitions": [],
+         "sample.output_items": [],
+         "trace_id": "",
+         "span_id": ""
+        },
+        "results": [
+         {
+          "type": "azure_ai_evaluator",
+          "name": "task_completion",
+          "metric": "task_completion",
+          "score": null,
+          "label": null,
+          "reason": null,
+          "threshold": null,
+          "passed": null,
+          "status": "error",
+          "sample": {
+           "error": {
+            "code": "TARGET_INVOCATION_FAILED",
+            "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'c47132834a2a606ffc8f64fcfb17a179'}}"
+           }
+          }
+         }
+        ],
+        "sample": {
+         "error": {
+          "code": "TARGET_INVOCATION_FAILED",
+          "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'c47132834a2a606ffc8f64fcfb17a179'}}"
+         },
+         "finish_reason": "",
+         "input": [],
+         "max_completion_tokens": null,
+         "model": "",
+         "output": [],
+         "seed": null,
+         "temperature": null,
+         "top_p": null,
+         "usage": null,
+         "latency_ms": null
+        }
+       },
+       {
+        "object": "eval.run.output_item",
+        "id": "3",
+        "run_id": "evalrun_52fbe66dde9e4636b30f8c668782a747",
+        "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "created_at": 1797353270,
+        "status": "completed",
+        "datasource_item_id": 2,
+        "datasource_item": {
+         "item_id": 2,
+         "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?",
+         "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician.",
+         "sample.output_text": null,
+         "response_id": null,
+         "agent_id": "fsi-mai03-optagent-92a:draft-1797353253384",
+         "agent_name": "fsi-mai03-optagent-92a",
+         "agent_version": "draft-1797353253384",
+         "conversation_id": null,
+         "previous_response_id": null,
+         "sample.tool_calls": [],
+         "sample.tool_definitions": [],
+         "sample.output_items": [],
+         "trace_id": "",
+         "span_id": ""
+        },
+        "results": [
+         {
+          "type": "azure_ai_evaluator",
+          "name": "task_completion",
+          "metric": "task_completion",
+          "score": null,
+          "label": null,
+          "reason": null,
+          "threshold": null,
+          "passed": null,
+          "status": "error",
+          "sample": {
+           "error": {
+            "code": "TARGET_INVOCATION_FAILED",
+            "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': '6e45807f78311c126b499f3682823c84'}}"
+           }
+          }
+         }
+        ],
+        "sample": {
+         "error": {
+          "code": "TARGET_INVOCATION_FAILED",
+          "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': '6e45807f78311c126b499f3682823c84'}}"
+         },
+         "finish_reason": "",
+         "input": [],
+         "max_completion_tokens": null,
+         "model": "",
+         "output": [],
+         "seed": null,
+         "temperature": null,
+         "top_p": null,
+         "usage": null,
+         "latency_ms": null
+        }
+       }
+      ],
+      "first_id": "1",
+      "last_id": "3",
+      "has_more": false
+     }
+    }
+   },
+   {
+    "ref": {
+     "type": "evaluation",
+     "evaluation_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+     "run_id": "evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+     "key": "event_1_evaluation_2"
+    },
+    "run": {
+     "method": "GET",
+     "path": "openai/v1/evals/eval_7db58784ad094a3eb724c43aaad68ec5/runs/evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+     "status": 200,
+     "request_id": "57a666eb-c29e-4d29-b7dd-5195574e51bb",
+     "operation_location": false,
+     "body": {
+      "object": "eval.run",
+      "created_at": 1797353306,
+      "modified_at": 1797353331,
+      "duration": "PT21.4067897S",
+      "created_by": null,
+      "id": "evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+      "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+      "status": "completed",
+      "data_source": {
+       "type": "azure_ai_target_completions",
+       "input_messages": {
+        "type": "template",
+        "template": [
+         {
+          "role": "user",
+          "content": "{{item.query}}",
+          "type": "message"
+         }
+        ]
+       },
+       "source": {
+        "type": "file_content",
+        "content": [
+         {
+          "item": {
+           "item_id": 0,
+           "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it.",
+           "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store."
+          }
+         },
+         {
+          "item": {
+           "item_id": 1,
+           "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW.",
+           "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation."
+          }
+         },
+         {
+          "item": {
+           "item_id": 2,
+           "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?",
+           "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician."
+          }
+         }
+        ]
+       },
+       "target": {
+        "type": "azure_ai_agent",
+        "name": "fsi-mai03-optagent-92a",
+        "version": "draft-1797353253384",
+        "tool_descriptions": []
+       },
+       "item_generation_params": {
+        "type": "target_completions",
+        "max_concurrency": 1
+       }
+      },
+      "metadata": {
+       "trigger_type": "oneoff"
+      },
+      "properties": {
+       "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+       "runType": "eval_run",
+       "_azureml.evaluation_run": "evaluation.service",
+       "_azureml.evaluate_artifacts": "[{\"path\": \"instance_results.jsonl\", \"type\": \"table\"}]",
+       "resolved_evaluator_versions": "{\"task_completion\":\"22\"}",
+       "DataSourceType": "TargetCompletions",
+       "TargetType": "AzureAIAgent",
+       "job_logs": "azureai://accounts/<account>/projects/<project>/evaluationresults/eval-result-evalrun_f15c3ae548f74a1d8cfa713d80ad27e7-VQXY/versions/1"
+      },
+      "name": "baseline_retry",
+      "report_url": "https://ai.azure.com/nextgen/r/<subscription>,<rg>,,<account>,<project>/build/evaluations/eval_7db58784ad094a3eb724c43aaad68ec5/run/evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+      "result_counts": {
+       "total": 3,
+       "passed": 0,
+       "failed": 0,
+       "errored": 3,
+       "skipped": 0
+      },
+      "per_model_usage": [],
+      "per_testing_criteria_results": [
+       {
+        "testing_criteria": "task_completion",
+        "passed": 0,
+        "failed": 0,
+        "errored": 3,
+        "skipped": 0
+       }
+      ],
+      "error": null
+     }
+    },
+    "items": {
+     "method": "GET",
+     "path": "openai/v1/evals/eval_7db58784ad094a3eb724c43aaad68ec5/runs/evalrun_f15c3ae548f74a1d8cfa713d80ad27e7/output_items?limit=3",
+     "status": 200,
+     "request_id": "813c9f04-337d-4a82-93de-643a86e38d61",
+     "operation_location": false,
+     "body": {
+      "data": [
+       {
+        "object": "eval.run.output_item",
+        "id": "1",
+        "run_id": "evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+        "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "created_at": 1797353324,
+        "status": "completed",
+        "datasource_item_id": 0,
+        "datasource_item": {
+         "item_id": 0,
+         "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it.",
+         "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store.",
+         "sample.output_text": null,
+         "response_id": null,
+         "agent_id": "fsi-mai03-optagent-92a:draft-1797353253384",
+         "agent_name": "fsi-mai03-optagent-92a",
+         "agent_version": "draft-1797353253384",
+         "conversation_id": null,
+         "previous_response_id": null,
+         "sample.tool_calls": [],
+         "sample.tool_definitions": [],
+         "sample.output_items": [],
+         "trace_id": "",
+         "span_id": ""
+        },
+        "results": [
+         {
+          "type": "azure_ai_evaluator",
+          "name": "task_completion",
+          "metric": "task_completion",
+          "score": null,
+          "label": null,
+          "reason": null,
+          "threshold": null,
+          "passed": null,
+          "status": "error",
+          "sample": {
+           "error": {
+            "code": "TARGET_INVOCATION_FAILED",
+            "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'ce7a736ed109658216bcc88dd17aca00'}}"
+           }
+          }
+         }
+        ],
+        "sample": {
+         "error": {
+          "code": "TARGET_INVOCATION_FAILED",
+          "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'ce7a736ed109658216bcc88dd17aca00'}}"
+         },
+         "finish_reason": "",
+         "input": [],
+         "max_completion_tokens": null,
+         "model": "",
+         "output": [],
+         "seed": null,
+         "temperature": null,
+         "top_p": null,
+         "usage": null,
+         "latency_ms": null
+        }
+       },
+       {
+        "object": "eval.run.output_item",
+        "id": "2",
+        "run_id": "evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+        "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "created_at": 1797353324,
+        "status": "completed",
+        "datasource_item_id": 1,
+        "datasource_item": {
+         "item_id": 1,
+         "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW.",
+         "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation.",
+         "sample.output_text": null,
+         "response_id": null,
+         "agent_id": "fsi-mai03-optagent-92a:draft-1797353253384",
+         "agent_name": "fsi-mai03-optagent-92a",
+         "agent_version": "draft-1797353253384",
+         "conversation_id": null,
+         "previous_response_id": null,
+         "sample.tool_calls": [],
+         "sample.tool_definitions": [],
+         "sample.output_items": [],
+         "trace_id": "",
+         "span_id": ""
+        },
+        "results": [
+         {
+          "type": "azure_ai_evaluator",
+          "name": "task_completion",
+          "metric": "task_completion",
+          "score": null,
+          "label": null,
+          "reason": null,
+          "threshold": null,
+          "passed": null,
+          "status": "error",
+          "sample": {
+           "error": {
+            "code": "TARGET_INVOCATION_FAILED",
+            "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': '1b725960f13acea905052944e35f9c50'}}"
+           }
+          }
+         }
+        ],
+        "sample": {
+         "error": {
+          "code": "TARGET_INVOCATION_FAILED",
+          "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': '1b725960f13acea905052944e35f9c50'}}"
+         },
+         "finish_reason": "",
+         "input": [],
+         "max_completion_tokens": null,
+         "model": "",
+         "output": [],
+         "seed": null,
+         "temperature": null,
+         "top_p": null,
+         "usage": null,
+         "latency_ms": null
+        }
+       },
+       {
+        "object": "eval.run.output_item",
+        "id": "3",
+        "run_id": "evalrun_f15c3ae548f74a1d8cfa713d80ad27e7",
+        "eval_id": "eval_7db58784ad094a3eb724c43aaad68ec5",
+        "created_at": 1797353324,
+        "status": "completed",
+        "datasource_item_id": 2,
+        "datasource_item": {
+         "item_id": 2,
+         "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?",
+         "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician.",
+         "sample.output_text": null,
+         "response_id": null,
+         "agent_id": "fsi-mai03-optagent-92a:draft-1797353253384",
+         "agent_name": "fsi-mai03-optagent-92a",
+         "agent_version": "draft-1797353253384",
+         "conversation_id": null,
+         "previous_response_id": null,
+         "sample.tool_calls": [],
+         "sample.tool_definitions": [],
+         "sample.output_items": [],
+         "trace_id": "",
+         "span_id": ""
+        },
+        "results": [
+         {
+          "type": "azure_ai_evaluator",
+          "name": "task_completion",
+          "metric": "task_completion",
+          "score": null,
+          "label": null,
+          "reason": null,
+          "threshold": null,
+          "passed": null,
+          "status": "error",
+          "sample": {
+           "error": {
+            "code": "TARGET_INVOCATION_FAILED",
+            "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'c58153013b1cc306bbf2c9491fa809dd'}}"
+           }
+          }
+         }
+        ],
+        "sample": {
+         "error": {
+          "code": "TARGET_INVOCATION_FAILED",
+          "message": "(UserError) Error code: 400 - {'error': {'message': \"The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.\", 'type': 'invalid_request_error', 'param': 'model', 'code': 'model_not_found', 'request_id': 'c58153013b1cc306bbf2c9491fa809dd'}}"
+         },
+         "finish_reason": "",
+         "input": [],
+         "max_completion_tokens": null,
+         "model": "",
+         "output": [],
+         "seed": null,
+         "temperature": null,
+         "top_p": null,
+         "usage": null,
+         "latency_ms": null
+        }
+       }
+      ],
+      "first_id": "1",
+      "last_id": "3",
+      "has_more": false
+     }
+    }
+   }
+  ],
+  "direct": [
+   {
+    "what": "the prompt agent through its Responses endpoint",
+    "method": "POST",
+    "path": "agents/fsi-mai03-optagent-92a/endpoint/protocols/openai/responses?api-version=v1",
+    "status": 400,
+    "request_id": "8af3b66a-971f-49ef-869d-6a8145f114d3",
+    "operation_location": false,
+    "body": {
+     "error": {
+      "message": "The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.",
+      "type": "invalid_request_error",
+      "param": "model",
+      "code": "model_not_found",
+      "request_id": "143752c47dd3f10c4c884b06cedd3410"
+     }
+    }
+   },
+   {
+    "what": "the agent's model deployment through the Responses API",
+    "method": "POST",
+    "path": "openai/v1/responses",
+    "status": 400,
+    "request_id": "dc831646-2cd3-42b6-9553-092c62982e9d",
+    "operation_location": false,
+    "body": {
+     "error": {
+      "message": "The requested model 'MAI-Code-1.1-Flash-2026-09-15' with deployment name gpt-5 is not supported with the Responses API.",
+      "type": "invalid_request_error",
+      "param": "model",
+      "code": "model_not_found",
+      "request_id": "5a7f63c807dd8311f21d3e3ba1b07676"
+     }
+    }
+   },
+   {
+    "what": "the agent's model deployment through Chat Completions",
+    "method": "POST",
+    "path": "openai/v1/chat/completions",
+    "status": 200,
+    "request_id": "553a464c-a336-430a-bd88-97d8953f06e6",
+    "operation_location": false,
+    "body": {
+     "choices": [
+      {
+       "content_filter_results": {
+        "hate": {
+         "filtered": false,
+         "severity": "safe"
+        },
+        "protected_material_code": {
+         "detected": false,
+         "filtered": false
+        },
+        "protected_material_text": {
+         "detected": false,
+         "filtered": false
+        },
+        "self_harm": {
+         "filtered": false,
+         "severity": "safe"
+        },
+        "sexual": {
+         "filtered": false,
+         "severity": "safe"
+        },
+        "violence": {
+         "filtered": false,
+         "severity": "safe"
+        }
+       },
+       "finish_reason": "stop",
+       "index": 0,
+       "logprobs": null,
+       "message": {
+        "annotations": [],
+        "content": "If it’s only been two weeks and it’s disconnecting from WiFi every few hours, you likely have a valid return or exchange claim, especially if it’s a brand-new product that’s not working as expected.\n\nHere’s the quickest way to handle it:\n\n- Check the return window\n  - Look at your receipt or the retailer’s return policy.\n  - Most stores allow returns or exchanges for defective items within 14–30 days.\n\n- Before you return it, do a quick sanity check\n  - Restart the thermostat and router.\n  - Make sure the thermostat is connected to a strong WiFi signal.\n  - If your thermostat only supports 2.4 GHz WiFi, confirm it’s connected to the 2.4 GHz network.\n  - Check that the thermostat firmware is up to date.\n  - Confirm the thermostat has stable power (for example, a proper C-wire or power adapter if required).\n  - Test whether the problem happens on a different WiFi network or when the router is moved closer.\n\n- Gather evidence\n  - Keep the box, receipt, and any notes about the issue.\n  - Take photos or screenshots showing the disconnects if possible.\n  - Note the model number and serial number.\n\n- Contact the seller or manufacturer\n  - If you bought it from a retailer, ask for a return or exchange.\n  - If it’s a manufacturer defect, the manufacturer may offer a replacement or repair.\n  - Ask for a Return Merchandise Authorization (RMA) if needed.\n\n- Ask for the right outcome\n  - If it’s clearly defective, you can ask for:\n    - A refund\n    - A replacement\n    - Or a warranty repair\n\nIf you want, tell me:\n- where you bought it\n- the thermostat brand/model\n- whether it’s reconnecting on its own or staying offline for hours\n\n…and I can help you figure out whether it’s more likely a defective thermostat or a WiFi/setup issue.",
+        "refusal": null,
+        "role": "assistant"
+       }
+      }
+     ],
+     "created": 1797353510,
+     "id": "chatcmpl-EvQ2g7tk2iN7pWbIowdpA7ju1fUKC",
+     "model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+     "object": "chat.completion",
+     "prompt_filter_results": [
+      {
+       "prompt_index": 0,
+       "content_filter_results": {
+        "hate": {
+         "filtered": false,
+         "severity": "safe"
+        },
+        "jailbreak": {
+         "detected": false,
+         "filtered": false
+        },
+        "self_harm": {
+         "filtered": false,
+         "severity": "safe"
+        },
+        "sexual": {
+         "filtered": false,
+         "severity": "safe"
+        },
+        "violence": {
+         "filtered": false,
+         "severity": "safe"
+        }
+       }
+      }
+     ],
+     "routing": {
+      "serving_pipereplica": "d20261023093541-ab0048e4-default-r0-dp0-default"
+     },
+     "service_tier": "default",
+     "system_fingerprint": null,
+     "usage": {
+      "completion_tokens": 857,
+      "completion_tokens_details": {
+       "accepted_prediction_tokens": 0,
+       "audio_tokens": 0,
+       "reasoning_tokens": 448,
+       "rejected_prediction_tokens": 0
+      },
+      "latency_checkpoint": {
+       "engine_tbt_ms": 5,
+       "engine_ttft_ms": 6621,
+       "engine_ttlt_ms": 11091,
+       "pre_inference_ms": 135,
+       "service_tbt_ms": 5,
+       "service_ttft_ms": 6985,
+       "service_ttlt_ms": 11451,
+       "user_visible_ttft_ms": 6851
+      },
+      "prompt_tokens": 34,
+      "prompt_tokens_details": {
+       "audio_tokens": 0,
+       "cached_tokens": 0
+      },
+      "total_tokens": 891
+     }
+    }
+   }
+  ]
+ },
+ "cleanup": {
+  "started_at": "2026-12-15T16:53:09+00:00",
+  "agent_delete": {
+   "status": 200,
+   "at": "2026-12-15T16:54:14+00:00"
+  },
+  "agent_absent_confirmed_at": "2026-12-15T16:54:14+00:00",
+  "fsi-mai03-optmodel-92a": {
+   "name": "fsi-mai03-optmodel-92a",
+   "status": "deleted",
+   "at": "2026-12-15T16:55:18+00:00"
+  },
+  "finished_at": "2026-12-15T16:55:18+00:00"
+ }
+}

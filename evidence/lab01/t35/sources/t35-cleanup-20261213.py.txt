@@ -1,0 +1,192 @@
+"""One-shot Q48 cleanup of four original T6 deployments; never models/files.
+
+Run only from outputs/ in the source checkout after committing the identical
+evidence/lab01/t35/sources/ snapshot. An existing receipt refuses replay.
+"""
+from datetime import UTC, datetime
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from labs.lab00.run_cloud import enabled, save
+from fsi_ft.config import Settings
+from fsi_ft.deploy import ArmError, account_path, arm_request
+
+NAMES = (
+    "fsi-lab01-a-extract-6a01", "fsi-lab02-a-code-6a01",
+    "fsi-lab01-b-extract-6a01", "fsi-lab02-b-code-6a01",
+)
+BASE = ROOT / "evidence/lab01/t35"
+SNAPSHOT = "evidence/lab01/t35/sources/t35-cleanup-20261213.py.txt"
+DEST = BASE / "cleanup-20261213.json"
+RELEASE_AT = "2026-12-12T22:49:17+00:00"
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stamp():
+    return datetime.now(UTC).isoformat()
+
+
+def dt(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def identity(settings, old, current):
+    name = old["name"]
+    return {
+        "name": current.get("name") == name,
+        "account": current.get("id", "").casefold() == (account_path(settings) + "/deployments/" + name).casefold(),
+        "creation": current.get("systemData", {}).get("createdAt") == old["systemData"]["createdAt"],
+        "model": current.get("properties", {}).get("model") == old["properties"]["model"],
+        "sku": current.get("sku") == old["sku"],
+        "workshop_tag": current.get("tags", {}).get("workshop") == "fsi-ft",
+    }
+
+
+def preflight(settings):
+    if not os.environ.get("AZURE_CONFIG_DIR") or settings.azure_config_dir != os.environ["AZURE_CONFIG_DIR"]:
+        raise ValueError("Use only the injected project Azure CLI profile")
+    source_hash = sha(Path(__file__))
+    committed = subprocess.run(["git", "show", "HEAD:" + SNAPSHOT], cwd=ROOT,
+                               capture_output=True, check=True).stdout
+    if sha(ROOT / SNAPSHOT) != source_hash or hashlib.sha256(committed).hexdigest() != source_hash:
+        raise ValueError("Cleanup source must match its committed byte-for-byte snapshot")
+    inventory = json.loads((BASE / "inventory-20261212.json").read_text())
+    account_hash = hashlib.sha256(settings.account_resource_id.encode()).hexdigest()
+    if account_hash != inventory["account_sha256"]:
+        raise ValueError("Account differs from reviewed inventory")
+    if tuple(i["name"] for i in inventory["items"]) != NAMES:
+        raise ValueError("Exact four-name allowlist mismatch")
+    originals = []
+    hashes = {}
+    for item in inventory["items"]:
+        hashes.update(item["receipt_sha256"])
+        for path, expected in item["receipt_sha256"].items():
+            if sha(ROOT / path) != expected:
+                raise ValueError("Original receipt changed: " + path)
+        deployment_path = next(p for p in item["receipt_sha256"] if p.endswith("/deployment.json"))
+        receipt = json.loads((ROOT / deployment_path).read_text())
+        old = receipt["deployment"]
+        if not (receipt["account_sha256"] == account_hash and receipt["name"] == old["name"] == item["name"]
+                and old["systemData"]["createdAt"] == item["original_created_at"]
+                and old["properties"]["model"] == item["original_model"]):
+            raise ValueError("Original deployment binding failed")
+        originals.append(old)
+    return inventory, originals, hashes, source_hash
+
+
+def cleanup_one(settings, old, item, persist):
+    path = account_path(settings) + "/deployments/" + old["name"]
+    enabled(ROOT)
+    try:
+        current = arm_request(settings, "GET", path, timeout=180)
+    except ArmError as error:
+        if not error.not_found:
+            raise
+        item.update(status="already_absent", absence_confirmed_at=stamp(),
+                    absence_error_code=error.error_code, delete_attempts=0)
+        persist()
+        return
+    checks = identity(settings, old, current)
+    item.update(predelete_get_at=stamp(), identity_checks=checks,
+                predelete_snapshot=current, status="verified" if all(checks.values()) else "identity_mismatch")
+    persist()
+    if not all(checks.values()):
+        raise ValueError("Current incarnation mismatch; no DELETE")
+    enabled(ROOT)
+    item.update(delete_requested_at=stamp(), delete_attempts=1, status="delete_outcome_pending")
+    persist()  # Intent before dispatch. Never retry an uncertain mutation.
+    response = arm_request(settings, "DELETE", path, timeout=180)
+    item.update(delete_response_at=stamp(), delete_response=response, status="deletion_requested")
+    persist()
+    deadline = time.monotonic() + 600
+    while time.monotonic() < deadline:
+        enabled(ROOT)
+        try:
+            current = arm_request(settings, "GET", path, timeout=min(180, deadline - time.monotonic()))
+        except ArmError as error:
+            if not error.not_found:
+                raise
+            item.update(status="deleted", absence_confirmed_at=stamp(), absence_error_code=error.error_code)
+            persist()
+            return
+        checks = identity(settings, old, current)
+        item.update(last_get_at=stamp(), last_state=current.get("properties", {}).get("provisioningState"),
+                    poll_identity_checks=checks)
+        persist()
+        if not all(checks.values()):
+            raise ValueError("Incarnation changed while waiting; no further mutation")
+        time.sleep(min(10, max(0, deadline - time.monotonic())))
+    raise TimeoutError("Deletion absence not confirmed within ten minutes")
+
+
+def main():
+    os.chdir(ROOT)
+    enabled(ROOT)
+    if DEST.exists():
+        raise ValueError("Receipt exists: reconcile it, never replay this operation")
+    settings = Settings.load()
+    inventory, originals, hashes, source_hash = preflight(settings)
+    result = {
+        "task": "T35", "operation": "20261213-074509-resume-T35-codex:cleanup-four",
+        "started_at": stamp(), "source_sha256": source_hash, "source_snapshot": SNAPSHOT,
+        "account_sha256": inventory["account_sha256"], "original_receipt_sha256": hashes,
+        "release": {"question": "Q48", "by": "copilot", "at": RELEASE_AT,
+                    "scope": "Delete only four released deployments; preserve tuned models and audit files"},
+        "cloud_methods": ["GET", "DELETE"], "model_inference_calls": 0,
+        "model_deletions": 0, "training_file_deletions": 0, "new_deployments": 0,
+        "rate_usd_per_hour": inventory["rate_usd_per_hour"],
+        "rate_receipt": inventory["rate_receipt"], "prior_hosting_allowance_usd": 57.6,
+        "estimate_basis": "Continuous lifetime from original ARM creation through confirmed absence, including deletion polling. Dated retail estimate, not invoice.",
+        "items": [],
+    }
+    def persist():
+        save(DEST, result, settings)
+    persist()
+    for old, previous in zip(originals, inventory["items"], strict=True):
+        item = {"name": old["name"], "pack": previous["pack"], "status": "pending",
+                "created_at": previous["original_created_at"],
+                "original_delete_by": previous["original_delete_by"],
+                "amended_delete_by": inventory["retention_amendment"]["current_delete_by"][old["name"]],
+                "retained_model": previous["original_model"], "model_owner": "T78", "delete_attempts": 0}
+        result["items"].append(item)
+        persist()
+        try:
+            cleanup_one(settings, old, item, persist)
+        except Exception as error:
+            item.update(status="reconciliation_required", error_type=type(error).__name__,
+                        arm_error_code=getattr(error, "error_code", None))
+        if item["status"] == "deleted":
+            end = dt(item["absence_confirmed_at"])
+            item["lifetime_hours"] = (end - dt(item["created_at"])).total_seconds() / 3600
+            item["hosting_estimate_usd"] = item["lifetime_hours"] * result["rate_usd_per_hour"]
+            item["original_deadline_overrun_hours"] = max(0, (end - dt(item["original_delete_by"])).total_seconds() / 3600)
+            item["release_to_absence_hours"] = max(0, (end - dt(RELEASE_AT)).total_seconds() / 3600)
+            item["release_to_absence_estimate_usd"] = item["release_to_absence_hours"] * result["rate_usd_per_hour"]
+            item["amended_deadline_overrun_hours"] = max(0, (end - dt(item["amended_delete_by"])).total_seconds() / 3600)
+        persist()
+        print(json.dumps({"name": item["name"], "status": item["status"]}), flush=True)
+    result["completed_at"] = stamp()
+    result["all_four_absent"] = all(i["status"] in {"deleted", "already_absent"} for i in result["items"])
+    result["all_four_deleted_by_this_operation"] = all(i["status"] == "deleted" for i in result["items"])
+    result["original_receipts_unchanged"] = all(sha(ROOT / p) == h for p, h in hashes.items())
+    if result["all_four_deleted_by_this_operation"]:
+        result["hosting_estimate_usd"] = sum(i["hosting_estimate_usd"] for i in result["items"])
+        result["unused_hosting_allowance_released_usd"] = max(0, 57.6 - result["hosting_estimate_usd"])
+        result["release_to_absence_estimate_usd"] = sum(i["release_to_absence_estimate_usd"] for i in result["items"])
+    persist()
+    if not result["all_four_absent"] or not result["original_receipts_unchanged"]:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

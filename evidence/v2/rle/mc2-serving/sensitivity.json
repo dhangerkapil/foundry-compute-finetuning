@@ -1,0 +1,52 @@
+{
+  "what": "Sensitivity check for paired-eval.json: episodes with any turn where the server's prompt_token_ids differed from the environment's observation tokens (prompt_ids_exact not true) are excluded, then case means and the case bootstrap are recomputed",
+  "source": "episodes.jsonl",
+  "script": "labs/rle01/mc2_sensitivity.py",
+  "mismatch_counts": {
+    "base": {
+      "episodes": 192,
+      "turns": 792,
+      "turns_mismatched": 30,
+      "episodes_with_mismatch": 13
+    },
+    "step20": {
+      "episodes": 192,
+      "turns": 734,
+      "turns_mismatched": 0,
+      "episodes_with_mismatch": 0
+    },
+    "rlesmoke": {
+      "episodes": 64,
+      "turns": 253,
+      "turns_mismatched": 13,
+      "episodes_with_mismatch": 3
+    }
+  },
+  "rlesmoke_vs_base_excluding_mismatched": {
+    "cases_paired": 61,
+    "cases_dropped": 3,
+    "base_mean": 0.5723,
+    "trained_mean": 0.6252,
+    "mean_difference": 0.0529,
+    "ci95": [
+      -0.0037,
+      0.1083
+    ],
+    "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+    "verdict": "no significant difference"
+  },
+  "step20_vs_base_excluding_mismatched": {
+    "cases_paired": 64,
+    "cases_dropped": 0,
+    "base_mean": 0.5678,
+    "trained_mean": 0.6439,
+    "mean_difference": 0.076,
+    "ci95": [
+      0.0362,
+      0.1197
+    ],
+    "method": "case bootstrap, 10000 resamples, seed 20261215, percentile interval",
+    "verdict": "improvement"
+  },
+  "conclusion": "Excluding the mismatched episodes does not change either verdict."
+}

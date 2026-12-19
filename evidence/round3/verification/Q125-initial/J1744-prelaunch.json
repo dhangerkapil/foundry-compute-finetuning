@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "job_id": "J1744",
+  "status": "failed_before_worker",
+  "finished_at": "2026-12-15T16:30:37+00:00",
+  "exit_code": 1,
+  "primary_failure": {
+    "type": "CommandNotFoundException",
+    "command": "Get-FileHash",
+    "shell": "Windows PowerShell",
+    "site": "group-launch.ps1 before launch ID creation or Start-Process"
+  },
+  "raw_log_sha256": "980efce1f3025775141980eac2cac25ad6affd8536a517dee1878ef978d447ca",
+  "source_files": {
+    "outputs/T83/initial-supervisor-dev-053744/group-launch.ps1": "39ef71cefb67aae297167bed55280ec63b420c731b6b30813cee8f30a2f7239a",
+    "outputs/T83/initial-supervisor-dev-053744/group-worker.ps1": "af59908901ca0ae13f1ec25076bcd7263b9915172f0ed4fe00bbb63ba6d3fabe",
+    "outputs/T83/initial-supervisor-dev-053744/proposal-files.json": "b79423ed10161effcc7698164e9379e13cc37a037b46bd1e93c3276096580745"
+  },
+  "config_sha256": "02842fb169cde2e57e56a599d4d9dfe7b0e8785a0545d0ea0eacdf0176a8c85f",
+  "group_id": "q125-initial-firstpair-20261215",
+  "group_directory_exists": false,
+  "hidden_worker_started": false,
+  "group_launch_receipts": [],
+  "host_intents": 0,
+  "guard_intents": 0,
+  "capture_requests": 0,
+  "cloud_mutations": 0,
+  "live_cleanup_proven": false,
+  "automatic_retry": false,
+  "fences_created": false,
+  "fence_reason": "No group, guard, owner or hosting intent existed. No deployment admission was attempted.",
+  "corrected_invocation_proposal": {
+    "outer_shell": "PowerShell 7 pwsh",
+    "launcher_bytes_changed": false,
+    "inner_worker_changed": false,
+    "config_changed": false,
+    "pwsh_Get_FileHash_available": true,
+    "computed_config_sha256": "02842fb169cde2e57e56a599d4d9dfe7b0e8785a0545d0ea0eacdf0176a8c85f",
+    "unchanged_inner_worker_commands_available": [
+      "Resolve-Path",
+      "Join-Path",
+      "Test-Path",
+      "Set-Location",
+      "Add-Content"
+    ],
+    "admission_requires": "Q138 lead disposition and unchanged fresh readiness"
+  },
+  "observed_at": "2026-12-15T16:33:31.253741+00:00"
+}

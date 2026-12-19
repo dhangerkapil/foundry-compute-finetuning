@@ -1,0 +1,70 @@
+{
+  "source_handoff": "evidence/lab01/workflow-baseline-handoff.json",
+  "source_handoff_sha256": "5527c31fc6d2aa88bbb61c2f77fce9befbdc47a26373d23d43630df3a2ec97b3",
+  "source_deployment": "fsi-lab01-base-mc6b",
+  "case_concurrency": 8,
+  "dependent_steps_per_case": 2,
+  "latency_percentile": 95,
+  "latency_safety_factor": 1.5,
+  "schedule": "Sum 3A and 3B sequentially; each has eight concurrent cases and extract then code",
+  "basis": "Use the larger step p95 for both dependent steps, plus 60 seconds per workflow; planning estimate only",
+  "workflows": {
+    "3a": {
+      "successful_unique_calls": 218,
+      "case_count": 109,
+      "source_cache": "outputs/lab03a/base/calls.jsonl",
+      "source_cache_sha256": "69c51f7804a783a12ee72b8cbae6cde8aa4d46f14e4605d23e07aef50840cb58",
+      "frozen_files": {
+        "a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+        "a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+        "a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+        "a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a",
+        "prompts/a-extract.dispute.system.txt": "9bfc552d04e100b46308034ffc86a6fc0cb7f5b5f33d60dab5fe012df813096f",
+        "schemas/a-extract.dispute.schema.json": "deb39efa6a7a69f3cc1f56733938feda9edc748c0df180c79c53936e5f35ecc3",
+        "prompts/a-code.dispute.system.txt": "7e92fe7c4a71b1c57da0b678ec03e1c4ed41046a1621e7a7638fb7303944bd8c",
+        "schemas/a-code.dispute.schema.json": "3305a8c5f0ba356395c212414086185df52192a31571a2cf96af2fb0aee3a787"
+      },
+      "requests_sha256": "6f14eabd94ff237af07abd0bb84267fd89c64e4b60bfcd00476f1ac88683945b",
+      "step_latency_p95_seconds": {
+        "extract": 24.79789189999974,
+        "code": 19.63691800000015
+      },
+      "latency_observations": {
+        "extract": 109,
+        "code": 109
+      },
+      "case_batches": 14,
+      "estimated_seconds": 1101.511459799989
+    },
+    "3b": {
+      "successful_unique_calls": 212,
+      "case_count": 106,
+      "source_cache": "outputs/lab03b/base/calls.jsonl",
+      "source_cache_sha256": "3df4e63883b9f6dfdfe663403830e8966388cfe8d3fabcf5e77b0c677bb24a69",
+      "frozen_files": {
+        "a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+        "a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+        "a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+        "a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a",
+        "prompts/a-extract.settlement.system.txt": "8a593e5d69cc2bd01a9696301c9214f9f05ed54d032f546d17a5f9d357e1795e",
+        "schemas/a-extract.settlement.schema.json": "1959a9ab82a346a6b89da2b59c12c541d2e6a384c78c29ad90dbf6960572c774",
+        "prompts/a-code.settlement_break.system.txt": "277f632d1695474977528f083fcfcf4db4f35d23ff51a4153bdf3a40a2e37b10",
+        "schemas/a-code.settlement_break.schema.json": "0714390c7dfbbda860e7efceb3acaf5b071b2e6ce73c5039532a17f975ac8ada"
+      },
+      "requests_sha256": "104b24aad309d8487d4505668229cb95c057ceeea141e7acb7b79b251de1714e",
+      "step_latency_p95_seconds": {
+        "extract": 18.069345699999758,
+        "code": 12.669981999999436
+      },
+      "latency_observations": {
+        "extract": 106,
+        "code": 106
+      },
+      "case_batches": 14,
+      "estimated_seconds": 818.9125193999898
+    }
+  },
+  "estimated_seconds": 1920.423979199979,
+  "reserve_seconds": 1920.423979199979,
+  "minimum_reserve_seconds": 600
+}

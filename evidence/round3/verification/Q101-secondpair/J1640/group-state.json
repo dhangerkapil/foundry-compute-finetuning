@@ -1,0 +1,128 @@
+{
+  "task": "T83",
+  "group_id": "q101-secondpair-20261215",
+  "config_sha256": "835c9aa0136f3d277f5a07879b518e6aa1c97a4d9f09eb59932a86b589ce063e",
+  "started_at": "2026-12-15T09:54:13.841188+00:00",
+  "automatic_retry": false,
+  "status": "failed",
+  "candidates": [
+    {
+      "candidate_id": "b-code-e1-lr03-bs1-r1",
+      "operation_id": "b-code-e1-cont2",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-cont2/registration.json",
+        "sha256": "2253998e03b64ab55237891e8240e81f6de60023931be8015a37fe38e6187514"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont2/spec.json",
+        "sha256": "27c9ba1d6c18290cc3a79b3c65a9cd13d561c7e33e384d3fb037548535357db4"
+      },
+      "stage": "capturing",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        },
+        "capture": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont2/intent.json",
+        "sha256": "e5a9c295dd8de16f0c913c8f117893044094c246553bda10079ef59b4994f106"
+      },
+      "delete_by": "2026-12-16T04:00:42.736668+00:00",
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-cont2/segment-plan.json",
+        "sha256": "063db2df2bba517ae5d6eeb1c24f284571e41657a67af216c71bff2683c77520"
+      },
+      "stop_requested": true,
+      "cleanup_race_final_check_error": {
+        "error_type": "RuntimeError",
+        "message": "Only owner cleanup contention can be observed",
+        "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_continue_group.py\", line 206, in finalize_child_outcomes\n    accepted = observe_owner_cleanup_race(item, root=root, mh=mh, vr=vr,\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        now=now, hard_end=hard_end) == \"complete\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_cleanup_race.py\", line 48, in observe_owner_cleanup_race\n    _require(set(codes) == {\"owner\", \"guard\", \"capture\"}\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"owner\"] == 1 and codes[\"guard\"] in (None, 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"capture\"] in (None, 0), \"Only owner cleanup contention can be observed\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_cleanup_race.py\", line 17, in _require\n    raise RuntimeError(message)\nRuntimeError: Only owner cleanup contention can be observed\n",
+        "redacted": true,
+        "raw_diagnostic_written": false,
+        "qualified_error_type": "builtins.RuntimeError",
+        "errno": null,
+        "winerror": null,
+        "touched_paths": {},
+        "traceback_locals_captured": false
+      },
+      "children_joined": true
+    },
+    {
+      "candidate_id": "a-extract-e3-lr03-bs1-r1",
+      "operation_id": "a-extract-e3-cont2",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-cont2/registration.json",
+        "sha256": "25f4284cd9886c1d9540ec93bf1c84e0e914072da235649902abd613ae589d23"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont2/spec.json",
+        "sha256": "cd8b72ab1c2725341f32ae0f79cb10309e089f9e82a357286916c1554bc63900"
+      },
+      "stage": "capturing",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        },
+        "capture": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont2/intent.json",
+        "sha256": "1a68dfc1c07ddf84d40b400adca948d5b9c0d0e3b89b2e0f6a853452bc85e394"
+      },
+      "delete_by": "2026-12-16T04:02:22.250761+00:00",
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-cont2/segment-plan.json",
+        "sha256": "942a009fc8964185538fbfc6ae702fdb8b54226145a68d234f0a1a6441e6d839"
+      },
+      "stop_requested": true,
+      "cleanup_race_final_check_error": {
+        "error_type": "RuntimeError",
+        "message": "Only owner cleanup contention can be observed",
+        "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_continue_group.py\", line 206, in finalize_child_outcomes\n    accepted = observe_owner_cleanup_race(item, root=root, mh=mh, vr=vr,\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        now=now, hard_end=hard_end) == \"complete\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_cleanup_race.py\", line 48, in observe_owner_cleanup_race\n    _require(set(codes) == {\"owner\", \"guard\", \"capture\"}\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"owner\"] == 1 and codes[\"guard\"] in (None, 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"capture\"] in (None, 0), \"Only owner cleanup contention can be observed\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_cleanup_race.py\", line 17, in _require\n    raise RuntimeError(message)\nRuntimeError: Only owner cleanup contention can be observed\n",
+        "redacted": true,
+        "raw_diagnostic_written": false,
+        "qualified_error_type": "builtins.RuntimeError",
+        "errno": null,
+        "winerror": null,
+        "touched_paths": {},
+        "traceback_locals_captured": false
+      },
+      "children_joined": true
+    }
+  ],
+  "supervisor_final_until": "2026-12-16T04:40:48.137845+00:00",
+  "updated_at": "2026-12-15T10:18:22.521184+00:00",
+  "error_type": "FileNotFoundError",
+  "failure_diagnostic": {
+    "error_type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\[REDACTED]\\\\workshops\\\\foundry-fine-tuning\\\\fsi-finetuning-workshop\\\\outputs\\\\T83\\\\secondpair-source\\\\evidence\\\\round3\\\\recovery\\\\bs1-r1\\\\validation\\\\b-code-e1-lr03-bs1-r1\\\\continuations\\\\b-code-e1-cont2\\\\segment-receipt.json'",
+    "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_continue_group.py\", line 370, in main\n    race = observe_owner_cleanup_race(item, root=root, mh=mh, vr=vr,\n                                      now=now, hard_end=hard_end)\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_cleanup_race.py\", line 73, in observe_owner_cleanup_race\n    receipt = _read(public / \"segment-receipt.json\")\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\secondpair_cleanup_race.py\", line 21, in _read\n    return json.loads(Path(path).read_bytes())\n                      ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\pathlib\\__init__.py\", line 777, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\AppData\\Local\\Python\\pythoncore-3.14-arm64\\Lib\\pathlib\\__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\[REDACTED]\\\\workshops\\\\foundry-fine-tuning\\\\fsi-finetuning-workshop\\\\outputs\\\\T83\\\\secondpair-source\\\\evidence\\\\round3\\\\recovery\\\\bs1-r1\\\\validation\\\\b-code-e1-lr03-bs1-r1\\\\continuations\\\\b-code-e1-cont2\\\\segment-receipt.json'\n",
+    "redacted": true,
+    "raw_diagnostic_written": false,
+    "qualified_error_type": "builtins.FileNotFoundError",
+    "errno": 2,
+    "winerror": null,
+    "touched_paths": {
+      "filename": "[WORKSPACE]/evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-cont2/segment-receipt.json"
+    },
+    "traceback_locals_captured": false
+  },
+  "finished_at": "2026-12-15T10:18:22.521161+00:00"
+}

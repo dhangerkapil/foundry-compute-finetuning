@@ -1,0 +1,26 @@
+{
+  "what": "Lab 3A scoring-code hashes moved from raw bytes to text with normalised line endings",
+  "why": "The scored runs recorded SHA-256 of CRLF bytes from a Windows checkout. Git stores LF, so an LF checkout (macOS, Linux, core.autocrlf=false) failed the contract check after the offline oracle rerun. labs/lab03_common/run.py scoring_code() now reads the source as text, as labs/lab03_trackb already does.",
+  "rule": "Each old hash equals SHA-256 of the current committed source with CRLF line endings, so the scored source and the current source differ in line endings only. No model call, no rescore of answers; cases.jsonl files and every other recorded value are unchanged.",
+  "base_commit": "99f0098d74b3b1eee6d96a547150db81638a8791",
+  "hashes": {
+    "labs/lab03a_disputes/rules.py": {
+      "old_crlf_bytes": "050da23f737e13961dc262d1ce2fbf250ae0380c57a8ffdc0694a86258c07595",
+      "new_normalised_text": "8d0245606d17a662c1bf9af5ff1092d05faaa8c46efb8916501881e602f21731"
+    },
+    "labs/lab03_common/workflow.py": {
+      "old_crlf_bytes": "640e13bc2acd6129aad49c508f8b850d1e2ded4d8e973e35b4c6990d9c76e0c4",
+      "new_normalised_text": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48"
+    }
+  },
+  "files_changed": [
+    "evidence/lab03a/base/summary.json",
+    "evidence/lab03a/base-mc6c/summary.json",
+    "evidence/lab03a/oracle/summary.json",
+    "evidence/lab03a/provisional-oss120b/summary.json",
+    "evidence/lab03a/tuned/summary.json",
+    "evidence/lab03a/tuned-code-only/summary.json",
+    "evidence/lab03a/tuned-extract-only/summary.json",
+    "evidence/lab03a/manifest.json"
+  ]
+}

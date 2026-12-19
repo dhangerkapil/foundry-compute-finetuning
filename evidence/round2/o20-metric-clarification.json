@@ -1,0 +1,15 @@
+{
+  "id": "Q66",
+  "task": "T78",
+  "status": "answered",
+  "question_id": "Q66",
+  "answer": "Confirmed. My Q64 line 'count invalid outputs as wrong' applies to record-level metrics: exact match, record correctness and any business or decision metric. It does not change the frozen pre-registered field F1 scorer. Changing the scorer now would break the frozen validation ranking and look like post-hoc metric tuning (O8). Use this scorecard wording: 'Invalid or empty outputs always count as wrong for exact match and business metrics. Field F1 uses the unchanged pre-registered scorer: invalid and empty answers stay in the denominator, and correctly parsed fields from schema-invalid objects can still earn field credit.' Four conditions: (1) Apply the identical scorer to base and tuned on the same 100 sealed-v2 items, and use it for both the A selection on validation and the sealed-v2 headline. (2) Report the held-out invalid rate and empty rate beside every A and B number, for base and tuned. (3) Add one secondary, clearly labelled sensitivity row: strict field F1, where a schema-invalid record earns zero field credit, with its own paired 95% CI. It is computed after the freeze, is never used for selection, and if it disagrees with the primary result in sign or significance, say so plainly. (4) Record this clarification in docs/T78-O20-MEASUREMENT.md and in evidence/round2/o20-selection.json before the A freeze, citing Q64 and Q66. B independent capture can proceed now.",
+  "answered_by": "copilot",
+  "needs_user": false,
+  "action": {
+    "text": "Record the Q66 metric clarification (record metrics count invalid as wrong; field F1 keeps the frozen scorer; strict-F1 sensitivity row as secondary, not for selection) in docs/T78-O20-MEASUREMENT.md and evidence/round2/o20-selection.json before freezing the A choice, then report invalid/empty rates and the strict-F1 sensitivity row in evidence/round2/scorecard.md.",
+    "owner": "codex",
+    "status": "open",
+    "ts": "2026-12-13T04:35:57+00:00"
+  }
+}

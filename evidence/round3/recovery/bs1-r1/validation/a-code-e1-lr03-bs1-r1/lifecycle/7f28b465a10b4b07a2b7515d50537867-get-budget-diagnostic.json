@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "deployment-get-budget-diagnostic",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "deployment": "fsi-r3-a-code-e1-bs1-83v1",
+  "started_at": "2026-12-14T01:09:23.431158+00:00",
+  "agentbus_enabled": true,
+  "inherited_mapped_profile_matches": true,
+  "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+  "matches_failed_attempt_account": true,
+  "failed_lifecycle": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867.json",
+    "sha256": "10a2f33196ad2104690f2fd641ffaa79f1c7deb789e1be6ce705417ab86a2aa2"
+  },
+  "source_sha256": {
+    "labs/round3/host.py": "36d3d0aa6c4dcc89431490473418dd1126c247329bdd20da61621f3dbd03797b",
+    "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1"
+  },
+  "diagnostic_script_sha256": "2b70f71854cee520fa56627a0294db9d8aedc67d6f8e8a4f6d9441f173fce2f6",
+  "operations": [
+    {
+      "allocated_seconds": 30,
+      "calls": [
+        {
+          "method": "GET",
+          "allocated_seconds": 29.99985999998171,
+          "returncode": null,
+          "error_code": null,
+          "error_type": "TimeoutExpired",
+          "elapsed_seconds": 40.589278
+        }
+      ],
+      "status": "unconfirmed",
+      "error_type": "TimeoutExpired",
+      "elapsed_seconds": 40.590816
+    },
+    {
+      "allocated_seconds": 90,
+      "calls": [
+        {
+          "method": "GET",
+          "allocated_seconds": 89.99997499998426,
+          "returncode": 1,
+          "error_code": "NotFound",
+          "elapsed_seconds": 34.058604
+        },
+        {
+          "method": "GET",
+          "allocated_seconds": 55.94039969998994,
+          "returncode": 0,
+          "error_code": null,
+          "elapsed_seconds": 29.358279
+        }
+      ],
+      "status": "absent",
+      "error_type": "ArmError",
+      "error_code": "NotFound",
+      "cause_type": "ArmError",
+      "elapsed_seconds": 63.418871
+    }
+  ],
+  "read_only": true,
+  "scope": "Same Settings.load and host.inherited path; exact deployment GET, with the existing generic-not-found parent inventory fallback; no host admission or model inference",
+  "finished_at": "2026-12-14T01:11:07.441737+00:00",
+  "elapsed_seconds": 104.009929,
+  "sources_unchanged": true,
+  "confidentiality": {
+    "scanner": "scripts/customer_copy.py:confidentiality_check",
+    "status": "passed"
+  }
+}

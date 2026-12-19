@@ -1,0 +1,72 @@
+{
+  "accelerators_per_instance": 1,
+  "accepted_at": "2026-12-11T07:36:55.352762+00:00",
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "api_version": "2026-11-01",
+  "create_requested_at": "2026-12-11T07:36:40.038622+00:00",
+  "created_at": "2026-12-11T07:36:32.159898+00:00",
+  "delete_by": "2026-12-11T09:36:32.159898+00:00",
+  "delete_requested_at": "2026-12-11T08:04:28.411777+00:00",
+  "deleted_at": "2026-12-11T08:09:40.700408+00:00",
+  "deployment": {
+    "etag": "\"3fd82f02-0824-4019-a9eb-d859492c7691\"",
+    "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/managedComputeDeployments/fsi-lab01-base-mc6a",
+    "name": "fsi-lab01-base-mc6a",
+    "properties": {
+      "acceleratorType": "A100_80GB",
+      "acceleratorsPerInstance": 1,
+      "capabilities": {
+        "agentsV2": "true"
+      },
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+      "provisioningState": "Succeeded",
+      "routes": {
+        "chatCompletionsScoringPath": "/openai/v1/chat/completions",
+        "managedDeploymentScoringPath": "/managed-deployments/fsi-lab01-base-mc6a/v1/chat/completions"
+      },
+      "totalAccelerators": 1,
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "systemData": {
+      "createdAt": "2026-12-11T07:36:48.6859442Z",
+      "createdBy": "<redacted-email>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-11T07:36:48.6859442Z",
+      "lastModifiedBy": "<redacted-email>",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.CognitiveServices/accounts/managedComputeDeployments"
+  },
+  "durable_job_required": true,
+  "estimated_hourly_usd": 3.95,
+  "lifetime_seconds": 7200,
+  "max_accelerators": 8,
+  "maximum_estimated_usd": 63.2,
+  "model_asset_version": "10",
+  "name": "fsi-lab01-base-mc6a",
+  "ownership": "T6 create receipt, fixed name, exact model/template and account fingerprint",
+  "request": {
+    "properties": {
+      "acceleratorType": "A100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    }
+  },
+  "resolved_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+  "status": "deleted",
+  "tag_support": "Unavailable: ManagedComputeDeployment ProxyResource schema has no tags field",
+  "template_version_status": "UNVERIFIED: response retains label",
+  "training_catalog_version": "11",
+  "updated_at": "2026-12-11T08:09:41.696464+00:00",
+  "weight_lineage_equivalence": "UNVERIFIED: different registry version systems"
+}

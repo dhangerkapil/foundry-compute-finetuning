@@ -1,0 +1,174 @@
+{
+ "pack": "a-extract",
+ "kind": "extract",
+ "generator_version": "0.6.0",
+ "seed": 20261210,
+ "round": 2,
+ "task": "T77",
+ "variant": "c: option C of lead decision Q35, about half of the prose items paraphrased, same base items as round2/",
+ "format": "chat JSONL, same system prompts as round 1 (data/prompts); metadata in <split>.meta.jsonl",
+ "difficulty_mix": {
+  "clean": 0.3,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.15,
+  "adversarial": 0.15
+ },
+ "counts": {
+  "train": {
+   "total": 2400,
+   "by_subtask": {
+    "descriptor": 792,
+    "dispute": 816,
+    "settlement": 792
+   },
+   "by_difficulty": {
+    "adversarial": 361,
+    "ambiguous": 360,
+    "clean": 719,
+    "missing": 360,
+    "noisy": 600
+   },
+   "by_renderer": {
+    "call_note": 254,
+    "email": 496,
+    "form": 280,
+    "letter": 239,
+    "ocr": 267,
+    "swift": 317,
+    "table": 314,
+    "xml": 233
+   },
+   "unknown_gold_items": 1583,
+   "style_ops": {
+    "bullets": 139,
+    "email_footer": 86,
+    "export_wrapper": 583,
+    "external_banner": 33,
+    "forwarded": 47,
+    "kv_separator": 161,
+    "letter_stamp": 90,
+    "none:check_item": 85,
+    "note_tail": 96,
+    "ocr_light": 86,
+    "quoted_thread": 52,
+    "rewrap": 185,
+    "whitespace": 339
+   }
+  },
+  "val": {
+   "total": 200,
+   "by_subtask": {
+    "descriptor": 66,
+    "dispute": 68,
+    "settlement": 66
+   },
+   "by_difficulty": {
+    "adversarial": 30,
+    "ambiguous": 30,
+    "clean": 61,
+    "missing": 30,
+    "noisy": 49
+   },
+   "by_renderer": {
+    "call_note": 19,
+    "email": 40,
+    "form": 25,
+    "letter": 21,
+    "ocr": 20,
+    "swift": 28,
+    "table": 25,
+    "xml": 22
+   },
+   "unknown_gold_items": 130,
+   "style_ops": {
+    "bullets": 8,
+    "email_footer": 6,
+    "export_wrapper": 52,
+    "external_banner": 1,
+    "forwarded": 2,
+    "kv_separator": 9,
+    "letter_stamp": 7,
+    "none:check_item": 14,
+    "note_tail": 7,
+    "ocr_light": 11,
+    "quoted_thread": 4,
+    "rewrap": 17,
+    "whitespace": 21
+   }
+  }
+ },
+ "paraphrase": {
+  "model": "gpt-oss-120b",
+  "share_of_prose_items_picked": 1.0,
+  "attempts_per_item": 2,
+  "renderers": [
+   "email",
+   "letter",
+   "call_note",
+   "chat"
+  ],
+  "caches": {
+   "round2/paraphrase-cache.jsonl": "77aaebace73247d42599465cdc2aa5c3c1beca9b4a979b9721d45b5ca9defaab",
+   "round2-c/paraphrase-cache.jsonl": "1e9838a17a587a202aa1a5f4db00b8db7a9a9d8d44f5ae5cfb54ca051661b23d"
+  },
+  "cache_entries": 2988,
+  "share_of_prose_paraphrased": {
+   "train": 0.438,
+   "val": 0.388
+  },
+  "by_split": {
+   "val": {
+    "picked": 80,
+    "cached": 80,
+    "accepted": 31,
+    "rejected": {
+     "check_item": 29,
+     "dropped or changed": 7,
+     "duplicate": 2,
+     "length ratio 0.44": 1,
+     "lost numbers": 3
+    },
+    "accepted_on_a_later_attempt": 6,
+    "balanced_out": 7
+   },
+   "train": {
+    "picked": 989,
+    "cached": 989,
+    "accepted": 433,
+    "rejected": {
+     "check_item": 318,
+     "dropped or changed": 52,
+     "duplicate": 4,
+     "length ratio 0.38": 2,
+     "length ratio 0.39": 3,
+     "length ratio 0.40": 1,
+     "length ratio 0.41": 1,
+     "length ratio 0.42": 1,
+     "length ratio 0.43": 1,
+     "length ratio 0.44": 1,
+     "length ratio 0.45": 3,
+     "length ratio 0.46": 6,
+     "length ratio 0.47": 3,
+     "length ratio 0.48": 3,
+     "length ratio 0.49": 4,
+     "length ratio 0.50": 5,
+     "length ratio 0.51": 4,
+     "length ratio 0.53": 1,
+     "length ratio 0.54": 4,
+     "lost numbers": 16,
+     "new numbers": 7
+    },
+    "accepted_on_a_later_attempt": 102,
+    "balanced_out": 116
+   }
+  }
+ },
+ "round1_files_unchanged": "round-1 train, val, frozen test, realistic and sweep files are read, never written",
+ "sha256": {
+  "train.jsonl": "58a12e88a0dd6763af2ebc12ccd27d08feccbc59ef110034f1471d63d63c618c",
+  "train.meta.jsonl": "14040386eefb69d3deea7fb6198d5ebef29fa814afefadac08e311f87589392d",
+  "val.jsonl": "76abf1c60404e4fc18455993f1ed74eae1baa1bc3ec371486bf36d58a9e48e08",
+  "val.meta.jsonl": "ba023a11f5a475656c918ef5f3d674f65b6137ba5e27dc997300812f4ea65ebc"
+ }
+}

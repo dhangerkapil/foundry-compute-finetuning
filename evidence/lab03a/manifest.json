@@ -1,0 +1,469 @@
+{
+  "lab": "lab03a",
+  "before": "base",
+  "repeat_of_before": "base-mc6c",
+  "after": [
+    "tuned-extract-only",
+    "tuned-code-only",
+    "tuned"
+  ],
+  "generated_by": "labs/lab03_common/report.py (no model call; reads saved runs only)",
+  "data_sha256": {
+    "a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+    "a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+    "a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+    "a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a"
+  },
+  "prompts_and_schemas_sha256": {
+    "prompts/a-extract.dispute.system.txt": "9bfc552d04e100b46308034ffc86a6fc0cb7f5b5f33d60dab5fe012df813096f",
+    "schemas/a-extract.dispute.schema.json": "deb39efa6a7a69f3cc1f56733938feda9edc748c0df180c79c53936e5f35ecc3",
+    "prompts/a-code.dispute.system.txt": "7e92fe7c4a71b1c57da0b678ec03e1c4ed41046a1621e7a7638fb7303944bd8c",
+    "schemas/a-code.dispute.schema.json": "3305a8c5f0ba356395c212414086185df52192a31571a2cf96af2fb0aee3a787"
+  },
+  "scoring_code_sha256": {
+    "labs/lab03a_disputes/rules.py": "8d0245606d17a662c1bf9af5ff1092d05faaa8c46efb8916501881e602f21731",
+    "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+    "data/taxonomies/dispute_categories.json": "85b75273f76dd6b36a294d78adb31095c68b4677a26fc314560fd144930b4ed7",
+    "data/generators/fsi_data/packs/a_extract.py": "31e90f1eed10e5cee68ab15303768261576db3c7a1d000b09fd52e19c2356b0c"
+  },
+  "chat_options": {
+    "max_completion_tokens": 2048
+  },
+  "base_model": {
+    "deployment": "fsi-lab01-base-mc6b",
+    "note": "untuned gpt-oss-20b v10, Managed Compute, T6 window. Hosting = this lab's busy GPU time on the shared A100 (union of call start to call end) x USD 3.95 per GPU-hour, a marginal share; the full deployment lifetime is in evidence/SPEND.md (T6).",
+    "catalog_version": "10 (Managed Compute); training used 11; equivalence UNVERIFIED"
+  },
+  "tuned_models": {
+    "extract": {
+      "name": "fsi-lab01-a-extract-6a01",
+      "job_id": "ftjob-4d63dc794f604600bcf5871f126ac20a",
+      "model_id": "gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01",
+      "model_version": "UNREPORTED",
+      "base_model_id": "gpt-oss-20b",
+      "base_model_version": "11",
+      "serving": "GlobalStandard",
+      "links": {
+        "handoff": "../../evidence/lab01/trackA/workflow-handoff.json",
+        "manifest": "../../evidence/lab01/trackA/manifest.json",
+        "training_png": "../../evidence/lab01/trackA/training.png",
+        "telemetry": "../../evidence/lab01/trackA/training-telemetry.json"
+      }
+    },
+    "code": {
+      "name": "fsi-lab02-a-code-6a01",
+      "job_id": "ftjob-19daead453bb447cb7eb132a94034f49",
+      "model_id": "gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01",
+      "model_version": "UNREPORTED",
+      "base_model_id": "gpt-oss-20b",
+      "base_model_version": "11",
+      "serving": "GlobalStandard",
+      "links": {
+        "handoff": "../../evidence/lab02/trackA/workflow-handoff.json",
+        "manifest": "../../evidence/lab02/trackA/manifest.json",
+        "training_png": "../../evidence/lab02/trackA/training.png",
+        "telemetry": "../../evidence/lab02/trackA/training-telemetry.json"
+      }
+    }
+  },
+  "hyperparameters": "set in Labs 1 and 2; see tuned_models.*.links.manifest",
+  "runs": {
+    "base": {
+      "status": "measured",
+      "date": "2026-12-11",
+      "extract_deployment": "fsi-lab01-base-mc6b",
+      "code_deployment": "fsi-lab01-base-mc6b",
+      "requests_sha256": "6f14eabd94ff237af07abd0bb84267fd89c64e4b60bfcd00476f1ac88683945b",
+      "cases_sha256": "f3102a1540a83d87586d59a66bd8e921c7ccdf2ff80cea428758e75689dcb076",
+      "price_routes": {
+        "extract": "managed-compute",
+        "code": "managed-compute"
+      },
+      "hosting_usd": 0.185,
+      "model_note": "untuned gpt-oss-20b v10, Managed Compute, T6 window. Hosting = this lab's busy GPU time on the shared A100 (union of call start to call end) x USD 3.95 per GPU-hour, a marginal share; the full deployment lifetime is in evidence/SPEND.md (T6)."
+    },
+    "tuned-extract-only": {
+      "status": "measured",
+      "date": "2026-12-11",
+      "extract_deployment": "fsi-lab01-a-extract-6a01",
+      "code_deployment": "fsi-lab01-base-mc6b",
+      "requests_sha256": "88de5d0ab19fcdf666031686ed01edfcb3d1106eca0909cde6c7ccb664215f52",
+      "cases_sha256": "975e12a4fbbb95a016a02f443530cb35d2b2ff642351266db4fb63c7bfa9a37f",
+      "price_routes": {
+        "extract": "tuned",
+        "code": "managed-compute"
+      },
+      "hosting_usd": 0.187,
+      "model_note": "tuned extractor (ftjob-4d63dc794f604600bcf5871f126ac20a) with the base coder answers from run base (untuned gpt-oss-20b v10, Managed Compute mc6b); no new base call"
+    },
+    "tuned-code-only": {
+      "status": "measured",
+      "date": "2026-12-11",
+      "extract_deployment": "fsi-lab01-base-mc6b",
+      "code_deployment": "fsi-lab02-a-code-6a01",
+      "requests_sha256": "a57e8c16ab6b441c8ac1b39ea0ca47eca327ef1d3878ad6d1661d294d4b8fe6c",
+      "cases_sha256": "b5603f93b60929124ff6f7dd515bd7cc8a995bb523212b91195791f498a53767",
+      "price_routes": {
+        "extract": "managed-compute",
+        "code": "tuned"
+      },
+      "hosting_usd": 0.198,
+      "model_note": "base extractor answers from run base (untuned gpt-oss-20b v10, Managed Compute mc6b) with the tuned coder (ftjob-19daead453bb447cb7eb132a94034f49); no new base call"
+    },
+    "tuned": {
+      "status": "measured",
+      "date": "2026-12-11",
+      "extract_deployment": "fsi-lab01-a-extract-6a01",
+      "code_deployment": "fsi-lab02-a-code-6a01",
+      "requests_sha256": "5fe7883681e1eca8fa5fdeb21ae1042f477fdf55714031fbbf448d59fe4f29d7",
+      "cases_sha256": "80094fead4176e9189f3d19636ca38ccd65fe64dfc41692be89b435a2db2bd5b",
+      "price_routes": {
+        "extract": "tuned",
+        "code": "tuned"
+      },
+      "hosting_usd": 0.027,
+      "model_note": "tuned gpt-oss-20b (training base v11): extract ftjob-4d63dc794f604600bcf5871f126ac20a, code ftjob-19daead453bb447cb7eb132a94034f49; Global Standard; served version UNREPORTED"
+    },
+    "base-mc6c": {
+      "status": "measured",
+      "date": "2026-12-11",
+      "extract_deployment": "fsi-lab01-base-mc6c",
+      "code_deployment": "fsi-lab01-base-mc6c",
+      "requests_sha256": "0a5090b3919d7eb638aa8521bd97f6b3e00e8bae180fe109c777c7cf0ec07cf0",
+      "cases_sha256": "60f787341e311541ab579d46cf8c54aa09d8880d4a186fd0ad0567d6cd2cbc4c",
+      "price_routes": {
+        "extract": "managed-compute",
+        "code": "managed-compute"
+      },
+      "hosting_usd": 0.142,
+      "model_note": "untuned gpt-oss-20b v10, Managed Compute, T6 mc6c window; repeat of base, not the T8 before. Hosting = this lab's busy GPU time on the shared A100 (union of call start to call end) x USD 3.95 per GPU-hour, a marginal share; the full deployment lifetime is in evidence/SPEND.md (T6)."
+    }
+  },
+  "cost_estimate_usd": {
+    "base": {
+      "test": {
+        "token_usd": 0.0,
+        "hosting_usd": 0.17311926605504588,
+        "model_usd": 0.17311926605504588,
+        "labour_usd": 816.0,
+        "per_accepted_case_usd": 8.001697247706423,
+        "model_usd_per_1000_cases": 1.6972477064220184
+      },
+      "realistic": {
+        "token_usd": 0.0,
+        "hosting_usd": 0.011880733944954128,
+        "model_usd": 0.011880733944954128,
+        "labour_usd": 56.0,
+        "per_accepted_case_usd": 8.001697247706423,
+        "model_usd_per_1000_cases": 1.6972477064220184
+      }
+    },
+    "tuned-extract-only": {
+      "test": {
+        "token_usd": 0.028782699999999998,
+        "hosting_usd": 0.17499082568807342,
+        "model_usd": 0.20377352568807341,
+        "labour_usd": 816.0,
+        "per_accepted_case_usd": 8.00199777966361,
+        "model_usd_per_1000_cases": 1.997779663608563
+      },
+      "realistic": {
+        "token_usd": 0.00288398,
+        "hosting_usd": 0.012009174311926605,
+        "model_usd": 0.014893154311926605,
+        "labour_usd": 56.0,
+        "per_accepted_case_usd": 8.002127593473132,
+        "model_usd_per_1000_cases": 2.127593473132372
+      }
+    },
+    "tuned-code-only": {
+      "test": {
+        "token_usd": 0.01090804,
+        "hosting_usd": 0.1852844036697248,
+        "model_usd": 0.1961924436697248,
+        "labour_usd": 816.0,
+        "per_accepted_case_usd": 8.001923455330095,
+        "model_usd_per_1000_cases": 1.9234553300953412
+      },
+      "realistic": {
+        "token_usd": 0.00081627,
+        "hosting_usd": 0.01271559633027523,
+        "model_usd": 0.01353186633027523,
+        "labour_usd": 56.0,
+        "per_accepted_case_usd": 8.001933123761468,
+        "model_usd_per_1000_cases": 1.93312376146789
+      }
+    },
+    "tuned": {
+      "test": {
+        "token_usd": 0.03969074,
+        "hosting_usd": 0.02526605504587156,
+        "model_usd": 0.06495679504587157,
+        "labour_usd": 816.0,
+        "per_accepted_case_usd": 8.000636831323979,
+        "model_usd_per_1000_cases": 0.6368313239791331
+      },
+      "realistic": {
+        "token_usd": 0.00370025,
+        "hosting_usd": 0.0017339449541284404,
+        "model_usd": 0.00543419495412844,
+        "labour_usd": 56.0,
+        "per_accepted_case_usd": 8.000776313564876,
+        "model_usd_per_1000_cases": 0.7763135648754914
+      }
+    },
+    "base-mc6c": {
+      "test": {
+        "token_usd": 0.0,
+        "hosting_usd": 0.13288073394495412,
+        "model_usd": 0.13288073394495412,
+        "labour_usd": 816.0,
+        "per_accepted_case_usd": 8.001302752293578,
+        "model_usd_per_1000_cases": 1.3027522935779814
+      },
+      "realistic": {
+        "token_usd": 0.0,
+        "hosting_usd": 0.00911926605504587,
+        "model_usd": 0.00911926605504587,
+        "labour_usd": 56.0,
+        "per_accepted_case_usd": 8.001302752293578,
+        "model_usd_per_1000_cases": 1.3027522935779814
+      }
+    }
+  },
+  "paired_differences": {
+    "tuned-extract-only": {
+      "test": {
+        "extract_all_fields_exact": {
+          "difference": 0.3137254901960784,
+          "ci_low": 0.196078431372549,
+          "ci_high": 0.43137254901960786,
+          "conclusion": "improvement"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.04901960784313719,
+          "ci_low": -0.039460784313725135,
+          "ci_high": 0.13725490196078438,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.07843137254901966,
+          "ci_low": -0.009803921568627416,
+          "ci_high": 0.16666666666666663,
+          "conclusion": "no significant difference"
+        },
+        "n": 102
+      },
+      "realistic": {
+        "extract_all_fields_exact": {
+          "difference": 0.2857142857142857,
+          "ci_low": 0.0,
+          "ci_high": 0.5714285714285714,
+          "conclusion": "no significant difference"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.1428571428571429,
+          "ci_low": 0.0,
+          "ci_high": 0.4285714285714286,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "n": 7
+      }
+    },
+    "tuned-code-only": {
+      "test": {
+        "extract_all_fields_exact": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.019607843137254943,
+          "ci_low": -0.05882352941176472,
+          "ci_high": 0.08823529411764708,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.0490196078431373,
+          "ci_low": -0.009803921568627527,
+          "ci_high": 0.10784313725490202,
+          "conclusion": "no significant difference"
+        },
+        "n": 102
+      },
+      "realistic": {
+        "extract_all_fields_exact": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.1428571428571429,
+          "ci_low": 0.0,
+          "ci_high": 0.4285714285714286,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "n": 7
+      }
+    },
+    "tuned": {
+      "test": {
+        "extract_all_fields_exact": {
+          "difference": 0.3137254901960784,
+          "ci_low": 0.196078431372549,
+          "ci_high": 0.43137254901960786,
+          "conclusion": "improvement"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.04901960784313719,
+          "ci_low": -0.039460784313725135,
+          "ci_high": 0.13725490196078438,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.019607843137254943,
+          "ci_low": -0.05882352941176472,
+          "ci_high": 0.08823529411764708,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.08823529411764708,
+          "ci_low": -0.009803921568627416,
+          "ci_high": 0.18627450980392157,
+          "conclusion": "no significant difference"
+        },
+        "n": 102
+      },
+      "realistic": {
+        "extract_all_fields_exact": {
+          "difference": 0.2857142857142857,
+          "ci_low": 0.0,
+          "ci_high": 0.5714285714285714,
+          "conclusion": "no significant difference"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.1428571428571429,
+          "ci_low": 0.0,
+          "ci_high": 0.4285714285714286,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.1428571428571429,
+          "ci_low": 0.0,
+          "ci_high": 0.4285714285714286,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.1428571428571429,
+          "ci_low": 0.0,
+          "ci_high": 0.4285714285714286,
+          "conclusion": "no significant difference"
+        },
+        "n": 7
+      }
+    },
+    "base-mc6c": {
+      "test": {
+        "extract_all_fields_exact": {
+          "difference": -0.039215686274509776,
+          "ci_low": -0.12745098039215685,
+          "ci_high": 0.04901960784313725,
+          "conclusion": "no significant difference"
+        },
+        "extract_critical_fields_exact": {
+          "difference": -0.07843137254901966,
+          "ci_low": -0.1470588235294118,
+          "ci_high": -0.009803921568627416,
+          "conclusion": "regression"
+        },
+        "code_correct": {
+          "difference": 0.0,
+          "ci_low": -0.07843137254901955,
+          "ci_high": 0.06862745098039214,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": -0.019607843137254832,
+          "ci_low": -0.10784313725490191,
+          "ci_high": 0.05882352941176472,
+          "conclusion": "no significant difference"
+        },
+        "n": 102
+      },
+      "realistic": {
+        "extract_all_fields_exact": {
+          "difference": 0.14285714285714285,
+          "ci_low": -0.2857142857142857,
+          "ci_high": 0.5714285714285714,
+          "conclusion": "no significant difference"
+        },
+        "extract_critical_fields_exact": {
+          "difference": 0.1428571428571429,
+          "ci_low": 0.0,
+          "ci_high": 0.4285714285714286,
+          "conclusion": "no significant difference"
+        },
+        "code_correct": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "ticket_correct": {
+          "difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "conclusion": "no significant difference"
+        },
+        "n": 7
+      }
+    }
+  },
+  "charts": [
+    "charts/before-after-test.png",
+    "charts/before-after-realistic.png",
+    "charts/paired-deltas-test.png",
+    "charts/paired-deltas-realistic.png",
+    "charts/field-deltas-test.png",
+    "charts/confusion-base-test.png",
+    "charts/confusion-tuned-test.png"
+  ]
+}

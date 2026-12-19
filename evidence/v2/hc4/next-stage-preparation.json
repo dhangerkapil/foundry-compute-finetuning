@@ -1,0 +1,127 @@
+{
+  "decision_reference_status": "Proposed historical carry-forward; Q110 pending",
+  "frontier": {
+    "max_duration_seconds": 10800,
+    "observation": {
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "checked_at": "2026-12-15T00:09:12.829826+00:00",
+      "created_at": "2026-11-15T03:15:51.706198Z",
+      "deployment": "gpt-6-astra",
+      "model_format": "OpenAI",
+      "model_name": "gpt-6-astra",
+      "model_version": "2026-09-03",
+      "observation_sha256": "554cbac108bc0d803d12e084b506df663d06a8665a06f6536ffb95e7c3ba3bd2",
+      "provisioning_state": "Succeeded",
+      "resource_id_sha256": "d6c3e9643d888b91fdc0ec2b260371c5518e0fccc0deeb9769559c675420c089",
+      "schema_version": 1,
+      "sku": {
+        "capacity": 1000,
+        "name": "GlobalStandard"
+      }
+    },
+    "observations": 1500,
+    "planning_estimate_usd": 700.54156,
+    "protocol_sha256": "9389ec48fcd01de11298e8b98fee3fc5a0857aedf33cc3a42e32f31bc28cd6bc",
+    "rate": {
+      "as_of": "2026-12-10",
+      "cached_input_per_million": 1.0,
+      "hosting_per_hour": 0.0,
+      "input_per_million": 10.0,
+      "model_id": "gpt-6-astra",
+      "model_version": "2026-09-03",
+      "notes": "Live ARM deployment is GlobalStandard. Uses synchronous standard rates, not batch. Harness prices all input at uncached rate; explicit cache-write charges are outside this estimate. Recheck rates for long-context or caching options.",
+      "output_per_million": 50.0,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "status": "GPT-6 Astra short-context GlobalStandard retail estimate"
+    },
+    "registration_sha256": "3506d4a75bd21423a43c5ea87c20bc09517acdb3473b9fa73f15c4445c8a12fa",
+    "repeats": 1,
+    "scope": "Single-pass descriptive reference only; no G1/G2, paired improvement claim, training admission or promotion",
+    "sdk_retries": 0,
+    "settings": {
+      "max_completion_tokens": 8192,
+      "reasoning_effort": "low"
+    },
+    "workers": 4
+  },
+  "grader_probe": {
+    "grader_source_sha256": "59b0fda8fd45345b4d6b5ba62101c7c5c24f2fbaf024e9fcd6db12f069a0fefa",
+    "max_duration_seconds": 1200,
+    "maximum_requests": 30,
+    "protocol_sha256": "5ca343f1d84b74f52854592fe992a59d68e82a7622385414a176a3b13b1158cd",
+    "registration_sha256": "44b77253ba24b767697f8389e5cbf6fec3b00f05cb6aeb5e9857af5e801c7658",
+    "resources": {
+      "primary": {
+        "account_sha256": "dbf7e744e26f690f476d3ddbdacc729d65a7e56d340fb6a0d51220540968480b",
+        "endpoint_sha256": "f2a32a8735fc6515ecf25cff54cb81a8a2218f60aa40f16c19fdceefd08caf9f",
+        "env_file": ".env",
+        "tenant_sha256": "e3e4e923f16223776a4a9b2f5b866383d1d2c13cfc92b0ade25d96f72bb7df24"
+      },
+      "secondary": {
+        "account_sha256": "372f4e344b229feb5bc3cf225d4a24ca33e119565c328979cc747ba0fa723540",
+        "endpoint_sha256": "6008a9848241c7f7cca2c5ee4e26dc6c9fe7659958da21378bfab1074ce13342",
+        "env_file": ".env.round3-secondary",
+        "tenant_sha256": "e3e4e923f16223776a4a9b2f5b866383d1d2c13cfc92b0ade25d96f72bb7df24"
+      }
+    },
+    "samples_sha256": "4b1939cf216178a0cd025b189840007198f39d8185fc483851197565b6073d8a",
+    "scope": "Service grader acceptance and deterministic reward parity only; no model inference or training admission",
+    "sdk_retries": 0
+  },
+  "limitations": [
+    "References never authorize gates, promotion or training.",
+    "ARM observations do not enforce an immutable model pin.",
+    "R1 live orchestration and training uploads/submission/guards remain pending.",
+    "No seven-adapter or final-evaluation completion is claimed."
+  ],
+  "prepared_at": "2026-12-15T00:14:44.988777+00:00",
+  "r1_schedule_status": "Execution-disabled; complete R0, G1 and confirmed cleanup required before a real schedule is prepared",
+  "source_sha256": {
+    "harness/fsi_ft/cleanup.py": "841ce39c4c9cb5e05bd2f472953bca4960e4f1572a62759f4a2413bf6d4d514f",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "harness/fsi_ft/content_safety.py": "9b1abe7c52fbff0626bbe99a39802df9ee7d9a8d28edea92c291517c9a94f679",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/gates.py": "5eef067899b3cb4d7dd20a59c2b3122efb83f101fad6606482bf5061acc9fb87",
+    "harness/fsi_ft/hillclimb.py": "6534339d97144e39b7de03de0c822bb3447b783dec0aa5b21d7256e0b6ea57b0",
+    "harness/fsi_ft/hillclimb_reports.py": "dcc1b0dcbf8f1c8a409defa3404b8a3fa5b62faf7323ccc9f0d830b8cab9c79e",
+    "harness/fsi_ft/ledger.py": "1d310627a81350e33417d4849485141a968a3b86dad21974c3530163afdc9bb6",
+    "harness/fsi_ft/managed.py": "57182a69b3a39284bcdf77eb7565a8f8486666b413d6096d6eff9c9ba5151d4c",
+    "harness/fsi_ft/splits.py": "5b71419430b76aaaec8a8706cbb17ba78748b1181ee4606649533059842e790d",
+    "labs/hc4/decision_reference.py": "3e635df7a41ceaec2dc705b3c8d3d3fd15976f60cacda8c6e6c69e5bec5dab53",
+    "labs/hc4/grader_probe.py": "383e5516f1c2d230f07bca34c7d26a75c9c25374ba423d413948b9cab1bd3288",
+    "labs/hc4/r0.py": "957e22439682dc0e25d2edf9a07ee50068b0524ad78d2352bfae1ce36e8fd118",
+    "labs/hc4/r1_schedule.py": "52fe694ae62d45f32fe0dcbdb176d2e0185aacc232e7732dc9aed3ed9d8825ca",
+    "labs/hc4/references.py": "dd8baa796573fef949c027bdc2afb57b737f7944325431c382aa7382b6c46a95",
+    "labs/hc4/rft_grader.py": "a9c33e0055f65fd39b0b62eaa8fd965162d53ac1717bd3a81b2264d115d7d0ac",
+    "labs/hc4/template_identity.py": "3ea224bf768715e11419d85a0757eb794fecef7a6d8296467b58c2cb6cb83bb2",
+    "labs/hc4/tests/test_decision_reference.py": "309a47111494d29f1a69addf4c481abd8fe65a76bb18895a787629f9e107d4b3",
+    "labs/hc4/tests/test_grader_probe.py": "9889207b69a31d61050b1a5eb8f90962a276fc2133a47e9534f049f908620fbd",
+    "labs/hc4/tests/test_r1_schedule.py": "96cacfb375843056be5d06e0d807e4affe170dcdad6f9e66e52d500f9489ef34",
+    "labs/hc4/tests/test_references.py": "7e279bb0a9d7252e290cdd6da94f94fdacbd6e31b2a1ee3e33f637ea84247b1f",
+    "labs/hc4/training.py": "d1fec8f8c47fd6a459cde8c35507f19c78ae14de6175fc6ae74318a6bcb60e73",
+    "labs/lab05/hc2_dry_run.py": "9ca64ada6077987a9bf58f59917d7d8575c9254d39e7735fab46bc9a8bab4315",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "setup/requirements.txt": "2467cbfbf0a652b33a2f0ac87f26ee88de5ba224839fc73f336ccbb6fd059502"
+  },
+  "state_at_preparation": "No frontier inference or service grader request started",
+  "task": "T90",
+  "tests": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "receipt": "next-helpers-final-tests.xml",
+      "sha256": "ed5bdf3713f97c1cb949c482bca25bcfed7b3e6e871e01f10ac5f8d22e32cf1d",
+      "skipped": 0,
+      "tests": 97
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "receipt": "grader-decision-final-tests.xml",
+      "sha256": "6568c7b12b9823710a77345aca7d55aeb5944b66bec90a73e4aff54b695dba0a",
+      "skipped": 0,
+      "tests": 40
+    }
+  ]
+}

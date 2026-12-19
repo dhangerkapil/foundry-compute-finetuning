@@ -1,0 +1,147 @@
+"""Append-only T21 reconciliation for the remaining exact evaluation resources."""
+from pathlib import Path
+from datetime import datetime, UTC
+import hashlib
+import json
+import sys
+import time
+sys.path.insert(0, str(Path.cwd()))
+from labs.lab00.run_cloud import enabled, save, stamp
+from fsi_ft.config import Settings
+from fsi_ft import deploy
+from azure.identity import AzureCliCredential
+import httpx
+
+enabled()
+root = Path.cwd()
+s = Settings.load()
+target = root / 'evidence/lab00/retention-cleanup.json'
+r = json.loads(target.read_text(encoding='utf-8'))
+def failed(error_type, error, traceback):
+    r.update(status='needs_reconciliation',failed_at=stamp(),error_type=error_type.__name__)
+    save(target,r,s)
+    print(json.dumps({'status':'needs_reconciliation','error_type':error_type.__name__}))
+sys.excepthook = failed
+assert r['status'] == 'needs_reconciliation'
+r.setdefault('interrupted_attempts', []).append({'job':'J838','status':r['status'],'failed_at':r.get('failed_at'),'error_type':r.get('error_type'),'note':'Stopped before any new mutation; source revalidation used a platform-default decoder. Version 2 reads original JSON explicitly as UTF-8 and uses a ten-minute bounded observation window.'})
+assert not any(o['kind'] in {'remaining_evaluation_delete_intent','evaluation_definition_reconcile_delete_intent'} for o in r['operations'])
+original = json.loads((root / 'evidence/lab00/foundry-evaluation.json').read_text(encoding='utf-8'))
+eid = original['definition']['id']
+rid = original['runs']['tuned']['id']
+owned_ids = {v['id'] for v in original['runs'].values()}
+def record(kind, **value):
+    r['operations'].append({'at': stamp(), 'kind': kind, **value})
+    save(target, r, s)
+credential = AzureCliCredential(tenant_id=s.tenant_id, process_timeout=120)
+pt = credential.get_token('https://ai.azure.com/.default').token
+dt = credential.get_token('https://cognitiveservices.azure.com/.default').token
+base = s.project_endpoint.rstrip('/') + '/openai/v1'
+data = s.openai_endpoint.rstrip('/')
+if not data.endswith('/openai/v1'):
+    data += '/openai/v1'
+with httpx.Client(timeout=90, follow_redirects=False) as http:
+    def request(method, path, project=True, timeout=90):
+        response = http.request(method, (base if project else data) + path,
+                                headers={'Authorization':'Bearer ' + (pt if project else dt)},timeout=timeout)
+        return response.status_code, response.json() if response.content else None
+    # Revalidate the complete child set. No other evaluation can be affected.
+    code, listing = request('GET', '/evals/' + eid + '/runs')
+    assert code == 200 and listing.get('has_more') is False
+    assert {v['id'] for v in listing['data']} <= owned_ids
+    present_ids = set()
+    for saved in original['runs'].values():
+        code, live = request('GET', '/evals/' + eid + '/runs/' + saved['id'])
+        if code == 404:
+            record('evaluation_run_absence_reconciled', id=saved['id'], http_status=404)
+            continue
+        assert code == 200
+        present_ids.add(saved['id'])
+        for key in ('id','eval_id','name','metadata','created_at','data_source','result_counts'):
+            assert live.get(key) == saved.get(key), key
+    code, definition = request('GET','/evals/' + eid)
+    assert code == 200
+    for key in ('id','name','metadata','created_at'):
+        assert definition.get(key) == original['definition'].get(key), key
+    if rid in present_ids:
+        enabled()
+        record('remaining_evaluation_delete_intent', id=rid, scope='Only the second exact owned run; first run already has retained DELETE response.')
+        code, response = request('DELETE','/evals/' + eid + '/runs/' + rid)
+        record('remaining_evaluation_delete_response',id=rid,http_status=code,response=response)
+        assert code in (200,202,204)
+    # Both owned run DELETE requests preceded this exact definition request.
+    # A false deletion flag is retained as unconfirmed; it is never called absence.
+    code, listing = request('GET','/evals/' + eid + '/runs')
+    assert code == 200 and listing.get('has_more') is False and {v['id'] for v in listing['data']} <= owned_ids
+    enabled()
+    record('evaluation_definition_reconcile_delete_intent',id=eid,child_ids=sorted(owned_ids))
+    code, response = request('DELETE','/evals/' + eid)
+    record('evaluation_definition_reconcile_delete_response',id=eid,http_status=code,response=response)
+    assert code in (200,202,204)
+    observations = []
+    deadline = time.monotonic() + 600
+    def absent_snapshot(snapshot):
+        exact_objects = {x['id'] for x in snapshot['objects']} == owned_ids | {eid}
+        empty_list = snapshot.get('list_http_status') == 404 or (snapshot.get('list_http_status') == 200 and snapshot.get('listed_ids') == [] and snapshot.get('has_more') is False)
+        return exact_objects and all(x['http_status'] == 404 for x in snapshot['objects']) and empty_list
+    while True:
+        snapshot = {'at':stamp(), 'objects':[]}
+        try:
+            for oid, route in [(x,'/evals/' + eid + '/runs/' + x) for x in sorted(owned_ids)] + [(eid,'/evals/' + eid)]:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError('poll budget exhausted')
+                status, value = request('GET',route,timeout=min(30,remaining))
+                snapshot['objects'].append({'id':oid,'http_status':status,'returned_id':value.get('id') if isinstance(value,dict) else None,'status':value.get('status') if isinstance(value,dict) else None,'modified_at':value.get('modified_at') if isinstance(value,dict) else None})
+                assert status in (200,404)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError('poll budget exhausted')
+            list_status, values = request('GET','/evals/' + eid + '/runs',timeout=min(30,remaining))
+            assert list_status in (200,404)
+            snapshot['list_http_status'] = list_status
+            snapshot['listed_ids'] = [x['id'] for x in values.get('data',[])] if isinstance(values,dict) else []
+            snapshot['has_more'] = values.get('has_more') if isinstance(values,dict) else None
+        except (TimeoutError,httpx.TimeoutException):
+            snapshot['poll_budget_exhausted'] = True
+        observations.append(snapshot)
+        save(root / 'outputs/lab00/t21-finish-polls.json',observations,s)
+        if absent_snapshot(snapshot):
+            break
+        if snapshot.get('poll_budget_exhausted') or time.monotonic() >= deadline:
+            break
+        time.sleep(min(15,max(0,deadline-time.monotonic())))
+    absent = absent_snapshot(observations[-1])
+    record('evaluation_bounded_reconciliation',confirmed_absent=absent,observations=observations)
+    if absent:
+        for oid in sorted(owned_ids):
+            record('evaluation_run_delete_confirmed',id=oid,followup_get_http_status=404)
+        record('evaluation_delete_confirmed',id=eid,followup_get_http_status=404)
+    # Verify the objects intentionally preserved and the two completed cleanups.
+    try:
+        deploy.get_deployment(s,'fsi-lab00-tuned-b77a',timeout=120)
+    except deploy.ArmError as exc:
+        assert exc.not_found
+    else:
+        raise RuntimeError('Deployment unexpectedly present')
+    status, value = request('GET','/files/file-a9587aedbb274e438e3f177cd95446a1',False)
+    assert status == 404
+    summary = json.loads((root / 'evidence/lab00/training-summary.json').read_text(encoding='utf-8'))
+    status, job = request('GET','/fine_tuning/jobs/' + summary['job_id'],False)
+    assert status == 200 and job['status'] == 'succeeded' and job['fine_tuned_model'] == summary['fine_tuned_model']
+    front = deploy.get_deployment(s,s.frontier_deployment,timeout=120)
+    identity = {'name':front['name'],'model':front['properties']['model'],'sku':front['sku']}
+    before = next(o for o in r['operations'] if o['kind'] == 'shared_frontier_before')
+    assert identity == {k:before[k] for k in identity}
+    record('shared_frontier_after',**identity)
+    changed = []
+    for name, digest in r['preserved_sha256'].items():
+        actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+        if actual != digest:
+            assert name == 'evidence/lab00/README.md', name
+            changed.append({'path':name,'before_sha256':digest,'after_sha256':actual,'reason':'Explicit T21 expiry documentation update; independently reviewed in final diff.'})
+    r.update(status='completed' if absent else 'evaluation_cleanup_unconfirmed',finished=stamp(),
+             preserved_file_count=len(r['preserved_sha256']),intentional_documentation_changes=changed,
+             training_job_and_artifact_retained=True,evaluation_absence_confirmed=absent)
+    r['reconciliation_source_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    save(target,r,s)
+    print(json.dumps({'status':r['status'],'deployment':'absent','remote_metrics_file':'absent','evaluation_absence_confirmed':absent,'original_files_checked':len(r['preserved_sha256'])}))

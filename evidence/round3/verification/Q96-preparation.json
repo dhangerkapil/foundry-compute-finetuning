@@ -1,0 +1,74 @@
+{
+  "task": "T83",
+  "decision": "Q96",
+  "kind": "committed-continuation-preparation",
+  "at": "2026-12-14T15:10:45.987272+00:00",
+  "status": "verified_not_started",
+  "candidate_id": "b-extract-e2-lr03-bs1-r1",
+  "operation_id": "b-extract-e2-cont1",
+  "env_file": ".env.round3-secondary",
+  "registration_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e2-lr03-bs1-r1/continuations/b-extract-e2-cont1/registration.json",
+    "sha256": "212b6a4ecf540dc7b6e82b91666fb5f5c94657df2661c9eee7e24e780bf2add7"
+  },
+  "reconciliation_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e2-lr03-bs1-r1/lifecycle/J1280-reconciliation.json",
+    "sha256": "6578b4ed58557826d614df0d13985c3e04f86bfc57ef6ce8f896385ca5b8e34f"
+  },
+  "preserved_first_answers": 159,
+  "remaining_requests": 441,
+  "one_attempt_only": true,
+  "automatic_retry": false,
+  "hosting_started": false,
+  "spec_reference": {
+    "path": "evidence/round3/measurement-hosts/b-extract-e2-cont1/spec.json",
+    "sha256": "f24cee2cb99f255d93ee2be20bd7f7bdf309cfdbba34ff3f8bd28877deee2a56"
+  },
+  "forecast": {
+    "requests": 441,
+    "message_bytes_ceiling": 23569,
+    "latency_seconds": 103,
+    "rate_limits": [
+      {
+        "key": "request",
+        "renewalPeriod": 60,
+        "count": 200
+      },
+      {
+        "key": "token",
+        "renewalPeriod": 60,
+        "count": 200000
+      }
+    ],
+    "required_seconds": 50960.4555,
+    "dispatch_spacing_seconds": 9.8355,
+    "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee."
+  },
+  "source_checkout_commit": "ffd1a48d29aabb12b2ae2d077d768908c0ef0f17",
+  "committed_byte_checks": true,
+  "original_30_bound_source_files_unchanged": true,
+  "cloud_calls": 0,
+  "host_admissions": 0,
+  "model_requests": 0,
+  "startup_grace_seconds": 300,
+  "maximum_hosting_seconds": 64800,
+  "preparation_attempts": [
+    {
+      "job": "J1326",
+      "outcome": "Stopped before writes: local training POST journal was absent from isolated checkout."
+    },
+    {
+      "job": "J1327",
+      "outcome": "Registration passed after exact original journal bytes were restored; no training request."
+    },
+    {
+      "job": "J1331",
+      "outcome": "Fixed specification prepared offline."
+    }
+  ],
+  "diagnostics": {
+    "path": "evidence/round3/verification/Q96-diagnostics-verification.json",
+    "sha256": "d564e782bdb6722a1a0611fb397746ddc2130a4b84cb9ec806501571c6e74a26"
+  },
+  "admission_remaining": "Q94 has hosting priority. No Q96 host, guard, segment or capture has been started."
+}

@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "93db4df8cf299c91c60af80fcee7e3178214d1f746f3f9f0539c3c89b7f96714",
+    "record_id": "a-extract-r3val-0061",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "4385f5d307335bc1008925a48272626768b818efb8f9b29265fc24f23452ef96",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: QPAY*PROXLEY MOBILE NETWO MEMBERSHIP 702-555-0120 EXAMPLEPORT WA\nAmount: 75.00\nDate: 2026-09-10\nMerchant head office: 317 Synthetic Road, Mockburg PA"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e2-cont1",
+    "identity_sha256": "224b8bee34cf8c004cf263ab9143e9df70bbbb611ab3c4e21c78ae792a86b550"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Proxley Mobile Netwo Membership\", \"aggregator\": \"QPAY\", \"city\": \"Exampleport\", \"state\": \"WA\", \"country\": \"US\", \"phone\": \"702-555-0120\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"recurring\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 5.706920100026764,
+    "prompt_tokens": 705,
+    "completion_tokens": 242,
+    "total_tokens": 947,
+    "finish_reason": "stop",
+    "request_id": "7aacb3c8-b8e6-46c5-b5ca-0b59dad79c0a",
+    "response_id": "chatcmpl-7aacb3c8-b8e6-46c5-b5ca-0b59dad79c0a",
+    "model_reported": "rp-b14c76bc96c4fb8b0484eb320e1b6416-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We parse descriptor: \"QPAY*PROXLEY MOBILE NETWO MEMBERSHIP 702-555-0120 EXAMPLEPORT WA\". aggregator prefix: \"QPAY\". So merchant_name: remove aggregator: \"PROXLEY MOBILE NETWO MEMBERSHIP\". We keep all words. Should title case: \"Proxley Mobile Netwo Membership\". location \"EXAMPLEPORT WA\". State is WA. phone 702-555-0120. Country unspecified, presumably US. There is a head office address but transaction location wins. So city: \"EXAMPLEPORT\". state WA. descriptor_type: aggregated because aggregator prefix. channel: recurring, because MEMBERSHIP. So channel recurring. No URL. No store number. So store_number UNKNOWN. Return JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "d8fda64312c8c329dea2e9159955b4d4a70ab56b7ffe3281863caf3178669a7b",
+    "sample_index": 0
+  },
+  "response_sha256": "ee4cdbb31bd10a709cec470c8e230d0d3316e5713606cad7ffe9b83cb76c80b8"
+}

@@ -1,0 +1,90 @@
+{
+ "kind": "descriptive comparator on development; never a gate record or training data",
+ "r0": {
+  "model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+  "deployment": "fsi-mai03-agent-92a",
+  "label": "T79 main2 tuned MAI-Code-1.1-Flash: the deployable MAI package nearest the base (never the base)",
+  "failure_rate": 0.6,
+  "full_passes": 48,
+  "outcomes": {
+   "incorrect": 55,
+   "no_files": 13,
+   "passed": 48,
+   "runtime_error": 1,
+   "unsupported_syntax": 3
+  },
+  "finish_reasons": {
+   "length": 2,
+   "max_turns": 11,
+   "stop": 107
+  },
+  "tool_calls": 367,
+  "mean_turns": 3.93,
+  "prompt_tokens": 5162644,
+  "completion_tokens": 3229741,
+  "p95_episode_seconds": 171.8,
+  "request_errors": 0,
+  "episodes": 120
+ },
+ "comparator": {
+  "model": "MAI-Thinking-1",
+  "deployment": "fsi-mai03-think1-92a",
+  "label": "MAI-Thinking-1: a comparator only, never training data",
+  "failure_rate": 0.8833,
+  "full_passes": 14,
+  "outcomes": {
+   "incorrect": 23,
+   "no_files": 61,
+   "passed": 14,
+   "runtime_error": 10,
+   "unsupported_syntax": 12
+  },
+  "finish_reasons": {
+   "length": 12,
+   "max_turns": 52,
+   "stop": 56
+  },
+  "tool_calls": 384,
+  "mean_turns": 3.76,
+  "prompt_tokens": 3876057,
+  "completion_tokens": 1381373,
+  "p95_episode_seconds": 377.4,
+  "request_errors": 0,
+  "episodes": 120
+ },
+ "r0_package_sha256": "48f5163fae6c78ca6bfdee884da2f22820343866dbce588349feae471e5b064a",
+ "comparator_package_sha256": "2de8cc40f42804a592e5e5dc8deb43ad3874f171b4f8776f2e73cd3f44b643e3",
+ "metric": "repair_reward (case mean over rollouts)",
+ "paired_interval": {
+  "difference": -0.28315584125,
+  "ci_low": -0.40792164146875,
+  "ci_high": -0.16654019017708332,
+  "delta": -0.28315584125,
+  "low": -0.40792164146875,
+  "high": -0.16654019017708332,
+  "n": 40,
+  "confidence": 0.95,
+  "n_resamples": 10000,
+  "seed": 42,
+  "method": "paired case-clustered percentile bootstrap",
+  "significant": true,
+  "higher_is_better": true,
+  "conclusion": "regression",
+  "incumbent": {
+   "mean": 0.39972603716666666,
+   "ci_low": 0.27480089053125,
+   "ci_high": 0.5247191852833333
+  },
+  "candidate": {
+   "mean": 0.11657019591666666,
+   "ci_low": 0.058279143706249995,
+   "ci_high": 0.18319314364166667
+  },
+  "n_cases": 40,
+  "n_observations": 120,
+  "case_weighting": "equal; paired rollouts retained within case"
+ },
+ "verdict": "lower than R0",
+ "r0_summary": "evidence/v2/hc6/r0/development-48f5163fae6c78ca.json",
+ "comparator_summary": "evidence/v2/hc6/comparators/thinking1/development-2de8cc40f42804a5.json"
+}

@@ -1,0 +1,78 @@
+{
+  "task": "T107",
+  "kind": "partial-validation-cleanup-reconciliation",
+  "operation_id": "b-extract-e2-t107",
+  "checked_at": "2026-12-16T09:32:17.861Z",
+  "original_failures_preserved": true,
+  "partial_audit": {
+    "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/partial-audit.json",
+    "sha256": "fff8aa306e816ce2f556ee5f57b6291ce0d6f35677161a0b2a2c8d9917a69c05"
+  },
+  "root_verification": {
+    "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/root-verification.json",
+    "sha256": "9822346f56ad1e804a67f9e5b43ecf961400011b887b56e88ca9a7847c9fedd8"
+  },
+  "pre_cleanup_preservation": [
+    {
+      "source": "outputs/round3/measurement-hosts/b-extract-e2-t107/state.json",
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/local-state-before-cleanup.json",
+      "sha256": "9f6f01c6e275682d8ef8bba1e62b798bed09acffa808adedb343ade6203b0172"
+    },
+    {
+      "source": "outputs/round3/measurement-hosts/b-extract-e2-t107/guard-state.json",
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/local-guard-before-cleanup.json",
+      "sha256": "c9dcb873dd2968352ee27cce8138653b795fa39f3340531c5923761d31b2c7c2"
+    },
+    {
+      "source": "evidence/round3/measurement-hosts/b-extract-e2-t107/state.json",
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/public-state-before-cleanup.json",
+      "sha256": "9f6f01c6e275682d8ef8bba1e62b798bed09acffa808adedb343ade6203b0172"
+    },
+    {
+      "job_id": "J1894",
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/J1894.log",
+      "sha256": "64d7877bde70df3dbce9da49ff39b749e8a5e08df1dc665fde09708ac9474e2b"
+    },
+    {
+      "job_id": "J1889",
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/J1889.log",
+      "sha256": "2d298954b6c9e1ec747e6784b2d03999cc65b89880d3619660f300a307ac1a21"
+    },
+    {
+      "job_id": "J1888",
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/J1888.log",
+      "sha256": "f9c82056d6040f620dba0b4fb693ec0fe731e79d0c65470918a5e76fb1f4e7b9"
+    }
+  ],
+  "cleanup_job": {
+    "job_id": "J1899",
+    "status": "done",
+    "exit_code": 0,
+    "started_at": "2026-12-16T09:30:57+00:00",
+    "ended_at": "2026-12-16T09:31:17+00:00",
+    "elapsed_seconds": 20,
+    "output_log": {
+      "path": "evidence/round3/t107/b-extract-e2-interruption-20261216/J1899.log",
+      "sha256": "33886fdb1768f276e1653ede5911da933cf68b12ecc8b77adf76a2299809ae3e"
+    }
+  },
+  "cleanup": {
+    "state": "deleted",
+    "delete_requested_at": "2026-12-16T09:31:03.668144+00:00",
+    "absence_observed_at": "2026-12-16T09:31:17.123452+00:00",
+    "immutable_delete_by": "2026-12-16T14:00:14.639118+00:00",
+    "public_local_state_byte_identical": true,
+    "state_reference": {
+      "path": "evidence/round3/measurement-hosts/b-extract-e2-t107/state.json",
+      "sha256": "402e94e7777a694b34122e9734639ba0c078508b807757a767d6ba45276ac352"
+    },
+    "guard_job_outcome": "J1888 failed, exit1. Its retained last state says guarding; this is not a live guard or successful guard closeout."
+  },
+  "validation_status": "incomplete",
+  "saved_positions": 543,
+  "never_requested_positions": 57,
+  "unresolved_intents": 0,
+  "selected_epoch": null,
+  "heldout_opened": false,
+  "disposition": "No repeat capture. B-extract epoch1 remains unadmitted because the complete grid cannot be established under this single-attempt continuation."
+}

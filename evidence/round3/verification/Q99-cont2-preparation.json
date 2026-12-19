@@ -1,0 +1,150 @@
+{
+  "task": "T83",
+  "decision": "Q99",
+  "kind": "prospective-cont2-preparation",
+  "recorded_at": "2026-12-14T19:51:49.066168+00:00",
+  "internal_source_commit": "b7d5004fd85114723866871edb31afcbf796a50e",
+  "internal_source_sha256": {
+    "outputs/T83/continue_validation_chain_group.py": "c8ca22358a6be49a2402b56f194c88573d1d741257a56313370d292907f00c38",
+    "outputs/T83/continue_validation_chain_once.py": "40e817e0c728e2f7f14bb1c23258393b33069cff9657d935fd19846dbe4e7842",
+    "outputs/T83/test_q99_chain_integration.py": "bab1e655d2b93f6a9dcb90301e161303c43f9a625a25c7bfe87790c3f3ec8783",
+    "outputs/T83/q99-reviewed-wrapper-tests.json": "3ecc3de9ef45512124dad3ff91495770b01eee7d2a72b4a1e4e6a51ec0b6300f",
+    "outputs/T83/q99-cont2-20261214.json": "f72fff5ad7d3a7bc2eef5a10fa805d60bdc47dc65020fff0c562fdcbd5698233"
+  },
+  "separate_chain_source_commit": "86d5fe0d237ae203ac71c7d7874c329d3dd7a4ee",
+  "chain_source_sha256": {
+    "labs/round3/measurement_host.py": "80399b84f82f4c637ae49029022f9cc996bc7beb606944c43ab9888a4cbd17cf",
+    "labs/round3/validation_chain.py": "40586281ee31cadf33d694b47806c732ceb3556bcad7f2d0d64e6354d525faea",
+    "labs/round3/validation_chain_capture.py": "3b94c51af916e9aedf389ef2225c47599897ec76f777f8db60de814931f29537",
+    "labs/round3/tests/test_validation_chain.py": "3853499624ca6181425cb983045c65c8324ea24b97a86f9119d4cefa9d1c491a",
+    "labs/round3/tests/test_validation_chain_capture.py": "c588f18cfa1a7b6a26abb3f1feb806515368655893d3a88963cdb619c715ef71"
+  },
+  "launch_config": {
+    "path": "outputs/T83/q99-cont2-20261214.json",
+    "sha256": "f72fff5ad7d3a7bc2eef5a10fa805d60bdc47dc65020fff0c562fdcbd5698233"
+  },
+  "launch_config_root": "separate pinned source snapshot",
+  "operations": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont2",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont2/registration.json",
+        "sha256": "fdec0b546996d5a80ec197d67bc228e73039661b335b4d1fe7811af823143b84"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont2/spec.json",
+        "sha256": "95101f8df997f31d6dacd724877a6efc68528b148521b2908ec455fd29b69d0e"
+      },
+      "remaining_requests": 523,
+      "capacity": 400,
+      "startup_grace_seconds": 900,
+      "maximum_hosting_seconds": 64800,
+      "absolute_delete_by": "2026-12-20T19:30:00+00:00",
+      "forecast": {
+        "requests": 523,
+        "message_bytes_ceiling": 21593,
+        "latency_seconds": 103,
+        "rate_limits": [
+          {
+            "key": "request",
+            "renewalPeriod": 60,
+            "count": 400
+          },
+          {
+            "key": "token",
+            "renewalPeriod": 60,
+            "count": 400000
+          }
+        ],
+        "required_seconds": 57485.96605,
+        "dispatch_spacing_seconds": 4.62135,
+        "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee."
+      },
+      "quota_basis": "Planning limits only; live supported capacity and both rates must pass before admission."
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont2",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont2/registration.json",
+        "sha256": "f2aa5a6c0cb5f2c4e5f892d19ffac23edc20c1a3a07a1a454aa14cd1797150b0"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont2/spec.json",
+        "sha256": "5ac793e1f077efb8b590a9ed742a3cc8b267e14cb1ea39531ee469d4f1148919"
+      },
+      "remaining_requests": 513,
+      "capacity": 200,
+      "startup_grace_seconds": 900,
+      "maximum_hosting_seconds": 64800,
+      "absolute_delete_by": "2026-12-20T19:30:00+00:00",
+      "forecast": {
+        "requests": 513,
+        "message_bytes_ceiling": 23569,
+        "latency_seconds": 103,
+        "rate_limits": [
+          {
+            "key": "request",
+            "renewalPeriod": 60,
+            "count": 200
+          },
+          {
+            "key": "token",
+            "renewalPeriod": 60,
+            "count": 200000
+          }
+        ],
+        "required_seconds": 59084.6115,
+        "dispatch_spacing_seconds": 9.8355,
+        "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee."
+      },
+      "quota_basis": "Planning limits only; live supported capacity and both rates must pass before admission."
+    }
+  ],
+  "wrapper_tests": {
+    "job_id": "J1411",
+    "passed": 16,
+    "exit_code": 0,
+    "log_sha256": "ab9c1792d8bd80e3533cf3e0198e8e04cbe39bfacc6735d7825187383f2a73da",
+    "scope": "Existing offline AST routing, source-check and lifecycle-equivalence tests. No live service calls.",
+    "sources_match_exact_prepared_bytes": true
+  },
+  "chain_test_proof": {
+    "path": "evidence/round3/verification/Q99-chain-development.json",
+    "sha256": "a791e6593a618fa6586e1f7a25b7acda744f8114c212aa9808fe67ba189fbbf8"
+  },
+  "real_saved_evidence_proof": {
+    "path": "evidence/round3/verification/Q99-chain-preparation-verification.json",
+    "sha256": "b2d02851a9ed25a67fa62962a0a5578d691e84efd62844e50493f57245010128"
+  },
+  "prior_source_roots_or_settings_changed": false,
+  "automatic_retry": false,
+  "permanently_excluded_unknown_outcome": {
+    "candidate_id": "b-extract-e1-lr03-bs1-r1",
+    "sample": 0,
+    "ordinal": 85,
+    "service_response_recovered": false,
+    "redispatch_allowed": false,
+    "scoring": "typed invalid outcome, never a service response"
+  },
+  "admission_prerequisites": [
+    "Q100-required separate cont2 milestone disposition",
+    "both J1375 hosts confirmed absent with committed additive cleanup",
+    "at most two active T83 validation hosts; fresh inventory across both scoped accounts",
+    "live supported capacity and request/token quota checked before admission",
+    "commit each intent and exact segment before capture"
+  ],
+  "scope_limits": [
+    "Q100 does not approve cont2; a separate lead disposition is required.",
+    "Source-aware raw replay and selector integration remain incomplete; no epoch selection.",
+    "The prepared forecast uses scenario limits, not measured live throughput.",
+    "The second Q94 pair remains incomplete and is not authorized for another retry.",
+    "No held-out or sealed-v3 result is claimed."
+  ],
+  "cloud_calls": 0,
+  "hosts_created": 0,
+  "model_requests": 0,
+  "cont2_admitted": false,
+  "selection_allowed": false
+}

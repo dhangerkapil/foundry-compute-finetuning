@@ -1,0 +1,18 @@
+enabled
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "<workshop-root>\labs\round3\recovery_select.py", line 690, in publish
+    selection = select_candidates(candidates, pack, root=root, **kwargs)
+  File "<workshop-root>\labs\round3\recovery_select.py", line 568, in select_candidates
+    context = (replay_context(candidates, candidate_references, root=root, execute=True)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workshop-root>\labs\round3\recovery_select.py", line 328, in replay_context
+    if not private and bridge.git_read(snapshot.root, "show", proof["snapshot_head"] + ":" + name) != content:
+                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workshop-root>\outputs\T83\replay-successor-dev-112501\replay_bridge.py", line 88, in git_read
+    require(result.returncode == 0, "Read-only Git verification failed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workshop-root>\outputs\T83\replay-successor-dev-112501\replay_bridge.py", line 51, in require
+    raise ValueError(message)
+ValueError: Read-only Git verification failed
+EXIT=1

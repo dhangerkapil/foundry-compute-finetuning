@@ -1,0 +1,56 @@
+{
+  "id": "ftjob-8967646cbe604643b98b1453c00b1326",
+  "created_at": 1797002347,
+  "error": {
+    "code": "400",
+    "message": "File preprocessing failed. For more details, please check the Logs tab.",
+    "param": "training file"
+  },
+  "fine_tuned_model": null,
+  "finished_at": 1797002450,
+  "hyperparameters": null,
+  "model": "gpt-oss-120b",
+  "object": "fine_tuning.job",
+  "organization_id": null,
+  "result_files": null,
+  "seed": 1725636737,
+  "status": "failed",
+  "trained_tokens": null,
+  "training_file": "file-1ef9554131d04163ac68fa2cfb843a3b",
+  "validation_file": "file-05dd87c99f47467c919b8c6f41129520",
+  "estimated_finish": 1797115207,
+  "integrations": null,
+  "metadata": {
+    "base_model": "gpt-oss-120b",
+    "model_version": "1",
+    "created_by": "System Administrator",
+    "created_by_email": "[REDACTED EMAIL]"
+  },
+  "method": {
+    "type": "reinforcement",
+    "dpo": null,
+    "reinforcement": {
+      "grader": {
+        "input": null,
+        "name": null,
+        "operation": null,
+        "reference": null,
+        "type": "python",
+        "image_tag": "2025-05-08",
+        "source": "import json\n\n\ndef _unique_object(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON key\")\n        result[key] = value\n    return result\n\n\ndef _reject_constant(value):\n    raise ValueError(\"Non-finite JSON value\")\n\n\ndef grade(sample, item):\n    try:\n        expected = item[\"reference_code\"]\n        if not isinstance(expected, str) or not expected:\n            return 0.0\n        text = sample.get(\"output_text\")\n        if not isinstance(text, str) or not 0 < len(text) <= 4096:\n            return 0.0\n        output = json.loads(text, object_pairs_hook=_unique_object,\n                            parse_constant=_reject_constant)\n        if not isinstance(output, dict) or set(output) != {\"code\"}:\n            return 0.0\n        return float(isinstance(output[\"code\"], str) and output[\"code\"] == expected)\n    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):\n        return 0.0\n"
+      },
+      "hyperparameters": {
+        "batch_size": 1,
+        "compute_multiplier": null,
+        "eval_interval": 5,
+        "eval_samples": 1,
+        "learning_rate_multiplier": 1.0,
+        "n_epochs": 1,
+        "reasoning_effort": null
+      }
+    },
+    "supervised": null
+  },
+  "suffix": "fsi-lab02-rft-oss120b-project-v1",
+  "trainingType": "globalStandard"
+}

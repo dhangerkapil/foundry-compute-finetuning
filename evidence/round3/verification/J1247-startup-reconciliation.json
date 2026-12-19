@@ -1,0 +1,78 @@
+{
+  "task": "T83",
+  "job": "J1247",
+  "kind": "failed-continuation-startup-reconciliation",
+  "recorded_at": "2026-12-14T07:25:46.604947+00:00",
+  "status": "failed_before_host_or_capture_admission",
+  "operations": [
+    {
+      "candidate_id": "a-code-e1-lr03-bs1-r1",
+      "operation_id": "a-code-e1-resume1",
+      "guard": {
+        "guard-intent.json": {
+          "path": "evidence/round3/measurement-hosts/a-code-e1-resume1/guard-intent.json",
+          "sha256": "47fdf4b493b465129600ab0c31666e8792bb73a4b7382a4205741455e7b4edcf"
+        },
+        "guard-state.json": {
+          "path": "evidence/round3/measurement-hosts/a-code-e1-resume1/guard-state.json",
+          "sha256": "eed56084f0e25d054a50f8b61cf752b49f127a8219039602876981e9e54504ab"
+        }
+      },
+      "guard_created_at": "2026-12-14T07:14:59.305161+00:00",
+      "owner_admission_until": "2026-12-14T07:19:59.305161+00:00",
+      "guard_terminal_at": "2026-12-14T07:20:02.272178+00:00",
+      "owner_error_type": "ValueError",
+      "owner_error_cause": "UNVERIFIED: original wrapper did not retain a message or traceback.",
+      "private_owner_log_sha256": "383d6ff23507e1273f3b590b477c82cb9690580131e457759d15b364e5100e5a",
+      "process_locks_live": {
+        "host": false,
+        "guard": false,
+        "admission": false,
+        "cleanup": false
+      },
+      "host_intent_exists": false,
+      "segment_exists": false,
+      "requests_or_responses": 0
+    },
+    {
+      "candidate_id": "a-extract-e1-lr03-bs1-r1",
+      "operation_id": "a-extract-e1-resume1",
+      "guard": {
+        "guard-intent.json": {
+          "path": "evidence/round3/measurement-hosts/a-extract-e1-resume1/guard-intent.json",
+          "sha256": "a1b85f6d4d3b3c225160e6bbef3644c517515aefda74b1cf4226b6029f3ef608"
+        },
+        "guard-state.json": {
+          "path": "evidence/round3/measurement-hosts/a-extract-e1-resume1/guard-state.json",
+          "sha256": "7ea0aaaad900c317c78d3e1fedbb861e49aaf957211b202805bdd2e718401862"
+        }
+      },
+      "guard_created_at": "2026-12-14T07:15:30.279188+00:00",
+      "owner_admission_until": "2026-12-14T07:20:30.279188+00:00",
+      "guard_terminal_at": "2026-12-14T07:20:40.297498+00:00",
+      "owner_error_type": "ValueError",
+      "owner_error_cause": "UNVERIFIED: original wrapper did not retain a message or traceback.",
+      "private_owner_log_sha256": "383d6ff23507e1273f3b590b477c82cb9690580131e457759d15b364e5100e5a",
+      "process_locks_live": {
+        "host": false,
+        "guard": false,
+        "admission": false,
+        "cleanup": false
+      },
+      "host_intent_exists": false,
+      "segment_exists": false,
+      "requests_or_responses": 0
+    }
+  ],
+  "cloud_mutations": 0,
+  "model_inference_requests": 0,
+  "observed_guard_outcome": "Both 300-second owner admission windows ended with no_owner_started.",
+  "job_result": "failed, exit 1; top-level log reports PermissionError without a message or traceback",
+  "top_level_error_cause": "UNVERIFIED; not inferred from the guard outcome.",
+  "private_group_state_sha256": "16b01f04edccc5b3ef65c4c1e4df32abb33763fed43c1487216e8d34f40d63f2",
+  "private_group_state_status": "running",
+  "private_group_state_stale": true,
+  "automatic_retry": false,
+  "old_guards_or_specs_changed": false,
+  "disposition": "Preserve both failed operations and original answers. Q93 requests a prospective new-operation startup grace; no extension or reuse is authorized by this receipt."
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "job_id": "J1855",
+  "kind": "read-only-regional-developer-usage",
+  "checked_at": "2026-12-16T04:14:05.528944+00:00",
+  "model_quota": [
+    {
+      "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+      "used": 400,
+      "limit": 1000,
+      "unit": "Count"
+    },
+    {
+      "name": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune",
+      "used": 0,
+      "limit": 1000,
+      "unit": "Count"
+    }
+  ],
+  "private_receipt_sha256": "3055fe7fe654fb59ace60e3c83789a8816003039b398255a40848621cdf147f0",
+  "q168_planned_capacity": 1000,
+  "capacity_free_at_check": 600,
+  "admission_available_at_check": false,
+  "disposition": "Hold Q168 hosting until the two active secondary validation hosts close and a fresh GET confirms enough free quota. Offline specification preparation may proceed. No host or request was created by this check.",
+  "forecast_scenario": "425 requests, 21087 input-byte ceiling, 8192 output cap, 30-second whole-dispatch latency, capacity1000:14722.7265 seconds within15000. Capacity600 does not fit the fixed lifetime.",
+  "cloud_mutations": 0,
+  "heldout_opened": false
+}

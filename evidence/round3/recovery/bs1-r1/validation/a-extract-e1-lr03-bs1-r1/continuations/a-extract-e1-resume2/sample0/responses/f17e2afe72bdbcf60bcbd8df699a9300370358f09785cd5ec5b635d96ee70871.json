@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "89a33de4eb576807759be2dbc9a5d29359f88bae145442b93e9bbe687b08ee80",
+    "record_id": "a-extract-r3val-0175",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "ea87c1e23fe3aa1083791f541ac2c768c1e21017f10fd4849d294bf065a628ac",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                                        | Amount\n-----------+--------------------------------------------------------------------+-------\n2026-05-26 | TEMPLEBY HOME SPLY WAREHO STORE 5097 REF 52398592 PLACEHOLDER S CO | 16.18 "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e1-resume2",
+    "identity_sha256": "fb83524fe158570271b47752ee9f9afe1961f3bae6a9962072690ed8f1bfc2b2"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"TEMPLEBY HOME SPLY WAREHO\", \"aggregator\": \"none\", \"city\": \"PLACEHOLDER S\", \"state\": \"CO\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"5097\", \"channel\": \"in_store\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 1.6344874000060372,
+    "prompt_tokens": 700,
+    "completion_tokens": 350,
+    "total_tokens": 1050,
+    "finish_reason": "stop",
+    "request_id": "7666b484-dd35-4b3b-ab38-c263fb50e464",
+    "response_id": "chatcmpl-7666b484-dd35-4b3b-ab38-c263fb50e464",
+    "model_reported": "rp-80a9585b2b8713ccbc91effb40958a3d-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We must parse \"TEMPLEBY HOME SPLY WAREHO STORE 5097 REF 52398592 PLACEHOLDER S CO\". Descriptor: merchant_name likely TEMPLEBY HOME SPLY WAREHO? The store number is 5097. City: PLACEHOLDER S? CO is Colorado state. So city is PLACEHOLDER S, state CO.\n\nAggregator prefix? The description does not contain an asterisk prefix (like SP*, etc). So aggregator is none.\n\nChannel? There is a store number and city and state; that is in_store. So channel in_store.\n\nDescriptor_type? No ATM; not aggregated; so direct.\n\nPhone? None.\n\nURL? None.\n\nMerchant name: TEMPLEBY HOME SPLY WAREHO; Title Case; remove any aggregator prefix (none). Keep exactly as written? \"TEMPLEBY HOME SPLY WAREHO\" assumption. It's already Title Case. \"WAREHO\" might be \"WAREHO\" as in the string. It might be \"WAREHO\" or \"WAREHO\"? It's given \"WAREHO\". We'll keep exactly as \"TEMPLEBY HOME SPLY WAREHO\". City: \"PLACEHOLDER S\". State: \"CO\". Country: unknown? It's US since state code; so \"US\".\n\nThus JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "f17e2afe72bdbcf60bcbd8df699a9300370358f09785cd5ec5b635d96ee70871",
+    "sample_index": 0
+  },
+  "response_sha256": "d4b5a193475143f0900b6b40dafdfc115dd3d9c5479f4f7d8716d68cdbfba2c7"
+}

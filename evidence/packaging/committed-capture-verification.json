@@ -1,0 +1,523 @@
+{
+  "status": "passed",
+  "source_revision": "2b962933ef2f87888e88cf4c1268c1746ae54378",
+  "script_sha256": "4d52fc035ad7bff1925cd9e1d072b2d32bbfc2b71fcc053b91c20f6ef17ddd67",
+  "steps": [
+    {
+      "name": "gzip",
+      "exit_code": 0,
+      "log_sha256": "515b4bc752ba2b5e3b9248f18d3fec93de6cf2c729a66c77f890bb2994f08007",
+      "receipt_sha256": "433a3adffe386708b9f6cd932c6db7c3112e70989c36591c7df753caac560f27"
+    },
+    {
+      "name": "before-a-extract",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "283a4c7fd6b4b02862bb6f02115e0d82bf3325024ac32ee9b1934bb847c016d0"
+    },
+    {
+      "name": "after-a-extract",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "a7ad79edac5ac020951e5ea79b13ac073c13d53ed4267fb2b0474e97623178df"
+    }
+  ],
+  "scope": "Fresh committed source integrity and fixed-clock a-extract parity; not customer delivery acceptance.",
+  "source_tar_sha256": "0bb8243e8616e9d8e5dd0c0b0c6a55f0be1a55bdf92e5868886be73e48dc9c3f",
+  "comparison": {
+    "status": "passed",
+    "exact_files": 10,
+    "provenance_only_files": [
+      {
+        "path": "evidence/lab01/trackA/manifest.json",
+        "equivalences": [
+          {
+            "kind": "scoring_source",
+            "before": "e27014736fafea3b8e529299d58f417ff6ea4cb578c5a5f2410b447014941ba0",
+            "after": "662d25589261b3f059b79bf6bbb2ae4c6b66673aaa32e752776853aa3658e2a3",
+            "reason": "Compression migration independently rescored frozen outputs and verified all other values unchanged"
+          }
+        ],
+        "absolute_workspace_paths_normalized": true
+      }
+    ],
+    "presentation_only_files": [],
+    "differences": [],
+    "total_files": 11
+  },
+  "schema_version": 1,
+  "job": "J868",
+  "gzip": {
+    "status": "passed",
+    "containers": 42,
+    "runtime": {
+      "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:49:17) [MSC v.1944 64 bit (ARM64)]",
+      "implementation": "cpython",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "ARM64",
+      "executable_name": "python.exe",
+      "executable_sha256": "6526fa3d8e60c9eb6044eb6e08fab00417ad2ec1009e536a1a3823c0f788144b",
+      "validator_sha256": "9e18e5be792701a3e8243340865ef131cf70c6c206bd69f5c0e84e686e71ec11"
+    },
+    "compression": "Pinned zlib-ng==1.1.0 raw DEFLATE, fixed gzip header/trailer, level9, mtime0",
+    "encoder_source_sha256": "9524555b5c17ad0d6f163fe52017a65950c4d557bf6fe5b9b58a09f17e6a3da1",
+    "compression_manifest_sha256": "ef2a566fa0b8731278f25fb95574364b08a7d32f49c679ec62f5adc25a1ca648",
+    "files": [
+      {
+        "path": "evidence/lab01/trackA/runs/base.json.gz",
+        "kind": "current",
+        "stored_sha256": "f42e9c7cf23ddd27f1b5ac2e0571fb70d2631275a3d2bd1c50c1db9778896f67",
+        "content_sha256": "70f9b2b51ff1f36b4d59e97c8e411c2c31295a6bae3dde2af6ac2af8bb57c8df",
+        "stored_bytes": 782420,
+        "payload_bytes": 6051051,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackA/runs/base.json.gz",
+        "kind": "historical",
+        "stored_sha256": "e1a4fccfb21fc7702ddb4c6d44cca93268e4045c3107adab1c3247db5aba1694",
+        "content_sha256": "9bdc491cf18174cd51c2582f61c0b5fa22dfe20db5f5ac772ada6cfa4786e968",
+        "stored_bytes": 787477,
+        "payload_bytes": 6161917,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackA/runs/tuned.json.gz",
+        "kind": "current",
+        "stored_sha256": "176e0f7f4b14cb31b01cdbec81c962c48963e4052b9a682fd34da8d3be55b948",
+        "content_sha256": "ddac38fcfd74370cdedd944970ded04da7c4f6c10d42169064d9497e5d4223a1",
+        "stored_bytes": 742724,
+        "payload_bytes": 5926080,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackA/runs/tuned.json.gz",
+        "kind": "historical",
+        "stored_sha256": "42e7863cf2b57d643d8c465274b193f2cbc598b983232144335e8a49e6f33567",
+        "content_sha256": "811749d3afa65e608efdc564e81d3a024b14aa1072ad59ab4088838abc02404a",
+        "stored_bytes": 746643,
+        "payload_bytes": 6033715,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackA/runs/oss120b.json.gz",
+        "kind": "current",
+        "stored_sha256": "2cd5fb63f82a9caa57aef7b7dfcd8d2722714ebafba02a91fe818cd775d59798",
+        "content_sha256": "c88db475d3cf3b27cd55221767d19f06e1981ffdad4c001f5ef3e1af065c58bc",
+        "stored_bytes": 701070,
+        "payload_bytes": 5652875,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackA/runs/oss120b.json.gz",
+        "kind": "historical",
+        "stored_sha256": "d8fabe1f1e08c397098c2bdd67fa4705954e36e67115b5e4b95b77f1fc1c528f",
+        "content_sha256": "f938322ea17177bf5b601cfe299982e8358d676111f0a844211d52e78b3b513f",
+        "stored_bytes": 703180,
+        "payload_bytes": 5760763,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackA/runs/frontier.json.gz",
+        "kind": "current",
+        "stored_sha256": "00d238fa9a2c641dd22a417bc6eebb57621fd56006bb23e987136f9a279b52dd",
+        "content_sha256": "00ba46f7c78a8f7f2ede75571cf3d13db44672b2003981bf62d3e0b3794389a1",
+        "stored_bytes": 461531,
+        "payload_bytes": 4976464,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackA/runs/frontier.json.gz",
+        "kind": "historical",
+        "stored_sha256": "d1bb0c414d3a49fbe359023fab25329e504283b9ac6f8eba8a6836fd4339d602",
+        "content_sha256": "d40144d003e36647eb603aeca6f5cbe8413c0322195f909c51a6cec6394b5bb2",
+        "stored_bytes": 464940,
+        "payload_bytes": 5089024,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackB/runs/base.json.gz",
+        "kind": "current",
+        "stored_sha256": "99dd729c1a5a57b73d53394ac9a7b87a9eeef25c29a26523324ca38cd1b3c2ca",
+        "content_sha256": "ecfed1bceb4ebe0c01e43bf08261214784c6765ad513792c2709826e35aa87ea",
+        "stored_bytes": 668054,
+        "payload_bytes": 5450185,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackB/runs/base.json.gz",
+        "kind": "historical",
+        "stored_sha256": "cab861a52e7979e44d8e2062445de9397fbb7d773e2031d6f92c54f46aa9e798",
+        "content_sha256": "93be9177ca907e5f5101c4445683728b44db22b5c6f7435cb281b3220fee69fe",
+        "stored_bytes": 669832,
+        "payload_bytes": 5550792,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackB/runs/tuned.json.gz",
+        "kind": "current",
+        "stored_sha256": "90c87d0b36650da017a8019084e23b5431c5e710943ec9908f9023f58b344530",
+        "content_sha256": "f2caaf1a8f72710f65e275ec964400110f8ae73ac5922f0c9bf72c6ff4fa44c2",
+        "stored_bytes": 625934,
+        "payload_bytes": 5227631,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackB/runs/tuned.json.gz",
+        "kind": "historical",
+        "stored_sha256": "e12f79a1b699246466848a17439eb3100cbf1511464d207ca3b0d47fc8a82b7d",
+        "content_sha256": "cda3e40286abbe35a015ad7c3b1bed46d11a1918cc7fd402951474a5cb3c088f",
+        "stored_bytes": 627719,
+        "payload_bytes": 5325307,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackB/runs/oss120b.json.gz",
+        "kind": "current",
+        "stored_sha256": "aa2deeb4a37c3d73f850366844db2a17828d34480d299556e8678fa55316f5af",
+        "content_sha256": "05d97d0668dcc887346d98e0dd7eedac435c24a675a46b0ce5592366353b0a10",
+        "stored_bytes": 620805,
+        "payload_bytes": 5127390,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackB/runs/oss120b.json.gz",
+        "kind": "historical",
+        "stored_sha256": "adb6db8300e0b6b4c39db0e16db7a9a32eceed78b1763fc3ec48872a4fc5ff37",
+        "content_sha256": "b93d5d1a0ca55ad981cfe10a89b70deab10ba2e145602bfc8d9d13b6bc6a83a4",
+        "stored_bytes": 622454,
+        "payload_bytes": 5224995,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab01/trackB/runs/frontier.json.gz",
+        "kind": "current",
+        "stored_sha256": "18489f0ad4dcd615d5534676b189298a114e8c57a0273285dc3536da95d19f3a",
+        "content_sha256": "91906b8ea133b513df9e1c9d16891654173e0b1393e0185008e8ef5e62148130",
+        "stored_bytes": 450436,
+        "payload_bytes": 4665379,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackB/runs/frontier.json.gz",
+        "kind": "historical",
+        "stored_sha256": "88f8426ff136cf46525a71241622d1838566a450a0c56ca78249dba168927309",
+        "content_sha256": "dca23e601cedb8a0a9de557763e5420a159c8a5655d23a7d386f992f2b04b20a",
+        "stored_bytes": 461206,
+        "payload_bytes": 4767682,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackA/runs/base.json.gz",
+        "kind": "current",
+        "stored_sha256": "d04abd68cbc840def88dea25090b0e393d9629418bdf51d1454d3f1616ba5555",
+        "content_sha256": "7f50539fbd5f3023802a2be5003befa2dbdbbf2b33d5bd460a97a8e64403ff9c",
+        "stored_bytes": 1229819,
+        "payload_bytes": 19971523,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackA/runs/base.json.gz",
+        "kind": "historical",
+        "stored_sha256": "5873a5400a8e94dade089dd962b89097db1eb75c068057d5790789a97fd044cd",
+        "content_sha256": "6383319045e0da267b389629c0abbba05265a1fca0e10f69fa93bd8cf3b753e7",
+        "stored_bytes": 1238090,
+        "payload_bytes": 20707932,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackA/runs/tuned.json.gz",
+        "kind": "current",
+        "stored_sha256": "8d42c7c8f189934dd8e0fc7a51cd5d7ebe85245c56620faa762b7990f08dc800",
+        "content_sha256": "2b799ef52365c18ec66b8b65ef1ee1128bc1e2bd99c49951c4cb374a6772a7d6",
+        "stored_bytes": 1090897,
+        "payload_bytes": 19311891,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackA/runs/tuned.json.gz",
+        "kind": "historical",
+        "stored_sha256": "54a407e2aed7041c48e212c4b826741ddd9d0c85bcbf3818ca4f1fc42f4f831e",
+        "content_sha256": "253201bae1dff433eba5ac1872d10e3f7293116c78f974d2248a930865c044d9",
+        "stored_bytes": 1111840,
+        "payload_bytes": 20039769,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackA/runs/oss120b.json.gz",
+        "kind": "current",
+        "stored_sha256": "32c08056fe7c7cb971fdb91a34e3e12b64a2fac1bbf01a770f00f1b73347794e",
+        "content_sha256": "834e248cae5341ec07993171f193f937e77c789e644ff4496881bdc965b3c618",
+        "stored_bytes": 672424,
+        "payload_bytes": 11043396,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackA/runs/oss120b.json.gz",
+        "kind": "historical",
+        "stored_sha256": "73299aadf8e4a98c5f7ce131c54ced5aaba8a0969a615edfa4b92f4c3ada32da",
+        "content_sha256": "8c970cd08113a736a439c90f98d54e231cdf88fc7e0136a56fb76d351a513d6a",
+        "stored_bytes": 680868,
+        "payload_bytes": 11546263,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackA/runs/frontier.json.gz",
+        "kind": "current",
+        "stored_sha256": "a46eaa96e0ed7c31e27f418b5b8e7ea532e9379ff97790e44a7416d9054dba85",
+        "content_sha256": "90941a834d878d838561a55e6030e2dc713ddbb1aeb7a5738bdb710f8ab53404",
+        "stored_bytes": 614558,
+        "payload_bytes": 10969857,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackA/runs/frontier.json.gz",
+        "kind": "historical",
+        "stored_sha256": "aa8ecbdb95733968cab67987c12ee0922fc129815956a449c7c25926115e133d",
+        "content_sha256": "c1b0514f4b10d163fd3db253e218e72d31f7424d12e7b03dcbafebe92ca97923",
+        "stored_bytes": 623222,
+        "payload_bytes": 11477356,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackB/runs/base.json.gz",
+        "kind": "current",
+        "stored_sha256": "3cccdb7bbb4d401d94f01d342e761b73b14a36d63d696c307674155de17b02b0",
+        "content_sha256": "181b3bacc33ddea41459816bc70f07738b49a60753772859195d783e6e53a34d",
+        "stored_bytes": 1150932,
+        "payload_bytes": 16279647,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackB/runs/base.json.gz",
+        "kind": "historical",
+        "stored_sha256": "5bddfd900a82e8fd2d4d2cd66ec0be235caaef1f4acdf3cd5350376ed35c160f",
+        "content_sha256": "445e0e3085f4fb5254e0d7f950162c11abe52756f91dca7bacfb77ec0dfacc65",
+        "stored_bytes": 1161845,
+        "payload_bytes": 16698152,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackB/runs/tuned.json.gz",
+        "kind": "current",
+        "stored_sha256": "15c344e9184f5a8f1903730d7bf2af5a591187517bb48de38c9f765756fadc69",
+        "content_sha256": "039e1c4d8e61b9ffc02d7769532258a21b67b96d2592357e765211836195adff",
+        "stored_bytes": 1027221,
+        "payload_bytes": 15613831,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackB/runs/tuned.json.gz",
+        "kind": "historical",
+        "stored_sha256": "11a23c1710f7d88f48e984828c82e9530d8530b8052d0bb2acb64a35c6e13219",
+        "content_sha256": "d88c8457833de2bbd00427dd7d395f99413bc7e36049a2542063064ede19ba90",
+        "stored_bytes": 1036018,
+        "payload_bytes": 16023147,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackB/runs/oss120b.json.gz",
+        "kind": "current",
+        "stored_sha256": "7784b1cf975f3215dda1ff61a927642567614c3c0fa8b6bbd23bbb5ab3917394",
+        "content_sha256": "8519f2ce8a33b0e5896461e89e186e797347a621de5cc44d8328ee0835a6840e",
+        "stored_bytes": 515493,
+        "payload_bytes": 7813842,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackB/runs/oss120b.json.gz",
+        "kind": "historical",
+        "stored_sha256": "fe9dadc56222bdfb9a0bd3281de3a70852f3f5f0bfae81c939159ffa4940ca3e",
+        "content_sha256": "f70349e5769dc6752f7a302281c0212252492ca1cb11df597f31aec52c8de7d2",
+        "stored_bytes": 518803,
+        "payload_bytes": 8093531,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab02/trackB/runs/frontier.json.gz",
+        "kind": "current",
+        "stored_sha256": "77b98bd32ae15c4831647583d7eb3113e06ad617a3ae40b80cc45153249f1e72",
+        "content_sha256": "2cd5a1b17ccb6af14ae0964f5fbac28b450f873545c6f1aedfc82141a373e469",
+        "stored_bytes": 455312,
+        "payload_bytes": 7709411,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackB/runs/frontier.json.gz",
+        "kind": "historical",
+        "stored_sha256": "af6bc4d188fb3874c2be43d7b6df340d1c42804bf04cacd1b88b90ce50595a6f",
+        "content_sha256": "2412b168a7d235749a19ceedffc728d67a5819ec1da629216420ef5157d54889",
+        "stored_bytes": 456954,
+        "payload_bytes": 7993742,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab00/decision-api-receipts.json.gz",
+        "kind": "current",
+        "stored_sha256": "250923a35c6ad552f10fd615ad29f6f546804ad6add8186ba606fe2fdd74ad4b",
+        "content_sha256": "c1c6ed50d409a2ac578afc6a111377e343aaa721da1b597d907f69efa56ced69",
+        "stored_bytes": 395597,
+        "payload_bytes": 3890963,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab00/run2/base-responses.json.gz",
+        "kind": "current",
+        "stored_sha256": "57a6ace33b8a93f967408c2687c94fbd200a829c520f8a29057241b703f7000d",
+        "content_sha256": "7e80b787d84096c85a15e430498d517686ebac62ef02fc71ae2f51d7de5accca",
+        "stored_bytes": 106401,
+        "payload_bytes": 2094745,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab00/run2/tuned-responses.json.gz",
+        "kind": "current",
+        "stored_sha256": "6cd9e765cbdcab769c5611f43f8173a90335f85f749865e30e6bbb2c4979e2cb",
+        "content_sha256": "1cd40b7c2cd119b69ca9f942d0683fcc21d3780831ed5897aeae7240e2e93a67",
+        "stored_bytes": 120653,
+        "payload_bytes": 2013669,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/lab00/run2/pre-sdk-audit/tuned-responses.json.gz",
+        "kind": "current",
+        "stored_sha256": "62b75bf38ed56a9cdf68e4356c09109beb3d9152123a13b34bd9b5be0e310bef",
+        "content_sha256": "a9251f9b90812929843f2e2c0b19afe6ffae865368b39945c8b349fa2abe1760",
+        "stored_bytes": 112738,
+        "payload_bytes": 1841719,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackA/manifest.json.gz",
+        "kind": "historical",
+        "stored_sha256": "7ebae8923dd43f03d88d19d677ec86d88280c1b7b8c829ed0feb805656efa8a7",
+        "content_sha256": "61526337138b13becda342f42454519bf3cf7261bf8a206fdbdd9d3139175c64",
+        "stored_bytes": 4488,
+        "payload_bytes": 28194,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab01/trackB/manifest.json.gz",
+        "kind": "historical",
+        "stored_sha256": "777d04fd90697a34d574e3a638f251445e3e18637dee7b81de778cf5917a2715",
+        "content_sha256": "da3ffe14efe1dcf9411981f921ed86fa32a658629ea9dc719703d5d0a930d945",
+        "stored_bytes": 4629,
+        "payload_bytes": 29264,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackA/manifest.json.gz",
+        "kind": "historical",
+        "stored_sha256": "b3ff8e804e1c737dea41075d472892de242cdefd701e0ab28ee74b65beea3011",
+        "content_sha256": "2fe6979f23f4c7e061df5d1add2693aa9139625ba277705f9866becdbebc5442",
+        "stored_bytes": 5988,
+        "payload_bytes": 40739,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackB/manifest.json.gz",
+        "kind": "historical",
+        "stored_sha256": "0852dde91565abab586ec4e26570d8739510ef532f37c573db905bb17bea0c58",
+        "content_sha256": "1a178866e680a59a9aaeda4ac0a9e43f973441143c4d06decde36c73d70641ad",
+        "stored_bytes": 6305,
+        "payload_bytes": 43592,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackA/macro-f1-bootstrap-audit.md.gz",
+        "kind": "historical",
+        "stored_sha256": "e2c7ee68e616208bba38d04449735bfbe02eaf8def8663881097c7524bf667c2",
+        "content_sha256": "39f9bac7f7706e023e2f6cd475a30285c323841f65087af1578f40c65c67f7bf",
+        "stored_bytes": 1329,
+        "payload_bytes": 2733,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      },
+      {
+        "path": "evidence/packaging/originals/evidence/lab02/trackB/macro-f1-bootstrap-audit.md.gz",
+        "kind": "historical",
+        "stored_sha256": "98253ec81f8fd0b57bc832f8ae78318db0a192667d8e46a5e31d71b9a8e76a70",
+        "content_sha256": "1a9b7bd3cb121d112ace6e2fe2661b6a2d2fd6a85fdcb9ee71b582b791cb0707",
+        "stored_bytes": 1329,
+        "payload_bytes": 2732,
+        "recompressed_byte_identical": true,
+        "manifest_hashes_match": true
+      }
+    ],
+    "failures": []
+  },
+  "before_artifacts": {
+    "evidence/lab01/trackA/charts/delta-1.png": "9fd241dcec063edf586a5c9135c3f413ff563e9737db763da5d7825ea7af71df",
+    "evidence/lab01/trackA/charts/realistic-metrics.png": "15180af02e8fbde48719dcc93ef1571a426d875e60d90cf320237a32a24e483c",
+    "evidence/lab01/trackA/charts/test-metrics.png": "c7a3cfdef2a5a0fef858f04b867814d37f7370727715d13528525f13ea0b5c2b",
+    "evidence/lab01/trackA/cost_latency.md": "ee7750ccba27e383be548d834c2e4095e7d310e577b1ab7516e4c31b3b8b7d6f",
+    "evidence/lab01/trackA/examples.md": "40e2c102f644436d845a5937ce9b00ffd4b0bc937a71aa7b0193558e67a86636",
+    "evidence/lab01/trackA/field-class-details.md": "564e6dd7e918b50d9a5564ca73173deb8ef1ea9c96d4c4a9d69bc2c416bd1ac4",
+    "evidence/lab01/trackA/manifest.json": "e5528a80cb90b4834b92504b8271f93bad8b7a2034ae3026adb0f977ed04dfb1",
+    "evidence/lab01/trackA/scorecard.html": "40c039422207d641b701d16031c7f304be42272281da573a0b88d2279033a331",
+    "evidence/lab01/trackA/scorecard.md": "1a3aa9f2ae2bd32815a9261f3d13a8b8a89e45d76fc7389c5f9ba64c58a092c6",
+    "evidence/lab01/trackA/training-telemetry.json": "9de745ba145ed3077353b94524e1649b5eeaa014b078cfcb8ff1f8da2c5c1e54",
+    "evidence/lab01/trackA/training.png": "4ccffd1dee0b1e962a2924e870183acbcb564f27a88afb0305a4b54ada7271bf"
+  },
+  "after_artifacts": {
+    "evidence/lab01/trackA/charts/delta-1.png": "9fd241dcec063edf586a5c9135c3f413ff563e9737db763da5d7825ea7af71df",
+    "evidence/lab01/trackA/charts/realistic-metrics.png": "15180af02e8fbde48719dcc93ef1571a426d875e60d90cf320237a32a24e483c",
+    "evidence/lab01/trackA/charts/test-metrics.png": "c7a3cfdef2a5a0fef858f04b867814d37f7370727715d13528525f13ea0b5c2b",
+    "evidence/lab01/trackA/cost_latency.md": "ee7750ccba27e383be548d834c2e4095e7d310e577b1ab7516e4c31b3b8b7d6f",
+    "evidence/lab01/trackA/examples.md": "40e2c102f644436d845a5937ce9b00ffd4b0bc937a71aa7b0193558e67a86636",
+    "evidence/lab01/trackA/field-class-details.md": "564e6dd7e918b50d9a5564ca73173deb8ef1ea9c96d4c4a9d69bc2c416bd1ac4",
+    "evidence/lab01/trackA/manifest.json": "6bfbaedd70de091edbdfb0a7d24489bdb72fc44f1095fc0d80b786195a068a44",
+    "evidence/lab01/trackA/scorecard.html": "40c039422207d641b701d16031c7f304be42272281da573a0b88d2279033a331",
+    "evidence/lab01/trackA/scorecard.md": "1a3aa9f2ae2bd32815a9261f3d13a8b8a89e45d76fc7389c5f9ba64c58a092c6",
+    "evidence/lab01/trackA/training-telemetry.json": "9de745ba145ed3077353b94524e1649b5eeaa014b078cfcb8ff1f8da2c5c1e54",
+    "evidence/lab01/trackA/training.png": "4ccffd1dee0b1e962a2924e870183acbcb564f27a88afb0305a4b54ada7271bf"
+  },
+  "source_receipts_sha256": {
+    "receipt.json": "3bb4d3fd22d917c41c9cc5f126d64d7dbd700cfd3fe81ec7ec7ebec4de7fc7e9",
+    "gzip.json": "433a3adffe386708b9f6cd932c6db7c3112e70989c36591c7df753caac560f27",
+    "before-a-extract.json": "283a4c7fd6b4b02862bb6f02115e0d82bf3325024ac32ee9b1934bb847c016d0",
+    "after-a-extract.json": "a7ad79edac5ac020951e5ea79b13ac073c13d53ed4267fb2b0474e97623178df",
+    "equivalences.json": "ba0943a829768bbb7cb9bc8d477ec3b19c0f07fc8f5d56a25c4bb936573ca517"
+  },
+  "helper_source": "sources/verify-f473.py.txt"
+}

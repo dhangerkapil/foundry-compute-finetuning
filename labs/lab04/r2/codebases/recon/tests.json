@@ -1,0 +1,1221 @@
+[
+ {
+  "id": "recon-001",
+  "call": "recon.currency.minor_units",
+  "args": [
+   "KRW"
+  ],
+  "kwargs": {},
+  "expected": 0,
+  "spec": "SPEC 2.1 zero-decimal"
+ },
+ {
+  "id": "recon-002",
+  "call": "recon.currency.minor_units",
+  "args": [
+   "XAU"
+  ],
+  "kwargs": {},
+  "expected": -1,
+  "spec": "SPEC 2.1 unknown"
+ },
+ {
+  "id": "recon-003",
+  "call": "recon.currency.quantize_amount",
+  "args": [
+   "2.5",
+   "JPY",
+   "HALF_EVEN"
+  ],
+  "kwargs": {},
+  "expected": "2",
+  "spec": "SPEC 2.2 banker's rounding"
+ },
+ {
+  "id": "recon-004",
+  "call": "recon.currency.quantize_amount",
+  "args": [
+   "2.5",
+   "JPY",
+   "HALF_UP"
+  ],
+  "kwargs": {},
+  "expected": "3",
+  "spec": "SPEC 2.2 half up"
+ },
+ {
+  "id": "recon-005",
+  "call": "recon.currency.quantize_amount",
+  "args": [
+   "-0.004",
+   "USD",
+   "HALF_EVEN"
+  ],
+  "kwargs": {},
+  "expected": "0.00",
+  "spec": "SPEC 2.2 no negative zero"
+ },
+ {
+  "id": "recon-006",
+  "call": "recon.currency.quantize_amount",
+  "args": [
+   "10.0005",
+   "KWD",
+   "HALF_EVEN"
+  ],
+  "kwargs": {},
+  "expected": "10.000",
+  "spec": "SPEC 2.2 three decimals"
+ },
+ {
+  "id": "recon-007",
+  "call": "recon.currency.from_minor",
+  "args": [
+   250000,
+   "KRW"
+  ],
+  "kwargs": {},
+  "expected": "250000",
+  "spec": "SPEC 2.3 zero-decimal"
+ },
+ {
+  "id": "recon-008",
+  "call": "recon.fx.market_pair",
+  "args": [
+   "NZD",
+   "AUD"
+  ],
+  "kwargs": {},
+  "expected": [
+   "AUD",
+   "NZD"
+  ],
+  "spec": "SPEC 3.1"
+ },
+ {
+  "id": "recon-009",
+  "call": "recon.fx.market_pair",
+  "args": [
+   "KRW",
+   "BHD"
+  ],
+  "kwargs": {},
+  "expected": [
+   "BHD",
+   "KRW"
+  ],
+  "spec": "SPEC 3.1 unlisted alphabetical"
+ },
+ {
+  "id": "recon-010",
+  "call": "recon.fx.market_pair",
+  "args": [
+   "SEK",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": [
+   "JPY",
+   "SEK"
+  ],
+  "spec": "SPEC 3.1 listed before unlisted"
+ },
+ {
+  "id": "recon-011",
+  "call": "recon.fx.quote_decimals",
+  "args": [
+   "GBP",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": 3,
+  "spec": "SPEC 3.2"
+ },
+ {
+  "id": "recon-012",
+  "call": "recon.fx.quote_decimals",
+  "args": [
+   "JPY",
+   "SEK"
+  ],
+  "kwargs": {},
+  "expected": 3,
+  "spec": "SPEC 3.2 JPY as base"
+ },
+ {
+  "id": "recon-013",
+  "call": "recon.fx.invert_rate",
+  "args": [
+   "8",
+   2
+  ],
+  "kwargs": {},
+  "expected": "0.12",
+  "spec": "SPEC 3.3 half even"
+ },
+ {
+  "id": "recon-014",
+  "call": "recon.fx.cross_rate",
+  "args": [
+   "EUR",
+   "JPY",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "170.478",
+  "spec": "SPEC 3.4"
+ },
+ {
+  "id": "recon-015",
+  "call": "recon.fx.cross_rate",
+  "args": [
+   "NZD",
+   "USD",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "0.59100",
+  "spec": "SPEC 3.4"
+ },
+ {
+  "id": "recon-016",
+  "call": "recon.fx.cross_rate",
+  "args": [
+   "EUR",
+   "XAU",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 3.4 missing rate"
+ },
+ {
+  "id": "recon-017",
+  "call": "recon.fx.convert",
+  "args": [
+   "1000.00",
+   "EUR",
+   "JPY",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "170478",
+  "spec": "SPEC 3.5 one rounding"
+ },
+ {
+  "id": "recon-018",
+  "call": "recon.fx.convert",
+  "args": [
+   "250000",
+   "JPY",
+   "GBP",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "1252.84",
+  "spec": "SPEC 3.5 one rounding"
+ },
+ {
+  "id": "recon-019",
+  "call": "recon.fx.convert",
+  "args": [
+   "1000.00",
+   "USD",
+   "BHD",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "376.000",
+  "spec": "SPEC 3.5 one rounding"
+ },
+ {
+  "id": "recon-020",
+  "call": "recon.fx.convert",
+  "args": [
+   "1234.57",
+   "GBP",
+   "JPY",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "246354",
+  "spec": "SPEC 3.5 one rounding"
+ },
+ {
+  "id": "recon-021",
+  "call": "recon.fx.convert",
+  "args": [
+   "880.00",
+   "NZD",
+   "USD",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "520.08",
+  "spec": "SPEC 3.5 one rounding"
+ },
+ {
+  "id": "recon-022",
+  "call": "recon.fx.convert",
+  "args": [
+   "10.005",
+   "USD",
+   "USD",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "10.00",
+  "spec": "SPEC 3.5 same currency"
+ },
+ {
+  "id": "recon-023",
+  "call": "recon.normalise.normalise_reference",
+  "args": [
+   "inv-0000123456"
+  ],
+  "kwargs": {},
+  "expected": "123456",
+  "spec": "SPEC 4.3"
+ },
+ {
+  "id": "recon-024",
+  "call": "recon.normalise.normalise_reference",
+  "args": [
+   "000123"
+  ],
+  "kwargs": {},
+  "expected": "000123",
+  "spec": "SPEC 4.3 keep six"
+ },
+ {
+  "id": "recon-025",
+  "call": "recon.normalise.normalise_reference",
+  "args": [
+   "REF 0A120"
+  ],
+  "kwargs": {},
+  "expected": "0A120",
+  "spec": "SPEC 4.3 alphanumeric keeps zeros"
+ },
+ {
+  "id": "recon-026",
+  "call": "recon.normalise.normalise_reference",
+  "args": [
+   "Invoice no.77"
+  ],
+  "kwargs": {},
+  "expected": "NO77",
+  "spec": "SPEC 4.2 INVOICE before INV"
+ },
+ {
+  "id": "recon-027",
+  "call": "recon.normalise.normalise_reference",
+  "args": [
+   "REF:2024/0099"
+  ],
+  "kwargs": {},
+  "expected": "20240099",
+  "spec": "SPEC 4.2 REF: before REF"
+ },
+ {
+  "id": "recon-028",
+  "call": "recon.normalise.extract_e2e",
+  "args": [
+   "SEPA CT /EREF/ e2e-2024-77 /REMI/INV 42"
+  ],
+  "kwargs": {},
+  "expected": "E2E-2024-77",
+  "spec": "SPEC 4.4"
+ },
+ {
+  "id": "recon-029",
+  "call": "recon.normalise.extract_e2e",
+  "args": [
+   "ENDTOENDID: ABC123 E2E: XYZ"
+  ],
+  "kwargs": {},
+  "expected": "ABC123",
+  "spec": "SPEC 4.4 earliest marker"
+ },
+ {
+  "id": "recon-030",
+  "call": "recon.tolerance.absolute_tolerance",
+  "args": [
+   "KRW"
+  ],
+  "kwargs": {},
+  "expected": 10,
+  "spec": "SPEC 5.1"
+ },
+ {
+  "id": "recon-031",
+  "call": "recon.tolerance.tolerance_minor",
+  "args": [
+   "100000.00",
+   "USD",
+   true
+  ],
+  "kwargs": {},
+  "expected": 5000,
+  "spec": "SPEC 5.2"
+ },
+ {
+  "id": "recon-032",
+  "call": "recon.tolerance.tolerance_minor",
+  "args": [
+   "10.00",
+   "USD",
+   true
+  ],
+  "kwargs": {},
+  "expected": 2,
+  "spec": "SPEC 5.2 larger of the two"
+ },
+ {
+  "id": "recon-033",
+  "call": "recon.tolerance.tolerance_minor",
+  "args": [
+   "-25001.00",
+   "EUR",
+   true
+  ],
+  "kwargs": {},
+  "expected": 1251,
+  "spec": "SPEC 5.2 round up, absolute value"
+ },
+ {
+  "id": "recon-034",
+  "call": "recon.tolerance.within_tolerance",
+  "args": [
+   "2180.02",
+   "2178.92",
+   "USD",
+   true
+  ],
+  "kwargs": {},
+  "expected": true,
+  "spec": "SPEC 5.2 bps of the statement amount"
+ },
+ {
+  "id": "recon-035",
+  "call": "recon.tolerance.within_tolerance",
+  "args": [
+   "100",
+   "102",
+   "JPY",
+   false
+  ],
+  "kwargs": {},
+  "expected": false,
+  "spec": "SPEC 5.1 zero-decimal"
+ },
+ {
+  "id": "recon-036",
+  "call": "recon.tolerance.business_days_between",
+  "args": [
+   "2025-03-07",
+   "2025-03-10"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 5.3 Friday to Monday"
+ },
+ {
+  "id": "recon-037",
+  "call": "recon.tolerance.business_days_between",
+  "args": [
+   "2024-03-04",
+   "2024-02-28"
+  ],
+  "kwargs": {},
+  "expected": 3,
+  "spec": "SPEC 5.3 leap day, order"
+ },
+ {
+  "id": "recon-038",
+  "call": "recon.tolerance.dates_within_window",
+  "args": [
+   "2025-03-07",
+   "2025-03-10",
+   1
+  ],
+  "kwargs": {},
+  "expected": true,
+  "spec": "SPEC 5.4 inclusive"
+ },
+ {
+  "id": "recon-039",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S2",
+     "date": "2025-03-10",
+     "amount": "-250.00",
+     "currency": "USD",
+     "reference": "PMT 778899"
+    },
+    {
+     "id": "S1",
+     "date": "2025-03-10",
+     "amount": "1500.00",
+     "currency": "USD",
+     "reference": "INV-0000123456"
+    },
+    {
+     "id": "S3",
+     "date": "2025-03-11",
+     "amount": "99.99",
+     "currency": "USD",
+     "reference": "REF 0A120"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-07",
+     "amount": "1500.00",
+     "currency": "USD",
+     "reference": "123456"
+    },
+    {
+     "id": "L2",
+     "date": "2025-03-10",
+     "amount": "-250.02",
+     "currency": "USD",
+     "reference": "778899"
+    },
+    {
+     "id": "L3",
+     "date": "2025-03-11",
+     "amount": "99.99",
+     "currency": "USD",
+     "reference": "A120"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "L1"
+    ],
+    "difference": "0.00"
+   },
+   {
+    "statement_id": "S2",
+    "status": "MATCHED_TOLERANCE",
+    "ledger_ids": [
+     "L2"
+    ],
+    "difference": "0.02"
+   },
+   {
+    "statement_id": "S3",
+    "status": "UNMATCHED",
+    "ledger_ids": [],
+    "difference": "99.99"
+   }
+  ],
+  "spec": "SPEC 6.1-6.5 basic"
+ },
+ {
+  "id": "recon-040",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-10",
+     "amount": "-500.00",
+     "currency": "USD",
+     "reference": "INV 9001"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-10",
+     "amount": "500.00",
+     "currency": "USD",
+     "reference": "INV9001"
+    },
+    {
+     "id": "L2",
+     "date": "2025-03-10",
+     "amount": "-500.00",
+     "currency": "USD",
+     "reference": "INV9001"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "L2"
+    ],
+    "difference": "0.00"
+   }
+  ],
+  "spec": "SPEC 6.3 same sign"
+ },
+ {
+  "id": "recon-041",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-10",
+     "amount": "100.00",
+     "currency": "USD",
+     "reference": "INV 5555"
+    },
+    {
+     "id": "S2",
+     "date": "2025-03-10",
+     "amount": "100.00",
+     "currency": "USD",
+     "reference": "INV 5555"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-10",
+     "amount": "100.00",
+     "currency": "USD",
+     "reference": "5555"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "L1"
+    ],
+    "difference": "0.00"
+   },
+   {
+    "statement_id": "S2",
+    "status": "UNMATCHED",
+    "ledger_ids": [],
+    "difference": "100.00"
+   }
+  ],
+  "spec": "SPEC 6.1 used once"
+ },
+ {
+  "id": "recon-042",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S2",
+     "date": "2025-03-11",
+     "amount": "75.00",
+     "currency": "USD",
+     "reference": "REF-31"
+    },
+    {
+     "id": "S1",
+     "date": "2025-03-11",
+     "amount": "75.00",
+     "currency": "USD",
+     "reference": "REF-31"
+    }
+   ],
+   [
+    {
+     "id": "C1",
+     "date": "2025-03-11",
+     "amount": "75.00",
+     "currency": "USD",
+     "reference": "31"
+    },
+    {
+     "id": "B3",
+     "date": "2025-03-10",
+     "amount": "75.00",
+     "currency": "USD",
+     "reference": "31"
+    },
+    {
+     "id": "A7",
+     "date": "2025-03-11",
+     "amount": "75.00",
+     "currency": "USD",
+     "reference": "31"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "B3"
+    ],
+    "difference": "0.00"
+   },
+   {
+    "statement_id": "S2",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "A7"
+    ],
+    "difference": "0.00"
+   }
+  ],
+  "spec": "SPEC 6.3 (date, id) order"
+ },
+ {
+  "id": "recon-043",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-12",
+     "amount": "1000.00",
+     "currency": "USD",
+     "reference": "INV 4242"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-12",
+     "amount": "400.00",
+     "currency": "USD",
+     "reference": "4242"
+    },
+    {
+     "id": "L2",
+     "date": "2025-03-12",
+     "amount": "350.00",
+     "currency": "USD",
+     "reference": "4242"
+    },
+    {
+     "id": "L3",
+     "date": "2025-03-11",
+     "amount": "250.00",
+     "currency": "USD",
+     "reference": "4242"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "PARTIAL",
+    "ledger_ids": [
+     "L1",
+     "L2",
+     "L3"
+    ],
+    "difference": "0.00"
+   }
+  ],
+  "spec": "SPEC 6.4 partial, sorted ids"
+ },
+ {
+  "id": "recon-044",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-10",
+     "amount": "1085.00",
+     "currency": "USD",
+     "reference": "INV 777001"
+    },
+    {
+     "id": "S2",
+     "date": "2025-03-10",
+     "amount": "2170.40",
+     "currency": "USD",
+     "reference": "INV 777002"
+    }
+   ],
+   [
+    {
+     "id": "E1",
+     "date": "2025-03-10",
+     "amount": "1000.00",
+     "currency": "EUR",
+     "reference": "777001"
+    },
+    {
+     "id": "E2",
+     "date": "2025-03-10",
+     "amount": "2000.00",
+     "currency": "EUR",
+     "reference": "777002"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "E1"
+    ],
+    "difference": "0.00"
+   },
+   {
+    "statement_id": "S2",
+    "status": "MATCHED_TOLERANCE",
+    "ledger_ids": [
+     "E2"
+    ],
+    "difference": "0.40"
+   }
+  ],
+  "spec": "SPEC 6.4 FX tolerance"
+ },
+ {
+  "id": "recon-045",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-10",
+     "amount": "300.00",
+     "currency": "USD",
+     "reference": "INV-1",
+     "narrative": "SEPA /EREF/ E2E-889 /REMI/INV-1"
+    },
+    {
+     "id": "S2",
+     "date": "2025-03-12",
+     "amount": "50.00",
+     "currency": "USD",
+     "reference": ""
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-10",
+     "amount": "300.00",
+     "currency": "USD",
+     "reference": "INV-1"
+    },
+    {
+     "id": "L2",
+     "date": "2025-03-10",
+     "amount": "300.00",
+     "currency": "USD",
+     "reference": "E2E-889"
+    },
+    {
+     "id": "L3",
+     "date": "2025-03-10",
+     "amount": "50.00",
+     "currency": "USD",
+     "reference": ""
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED",
+    "ledger_ids": [
+     "L2"
+    ],
+    "difference": "0.00"
+   },
+   {
+    "statement_id": "S2",
+    "status": "UNMATCHED",
+    "ledger_ids": [],
+    "difference": "50.00"
+   }
+  ],
+  "spec": "SPEC 6.2 end-to-end id first; empty never matches"
+ },
+ {
+  "id": "recon-046",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-13",
+     "amount": "640.00",
+     "currency": "USD",
+     "reference": "INV 7001"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-11",
+     "amount": "640.00",
+     "currency": "USD",
+     "reference": "7001"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "UNMATCHED",
+    "ledger_ids": [],
+    "difference": "640.00"
+   }
+  ],
+  "spec": "SPEC 6.3 window of 1 business day"
+ },
+ {
+  "id": "recon-047",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-10",
+     "amount": "5000",
+     "currency": "JPY",
+     "reference": "INV 3030"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-10",
+     "amount": "4999",
+     "currency": "JPY",
+     "reference": "3030"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "MATCHED_TOLERANCE",
+    "ledger_ids": [
+     "L1"
+    ],
+    "difference": "1"
+   }
+  ],
+  "spec": "SPEC 5.1 JPY tolerance"
+ },
+ {
+  "id": "recon-048",
+  "call": "recon.matcher.reconcile",
+  "args": [
+   [
+    {
+     "id": "S1",
+     "date": "2025-03-12",
+     "amount": "-1000.00",
+     "currency": "USD",
+     "reference": "PMT 6060"
+    }
+   ],
+   [
+    {
+     "id": "L1",
+     "date": "2025-03-12",
+     "amount": "-600.00",
+     "currency": "USD",
+     "reference": "6060"
+    },
+    {
+     "id": "L2",
+     "date": "2025-03-12",
+     "amount": "-400.00",
+     "currency": "USD",
+     "reference": "6060"
+    },
+    {
+     "id": "L3",
+     "date": "2025-03-11",
+     "amount": "250.00",
+     "currency": "USD",
+     "reference": "6060"
+    }
+   ],
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "statement_id": "S1",
+    "status": "PARTIAL",
+    "ledger_ids": [
+     "L1",
+     "L2"
+    ],
+    "difference": "0.00"
+   }
+  ],
+  "spec": "SPEC 6.3 same sign; 6.4 partial ignores the refund"
+ },
+ {
+  "id": "recon-049",
+  "call": "recon.fx.cross_rate",
+  "args": [
+   "JPY",
+   "GBP",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "199.546",
+  "spec": "SPEC 3.4 direction does not change the market pair"
+ },
+ {
+  "id": "recon-050",
+  "call": "recon.fx.convert",
+  "args": [
+   "2500000.00",
+   "EUR",
+   "JPY",
+   {
+    "EUR": "1.08500",
+    "GBP": "1.27000",
+    "AUD": "0.65400",
+    "NZD": "0.59100",
+    "JPY": "157.123",
+    "CHF": "0.88250",
+    "CAD": "1.36800",
+    "KRW": "1385.40",
+    "BHD": "0.37600"
+   }
+  ],
+  "kwargs": {},
+  "expected": "426195000",
+  "spec": "SPEC 3.5 large amount at the rounded pair rate"
+ }
+]

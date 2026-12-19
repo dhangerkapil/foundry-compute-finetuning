@@ -1,0 +1,1202 @@
+{
+  "api_version": "2026-11-15-preview",
+  "cleanup": {
+    "adapters": {
+      "fsi-hc1-cli-87a": {
+        "confirmed_absent_at": "2026-12-14T05:28:54+00:00",
+        "delete_requested": true
+      },
+      "fsi-hc1-sdk-87a": {
+        "confirmed_absent_at": "2026-12-14T05:30:11+00:00",
+        "delete_requested": true
+      }
+    },
+    "remaining_on_target": [],
+    "started_at": "2026-12-14T05:27:12+00:00",
+    "target": {
+      "confirmed_absent_at": "2026-12-14T05:31:59+00:00",
+      "delete_requested_at": "2026-12-14T05:30:12+00:00"
+    }
+  },
+  "cleanup_state": "deleted",
+  "cli_adapter": {
+    "name": "fsi-hc1-cli-87a",
+    "properties": {
+      "provisioningState": "Succeeded",
+      "sourceModelId": "azureai://accounts/<redacted>/projects/<redacted>/models/model_381d4bf8-5/versions/1",
+      "targetDeploymentName": "fsi-hc1-lora-87a"
+    },
+    "provisioningState": "Succeeded",
+    "sku": null,
+    "systemData": {
+      "createdAt": "2026-12-14T04:50:32.5790355Z",
+      "createdBy": "<redacted-email>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-14T04:50:32.5790355Z",
+      "lastModifiedBy": "<redacted-email>",
+      "lastModifiedByType": "User"
+    },
+    "tags": null
+  },
+  "cli_adapter_create": {
+    "command": "az cognitiveservices account adapter-deployment create -g <rg> -n <account> --subscription <subscription> --adapter-deployment-name fsi-hc1-cli-87a --source-model-id azureai://accounts/<account>/projects/<project>/models/model_381d4bf8-5/versions/1 --target-deployment-name fsi-hc1-lora-87a -o json",
+    "finished_at": "2026-12-14T04:52:15+00:00",
+    "output": {
+      "etag": "\"35256732-3f9d-4666-a971-cc48f9b14dbf\"",
+      "id": "/subscriptions/<redacted>/resourceGroups/<redacted>/providers/Microsoft.CognitiveServices/accounts/<redacted>/adapterDeployments/fsi-hc1-cli-87a",
+      "name": "fsi-hc1-cli-87a",
+      "properties": {
+        "activeTargetDeploymentName": null,
+        "lastOperation": null,
+        "provisioningState": "Succeeded",
+        "sourceModelId": "azureai://accounts/<redacted>/projects/<redacted>/models/model_381d4bf8-5/versions/1",
+        "targetDeploymentName": "fsi-hc1-lora-87a"
+      },
+      "resourceGroup": "<redacted>",
+      "systemData": {
+        "createdAt": "2026-12-14T04:50:32.579035+00:00",
+        "createdBy": "<redacted-email>",
+        "createdByType": "User",
+        "lastModifiedAt": "2026-12-14T04:50:32.579035+00:00",
+        "lastModifiedBy": "<redacted-email>",
+        "lastModifiedByType": "User"
+      },
+      "type": "Microsoft.CognitiveServices/accounts/adapterDeployments"
+    },
+    "returncode": 0,
+    "started_at": "2026-12-14T04:49:44+00:00",
+    "stderr_tail": "WARNING: Command group 'cognitiveservices account adapter-deployment' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus\n"
+  },
+  "cli_adapter_ready_at": "2026-12-14T04:52:15+00:00",
+  "finished_at": "2026-12-14T05:32:00+00:00",
+  "label": "partial RFT checkpoints from a cancelled pilot; serving test only, no quality claim",
+  "mode": "run",
+  "scope_checks": [
+    {
+      "content_chars": 22,
+      "content_head": "Duplicate transaction.",
+      "finish_reason": "stop",
+      "model_requested": "fsi-hc1-lora-87a",
+      "model_returned": "openai--gpt-oss-120b",
+      "ok": true,
+      "reasoning_chars": 397,
+      "scope": "https://ai.azure.com/.default",
+      "seconds": 3.641,
+      "status": 200,
+      "tokens_per_second": 25.54,
+      "usage": {
+        "completion_tokens": 93,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 84,
+        "prompt_tokens_details": null,
+        "total_tokens": 177
+      }
+    },
+    {
+      "content_chars": 17,
+      "content_head": "Duplicate charge.",
+      "finish_reason": "stop",
+      "model_requested": "fsi-hc1-lora-87a",
+      "model_returned": "openai--gpt-oss-120b",
+      "ok": true,
+      "reasoning_chars": 407,
+      "scope": "https://cognitiveservices.azure.com/.default",
+      "seconds": 2.712,
+      "status": 200,
+      "tokens_per_second": 35.03,
+      "usage": {
+        "completion_tokens": 95,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 84,
+        "prompt_tokens_details": null,
+        "total_tokens": 179
+      }
+    },
+    {
+      "content_chars": 27,
+      "content_head": "Duplicate restaurant charge",
+      "finish_reason": "stop",
+      "model_requested": "fsi-hc1-sdk-87a",
+      "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+      "ok": true,
+      "reasoning_chars": 361,
+      "scope": "https://ai.azure.com/.default",
+      "seconds": 4.102,
+      "status": 200,
+      "tokens_per_second": 20.48,
+      "usage": {
+        "completion_tokens": 84,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 84,
+        "prompt_tokens_details": null,
+        "total_tokens": 168
+      }
+    },
+    {
+      "content_chars": 27,
+      "content_head": "Duplicate Restaurant Charge",
+      "finish_reason": "stop",
+      "model_requested": "fsi-hc1-sdk-87a",
+      "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+      "ok": true,
+      "reasoning_chars": 473,
+      "scope": "https://cognitiveservices.azure.com/.default",
+      "seconds": 2.248,
+      "status": 200,
+      "tokens_per_second": 46.26,
+      "usage": {
+        "completion_tokens": 104,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 84,
+        "prompt_tokens_details": null,
+        "total_tokens": 188
+      }
+    },
+    {
+      "content_chars": 26,
+      "content_head": "Duplicate merchant charge.",
+      "finish_reason": "stop",
+      "model_requested": "fsi-hc1-cli-87a",
+      "model_returned": "rp-8e7e4f1d0fc0e4eeba57f47cb3fb4964-1",
+      "ok": true,
+      "reasoning_chars": 462,
+      "scope": "https://ai.azure.com/.default",
+      "seconds": 4.228,
+      "status": 200,
+      "tokens_per_second": 26.02,
+      "usage": {
+        "completion_tokens": 110,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 84,
+        "prompt_tokens_details": null,
+        "total_tokens": 194
+      }
+    },
+    {
+      "content_chars": 27,
+      "content_head": "Duplicate Restaurant Charge",
+      "finish_reason": "stop",
+      "model_requested": "fsi-hc1-cli-87a",
+      "model_returned": "rp-8e7e4f1d0fc0e4eeba57f47cb3fb4964-1",
+      "ok": true,
+      "reasoning_chars": 399,
+      "scope": "https://cognitiveservices.azure.com/.default",
+      "seconds": 2.683,
+      "status": 200,
+      "tokens_per_second": 34.66,
+      "usage": {
+        "completion_tokens": 93,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 84,
+        "prompt_tokens_details": null,
+        "total_tokens": 177
+      }
+    }
+  ],
+  "sdk": "azure-mgmt-cognitiveservices 15.1.0b1",
+  "sdk_adapter": {
+    "name": "fsi-hc1-sdk-87a",
+    "properties": {
+      "provisioningState": "Succeeded",
+      "sourceModelId": "azureai://accounts/<redacted>/projects/<redacted>/models/model_381d4bf8-10/versions/1",
+      "targetDeploymentName": "fsi-hc1-lora-87a"
+    },
+    "provisioningState": "Succeeded",
+    "sku": null,
+    "systemData": {
+      "createdAt": "2026-12-14T04:48:08.5606243Z",
+      "createdBy": "<redacted-email>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-14T04:48:08.5606243Z",
+      "lastModifiedBy": "<redacted-email>",
+      "lastModifiedByType": "User"
+    },
+    "tags": null
+  },
+  "sdk_adapter_ready_at": "2026-12-14T04:49:44+00:00",
+  "sdk_adapter_requested_at": "2026-12-14T04:48:11+00:00",
+  "speed": {
+    "adapter": [
+      {
+        "content_chars": 2193,
+        "content_head": "**How a card\u2011chargeback travels from the cardholder\u2019s dispute to the merchant\u2019s response**\n\n1. **Cardholder initiates a dispute** \u2013 After seeing a transaction o",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 573,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.534,
+        "status": 200,
+        "tokens_per_second": 132.33,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2310,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts t",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 250,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.563,
+        "status": 200,
+        "tokens_per_second": 124.7,
+        "usage": {
+          "completion_tokens": 569,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 668
+        }
+      },
+      {
+        "content_chars": 2077,
+        "content_head": "**Card\u2011Chargeback Flow \u2013 From Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts their issuin",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 579,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.968,
+        "status": 200,
+        "tokens_per_second": 120.77,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2295,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder disputes a transaction** \u2013 The cardholder contact",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 110,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.609,
+        "status": 200,
+        "tokens_per_second": 114.78,
+        "usage": {
+          "completion_tokens": 529,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 628
+        }
+      },
+      {
+        "content_chars": 2284,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder initiates the dispute** \u2013 The cardholder contacts the issuing ba",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 444,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.085,
+        "status": 200,
+        "tokens_per_second": 117.99,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2126,
+        "content_head": "**Card\u2011Chargeback Flow \u2013 From Cardholder Dispute to Merchant Response**\n\n1. **Cardholder initi\u2011ates dispute**  \n   The cardholder contacts their issuing bank (t",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 483,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.505,
+        "status": 200,
+        "tokens_per_second": 133.19,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2367,
+        "content_head": "**Card\u2011chargeback flow \u2013 from cardholder dispute to merchant response**\n\n1. **Cardholder initiates dispute**  \n   - The cardholder contacts their issuing bank (",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 280,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.216,
+        "status": 200,
+        "tokens_per_second": 115.03,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2171,
+        "content_head": "**Chargeback Flow \u2013 From Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts their issuing ban",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 570,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.212,
+        "status": 200,
+        "tokens_per_second": 115.12,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2009,
+        "content_head": "**How a charge\u2011back travels from the cardholder\u2019s dispute to the merchant\u2019s response**  \n\n1. **Cardholder files a dispute** \u2013 The consumer contacts their issuin",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 622,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.712,
+        "status": 200,
+        "tokens_per_second": 105.04,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2370,
+        "content_head": "**How a Card Chargeback Travels from Card\u2011holder Dispute to Merchant Response**\n\n1. **Card\u2011holder initiates dispute** \u2013 The cardholder contacts the issuing bank",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 410,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.978,
+        "status": 200,
+        "tokens_per_second": 100.37,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2213,
+        "content_head": "**How a Card Chargeback Flows\u202f\u2014\u202fFrom Cardholder Dispute to Merchant Response**\n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts his/her issuing ",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 359,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.193,
+        "status": 200,
+        "tokens_per_second": 115.54,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2409,
+        "content_head": "**Card\u2011holder dispute \u2192 merchant response (\u2248\u202f200\u202fwords)**  \n\n1. **Card\u2011holder initiates the dispute** \u2013 The cardholder contacts his/her issuer (bank) and files ",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 236,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.269,
+        "status": 200,
+        "tokens_per_second": 113.87,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2006,
+        "content_head": "**The charge\u2011back lifecycle \u2013 from cardholder dispute to merchant response (\u2248200\u202fwords)**  \n\n1. **Cardholder dispute** \u2013 The cardholder contacts their **issuer*",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 496,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.794,
+        "status": 200,
+        "tokens_per_second": 103.56,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2168,
+        "content_head": "**How a chargeback travels from the cardholder\u2019s dispute to the merchant\u2019s response**\n\n1. **Card\u2011holder initiates dispute** \u2013 The cardholder contacts their issu",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 608,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.16,
+        "status": 200,
+        "tokens_per_second": 116.28,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2272,
+        "content_head": "**Chargeback Flow \u2013 From Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts their issuing",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 449,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.023,
+        "status": 200,
+        "tokens_per_second": 119.45,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2086,
+        "content_head": "**How a Card\u2011Chargeback Flows from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts their issuing bank (th",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 650,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.23,
+        "status": 200,
+        "tokens_per_second": 114.72,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2428,
+        "content_head": "**How a Card Chargeback Travels From Cardholder Dispute to Merchant Response**\n\n1. **Cardholder raises a dispute** \u2013 The cardholder contacts their issuing bank ",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 229,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.371,
+        "status": 200,
+        "tokens_per_second": 111.71,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2279,
+        "content_head": "**Card\u2011chargeback flow \u2013 from cardholder dispute to merchant response**\n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts his/her issuing bank (issue",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 405,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.262,
+        "status": 200,
+        "tokens_per_second": 114.03,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2279,
+        "content_head": "**The charge\u2011back flow \u2013 from cardholder dispute to merchant response**\n\n1. **Cardholder initiates a dispute**  \n   - The card\u2011holder contacts the issuing bank ",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 354,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 20.426,
+        "status": 200,
+        "tokens_per_second": 29.37,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2245,
+        "content_head": "**Chargeback Flow \u2013 From Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts their **issuing b",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-sdk-87a",
+        "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+        "ok": true,
+        "reasoning_chars": 446,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.158,
+        "status": 200,
+        "tokens_per_second": 116.32,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      }
+    ],
+    "adapter_warmup": {
+      "content_chars": 2120,
+      "content_head": "**Card\u2011Chargeback Flow \u2013 From Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts their issuin",
+      "finish_reason": "length",
+      "model_requested": "fsi-hc1-sdk-87a",
+      "model_returned": "rp-bbb1adf8ff54b17ed044ce7a9ae12ad4-1",
+      "ok": true,
+      "reasoning_chars": 447,
+      "scope": "https://ai.azure.com/.default",
+      "seconds": 5.545,
+      "status": 200,
+      "tokens_per_second": 108.21,
+      "usage": {
+        "completion_tokens": 600,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 99,
+        "prompt_tokens_details": null,
+        "total_tokens": 699
+      }
+    },
+    "base": [
+      {
+        "content_chars": 2352,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts their issuing ba",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 350,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.672,
+        "status": 200,
+        "tokens_per_second": 159.31,
+        "usage": {
+          "completion_tokens": 585,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 684
+        }
+      },
+      {
+        "content_chars": 2002,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder initiates dispute** \u2013 The cardholder contacts the",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 307,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.206,
+        "status": 200,
+        "tokens_per_second": 122.21,
+        "usage": {
+          "completion_tokens": 514,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 613
+        }
+      },
+      {
+        "content_chars": 1851,
+        "content_head": "**From Cardholder Dispute to Merchant Response \u2013 The Charge\u2011back Journey (\u2248200\u202fwords)**  \n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts their iss",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 430,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.808,
+        "status": 200,
+        "tokens_per_second": 131.3,
+        "usage": {
+          "completion_tokens": 500,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 599
+        }
+      },
+      {
+        "content_chars": 1663,
+        "content_head": "A card\u2011holder dispute begins when a consumer contacts the issuing bank (the bank that printed the card) and says a transaction is wrong\u2014e.g., it\u2019s fraudulent, d",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 535,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.415,
+        "status": 200,
+        "tokens_per_second": 140.56,
+        "usage": {
+          "completion_tokens": 480,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 579
+        }
+      },
+      {
+        "content_chars": 2412,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder Initiates a Dispute** \u2013 The cardholder contacts their issuing ba",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 238,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.777,
+        "status": 200,
+        "tokens_per_second": 155.41,
+        "usage": {
+          "completion_tokens": 587,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 686
+        }
+      },
+      {
+        "content_chars": 2180,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder notices a problem** \u2013 The cardholder sees a transaction that is ",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 282,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 6.222,
+        "status": 200,
+        "tokens_per_second": 86.31,
+        "usage": {
+          "completion_tokens": 537,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 636
+        }
+      },
+      {
+        "content_chars": 2255,
+        "content_head": "**How a Card Chargeback Flows from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder initiates dispute** \u2013 The cardholder contacts their",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 581,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.264,
+        "status": 200,
+        "tokens_per_second": 182.29,
+        "usage": {
+          "completion_tokens": 595,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 694
+        }
+      },
+      {
+        "content_chars": 1898,
+        "content_head": "**How a Card Charge\u2011back Flows from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts th",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 509,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.418,
+        "status": 200,
+        "tokens_per_second": 125.17,
+        "usage": {
+          "completion_tokens": 553,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 652
+        }
+      },
+      {
+        "content_chars": 2299,
+        "content_head": "**Card\u2011holder dispute \u2192 Merchant response (\u2248200\u202fwords)**  \n\n1. **Card\u2011holder files a dispute** \u2013 The cardholder contacts their issuing bank (the \u201cissuer\u201d) and c",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 345,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.97,
+        "status": 200,
+        "tokens_per_second": 149.62,
+        "usage": {
+          "completion_tokens": 594,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 693
+        }
+      },
+      {
+        "content_chars": 2120,
+        "content_head": "**Card\u2011holder dispute \u2192 Merchant response (\u2248200\u202fwords)**  \n\n1. **Card\u2011holder initiates a dispute** \u2013 The card\u2011holder contacts their issuing bank (the \u201cissuer\u201d) ",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 428,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.587,
+        "status": 200,
+        "tokens_per_second": 167.27,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2264,
+        "content_head": "**From Cardholder Dispute to Merchant Response \u2013 The Charge\u2011back Journey (\u2248200\u202fwords)**  \n\n1. **Cardholder disputes a transaction** \u2013 The cardholder contacts th",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 379,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.623,
+        "status": 200,
+        "tokens_per_second": 165.61,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2205,
+        "content_head": "**How a Card Chargeback Flows from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder Raises a Dispute** \u2013 The cardholder contacts the is",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 222,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.958,
+        "status": 200,
+        "tokens_per_second": 136.94,
+        "usage": {
+          "completion_tokens": 542,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 641
+        }
+      },
+      {
+        "content_chars": 2138,
+        "content_head": "**How a Card Charge\u2011back Travels from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder files a dispute** \u2013 The cardholder contacts his/her issuing ban",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 562,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 5.171,
+        "status": 200,
+        "tokens_per_second": 116.03,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2454,
+        "content_head": "A **chargeback** is the formal reversal of a card transaction that starts with a card\u2011holder dispute and ends with a merchant\u2019s reply. Here\u2019s the typical flow, ",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 318,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.045,
+        "status": 200,
+        "tokens_per_second": 148.33,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2365,
+        "content_head": "**The Chargeback Journey \u2013 From Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder raises a dispute** \u2013 The card\u2011holder contacts their is",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 285,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.573,
+        "status": 200,
+        "tokens_per_second": 131.2,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2293,
+        "content_head": "**From Card\u2011holder Dispute to Merchant Response \u2013 The Chargeback Flow (\u2248200\u202fwords)**  \n\n1. **Card\u2011holder initiates dispute**  \n   The cardholder contacts the is",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 275,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.971,
+        "status": 200,
+        "tokens_per_second": 151.1,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      },
+      {
+        "content_chars": 2132,
+        "content_head": "**How a Card Chargeback Flows\u202f\u2014\u202fFrom Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts t",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 278,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.221,
+        "status": 200,
+        "tokens_per_second": 129.12,
+        "usage": {
+          "completion_tokens": 545,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 644
+        }
+      },
+      {
+        "content_chars": 2025,
+        "content_head": "**How a Card Chargeback Travels from Cardholder Dispute to Merchant Response**\n\n1. **Cardholder initiates a dispute** \u2013 The cardholder contacts their issuing ba",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 403,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 3.518,
+        "status": 200,
+        "tokens_per_second": 152.93,
+        "usage": {
+          "completion_tokens": 538,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 637
+        }
+      },
+      {
+        "content_chars": 2117,
+        "content_head": "**Card\u2011Chargeback Workflow \u2013 From Cardholder Dispute to Merchant Response**\n\n1. **Cardholder initiates dispute** \u2013 The cardholder contacts their issuing bank (i",
+        "finish_reason": "stop",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 337,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 4.263,
+        "status": 200,
+        "tokens_per_second": 129.02,
+        "usage": {
+          "completion_tokens": 550,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 649
+        }
+      },
+      {
+        "content_chars": 2177,
+        "content_head": "**How a Card Chargeback Flows from Cardholder Dispute to Merchant Response (\u2248200\u202fwords)**  \n\n1. **Cardholder files a dispute** \u2013 The card\u2011holder contacts the is",
+        "finish_reason": "length",
+        "model_requested": "fsi-hc1-lora-87a",
+        "model_returned": "openai--gpt-oss-120b",
+        "ok": true,
+        "reasoning_chars": 580,
+        "scope": "https://ai.azure.com/.default",
+        "seconds": 19.792,
+        "status": 200,
+        "tokens_per_second": 30.32,
+        "usage": {
+          "completion_tokens": 600,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens": 99,
+          "prompt_tokens_details": null,
+          "total_tokens": 699
+        }
+      }
+    ],
+    "base_warmup": {
+      "content_chars": 2132,
+      "content_head": "**Card\u2011holder dispute \u2192 Merchant response \u2013 the chargeback lifecycle (\u2248200\u202fwords)**  \n\n1. **Card\u2011holder files a dispute** \u2013 The card\u2011holder contacts their issui",
+      "finish_reason": "length",
+      "model_requested": "fsi-hc1-lora-87a",
+      "model_returned": "openai--gpt-oss-120b",
+      "ok": true,
+      "reasoning_chars": 524,
+      "scope": "https://ai.azure.com/.default",
+      "seconds": 4.152,
+      "status": 200,
+      "tokens_per_second": 144.51,
+      "usage": {
+        "completion_tokens": 600,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_tokens": 99,
+        "prompt_tokens_details": null,
+        "total_tokens": 699
+      }
+    },
+    "max_tokens": 600,
+    "order": "sequential: all base calls, then all adapter calls",
+    "prompt": "Explain to a new bank operations analyst, in about 200 words, how a card chargeback moves from the cardholder's dispute to the merchant's response.",
+    "repeats": 20,
+    "scope": "https://ai.azure.com/.default"
+  },
+  "started_at": "2026-12-14T04:35:10+00:00",
+  "state": "called",
+  "target": "fsi-hc1-lora-87a",
+  "target_ready": {
+    "name": "fsi-hc1-lora-87a",
+    "properties": {
+      "acceleratorType": "H100_80GB",
+      "acceleratorsPerInstance": 2,
+      "capabilities": {
+        "agentsV2": "true"
+      },
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "provisioningState": "Succeeded",
+      "routes": {
+        "chatCompletionsScoringPath": "/openai/v1/chat/completions",
+        "managedDeploymentScoringPath": "/managed-deployments/fsi-hc1-lora-87a/v1/chat/completions"
+      },
+      "totalAccelerators": 2,
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "provisioningState": "Succeeded",
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "systemData": {
+      "createdAt": "2026-12-14T04:24:54.0828224Z",
+      "createdBy": "<redacted-email>",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-14T04:24:54.0828224Z",
+      "lastModifiedBy": "<redacted-email>",
+      "lastModifiedByType": "User"
+    },
+    "tags": null
+  },
+  "target_ready_at": "2026-12-14T04:48:10+00:00"
+}

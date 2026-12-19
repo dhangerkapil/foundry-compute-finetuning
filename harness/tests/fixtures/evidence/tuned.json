@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-10T00:00:00+00:00",
+  "deployment": "fixture-tuned",
+  "model_id": "fixture-model-ft",
+  "model_version": "fixture-v1",
+  "base_model_id": "fixture-model",
+  "base_model_version": "fixture-v1",
+  "kind": "classification",
+  "dataset_type": "synthetic",
+  "test_set_sha256": "7e3683156aca5089d743b0335e97bb7c6dee603cb4742b93a0a9e6c99d29fa98",
+  "prompt_sha256": "db4def5e94e8781f5dfa1289bb51bb72cd88795d49f5f2c71059ea5a68564362",
+  "prompt": "Return exactly one intent: card, transfer, balance.",
+  "labels": [
+    "card",
+    "transfer",
+    "balance"
+  ],
+  "fields": [],
+  "inference_options": {
+    "temperature": 0
+  },
+  "rows": [
+    {
+      "id": "fixture-00",
+      "input": "Authored simple test query 0: card.",
+      "gold": "card",
+      "prediction": "card",
+      "latency_seconds": 0.17,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-01",
+      "input": "Authored simple test query 1: transfer.",
+      "gold": "transfer",
+      "prediction": "transfer",
+      "latency_seconds": 0.185,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-02",
+      "input": "Authored simple test query 2: balance.",
+      "gold": "balance",
+      "prediction": "balance",
+      "latency_seconds": 0.2,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-03",
+      "input": "Authored simple test query 3: card.",
+      "gold": "card",
+      "prediction": "card",
+      "latency_seconds": 0.215,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-04",
+      "input": "Authored simple test query 4: transfer.",
+      "gold": "transfer",
+      "prediction": "transfer",
+      "latency_seconds": 0.23,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-05",
+      "input": "Authored simple test query 5: balance.",
+      "gold": "balance",
+      "prediction": "balance",
+      "latency_seconds": 0.245,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-06",
+      "input": "Authored simple test query 6: card.",
+      "gold": "card",
+      "prediction": "card",
+      "latency_seconds": 0.26,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-07",
+      "input": "Authored simple test query 7: transfer.",
+      "gold": "transfer",
+      "prediction": "balance",
+      "latency_seconds": 0.275,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-08",
+      "input": "Authored simple test query 8: balance.",
+      "gold": "balance",
+      "prediction": "balance",
+      "latency_seconds": 0.29,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-09",
+      "input": "Authored simple test query 9: card.",
+      "gold": "card",
+      "prediction": "card",
+      "latency_seconds": 0.305,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-10",
+      "input": "Authored simple test query 10: transfer.",
+      "gold": "transfer",
+      "prediction": "transfer",
+      "latency_seconds": 0.32,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    },
+    {
+      "id": "fixture-11",
+      "input": "Authored simple test query 11: balance.",
+      "gold": "balance",
+      "prediction": "balance",
+      "latency_seconds": 0.335,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "total_tokens": 32,
+      "request_id": null
+    }
+  ],
+  "metrics": {
+    "n": 12,
+    "accuracy": 0.9166666666666666,
+    "macro_f1": 0.9153439153439153,
+    "invalid_label_rate": 0.0,
+    "per_class_recall": {
+      "card": 1.0,
+      "transfer": 0.75,
+      "balance": 1.0
+    },
+    "per_class": {
+      "card": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "transfer": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "support": 4
+      },
+      "balance": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "support": 4
+      }
+    },
+    "lowest_per_class_recall": 0.75,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ]
+    ],
+    "confusion_labels": [
+      "card",
+      "transfer",
+      "balance",
+      "<INVALID>"
+    ],
+    "abstention": null
+  },
+  "telemetry": {
+    "prompt_tokens": 360,
+    "completion_tokens": 24,
+    "total_tokens": 384,
+    "token_observations": 12,
+    "latency_p50_seconds": 0.2525,
+    "latency_p95_seconds": 0.32675,
+    "latency_observations": 12,
+    "cost": {
+      "status": "illustrative fixture, not a live price",
+      "token_usd": 0.000408,
+      "hosting_usd": 0.01,
+      "total_usd": 0.010408,
+      "per_1000_items_usd": 0.034999999999999996,
+      "hosting_amortization_items": 10000,
+      "hosting_hours": 1,
+      "source": "harness/tests/fixtures/evidence/README.md",
+      "as_of": "2026-12-10",
+      "rate_card": {
+        "input_per_million": 1.0,
+        "output_per_million": 2.0,
+        "hosting_per_hour": 0.01,
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "as_of": "2026-12-10",
+        "status": "illustrative fixture, not a live price"
+      }
+    }
+  }
+}

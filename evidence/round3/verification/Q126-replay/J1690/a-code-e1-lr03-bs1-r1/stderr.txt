@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 672, in <module>
+    main()
+    ~~~~^^
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 667, in main
+    result = replay_in_worker(entry, snapshots[entry["snapshot_id"]])
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 540, in replay_in_worker
+    proof = verifier.verify(entry["registration_reference"], entry["segment_reference"], root=snapshot.root, settings=None)
+  File "[WORKSPACE]\outputs\T83\pinned-source\labs\round3\validation_resume.py", line 738, in verify
+    value = load(registration_ref, root=root, settings=settings)
+  File "[WORKSPACE]\outputs\T83\pinned-source\labs\round3\validation_resume.py", line 436, in load
+    unique_continuation(value["candidate_id"], value["operation_id"], root=root,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        prior_operation_reference=value.get("prior_operation_reference"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\pinned-source\labs\round3\validation_resume.py", line 181, in unique_continuation
+    prior = (prior_operation(cid, operation_id, prior_operation_reference, root=root)
+             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\pinned-source\labs\round3\validation_resume.py", line 163, in prior_operation
+    if any(mh.process_alive(operation, name, root=root) for name in ("host", "guard", "admission", "cleanup")):
+       ^^^
+  File "[WORKSPACE]\outputs\T83\pinned-source\labs\round3\validation_resume.py", line 163, in <genexpr>
+    if any(mh.process_alive(operation, name, root=root) for name in ("host", "guard", "admission", "cleanup")):
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\pinned-source\labs\round3\measurement_host.py", line 384, in process_alive
+    handle = path.open("r+b")
+  File "[HOME]\AppData\Local\Python\pythoncore-3.14-arm64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 129, in open
+    require(mode in {"r", "rb", "rt"} and opener is None, "Observed snapshot inputs are read-only")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 46, in require
+    raise ValueError(message)
+ValueError: Observed snapshot inputs are read-only

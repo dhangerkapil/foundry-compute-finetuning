@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "16542c740c29d4bc74cda63670b06a1aa26de8f194caed7115e66ed06c0c9c1f",
+    "record_id": "b-code-r3val-0227",
+    "source_sha256": "60d50c88ca04937d7bcc61eda2ffd134a0ff5789e74aca1823faf7b474c5c275",
+    "binding_sha256": "46ac1687780fbf914b7cfce4382c70425fbfad48f6270f246aa541440d3671cc",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Task: read a commercial insurance submission packet (broker covering email, schedule of values, one or more loss runs, prior coverage summary, sometimes a follow-up email or a duplicate attachment) and code the lines of business the broker asks to quote now.\n\nReturn the line of business codes requested in the broker's covering email, as one list sorted by code. A submission can request one line or several (for example property, general liability and umbrella).\n\nRules:\n- Code only the lines the broker asks to quote in this submission. Lines on the prior coverage summary, lines the email says stay with the incumbent or are placed elsewhere, and loss runs for other lines do not add a code.\n- A written name maps to its line: \"Property\" and \"Building and Contents\" are commercial property; \"CGL\" is general liability; \"Excess Liability\" is umbrella; \"WC/EL\" is workers compensation; \"Business Auto\" is commercial auto; \"Equipment Floater\" and contractors equipment are inland marine.\n- Never invent a code. Use only codes from the list below.\n\nThe user message is a packet of documents. Each document starts with a header line \"=== Document k of n: <type>, <date>, <source> ===\". The header date is when the document was received, logged or uploaded; it is not a fact about the case unless the task says so.\n\nGeneral rules:\n- Return only one JSON object with one key, \"code\", whose value is a list of allowed codes sorted by code. No other text, no markdown.\n- Do not compute totals, regulatory outcomes, deadlines or flags.\n\nAllowed codes:\nLOB-BOP: Business owners policy\nLOB-CA: Commercial auto\nLOB-CP: Commercial property\nLOB-CR: Crop\nLOB-CY: Cyber\nLOB-GL: General liability\nLOB-HO: Homeowners\nLOB-IM: Inland marine\nLOB-OM: Ocean marine and cargo\nLOB-PA: Personal auto\nLOB-PET: Pet\nLOB-PL: Professional liability\nLOB-RN: Renters\nLOB-TRV: Travel\nLOB-UMB: Umbrella and excess liability\nLOB-WC: Workers compensation\n\nJSON schema:\n{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"LOB-BOP\",\"LOB-CA\",\"LOB-CP\",\"LOB-CR\",\"LOB-CY\",\"LOB-GL\",\"LOB-HO\",\"LOB-IM\",\"LOB-OM\",\"LOB-PA\",\"LOB-PET\",\"LOB-PL\",\"LOB-RN\",\"LOB-TRV\",\"LOB-UMB\",\"LOB-WC\"]},\"uniqueItems\":true,\"maxItems\":16}},\"required\":[\"code\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "=== Document 1 of 3: Broker covering email, May 4, 2026, submissions inbox ===\nFrom: Dana Dummer <ddummer@bluefieldrisk.example.com>\nTo: submissions@example.com\nDate: May 4, 2026\nSubject: New business submission - Synthby Fabrication LLC - eff July 1, 2026\n\nHi Farah,\n\nPlease find attached our new business submission for Synthby Fabrication LLC, which operates metal fabrication and powder coating from 8 locations, including a central warehouse.\n\nLines requested: Commercial Property\nProposed effective date: July 1, 2026\nRequesting a loss limit of $68,700,000.00 per occurrence, all perils combined; flood subject to a sublimit of $29,000,000.00 per occurrence and annual aggregate.\nThe general liability stays with the incumbent and is not part of this submission.\n\nExposures:\n- Property: building, contents and business income values per the attached schedule.\n\nRisk details:\n- Paint and powder are stored in fire-rated cabinets; oxygen and acetylene in a caged area outside.\n- Hot work permit program and annual infrared electrical scans in place.\n\nAttachments: Schedule of values; Commercial Property loss run.\nThe account is marketed to three carriers; quotes needed two weeks before inception.\n\nThanks,\nDana Dummer\nBluefield Risk Partners\n(808) 555-0149\n\n=== Document 2 of 3: Schedule of values, May 4, 2026, email attachment ===\nSTATEMENT OF VALUES - Synthby Fabrication LLC\nValues in USD 000s (thousands)\n\nLoc # | Street Address                           | Construction            | Occupancy           | Year Built | Stories | Sprinklered | Building | Contents | Business Income | Total TIV\n------+------------------------------------------+-------------------------+---------------------+------------+---------+-------------+----------+----------+-----------------+----------\n1     | 5520 Sample Lane, Mockburg, PA 00076     | Tilt-up Concrete        | Light Manufacturing | 1975       | 1       | Yes         | 10,772   | 6,888    | 0               | 17,660   \n2     | 7849 Dummy Terrace, Sampleton, OH 00051  | Masonry                 | Light Manufacturing |            | 1       | No          | 11,030   | 15,479   | 2,016           | 28,525   \n3     | 5576 Test Court, Sampleton, OH 00071     | Non-Combustible         | Light Manufacturing | 1962       | 1       | Yes         | 15,818   | 9,308    | 2,217           | 27,343   \n4     | 3642 Synthetic Road, Sampleton, OH 00001 | Joisted Masonry         | Machine Shop        | 1981       | 1       | Partial     | 4,993    | 6,822    | 1,643           | 13,458   \n5     | 4031 Stub Close, Mockburg, PA 00030      | ISO 3 - Non-Combustible | Light Manufacturing | 2017       | 1       | Partial     | 13,036   | 19,338   | 2,258           | 34,632   \n6     | 2785 Test Court, Sampleton, OH 00032     | ISO 3 - Non-Combustible | Warehouse           | 1963       |         | Yes         | 9,461    | 13,063   | 610             | 23,134   \n7     | 1706 Test Court, Sampleton, OH 00043     | Metal Building          | Light Manufacturing | 1988       | 2       | Partial     | 13,062   | 15,416   | 2,289           | 30,767   \n8     | 5401 Example Street, Mockburg, PA 00044  | Metal Building          | Light Manufacturing | 1993       | 1       | None        | 6,351    | 3,250    | 1,724           | 11,325   \n      | TOTAL                                    |                         |                     |            |         |             | 84,523   | 89,564   | 12,757          | 186,844\n\n=== Document 3 of 3: Commercial Property loss run, April 6, 2026, Demo Fire and Marine Insurance Co. ===\nDemo Fire and Marine Insurance C.o.\nLOSS RUN REPORT - COMMERCIAL PROPERTY\nNamed insured: Synthby Fabrication LLC\nPolicy: CP9973721   Terms: July 1', 2023 to July 1, 2026\n`Valued as of: April 6, 2026\n\nNo claims reported for the policy terms shown."
+      }
+    ],
+    "options": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-b-code-e1-t107",
+    "identity_sha256": "aa0a5efde040f6061fa379f6e747d5b106a6798adc9507aa6c02294346c6a487"
+  },
+  "response": {
+    "output": "{\"code\": [\"LOB-CP\"]}",
+    "error": null,
+    "latency_seconds": 1.5879617999889888,
+    "prompt_tokens": 1673,
+    "completion_tokens": 104,
+    "total_tokens": 1777,
+    "finish_reason": "stop",
+    "request_id": "59672382-0c36-4984-b43e-83861d0e3f68",
+    "response_id": "chatcmpl-59672382-0c36-4984-b43e-83861d0e3f68",
+    "model_reported": "rp-531c9a1142ce4adf33c8c568704c99c9-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "The task: read the packet, identify lines of business requested in broker covering email, output as a list of codes sorted by code.\n\nOnly property requested (lines: Commercial Property). The broker's email: \"Lines requested: Commercial Property\". No other lines.\n\nSo output: {\"code\": [\"LOB-CP\"]}\n\nCheck for any other? The email says CGL stays with incumbent. So only property.\n\nThus final.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "e661146017d34f79f36b084657c407a85d27140308843d6024a44d663761ded8",
+    "sample_index": 1
+  },
+  "response_sha256": "4351daf161113a64105c683b91d57ddbd6252e0480205624a811e71bbcdbf345"
+}

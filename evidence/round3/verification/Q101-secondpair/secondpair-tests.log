@@ -1,0 +1,40 @@
+enabled
+{
+  "task": "T83",
+  "kind": "prospective-second-pair-installation",
+  "cloud_calls": 0,
+  "admission_started": false,
+  "old_roots_modified": false,
+  "commit_required": true,
+  "new_source_checkout": "outputs/T83/secondpair-source",
+  "host_before_sha256": "436f2ff238ad63ab275fbc360cbf46ef572113cbd0e7b923937d81dc564ccc59",
+  "host_after_sha256": "3cd7dcfdfcedca1391fb85524a84c0e527aa6d5d4fb551b49653a333f0d4f126",
+  "created_files": {
+    "outputs/T83/secondpair-source/labs/round3/validation_secondpair.py": "61f1073abb4356b89ca82efe0b5668e13344a97269c21d952a20eaffdc9586be",
+    "outputs/T83/secondpair-source/labs/round3/validation_secondpair_capture.py": "9cb0fed9337ebe48dc882e72c1852c4ef2129d4acb8bfe484d8b48297b3f0f91",
+    "outputs/T83/secondpair_cleanup_race.py": "2811d7cdccd6f5e4a4ebeaba6bb076ee8d03df22f604641e983bae2d6387a0aa",
+    "outputs/T83/secondpair_continue_once.py": "ce81d56bc374027f7b5f3bf4d9ca0de56e896e2a06b4d2304fe5915eee4e9207",
+    "outputs/T83/secondpair_continue_group.py": "4edfbebf4b0db744eb3c76f7811cd870e1b2166fd706a2c01f358e01118ba9af"
+  },
+  "preparation_sources": {
+    "validation_secondpair.py": "61f1073abb4356b89ca82efe0b5668e13344a97269c21d952a20eaffdc9586be",
+    "validation_secondpair_capture.py": "9cb0fed9337ebe48dc882e72c1852c4ef2129d4acb8bfe484d8b48297b3f0f91",
+    "cleanup_race.py": "291bded0d298f04fd55fe317e2765687c91823a1f7020cddc9eb05d4c6c154c9",
+    "continue_group_prospective.py": "3085b15b948a18f8e4f005b84737066d837cd7e7b5e5f5a8ea78a0f3dfbfc062"
+  }
+}
+test_a_extract_preserves_unconfirmed_original_and_requires_additive (__main__.RealParentCleanupTests.test_a_extract_preserves_unconfirmed_original_and_requires_additive) ... ok
+test_b_code_exact_original_cleanup_passes (__main__.RealParentCleanupTests.test_b_code_exact_original_cleanup_passes) ... ok
+test_falsely_rewritten_original_cleanup_fails (__main__.RealParentCleanupTests.test_falsely_rewritten_original_cleanup_fails) ... ok
+test_missing_or_changed_additive_hash_fails (__main__.RealParentCleanupTests.test_missing_or_changed_additive_hash_fails) ... ok
+test_reconciliation_with_unknown_dispatch_is_not_admissible (__main__.RealParentCleanupTests.test_reconciliation_with_unknown_dispatch_is_not_admissible) ... ok
+test_wrong_terminal_host_hash_fails (__main__.RealParentCleanupTests.test_wrong_terminal_host_hash_fails) ... ok
+test_exact_two_unions_retain_every_answer_and_request_only_missing (__main__.SecondPairUnionTests.test_exact_two_unions_retain_every_answer_and_request_only_missing) ... ok
+test_overlap_unknown_and_count_changes_rejected (__main__.SecondPairUnionTests.test_overlap_unknown_and_count_changes_rejected) ... ok
+test_unknown_operation_and_other_pack_rejected (__main__.SecondPairUnionTests.test_unknown_operation_and_other_pack_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.402s
+
+OK
+EXIT=0

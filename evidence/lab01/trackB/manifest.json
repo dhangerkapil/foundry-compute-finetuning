@@ -1,0 +1,656 @@
+{
+  "pack": "b-extract",
+  "created_at": "2026-12-11T14:10:56+00:00",
+  "fixture": false,
+  "runs": {
+    "base": {
+      "contract": {
+        "pack": "b-extract",
+        "deployment": "fsi-lab01-base-mc6c",
+        "model_id": "gpt-oss-20b",
+        "model_version": "10",
+        "base_model_id": "gpt-oss-20b",
+        "base_model_version": "10",
+        "serving": "managed",
+        "incarnation_sha256": "24583841b2381098fff76ba989bb9b52e737b0870cb6adfa098192d9481b5a64",
+        "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "frozen_hashes": {
+          "realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+          "realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+          "test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+          "test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+          "train.jsonl": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+          "train.meta.jsonl": "90fb1701b59ffe0307d2e089db267e9b93ac37dfc405f9b19391d48c8cfbc756",
+          "val.jsonl": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+          "val.meta.jsonl": "4088c4fffe2cab73b6121cbfd690f4740f4cc9be06b953ac4d3ba066a26e123b",
+          "../../prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "../../schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+          "../../prompts/b-extract.fnol.system.txt": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+          "../../schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+          "../../prompts/b-extract.kyc_loan.system.txt": "dab0705d3718ff39a39558a486628579c37636bb6c2e69b4ef5dbdfad9807e3a",
+          "../../schemas/b-extract.kyc_loan.schema.json": "f390db80c075e8525c3f6ec6bddf69ef0f10829b05cae8e67f2320b4acf5fc4a",
+          "../../prompts/b-extract.submission.system.txt": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+          "../../schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933"
+        },
+        "taxonomy_hashes": {}
+      },
+      "data_sha256": "23372a008a2917aa3ec2e3332bffa7498bbb16869ac5cf210205718ed1fd47bb",
+      "scoring_code_sha256": "662d25589261b3f059b79bf6bbb2ae4c6b66673aaa32e752776853aa3658e2a3"
+    },
+    "tuned": {
+      "contract": {
+        "pack": "b-extract",
+        "deployment": "fsi-lab01-b-extract-6a01",
+        "model_id": "gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01",
+        "model_version": "UNREPORTED",
+        "base_model_id": "gpt-oss-20b",
+        "base_model_version": "11",
+        "serving": "serverless",
+        "incarnation_sha256": "941c7247a20ed2814d82f66f19c726c86f01d89f1aa80dc7d1ef195275d9c990",
+        "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "frozen_hashes": {
+          "realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+          "realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+          "test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+          "test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+          "train.jsonl": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+          "train.meta.jsonl": "90fb1701b59ffe0307d2e089db267e9b93ac37dfc405f9b19391d48c8cfbc756",
+          "val.jsonl": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+          "val.meta.jsonl": "4088c4fffe2cab73b6121cbfd690f4740f4cc9be06b953ac4d3ba066a26e123b",
+          "../../prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "../../schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+          "../../prompts/b-extract.fnol.system.txt": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+          "../../schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+          "../../prompts/b-extract.kyc_loan.system.txt": "dab0705d3718ff39a39558a486628579c37636bb6c2e69b4ef5dbdfad9807e3a",
+          "../../schemas/b-extract.kyc_loan.schema.json": "f390db80c075e8525c3f6ec6bddf69ef0f10829b05cae8e67f2320b4acf5fc4a",
+          "../../prompts/b-extract.submission.system.txt": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+          "../../schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933"
+        },
+        "taxonomy_hashes": {}
+      },
+      "data_sha256": "23372a008a2917aa3ec2e3332bffa7498bbb16869ac5cf210205718ed1fd47bb",
+      "scoring_code_sha256": "662d25589261b3f059b79bf6bbb2ae4c6b66673aaa32e752776853aa3658e2a3"
+    },
+    "oss120b": {
+      "contract": {
+        "pack": "b-extract",
+        "deployment": "fsi-lab00-oss120b-b77a",
+        "model_id": "gpt-oss-120b",
+        "model_version": "1",
+        "base_model_id": "gpt-oss-120b",
+        "base_model_version": "1",
+        "serving": "serverless",
+        "incarnation_sha256": "f892df7db933fba9071edd0c68521d9f11de9d3a438a60c6a48a420e0143a733",
+        "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "frozen_hashes": {
+          "realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+          "realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+          "test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+          "test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+          "train.jsonl": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+          "train.meta.jsonl": "90fb1701b59ffe0307d2e089db267e9b93ac37dfc405f9b19391d48c8cfbc756",
+          "val.jsonl": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+          "val.meta.jsonl": "4088c4fffe2cab73b6121cbfd690f4740f4cc9be06b953ac4d3ba066a26e123b",
+          "../../prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "../../schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+          "../../prompts/b-extract.fnol.system.txt": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+          "../../schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+          "../../prompts/b-extract.kyc_loan.system.txt": "dab0705d3718ff39a39558a486628579c37636bb6c2e69b4ef5dbdfad9807e3a",
+          "../../schemas/b-extract.kyc_loan.schema.json": "f390db80c075e8525c3f6ec6bddf69ef0f10829b05cae8e67f2320b4acf5fc4a",
+          "../../prompts/b-extract.submission.system.txt": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+          "../../schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933"
+        },
+        "taxonomy_hashes": {}
+      },
+      "data_sha256": "23372a008a2917aa3ec2e3332bffa7498bbb16869ac5cf210205718ed1fd47bb",
+      "scoring_code_sha256": "662d25589261b3f059b79bf6bbb2ae4c6b66673aaa32e752776853aa3658e2a3"
+    },
+    "frontier": {
+      "contract": {
+        "pack": "b-extract",
+        "deployment": "gpt-6-astra",
+        "model_id": "gpt-6-astra",
+        "model_version": "2026-09-03",
+        "base_model_id": "gpt-6-astra",
+        "base_model_version": "2026-09-03",
+        "serving": "serverless",
+        "incarnation_sha256": "78428b910d5a4f886b5688f667cb5a43fd26ace7a335c4279b8e6315bd4f22ea",
+        "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "frozen_hashes": {
+          "realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+          "realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+          "test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+          "test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+          "train.jsonl": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+          "train.meta.jsonl": "90fb1701b59ffe0307d2e089db267e9b93ac37dfc405f9b19391d48c8cfbc756",
+          "val.jsonl": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+          "val.meta.jsonl": "4088c4fffe2cab73b6121cbfd690f4740f4cc9be06b953ac4d3ba066a26e123b",
+          "../../prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "../../schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+          "../../prompts/b-extract.fnol.system.txt": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+          "../../schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+          "../../prompts/b-extract.kyc_loan.system.txt": "dab0705d3718ff39a39558a486628579c37636bb6c2e69b4ef5dbdfad9807e3a",
+          "../../schemas/b-extract.kyc_loan.schema.json": "f390db80c075e8525c3f6ec6bddf69ef0f10829b05cae8e67f2320b4acf5fc4a",
+          "../../prompts/b-extract.submission.system.txt": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+          "../../schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933"
+        },
+        "taxonomy_hashes": {}
+      },
+      "data_sha256": "23372a008a2917aa3ec2e3332bffa7498bbb16869ac5cf210205718ed1fd47bb",
+      "scoring_code_sha256": "662d25589261b3f059b79bf6bbb2ae4c6b66673aaa32e752776853aa3658e2a3"
+    }
+  },
+  "paired_intervals": {
+    "test": {
+      "record_exact_match": {
+        "difference": 0.46,
+        "ci_low": 0.4032500000000001,
+        "ci_high": 0.52,
+        "delta": 0.46,
+        "low": 0.4032500000000001,
+        "high": 0.52,
+        "n": 300,
+        "confidence": 0.95,
+        "n_resamples": 2000,
+        "seed": 42,
+        "method": "paired percentile bootstrap",
+        "significant": true,
+        "higher_is_better": true,
+        "conclusion": "improvement"
+      },
+      "field_f1": {
+        "difference": 0.06453624208947062,
+        "ci_low": 0.05549288968025941,
+        "ci_high": 0.07409512502940592,
+        "delta": 0.06453624208947062,
+        "low": 0.05549288968025941,
+        "high": 0.07409512502940592,
+        "n": 300,
+        "confidence": 0.95,
+        "n_resamples": 2000,
+        "seed": 42,
+        "method": "paired percentile bootstrap",
+        "significant": true,
+        "higher_is_better": true,
+        "conclusion": "improvement"
+      }
+    },
+    "realistic": {
+      "record_exact_match": {
+        "difference": 0.0,
+        "ci_low": -0.15000000000000002,
+        "ci_high": 0.15000000000000002,
+        "delta": 0.0,
+        "low": -0.15000000000000002,
+        "high": 0.15000000000000002,
+        "n": 20,
+        "confidence": 0.95,
+        "n_resamples": 2000,
+        "seed": 42,
+        "method": "paired percentile bootstrap",
+        "significant": false,
+        "higher_is_better": true,
+        "conclusion": "no significant difference"
+      },
+      "field_f1": {
+        "difference": 0.011730205278592365,
+        "ci_low": -0.026799472279714118,
+        "ci_high": 0.048192771084337394,
+        "delta": 0.011730205278592365,
+        "low": -0.026799472279714118,
+        "high": 0.048192771084337394,
+        "n": 20,
+        "confidence": 0.95,
+        "n_resamples": 2000,
+        "seed": 42,
+        "method": "paired percentile bootstrap",
+        "significant": false,
+        "higher_is_better": true,
+        "conclusion": "no significant difference"
+      }
+    }
+  },
+  "training": {
+    "at": "2026-12-11T13:25:14+00:00",
+    "job_id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+    "status": "succeeded",
+    "model": "gpt-oss-20b-11",
+    "fine_tuned_model": "gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01",
+    "model_id": "gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01",
+    "model_version": "UNREPORTED",
+    "base_model_version": "11",
+    "training_type": "globalStandard",
+    "hyperparameters": {
+      "batch_size": 32,
+      "learning_rate_multiplier": 1.0,
+      "n_epochs": 1
+    },
+    "trained_tokens": 842546,
+    "requested_hyperparameters": {
+      "n_epochs": 1
+    },
+    "requested_training_type": "global",
+    "seed": 1005158600,
+    "billed_training_tokens": 944855,
+    "training_cost_estimate_usd": 3.401478,
+    "cost_basis": "reported billed tokens",
+    "price_source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "rate_as_of": "2026-12-10",
+    "rate_usd_per_million": 3.6,
+    "result_files": [
+      "evidence/lab01/trackB/training-results/file-9a6e196e7c384066a1b8ed0ddf6b80a8.csv"
+    ],
+    "training_curve": [
+      {
+        "step": 0.0,
+        "valid_loss": 0.22787857055664062
+      },
+      {
+        "step": 1.0,
+        "train_loss": 0.2262
+      },
+      {
+        "step": 2.0,
+        "train_loss": 0.0846
+      },
+      {
+        "step": 3.0,
+        "train_loss": 0.037
+      },
+      {
+        "step": 4.0,
+        "train_loss": 0.0251
+      },
+      {
+        "step": 5.0,
+        "train_loss": 0.0206
+      },
+      {
+        "step": 6.0,
+        "train_loss": 0.0153
+      },
+      {
+        "step": 7.0,
+        "train_loss": 0.0096
+      },
+      {
+        "step": 8.0,
+        "train_loss": 0.0196
+      },
+      {
+        "step": 9.0,
+        "train_loss": 0.0098
+      },
+      {
+        "step": 10.0,
+        "train_loss": 0.0168
+      },
+      {
+        "step": 11.0,
+        "train_loss": 0.0112
+      },
+      {
+        "step": 12.0,
+        "train_loss": 0.0139
+      },
+      {
+        "step": 13.0,
+        "train_loss": 0.0056
+      },
+      {
+        "step": 14.0,
+        "train_loss": 0.0113
+      },
+      {
+        "step": 15.0,
+        "train_loss": 0.0126
+      },
+      {
+        "step": 16.0,
+        "train_loss": 0.0132
+      },
+      {
+        "step": 17.0,
+        "train_loss": 0.0054
+      },
+      {
+        "step": 18.0,
+        "train_loss": 0.009
+      },
+      {
+        "step": 19.0,
+        "train_loss": 0.0085
+      },
+      {
+        "step": 20.0,
+        "train_loss": 0.0137
+      },
+      {
+        "step": 21.0,
+        "train_loss": 0.0108
+      },
+      {
+        "step": 22.0,
+        "train_loss": 0.0201
+      },
+      {
+        "step": 23.0,
+        "train_loss": 0.0053
+      },
+      {
+        "step": 24.0,
+        "train_loss": 0.0211
+      },
+      {
+        "step": 25.0,
+        "train_loss": 0.0042
+      },
+      {
+        "step": 26.0,
+        "train_loss": 0.0093
+      },
+      {
+        "step": 27.0,
+        "train_loss": 0.0161
+      },
+      {
+        "step": 28.0,
+        "train_loss": 0.0079
+      },
+      {
+        "step": 29.0,
+        "train_loss": 0.013,
+        "valid_loss": 0.008397760801017284
+      }
+    ],
+    "result_file_hashes": [
+      {
+        "path": "evidence/lab01/trackB/training-results/file-9a6e196e7c384066a1b8ed0ddf6b80a8.csv",
+        "sha256": "73f441a7dda020c085d69582664090e997d06d6ee9fc615acac70f70ab9a194a"
+      }
+    ]
+  },
+  "pairing_caveat": "Untuned model: gpt-oss-20b, recorded version 10, serving managed. Tuned base lineage: gpt-oss-20b, recorded version 11, serving serverless. The recorded version identifiers differ. Weight identity, runtime and quantization equivalence are UNVERIFIED. The observed paired difference does not isolate the effect of fine-tuning.",
+  "grading": {
+    "kind": "extract",
+    "strict_json": "Duplicate keys, nonfinite values, markdown and extra schema keys fail validation",
+    "extraction": "Exact field/value micro F1; wrong values count as both FP and FN; UNKNOWN is abstention; arrays are whole field values for F1",
+    "classification": "Frozen allowed label macro F1 includes zero-support labels; invalid outputs stay in the denominator",
+    "bootstrap": {
+      "confidence": 0.95,
+      "resamples": 2000,
+      "seed": 42,
+      "unit": "document"
+    },
+    "gates": {
+      "base": {
+        "status": "calibrated",
+        "threshold": null,
+        "target_precision": 0.99,
+        "calibration_n": 100,
+        "eligible_n": 58,
+        "precision": 0.4827586206896552,
+        "calibration_sha256": "92fec278e14085fb7b92266f61a31a989506db2a6febebaa05a93aa7f41c8609",
+        "score_definition": "1 for schema-valid output with no UNKNOWN; 0 otherwise",
+        "selection": "Accept score 1 only if its validation precision reaches 99%; otherwise accept none",
+        "note": "This binary gate is conservative. Validation and held-out precision are empirical, not guarantees."
+      },
+      "tuned": {
+        "status": "calibrated",
+        "threshold": null,
+        "target_precision": 0.99,
+        "calibration_n": 100,
+        "eligible_n": 58,
+        "precision": 0.9310344827586207,
+        "calibration_sha256": "92fec278e14085fb7b92266f61a31a989506db2a6febebaa05a93aa7f41c8609",
+        "score_definition": "1 for schema-valid output with no UNKNOWN; 0 otherwise",
+        "selection": "Accept score 1 only if its validation precision reaches 99%; otherwise accept none",
+        "note": "This binary gate is conservative. Validation and held-out precision are empirical, not guarantees."
+      },
+      "oss120b": {
+        "status": "calibrated",
+        "threshold": null,
+        "target_precision": 0.99,
+        "calibration_n": 100,
+        "eligible_n": 58,
+        "precision": 0.5862068965517241,
+        "calibration_sha256": "92fec278e14085fb7b92266f61a31a989506db2a6febebaa05a93aa7f41c8609",
+        "score_definition": "1 for schema-valid output with no UNKNOWN; 0 otherwise",
+        "selection": "Accept score 1 only if its validation precision reaches 99%; otherwise accept none",
+        "note": "This binary gate is conservative. Validation and held-out precision are empirical, not guarantees."
+      },
+      "frontier": {
+        "status": "calibrated",
+        "threshold": null,
+        "target_precision": 0.99,
+        "calibration_n": 100,
+        "eligible_n": 59,
+        "precision": 0.6440677966101694,
+        "calibration_sha256": "92fec278e14085fb7b92266f61a31a989506db2a6febebaa05a93aa7f41c8609",
+        "score_definition": "1 for schema-valid output with no UNKNOWN; 0 otherwise",
+        "selection": "Accept score 1 only if its validation precision reaches 99%; otherwise accept none",
+        "note": "This binary gate is conservative. Validation and held-out precision are empirical, not guarantees."
+      }
+    }
+  },
+  "break_even_volume": 390196.6216812129,
+  "cost_estimates": {
+    "base": {
+      "test": {
+        "status": "dedicated one-A100 planning scenario; not token-metered",
+        "token_usd": 0.0,
+        "hosting_usd": 94.80000000000001,
+        "total_usd": 94.80000000000001,
+        "per_1000_items_usd": 94.80000000000001,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 24,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 0,
+          "output_per_million": 0,
+          "hosting_per_hour": 3.95,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/",
+          "as_of": "2026-12-10",
+          "status": "dedicated one-A100 planning scenario; not token-metered",
+          "hosting_assumptions": {
+            "basis": "planned",
+            "hours": 24,
+            "amortization_items": 1000,
+            "note": "Same 24-hour horizon for base and tuned, 1000 records; not the actual paid experiment window"
+          }
+        }
+      },
+      "realistic": {
+        "status": "dedicated one-A100 planning scenario; not token-metered",
+        "token_usd": 0.0,
+        "hosting_usd": 94.80000000000001,
+        "total_usd": 94.80000000000001,
+        "per_1000_items_usd": 94.80000000000001,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 24,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 0,
+          "output_per_million": 0,
+          "hosting_per_hour": 3.95,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/aoai/",
+          "as_of": "2026-12-10",
+          "status": "dedicated one-A100 planning scenario; not token-metered",
+          "hosting_assumptions": {
+            "basis": "planned",
+            "hours": 24,
+            "amortization_items": 1000,
+            "note": "Same 24-hour horizon for base and tuned, 1000 records; not the actual paid experiment window"
+          }
+        }
+      }
+    },
+    "tuned": {
+      "test": {
+        "status": "retail estimate; service tier labels require billing reconciliation",
+        "token_usd": 0.06735066,
+        "hosting_usd": 7.199999999999999,
+        "total_usd": 7.267350659999999,
+        "per_1000_items_usd": 7.424502199999998,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 24,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 0.07,
+          "output_per_million": 0.3,
+          "hosting_per_hour": 0.3,
+          "training_per_million": 3.6,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+          "as_of": "2026-12-10",
+          "status": "retail estimate; service tier labels require billing reconciliation",
+          "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher.",
+          "hosting_assumptions": {
+            "basis": "planned",
+            "hours": 24,
+            "amortization_items": 1000,
+            "note": "Same 24-hour horizon for base and tuned, 1000 records; not the actual paid experiment window"
+          }
+        }
+      },
+      "realistic": {
+        "status": "retail estimate; service tier labels require billing reconciliation",
+        "token_usd": 0.005189280000000001,
+        "hosting_usd": 7.199999999999999,
+        "total_usd": 7.205189279999999,
+        "per_1000_items_usd": 7.459463999999999,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 24,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 0.07,
+          "output_per_million": 0.3,
+          "hosting_per_hour": 0.3,
+          "training_per_million": 3.6,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+          "as_of": "2026-12-10",
+          "status": "retail estimate; service tier labels require billing reconciliation",
+          "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher.",
+          "hosting_assumptions": {
+            "basis": "planned",
+            "hours": 24,
+            "amortization_items": 1000,
+            "note": "Same 24-hour horizon for base and tuned, 1000 records; not the actual paid experiment window"
+          }
+        }
+      }
+    },
+    "oss120b": {
+      "test": {
+        "status": "GlobalStandard base-model retail estimate",
+        "token_usd": 0.12110309999999999,
+        "hosting_usd": 0.0,
+        "total_usd": 0.12110309999999999,
+        "per_1000_items_usd": 0.40367699999999995,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 0,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 0.15,
+          "output_per_million": 0.6,
+          "hosting_per_hour": 0.0,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+          "as_of": "2026-12-10",
+          "status": "GlobalStandard base-model retail estimate",
+          "notes": "Token-metered base deployment; no tuned-model hosting meter. EastUS2 gpt-oss-120B Inp glbl and Outp glbl meters."
+        }
+      },
+      "realistic": {
+        "status": "GlobalStandard base-model retail estimate",
+        "token_usd": 0.0085746,
+        "hosting_usd": 0.0,
+        "total_usd": 0.0085746,
+        "per_1000_items_usd": 0.42873,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 0,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 0.15,
+          "output_per_million": 0.6,
+          "hosting_per_hour": 0.0,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+          "as_of": "2026-12-10",
+          "status": "GlobalStandard base-model retail estimate",
+          "notes": "Token-metered base deployment; no tuned-model hosting meter. EastUS2 gpt-oss-120B Inp glbl and Outp glbl meters."
+        }
+      }
+    },
+    "frontier": {
+      "test": {
+        "status": "GPT-6 Astra short-context GlobalStandard retail estimate",
+        "token_usd": 3.96463,
+        "hosting_usd": 0.0,
+        "total_usd": 3.96463,
+        "per_1000_items_usd": 13.215433333333333,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 0,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 10.0,
+          "cached_input_per_million": 1.0,
+          "output_per_million": 50.0,
+          "hosting_per_hour": 0.0,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+          "as_of": "2026-12-10",
+          "status": "GPT-6 Astra short-context GlobalStandard retail estimate",
+          "model_id": "gpt-6-astra",
+          "model_version": "2026-09-03",
+          "notes": "Live ARM deployment is GlobalStandard. Uses synchronous standard rates, not batch. Harness prices all input at uncached rate; explicit cache-write charges are outside this estimate. Recheck rates for long-context or caching options."
+        }
+      },
+      "realistic": {
+        "status": "GPT-6 Astra short-context GlobalStandard retail estimate",
+        "token_usd": 0.28269,
+        "hosting_usd": 0.0,
+        "total_usd": 0.28269,
+        "per_1000_items_usd": 14.1345,
+        "hosting_amortization_items": 1000,
+        "hosting_hours": 0,
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "as_of": "2026-12-10",
+        "rate_card": {
+          "input_per_million": 10.0,
+          "cached_input_per_million": 1.0,
+          "output_per_million": 50.0,
+          "hosting_per_hour": 0.0,
+          "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+          "as_of": "2026-12-10",
+          "status": "GPT-6 Astra short-context GlobalStandard retail estimate",
+          "model_id": "gpt-6-astra",
+          "model_version": "2026-09-03",
+          "notes": "Live ARM deployment is GlobalStandard. Uses synchronous standard rates, not batch. Harness prices all input at uncached rate; explicit cache-write charges are outside this estimate. Recheck rates for long-context or caching options."
+        }
+      }
+    }
+  },
+  "training_telemetry_status": "available",
+  "realistic_set": "20 agent-written documents; not human gold",
+  "examples": {
+    "wins": 141,
+    "regressions": 3,
+    "unchanged": 176
+  }
+}

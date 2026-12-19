@@ -1,0 +1,125 @@
+"""Offline final T35 receipt, arithmetic, privacy and link validation."""
+from pathlib import Path
+from datetime import datetime
+import copy
+import hashlib
+import json
+import math
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from fsi_ft.config import Settings
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def dt(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+base = ROOT / "evidence/lab01/t35"
+cleanup = read(base / "cleanup-20261213.json")
+absence = read(base / "absence-20261213.json")
+audit = read(base / "independent-audit-20261213.json")
+checks = read(base / "absence-source-checks.json")
+assert absence["all_four_absent"] and absence["original_receipts_unchanged"]
+assert cleanup["original_receipts_unchanged"]
+assert len(cleanup["items"]) == len(absence["items"]) == 4
+assert sha(base / "cleanup-20261213.json") == absence["cleanup_receipt_sha256"]
+assert all(sha(ROOT / path) == expected for path, expected in cleanup["original_receipt_sha256"].items())
+assert len(cleanup["original_receipt_sha256"]) == 20
+assert all(sha(ROOT / item["source_snapshot"]) == item["source_sha256"] for item in (cleanup, absence))
+for filename in ("t35-inspect-20261212.py.txt", "t35-cleanup-20261213.py.txt", "t35-cleanup-checks.py.txt", "t35-confirm-absence-20261213.py.txt"):
+    path = "evidence/lab01/t35/sources/" + filename
+    committed = subprocess.run(["git", "show", "HEAD:" + path], cwd=ROOT, capture_output=True, check=True).stdout
+    assert hashlib.sha256(committed).hexdigest() == sha(ROOT / path)
+raw = read(ROOT / cleanup["publication_normalization"]["raw_local_archive"])
+assert sha(ROOT / cleanup["publication_normalization"]["raw_local_archive"]) == cleanup["publication_normalization"]["raw_sha256"]
+expected = copy.deepcopy(raw)
+for item in expected["items"]:
+    snapshot = item["predelete_snapshot"]
+    snapshot["etag_sha256"] = hashlib.sha256(snapshot.pop("etag").encode()).hexdigest()
+published = copy.deepcopy(cleanup)
+published.pop("publication_normalization")
+assert expected == published, "Publication changed something beyond etags"
+assert len(cleanup["publication_normalization"]["paths"]) == 4
+assert audit["all_checks_passed"]
+assert len(audit["original_receipts"]) == 20 and len(audit["input_files"]) == 8 and len(audit["result_files"]) == 4
+assert sha(ROOT / audit["verification_program"]["source_snapshot"]) == audit["verification_program"]["sha256"]
+assert all(absence[parent]["status"] == "present" and all(absence[parent]["identity_checks"].values()) for parent in ("parent_before", "parent_after"))
+end = dt(absence["parent_after"]["at"])
+rate = absence["rate_usd_per_hour"]
+cost = 0
+for mutation, result in zip(cleanup["items"], absence["items"], strict=True):
+    assert mutation["name"] == result["name"]
+    assert len(mutation["identity_checks"]) == 6 and all(mutation["identity_checks"].values())
+    assert mutation["delete_attempts"] == 1 and "delete_response" in mutation
+    assert result["status"] == "deleted" and len(result["observations"]) == 2
+    assert all(x["error_code"] == "NotFound" for x in result["observations"])
+    assert result["model_retained"] == mutation["retained_model"] and result["model_owner"] == "T78"
+    assert end < dt(result["amended_delete_by"])
+    observed = (end - dt(result["created_at"])).total_seconds() / 3600 * rate
+    assert math.isclose(observed, result["hosting_estimate_usd"], abs_tol=1e-10)
+    cost += observed
+assert math.isclose(cost, absence["hosting_estimate_usd"], abs_tol=1e-10)
+assert math.isclose(cost + absence["unused_hosting_allowance_released_usd"], 57.6, abs_tol=1e-10)
+assert cleanup["model_deletions"] == cleanup["training_file_deletions"] == cleanup["model_inference_calls"] == cleanup["new_deployments"] == 0
+assert absence["cloud_mutations"] == 0
+
+docs = ["evidence/RESOURCES.md", "evidence/SPEND.md", "docs/T6-IMPLEMENTATION.md", "docs/T78-IMPLEMENTATION.md"]
+for name in docs[:3]:
+    text = (ROOT / name).read_text(encoding="utf-8")
+    assert text.count("## T35 completed deployment cleanup, 13 December 2026") == 1
+resources = (ROOT / docs[0]).read_text(encoding="utf-8")
+for item in absence["items"]:
+    row = next(line for line in resources.splitlines() if line.startswith("| " + item["name"] + " | deployment |"))
+    assert "deleted; confirmed " + absence["parent_after"]["at"] in row
+assert "Keep round-1 deployments until the lead approves the swap" not in (ROOT / docs[3]).read_text(encoding="utf-8")
+
+linked = 0
+for relative in docs[:3] + ["evidence/lab01/t35/sources/README.md"]:
+    path = ROOT / relative
+    text = path.read_text(encoding="utf-8")
+    if relative in docs[:3]:
+        text = text.split("## T35 completed deployment cleanup, 13 December 2026", 1)[1].split("## Sources", 1)[0]
+    for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
+        if target.startswith(("https://", "http://", "#")):
+            continue
+        resolved = path.parent / target.split("#", 1)[0]
+        assert resolved.exists(), (relative, target)
+        linked += 1
+
+settings = Settings.load(ROOT / ".env")
+private_values = [settings.subscription_id, settings.tenant_id, settings.account_name, settings.project_name, settings.resource_group]
+files = sorted(p for p in base.rglob("*") if p.is_file())
+for path in files:
+    text = path.read_text(encoding="utf-8")
+    assert not any(value and value in text for value in private_values), "Mapped private value in " + path.name
+    assert not re.search(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", text), "Unexpected GUID in " + path.name
+summary = {
+    "task": "T35", "cloud_calls": 0, "cloud_mutations": 0,
+    "source_snapshot": "evidence/lab01/t35/sources/t35-final-validation.py.txt",
+    "source_sha256": sha(Path(__file__)),
+    "four_deletions_and_absence_proofs_verified": True, "identity_checks": 24,
+    "missing_gets": 8, "parent_identity_checks": 6, "original_receipt_hashes": 20,
+    "committed_preexecution_sources": 4, "etag_only_publication_verified": True,
+    "all_models_and_files_preserved": True, "retention_arithmetic_verified": True,
+    "local_links_checked": linked, "evidence_files_scanned_for_private_values": len(files),
+    "audit_input_hashes": 8, "audit_result_hashes": 4,
+    "job_evidence": {"J1033": "7 offline tests passed", "J1034": "Four DELETEs accepted; failed closed on generic NotFound", "J1036": "GET-only absence proof, exit 0"},
+    "hosting_estimate_usd": cost, "unused_hosting_allowance_released_usd": 57.6 - cost,
+    "validated_artifact_sha256": {str(p.relative_to(ROOT)).replace("\\", "/"): sha(p) for p in files},
+}
+dest = base / "final-validation.json"
+assert not dest.exists()
+dest.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+print(json.dumps({k: v for k, v in summary.items() if k != "validated_artifact_sha256"}, indent=2))

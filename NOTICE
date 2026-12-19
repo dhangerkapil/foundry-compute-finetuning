@@ -1,0 +1,114 @@
+FSI fine-tuning workshop
+
+harness/fsi_ft/data.py adapts the validation/reporting structure, strict JSON
+checks, tool-message validation, secret-pattern checks, and hashing ideas from:
+
+Microsoft Foundry fine-tuning
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/shared/dataset_validation.py
+Pinned source commit: 295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6
+
+Changes include prompt-based duplicate and split checks, RFT prompt records,
+JSON Schema support, expanded credential patterns, and strict duplicate keys.
+
+harness/fsi_ft/jobs.py also adapts submission-journal ideas (intent before POST,
+fingerprint binding, locking, and disabled mutation retries) from:
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/shared/sft_submission.py
+at the same pinned commit.
+
+labs/lab04 follows the RFT workflow and score-model grader structure from:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/03-rft-code-repair
+Changes include original deterministic finance functions, hidden tests in a
+restricted interpreter, Developer-tier admission probes, bounded cancellation,
+and frozen same-model evaluation. No upstream training examples are copied.
+
+labs/lab02/preview_rft.py follows the deterministic Python grader contract from:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown
+The original exact-code grader and RFT rows use this workshop's coding pack;
+no upstream training examples are copied.
+
+labs/preview/programmed_smoke.py adapts the ground_entities/finalize policy
+and exact-span F1 reward from the pinned tool_ner_rl recipe:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/programmed_training/programmed_training/recipes/tool_ner_rl
+It is an original bounded SDK text-mode driver with code-labelled synthetic
+FSI examples, not the unmodified cookbook launcher or its public datasets.
+
+labs/rle01/pt_adapter.py follows the tool-environment pattern of the pinned
+tool_ner_rl recipe (per-episode @tool methods, a terminal tool that stops the
+episode, reward_fn on the message history) and calls the public
+AgentToolMessageEnv, build_agent_tool_env, simple_tool_result, tool and
+EnvGroupBuilder APIs from:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/programmed_training/programmed_training/tool_use
+No upstream code is copied. The FSI Intake Desk tools, grader, splits and
+synthetic data under labs/rle01/ are original to this workshop.
+
+labs/preview/programmed_native.py reuses the pinned cookbook's NerEpisode,
+NerLoggingEnv, NerRLDataset, NerEnvGroupBuilder, renderer and tool environment
+from the same tool_ner_rl recipe, plus trajectory_to_data from:
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/programmed_training/programmed_training/rl/data_processing.py
+Changes replace public-data examples with original code-labelled synthetic
+tax-reference, email and date notices; use a compact prompt and sequential
+two-update driver; and add guarded session ownership, local token reservations
+and independent cleanup integration. No upstream training examples are copied.
+labs/preview/day03_programmed_training.ipynb demonstrates the local adaptation's
+tools and grader with scripted fixtures, not recorded model outputs.
+
+harness/fsi_ft/ledger.py adapts the serializable experiment manifest and
+atomic-write pattern (strict JSON, a same-directory temporary file, fsync and
+replace) from the same MIT-licensed pinned source:
+https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/shared/experiment_manifest.py
+Changes add an append-only hash chain, a Markdown projection, complete package
+identity and a once-only sealed-final lock with durable start and completion.
+The gate calculations and five-split implementation are original code following
+this workshop's approved specification. No ab-testing-agent code is included.
+The five-split journey, calibration and sealed-final workflow are informed by
+ShoppingBench's mai-agent-hillclimb skill (Apache-2.0), with no source copied:
+https://github.com/AliciaFrame/shoppingbench-foundry/tree/a6d2cf7aa5af910944c9f71acb72ba805766aa9a/.github/skills/mai-agent-hillclimb
+
+harness/skills/fsi-hillclimb is a modified adaptation of that same
+mai-agent-hillclimb skill (Apache-2.0) at the same pinned commit. It keeps the
+skill layout and reworded gate principles, replaces the journey with this
+workshop's R0 to R5 ladder, five splits, gates G1 to G7 and ledger, and adds a
+model lane, a UC2 Track B use case, an offline dry run and an install command.
+No upstream scripts or assets are included. The Apache-2.0 licence text and the
+upstream NOTICE are in harness/skills/fsi-hillclimb/LICENSE and NOTICE.md.
+
+labs/lab03_agents/hosted/main.py adapts the Responses handler, load_config()
+fallback and event-stream structure, and labs/lab03_agents/package.py the
+azure.yaml layout, of the optimizer-ready hosted agent sample:
+https://github.com/microsoft-foundry/foundry-samples/tree/07b287f/samples/python/hosted-agents/bring-your-own/responses/optimization-customer-support
+Copyright (c) 2025 Microsoft Corporation, MIT License (the same terms as the
+licence text below). Changes include the Lab 3 workflow orchestrator loop,
+function tools, per-lab configuration and no model deployments in azure.yaml.
+
+The upstream license follows, as required for adapted portions:
+
+MIT License
+
+Copyright (c) 2025 Azure AI Foundry
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+labs/lab06/demo.py reuses SummaryEnv, LLMJudgeGroupBuilder, the strict judge
+parser, factuality cap and trajectory_to_data from the MIT public recipe:
+https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/programmed_training/programmed_training/recipes/llm_judge_rl
+Changes: original fictional proposals and references generated by code; fixed
+untuned open-weight sampler as judge instead of an Azure OpenAI deployment;
+two guarded updates, complete validation selection and owned-session cleanup.
+No private preview material or upstream dataset rows are copied.

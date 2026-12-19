@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-11T15:10:44.009177+00:00",
+  "status": "passed",
+  "cloud_calls": 0,
+  "prepared_manifest_sha256": "0b872af7c0a79b4cf82a3663c91925dcf6b5392bac3597c8ceefb806a793f286",
+  "models": {
+    "oss120b": {
+      "source": "evidence/lab02/trackA/runs/oss120b.json",
+      "sha256": "8c970cd08113a736a439c90f98d54e231cdf88fc7e0136a56fb76d351a513d6a",
+      "model": "gpt-oss-120b",
+      "version": "1",
+      "role": "same-model serverless baseline",
+      "metrics": {
+        "val": {
+          "rows": 100,
+          "exact_code_correct": 81.0,
+          "exact_code_accuracy": 0.81,
+          "prompt_messages_equal": true,
+          "source_sha256": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c"
+        },
+        "test": {
+          "rows": 300,
+          "exact_code_correct": 256.0,
+          "exact_code_accuracy": 0.8533333333333334,
+          "prompt_messages_equal": true,
+          "source_sha256": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5"
+        },
+        "realistic": {
+          "rows": 20,
+          "exact_code_correct": 20.0,
+          "exact_code_accuracy": 1.0,
+          "prompt_messages_equal": true,
+          "source_sha256": "1b80c0f7f0ecfa838a36df13388ba0b494d0d65c711b38ab2d4603f511b7d6c3"
+        }
+      }
+    },
+    "tuned": {
+      "source": "evidence/lab02/trackA/runs/tuned.json",
+      "sha256": "253201bae1dff433eba5ac1872d10e3f7293116c78f974d2248a930865c044d9",
+      "model": "gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01",
+      "version": "UNREPORTED",
+      "role": "cross-model SFT comparator",
+      "metrics": {
+        "val": {
+          "rows": 100,
+          "exact_code_correct": 86.0,
+          "exact_code_accuracy": 0.86,
+          "prompt_messages_equal": true,
+          "source_sha256": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c"
+        },
+        "test": {
+          "rows": 300,
+          "exact_code_correct": 276.0,
+          "exact_code_accuracy": 0.92,
+          "prompt_messages_equal": true,
+          "source_sha256": "86c454e7cf81372b4a1505a4b06ff1bf4fbed5cfe6cf05f9e5b9cb1c3040a9b5"
+        },
+        "realistic": {
+          "rows": 20,
+          "exact_code_correct": 20.0,
+          "exact_code_accuracy": 1.0,
+          "prompt_messages_equal": true,
+          "source_sha256": "1b80c0f7f0ecfa838a36df13388ba0b494d0d65c711b38ab2d4603f511b7d6c3"
+        }
+      }
+    }
+  }
+}

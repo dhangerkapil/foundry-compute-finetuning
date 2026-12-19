@@ -1,0 +1,33 @@
+{
+  "task": "T83",
+  "question_id": "Q124",
+  "kind": "lead-decision-summary",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-15T09:47:30+00:00",
+  "scope": "Narrow prospective cleanup-race recognition only; not final T83 approval",
+  "approved": true,
+  "source_commit": "d7eed69ca3c76ffc9e842b99f1d8aa3cb442e76c",
+  "test_job": "J1624",
+  "test_log": "outputs/T83/secondpair-race-tests2-035208.log",
+  "tests_passed": 30,
+  "requirements": [
+    "Keep original J1597 failed group and closeout immutable",
+    "Retain owner exit code 1 and accept only exact typed cleanup-lock contention after successful same-candidate capture and exact cleanup proof",
+    "Keep all sibling failures fatal, deadlines fixed and automatic retry disabled",
+    "Complete independent helper review and committed registration/spec/full-module proof/GET preflight and Q101 source/spec/config notice before admission"
+  ],
+  "independent_review": {
+    "status": "no_concrete_findings",
+    "method": "read_only_static_review",
+    "cloud_calls": 0,
+    "test_reruns": 0
+  },
+  "advisory": {
+    "topic": "Cleanup observation bound is stored in memory",
+    "disposition": "No supervisor restart is permitted. Existing group directory creation with exist_ok=False refuses reuse before any child is launched, and the O43 wrapper refuses an existing process receipt or log. Accepted timestamps do not grant any capture or hosting extension.",
+    "runtime_recovery_tested": false,
+    "source_evidence": "outputs/T83/secondpair_continue_group.py main(): directory.mkdir(parents=True, exist_ok=False), before launch(); outputs/T83/secondpair-capture-035208-launch.ps1 existing receipt/log refusal"
+  },
+  "selection_allowed": false,
+  "final_task_approval": false
+}

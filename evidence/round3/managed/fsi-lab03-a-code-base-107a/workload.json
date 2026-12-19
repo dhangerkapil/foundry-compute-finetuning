@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "execution_owner": "T107",
+  "kind": "round3-managed-workload",
+  "name": "fsi-lab03-a-code-base-107a",
+  "template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/versions/16",
+  "request_count": 400,
+  "concurrency": 1,
+  "lifetime_seconds": 7200,
+  "provisioning_seconds": 900,
+  "cleanup_seconds": 300,
+  "estimated_seconds_per_request": 8.160533217333723,
+  "forecast_basis": "Q172 provisional A-code basis: J1022 captured 300 validation inference timings on gpt-oss-20b asset version 10 and one A100_80GB; the mean is 8.160533217333723 seconds. J1858 independently reproduced this mean with zero cloud calls. Sources: evidence/round3/t107/managed-latency-prior.json and evidence/round3/t107/managed-latency-verification.json. historical concurrency 12, cap 16384, no explicit reasoning. Current serial ARM identity checks and the registered reasoning/cap 8192 are UNMEASURED. The existing forecast and remaining-window capture_preflight remain authoritative."
+}

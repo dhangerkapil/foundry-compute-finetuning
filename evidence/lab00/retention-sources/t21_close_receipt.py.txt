@@ -1,0 +1,42 @@
+"""Offline closure of T21 after J849's successful read-only verification."""
+from pathlib import Path
+import hashlib, json, re, sys
+sys.path.insert(0,str(Path.cwd()))
+from labs.lab00.run_cloud import save, stamp
+root=Path.cwd()
+path=root/'evidence/lab00/retention-cleanup.json'
+r=json.loads(path.read_text(encoding='utf-8'))
+post=json.loads((root/'outputs/lab00/t21-postcheck.json').read_text(encoding='utf-8'))
+assert r['status']=='needs_reconciliation'
+assert post['all_passed'] and all(x['passed'] for x in post['checks'])
+assert post['source_sha256']==hashlib.sha256((root/'outputs/lab00/t21_postcheck.py').read_bytes()).hexdigest()
+expected={'fsi-lab00-tuned-b77a','file-a9587aedbb274e438e3f177cd95446a1','eval_e332502779364e87bcf33df744fc0721','evalrun_d0edf672fac242d398b9daac580caa98','evalrun_3eda2bde5bc74dabad6dc5b249af372e'}
+assert {o.get('id',o.get('name')) for o in r['operations'] if o['kind'].endswith('_delete_confirmed')}==expected
+original=root/'outputs/lab00/t21-receipt-before-final-redaction.json'
+assert not original.exists()
+original.write_bytes(path.read_bytes())
+r.setdefault('interrupted_attempts',[]).append({'job':'J844','status':r['status'],'failed_at':r.pop('failed_at',None),'error_type':r.pop('error_type',None),'note':'All evaluation absence confirmations preceded a post-cleanup assertion failure. The exception handler did not identify its exact predicate. J849 independently reran all post-cleanup checks using GET-only calls and per-check recording; every check passed. Historical cause remains unlocalized.'})
+post['job']='J849'
+save(root/'evidence/lab00/retention-postcheck.json',post)
+front=next(x for x in post['checks'] if x['kind']=='shared_frontier_identity')
+local=next(x for x in post['checks'] if x['kind']=='local_preservation')
+r['operations'].append({'at':front['at'],'kind':'shared_frontier_after',**front['observed'],'evidence':'retention-postcheck.json','job':'J849'})
+r['operations'].append({'at':post['finished'],'kind':'post_cleanup_verification','job':'J849','passed':True,'evidence':'retention-postcheck.json','source_sha256':post['source_sha256']})
+r.update(status='completed',finished=stamp(),preserved_file_count=local['checked'],intentional_documentation_changes=local['intentional_documentation_changes'],training_job_and_artifact_retained=True,evaluation_absence_confirmed=True)
+r['source_provenance']={'J844':'Reviewed prelaunch snapshot matches archived source. Execution stopped before recording runtime hash; no runtime attestation claimed.','J849':'GET-only verification records and matches its runtime source SHA-256.','offline_closure_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+redactions=[]
+def redact(value,location='$'):
+    if isinstance(value,dict):
+        return {k:redact(v,location+'.'+k) for k,v in value.items()}
+    if isinstance(value,list):
+        return [redact(v,location+'['+str(i)+']') for i,v in enumerate(value)]
+    if isinstance(value,str):
+        result,count=re.subn(r'(https://ai\.azure\.com/nextgen/r/)(?!\[REDACTED_PROJECT_SCOPE\])[^/]+(/build/)',r'\1[REDACTED_PROJECT_SCOPE]\2',value)
+        if count:redactions.append({'path':location,'replacements':count})
+        return result
+    return value
+r=redact(r)
+assert len(redactions)==3,redactions
+r['privacy_transformation']={'at':stamp(),'kind':'opaque_report_project_scope_redaction','paths':redactions,'note':'Only encoded project-scope URL segments replaced; object IDs, outcomes and timestamps preserved. Pre-redaction copy retained only in ignored local outputs.'}
+save(path,r)
+print(json.dumps({'status':r['status'],'confirmed_objects':len(expected),'postcheck':'J849','redacted_report_scopes':len(redactions)}))

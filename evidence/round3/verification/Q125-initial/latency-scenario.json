@@ -1,0 +1,55 @@
+{
+  "task": "T83",
+  "kind": "q125-initial-latency-planning-scenario",
+  "decision": "Q125",
+  "prepared_at": "2026-12-15T11:23:40.684326+00:00",
+  "planning_rule": "ceil(2 * observed nearest-rank p95 latency), uniformly for all three packs",
+  "latency_seconds_by_pack": {
+    "a-code": 41,
+    "b-code": 39,
+    "b-extract": 83
+  },
+  "observations": {
+    "a-code": {
+      "committed_responses": 1200,
+      "latency_present": 1200,
+      "latency_missing_or_invalid": 0,
+      "error_responses_included": 0,
+      "mean_seconds": 6.478496620665998,
+      "p95_nearest_rank_seconds": 20.366012100013904,
+      "maximum_seconds": 50.3820578000159
+    },
+    "b-code": {
+      "committed_responses": 218,
+      "latency_present": 218,
+      "latency_missing_or_invalid": 0,
+      "error_responses_included": 1,
+      "mean_seconds": 6.790314235780447,
+      "p95_nearest_rank_seconds": 19.1133048000047,
+      "maximum_seconds": 49.60382180000306
+    },
+    "b-extract": {
+      "committed_responses": 702,
+      "latency_present": 702,
+      "latency_missing_or_invalid": 0,
+      "error_responses_included": 15,
+      "mean_seconds": 16.58299664002737,
+      "p95_nearest_rank_seconds": 41.30197709996719,
+      "maximum_seconds": 122.84997229999863
+    }
+  },
+  "source_reference": {
+    "path": "outputs/T83/initial-four-observed-latency.json",
+    "sha256": "a9bdecbd8c330999ae2056234fcc9d2fe39911ce7472d80223d112ee23da0055"
+  },
+  "observation_commit": "37b329e37b45171163db5fba60c3db167238aff6",
+  "reserve": "100 percent response-latency planning reserve above observed p95, then round upward to full seconds. Existing serial quota spacing, readiness and cleanup allowances are added unchanged.",
+  "limitations": [
+    "Reuses prior-epoch response timing metadata only. It does not predict future-epoch quality or guarantee future latency.",
+    "B-extract observed maximum122.84997229999863seconds exceeds its83second per-request planning scenario. Long-tail requests and errors remain included in the observations.",
+    "No cloud or model request. No deadline extension. No quality scoring, epoch selection, changed sample count or option."
+  ],
+  "specified_by": "root Codex session in helper instruction; prospective hosting planning only",
+  "source_forecast_changed": false,
+  "automatic_retry": false
+}

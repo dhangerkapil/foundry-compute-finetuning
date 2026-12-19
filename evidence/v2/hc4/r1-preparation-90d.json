@@ -1,0 +1,274 @@
+{
+  "cost_estimates_usd": {
+    "content_safety": 28,
+    "maximum_gpu": 63.28,
+    "two_proposer_calls_allowance": 20
+  },
+  "decision": "Q107/Q108/Q111",
+  "limitations": [
+    "No live R1 result, fresh G1, training or sealed-final result yet.",
+    "A pack-local stop still ends the whole calibration. No silent omitted-pack continuation.",
+    "Only account-route primary native-grader parity is complete. The secondary timeout remains unresolved.",
+    "All selected rungs and baseline still require the separate final same-target measurement."
+  ],
+  "original_source_commit": "e1c413a99e467a2df8accdbf37979efecc3126b2",
+  "predecessor": {
+    "outcome": "Stopped before capture claim and cloud-client construction; never replayed",
+    "registration_sha256": "95c0f504895e28d597769cb1b47e88d3b8ddec8f30960e3191898b8da67ad908",
+    "target": "fsi-hc4-r1-90c",
+    "terminal": true
+  },
+  "private_field_omitted": "Local coordination_root path remains bound in the private registration",
+  "proposer_cost_limitation": "USD20 is an UNVERIFIED planning allowance; actual token usage is retained separately",
+  "public_registration_fields": {
+    "calibration_template_comparison": {
+      "after_sha256": "3d0711d6fc13a86ab2b2140a31acf6bf5c8a8715e59234655093d0e1cdfdbb2e",
+      "before_sha256": "0553ddab57ed8dd316bcc6db438d6dbb9ada842c8476c1f348acb55ef8d730f5",
+      "limitation": "Registry label observations are not an atomic deployment pin. The label can change between checks or between a check and target creation. A target that echoes the label does not reveal its applied numeric template version.",
+      "properties_sha256": "ed2d4bb5159f4b8ec465b71c6aad0b7c088157a44faa4d53ae596d696513ac46",
+      "receipt_sha256": "591693465c657f93d4900a7ca59f233033fff76f56a42a9a75d114d7248f2c63",
+      "registry_resolved_version": "5",
+      "server_enforced_pin": false,
+      "status": "no_drift_observed",
+      "target_applied_version": "unreported",
+      "target_reported_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+      "target_reports_numeric_version": false,
+      "template_uri": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest"
+    },
+    "cost_policy": "Conservative per-accepted estimate: entire registered GPU envelope plus 0.05 USD safety per observation, divided by correct candidate observations; this is not billed cost",
+    "create_request": {
+      "body_sha256": "7f6d327049467a3d3292a6c346f86511c7c0ea54cd0c263894b6816012a51e57",
+      "file": "target-create-request.json",
+      "file_sha256": "76c796cf5eefea1fc0fe163841a8aab4289edd131ced79a8f70f9cd3913c7c4c"
+    },
+    "development_errors": "Retain raw score; block promotion via G4 and strict headroom; no retry",
+    "execution_enabled": true,
+    "fresh_G1": "Complete current-incumbent development, strict operational validity; SFT and RFT separately",
+    "optimizer_error_rule": {
+      "baseline_proposer_examples": "completed nonempty responses only",
+      "decision": "Q107",
+      "failure_kinds": [
+        "request_error",
+        "empty_answer",
+        "truncation",
+        "non_stop_finish"
+      ],
+      "identity_hash_and_post_freeze_time_required": true,
+      "missing_or_untrusted_observations": "search_incomplete; no winner",
+      "operational_failure_score": 0.0,
+      "retry_policy": {
+        "extra_retries": 0,
+        "redispatch_unknown_outcomes": false,
+        "sdk_retries": 0
+      },
+      "scope": "optimizer candidate arms only"
+    },
+    "plan_sha256": "0f531eebe251d3bcfc4eb114a6214a2b9e2cd48036b0568ae530432c103f9756",
+    "policies": {
+      "b-code": "bfc9a02c8124d5adeee842d0fec3b0e34057e0ecf5772376e715a639b3707b83",
+      "banking77": "bf4d0b1e62ef79466e6c1b3ff076ef2b56046ce7a49b3d49d5db1d2d446ff788"
+    },
+    "proposer": {
+      "deployment": "fsi-hc4-proposer-90d",
+      "mode": "owned",
+      "model": "gpt-5.4",
+      "settings": {
+        "max_completion_tokens": 4096,
+        "reasoning_effort": "low"
+      },
+      "sku": {
+        "capacity": 200,
+        "name": "GlobalStandard"
+      },
+      "version": "2026-03-05"
+    },
+    "proposer_create_request": {
+      "properties": {
+        "model": {
+          "format": "OpenAI",
+          "name": "gpt-5.4",
+          "version": "2026-03-05"
+        },
+        "versionUpgradeOption": "NoAutoUpgrade"
+      },
+      "sku": {
+        "capacity": 200,
+        "name": "GlobalStandard"
+      },
+      "tags": {
+        "owner-task": "T90",
+        "workshop": "fsi-ft"
+      }
+    },
+    "registration_sha256": "5e71bb0fc5a0262a9371c7c4ea177c4bbc15471e6207624d2c9a88a1a5eb3f26",
+    "schedule_sha256": "823d0218ee1cae6f06fe4bf6dbf7963c5a60345b64058ddb71c1567b37e2b09b",
+    "schema_version": 1,
+    "sdk_retries": 0,
+    "search_registrations": {
+      "b-code": "28f6353b454c63c697ac6cd5ff21af177c2f35d440994a9cb0a77806f53e040c",
+      "banking77": "53f7f5323d05373c3b3858e6037def8216ab6788e1995dbf4ad1aa3cc5058fe1"
+    },
+    "settings": {
+      "max_tokens": 8192,
+      "reasoning_effort": "low"
+    },
+    "source_sha256": {
+      "harness/fsi_ft/cleanup.py": "841ce39c4c9cb5e05bd2f472953bca4960e4f1572a62759f4a2413bf6d4d514f",
+      "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+      "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+      "harness/fsi_ft/content_safety.py": "9b1abe7c52fbff0626bbe99a39802df9ee7d9a8d28edea92c291517c9a94f679",
+      "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+      "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+      "harness/fsi_ft/gates.py": "5eef067899b3cb4d7dd20a59c2b3122efb83f101fad6606482bf5061acc9fb87",
+      "harness/fsi_ft/hillclimb.py": "6534339d97144e39b7de03de0c822bb3447b783dec0aa5b21d7256e0b6ea57b0",
+      "harness/fsi_ft/hillclimb_reports.py": "dcc1b0dcbf8f1c8a409defa3404b8a3fa5b62faf7323ccc9f0d830b8cab9c79e",
+      "harness/fsi_ft/ledger.py": "1d310627a81350e33417d4849485141a968a3b86dad21974c3530163afdc9bb6",
+      "harness/fsi_ft/managed.py": "57182a69b3a39284bcdf77eb7565a8f8486666b413d6096d6eff9c9ba5151d4c",
+      "harness/fsi_ft/splits.py": "5b71419430b76aaaec8a8706cbb17ba78748b1181ee4606649533059842e790d",
+      "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+      "labs/hc4/prompt_search.py": "0f86e643aef5c05eead2a775669b1989ad47bf496c19ad121bb9b914e777a068",
+      "labs/hc4/r0.py": "957e22439682dc0e25d2edf9a07ee50068b0524ad78d2352bfae1ce36e8fd118",
+      "labs/hc4/r1.py": "542bc4dcaaee97534342606c23bd85306932fb6eeb03134daaf1adca4013bc71",
+      "labs/hc4/r1_schedule.py": "52fe694ae62d45f32fe0dcbdb176d2e0185aacc232e7732dc9aed3ed9d8825ca",
+      "labs/hc4/r1_startup.py": "d58e0f471c9390898b984dfe65fb1602b6537942d03f8bb7cd0deaaa34786ae7",
+      "labs/hc4/r1_worker.py": "7748ea52da61ffb8c87348b9a9ebad909b9d61f56aba75e9504a3202ddf31d5c",
+      "labs/hc4/references.py": "dd8baa796573fef949c027bdc2afb57b737f7944325431c382aa7382b6c46a95",
+      "labs/hc4/template_identity.py": "3ea224bf768715e11419d85a0757eb794fecef7a6d8296467b58c2cb6cb83bb2",
+      "labs/lab05/hc2_dry_run.py": "9ca64ada6077987a9bf58f59917d7d8575c9254d39e7735fab46bc9a8bab4315",
+      "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+      "setup/requirements.txt": "2467cbfbf0a652b33a2f0ac87f26ee88de5ba224839fc73f336ccbb6fd059502"
+    },
+    "stage": "R1-calibration",
+    "startup_policy": {
+      "no_create_timeout_seconds": 900,
+      "preflight_timeout_seconds": 2700,
+      "protocol": "dual-preflight-v1"
+    },
+    "task": "T90",
+    "template_identity": {
+      "expected_version": "5",
+      "limitation": "Registry label observations are not an atomic deployment pin. The label can change between checks or between a check and target creation. A target that echoes the label does not reveal its applied numeric template version.",
+      "observation_file": "template-observation.json",
+      "observation_sha256": "e86a0b4edfa42b83cf6b1ab86da7d78c6b4b1d3c346dd2e90615e34889935639",
+      "properties_sha256": "ed2d4bb5159f4b8ec465b71c6aad0b7c088157a44faa4d53ae596d696513ac46",
+      "server_enforced_pin": false,
+      "template_uri": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest"
+    },
+    "timeout_seconds": 120
+  },
+  "read_only_preflight_sha256": "124f08b3172c9892fede15c7847193f20d7e3d3b8903d5b5814c6ecdd3ec3448",
+  "registration_file_sha256": "2ec42a6c7384c3f7adf4fa4d18f4164034252e27ff40dd1619221ff20abfd1be",
+  "registration_sha256": "5e71bb0fc5a0262a9371c7c4ea177c4bbc15471e6207624d2c9a88a1a5eb3f26",
+  "schedule_relation": "Exactly the prior frozen schedule and R0 evidence, unchanged; new unique names and startup source registration",
+  "schedule_summary": {
+    "candidate_count": 3,
+    "cleanup_reserve_seconds": 1200,
+    "eligible_packs": [
+      "b-code",
+      "banking77"
+    ],
+    "execution_enabled": false,
+    "fits": true,
+    "fresh_G1": "One separate complete current-incumbent development arm; coding's three repeats can evaluate SFT and RFT gates from the same observations",
+    "ineligible_packs": {
+      "a-code": "operationally invalid R0",
+      "a-extract": "Headroom fails: base_below_90_percent",
+      "b-extract": "Headroom fails: base_below_90_percent"
+    },
+    "lifetime_minutes": 240,
+    "limitations": [
+      "R0 development timing is a proxy for optimizer prompts and new suffixes; the 25% margin is not a completion guarantee",
+      "Timestamp elapsed excludes final file persistence; the retained profile overhead covers observed persistence work",
+      "A live executor, runtime forecast/abort, serving identity checks, G2-G5 and training admission are not implemented here"
+    ],
+    "margin_multiplier": 1.25,
+    "model_calls": 6532,
+    "omitted_eligible_packs": [],
+    "optimizer_repeats": 2,
+    "policy": "All stages sequential; family waves rounded up; no extra retries, silent drops or lifetime extensions",
+    "proposer_calls": 2,
+    "proposer_provisioning_seconds": 600,
+    "provisioning_reserve_seconds": 1380,
+    "selected_packs": [
+      "b-code",
+      "banking77"
+    ],
+    "slack_seconds": 8142.12819493634,
+    "status": "fits_offline",
+    "subset_reason": null,
+    "total_seconds": 6257.87180506366,
+    "work_seconds": 2462.297444050928,
+    "work_with_margin_seconds": 3077.87180506366,
+    "workers": 4
+  },
+  "startup": {
+    "full_evidence_files_per_role": 7271,
+    "policy": {
+      "no_create_timeout_seconds": 900,
+      "preflight_timeout_seconds": 2700,
+      "protocol": "dual-preflight-v1"
+    },
+    "process_timeout": "External worker stops its own child only before readiness under the startup lock; after admission the independent guard retains cleanup ownership",
+    "progress": "Verification started and completed, not per-file progress",
+    "retirement_create_serialization": "Both use the same operating-system startup lock"
+  },
+  "state": "Prepared successor; no target, proposer, inference or training operation admitted",
+  "task": "T90",
+  "template_observation": {
+    "api_version": "2026-05-01-preview",
+    "checked_at": "2026-12-15T04:40:24.631840+00:00",
+    "discovery_status": 200,
+    "expected_version": "5",
+    "hash_policy": "canonical-json-properties-except-audit-v1",
+    "label": "latest",
+    "label_status": 200,
+    "limitation": "Registry label observations are not an atomic deployment pin. The label can change between checks or between a check and target creation. A target that echoes the label does not reveal its applied numeric template version.",
+    "properties_sha256": "ed2d4bb5159f4b8ec465b71c6aad0b7c088157a44faa4d53ae596d696513ac46",
+    "receipt_sha256": "3d0711d6fc13a86ab2b2140a31acf6bf5c8a8715e59234655093d0e1cdfdbb2e",
+    "registry": "azure-huggingface",
+    "resolution_source": "exact_registry_label_get",
+    "resolved_version": "5",
+    "schema_version": 1,
+    "server_enforced_pin": false,
+    "status": "observed",
+    "target_applied_version": "not_observed_by_this_registry_request",
+    "template_name": "openai--gpt-oss-120b--lora-64k-nvidia-2xh100",
+    "template_uri": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest"
+  },
+  "tests": {
+    "proof_sha256": "8376bc6e32b7926b395882c26e3e50ab155b9cbab223d9374fce4a5ef540dbab",
+    "source_sha256": {
+      "harness/fsi_ft/cleanup.py": "841ce39c4c9cb5e05bd2f472953bca4960e4f1572a62759f4a2413bf6d4d514f",
+      "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+      "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+      "harness/fsi_ft/content_safety.py": "9b1abe7c52fbff0626bbe99a39802df9ee7d9a8d28edea92c291517c9a94f679",
+      "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+      "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+      "harness/fsi_ft/gates.py": "5eef067899b3cb4d7dd20a59c2b3122efb83f101fad6606482bf5061acc9fb87",
+      "harness/fsi_ft/hillclimb.py": "6534339d97144e39b7de03de0c822bb3447b783dec0aa5b21d7256e0b6ea57b0",
+      "harness/fsi_ft/hillclimb_reports.py": "dcc1b0dcbf8f1c8a409defa3404b8a3fa5b62faf7323ccc9f0d830b8cab9c79e",
+      "harness/fsi_ft/ledger.py": "1d310627a81350e33417d4849485141a968a3b86dad21974c3530163afdc9bb6",
+      "harness/fsi_ft/managed.py": "57182a69b3a39284bcdf77eb7565a8f8486666b413d6096d6eff9c9ba5151d4c",
+      "harness/fsi_ft/splits.py": "5b71419430b76aaaec8a8706cbb17ba78748b1181ee4606649533059842e790d",
+      "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+      "labs/hc4/prompt_search.py": "0f86e643aef5c05eead2a775669b1989ad47bf496c19ad121bb9b914e777a068",
+      "labs/hc4/r0.py": "957e22439682dc0e25d2edf9a07ee50068b0524ad78d2352bfae1ce36e8fd118",
+      "labs/hc4/r1.py": "542bc4dcaaee97534342606c23bd85306932fb6eeb03134daaf1adca4013bc71",
+      "labs/hc4/r1_preflight.py": "d92a4abbc98727477d1fdfa0b26911c41be44b1668609e80341f5889aea82559",
+      "labs/hc4/r1_schedule.py": "52fe694ae62d45f32fe0dcbdb176d2e0185aacc232e7732dc9aed3ed9d8825ca",
+      "labs/hc4/r1_startup.py": "d58e0f471c9390898b984dfe65fb1602b6537942d03f8bb7cd0deaaa34786ae7",
+      "labs/hc4/r1_worker.py": "7748ea52da61ffb8c87348b9a9ebad909b9d61f56aba75e9504a3202ddf31d5c",
+      "labs/hc4/references.py": "dd8baa796573fef949c027bdc2afb57b737f7944325431c382aa7382b6c46a95",
+      "labs/hc4/template_identity.py": "3ea224bf768715e11419d85a0757eb794fecef7a6d8296467b58c2cb6cb83bb2",
+      "labs/hc4/tests/test_r1.py": "e464298b0226fda6eff1c7ded21a2f35fea23998f4cfb7f82964abcaaddebbf6",
+      "labs/hc4/tests/test_r1_startup.py": "c8b176659c132d034fd3746b2528ce2b9e851c0db96c750f60832f470751f603",
+      "labs/hc4/tests/test_r1_worker.py": "b5b3828a2164d1fe92a9611b775f133eaf615b823165c1c6fec9be754aa02002",
+      "labs/hc4/tests/test_training_admission.py": "c0e521b38fc637b43bcb69f0df25653c5c99dbf800137cdcfef806d8da861d81",
+      "labs/hc4/training_admission.py": "401f8d8b5ad3ae4d452a077473d2a06305739e91f0f8aaf60df2ed160c701358",
+      "labs/lab05/hc2_dry_run.py": "9ca64ada6077987a9bf58f59917d7d8575c9254d39e7735fab46bc9a8bab4315",
+      "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+      "setup/requirements.txt": "2467cbfbf0a652b33a2f0ac87f26ee88de5ba224839fc73f336ccbb6fd059502"
+    },
+    "summary": "121 passed in 252.75s (0:04:12)"
+  }
+}

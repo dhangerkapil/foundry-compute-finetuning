@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "sealed-workflow-driver-verification",
+  "checks": [
+    {
+      "job_id": "J1158",
+      "status": "failed",
+      "exit_code": 1,
+      "started": "2026-12-14T00:32:15+00:00",
+      "ended": "2026-12-14T00:37:41+00:00",
+      "job_seconds": 325,
+      "command": ".venv\\Scripts\\python.exe -m pytest -q labs/round3/tests/test_workflow_heldout.py",
+      "passed": 23,
+      "failed": 2,
+      "pytest_seconds": 290.4,
+      "local_job_receipt_sha256": "fbdf3b6732f4be94ade23a5ecbf152b27c676241648d37417f97f45ffb7bae01",
+      "local_output_log_sha256": "826e059e97c83f3bbf59f5253f89966678e7efccada59b548af6f6c69157ce75",
+      "source_binding": "No before/after source binding; this failed development attempt is not final verification.",
+      "failure_tests": [
+        "test_paired_report_matches_cases_and_keeps_frozen_acceptance",
+        "test_saved_report_rebuilds_raw_answers_and_exact_case_set"
+      ],
+      "disposition": "Completion assertions were corrected before the final run: diagnostic reports stay incomplete and saved reports require every role. The failed attempt is preserved."
+    },
+    {
+      "job_id": "J1161",
+      "status": "done",
+      "exit_code": 0,
+      "started": "2026-12-14T00:45:40+00:00",
+      "ended": "2026-12-14T00:50:37+00:00",
+      "job_seconds": 296,
+      "command": ".venv\\Scripts\\python.exe -u -X faulthandler -c \"import hashlib,json,subprocess,sys,time; from pathlib import Path; from labs.round3.workflow_heldout import SOURCES; names=tuple(dict.fromkeys((*SOURCES, 'labs/round3/tests/test_workflow_heldout.py', 'labs/round3/tests/test_workflow_capture.py', 'labs/round3/tests/test_workflow_gold.py', 'labs/round3/tests/test_workflows.py'))); digest=lambda: {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in names}; before=digest(); print(json.dumps({'phase':'before','sha256':before},sort_keys=True),flush=True); started=time.monotonic(); result=subprocess.run([sys.executable,'-u','-m','pytest','-q','labs/round3/tests/test_workflow_heldout.py']); after=digest(); print(json.dumps({'phase':'after','sha256':after,'unchanged':before==after,'pytest_exit_code':result.returncode,'wall_seconds':round(time.monotonic()-started,3)},sort_keys=True),flush=True); sys.exit(result.returncode if before==after else 99)\"",
+      "passed": 30,
+      "failed": 0,
+      "pytest_seconds": 212.02,
+      "local_job_receipt_sha256": "23ca6fe61cf302579608ac9042ebfeb9aaebe2aef8d854f70bc595454574914a",
+      "local_output_log_sha256": "a083434a5958f8198887411a5dd25d768a517ffee9634e4e33c53a048666c2ef",
+      "subprocess_wall_seconds": 228.207,
+      "source_hashes_unchanged": true
+    }
+  ],
+  "final_check": "J1161",
+  "source_snapshot": {
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/fsi_ft/data.py": "1ae5061c60dbb3a67779c278917c527cb4c5fe063f837a275ab3efbce6940d40",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+    "labs/lab03a_disputes/rules.py": "050da23f737e13961dc262d1ce2fbf250ae0380c57a8ffdc0694a86258c07595",
+    "labs/lab03b_settlement/rules.py": "cce9b7087c70901e878147fb041e0a1f53c51c3f00aa719975c472a19ad52074",
+    "labs/lab03c_complaints/rules.py": "5888dbc23380918ca6784b5cbbfc130b6f39dc3517408d32eec3567f5c96af79",
+    "labs/lab03d_claims/appetite.py": "97584acc1c938d9bd5aba235227db309de1f332d97336ce792c2afc4478911ef",
+    "labs/lab03d_claims/rules.py": "d834f6f427ea7d351dbc04768f1cf7197bd76bcf89c8e5846ae60923ff0650c0",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "labs/round3/candidate_lineage.py": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+    "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+    "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+    "labs/round3/heldout.py": "2fb02c6c4be1dcd118552c3d06a1141907e918e2dae4094f2e012369b5858b07",
+    "labs/round3/heldout_capture.py": "c323677eb84ca0f7615d13c47f4d6fa55a07807cc4883f603de543e1f51f7378",
+    "labs/round3/heldout_recovery.py": "bab0332fb86ea63c3f21084dae66679f69d845466288f36122747202fe9c1cf9",
+    "labs/round3/host.py": "36d3d0aa6c4dcc89431490473418dd1126c247329bdd20da61621f3dbd03797b",
+    "labs/round3/managed_owner.py": "0ab19c6577a467ca6455164b90492dbf40ba33181294526500c79120f3b2c921",
+    "labs/round3/managed_transport.py": "c26d6b3f5a105a5098015bf8c17522466943c8e4bb9028afdeec52bdb6f52980",
+    "labs/round3/measurement_host.py": "22ba6c10f01fab19248ce53522c1bf85f66bd335d1bb6d01fd3a1b9b31072b91",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "labs/round3/tests/test_workflow_capture.py": "7ba2a38d5f6e36ae10527a2ce9fea5fb4e31645ad1fa0e3f09794ea1be4e6e69",
+    "labs/round3/tests/test_workflow_gold.py": "3f629e11b96c385e696a23ef9ff0d28d560bb6ac2fb43c72fb2a94f4f67b9d8f",
+    "labs/round3/tests/test_workflow_heldout.py": "941a05196cc7a3d862856ec4e033d8d6c8f83ccc633a8f6a5f37b4500933e243",
+    "labs/round3/tests/test_workflows.py": "b9b0fe18cb1404c9e648170ba9fd1b395d9951776944c424c22a2ed819802c22",
+    "labs/round3/workflow_capture.py": "6939144e70cb6a70101e8aedf6f08f0a0b7133e9a348454dc3b43c85c1be01c9",
+    "labs/round3/workflow_gold.py": "a5756728ffbf906c47843c38345de8c7dfa63dc2348d2634120307d2d8f5cafb",
+    "labs/round3/workflow_heldout.py": "2a5e85c81d9f945c0d85df1c2e1f9b29ceb176f528e39c1ed1ca6a1a3ea8a996",
+    "labs/round3/workflows.py": "e0ecb61ef09651ecdbaf8e730a9fa5dce8db5a043bfaaf114841cd76cd8a086c",
+    "setup/requirements.txt": "c3c5f8185482019f6c7c443f9f1de364b4780b34be0265f1783783cd3086e3a9"
+  },
+  "heldout_items_opened": false,
+  "cloud_calls": 0,
+  "scope": [
+    "Committed metadata, independent gold review and source hashes are checked before sealed packet loading.",
+    "Two sequential extraction/coding first-answer samples retain errors, reject uncertain retries and apply the frozen validation gate.",
+    "Saved reports replay exact cases and first-answer journals, reject forged tickets and extra answers, and preserve all six required roles.",
+    "Lifecycle and scanner callbacks receive copies; source changes stop dispatch.",
+    "Missing artifacts, roles and submission appetite remain explicitly incomplete."
+  ],
+  "limits": [
+    "Synthetic fixture verification only; no real sealed packets, sidecars or Azure services were used.",
+    "Live workflow calibration and evaluation require independently reviewed sidecars, ingress facts, immutable model bindings and validation gates.",
+    "Submission appetite needs two genuine responses and an independent target; no uncalibrated sealed-only appetite stage was added.",
+    "Review time and cost per accepted correct case require separate measured receipts.",
+    "This receipt verifies the driver implementation, not measured model gains or completion of the workflow evidence."
+  ],
+  "receipt_sha256": "6ddb40ede418701fb0842958bac84f7e279c078ed0a095445fe8c62020a1ee1d"
+}

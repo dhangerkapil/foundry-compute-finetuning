@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "historical-managed-inference-latency-prior",
+  "verification_status": "Metadata extraction completed; independent offline verification pending.",
+  "source_job": "J1022",
+  "source_log_reference": {
+    "path": ".agents/coord/jobs/J1022/output.log",
+    "sha256": "4799359ca7c257f85dcd2565c11f9d1ef1bfbd685773c4f863970339dbb3e261"
+  },
+  "launch_reference": {
+    "path": "labs/round3/run_base.sh",
+    "sha256": "722bddb39153359cdb396b0672761e4b82ecb039b0e2521c784fd8bd988ac369",
+    "git_commit": "3f6a6c62271927bb868500d1e187e57e8df3beee"
+  },
+  "host_receipt_reference": {
+    "path": "evidence/round3/base/managed-base-deployment-82b.json",
+    "sha256": "3a7a604759e78ec5054a8c25150b6adbb973c0f7a0e7fbb53f7b6a1912bbcc73"
+  },
+  "timing_source_reference": {
+    "path": "labs/lab00/evaluate_managed.py",
+    "sha256": "55fa7f797b72f005038320da9f7d14e6e3f0e850782fe4d41ee8a0dd78f5b988"
+  },
+  "capture_source_reference": {
+    "path": "labs/round3/base_val.py",
+    "sha256": "76f6609994610a8b2f4524b195d8725673e97f67eb8ecff15fdaf43c86b9ee9b"
+  },
+  "registration_reference": {
+    "path": "evidence/round3/preregistration.json",
+    "sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73"
+  },
+  "forecast_source_reference": {
+    "path": "labs/round3/managed_owner.py",
+    "sha256": "0ac046420fe9e1dda487f94e64ea91c83dfbc3f64f1649e1a4ccb5ebc33dc181"
+  },
+  "response_directory": "outputs/round3/responses/base-managed",
+  "membership_method": "For each pack summary in the J1022 log, take the preceding response_saved events with key base-managed since the previous pack summary. Each pack has 300 unique cache keys; all four groups are disjoint. No timestamp approximation is used.",
+  "membership_digest_method": "SHA256 of UTF-8 json.dumps(sorted(cache_sha256_keys), separators=(',', ':')).",
+  "metadata_digest_method": "SHA256 of UTF-8 json.dumps(rows sorted by cache_sha256, sort_keys=True, separators=(',', ':')). Each row contains only cache_sha256, latency_seconds, captured_at, model, version, deployment and options; row values are not published in this receipt.",
+  "statistics": {
+    "mean": "statistics.mean(latency_seconds)",
+    "p95": "sorted(latency_seconds)[ceil(0.95 * n) - 1] (nearest rank)",
+    "timing_scope": "time.perf_counter elapsed around the SDK completion call; excludes the preceding local receipt check, archive writes, parsing and scoring. It can include SDK retries.",
+    "forecast_formula": "900 + 300 + 400 * mean_seconds * 1.2",
+    "forecast_lifetime_seconds": 7200,
+    "forecast_maximum_mean_seconds": 12.5
+  },
+  "historical_shape": {
+    "model": "gpt-oss-20b",
+    "model_asset_version": "10",
+    "accelerators_per_instance": 1,
+    "accelerator": "NVIDIA A100",
+    "split": "round3 validation",
+    "requests_per_pack": 300,
+    "concurrency": 12,
+    "request_options": {"max_completion_tokens": 16384},
+    "client_timeout_seconds": 600,
+    "client_max_retries": 2
+  },
+  "packs": {
+    "a-extract": {
+      "n": 300,
+      "mean_seconds": 25.693127653666114,
+      "p95_seconds": 52.03094409999903,
+      "response_membership_sha256": "dd067fb33960348f99347ccbb19ea394c958fa7e76bd7ce633abe014920ddbfe",
+      "metadata_sha256": "70a945636b56ce906a78d08cc2e8e993e0d4f3e373006c3deeb85766f869a670",
+      "forecast400_at_historical_mean_seconds": 13532.701273759734,
+      "fits_7200_seconds_using_inference_mean_only": false
+    },
+    "a-code": {
+      "n": 300,
+      "mean_seconds": 8.160533217333723,
+      "p95_seconds": 21.242993499996373,
+      "response_membership_sha256": "6313210327a953b861f80e02de9e96ac2dd60bee9d864eceab9ca4fefb9d0a61",
+      "metadata_sha256": "7a512cbd94d7d59ffa4310d121983acac2c0175ba7b606d20f724e737492c2cb",
+      "forecast400_at_historical_mean_seconds": 5117.055944320187,
+      "fits_7200_seconds_using_inference_mean_only": true
+    },
+    "b-extract": {
+      "n": 300,
+      "mean_seconds": 38.793270759332515,
+      "p95_seconds": 116.144252099999,
+      "response_membership_sha256": "1b8e15094f48d69d85b400fab78b411ecf95983b44e5be43f0c7f32fa549fd9e",
+      "metadata_sha256": "1e18376a7ada510e309e24a855e4a86efc3ad1889700ca3ce672fd082b5b954b",
+      "forecast400_at_historical_mean_seconds": 19820.769964479605,
+      "fits_7200_seconds_using_inference_mean_only": false
+    },
+    "b-code": {
+      "n": 300,
+      "mean_seconds": 9.470037882998586,
+      "p95_seconds": 23.399070000014035,
+      "response_membership_sha256": "e50439eea36df77e4e98f4f0f1748bcbf8ddd80e7dfef2bc281f77e1ce5af3e1",
+      "metadata_sha256": "14e6c11f7b12021fda84ac6893ece8d87fb6ecd237cca4585a3965fa4e862c29",
+      "forecast400_at_historical_mean_seconds": 5745.618183839321,
+      "fits_7200_seconds_using_inference_mean_only": true
+    }
+  },
+  "t107_differences": {
+    "requests_per_pack": 400,
+    "splits": ["sealed-v3", "frozen round-1 test"],
+    "concurrency": 1,
+    "request_options": {
+      "a-extract": {"reasoning_effort": "medium", "max_completion_tokens": 8192, "temperature": 1},
+      "a-code": {"reasoning_effort": "high", "max_completion_tokens": 8192, "temperature": 1},
+      "b-extract": {"reasoning_effort": "medium", "max_completion_tokens": 8192, "temperature": 1},
+      "b-code": {"reasoning_effort": "high", "max_completion_tokens": 8192, "temperature": 1}
+    },
+    "client_timeout_seconds": 120,
+    "client_max_retries": 0,
+    "additional_unmeasured_work": "T107 performs a live ARM identity check before each dispatch, plus source checks, archive writes and scoring. Preparation and commits consume the immutable host lifetime.",
+    "source_references": [
+      {"path": "labs/round3/heldout_capture.py", "sha256": "92cc4219785a3f10c03901e348da1eb3ce40e5266164e42ce13ede9a08ecf47e"},
+      {"path": "labs/round3/managed_transport.py", "sha256": "b4af274eeed4c797774a13f3ace004956ee7de2b49eb8b5d7a820d57ada48fa5"}
+    ]
+  },
+  "interpretation": "Both extraction means fail the existing 7200-second forecast. Both code means fit the arithmetic only. Different options, concurrency, input splits and unmeasured dispatch overhead prevent treating these means as verified T107 total-call latency. This receipt admits no host and changes no API, request option, lifetime or concurrency.",
+  "scope": {"cloud_calls": 0, "heldout_item_contents_inspected": false, "prompts_or_answers_published": false}
+}

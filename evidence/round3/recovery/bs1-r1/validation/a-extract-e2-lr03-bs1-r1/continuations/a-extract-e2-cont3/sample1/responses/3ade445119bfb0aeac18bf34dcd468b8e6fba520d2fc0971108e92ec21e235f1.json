@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "66704eb541e6de2a3b7b62411cb7426f76f9eaddb240da0ac2f015e8dff7b9f2",
+    "record_id": "a-extract-r3val-0273",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "5fe5e8f7a43be685b968d43b55ddf489fc7c3b3d9539d38c13a2a6fe9f12080f",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                                                    | Amount\n-----------+--------------------------------------------------------------------------------+-------\n02/08/2026 | EXAMPLETON BALLROOM SUBSCR exampletonballroom.example 8085550125 PROEFWIJK NLD | 14.85 \n           | Original amount 14.07 EUR, exchange rate 1.05543                               |       "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e2-cont3",
+    "identity_sha256": "b9e5c47d70273c326ac31c1d1bad5facde07120aa9dac7e8ce4e1ae32e1c1e83"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Exampleton Ballroom\", \"aggregator\": \"none\", \"city\": \"Proefwijk\", \"state\": \"UNKNOWN\", \"country\": \"NL\", \"phone\": \"808-555-0125\", \"url\": \"exampletonballroom.example\", \"store_number\": \"UNKNOWN\", \"channel\": \"recurring\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 33.00089350005146,
+    "prompt_tokens": 719,
+    "completion_tokens": 312,
+    "total_tokens": 1031,
+    "finish_reason": "stop",
+    "request_id": "557ef1b7-aa7f-48c3-82f6-1c3bdc3fef2f",
+    "response_id": "chatcmpl-557ef1b7-aa7f-48c3-82f6-1c3bdc3fef2f",
+    "model_reported": "rp-d3244dc587e3a30f027b3329b70fb142-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We parse descriptor: \"EXAMPLETON BALLROOM SUBSCR exampletonballroom.example 8085550125 PROEFWIJK NLD\". Aggregator prefix? None. So aggregator = \"none\". merchant_name: \"Exampleton Ballroom\" (Title Case, remove aggregator prefix, store number, location, phone or URL). The descriptor includes \"exampletonballroom.example\" which is a URL. But we remove it from merchant_name. So merchant_name = \"Exampleton Ballroom\". City: PROEFWIJK - capitalized \"Proefwijk\". Country: NLD -> ISO 3166 alpha-2 code: \"NL\". state: \"UNKNOWN\". Phone: 8085550125 fits pattern? pattern: \\d{3}-555-01\\d{2}. Is 808-555-0125. Yes. Store number: none. So \"UNKNOWN\". Channel: There is SUBSCR => recurring wins, so channel = \"recurring\". descriptor_type: aggregated? No aggregator prefix; => \"direct\". Atm? no. So descriptor_type: \"direct\". Output JSON accordingly.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "3ade445119bfb0aeac18bf34dcd468b8e6fba520d2fc0971108e92ec21e235f1",
+    "sample_index": 1
+  },
+  "response_sha256": "fe3b7f824a8659565ff876f89fd63da2fcdb156f4b3b73527c0c94f08f68aedc"
+}

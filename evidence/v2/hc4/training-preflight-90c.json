@@ -1,0 +1,76 @@
+{
+  "attempt_label": "restart 1 failed unarmed: worker_incomplete, TimeoutExpired, EXIT=1",
+  "cleanup": {
+    "cloud_resource_created": false,
+    "original_guard_child_pid": 214736,
+    "original_guard_child_started_at": "2026-12-15T19:31:28.268597+00:00",
+    "orphan_stopped_after_identity_check": true,
+    "paired_processes_observed_absent": true,
+    "resource_lease_released": true
+  },
+  "cloud_operations": 0,
+  "diagnosis": {
+    "likely_call": "The unarmed supervisor loop calls the coordinator enabled check, whose subprocess has a 30-second timeout.",
+    "limitation": "The wrapper retained an error type but no traceback. The exact timed-out call is inferred from the source, not observed in a stack trace.",
+    "observed": "The original guard supervisor exited with TimeoutExpired after launch publication, before readiness or arming. Its detached child remained alive until explicit cleanup."
+  },
+  "evidence_sha256": {
+    "outputs/t90-resume/live-launch90c-draft/archive-q152/slot1-guard.log": "784ad9a6c5409c0a2be64f5bcc6ad7be9ecdc32950d291c0db228559da241637",
+    "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime-q152-before/prearm-guard-launch.json": "63c502bac890a17a2ea2de6de721dfbf3c07b0ce2ab9eba6d3dac69a40edc74e",
+    "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime-q152-before/prearm-retired.json": "eeec308f8d1217e43bdde2bf5895396e0a022e7a605184e4de3f3d95bdcd9753",
+    "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime-q152-before/prearm-submit-launch.json": "6637ac08ee4ade60073fe5afa3ff5e950bc7bab26449a3fd6f3f19261d48693b",
+    "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime-q152-before/prearm-window.json": "883f6279c3e5e1c18724dba2bdb0434e7a72a668560f1bb24b59a9342496295b",
+    "outputs/t90-resume/pinned-training-90c/outputs/hc4/training-90c/slot1-banking77-sft/runtime-q152-before/registration.json": "5a3f413cc419a89736cd72c2709c5a4a3b76ac1c79178f9f69fd1e213065b823"
+  },
+  "guard": {
+    "ended_at": "2026-12-15T19:47:12+00:00",
+    "error_type": "TimeoutExpired",
+    "exit_code": 1,
+    "job_id": "J1786",
+    "readiness_written": false
+  },
+  "independent_review": "pending",
+  "limitations": [
+    "No admission fit or live training acceptance is established.",
+    "No adapter, checkpoint selection, paired comparison or final-target result is established.",
+    "The original fixed window was retired, not extended or reset."
+  ],
+  "model_quality_measured": false,
+  "original_attempt_archived": true,
+  "original_receipts_preserved": true,
+  "outcome": "unarmed_preflight_failed",
+  "paid_operation_estimate_usd": 0,
+  "policy": {
+    "admission_seconds": 1200,
+    "cancel_reserve_seconds": 1800,
+    "lifetime_seconds": 82500
+  },
+  "preflight_window": {
+    "attempt_id": "training-90c-slot1",
+    "deadline": "2026-12-15T20:28:27.552306+00:00",
+    "plan_sha256": "f07e25780f540c4c8c68d8f548178827557ae09c5350958f86e08af50e31dfc2",
+    "receipt_sha256": "b10b6940fbd8c58466f8d2bc757d874f1110c4b943aad899bde32ac82511de6a",
+    "registration_sha256": "916ae486683149cfd2a59058f76a9c72f3db473ffb3c7da7b320b07847a67358",
+    "started_at": "2026-12-15T19:28:27.552306+00:00"
+  },
+  "replay_authorized": false,
+  "retirement": {
+    "at": "2026-12-15T19:51:10.424184+00:00",
+    "attempt_id": "training-90c-slot1",
+    "cloud_admission_possible": false,
+    "reason": "original_guard_supervisor_exited_unarmed",
+    "receipt_sha256": "d585e9b3633f3b19a8aaa770ea5c81586c02e5bd05af5e2d01664f956c339f8c",
+    "registration_sha256": "916ae486683149cfd2a59058f76a9c72f3db473ffb3c7da7b320b07847a67358",
+    "window_sha256": "b10b6940fbd8c58466f8d2bc757d874f1110c4b943aad899bde32ac82511de6a"
+  },
+  "schema_version": 1,
+  "slot": 1,
+  "submit": {
+    "disposition": "cancelled_after_guard_failure",
+    "job_id": "J1788",
+    "readiness_written": false
+  },
+  "task": "T90",
+  "training_job_submitted": false,
+  "uploads": 0
+}

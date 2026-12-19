@@ -1,0 +1,309 @@
+"""Bounded exact PNG representation candidate. Not a customer delivery format.
+
+Only RGB/RGBA, 8-bit, noninterlaced, nonanimated sources are considered.
+Original source bytes are never modified. A source that cannot be represented
+exactly stays verbatim. Encoded recipes fail closed on malformed input.
+"""
+from __future__ import annotations
+
+import base64
+import binascii
+import hashlib
+import io
+import json
+import re
+import struct
+import warnings
+from importlib import metadata as package_metadata
+
+from PIL import Image, features
+
+SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MAGIC = b"PXP1"
+ENCODING = "png-pillow-pixels-v1"
+MAX_PIXEL_BYTES = 64 * 1024 * 1024
+MAX_DIMENSION = 16_384
+MAX_RECIPE_BYTES = 1024 * 1024
+MAX_CHUNKS = 4096
+MAX_PNG_BYTES = 128 * 1024 * 1024
+MAX_PAYLOAD_BYTES = 8 + MAX_RECIPE_BYTES + MAX_PIXEL_BYTES
+MODES = {"RGB": (2, 3), "RGBA": (6, 4)}
+RECIPE_KEYS = {"encoding", "encoder", "mode", "size", "compress_level", "optimize",
+               "chunks", "pixel_bytes", "pixel_sha256", "png_bytes", "png_sha256"}
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def encoder_identity() -> dict:
+    if package_metadata.version("pillow") != "13.0.0" or Image.__version__ != "13.0.0":
+        raise RuntimeError("This candidate requires Pillow==13.0.0")
+    return {"pillow": Image.__version__, "zlib": features.version("zlib"),
+            "zlib_ng": features.version("zlib_ng")}
+
+
+def _integer(value, minimum: int, maximum: int, label: str) -> int:
+    if type(value) is not int or not minimum <= value <= maximum:
+        raise ValueError("Invalid " + label)
+    return value
+
+
+def _digest(value, label: str) -> str:
+    if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
+        raise ValueError("Invalid " + label)
+    return value
+
+
+def _dimensions(mode, size) -> tuple[int, int, int]:
+    if type(mode) is not str or mode not in MODES or type(size) is not list or len(size) != 2:
+        raise ValueError("Unsupported image mode or dimensions")
+    width = _integer(size[0], 1, MAX_DIMENSION, "width")
+    height = _integer(size[1], 1, MAX_DIMENSION, "height")
+    count = width * height * MODES[mode][1]
+    if count > MAX_PIXEL_BYTES:
+        raise ValueError("Pixel buffer exceeds candidate bound")
+    return width, height, count
+
+
+def _chunk(raw: bytes) -> tuple[bytes, bytes, int]:
+    if len(raw) < 12 or len(raw) > MAX_PNG_BYTES:
+        raise ValueError("Invalid chunk size")
+    size = struct.unpack_from(">I", raw)[0]
+    if size + 12 != len(raw):
+        raise ValueError("Chunk length differs")
+    kind, body = raw[4:8], raw[8:-4]
+    if re.fullmatch(b"[A-Za-z]{4}", kind) is None or not 65 <= kind[2] <= 90:
+        raise ValueError("Invalid PNG chunk type")
+    expected_crc = struct.unpack_from(">I", raw, len(raw) - 4)[0]
+    if binascii.crc32(raw[4:-4]) & 0xffffffff != expected_crc:
+        raise ValueError("PNG chunk CRC differs")
+    return kind, body, size
+
+
+def _layout(records) -> tuple[str, list[int], int, int]:
+    if not 3 <= len(records) <= MAX_CHUNKS:
+        raise ValueError("Invalid chunk count")
+    if records[0][0] != b"IHDR" or records[0][2] != 13:
+        raise ValueError("PNG must begin with one 13-byte IHDR")
+    width, height, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", records[0][1])
+    if depth != 8 or color not in {2, 6} or compression != 0 or filtering != 0 or interlace != 0:
+        raise ValueError("Unsupported PNG header")
+    mode = "RGB" if color == 2 else "RGBA"
+    size = [width, height]
+    _dimensions(mode, size)
+    seen_idat = False
+    idat_closed = False
+    seen_palette = False
+    idat_bytes = 0
+    png_bytes = 8
+    for index, (kind, body, length) in enumerate(records):
+        png_bytes += length + 12
+        if png_bytes > MAX_PNG_BYTES:
+            raise ValueError("PNG total exceeds candidate bound")
+        if kind in {b"acTL", b"fcTL", b"fdAT"}:
+            raise ValueError("Animated PNG is unsupported")
+        if kind == b"IHDR":
+            if index != 0 or length != 13:
+                raise ValueError("Duplicate or misplaced IHDR")
+        elif kind == b"IDAT":
+            if idat_closed:
+                raise ValueError("IDAT chunks are not contiguous")
+            seen_idat = True
+            idat_bytes += length
+        elif kind == b"IEND":
+            if length != 0 or index != len(records) - 1 or not seen_idat:
+                raise ValueError("Invalid IEND position or size")
+            idat_closed = True
+        elif kind == b"PLTE":
+            if seen_palette or seen_idat or length == 0 or length > 768 or length % 3:
+                raise ValueError("Invalid palette chunk")
+            seen_palette = True
+        else:
+            if not kind[0] & 32:
+                raise ValueError("Unknown critical PNG chunk")
+            if seen_idat:
+                idat_closed = True
+    if records[-1][0] != b"IEND" or idat_bytes <= 0:
+        raise ValueError("Missing PNG data or end marker")
+    return mode, size, idat_bytes, png_bytes
+
+
+def parse_png(raw: bytes) -> tuple[list[dict], bytes, str, list[int]]:
+    if type(raw) is not bytes or len(raw) > MAX_PNG_BYTES or not raw.startswith(SIGNATURE):
+        raise ValueError("Invalid PNG framing or total size")
+    chunks, records, streams = [], [], []
+    position = 8
+    while position < len(raw):
+        if len(records) >= MAX_CHUNKS or len(raw) - position < 12:
+            raise ValueError("PNG has too many or truncated chunks")
+        length = struct.unpack_from(">I", raw, position)[0]
+        if length > MAX_PNG_BYTES or position + length + 12 > len(raw):
+            raise ValueError("Truncated or oversized PNG chunk")
+        chunk = raw[position:position + length + 12]
+        kind, body, _ = _chunk(chunk)
+        records.append((kind, body, length))
+        if kind == b"IDAT":
+            streams.append(body)
+            chunks.append({"idat_bytes": length, "crc": chunk[-4:].hex()})
+        else:
+            chunks.append({"verbatim": base64.b64encode(chunk).decode("ascii")})
+        position += length + 12
+    mode, size, idat_bytes, png_bytes = _layout(records)
+    stream = b"".join(streams)
+    if len(stream) != idat_bytes or png_bytes != len(raw):
+        raise ValueError("PNG layout total differs")
+    return chunks, stream, mode, size
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate recipe object key")
+        result[key] = value
+    return result
+
+
+def _invalid_number(value):
+    raise ValueError("Unsupported recipe number")
+
+
+def _recipe_chunks(chunks) -> tuple[list[tuple], str, list[int], int, int]:
+    if type(chunks) is not list or not 3 <= len(chunks) <= MAX_CHUNKS:
+        raise ValueError("Invalid recipe chunk count")
+    records, prepared = [], []
+    for item in chunks:
+        if type(item) is not dict:
+            raise ValueError("Invalid recipe chunk")
+        if set(item) == {"verbatim"}:
+            if type(item["verbatim"]) is not str:
+                raise ValueError("Invalid verbatim chunk encoding")
+            try:
+                raw = base64.b64decode(item["verbatim"], validate=True)
+            except (binascii.Error, ValueError):
+                raise ValueError("Invalid verbatim chunk base64") from None
+            kind, body, size = _chunk(raw)
+            if kind == b"IDAT":
+                raise ValueError("IDAT must use its explicit recipe")
+            records.append((kind, body, size))
+            prepared.append(("verbatim", raw))
+        elif set(item) == {"idat_bytes", "crc"}:
+            size = _integer(item["idat_bytes"], 0, MAX_PNG_BYTES, "IDAT size")
+            crc = item["crc"]
+            if type(crc) is not str or re.fullmatch(r"[0-9a-f]{8}", crc) is None:
+                raise ValueError("Invalid IDAT CRC")
+            records.append((b"IDAT", None, size))
+            prepared.append(("idat", size, bytes.fromhex(crc)))
+        else:
+            raise ValueError("Unknown recipe chunk fields")
+    mode, size, idat_bytes, png_bytes = _layout(records)
+    return prepared, mode, size, idat_bytes, png_bytes
+
+
+def _pixel_png(mode: str, size: list[int], pixels: bytes, level: int) -> bytes:
+    with Image.frombytes(mode, tuple(size), pixels) as image:
+        sink = io.BytesIO()
+        image.save(sink, format="PNG", compress_level=level, optimize=False)
+    return sink.getvalue()
+
+
+def decode_png(payload: bytes) -> bytes:
+    """Decode only a bounded encoded recipe; identity is a separate caller choice."""
+    if (type(payload) is not bytes or not 8 <= len(payload) <= MAX_PAYLOAD_BYTES
+            or payload[:4] != MAGIC):
+        raise ValueError("Invalid PNG recipe framing")
+    length = struct.unpack_from(">I", payload, 4)[0]
+    if not 1 <= length <= MAX_RECIPE_BYTES or length + 8 > len(payload):
+        raise ValueError("Invalid recipe length")
+    try:
+        recipe = json.loads(payload[8:8 + length].decode("utf-8"), object_pairs_hook=_unique_object,
+                            parse_float=_invalid_number, parse_constant=_invalid_number)
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        raise ValueError("Unreadable PNG recipe") from exc
+    if type(recipe) is not dict or set(recipe) != RECIPE_KEYS or recipe["encoding"] != ENCODING:
+        raise ValueError("Unknown PNG recipe schema")
+    runtime = recipe["encoder"]
+    if (type(runtime) is not dict or set(runtime) != {"pillow", "zlib", "zlib_ng"}
+            or runtime != encoder_identity()):
+        raise ValueError("Pinned PNG encoder identity differs")
+    mode, size = recipe["mode"], recipe["size"]
+    _, _, pixel_bytes = _dimensions(mode, size)
+    if _integer(recipe["pixel_bytes"], 1, MAX_PIXEL_BYTES, "pixel byte count") != pixel_bytes:
+        raise ValueError("Pixel byte count differs from dimensions")
+    level = _integer(recipe["compress_level"], 0, 9, "compression level")
+    if level not in {6, 9} or recipe["optimize"] is not False:
+        raise ValueError("Unsupported PNG encoder settings")
+    png_bytes = _integer(recipe["png_bytes"], 1, MAX_PNG_BYTES, "PNG byte count")
+    _digest(recipe["pixel_sha256"], "pixel hash")
+    _digest(recipe["png_sha256"], "PNG hash")
+    prepared, chunk_mode, chunk_size, idat_bytes, chunk_total = _recipe_chunks(recipe["chunks"])
+    if chunk_mode != mode or chunk_size != size or chunk_total != png_bytes:
+        raise ValueError("Recipe and IHDR or chunk totals differ")
+    if len(payload) != 8 + length + pixel_bytes:
+        raise ValueError("Recipe pixel payload length differs")
+    pixels = payload[8 + length:]
+    if sha(pixels) != recipe["pixel_sha256"]:
+        raise ValueError("Pixel payload hash differs")
+    _, stream, _, _ = parse_png(_pixel_png(mode, size, pixels, level))
+    if len(stream) != idat_bytes:
+        raise ValueError("Reconstructed IDAT length differs")
+    restored, offset = bytearray(SIGNATURE), 0
+    for item in prepared:
+        if item[0] == "verbatim":
+            restored.extend(item[1])
+        else:
+            count, crc = item[1:]
+            restored.extend(struct.pack(">I", count) + b"IDAT" + stream[offset:offset + count] + crc)
+            offset += count
+    raw = bytes(restored)
+    if len(raw) != png_bytes or offset != len(stream) or sha(raw) != recipe["png_sha256"]:
+        raise ValueError("Whole original PNG bytes differ")
+    # Validate reconstructed CRCs and complete framing independently of hashes.
+    parse_png(raw)
+    return raw
+
+
+def encode_png(raw: bytes) -> tuple[bytes, str]:
+    """Return a verified exact candidate, or untouched identity bytes."""
+    runtime = encoder_identity()  # Missing dependencies are not source fallbacks.
+    try:
+        chunks, original_stream, mode, size = parse_png(raw)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(io.BytesIO(raw)) as original:
+                if getattr(original, "is_animated", False) or getattr(original, "n_frames", 1) != 1:
+                    return raw, "identity"
+                original.load()
+                if original.mode != mode or list(original.size) != size:
+                    return raw, "identity"
+                pixels = original.tobytes()
+        if len(pixels) != _dimensions(mode, size)[2]:
+            return raw, "identity"
+        for level in (6, 9):
+            _, stream, _, _ = parse_png(_pixel_png(mode, size, pixels, level))
+            if stream != original_stream:
+                continue
+            recipe = {"encoding": ENCODING, "encoder": runtime, "mode": mode, "size": size,
+                      "compress_level": level, "optimize": False, "chunks": chunks,
+                      "pixel_bytes": len(pixels), "pixel_sha256": sha(pixels),
+                      "png_bytes": len(raw), "png_sha256": sha(raw)}
+            metadata = json.dumps(recipe, separators=(",", ":"), sort_keys=True).encode("utf-8")
+            if len(metadata) > MAX_RECIPE_BYTES:
+                return raw, "identity"
+            payload = MAGIC + struct.pack(">I", len(metadata)) + metadata + pixels
+            if decode_png(payload) != raw:
+                raise ValueError("Candidate admission did not reconstruct exact original bytes")
+            return payload, ENCODING
+    except (ValueError, OSError, SyntaxError, OverflowError, struct.error,
+            Image.DecompressionBombError, Image.DecompressionBombWarning):
+        return raw, "identity"
+    return raw, "identity"
+
+
+def restore_png(payload: bytes, encoding: str) -> bytes:
+    if encoding == "identity":
+        return payload
+    if encoding == ENCODING:
+        return decode_png(payload)
+    raise ValueError("Unknown PNG candidate encoding")

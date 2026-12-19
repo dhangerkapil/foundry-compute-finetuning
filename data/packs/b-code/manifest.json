@@ -1,0 +1,224 @@
+{
+ "pack": "b-code",
+ "kind": "code",
+ "generator_version": "0.4.1",
+ "seed": 20261210,
+ "format": "chat JSONL, one {\"messages\": [system, user, assistant]} per line; metadata in <split>.meta.jsonl, same line order",
+ "subtasks": {
+  "complaint_uk": 0.1,
+  "complaint_us": 0.4,
+  "lob": 0.2,
+  "peril": 0.3
+ },
+ "workflow": {
+  "complaint_uk": "3C",
+  "complaint_us": "3C",
+  "lob": "3D",
+  "peril": "3D"
+ },
+ "difficulty_mix": {
+  "clean": 0.4,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.1,
+  "adversarial": 0.1
+ },
+ "counts": {
+  "train": {
+   "total": 1000,
+   "by_subtask": {
+    "complaint_uk": 100,
+    "complaint_us": 400,
+    "lob": 200,
+    "peril": 300
+   },
+   "by_difficulty": {
+    "adversarial": 100,
+    "ambiguous": 150,
+    "clean": 400,
+    "missing": 100,
+    "noisy": 250
+   }
+  },
+  "val": {
+   "total": 100,
+   "by_subtask": {
+    "complaint_uk": 10,
+    "complaint_us": 40,
+    "lob": 20,
+    "peril": 30
+   },
+   "by_difficulty": {
+    "adversarial": 10,
+    "ambiguous": 16,
+    "clean": 40,
+    "missing": 10,
+    "noisy": 24
+   }
+  },
+  "test": {
+   "total": 300,
+   "by_subtask": {
+    "complaint_uk": 30,
+    "complaint_us": 120,
+    "lob": 60,
+    "peril": 90
+   },
+   "by_difficulty": {
+    "adversarial": 30,
+    "ambiguous": 46,
+    "clean": 120,
+    "missing": 30,
+    "noisy": 74
+   }
+  },
+  "realistic": {
+   "total": 20,
+   "by_subtask": {
+    "complaint_uk": 2,
+    "complaint_us": 8,
+    "lob": 4,
+    "peril": 6
+   },
+   "by_difficulty": {
+    "realistic": 20
+   }
+  }
+ },
+ "label_sweep": {
+  "complaint_uk/010": {
+   "size": 10,
+   "sweep_items": 100,
+   "frozen_test_items": 9
+  },
+  "complaint_uk/full": {
+   "size": 40,
+   "sweep_items": 100,
+   "frozen_test_items": 30
+  },
+  "complaint_us/010": {
+   "size": 10,
+   "sweep_items": 100,
+   "frozen_test_items": 18
+  },
+  "complaint_us/050": {
+   "size": 50,
+   "sweep_items": 100,
+   "frozen_test_items": 53
+  },
+  "complaint_us/full": {
+   "size": 121,
+   "sweep_items": 100,
+   "frozen_test_items": 120
+  },
+  "lob/full": {
+   "size": 16,
+   "sweep_items": 100,
+   "frozen_test_items": 60
+  },
+  "peril/010": {
+   "size": 10,
+   "sweep_items": 100,
+   "frozen_test_items": 18
+  },
+  "peril/050": {
+   "size": 50,
+   "sweep_items": 100,
+   "frozen_test_items": 59
+  },
+  "peril/full": {
+   "size": 84,
+   "sweep_items": 100,
+   "frozen_test_items": 90
+  }
+ },
+ "train_label_coverage": {
+  "complaint_uk": {
+   "labels": 40,
+   "labels_in_train": 40,
+   "min_train_examples": 2
+  },
+  "complaint_us": {
+   "labels": 121,
+   "labels_in_train": 121,
+   "min_train_examples": 2
+  },
+  "lob": {
+   "labels": 16,
+   "labels_in_train": 16,
+   "min_train_examples": 6
+  },
+  "peril": {
+   "labels": 84,
+   "labels_in_train": 84,
+   "min_train_examples": 2
+  }
+ },
+ "taxonomies": {
+  "cfpb_product_issue": {
+   "file": "data/taxonomies/cfpb_product_issue.json",
+   "labels": 121,
+   "sha256": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69"
+  },
+  "fca_ps25_19_slice": {
+   "file": "data/taxonomies/fca_ps25_19_slice.json",
+   "labels": 40,
+   "sha256": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f"
+  },
+  "lines_of_business": {
+   "file": "data/taxonomies/lines_of_business.json",
+   "labels": 16,
+   "sha256": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519"
+  },
+  "perils": {
+   "file": "data/taxonomies/perils.json",
+   "labels": 84,
+   "sha256": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9"
+  }
+ },
+ "sha256": {
+  "label_subsets/complaint_uk/010.json": "6b29b338e0cd5988342a7612d2cac15a27c9e70616726eda8cb2acf0f5825a39",
+  "label_subsets/complaint_uk/010.jsonl": "d1a39162097144779ba9caa690fd41c6aa9cfb029d0d60a1b572457cbb39d2c8",
+  "label_subsets/complaint_uk/010.meta.jsonl": "c9cc55db4cac0fbefdd3089cd3aecf08c605c31b5bb867d68ffad198ade7b611",
+  "label_subsets/complaint_uk/full.json": "1a39a2db1e3e8844b36b9adb9088ff04f811e2e3cbf600af5d6a7de46ccefa49",
+  "label_subsets/complaint_uk/full.jsonl": "8c3a884fb1663f0d0e884eed0f64c0e18b39a2294bf6fe55106ac9080a0c430b",
+  "label_subsets/complaint_uk/full.meta.jsonl": "04434e54b794d56a0e4921812239dfa3100af9ad1f50c6b44064e4ac03806ea2",
+  "label_subsets/complaint_us/010.json": "8aeb8932fdb86f9dc764165a3999ebb0dc9fe5b097e0be2ea560edd56cde251e",
+  "label_subsets/complaint_us/010.jsonl": "fe9c05a8539efc8eac4db330917e189971f945467488712c7d53c6f0ef3a49f6",
+  "label_subsets/complaint_us/010.meta.jsonl": "8c6ab27f18e6fb2b5c1020b7f5b4c10bba7b2e28a0b41d9e44cb7fe5a5420a5b",
+  "label_subsets/complaint_us/050.json": "8cf6450a90632dcc45b001fcf45bb3139899a54a4512142293caeaa948827ab9",
+  "label_subsets/complaint_us/050.jsonl": "28b6da5fdafcbf6bba3614ab533ae042c29230bc6e31b15ea6969d03b5ec29ef",
+  "label_subsets/complaint_us/050.meta.jsonl": "dbd6c0f79d717634b92040fa0b235c858b4fb8a6632febed8c0a7835783d68db",
+  "label_subsets/complaint_us/full.json": "e1ba05d98260f60097341a791a9ab63629a8b76ccf8a875da061d29c55464575",
+  "label_subsets/complaint_us/full.jsonl": "b436231df4dd6b92b242f3a570f28d07b123a6e0e206f66c07c86249bf8718d1",
+  "label_subsets/complaint_us/full.meta.jsonl": "537e919eacdc7fbf45a57eb83db085d6d88a375516703258f444525bfb4f23c9",
+  "label_subsets/lob/full.json": "26ed0ec2996a8514bb04696fb764555356a8d978a24f8ee477509ab6634a3113",
+  "label_subsets/lob/full.jsonl": "b337a2d92a3eca5dd51c4b7ab782d0e64e196aed27ebcbc00910c4c2f6c19340",
+  "label_subsets/lob/full.meta.jsonl": "9d2a8a48baf37c15a422f1288be2580159f4ec607fb48cc69a8e521934f6a884",
+  "label_subsets/peril/010.json": "dc63541fef0c5f1e6690a927c1ccecbe9a38a5fedd1c20b462a292636a37b60b",
+  "label_subsets/peril/010.jsonl": "62e81dbed02254cbf67689859b8224e983a5b70f50fc6b7518720ac572a2a8dd",
+  "label_subsets/peril/010.meta.jsonl": "a81a3fd0a2bc3f7384874595cf28c3485c0d3d97da327133ed67b58fd1747ed6",
+  "label_subsets/peril/050.json": "1430c7f3fbe36c8c3fd65aae1f5b4549f5c029dc676803741340a32d71352148",
+  "label_subsets/peril/050.jsonl": "0bb67fc639da98320a4c649c82ab99cec0f1d42f123c64f86d52083953a1bff3",
+  "label_subsets/peril/050.meta.jsonl": "f781118f3c8612698f4e749dcd555c1b501a89f0e947d92dcd76a998eb5d9b4e",
+  "label_subsets/peril/full.json": "1af46ce6a9c833c7a1d2a62fbd9b8a8635bf54c25db6f54eebe81dd62afb98bf",
+  "label_subsets/peril/full.jsonl": "c60e3f71bb041ca950b9b755e630d89937ac56a21371828cf4bee7a4fba15c48",
+  "label_subsets/peril/full.meta.jsonl": "b0ea323e4cf361cd9ea1238e138ee911191fa87aadb7abb9104c76806085b7f2",
+  "realistic.jsonl": "d72e2bb22329d2a53136b29541103e4f24e89663ddc3b2cfe8c356172c81f168",
+  "realistic.meta.jsonl": "bcae03422ae4d313cf375ec8b8bca3bd87bd9e72097babdbf1201ff50256a6ee",
+  "test.jsonl": "4445a25c5697f8fd3309c05c510c869e78ae931cf682bb62aeb48d8f8bb85603",
+  "test.meta.jsonl": "24565272cd342378bf32e2f1cc48d6f64d79a3cc67212499da4518924d0575e3",
+  "train.jsonl": "383ce0d4f6c15920dc66605ba63a8be3827a054df977df7cb557cd0c48c8bd50",
+  "train.meta.jsonl": "e441070dcdefc7ec54104ce3dea5d05c489aa2e0994dfd584216da7fca4610f7",
+  "val.jsonl": "c646a1b8f2ecb379a0ed21718441a9445e09dd3a3c570e7f7fd68c879d05a165",
+  "val.meta.jsonl": "b1fb3de4b2f6ffa72e12faa4d727e07823266f534cf845c289504819228f3424",
+  "../../prompts/b-code.complaint_uk.system.txt": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+  "../../schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041",
+  "../../prompts/b-code.complaint_us.system.txt": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+  "../../schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+  "../../prompts/b-code.lob.system.txt": "8489a7f014556d2542f6814328c68b8e2f1396da5660af9bd295889461da95a4",
+  "../../schemas/b-code.lob.schema.json": "46ab85eb7b90cf1ff8043eb3b32c25db0228113a5b33f1e21ee3e10ff31ac2f0",
+  "../../prompts/b-code.peril.system.txt": "dd45f6ab091bc11a3ab58c20075156dd0a6ae650e6402e93c9f710321459b0f0",
+  "../../schemas/b-code.peril.schema.json": "d28f94ed2429502c6498f68adaadbd028f74dba1dc11d383718233606d0f121c"
+ }
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "accepted_delivery": false,
+  "scope": "Provisional tracked snapshot before all experiment rounds are complete. Original failed result is retained; fixes require a new full validation.",
+  "started_at": "2026-12-12T06:46:15.369120+00:00",
+  "completed_at": "2026-12-12T07:16:35.071425+00:00",
+  "receipt_sha256": {
+    "full_validation": "1df708810214a5c302e3a7c87572fc3bcb53fc36b76f05fefd9bd5980fbd27c4",
+    "python312_restore": "1bbd55697425985b00d053ce3f6d06143b1f0a680ddef0a3db47a648df6da4c1",
+    "orchestrator": "bcf780e89407e259c3530c9b9a809e1c340f632d6bae240ba091c9983b718a8d",
+    "preview_redaction_followup": "8aa6d75b7feacb13a7a3ac9628d982eb523cebcf5c851b320b6543c79b2e7798"
+  },
+  "delivery": {
+    "bytes": 38182963,
+    "limit_bytes": 40000000,
+    "headroom_bytes": 1817037,
+    "expanded_bytes_before_venv": 319002246,
+    "manifest_sha256": "6781cc7c177defef4558b234b4902c2b2bcacceb3e672430ac23e38e9070b9a2",
+    "archive_sha256": "efe0033ec79968e34c0e57d7485ef7765ed686cefe2eb070a29e06ed2750b9d7",
+    "retained_files": 1869,
+    "snapshot_started_at": "2026-12-12T06:41:52+00:00",
+    "snapshot_captured_at": "2026-12-12T06:42:26+00:00",
+    "original_packet_unchanged": true
+  },
+  "restore": {
+    "python312": {
+      "status": "passed",
+      "files_verified": 1869,
+      "failures": [],
+      "file_inventory_sha256": "f8ddf213542015c84a793666ad492e6ad00cac55a2be2b9d45c19cc1826c8c80"
+    },
+    "python314": {
+      "status": "passed",
+      "archive_files_restored": 1576
+    }
+  },
+  "offline_tests": {
+    "passed": 835,
+    "failed": 3,
+    "skipped": 2,
+    "skip_reason": "Operating system refused symlink creation",
+    "failures": "Three build-notice fixture tests did not explicitly establish their own coordination directory.",
+    "followup": "Fixed in commit 0eccac6; 46 focused checks pass in source and a separate copy without repository coordination state. Original exported run remains failed."
+  },
+  "notebooks": {
+    "unique_notebooks": 11,
+    "executions": 13,
+    "passed": 13,
+    "entries": [
+      {
+        "path": "labs/lab00/lab00_evaluate_first.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 13,
+        "executed_sha256": "255215d0a8d9a00f00d2886557fd2820770e4d419116adbf2d2b2774715a05f0"
+      },
+      {
+        "path": "labs/lab01/lab01_extraction.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 11,
+        "executed_sha256": "4b0768414dc03eacdd4ba40198fb98f55d4deafd50080ba18292386241df4e46"
+      },
+      {
+        "path": "labs/lab01/lab01_extraction.ipynb",
+        "track": "B",
+        "passed": true,
+        "executed_code_cells": 11,
+        "executed_sha256": "07b54864dc2aadf0f7ee495638ccdb94eb5bf6723a07fe4bad150745480b3a60"
+      },
+      {
+        "path": "labs/lab02/lab02_coding.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 12,
+        "executed_sha256": "92cf1e6073e7aea6bff7ea147e1486cbed13153f6156fde52579b31b6b99926f"
+      },
+      {
+        "path": "labs/lab02/lab02_coding.ipynb",
+        "track": "B",
+        "passed": true,
+        "executed_code_cells": 12,
+        "executed_sha256": "27ed0469f2f1b93ee97c0dcfd1827b748b563f7a2ce74804c4939ae664c5f56a"
+      },
+      {
+        "path": "labs/lab02/lab02_preview_rft.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 4,
+        "executed_sha256": "61395ebc7cf64486f7a0be4eae94b658673e21e9b42d2065a2816751e9ccc7cc"
+      },
+      {
+        "path": "labs/lab03a_disputes/lab03a_dispute_intake.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 7,
+        "executed_sha256": "6de0770ffafc16e2cd2f83f2f4e760b169cae87a19e7e9cc9e5747d7521e34eb"
+      },
+      {
+        "path": "labs/lab03b_settlement/lab03b_settlement_intake.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 7,
+        "executed_sha256": "3cd2f02c2559509f34fc67ab6709136da2abff62b44ecce23ccbe2fcd103fe90"
+      },
+      {
+        "path": "labs/lab03c_complaints/lab03c.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 6,
+        "executed_sha256": "2d7bf47f8fd0d931118b0db55bc7277e5ab39e9186357de024b26e7281478f25"
+      },
+      {
+        "path": "labs/lab03d_claims/lab03d.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 6,
+        "executed_sha256": "0fbd204dee6d1bc60b643a12d095437950aae0bfe29972338f26f7faacb0b5f8"
+      },
+      {
+        "path": "labs/lab04/lab04_mai_code_repair.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 10,
+        "executed_sha256": "62cbe49f23a7bd8dd19a0defc998886dedecbca6ab91a82f2d01948b5f1e2e5d"
+      },
+      {
+        "path": "labs/lab05/lab05_serving_choices.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 6,
+        "executed_sha256": "bb0a6956fa547168decbdff6e3d8f96b263de1494d6bd36f206fb6d91b0f8a46"
+      },
+      {
+        "path": "labs/preview/day03_programmed_training.ipynb",
+        "track": "default",
+        "passed": true,
+        "executed_code_cells": 5,
+        "executed_sha256": "7ccf7515bbdef1296f2e67390b1e07a111f1e17024ca5f0e3c10a014ad17bf55"
+      }
+    ]
+  },
+  "evidence_rebuilds": {
+    "packs": 13,
+    "artifacts": 215,
+    "passed_packs": [
+      "fixture",
+      "lab00-run2",
+      "3a",
+      "3b",
+      "3c",
+      "3d",
+      "lab04",
+      "lab00",
+      "a-extract",
+      "b-extract",
+      "a-code",
+      "b-code"
+    ],
+    "failed_packs": [
+      "lab02-preview"
+    ],
+    "preview_followup": "The sole manifest difference is the exact handoff receipt hash after five private machine path/log fields are redacted. Independent byte comparison passed with one scoped receipts-map hash equivalence; it will be included in the next validation."
+  },
+  "published_file_preservation": {
+    "protected_files": 1855,
+    "changed": []
+  },
+  "integrity": {
+    "artifact_hashes": 95,
+    "gzip_containers": 42,
+    "status": "passed"
+  },
+  "relative_links": {
+    "status": "failed",
+    "failures": [
+      {
+        "source": "data/packs/mai-code-repair-r2/README.md",
+        "line": 26,
+        "target": "manifest.json",
+        "kind": "local",
+        "detail": "file not found"
+      },
+      {
+        "source": "evidence/SPEND.md",
+        "line": 1154,
+        "target": "round2/serving/b-code-e1-lr03/state.json",
+        "kind": "local",
+        "detail": "file not found"
+      }
+    ],
+    "rebuilt_failures": [
+      {
+        "source": "data/packs/mai-code-repair-r2/README.md",
+        "line": 26,
+        "target": "manifest.json",
+        "kind": "local",
+        "detail": "file not found"
+      },
+      {
+        "source": "evidence/SPEND.md",
+        "line": 1154,
+        "target": "round2/serving/b-code-e1-lr03/state.json",
+        "kind": "local",
+        "detail": "file not found"
+      }
+    ],
+    "followup": "Completed serving receipts were tracked unchanged in commit 1e4f473. The MAI round-2 data pack is awaiting its owner commit. Missing links are not waived."
+  },
+  "limitations": [
+    "This is not final customer delivery.",
+    "Future completed experiment outputs require another inventory, raw-file migration, strict size measurement and full validation.",
+    "New evidence builders must be added to the current 13-pack validation inventory.",
+    "No live cloud workflow was tested."
+  ]
+}

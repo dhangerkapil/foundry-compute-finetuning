@@ -1,0 +1,151 @@
+{
+  "at": "2026-12-16T06:20:58+00:00",
+  "owner_task": "T92",
+  "deployment": "fsi-mai03-think1-92a",
+  "model": "MAI-Thinking-1",
+  "label": "MAI-Thinking-1: a comparator only, never training data",
+  "settings": {
+    "role": "developer",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 16000,
+    "max_turns": 6
+  },
+  "kind": "comparator episodes on validation (MAI-Thinking-1: a comparator only, never training data); descriptive, never a gate record or training data",
+  "package_sha256": "2de8cc40f42804a592e5e5dc8deb43ad3874f171b4f8776f2e73cd3f44b643e3",
+  "package": {
+    "model": "MAI-Thinking-1",
+    "deployment": "fsi-mai03-think1-92a",
+    "settings": {
+      "role": "developer",
+      "reasoning_effort": "low",
+      "max_completion_tokens": 16000,
+      "max_turns": 6
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "run_tests",
+          "description": "Apply your changed files to the repository and run tests you wrote from SPEC.md, in the same restricted Python interpreter that grades your answer. Returns each test's outcome and actual value, and any Python-subset error. The hidden tests are not run.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "files": {
+                "type": "string",
+                "description": "Changed files: '### FILE: path' then one fenced python block each"
+              },
+              "tests": {
+                "type": "array",
+                "maxItems": 60,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "call": {
+                      "type": "string",
+                      "description": "module.function, for example payval.iban.validate_iban"
+                    },
+                    "args": {
+                      "type": "array"
+                    },
+                    "kwargs": {
+                      "type": "object"
+                    },
+                    "expected": {}
+                  },
+                  "required": [
+                    "call",
+                    "expected"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "files",
+              "tests"
+            ]
+          }
+        }
+      }
+    ],
+    "sources": {
+      "labs/mai03/agent_loop.py": "b5708a56e05a87803b441ca8bca414d18485eefafb06488ee733291ae107d106",
+      "labs/mai03/run_tests.py": "4160261d81f7037691a1b1465dc2d4e5303ab37cfd8b1fb8f521db45ed59d3ca",
+      "labs/lab04/r2/repo_grader.py": "6fc0cd76a1f4b82f840321f0efa4cce09f263e2c3436244657c00df5f58e3c7d"
+    },
+    "model_version": "2026-06-01"
+  },
+  "live_deployment": {
+    "name": "fsi-mai03-think1-92a",
+    "model": "MAI-Thinking-1",
+    "version": "2026-06-01",
+    "sku": {
+      "capacity": 100,
+      "name": "GlobalStandard"
+    },
+    "state": "Succeeded",
+    "created_at": "2026-12-16T06:16:06.3622396Z"
+  },
+  "delete_by": "2026-12-16T10:15:57+00:00",
+  "episodes_file": "smoke.episodes.jsonl.gz",
+  "episodes_sha256": "2cb036344da5cf669f111467ef8d51a9dcad6f9aaf0cc87432efe0654ce07761",
+  "split_file": "data/packs/mai-code-repair-r2/validation.jsonl",
+  "split_file_sha256": "2978d7166fbb3a4c580cf345a575532778b9c42901e5e08216d602552e60683b",
+  "cases": 1,
+  "split": "validation",
+  "repeats": 1,
+  "episodes": 1,
+  "request_errors": 0,
+  "stopped": 0,
+  "harness_errors": 0,
+  "failure_rate": 1.0,
+  "full_passes": 0,
+  "outcomes": {
+    "no_files": 1
+  },
+  "finish_reasons": {
+    "length": 1
+  },
+  "episodes_with_tool_calls": 0,
+  "tool_calls": 0,
+  "mean_turns": 1.0,
+  "earlier_attempts": 0,
+  "prompt_tokens": 6469,
+  "completion_tokens": 16000,
+  "calls_with_unknown_usage": 0,
+  "attempts_with_unknown_usage": 0,
+  "p95_episode_seconds": 265.3,
+  "gate1_descriptive": {
+    "gate": "G1",
+    "passed": false,
+    "status": "fail",
+    "reason": "At least two independent cases are needed to measure headroom",
+    "details": {}
+  },
+  "episodes_detail": [
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding",
+      "row_sha256": "7b699336ea2121412792ceca3ddde0caa16c5a9b2750dce94154a61c9d5b9dd1",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 53,
+      "turns": 1,
+      "tool_calls": 0,
+      "finish_reason": "length",
+      "empty_answer": true,
+      "final_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "usage": {
+        "prompt_tokens": 6469,
+        "completion_tokens": 16000
+      },
+      "unknown_usage_calls": null,
+      "seconds": 265.3,
+      "error": null,
+      "attempts": null
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "status": "completed",
+  "stage": "pilot",
+  "model": "Qwen/Qwen3.8-27B",
+  "renderer": "qwen3_8_disable_thinking",
+  "limits": {
+    "steps": 20,
+    "groups_per_batch": 8,
+    "group_size": 4,
+    "learning_rate": 4e-05,
+    "eval_split": "development",
+    "eval_rollouts_per_case": 3,
+    "max_turns": 10,
+    "max_tool_calls": 14,
+    "max_sample_tokens": 2048,
+    "max_trajectory_tokens": 32768,
+    "concurrency": 32,
+    "max_train_seconds": 2400,
+    "max_loop_seconds": 3360,
+    "create_timeout_seconds": 300
+  },
+  "segment_start_step": 9,
+  "resumed_from": {
+    "source_session_id": "session_8386f164",
+    "checkpoint_id": "fsi-desk-pilot-step-8-state"
+  },
+  "steps": [
+    {
+      "step": 9,
+      "mean_reward": 0.6503,
+      "rollouts": 31,
+      "rollout_errors": 1,
+      "active_groups": 4,
+      "datums": 25,
+      "seconds": 442.7
+    },
+    {
+      "step": 10,
+      "mean_reward": 0.6448,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 3,
+      "datums": 18,
+      "seconds": 300.9
+    },
+    {
+      "step": 11,
+      "mean_reward": 0.6456,
+      "rollouts": 31,
+      "rollout_errors": 1,
+      "active_groups": 6,
+      "datums": 35,
+      "seconds": 498.3
+    },
+    {
+      "step": 12,
+      "mean_reward": 0.6592,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 5,
+      "datums": 32,
+      "seconds": 288.5
+    },
+    {
+      "step": 13,
+      "mean_reward": 0.5957,
+      "rollouts": 31,
+      "rollout_errors": 1,
+      "active_groups": 4,
+      "datums": 30,
+      "seconds": 583.3
+    },
+    {
+      "step": 14,
+      "mean_reward": 0.6643,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 4,
+      "datums": 23,
+      "seconds": 280.4
+    }
+  ],
+  "steps_completed": 6,
+  "last_step": 14,
+  "stopped_early": "train time budget reached before step 15",
+  "trained_checkpoint": "fsi-desk-pilot-step-14",
+  "training_checkpoint": "fsi-desk-pilot-step-14-state",
+  "resume_from": {
+    "source_session_id": "session_b52a4ec2",
+    "checkpoint_id": "fsi-desk-pilot-step-14-state",
+    "next_step": 15
+  },
+  "trained_eval": null,
+  "segment": "partial segment: steps 9-14 of 20; resume from resume_from, evaluate after step 20",
+  "token_reservations": {
+    "prefill": 5777259,
+    "cached": 5777259,
+    "sampling": 1523712,
+    "training": 1529639
+  },
+  "elapsed_seconds": 2472.0
+}

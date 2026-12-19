@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-11T15:47:28+00:00",
+  "status": "completed",
+  "qualification": "Infrastructure smoke, not an FSI quality benchmark or evidence of improvement.",
+  "model": "openai/gpt-oss-120b",
+  "mode": "token-native",
+  "renderer": "gpt_oss_no_sysprompt",
+  "training_type": "GlobalStandard",
+  "source_commit": "295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6",
+  "session_id": "session_aaca72ba",
+  "train_documents": 4,
+  "held_out_documents": 4,
+  "before": [
+    {
+      "id": "fsi-native-05",
+      "reward": 1.0
+    },
+    {
+      "id": "fsi-native-06",
+      "reward": 1.0
+    },
+    {
+      "id": "fsi-native-07",
+      "reward": 1.0
+    },
+    {
+      "id": "fsi-native-08",
+      "reward": -0.1
+    }
+  ],
+  "after": [
+    {
+      "id": "fsi-native-05",
+      "reward": 1.0
+    },
+    {
+      "id": "fsi-native-06",
+      "reward": 1.0
+    },
+    {
+      "id": "fsi-native-07",
+      "reward": 1.0
+    },
+    {
+      "id": "fsi-native-08",
+      "reward": -0.1
+    }
+  ],
+  "optimizer_updates": 2,
+  "training_rollouts": 8,
+  "sampling_calls": 32,
+  "observed_prompt_tokens": 20162,
+  "observed_completion_tokens": 5676,
+  "nonzero_advantages_by_update": [
+    0,
+    2
+  ],
+  "elapsed_loop_seconds": 177.89486609999585,
+  "final_training_checkpoint": "fsi-native-final",
+  "reservations": {
+    "prefill": 20162,
+    "cached": 20162,
+    "sampling": 16384,
+    "training": 12972
+  },
+  "reservation_rate_estimate_usd": 0.03142664,
+  "rate_source": "https://github.com/microsoft-foundry/fine-tuning/blob/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/README.md#pricing",
+  "cost_qualification": "Local conservative reservations, not metered billing. Prefill and cached ceilings deliberately reserve the same inputs; they are not simultaneous actual usage. USD1 allowance remains held, including admission probes.",
+  "evidence_sha256": {
+    "cleanup.json": "96e8fdafccd7b1b4ccf6190241bb6c08fd21fb0b0b97471d82211cd905013e0d",
+    "data.json": "2e1c4f74d407b80eafcbb30b1d81f08d08d60f8adf4b43830ab5a4f3bacae113",
+    "lifecycle.json": "3046082518fa9b710957c53474da3dfeca524ddf6f1a2b8d5018dc7c40a1064b",
+    "metrics.json": "2769728f894539a354ae8cc9c4b855623c9a9d62344c3dd99c9ee4311afbe814",
+    "preflight.json": "164753decce702274e36d1e39f4383511c0f24d979cc6fa03303b5e802d29757",
+    "token-budget.json": "f081a34155e257ddb7b3fb7f2a6acf0e9d2db10904a26ae1fcb2b4710b4c21ea"
+  },
+  "driver_sha256": "2b5ecc876ac7685bf2a794646dd9a2f134ec6596093413beaa8fa98c1d07b224"
+}

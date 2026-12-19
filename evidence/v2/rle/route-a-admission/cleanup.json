@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-15T08:32:30+00:00",
+  "session_id": "session_a0b0248c",
+  "mutations": 1,
+  "observations": [
+    {
+      "phase": "before",
+      "http": 200,
+      "body": {
+        "session_id": "session_a0b0248c",
+        "type": "training",
+        "status": "succeeded",
+        "model_data": {
+          "base_model": "Qwen/Qwen3.8-27B",
+          "lora_config": {
+            "rank": 32,
+            "alpha": 32.0,
+            "seed": 42,
+            "freeze_vision_tower": true,
+            "freeze_multi_modal_projector": true
+          },
+          "model_name": "Qwen/Qwen3.8-27B"
+        }
+      }
+    },
+    {
+      "phase": "unload",
+      "http": 200,
+      "body": {
+        "session_id": "session_a0b0248c",
+        "request_id": "06b20fb1-d434-736a-8000-fed069d7be4c"
+      }
+    },
+    {
+      "phase": "after",
+      "http": 200,
+      "body": {
+        "session_id": "session_a0b0248c",
+        "type": "training",
+        "status": "succeeded",
+        "model_data": {
+          "base_model": "Qwen/Qwen3.8-27B",
+          "lora_config": {
+            "rank": 32,
+            "alpha": 32.0,
+            "seed": 42,
+            "freeze_vision_tower": true,
+            "freeze_multi_modal_projector": true
+          },
+          "model_name": "Qwen/Qwen3.8-27B"
+        }
+      }
+    }
+  ],
+  "ownership_basis": "exact accepted-response ID bound locally to endpoint, model and run nonce; remote metadata absent",
+  "status": "unload_requested_terminal_observed_billing_unverified",
+  "cleanup_attempt": 1
+}

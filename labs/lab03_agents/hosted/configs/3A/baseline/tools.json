@@ -1,0 +1,71 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "extract_fields",
+      "description": "Ask the extractor specialist to read the case packet and return the structured record. Call it first. Optionally pass a short focus note that points at a passage to read again; the note can never supply a value.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "focus_note": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "assign_code",
+      "description": "Ask the coder specialist for the case codes, given the packet and the latest extraction. Call it after extract_fields.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "apply_rules",
+      "description": "Build the proposed ticket in code from the latest extraction and codes: queue, deadlines, clocks, flags and the reasons a person must review it.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "send_to_review",
+      "description": "Name the fields a person must check, with a short reason. This always sends the case to a person; it cannot release a case.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fields",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

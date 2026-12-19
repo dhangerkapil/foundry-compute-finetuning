@@ -1,0 +1,130 @@
+{
+  "task": "T78",
+  "id": "t78-o20-20261213-a",
+  "approval_ref": {
+    "path": "evidence/round2/o20-approval.json",
+    "sha256": "d62f4e551b75f5b867ac5f789929b90560fd9fb403e5c83848d6012f7bfaf131"
+  },
+  "approval": {
+    "approved_by": "copilot",
+    "status": "approved",
+    "question_id": "Q64",
+    "scope": "Confirmed, with five conditions. O20 asks for a finished, honest sealed-v2 measurement now, so it replaces the older blocking freeze (4 packs, 5 models, 20-item calibration) for this milestone only. Keep every record, frozen prompt and setting.\n1) A3 gets exactly one bounded validation attempt (O20 step 2). If it fails or is ineligible, record A3 as 'not evaluated' with the exact reason and receipt. Do not retry it.\n2) If no A configuration passes the <1% gate (0 or 1 invalid in 200), choose the A candidate with the frozen validation ranking from docs/T78-IMPLEMENTATION.md and docs/T78-O20-MEASUREMENT.md: field F1 over all 200 first attempts, with invalid and empty answers kept in the denominator, then the registered paired-interval and epoch tie-breaks. Do not choose on invalid count or on any sealed-v2 signal. Write the choice into evidence/round2/o20-selection.json before deployment.\n3) Do not run the predeclared LR 0.1 A fallback in this milestone. Record it in the scorecard and in T78-IMPLEMENTATION.md as a declared deviation: 'fallback not run under lead instruction O20; carried into round 3 (T83)'. Do no other tuning.\n4) Label the A result in the scorecard, its README and any guide text as 'exploratory: failed pre-registered validation invalid-output gate (N/200)'. Make no 'empty-answer defect fixed' claim for A. You may say A has zero empty final answers on validation, with the invalid count beside it. Score base and tuned on the same 100 sealed-v2 items with the same prompt and a paired 95% CI. Count invalid outputs as wrong, and report the held-out invalid rate as well. B1 high is the qualified B candidate, if it is the top B by ranking.\n5) Show round 1 beside round 2 (synthetic and realistic). Where the interval includes zero, write 'no significant difference'. Delete both deployments with receipts. Then request review.\nThis follows O8 (no selection on sealed sets, report every run), O20 and O13.",
+    "answer_sha256": "6c85d8b597d0d2051dadaeb9a97350674fd7314f7c10ea28613e7fbb8e6f6e54",
+    "allow_failed_gate_measurement": true
+  },
+  "selection_ref": {
+    "path": "evidence/round2/o20-a-extract-selection.json",
+    "sha256": "7ecf5793fdc79e3f77890125073b08093be7875fe918c1a52ab13a282259ee90"
+  },
+  "splits": [
+    "sealed-v2",
+    "realistic",
+    "test"
+  ],
+  "packs": {
+    "a-extract": {
+      "options": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 8192,
+        "temperature": 1
+      },
+      "qualification": "failed_gate_exploratory",
+      "models": {
+        "base": {
+          "deployment": "fsi-lab00-r2-base-o20a",
+          "serving": "managed",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "lifecycle_receipt": "outputs/round2/scoped-hosting/base/managed.json",
+          "delete_by": "2026-12-13T06:13:10.430705+00:00",
+          "identity": {
+            "name": "fsi-lab00-r2-base-o20a",
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "created_at": "2026-12-13T04:13:10.430705+00:00",
+            "create_requested_at": "2026-12-13T04:21:42.325205+00:00",
+            "accepted_at": "2026-12-13T04:21:52.802485+00:00",
+            "request": {
+              "properties": {
+                "acceleratorType": "A100_80GB",
+                "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+                "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+                "versionUpgradeOption": "NoAutoUpgrade"
+              },
+              "sku": {
+                "capacity": 1,
+                "name": "GlobalManagedCompute"
+              }
+            },
+            "service_created_at": "2026-12-13T04:21:39.5365321Z"
+          }
+        },
+        "round2": {
+          "deployment": "fsi-r2-a-extract-o20a",
+          "serving": "serverless",
+          "model": "gpt-oss-20b-11.ft-997672a2b1e443c58da05de6f7f658a0-fsi-r2-a-extract-e1-lr03-78a1",
+          "lifecycle_receipt": "outputs/round2/scoped-hosting/a-extract/state.json",
+          "delete_by": "2026-12-13T07:08:58.086636+00:00",
+          "identity": {
+            "deployment": "fsi-r2-a-extract-o20a",
+            "model": {
+              "name": "gpt-oss-20b-11.ft-997672a2b1e443c58da05de6f7f658a0-fsi-r2-a-extract-e1-lr03-78a1",
+              "format": "OpenAI-OSS"
+            },
+            "created_at": "2026-12-13T05:09:03.9544192Z",
+            "sku": {
+              "name": "GlobalStandard",
+              "capacity": 100
+            },
+            "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+            "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+            "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+            "rate_limits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 100
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 100000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "data/packs/a-extract/manifest.json": "36aaa750d5c4548f90d0ac15f47a8e43a2ffbd8a0ca7a241f95f5847a22238cc",
+    "data/prompts/a-extract.descriptor.system.txt": "1bad1c3b86d1895447322d9374a547b8d9ad633a2acbab744ca493fd530b9044",
+    "data/schemas/a-extract.descriptor.schema.json": "dc177c8c18b47787bcadd3999e8edd72a20e20d51efbeccc5e2cf89ac3f0a971",
+    "data/prompts/a-extract.dispute.system.txt": "9bfc552d04e100b46308034ffc86a6fc0cb7f5b5f33d60dab5fe012df813096f",
+    "data/schemas/a-extract.dispute.schema.json": "deb39efa6a7a69f3cc1f56733938feda9edc748c0df180c79c53936e5f35ecc3",
+    "data/prompts/a-extract.settlement.system.txt": "8a593e5d69cc2bd01a9696301c9214f9f05ed54d032f546d17a5f9d357e1795e",
+    "data/schemas/a-extract.settlement.schema.json": "1959a9ab82a346a6b89da2b59c12c541d2e6a384c78c29ad90dbf6960572c774",
+    "data/packs/SEALED-V2.sha256": "7041bdf141647764267a7b88302a84f4709a5f37f9f299f118bc4daf3a9de261",
+    "data/packs/a-extract/sealed-v2/src.jsonl": "d01d572cf42f1ec0f797f5ea98ed49957ad33d7ec2b8825753175dbb22e7b5db",
+    "data/packs/a-extract/sealed-v2/sealed.jsonl": "88744c012d002548ed2db41cd8c0b1b45cba85e4ec16e089e5a058c367799eb2",
+    "data/packs/a-extract/sealed-v2/sealed.meta.jsonl": "1d10fa5837ffb18c6c58920953d94ee066afef6be8f2bbe5cdd0f24bdac94fad",
+    "data/packs/a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+    "data/packs/a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a",
+    "data/packs/a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+    "data/packs/a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951"
+  },
+  "sources": {
+    "labs/round2/scoped_eval.py": "e8c1fac7650abbb09098951e945497a847c11a5d435011f03d23386808c8153a",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "labs/round2/evaluate.py": "4e9cdf1c437347e698aa82ddd7c4143cbbb3e42c0f0997996ebbb84ad9df04ba",
+    "labs/lab01/evaluate.py": "db7e39305654adf9432583cb86bb709187e9ea503857aa19f1d260cd544c42c8",
+    "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+    "labs/round2/scoped_select.py": "435f35cbe50d12f2c902888b8a4a7fb9a5b12a01d665128988ccd98da65ecb15",
+    "labs/lab00/managed_base.py": "715c48d51021eaadb5d8e6f07da85bdebcc388edb2c51fa82fd631315c115116",
+    "labs/round2/scoped_host.py": "9951cace97a6b5ae0e753dea600a89a9d1dfb36c32eb994afddf55f4eedd425f",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a"
+  },
+  "schema_version": 1,
+  "sample_policy": "one first final answer per item; no retry, reasoning fallback or test-set selection",
+  "samples_per_item": 1
+}

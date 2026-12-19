@@ -1,0 +1,102 @@
+{
+  "task": "T83",
+  "group_id": "q102-cont3-20261215",
+  "config_sha256": "d1da2e8bf04d5538e34b596c2f80ac1a2013c907913c35bfff3c8c93d9e94238",
+  "started_at": "2026-12-15T06:55:07.330280+00:00",
+  "automatic_retry": false,
+  "status": "failed",
+  "candidates": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont3",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/registration.json",
+        "sha256": "fd9ccd3585bf281ddb1acba0cddf37f8862698ef597366dceb186142b302a487"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont3/spec.json",
+        "sha256": "296104f128d2facd2d2c28d2232e94b8253db3ffec06f2cbbe301841820ed1a6"
+      },
+      "stage": "capturing",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        },
+        "capture": {
+          "started": true,
+          "exit_code": 0
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont3/intent.json",
+        "sha256": "968b1ce493a8048b91fe7bb78b3bcc8ec7662adaddb8d84c15f62bb33b1707ff"
+      },
+      "delete_by": "2026-12-16T00:58:33.854011+00:00",
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/segment-plan.json",
+        "sha256": "87dd865d9d5ef61fbec30cde1876e2d48c959b997a38b722259a01aadfdf26ad"
+      },
+      "stop_requested": true,
+      "children_joined": true
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont3",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont3/registration.json",
+        "sha256": "367dd624cca30af1140717673ee5f5c5a1f2663897b1c81ae36feba2b613c145"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont3/spec.json",
+        "sha256": "8f373112241bbc5d652a37ea77e12d6d10db364f4b3e613d9cadf1e8dfe0ebd7"
+      },
+      "stage": "capturing",
+      "children": {
+        "guard": {
+          "started": true,
+          "exit_code": 0
+        },
+        "owner": {
+          "started": true,
+          "exit_code": 1
+        },
+        "capture": {
+          "started": true,
+          "exit_code": 1
+        }
+      },
+      "intent_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont3/intent.json",
+        "sha256": "a93f3da3feb326eb39eec046920aec8f2336355ee2aba149f63fd4993b1f74ee"
+      },
+      "delete_by": "2026-12-16T00:58:46.761466+00:00",
+      "segment_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont3/segment-plan.json",
+        "sha256": "0a652b915e1540851592df8815d285ed748ef467772d4372b4b5d256c8651038"
+      },
+      "stop_requested": true,
+      "children_joined": true
+    }
+  ],
+  "supervisor_final_until": "2026-12-16T01:39:44.669218+00:00",
+  "updated_at": "2026-12-15T08:36:55.898680+00:00",
+  "error_type": "RuntimeError",
+  "failure_diagnostic": {
+    "error_type": "RuntimeError",
+    "message": "A group child stopped before successful capture cleanup",
+    "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\q102_continue_group.py\", line 339, in main\n    raise RuntimeError(\"A group child stopped before successful capture cleanup\")\nRuntimeError: A group child stopped before successful capture cleanup\n",
+    "redacted": true,
+    "raw_diagnostic_written": false,
+    "qualified_error_type": "builtins.RuntimeError",
+    "errno": null,
+    "winerror": null,
+    "touched_paths": {},
+    "traceback_locals_captured": false
+  },
+  "finished_at": "2026-12-15T08:36:55.898658+00:00"
+}

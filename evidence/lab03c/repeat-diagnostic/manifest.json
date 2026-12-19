@@ -1,0 +1,935 @@
+{
+  "appetite_comparison": null,
+  "created": "2026-12-11T12:47:36.702340+00:00",
+  "delta_charts": {
+    "available": true,
+    "reason": "paired model snapshots",
+    "values": "charts/deltas.json"
+  },
+  "files": {
+    "README.md": "2daa1b9ee47c523c7b13b864bce5ee007b5af35a6c0833c60d7157b05f3d88df",
+    "charts/class-deltas.png": "7d40805afe89ef462f09d6eae1692d83eceeb9173d6012e4bfbd6a9a1d692de3",
+    "charts/confusion-counts.csv": "dd7c7e10155a65f04b2aa09c7e42910da6e3ce801ff89c1bd5b31c7186dd368d",
+    "charts/confusion.png": "1d9f07ea4c01268ea3736ba38db1c762efeb2fc88fcd32582c4f0a421e13e371",
+    "charts/deltas.json": "50fe011f4ca1327f461f3ace15b19aa9b81c49adb84095abcc8a7c3e5fbfaecb",
+    "charts/field-deltas.png": "5c734fb461008f5961de97bc87dccf5bb3d8c51800aedbda4a6f16a7c05d9ae3",
+    "charts/fields.png": "1d7bc32abb7ef04c1a957a7bed16010f3a18dace6ae00d877b8275315392bd9c",
+    "charts/metrics.png": "5bd60bc0ef4d6de5833eecfdb467d9dcc57bcd6fd512938195cb014b115b1756",
+    "cost_latency.md": "0dcaa903277e6ff032e1e8e07ff9f39c976e2e39907c53a05ee8b91ba63e6dce",
+    "decision.md": "bc7d285be33c4887f1e47c0d0309e25ba34b33bbf57bd4f177bf253481bbb576",
+    "examples.md": "47ee7656f2d360c7483ea882f10aa0bb9cd894efb299e5e9c64d11c7b9714f6c",
+    "scorecard.html": "dac649655cfd1a4d378843d5b35594f28e3d48821588381553c91209403c9fba",
+    "scorecard.md": "ebdfa39516abbd92e06bf843d9a9a0b19b55e2c73c102555281799027d14d73e"
+  },
+  "kind": "workflow-evidence-index",
+  "lab": "3c",
+  "oracle": false,
+  "paired": {
+    "realistic": {
+      "code_correct": {
+        "ci_high": 0.6666666666666667,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.33333333333333337,
+        "difference": 0.33333333333333337,
+        "high": 0.6666666666666667,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 6,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "extract_all_fields_exact": {
+        "ci_high": 0.0,
+        "ci_low": -0.5,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": -0.16666666666666666,
+        "difference": -0.16666666666666666,
+        "high": 0.0,
+        "higher_is_better": true,
+        "low": -0.5,
+        "method": "paired percentile bootstrap",
+        "n": 6,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "extract_critical_fields_exact": {
+        "ci_high": 0.0,
+        "ci_low": -0.5,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": -0.16666666666666666,
+        "difference": -0.16666666666666666,
+        "high": 0.0,
+        "higher_is_better": true,
+        "low": -0.5,
+        "method": "paired percentile bootstrap",
+        "n": 6,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "n": 6,
+      "split": "realistic",
+      "ticket_correct": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "high": 0.0,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 6,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      }
+    },
+    "test": {
+      "code_correct": {
+        "ci_high": 0.10000000000000009,
+        "ci_low": -0.05555555555555558,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.022222222222222143,
+        "difference": 0.022222222222222143,
+        "high": 0.10000000000000009,
+        "higher_is_better": true,
+        "low": -0.05555555555555558,
+        "method": "paired percentile bootstrap",
+        "n": 90,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "extract_all_fields_exact": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "high": 0.0,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 90,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "extract_critical_fields_exact": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "high": 0.0,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 90,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "n": 90,
+      "split": "test",
+      "ticket_correct": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "high": 0.0,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 90,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      }
+    }
+  },
+  "repeatability": {
+    "comparisons": {
+      "realistic": {
+        "code_correct": {
+          "ci_high": 0.6666666666666667,
+          "ci_low": 0.0,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": 0.33333333333333337,
+          "difference": 0.33333333333333337,
+          "high": 0.6666666666666667,
+          "higher_is_better": true,
+          "low": 0.0,
+          "method": "paired percentile bootstrap",
+          "n": 6,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        },
+        "extract_all_fields_exact": {
+          "ci_high": 0.0,
+          "ci_low": -0.5,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": -0.16666666666666666,
+          "difference": -0.16666666666666666,
+          "high": 0.0,
+          "higher_is_better": true,
+          "low": -0.5,
+          "method": "paired percentile bootstrap",
+          "n": 6,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        },
+        "extract_critical_fields_exact": {
+          "ci_high": 0.0,
+          "ci_low": -0.5,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": -0.16666666666666666,
+          "difference": -0.16666666666666666,
+          "high": 0.0,
+          "higher_is_better": true,
+          "low": -0.5,
+          "method": "paired percentile bootstrap",
+          "n": 6,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        },
+        "n": 6,
+        "split": "realistic",
+        "ticket_correct": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": 0.0,
+          "difference": 0.0,
+          "high": 0.0,
+          "higher_is_better": true,
+          "low": 0.0,
+          "method": "paired percentile bootstrap",
+          "n": 6,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        }
+      },
+      "test": {
+        "code_correct": {
+          "ci_high": 0.10000000000000009,
+          "ci_low": -0.05555555555555558,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": 0.022222222222222143,
+          "difference": 0.022222222222222143,
+          "high": 0.10000000000000009,
+          "higher_is_better": true,
+          "low": -0.05555555555555558,
+          "method": "paired percentile bootstrap",
+          "n": 90,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        },
+        "extract_all_fields_exact": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": 0.0,
+          "difference": 0.0,
+          "high": 0.0,
+          "higher_is_better": true,
+          "low": 0.0,
+          "method": "paired percentile bootstrap",
+          "n": 90,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        },
+        "extract_critical_fields_exact": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": 0.0,
+          "difference": 0.0,
+          "high": 0.0,
+          "higher_is_better": true,
+          "low": 0.0,
+          "method": "paired percentile bootstrap",
+          "n": 90,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        },
+        "n": 90,
+        "split": "test",
+        "ticket_correct": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "conclusion": "no significant difference",
+          "confidence": 0.95,
+          "delta": 0.0,
+          "difference": 0.0,
+          "high": 0.0,
+          "higher_is_better": true,
+          "low": 0.0,
+          "method": "paired percentile bootstrap",
+          "n": 90,
+          "n_resamples": 2000,
+          "seed": 42,
+          "significant": false
+        }
+      }
+    },
+    "source_manifests": [
+      {
+        "appetite_calls_sha256": null,
+        "appetite_source": null,
+        "cache_only_rescore": true,
+        "cases_sha256": "d4b8631a968cd030002ac57cf62c1e4b60e1b9f92a2b884962e935400cf7566a",
+        "contract": {
+          "appetite_deployment": null,
+          "assumptions": {
+            "labour_usd_per_minute": 1.0,
+            "min_gate_cases": 30,
+            "target_precision": 0.95
+          },
+          "chat_options": {
+            "max_completion_tokens": 2048
+          },
+          "hashes": {
+            "data/packs/b-code/manifest.json": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+            "data/packs/b-extract/manifest.json": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+            "data/packs/b-extract/realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+            "data/packs/b-extract/realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+            "data/packs/b-extract/test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+            "data/packs/b-extract/test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+            "data/prompts/b-code.complaint_uk.system.txt": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+            "data/prompts/b-code.complaint_us.system.txt": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+            "data/prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+            "data/schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041",
+            "data/schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+            "data/schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+            "data/taxonomies/cfpb_product_issue.json": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69",
+            "data/taxonomies/fca_ps25_19_slice.json": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f",
+            "data/taxonomies/lines_of_business.json": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519",
+            "data/taxonomies/perils.json": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9",
+            "data/workflow/complaint-ingress.json": "d6d9f2e4191837625baeff231bb4058dc3ad39106e8d6565d545652378fa4bd7"
+          },
+          "ingress": "known jurisdiction; frozen fictional mailroom receipt generated from ID, never letter date or gold flags",
+          "lab": "3c",
+          "minutes_assumptions": {
+            "manual": 12.0,
+            "review": 8.0,
+            "stp_check": 2.0
+          },
+          "prompts": {
+            "complaint:complaint_uk": {
+              "code": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+              "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+            },
+            "complaint:complaint_us": {
+              "code": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+              "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+            }
+          },
+          "scoring_code": {
+            "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+            "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+            "labs/lab03_trackb/ingress.py": "30645d692a9d30ffd008ecb25e5687b751b101fd0ab6dbb2d904fd4b0544895a",
+            "labs/lab03_trackb/run.py": "f675a5466693ecd9f6b885aa8f54278537f02a0d8dab91c821cc3a940b5a1080",
+            "labs/lab03c_complaints/rules.py": "5888dbc23380918ca6784b5cbbfc130b6f39dc3517408d32eec3567f5c96af79"
+          },
+          "splits": [
+            "test",
+            "realistic"
+          ]
+        },
+        "date": "2026-12-11T12:47:30.714059+00:00",
+        "deployments": {
+          "appetite": [],
+          "code": [
+            "fsi-lab03-base-mc9a"
+          ],
+          "extract": [
+            "fsi-lab03-base-mc9a"
+          ]
+        },
+        "guardrails": "Simulated human queues only. No reply, coverage, liability, payment or credit decision.",
+        "hosting_usd": 0.669418294152371,
+        "lab": "lab03c",
+        "lineage": {
+          "base": "gpt-oss-20b catalog version 10 on Managed Compute",
+          "qualification": "Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain.",
+          "tuned": "W5 gpt-oss-20b version 11 on managed training; pending unless explicitly scored"
+        },
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "model_provenance": {
+          "code": {
+            "created_at": "2026-12-11T11:33:41.4514458Z",
+            "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+            "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+            "name": "fsi-lab03-base-mc9a",
+            "sku": {
+              "capacity": 1,
+              "name": "GlobalManagedCompute"
+            },
+            "state": "Succeeded"
+          },
+          "extract": {
+            "created_at": "2026-12-11T11:33:41.4514458Z",
+            "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+            "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+            "name": "fsi-lab03-base-mc9a",
+            "sku": {
+              "capacity": 1,
+              "name": "GlobalManagedCompute"
+            },
+            "state": "Succeeded"
+          }
+        },
+        "oracle": false,
+        "price_routes": {
+          "code": {
+            "as_of": "2026-12-10",
+            "hosting_per_hour": 3.95,
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "route": "managed-compute",
+            "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          },
+          "extract": {
+            "as_of": "2026-12-10",
+            "hosting_per_hour": 3.95,
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "route": "managed-compute",
+            "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          }
+        },
+        "requests_sha256": "f49c2f81aea98b79591bb2affe687e93688745d46dddd70d941b176bfa1a2c13",
+        "run": "base",
+        "status": "provisional",
+        "training": {
+          "code": {
+            "fine_tuned_model": null,
+            "hyperparameters": {
+              "batch_size": 32,
+              "learning_rate_multiplier": 1.0,
+              "n_epochs": 1
+            },
+            "id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+            "model": "gpt-oss-20b-11",
+            "status": "pending"
+          },
+          "extract": {
+            "fine_tuned_model": null,
+            "hyperparameters": {
+              "batch_size": 32,
+              "learning_rate_multiplier": 1.0,
+              "n_epochs": 1
+            },
+            "id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+            "model": "gpt-oss-20b-11",
+            "status": "pending"
+          }
+        },
+        "variant": "base"
+      },
+      {
+        "appetite_calls_sha256": null,
+        "appetite_source": null,
+        "cache_only_rescore": true,
+        "cases_sha256": "a0b25187a1602086c567cc7738c26d14373c1a1dc1eed444199f912fba66ca8e",
+        "contract": {
+          "appetite_deployment": null,
+          "assumptions": {
+            "labour_usd_per_minute": 1.0,
+            "min_gate_cases": 30,
+            "target_precision": 0.95
+          },
+          "chat_options": {
+            "max_completion_tokens": 2048
+          },
+          "hashes": {
+            "data/packs/b-code/manifest.json": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+            "data/packs/b-extract/manifest.json": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+            "data/packs/b-extract/realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+            "data/packs/b-extract/realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+            "data/packs/b-extract/test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+            "data/packs/b-extract/test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+            "data/prompts/b-code.complaint_uk.system.txt": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+            "data/prompts/b-code.complaint_us.system.txt": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+            "data/prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+            "data/schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041",
+            "data/schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+            "data/schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+            "data/taxonomies/cfpb_product_issue.json": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69",
+            "data/taxonomies/fca_ps25_19_slice.json": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f",
+            "data/taxonomies/lines_of_business.json": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519",
+            "data/taxonomies/perils.json": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9",
+            "data/workflow/complaint-ingress.json": "d6d9f2e4191837625baeff231bb4058dc3ad39106e8d6565d545652378fa4bd7"
+          },
+          "ingress": "known jurisdiction; frozen fictional mailroom receipt generated from ID, never letter date or gold flags",
+          "lab": "3c",
+          "minutes_assumptions": {
+            "manual": 12.0,
+            "review": 8.0,
+            "stp_check": 2.0
+          },
+          "prompts": {
+            "complaint:complaint_uk": {
+              "code": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+              "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+            },
+            "complaint:complaint_us": {
+              "code": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+              "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+            }
+          },
+          "scoring_code": {
+            "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+            "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+            "labs/lab03_trackb/ingress.py": "30645d692a9d30ffd008ecb25e5687b751b101fd0ab6dbb2d904fd4b0544895a",
+            "labs/lab03_trackb/run.py": "f675a5466693ecd9f6b885aa8f54278537f02a0d8dab91c821cc3a940b5a1080",
+            "labs/lab03c_complaints/rules.py": "5888dbc23380918ca6784b5cbbfc130b6f39dc3517408d32eec3567f5c96af79"
+          },
+          "splits": [
+            "test",
+            "realistic"
+          ]
+        },
+        "date": "2026-12-11T12:47:31.614326+00:00",
+        "deployments": {
+          "appetite": [],
+          "code": [
+            "fsi-lab03-base-mc9a"
+          ],
+          "extract": [
+            "fsi-lab03-base-mc9a"
+          ]
+        },
+        "guardrails": "Simulated human queues only. No reply, coverage, liability, payment or credit decision.",
+        "hosting_usd": 0.6530447582237591,
+        "lab": "lab03c",
+        "lineage": {
+          "base": "gpt-oss-20b catalog version 10 on Managed Compute",
+          "qualification": "Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain.",
+          "tuned": "W5 gpt-oss-20b version 11 on managed training; pending unless explicitly scored"
+        },
+        "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+        "model_provenance": {
+          "code": {
+            "created_at": "2026-12-11T11:33:41.4514458Z",
+            "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+            "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+            "name": "fsi-lab03-base-mc9a",
+            "sku": {
+              "capacity": 1,
+              "name": "GlobalManagedCompute"
+            },
+            "state": "Succeeded"
+          },
+          "extract": {
+            "created_at": "2026-12-11T11:33:41.4514458Z",
+            "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+            "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+            "name": "fsi-lab03-base-mc9a",
+            "sku": {
+              "capacity": 1,
+              "name": "GlobalManagedCompute"
+            },
+            "state": "Succeeded"
+          }
+        },
+        "oracle": false,
+        "price_routes": {
+          "code": {
+            "as_of": "2026-12-10",
+            "hosting_per_hour": 3.95,
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "route": "managed-compute",
+            "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          },
+          "extract": {
+            "as_of": "2026-12-10",
+            "hosting_per_hour": 3.95,
+            "input_per_million": 0.0,
+            "output_per_million": 0.0,
+            "route": "managed-compute",
+            "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+            "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+          }
+        },
+        "requests_sha256": "f49c2f81aea98b79591bb2affe687e93688745d46dddd70d941b176bfa1a2c13",
+        "run": "base-repeat",
+        "status": "provisional",
+        "training": {
+          "code": {
+            "fine_tuned_model": null,
+            "hyperparameters": {
+              "batch_size": 32,
+              "learning_rate_multiplier": 1.0,
+              "n_epochs": 1
+            },
+            "id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+            "model": "gpt-oss-20b-11",
+            "status": "pending"
+          },
+          "extract": {
+            "fine_tuned_model": null,
+            "hyperparameters": {
+              "batch_size": 32,
+              "learning_rate_multiplier": 1.0,
+              "n_epochs": 1
+            },
+            "id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+            "model": "gpt-oss-20b-11",
+            "status": "pending"
+          }
+        },
+        "variant": "base"
+      }
+    ]
+  },
+  "source_manifests": [
+    {
+      "appetite_calls_sha256": null,
+      "appetite_source": null,
+      "cache_only_rescore": true,
+      "cases_sha256": "d4b8631a968cd030002ac57cf62c1e4b60e1b9f92a2b884962e935400cf7566a",
+      "contract": {
+        "appetite_deployment": null,
+        "assumptions": {
+          "labour_usd_per_minute": 1.0,
+          "min_gate_cases": 30,
+          "target_precision": 0.95
+        },
+        "chat_options": {
+          "max_completion_tokens": 2048
+        },
+        "hashes": {
+          "data/packs/b-code/manifest.json": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+          "data/packs/b-extract/manifest.json": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+          "data/packs/b-extract/realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+          "data/packs/b-extract/realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+          "data/packs/b-extract/test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+          "data/packs/b-extract/test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+          "data/prompts/b-code.complaint_uk.system.txt": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+          "data/prompts/b-code.complaint_us.system.txt": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+          "data/prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "data/schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041",
+          "data/schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+          "data/schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+          "data/taxonomies/cfpb_product_issue.json": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69",
+          "data/taxonomies/fca_ps25_19_slice.json": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f",
+          "data/taxonomies/lines_of_business.json": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519",
+          "data/taxonomies/perils.json": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9",
+          "data/workflow/complaint-ingress.json": "d6d9f2e4191837625baeff231bb4058dc3ad39106e8d6565d545652378fa4bd7"
+        },
+        "ingress": "known jurisdiction; frozen fictional mailroom receipt generated from ID, never letter date or gold flags",
+        "lab": "3c",
+        "minutes_assumptions": {
+          "manual": 12.0,
+          "review": 8.0,
+          "stp_check": 2.0
+        },
+        "prompts": {
+          "complaint:complaint_uk": {
+            "code": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+            "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+          },
+          "complaint:complaint_us": {
+            "code": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+            "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+          }
+        },
+        "scoring_code": {
+          "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+          "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+          "labs/lab03_trackb/ingress.py": "30645d692a9d30ffd008ecb25e5687b751b101fd0ab6dbb2d904fd4b0544895a",
+          "labs/lab03_trackb/run.py": "f675a5466693ecd9f6b885aa8f54278537f02a0d8dab91c821cc3a940b5a1080",
+          "labs/lab03c_complaints/rules.py": "5888dbc23380918ca6784b5cbbfc130b6f39dc3517408d32eec3567f5c96af79"
+        },
+        "splits": [
+          "test",
+          "realistic"
+        ]
+      },
+      "date": "2026-12-11T12:47:30.714059+00:00",
+      "deployments": {
+        "appetite": [],
+        "code": [
+          "fsi-lab03-base-mc9a"
+        ],
+        "extract": [
+          "fsi-lab03-base-mc9a"
+        ]
+      },
+      "guardrails": "Simulated human queues only. No reply, coverage, liability, payment or credit decision.",
+      "hosting_usd": 0.669418294152371,
+      "lab": "lab03c",
+      "lineage": {
+        "base": "gpt-oss-20b catalog version 10 on Managed Compute",
+        "qualification": "Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain.",
+        "tuned": "W5 gpt-oss-20b version 11 on managed training; pending unless explicitly scored"
+      },
+      "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+      "model_provenance": {
+        "code": {
+          "created_at": "2026-12-11T11:33:41.4514458Z",
+          "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "name": "fsi-lab03-base-mc9a",
+          "sku": {
+            "capacity": 1,
+            "name": "GlobalManagedCompute"
+          },
+          "state": "Succeeded"
+        },
+        "extract": {
+          "created_at": "2026-12-11T11:33:41.4514458Z",
+          "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "name": "fsi-lab03-base-mc9a",
+          "sku": {
+            "capacity": 1,
+            "name": "GlobalManagedCompute"
+          },
+          "state": "Succeeded"
+        }
+      },
+      "oracle": false,
+      "price_routes": {
+        "code": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 3.95,
+          "input_per_million": 0.0,
+          "output_per_million": 0.0,
+          "route": "managed-compute",
+          "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+          "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+        },
+        "extract": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 3.95,
+          "input_per_million": 0.0,
+          "output_per_million": 0.0,
+          "route": "managed-compute",
+          "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+          "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+        }
+      },
+      "requests_sha256": "f49c2f81aea98b79591bb2affe687e93688745d46dddd70d941b176bfa1a2c13",
+      "run": "base",
+      "status": "provisional",
+      "training": {
+        "code": {
+          "fine_tuned_model": null,
+          "hyperparameters": {
+            "batch_size": 32,
+            "learning_rate_multiplier": 1.0,
+            "n_epochs": 1
+          },
+          "id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+          "model": "gpt-oss-20b-11",
+          "status": "pending"
+        },
+        "extract": {
+          "fine_tuned_model": null,
+          "hyperparameters": {
+            "batch_size": 32,
+            "learning_rate_multiplier": 1.0,
+            "n_epochs": 1
+          },
+          "id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+          "model": "gpt-oss-20b-11",
+          "status": "pending"
+        }
+      },
+      "variant": "base"
+    },
+    {
+      "appetite_calls_sha256": null,
+      "appetite_source": null,
+      "cache_only_rescore": true,
+      "cases_sha256": "a0b25187a1602086c567cc7738c26d14373c1a1dc1eed444199f912fba66ca8e",
+      "contract": {
+        "appetite_deployment": null,
+        "assumptions": {
+          "labour_usd_per_minute": 1.0,
+          "min_gate_cases": 30,
+          "target_precision": 0.95
+        },
+        "chat_options": {
+          "max_completion_tokens": 2048
+        },
+        "hashes": {
+          "data/packs/b-code/manifest.json": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+          "data/packs/b-extract/manifest.json": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+          "data/packs/b-extract/realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+          "data/packs/b-extract/realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+          "data/packs/b-extract/test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+          "data/packs/b-extract/test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+          "data/prompts/b-code.complaint_uk.system.txt": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+          "data/prompts/b-code.complaint_us.system.txt": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+          "data/prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+          "data/schemas/b-code.complaint_uk.schema.json": "677f0b0ed31afb0bfff51cb57097f6ccc5e5ebb6c32556b17c29952632737041",
+          "data/schemas/b-code.complaint_us.schema.json": "e15987fb7d19115be5042d719f27af86ab1a678ce51efd5ac2c26896b3fa314b",
+          "data/schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+          "data/taxonomies/cfpb_product_issue.json": "b2ee733751b99916db9f29b0fa43d2f044dc116b1e9d82689232cc1dc11d7a69",
+          "data/taxonomies/fca_ps25_19_slice.json": "a1d63afc0dee859ed81e40ed8d4005440f7aa9abc9edf1628ddb8f2aeee8116f",
+          "data/taxonomies/lines_of_business.json": "3877b09ad2d60097bfa29c7e3fd4fe29318c189a0b9c7c7d166f482b47f7f519",
+          "data/taxonomies/perils.json": "cdad9cfe8fad3752c5e724c7864187ba401633ca7651c042c5bb3b75429f84d9",
+          "data/workflow/complaint-ingress.json": "d6d9f2e4191837625baeff231bb4058dc3ad39106e8d6565d545652378fa4bd7"
+        },
+        "ingress": "known jurisdiction; frozen fictional mailroom receipt generated from ID, never letter date or gold flags",
+        "lab": "3c",
+        "minutes_assumptions": {
+          "manual": 12.0,
+          "review": 8.0,
+          "stp_check": 2.0
+        },
+        "prompts": {
+          "complaint:complaint_uk": {
+            "code": "4eef7db5630c392aa8e6069de3582b02255ab1d7d68425da58ea044da92d15f7",
+            "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+          },
+          "complaint:complaint_us": {
+            "code": "b63c7753cf11fb4ab856bd63ab2b90bdd1bcbbd8bca8938ea8eb27297e3103ad",
+            "extract": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed"
+          }
+        },
+        "scoring_code": {
+          "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+          "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+          "labs/lab03_trackb/ingress.py": "30645d692a9d30ffd008ecb25e5687b751b101fd0ab6dbb2d904fd4b0544895a",
+          "labs/lab03_trackb/run.py": "f675a5466693ecd9f6b885aa8f54278537f02a0d8dab91c821cc3a940b5a1080",
+          "labs/lab03c_complaints/rules.py": "5888dbc23380918ca6784b5cbbfc130b6f39dc3517408d32eec3567f5c96af79"
+        },
+        "splits": [
+          "test",
+          "realistic"
+        ]
+      },
+      "date": "2026-12-11T12:47:31.614326+00:00",
+      "deployments": {
+        "appetite": [],
+        "code": [
+          "fsi-lab03-base-mc9a"
+        ],
+        "extract": [
+          "fsi-lab03-base-mc9a"
+        ]
+      },
+      "guardrails": "Simulated human queues only. No reply, coverage, liability, payment or credit decision.",
+      "hosting_usd": 0.6530447582237591,
+      "lab": "lab03c",
+      "lineage": {
+        "base": "gpt-oss-20b catalog version 10 on Managed Compute",
+        "qualification": "Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain.",
+        "tuned": "W5 gpt-oss-20b version 11 on managed training; pending unless explicitly scored"
+      },
+      "model_note": "Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.",
+      "model_provenance": {
+        "code": {
+          "created_at": "2026-12-11T11:33:41.4514458Z",
+          "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "name": "fsi-lab03-base-mc9a",
+          "sku": {
+            "capacity": 1,
+            "name": "GlobalManagedCompute"
+          },
+          "state": "Succeeded"
+        },
+        "extract": {
+          "created_at": "2026-12-11T11:33:41.4514458Z",
+          "deployment_template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+          "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+          "name": "fsi-lab03-base-mc9a",
+          "sku": {
+            "capacity": 1,
+            "name": "GlobalManagedCompute"
+          },
+          "state": "Succeeded"
+        }
+      },
+      "oracle": false,
+      "price_routes": {
+        "code": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 3.95,
+          "input_per_million": 0.0,
+          "output_per_million": 0.0,
+          "route": "managed-compute",
+          "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+          "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+        },
+        "extract": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 3.95,
+          "input_per_million": 0.0,
+          "output_per_million": 0.0,
+          "route": "managed-compute",
+          "source": "evidence/CHECKS.md#portal-checks (portal estimate from our test subscription); billing: https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+          "status": "Global A100 rate per GPU-hour shown by the test-subscription portal; UNVERIFIED against the pricing page, which loads Managed Compute prices dynamically. Lab 0 observed one A100 80 GB (evidence/lab00/managed-base-cost.json)"
+        }
+      },
+      "requests_sha256": "f49c2f81aea98b79591bb2affe687e93688745d46dddd70d941b176bfa1a2c13",
+      "run": "base-repeat",
+      "status": "provisional",
+      "training": {
+        "code": {
+          "fine_tuned_model": null,
+          "hyperparameters": {
+            "batch_size": 32,
+            "learning_rate_multiplier": 1.0,
+            "n_epochs": 1
+          },
+          "id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+          "model": "gpt-oss-20b-11",
+          "status": "pending"
+        },
+        "extract": {
+          "fine_tuned_model": null,
+          "hyperparameters": {
+            "batch_size": 32,
+            "learning_rate_multiplier": 1.0,
+            "n_epochs": 1
+          },
+          "id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+          "model": "gpt-oss-20b-11",
+          "status": "pending"
+        }
+      },
+      "variant": "base"
+    }
+  ],
+  "status": "provisional",
+  "training_curve": "not included; see W5 receipts, never reconstructed"
+}

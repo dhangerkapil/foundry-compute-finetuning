@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "validation-capture-and-cleanup-audit",
+  "operation_id": "a-extract-e3-t107",
+  "checked_at": "2026-12-16T06:57:28.768787+00:00",
+  "scope": "Read-only inspection of saved validation metadata, usage fields, hashes, terminal job logs and lifecycle source. No model calls, response-content grading, candidate verification, epoch selection, held-out access or live cloud checks were performed.",
+  "references": {
+    "registration": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-t107/registration.json",
+      "sha256": "d0d7333f0976b5b6a9872752bf0ce5ccb6ac8491dec5198e86a6669d5519c0a4"
+    },
+    "segment_plan": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-t107/segment-plan.json",
+      "sha256": "c759a46c857be07688bdc8aa7a9c64f77f6771f53f9c2ff0bffb78c06e552b18"
+    },
+    "segment_receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-t107/segment-receipt.json",
+      "sha256": "22e4327c68293d7438c15fe3328a9361a841038e6ed5698f9efa7a598eba18df"
+    },
+    "host_state": {
+      "path": "evidence/round3/measurement-hosts/a-extract-e3-t107/state.json",
+      "sha256": "f4b3fa4eac754328e7f54acddd0eeef7dcb86a89d39502de1124ebbdae51b2b2"
+    },
+    "guard_state": {
+      "path": "evidence/round3/measurement-hosts/a-extract-e3-t107/guard-state.json",
+      "sha256": "f67263ae2871d52e4f7f47001cc5c31aa17ea7eee37d6d56d7614c9128b15783"
+    },
+    "host_intent": {
+      "path": "evidence/round3/measurement-hosts/a-extract-e3-t107/intent.json",
+      "sha256": "064e9c82b90b121845ec87726178583b6a102f8d2c726522d014b941d02fe006"
+    },
+    "host_specification": {
+      "path": "evidence/round3/measurement-hosts/a-extract-e3-t107/spec.json",
+      "sha256": "6c62858ef41a13bd21ec6744b1a4345c8fe54c00b1bcff949a62b982941357c9"
+    },
+    "lifecycle_source": {
+      "path": "labs/round3/measurement_host.py",
+      "sha256": "fcd757fbadcd01e7f343c3b0f01fdeb1d0bd555fdf300b0f0d77d86ffe233af3"
+    },
+    "dated_prices": {
+      "path": "evidence/lab00/prices.json",
+      "sha256": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca"
+    }
+  },
+  "capture": {
+    "complete": true,
+    "required_new_responses": 301,
+    "saved_new_responses": 301,
+    "distinct_response_paths": 301,
+    "sample_response_counts": {
+      "0": 1,
+      "1": 300
+    },
+    "raw_reference_hashes_verified": 301,
+    "registration_artifact_hashes_verified": 642,
+    "mismatches": 0,
+    "candidate_verification": "Not performed by this audit; run the existing verification operation."
+  },
+  "jobs": [
+    {
+      "job_id": "J1872",
+      "role": "capture",
+      "status": "done",
+      "exit_code": 0,
+      "started_at": "2026-12-16T05:59:35+00:00",
+      "ended_at": "2026-12-16T06:35:36+00:00",
+      "elapsed_seconds": 2161,
+      "output_log_sha256": "fbc2c5cbb5653035c1b36fd74c5b9b56e364132fc497e489a39d44a3d93e1aed"
+    },
+    {
+      "job_id": "J1870",
+      "role": "owner",
+      "status": "failed",
+      "exit_code": 1,
+      "started_at": "2026-12-16T05:48:55+00:00",
+      "ended_at": "2026-12-16T06:35:54+00:00",
+      "elapsed_seconds": 2819,
+      "output_log_sha256": "5f50d187c6564503743a1a78dd1537eb70ba58e467a05ee014dfe58cb7584e03"
+    },
+    {
+      "job_id": "J1867",
+      "role": "guard",
+      "status": "done",
+      "exit_code": 0,
+      "started_at": "2026-12-16T05:43:34+00:00",
+      "ended_at": "2026-12-16T06:36:01+00:00",
+      "elapsed_seconds": 3146,
+      "output_log_sha256": "59598018842df9ec2ea649749dc45ae2c6b7c12adc52b34b20a4e4b9addc459a"
+    }
+  ],
+  "cleanup": {
+    "state": "deleted",
+    "public_and_local_state_byte_identical": true,
+    "guard_state": "closed",
+    "guard_owner_status": "deleted",
+    "delete_requested_at": "2026-12-16T06:35:48.143560+00:00",
+    "absence_observed_at": "2026-12-16T06:36:00.491716+00:00",
+    "immutable_delete_by": "2026-12-16T09:49:46.841708+00:00",
+    "basis": "Existing terminal lifecycle receipt records deployment absence; guard closed afterward. Capture success alone was not used as cleanup evidence."
+  },
+  "owner_failure": {
+    "job_id": "J1870",
+    "error_type": "ProcessLockBusy",
+    "preserved_as_failure": true,
+    "interpretation": "Concurrent cleanup contention is consistent with the source: owner finally invokes cleanup, and the guard invokes cleanup after stop; cleanup takes a nonblocking process lock. The log has no traceback, so the exact contended lock is not established. Guard cleanup success does not change the owner exit code."
+  },
+  "new_response_usage": {
+    "responses_with_complete_usage": 301,
+    "responses_missing_usage": 0,
+    "prompt_tokens": 1053049,
+    "completion_tokens": 440481,
+    "total_tokens": 1493530,
+    "price_key": "tuned",
+    "price_as_of": "2026-12-10",
+    "input_usd_per_million": 0.07,
+    "output_usd_per_million": 0.3,
+    "inference_estimate_usd": 0.20585773,
+    "estimate_basis": "Saved token usage priced using the existing dated tuned rates; not an invoice. The DeveloperTier-specific billing rate remains unverified. Historical responses and hosting are excluded."
+  }
+}

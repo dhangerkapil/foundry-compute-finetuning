@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "[WORKSPACE]\outputs\T83\q102_prepare.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "[WORKSPACE]\outputs\T83\q102_prepare.py", line 80, in main
+    value = chain.prepare(settings, cid, operation, root=ROOT)
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\validation_chain.py", line 574, in prepare
+    return _components(settings, cid, operation_id, root)["registration"]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\validation_chain.py", line 540, in _components
+    reader.finish()
+    ~~~~~~~~~~~~~^^
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\validation_chain.py", line 124, in finish
+    vr.committed_dependencies(self.root, self.files)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\validation_resume.py", line 102, in committed_dependencies
+    raise ValueError("Committed continuation dependency bytes differ")
+ValueError: Committed continuation dependency bytes differ

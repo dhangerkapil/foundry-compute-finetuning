@@ -1,0 +1,24 @@
+{
+  "task": "T83",
+  "group_id": "q102-cont3-20261214",
+  "config_sha256": "e144d045982d7a324e905a037470c7d0684d7272bb905f325226acba13ca108c",
+  "started_at": "2026-12-15T06:42:10.565132+00:00",
+  "automatic_retry": false,
+  "status": "failed",
+  "candidates": [],
+  "error_type": "ValueError",
+  "failure_diagnostic": {
+    "error_type": "ValueError",
+    "message": "Fill these .env values: FOUNDRY_PROJECT_ENDPOINT, AZURE_OPENAI_ENDPOINT, AZURE_RESOURCE_GROUP, FOUNDRY_ACCOUNT_NAME, FOUNDRY_PROJECT_NAME, AZURE_LOCATION",
+    "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\q102_continue_group.py\", line 285, in main\n    settings = Settings.load(capture.env_file_path(row[\"env_file\"], root=root))\n  File \"[REDACTED]\\harness\\fsi_ft\\config.py\", line 45, in load\n    raise ValueError(\"Fill these .env values: \" + \", \".join(missing))\nValueError: Fill these .env values: FOUNDRY_PROJECT_ENDPOINT, AZURE_OPENAI_ENDPOINT, AZURE_RESOURCE_GROUP, FOUNDRY_ACCOUNT_NAME, FOUNDRY_PROJECT_NAME, AZURE_LOCATION\n",
+    "redacted": true,
+    "raw_diagnostic_written": false,
+    "qualified_error_type": "builtins.ValueError",
+    "errno": null,
+    "winerror": null,
+    "touched_paths": {},
+    "traceback_locals_captured": false
+  },
+  "finished_at": "2026-12-15T06:42:10.568251+00:00",
+  "updated_at": "2026-12-15T06:42:10.568260+00:00"
+}

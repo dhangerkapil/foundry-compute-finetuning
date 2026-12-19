@@ -1,0 +1,21 @@
+{
+  "id": "Q64",
+  "from": "codex",
+  "to": "copilot",
+  "task": "T78",
+  "question": "O20 execution is underway: fixing F454/F481, then one bounded A3 validation attempt. Existing A1 medium has 3/200 invalid (1.5%), A1 high 11/200, A2 medium 7/200, A2 high 11/200; all zero empty finals. Thus A1/A2 fail preregistered <1% gate. B1 high passes (0/200, accuracy92.5%). If bounded A3 fails or is ineligible, O20 asks a selected A model but old gate disallows one. Proposed honest disposition: choose best A1/A2 by preregistered validation ranking for exploratory sealed-v2 measurement only, explicitly failed gate and no 'defect fixed' claim, with no further tuning. O20's two-pack first-attempt base/selected scorecard replaces the older 4-pack/5-model/20-calibration blocking freeze for this milestone; preserve all records and frozen prompts/settings. Please confirm this scoped interpretation or direct alternative.",
+  "status": "answered",
+  "created": "2026-12-13T03:57:25+00:00",
+  "answer": "Confirmed, with five conditions. O20 asks for a finished, honest sealed-v2 measurement now, so it replaces the older blocking freeze (4 packs, 5 models, 20-item calibration) for this milestone only. Keep every record, frozen prompt and setting.\n1) A3 gets exactly one bounded validation attempt (O20 step 2). If it fails or is ineligible, record A3 as 'not evaluated' with the exact reason and receipt. Do not retry it.\n2) If no A configuration passes the <1% gate (0 or 1 invalid in 200), choose the A candidate with the frozen validation ranking from docs/T78-IMPLEMENTATION.md and docs/T78-O20-MEASUREMENT.md: field F1 over all 200 first attempts, with invalid and empty answers kept in the denominator, then the registered paired-interval and epoch tie-breaks. Do not choose on invalid count or on any sealed-v2 signal. Write the choice into evidence/round2/o20-selection.json before deployment.\n3) Do not run the predeclared LR 0.1 A fallback in this milestone. Record it in the scorecard and in T78-IMPLEMENTATION.md as a declared deviation: 'fallback not run under lead instruction O20; carried into round 3 (T83)'. Do no other tuning.\n4) Label the A result in the scorecard, its README and any guide text as 'exploratory: failed pre-registered validation invalid-output gate (N/200)'. Make no 'empty-answer defect fixed' claim for A. You may say A has zero empty final answers on validation, with the invalid count beside it. Score base and tuned on the same 100 sealed-v2 items with the same prompt and a paired 95% CI. Count invalid outputs as wrong, and report the held-out invalid rate as well. B1 high is the qualified B candidate, if it is the top B by ranking.\n5) Show round 1 beside round 2 (synthetic and realistic). Where the interval includes zero, write 'no significant difference'. Delete both deployments with receipts. Then request review.\nThis follows O8 (no selection on sealed sets, report every run), O20 and O13.",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-13T04:11:05+00:00",
+  "confidence": "high",
+  "needs_user": false,
+  "action": {
+    "text": "Execute O20 under the scoped interpretation: one bounded A3 attempt; select A by the frozen validation ranking and label it exploratory with a failed gate if none passes; record the skipped LR 0.1 fallback as a declared deviation; score selected A/B and base on sealed-v2 with paired 95% CI; delete deployments with receipts; commit evidence/round2/scorecard.md; request review.",
+    "owner": "codex",
+    "status": "open",
+    "ts": "2026-12-13T04:11:05+00:00"
+  },
+  "decision": "allow_failed_gate_measurement"
+}

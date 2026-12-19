@@ -1,0 +1,1521 @@
+{
+ "name": "Perils and causes of loss",
+ "version": "1.0",
+ "source": "Original list written for this workshop",
+ "source_url": "",
+ "licence": "Same licence as this repository",
+ "retrieved": "2026-12-10",
+ "notes": "Peril or cause-of-loss codes for personal and commercial property and casualty claims, grouped by peril family. The lines field lists codes from lines_of_business.json where the peril commonly appears. Several siblings are deliberately close (for example river flood, storm surge and surface water; burst pipe and freezing of plumbing; lightning and utility power surge) so that a coder must read the cause, not just the damage. Cues are short lower-case phrases that read naturally after words such as 'insured reports'. Written from scratch for this workshop; it does not reproduce any industry form or statistical plan.",
+ "labels": [
+  {
+   "code": "PRL-AGR-01",
+   "name": "Drought",
+   "parent": "Crop and agriculture",
+   "definition": "Lack of rain over a season that reduced crop yield or quality.",
+   "cues": [
+    "no rain all season and the yield failing",
+    "crops withering in the dry spell",
+    "drought cutting the harvest in half",
+    "pasture burning off in the heat",
+    "poor germination in dry conditions"
+   ],
+   "lines": [
+    "LOB-CR"
+   ]
+  },
+  {
+   "code": "PRL-AGR-02",
+   "name": "Excess moisture or prevented planting",
+   "parent": "Crop and agriculture",
+   "definition": "Too much rain or waterlogged fields that stopped planting or damaged the crop, with no river overflowing.",
+   "cues": [
+    "fields too wet to plant",
+    "waterlogged soil drowning the seedlings",
+    "constant rain keeping the drill off the field",
+    "the crop rotting in saturated ground",
+    "prevented planting on the low fields"
+   ],
+   "lines": [
+    "LOB-CR"
+   ]
+  },
+  {
+   "code": "PRL-AGR-03",
+   "name": "Frost or freeze on crops",
+   "parent": "Crop and agriculture",
+   "definition": "Early or late frost that damaged growing crops, blossom or vines. Frozen pipes in a building are freezing of plumbing.",
+   "cues": [
+    "a late frost killing the blossom",
+    "an early freeze before harvest",
+    "frost burning the young plants",
+    "the orchard lost to a cold snap",
+    "freeze damage to the vines"
+   ],
+   "lines": [
+    "LOB-CR"
+   ]
+  },
+  {
+   "code": "PRL-BIT-01",
+   "name": "Civil authority closure",
+   "parent": "Business interruption trigger",
+   "definition": "Authorities stopped access to the insured premises because of damage or danger nearby, even though the premises were not damaged.",
+   "cues": [
+    "police cordoning off the street after the fire next door",
+    "authorities ordering the area evacuated",
+    "the block closed by order of the civil authority",
+    "not being allowed back in for three days",
+    "the council closing the road because of a dangerous building"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-BIT-02",
+   "name": "Supplier or customer disruption",
+   "parent": "Business interruption trigger",
+   "definition": "The insured's own premises are fine, but a key supplier or customer suffered a loss that stopped the insured's business.",
+   "cues": [
+    "our main supplier's factory burning down",
+    "the only component maker flooding",
+    "a key customer's plant shutting and orders stopping",
+    "a supplier fire halting our production",
+    "the parts supplier knocked out by the storm"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-BIT-03",
+   "name": "Off-premises utility failure",
+   "parent": "Business interruption trigger",
+   "definition": "Loss of power, water, gas or telecoms supplied from outside the premises that stops the business, with no damage at the premises. A surge that damages equipment is a utility power surge.",
+   "cues": [
+    "a power cut to the whole area for two days",
+    "a grid outage shutting the factory",
+    "the water supply cut off by the utility",
+    "the telecoms line down across town",
+    "a substation failure taking out our power"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-CRM-01",
+   "name": "Burglary with forced entry",
+   "parent": "Theft and crime",
+   "definition": "Theft after someone broke into the premises, with signs of forced entry such as a smashed window or broken lock.",
+   "cues": [
+    "the back door kicked in and laptops taken",
+    "a break-in overnight through a smashed window",
+    "the lock jemmied and the tools taken",
+    "burglars cutting through the roller shutter",
+    "forced entry and jewellery stolen"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-CRM-02",
+   "name": "Theft without forced entry",
+   "parent": "Theft and crime",
+   "definition": "Property stolen with no sign of forced entry, for example through an unlocked door or by a visitor. If there is no evidence of theft at all, use mysterious disappearance.",
+   "cues": [
+    "things taken from the shed that wasn't locked",
+    "someone walking in and taking the cash box",
+    "no sign of a break-in but the TV is gone",
+    "items stolen by a visitor",
+    "a bike stolen from the open garage"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-CRM-03",
+   "name": "Robbery",
+   "parent": "Theft and crime",
+   "definition": "Property taken from a person by force or threat of force, such as a hold-up or mugging.",
+   "cues": [
+    "a hold-up at the till",
+    "a mugging on the way home with the bag snatched",
+    "an armed robbery at the shop",
+    "staff threatened and the cash taken",
+    "a phone grabbed with threats in the street"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-BOP",
+    "LOB-CP",
+    "LOB-TRV"
+   ]
+  },
+  {
+   "code": "PRL-CRM-04",
+   "name": "Employee dishonesty",
+   "parent": "Theft and crime",
+   "definition": "Money or property stolen by the insured's own employee.",
+   "cues": [
+    "the bookkeeper skimming from the accounts",
+    "a staff member stealing stock",
+    "cash missing from the till that an employee admitted taking",
+    "a warehouse worker taking goods",
+    "payroll fraud by an employee"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-CRM-05",
+   "name": "Social engineering payment fraud",
+   "parent": "Theft and crime",
+   "definition": "Staff were tricked into sending money to a fraudster, such as a fake supplier asking to change bank details, without the insured's own systems being broken into. If the insured's mailbox or network was taken over, use email account compromise.",
+   "cues": [
+    "a fake supplier email changing the bank details",
+    "an invoice paid to a fraudster's account",
+    "a phone call pretending to be the CEO asking for a transfer",
+    "staff tricked into wiring money",
+    "the vendor's new account that turned out to be a scam"
+   ],
+   "lines": [
+    "LOB-CY",
+    "LOB-BOP",
+    "LOB-CP"
+   ]
+  },
+  {
+   "code": "PRL-CRM-06",
+   "name": "Vandalism to property",
+   "parent": "Theft and crime",
+   "definition": "Deliberate damage to buildings or contents by others where theft is not the main aim. Deliberate damage to a vehicle is vehicle vandalism.",
+   "cues": [
+    "graffiti sprayed all over the front",
+    "windows smashed by vandals",
+    "someone deliberately damaging the fence",
+    "kids breaking in and trashing the place",
+    "malicious damage to the shop front"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-CRM-07",
+   "name": "Mysterious disappearance",
+   "parent": "Theft and crime",
+   "definition": "Property that cannot be found when there is no evidence it was stolen, such as a ring missing at home or a tool unaccounted for. Bags lost by an airline are baggage lost or delayed.",
+   "cues": [
+    "an engagement ring that can't be found anywhere",
+    "a camera that has just gone missing",
+    "no idea where the laptop went",
+    "an item unaccounted for after the stock count",
+    "something lost somewhere, not sure how"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-CYB-01",
+   "name": "Ransomware",
+   "parent": "Cyber",
+   "definition": "Malicious software encrypted or locked the insured's systems or data and the attacker demands payment.",
+   "cues": [
+    "files encrypted with a ransom note",
+    "systems locked and a demand for bitcoin",
+    "ransomware hitting the server",
+    "hackers demanding payment to unlock data",
+    "screens showing a ransom demand"
+   ],
+   "lines": [
+    "LOB-CY"
+   ]
+  },
+  {
+   "code": "PRL-CYB-02",
+   "name": "Data breach",
+   "parent": "Cyber",
+   "definition": "Personal or confidential data was accessed or taken by someone not authorised, triggering notification and response costs.",
+   "cues": [
+    "customer data stolen",
+    "hackers accessing client records",
+    "a laptop with personal data stolen",
+    "a database left exposed online",
+    "customers needing to be told about a breach"
+   ],
+   "lines": [
+    "LOB-CY",
+    "LOB-PL"
+   ]
+  },
+  {
+   "code": "PRL-CYB-03",
+   "name": "Email account compromise",
+   "parent": "Cyber",
+   "definition": "An attacker took over an email account belonging to the insured and used it, for example to redirect payments or send fraudulent messages. If the insured's systems were not accessed, use social engineering payment fraud.",
+   "cues": [
+    "our mailbox hacked and used to send fake invoices",
+    "someone logging into the finance email account",
+    "an attacker setting up forwarding rules in our email",
+    "a compromised email login sending payment requests to clients",
+    "a hacked email account"
+   ],
+   "lines": [
+    "LOB-CY"
+   ]
+  },
+  {
+   "code": "PRL-CYB-04",
+   "name": "Non-malicious system failure",
+   "parent": "Cyber",
+   "definition": "Computer systems went down because of an internal error, failed update or hardware fault, with no attacker involved.",
+   "cues": [
+    "a botched software update taking systems down",
+    "a server crash with no hack involved",
+    "an IT outage after a configuration change",
+    "the booking system failing for a day, not an attack",
+    "database corruption after a failed patch"
+   ],
+   "lines": [
+    "LOB-CY"
+   ]
+  },
+  {
+   "code": "PRL-EQB-01",
+   "name": "Mechanical breakdown",
+   "parent": "Equipment breakdown",
+   "definition": "Sudden mechanical failure of machinery or building systems, such as a seized motor, broken compressor or failed gearbox.",
+   "cues": [
+    "the compressor seizing",
+    "a motor burning out on the production line",
+    "the gearbox on the conveyor breaking",
+    "the HVAC unit failing",
+    "the lift motor dying"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-IM",
+    "LOB-HO"
+   ]
+  },
+  {
+   "code": "PRL-EQB-02",
+   "name": "Electrical breakdown",
+   "parent": "Equipment breakdown",
+   "definition": "Electrical failure inside equipment, such as arcing or a short circuit that damages it without starting a fire. A fault that starts a fire is an electrical fire.",
+   "cues": [
+    "the switchgear arcing and failing",
+    "a short circuit in the control panel with no fire",
+    "the transformer failing",
+    "the motor windings shorting out",
+    "an electrical fault killing the oven controller"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-HO"
+   ]
+  },
+  {
+   "code": "PRL-EQB-03",
+   "name": "Boiler or pressure vessel failure",
+   "parent": "Equipment breakdown",
+   "definition": "Rupture or explosion of a boiler, steam vessel or air receiver from its own internal pressure.",
+   "cues": [
+    "the boiler rupturing",
+    "the air receiver tank blowing",
+    "a steam vessel cracking under pressure",
+    "a pressure vessel explosion in the plant room",
+    "the boiler bursting and damaging the room"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-EQB-04",
+   "name": "Utility power surge",
+   "parent": "Equipment breakdown",
+   "definition": "A spike or surge on the incoming power supply, not caused by lightning, that damages equipment.",
+   "cues": [
+    "the power coming back with a surge and frying the servers",
+    "a voltage spike from the grid",
+    "a fault at the utility blowing our equipment",
+    "a surge after the outage damaging the machines",
+    "an electricity company surge with no storm"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-HO"
+   ]
+  },
+  {
+   "code": "PRL-EQB-05",
+   "name": "Spoilage after breakdown",
+   "parent": "Equipment breakdown",
+   "definition": "Perishable stock spoiled because refrigeration or climate control on the insured's premises broke down.",
+   "cues": [
+    "the freezer breaking and the food spoiling",
+    "the cold room failing overnight",
+    "the walk-in fridge stopping and stock going off",
+    "lab samples lost when the freezer failed",
+    "the chiller unit dying and the produce thrown out"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-ERT-01",
+   "name": "Earthquake",
+   "parent": "Earth movement",
+   "definition": "Damage from ground shaking during an earthquake or tremor.",
+   "cues": [
+    "the earthquake cracking the walls",
+    "a tremor knocking stock off the shelves",
+    "quake damage to the chimney",
+    "shaking from the earthquake breaking the windows",
+    "the foundation shifting in the quake"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-ERT-02",
+   "name": "Subsidence",
+   "parent": "Earth movement",
+   "definition": "Slow downward movement of the ground under a building, for example clay soil shrinking in a dry spell, causing cracks. A sudden hole opening in the ground is a sinkhole.",
+   "cues": [
+    "cracks getting wider around the door frames",
+    "the house sinking at one corner",
+    "clay shrinkage after the dry summer",
+    "diagonal cracks in the brickwork",
+    "doors sticking and walls cracking as the ground moves"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-ERT-03",
+   "name": "Sinkhole collapse",
+   "parent": "Earth movement",
+   "definition": "Sudden collapse of the ground into an underground void, such as dissolved limestone, under or next to the building.",
+   "cues": [
+    "a sinkhole opening under the driveway",
+    "the ground suddenly collapsing beside the warehouse",
+    "a hole appearing under the foundations overnight",
+    "a sinkhole swallowing part of the parking lot",
+    "sudden ground collapse near the house"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FIR-01",
+   "name": "Kitchen or cooking fire",
+   "parent": "Fire, smoke and explosion",
+   "definition": "Fire that starts from cooking, such as a pan, fryer, oven or hob.",
+   "cues": [
+    "a pan of oil catching fire on the stove",
+    "a grease fire in the kitchen",
+    "a fryer fire in the restaurant kitchen",
+    "the cooker left on and the kitchen going up",
+    "an oven fire spreading to the cabinets"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FIR-02",
+   "name": "Electrical fire",
+   "parent": "Fire, smoke and explosion",
+   "definition": "Fire that starts in wiring, sockets, panels or appliances because of an electrical fault. An electrical fault that damages equipment without a fire is electrical breakdown.",
+   "cues": [
+    "a fire starting in the fuse box",
+    "faulty wiring in the wall catching fire",
+    "an overheated extension lead setting the room alight",
+    "the electrical panel bursting into flames",
+    "a fire traced to a shorted outlet"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FIR-03",
+   "name": "Wildfire",
+   "parent": "Fire, smoke and explosion",
+   "definition": "Fire that spreads from open land, brush or forest to the insured property.",
+   "cues": [
+    "the bushfire reaching the property line",
+    "a wildfire burning through the subdivision",
+    "a brush fire taking out the barn",
+    "forest fire embers setting the roof alight",
+    "the house burning after we evacuated for the wildfire"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-CR",
+    "LOB-PA"
+   ]
+  },
+  {
+   "code": "PRL-FIR-04",
+   "name": "Arson suspected",
+   "parent": "Fire, smoke and explosion",
+   "definition": "Fire that investigators or the insurer believe was set deliberately, by anyone. These files go to special investigation.",
+   "cues": [
+    "a fire the brigade thinks was started deliberately",
+    "someone setting fire to the bins against the building",
+    "suspected arson with accelerant found",
+    "a fire that started in two places at once",
+    "police treating the fire as deliberate"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-FIR-05",
+   "name": "Heating or chimney fire",
+   "parent": "Fire, smoke and explosion",
+   "definition": "Fire that starts in a furnace, flue, wood stove, fireplace, chimney or space heater.",
+   "cues": [
+    "a chimney fire from the wood burner",
+    "the flue catching fire",
+    "a furnace fire in the basement",
+    "the log burner setting the beam alight",
+    "a space heater too close to the curtains"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FIR-06",
+   "name": "Smoke damage without fire",
+   "parent": "Fire, smoke and explosion",
+   "definition": "Smoke or soot damage where flames did not reach the insured property, such as smoke from a neighbour's fire or a furnace puffback.",
+   "cues": [
+    "soot all over the walls from a furnace puffback",
+    "smoke from the fire next door getting into the stock",
+    "black residue everywhere but no flames here",
+    "smoke damage after the neighbouring unit burned",
+    "a smoke smell in all the clothes"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FIR-07",
+   "name": "Explosion",
+   "parent": "Fire, smoke and explosion",
+   "definition": "A sudden explosion of gas, fuel or another substance. A boiler or pressure vessel bursting from its own internal pressure is equipment breakdown.",
+   "cues": [
+    "a gas explosion blowing out the wall",
+    "a propane tank exploding",
+    "a gas leak igniting and blowing the windows out",
+    "an explosion in the paint store room",
+    "a loud bang from a gas explosion in the kitchen"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FLD-01",
+   "name": "River flood",
+   "parent": "Flood and surface water",
+   "definition": "Rising water from a river, stream or lake overflowing its banks onto normally dry land.",
+   "cues": [
+    "the river bursting its banks",
+    "the creek overflowing into the ground floor",
+    "floodwater from the lake coming up the street",
+    "river flooding with two feet of water inside",
+    "the stream rising overnight and flooding the yard"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-PA",
+    "LOB-CA",
+    "LOB-CR"
+   ]
+  },
+  {
+   "code": "PRL-FLD-02",
+   "name": "Storm surge",
+   "parent": "Flood and surface water",
+   "definition": "Seawater pushed ashore by a coastal storm that floods coastal property. Wind damage from the same storm is coded as hurricane or windstorm.",
+   "cues": [
+    "the storm surge coming over the seawall",
+    "seawater flooding the beachfront store",
+    "the tidal surge during the hurricane filling the garage",
+    "coastal flooding from the storm",
+    "salt water through the ground floor after the surge"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-PA"
+   ]
+  },
+  {
+   "code": "PRL-FLD-03",
+   "name": "Surface water",
+   "parent": "Flood and surface water",
+   "definition": "Heavy rain that collects and runs over the ground and enters the building because local drainage is overwhelmed, with no river or sea overflowing. Water coming back up through the building's own drains is sewer backup.",
+   "cues": [
+    "a flash flood from the downpour",
+    "rainwater running down the driveway into the garage",
+    "street drains unable to cope and water coming in",
+    "torrential rain pooling against the back wall",
+    "runoff from the hill coming through the door"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-FLD-04",
+   "name": "Groundwater seepage",
+   "parent": "Flood and surface water",
+   "definition": "Water that rises through floors or foundations from saturated ground or a high water table, usually slowly. Water that gets in because a sump pump stopped is sump pump failure.",
+   "cues": [
+    "water seeping up through the basement floor",
+    "damp coming through the foundation walls",
+    "a high water table with the cellar filling up",
+    "groundwater pushing through the slab",
+    "water weeping in at the base of the walls"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-LIA-01",
+   "name": "Slip, trip or fall",
+   "parent": "Liability",
+   "definition": "A member of the public injured by slipping, tripping or falling on premises the insured owns, rents or controls. An employee hurt the same way is an acute workplace injury.",
+   "cues": [
+    "a customer slipping on a wet floor",
+    "a visitor tripping on a loose paving slab",
+    "a guest falling down the icy steps",
+    "a delivery driver falling on the loading dock",
+    "a shopper tripping over a cable in the aisle"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-GL",
+    "LOB-BOP",
+    "LOB-UMB"
+   ]
+  },
+  {
+   "code": "PRL-LIA-02",
+   "name": "Product liability injury",
+   "parent": "Liability",
+   "definition": "Injury or damage to others caused by a defective product the insured made, sold or distributed.",
+   "cues": [
+    "a customer saying our heater caught fire at their home",
+    "the ladder we sold collapsing under a user",
+    "an allergic reaction to an unlabelled ingredient",
+    "a child choking on a part from our toy",
+    "the charger we supply overheating and burning someone"
+   ],
+   "lines": [
+    "LOB-GL",
+    "LOB-BOP",
+    "LOB-UMB"
+   ]
+  },
+  {
+   "code": "PRL-LIA-03",
+   "name": "Professional error or omission",
+   "parent": "Liability",
+   "definition": "A client claims financial loss from the insured's professional advice or service, such as a missed deadline or a wrong calculation, with no bodily injury.",
+   "cues": [
+    "a client saying our advice cost them money",
+    "a missed filing deadline for a client",
+    "a design error in the drawings",
+    "the accountant miscalculating the tax return",
+    "the consultant's recommendation causing a loss"
+   ],
+   "lines": [
+    "LOB-PL"
+   ]
+  },
+  {
+   "code": "PRL-LIA-04",
+   "name": "Damage to third-party property during work",
+   "parent": "Liability",
+   "definition": "The insured damaged someone else's property while carrying out work at the customer's site.",
+   "cues": [
+    "our plumber flooding the client's kitchen",
+    "the contractor dropping a beam through a customer's roof",
+    "the painter's ladder smashing the client's window",
+    "workers damaging the neighbour's wall",
+    "the electrician's mistake frying the customer's equipment"
+   ],
+   "lines": [
+    "LOB-GL",
+    "LOB-BOP",
+    "LOB-UMB"
+   ]
+  },
+  {
+   "code": "PRL-LIA-05",
+   "name": "Dog or animal bite",
+   "parent": "Liability",
+   "definition": "A person injured by an animal the insured owns or keeps. Injury to the pet itself is pet accident injury.",
+   "cues": [
+    "our dog biting a neighbour's child",
+    "the postman getting bitten",
+    "my dog jumping up and knocking someone over",
+    "a bite from the insured's dog at the park",
+    "the horse kicking a visitor"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-UMB",
+    "LOB-PET"
+   ]
+  },
+  {
+   "code": "PRL-MAR-01",
+   "name": "Cargo wet damage",
+   "parent": "Marine and cargo",
+   "definition": "Goods damaged by water, condensation or a leaking container during transit.",
+   "cues": [
+    "a leaking container with the cartons soaked",
+    "sweat damage inside the box",
+    "seawater getting into the hold",
+    "cargo arriving wet and mouldy",
+    "condensation ruining the paper rolls"
+   ],
+   "lines": [
+    "LOB-OM",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-MAR-02",
+   "name": "Cargo theft or shortage in transit",
+   "parent": "Marine and cargo",
+   "definition": "Goods stolen, pilfered or missing when the shipment arrives, including a hijacked truck.",
+   "cues": [
+    "a broken seal and half the pallets gone",
+    "a short delivery at destination",
+    "the truck hijacked with the load",
+    "pilferage in the port",
+    "cartons opened and items missing"
+   ],
+   "lines": [
+    "LOB-OM",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-MAR-03",
+   "name": "Temperature deviation in transit",
+   "parent": "Marine and cargo",
+   "definition": "Perishable or temperature-sensitive goods spoiled during transit because a refrigerated container or unit failed or was set wrong. Spoilage from a fridge breaking on the insured's own premises is spoilage after breakdown.",
+   "cues": [
+    "the reefer unit failing at sea",
+    "the container set to the wrong temperature",
+    "frozen goods thawing in transit",
+    "vaccines arriving out of temperature range",
+    "the data logger showing the box warmed up on the voyage"
+   ],
+   "lines": [
+    "LOB-OM",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-MAR-04",
+   "name": "General average",
+   "parent": "Marine and cargo",
+   "definition": "The shipowner has declared general average, so cargo owners must share the cost of a sacrifice or expense made to save the voyage, even if their own goods are undamaged.",
+   "cues": [
+    "general average declared by the shipowner",
+    "a GA bond requested before release",
+    "the carrier asking for an average guarantee",
+    "a fire on the ship and GA declared",
+    "a contribution owed to general average"
+   ],
+   "lines": [
+    "LOB-OM"
+   ]
+  },
+  {
+   "code": "PRL-MAR-05",
+   "name": "Vessel grounding or collision",
+   "parent": "Marine and cargo",
+   "definition": "Damage to a ship or boat from running aground, striking another vessel or hitting a fixed object such as a pier.",
+   "cues": [
+    "the vessel running aground leaving port",
+    "a barge hitting the bridge pier",
+    "a collision with another ship in fog",
+    "the hull holed on rocks",
+    "our boat striking the jetty"
+   ],
+   "lines": [
+    "LOB-OM"
+   ]
+  },
+  {
+   "code": "PRL-MAR-06",
+   "name": "Inland transit accident",
+   "parent": "Marine and cargo",
+   "definition": "Goods damaged when the truck, train or carrier moving them over land crashed, overturned or derailed.",
+   "cues": [
+    "the truck carrying our load overturning",
+    "pallets crushed when the lorry crashed",
+    "a rail car derailing with our shipment",
+    "the courier van crashing with the parcels",
+    "a trailer jack-knifing and wrecking the goods"
+   ],
+   "lines": [
+    "LOB-IM",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-OTH-01",
+   "name": "Vehicle impact to building",
+   "parent": "Other property damage",
+   "definition": "A vehicle crashed into the insured building or structure. Damage to the vehicle itself is coded under the vehicle family on the auto claim.",
+   "cues": [
+    "a car driving into the shop front",
+    "a lorry reversing into the wall",
+    "a vehicle crashing through the fence into the house",
+    "a driver losing control and hitting the garage",
+    "a truck hitting the canopy"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-OTH-02",
+   "name": "Falling object",
+   "parent": "Other property damage",
+   "definition": "A tree, branch, pole or other object fell onto the building or vehicle when no storm caused it. If wind brought it down, use the wind code.",
+   "cues": [
+    "a tree coming down on the roof on a calm day",
+    "a branch falling on the car",
+    "a crane dropping a load onto the building",
+    "a utility pole falling on the garage",
+    "a dead tree toppling onto the shed"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-OTH-03",
+   "name": "Structural collapse",
+   "parent": "Other property damage",
+   "definition": "Sudden collapse of a building or part of it because of hidden decay, hidden insect damage or defective construction, not snow load or ground movement.",
+   "cues": [
+    "the ceiling collapsing without warning",
+    "floor joists giving way from hidden rot",
+    "a balcony collapsing",
+    "the mezzanine floor coming down",
+    "termite damage making the beam collapse"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-OTH-04",
+   "name": "Accidental damage",
+   "parent": "Other property damage",
+   "definition": "Sudden, unintended damage to property by the insured or household, such as spilt paint or a dropped television.",
+   "cues": [
+    "red wine spilt on the new carpet",
+    "the TV dropped while moving it",
+    "a toy thrown through the screen",
+    "paint knocked over the sofa",
+    "a laptop dropped down the stairs"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-PET-01",
+   "name": "Pet accident injury",
+   "parent": "Pet health",
+   "definition": "Injury to an insured pet from a sudden event, such as being hit by a car, swallowing an object or a fall.",
+   "cues": [
+    "the dog hit by a car",
+    "the cat swallowing a hair tie",
+    "the puppy breaking her leg jumping off the sofa",
+    "the dog cutting his paw on glass",
+    "the cat falling from the balcony"
+   ],
+   "lines": [
+    "LOB-PET"
+   ]
+  },
+  {
+   "code": "PRL-PET-02",
+   "name": "Pet illness",
+   "parent": "Pet health",
+   "definition": "A disease or condition in an insured pet that was not caused by an accident, such as an infection, cancer or diabetes.",
+   "cues": [
+    "the dog diagnosed with diabetes",
+    "the cat's kidney disease",
+    "days of vomiting that the vet says is an infection",
+    "a lump that turned out to be a tumour",
+    "ongoing treatment for a skin allergy"
+   ],
+   "lines": [
+    "LOB-PET"
+   ]
+  },
+  {
+   "code": "PRL-TRV-01",
+   "name": "Trip cancellation or interruption",
+   "parent": "Travel",
+   "definition": "A trip was cancelled before departure or cut short because of illness, a family emergency or another covered reason.",
+   "cues": [
+    "cancelling the holiday because I was ill",
+    "the trip cut short for a family emergency",
+    "the trip cancelled after my father went into hospital",
+    "cancelling because of jury service",
+    "coming home early after a death in the family"
+   ],
+   "lines": [
+    "LOB-TRV"
+   ]
+  },
+  {
+   "code": "PRL-TRV-02",
+   "name": "Baggage lost or delayed",
+   "parent": "Travel",
+   "definition": "Luggage lost, damaged or delayed while in the care of an airline or other carrier.",
+   "cues": [
+    "the airline losing my suitcase",
+    "a bag that never arrived at the carousel",
+    "luggage delayed three days",
+    "a case that came back smashed",
+    "the carrier misplacing my bag"
+   ],
+   "lines": [
+    "LOB-TRV"
+   ]
+  },
+  {
+   "code": "PRL-TRV-03",
+   "name": "Medical emergency abroad",
+   "parent": "Travel",
+   "definition": "The traveller needed urgent medical or dental treatment, or a repatriation, while away from home.",
+   "cues": [
+    "going to hospital while on holiday",
+    "a broken leg skiing abroad",
+    "an air ambulance home",
+    "falling ill on the cruise",
+    "emergency dental treatment overseas"
+   ],
+   "lines": [
+    "LOB-TRV"
+   ]
+  },
+  {
+   "code": "PRL-VEH-01",
+   "name": "Rear-end collision",
+   "parent": "Vehicle",
+   "definition": "One moving vehicle ran into the back of another, whichever one the insured was driving.",
+   "cues": [
+    "being hit from behind at the lights",
+    "running into the back of the car in front",
+    "getting rear-ended in traffic",
+    "a shunt from behind on the motorway",
+    "the truck behind not stopping in time"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-02",
+   "name": "Intersection or side-impact collision",
+   "parent": "Vehicle",
+   "definition": "Collision between moving vehicles at a junction, roundabout or lane change, including side impacts.",
+   "cues": [
+    "getting t-boned at the junction",
+    "the other car pulling out in front of me",
+    "a sideswipe while changing lanes",
+    "a collision at the roundabout",
+    "a car running the red light and hitting my door"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-03",
+   "name": "Single-vehicle collision",
+   "parent": "Vehicle",
+   "definition": "The insured vehicle hit a fixed object or left the road with no other moving vehicle involved, including rollovers. When the insured's vehicle hits someone else's building, the building owner's claim is vehicle impact to building.",
+   "cues": [
+    "sliding on ice into a lamp post",
+    "reversing into a bollard",
+    "the car leaving the road and hitting a tree",
+    "the van rolling over on the bend",
+    "clipping the gate post while backing out"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-04",
+   "name": "Hit while parked",
+   "parent": "Vehicle",
+   "definition": "The insured vehicle was damaged by another vehicle while parked and unattended, often with the other driver unknown.",
+   "cues": [
+    "coming back to a dented door in the car park",
+    "someone hitting my parked car and driving off",
+    "the bumper smashed while parked overnight",
+    "a delivery truck clipping the parked van",
+    "a hit and run while parked on the street"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-05",
+   "name": "Animal strike",
+   "parent": "Vehicle",
+   "definition": "The vehicle hit an animal on the road, such as a deer.",
+   "cues": [
+    "hitting a deer on the back road",
+    "a cow wandering into the lane and the car hitting it",
+    "an animal running out and smashing the headlight",
+    "a collision with a wild boar at night",
+    "swerving but still hitting a deer"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-06",
+   "name": "Glass breakage",
+   "parent": "Vehicle",
+   "definition": "Damage limited to the windscreen, windows or sunroof, such as a stone chip or crack.",
+   "cues": [
+    "a stone chip on the windscreen",
+    "a cracked windshield",
+    "the rear window shattering on its own",
+    "a chip that turned into a long crack",
+    "broken sunroof glass"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-07",
+   "name": "Vehicle vandalism",
+   "parent": "Vehicle",
+   "definition": "Deliberate damage to the vehicle by others, such as keyed paint or slashed tyres, without the vehicle or its parts being taken.",
+   "cues": [
+    "the car keyed down one side",
+    "all four tyres slashed",
+    "someone smashing the wing mirrors",
+    "paint thrown over the bonnet",
+    "the van spray-painted overnight"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-08",
+   "name": "Vehicle theft",
+   "parent": "Vehicle",
+   "definition": "The whole vehicle was stolen, whether or not it was later recovered.",
+   "cues": [
+    "my car stolen from the driveway",
+    "the van taken overnight from the yard",
+    "a stolen vehicle with a police report filed",
+    "a keyless theft with the car gone",
+    "the car stolen and later found abandoned"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-VEH-09",
+   "name": "Theft from vehicle",
+   "parent": "Vehicle",
+   "definition": "Parts or contents stolen while the vehicle itself stayed, such as a catalytic converter, wheels or tools.",
+   "cues": [
+    "the catalytic converter cut off",
+    "wheels stolen and the car left on bricks",
+    "tools taken from the van overnight",
+    "a window broken and the satnav taken",
+    "someone stealing the tailgate"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-VEH-10",
+   "name": "Vehicle fire",
+   "parent": "Vehicle",
+   "definition": "Fire that starts in or spreads to the vehicle, including engine-bay and battery fires.",
+   "cues": [
+    "the engine catching fire on the highway",
+    "smoke from the bonnet and then flames",
+    "the van burning out in the yard",
+    "an electrical fire under the dashboard",
+    "a car fire while charging"
+   ],
+   "lines": [
+    "LOB-PA",
+    "LOB-CA"
+   ]
+  },
+  {
+   "code": "PRL-WKC-01",
+   "name": "Acute workplace injury",
+   "parent": "Workplace injury",
+   "definition": "An employee injured by a single event at work, such as a fall, cut, lifting strain or crush. A member of the public hurt on the premises is a slip, trip or fall.",
+   "cues": [
+    "an employee falling off a ladder at work",
+    "a worker cutting his hand on the saw",
+    "a back hurt lifting a box this morning",
+    "a staff member's foot crushed by a pallet",
+    "a kitchen porter slipping at work and breaking a wrist"
+   ],
+   "lines": [
+    "LOB-WC",
+    "LOB-UMB"
+   ]
+  },
+  {
+   "code": "PRL-WKC-02",
+   "name": "Gradual or occupational injury",
+   "parent": "Workplace injury",
+   "definition": "An employee condition that develops over time because of work, such as repetitive strain, hearing loss or illness from dust or chemicals.",
+   "cues": [
+    "wrist pain from years of data entry",
+    "hearing loss from the factory noise",
+    "dermatitis from cleaning chemicals",
+    "lung problems after dust exposure",
+    "back pain building up from repeated lifting"
+   ],
+   "lines": [
+    "LOB-WC"
+   ]
+  },
+  {
+   "code": "PRL-WTH-01",
+   "name": "Windstorm",
+   "parent": "Weather",
+   "definition": "Damage caused directly by strong wind from a storm that is not a named tropical system or a tornado, such as lifted shingles or a flattened fence. Rain that then gets in through the wind damage is wind-driven rain.",
+   "cues": [
+    "strong gusts tearing shingles off the roof",
+    "wind that blew the fence flat",
+    "storm winds ripping the awning off",
+    "high winds damaging the siding",
+    "gale force wind lifting part of the roof covering"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-WTH-02",
+   "name": "Hurricane or named storm wind",
+   "parent": "Weather",
+   "definition": "Wind damage during a named tropical storm or hurricane, which often carries its own deductible. Seawater pushed ashore by the same storm is storm surge.",
+   "cues": [
+    "hurricane winds taking the roof off",
+    "wind damage during the named storm last week",
+    "tropical storm wind smashing the windows",
+    "the hurricane peeling back the metal roof",
+    "named storm damage, wind only"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-IM"
+   ]
+  },
+  {
+   "code": "PRL-WTH-03",
+   "name": "Tornado",
+   "parent": "Weather",
+   "definition": "Damage from a tornado or funnel cloud, usually a narrow path of severe destruction. Ordinary straight-line storm wind is a windstorm.",
+   "cues": [
+    "a tornado touching down on our street",
+    "a twister going right through the yard",
+    "a funnel cloud hitting the warehouse",
+    "the tornado path destroying the barn",
+    "a tornado warning and then the roof gone"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-PA"
+   ]
+  },
+  {
+   "code": "PRL-WTH-04",
+   "name": "Hail",
+   "parent": "Weather",
+   "definition": "Physical damage from hailstones striking roofs, siding, vehicles or crops.",
+   "cues": [
+    "hail denting the car all over",
+    "golf ball sized hail cracking the skylights",
+    "a hailstorm bruising the roof shingles",
+    "the crop flattened by hail",
+    "hail damage to the cars on the dealer lot"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP",
+    "LOB-PA",
+    "LOB-CA",
+    "LOB-CR"
+   ]
+  },
+  {
+   "code": "PRL-WTH-05",
+   "name": "Lightning",
+   "parent": "Weather",
+   "definition": "A lightning strike that damages the structure or contents, including a surge from a strike on or near the property. A surge that starts on the utility grid without lightning is a utility power surge.",
+   "cues": [
+    "lightning striking the chimney",
+    "a bolt hitting the tree and the house",
+    "TVs fried when lightning hit nearby",
+    "a lightning strike blowing out the modem and the outlets",
+    "the barn struck by lightning during the storm"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTH-06",
+   "name": "Weight of snow or ice",
+   "parent": "Weather",
+   "definition": "Structural damage or collapse caused by the weight of snow, ice or sleet building up on a roof or structure. Water leaking in under an ice ridge at the eaves is an ice dam.",
+   "cues": [
+    "the roof caving in under heavy snow",
+    "the carport collapsing with the snow load",
+    "ice build-up bending the gutters and roof trusses",
+    "snow load cracking the warehouse roof beams",
+    "too much snow on the flat roof and it sagged"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTH-07",
+   "name": "Ice dam",
+   "parent": "Weather",
+   "definition": "Water that backs up under roof coverings because ice forms along the eaves and blocks melting snow, then leaks into ceilings and walls.",
+   "cues": [
+    "an ice dam on the eaves pushing water into the ceiling",
+    "meltwater backing up under the shingles",
+    "icicles and a leak in the upstairs bedroom",
+    "ice along the gutters and water coming through the wall",
+    "ceiling stains from ice damming"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTH-08",
+   "name": "Freezing of plumbing",
+   "parent": "Weather",
+   "definition": "Pipes, tanks or heating systems that freeze and split in cold weather, and the water that escapes. A pipe that bursts for any other reason is a burst pipe.",
+   "cues": [
+    "pipes freezing and splitting during the cold snap",
+    "a frozen pipe in the crawl space bursting",
+    "the heating off while we were away and the pipes froze",
+    "the sprinkler line freezing over the weekend",
+    "a freeze-up in the loft tank"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTH-09",
+   "name": "Wind-driven rain",
+   "parent": "Weather",
+   "definition": "Rain that enters the building through an opening the wind or storm has just created, such as a broken window or lifted roof section. Rain through an old or worn roof is a roof leak.",
+   "cues": [
+    "rain blowing in through the broken window",
+    "the storm opening the roof and rain pouring in",
+    "water coming in where the wind lifted the flashing",
+    "rain getting in after a branch smashed the skylight",
+    "wind forcing the door open and rain soaking the carpet"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-01",
+   "name": "Burst pipe",
+   "parent": "Water damage",
+   "definition": "A supply or heating pipe that suddenly breaks for a reason other than freezing, releasing water inside the building.",
+   "cues": [
+    "a pipe bursting under the sink",
+    "the water main into the building splitting",
+    "a burst pipe in the ceiling void",
+    "the joint on the hot water pipe giving way",
+    "a pipe letting go and flooding the office"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-02",
+   "name": "Appliance leak",
+   "parent": "Water damage",
+   "definition": "Sudden escape of water from an appliance or its hose, such as a washing machine, dishwasher, water heater or fridge.",
+   "cues": [
+    "the washing machine hose splitting",
+    "the dishwasher leaking across the kitchen floor",
+    "the water heater tank failing",
+    "the ice maker line leaking under the fridge",
+    "the hot water cylinder dumping water through the ceiling"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-03",
+   "name": "Roof leak",
+   "parent": "Water damage",
+   "definition": "Rain coming in through a worn, aged or poorly maintained roof, flashing or gutter when no storm has just made an opening.",
+   "cues": [
+    "the roof leaking for a while now",
+    "an old flat roof letting water in when it rains",
+    "water dripping from the ceiling near the chimney flashing",
+    "a blocked gutter overflowing into the wall",
+    "a damp patch from the roof after every shower"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-04",
+   "name": "Sewer or drain backup",
+   "parent": "Water damage",
+   "definition": "Sewage or wastewater coming back up through floor drains, toilets or sinks because the building's drain or the public sewer is blocked or overloaded.",
+   "cues": [
+    "sewage coming up through the floor drain",
+    "the toilet backing up and overflowing in the basement",
+    "waste water coming back when the main drain blocked",
+    "the city sewer backing up into the building",
+    "foul water through the shower drain"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-05",
+   "name": "Sump pump failure",
+   "parent": "Water damage",
+   "definition": "Water entering a basement because the sump pump failed, lost power or could not keep up.",
+   "cues": [
+    "the sump pump dying and the basement filling",
+    "a sump pump that couldn't keep up",
+    "a power cut stopping the sump and the water rising",
+    "the float switch sticking on the sump",
+    "the sump overflowing in the storm"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-06",
+   "name": "Gradual leak",
+   "parent": "Water damage",
+   "definition": "Water that escaped slowly over weeks or months, such as a dripping joint or failed shower seal, often shown by rot or staining.",
+   "cues": [
+    "a slow leak behind the shower wall",
+    "rotted floorboards under the toilet",
+    "a drip under the sink for months",
+    "mould and stains from a long-term leak",
+    "water getting in over time through the failed bath seal"
+   ],
+   "lines": [
+    "LOB-HO",
+    "LOB-RN",
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  },
+  {
+   "code": "PRL-WTR-07",
+   "name": "Sprinkler leakage",
+   "parent": "Water damage",
+   "definition": "Accidental discharge or leakage from an automatic fire sprinkler system when there was no fire. A sprinkler pipe split by frost is freezing of plumbing.",
+   "cues": [
+    "a sprinkler head going off with no fire",
+    "a forklift knocking off a sprinkler head",
+    "a fire sprinkler leaking over the stock",
+    "accidental discharge of the sprinkler system",
+    "a sprinkler pipe dripping onto the racking"
+   ],
+   "lines": [
+    "LOB-CP",
+    "LOB-BOP"
+   ]
+  }
+ ]
+}

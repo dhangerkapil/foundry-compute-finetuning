@@ -1,0 +1,177 @@
+{
+  "status": "passed",
+  "job_id": "J140",
+  "job_ids": [
+    "J138",
+    "J140"
+  ],
+  "completed_utc": "2026-12-11T02:03:37Z",
+  "aggregation": "200 tests across disjoint focused and integration suites; commands and individual counts are recorded in runs.",
+  "passed": 200,
+  "failed": 0,
+  "pytest_seconds": 304.77,
+  "runs": [
+    {
+      "job_id": "J138",
+      "command": ".venv/Scripts/python.exe -m pytest -q labs/lab04/tests/test_data_grader.py --junitxml=data/packs/mai-code-repair/review-tests.xml --durations=5",
+      "passed": 78,
+      "failed": 0,
+      "pytest_seconds": 41.59,
+      "completed_utc": "2026-12-11T01:57:24Z"
+    },
+    {
+      "job_id": "J140",
+      "command": ".venv/Scripts/python.exe -m pytest -q labs/lab04/tests/test_cloud_runner.py labs/lab04/tests/test_evidence_pack.py harness/tests/test_jobs.py harness/tests/test_submission_recovery.py --junitxml=.pytest_cache/t14-integration-tests.xml",
+      "passed": 122,
+      "failed": 0,
+      "pytest_seconds": 263.18,
+      "completed_utc": "2026-12-11T02:03:37Z"
+    }
+  ],
+  "source_sha256": {
+    "labs/lab04/prepare_data.py": "ba5c64513d1fac613cb0bdfde313c8ba072e10c46752a194a48c39ae3d7d95c7",
+    "labs/lab04/grader.py": "372152da5919cdcbadb5fc6dcffedc118bf71c878c73a0b7b283eb0fed94917a",
+    "labs/lab04/tests/test_data_grader.py": "ca7ce3d95b8896199cfbe3745dc349edd1cdb8af59fa731c46ea725a67b04954",
+    "labs/lab04/tests/test_cloud_runner.py": "f8db3891c6a1695f1a6fc32a129a202a3f2843a1a932ddb19d49c9851ae4b6b2",
+    "labs/lab04/run_cloud.py": "3323913d158f847bd812c6e7208cc68d275c8642c23f007b63c226035e1667fa",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "harness/tests/test_jobs.py": "d73f83cb0076c382e5643306702719fa032a7e17a066651ea16e00a69b650f0c",
+    "harness/tests/test_submission_recovery.py": "c3964a8ec25dbd16a9eb74c2bec907d7cc3a5d6c750f2e867265d15b1bb747af",
+    "labs/lab04/tests/test_evidence_pack.py": "ce43d6daef4791d651197129db1d46f11a3e2b32007e9a8854731f467d1e6067",
+    "labs/lab04/evidence_pack.py": "afadf48cdeb5680e8a4f538cd8f8ee14050633cc96a904bad63f01ae5443d0b1"
+  },
+  "coverage": [
+    "independent numeric/date/checksum anchors",
+    "all 70 original references agree with native Python on every test",
+    "all 70 seeded bugs detected",
+    "deterministic generation and disjoint split IDs",
+    "messages omit reference and hidden tests",
+    "hidden-test input immutability",
+    "self-contained grader packaging",
+    "all incorrect repairs have zero reward, including partial hidden-test success",
+    "malformed loop control and unexpected exceptions do not escape",
+    "manifest separates disjoint split counts from derived views",
+    "eight algorithm families stay in one split; zero cross-split alpha-equivalent algorithms or identical complete hidden-test suites",
+    "smoke/full inference reuses first response; raw response survives grader revision",
+    "incompatible baseline prevents training uploads",
+    "independent watchdog ready before paid POST; original deadline retained through restart and GET failure",
+    "bounded cancellation; service failure does not abandon monitoring cleanup",
+    "each input file deleted on original route; uncertain job/upload/ownership prevents deletion",
+    "harness RFT wire payload and no-repeat submission recovery",
+    "33 rejection regressions:16 original boundary inputs plus3 traversal-budget,11 uncalled compile-error,1 called duplicate-parameter,and2 callable-argument cases",
+    "all repeated scan candidates assert execution_limit in under2seconds; cumulative100000-unit value budget per hidden test",
+    "valid lexical loop control/local helpers and late module imports remain supported",
+    "system prompt revision1.2.0 changes no contracts,functions,tests,split memberships or cohort labels; historical and current hashes are explicit",
+    "packaged grader source matches current grader.py; every generated JSONL hash matches manifest",
+    "evidence-pack validation,paired statistics and revised input/grader hashes"
+  ],
+  "boundary_cases": {
+    "original": 16,
+    "review_additions": 17,
+    "total": 33
+  },
+  "value_budget_regressions": [
+    {
+      "case": "test_repeated_value_scans_are_bounded_in_under_two_seconds[x = list(range(9000))\\nfor i in range(9000):\\n    y = x]",
+      "junit_case_seconds": 0.248,
+      "asserted_evaluate_ceiling_seconds": 2.0,
+      "outcome": "execution_limit"
+    },
+    {
+      "case": "test_repeated_value_scans_are_bounded_in_under_two_seconds[x = [[0]*400]*24\\nwhile True:\\n    y = x]",
+      "junit_case_seconds": 0.52,
+      "asserted_evaluate_ceiling_seconds": 2.0,
+      "outcome": "execution_limit"
+    },
+    {
+      "case": "test_repeated_value_scans_are_bounded_in_under_two_seconds[x = range(9000)\\nwhile True:\\n    y = sum(x)]",
+      "junit_case_seconds": 0.031,
+      "asserted_evaluate_ceiling_seconds": 2.0,
+      "outcome": "execution_limit"
+    }
+  ],
+  "limits": [
+    "Local regression evidence, not a security certification or model-quality measurement.",
+    "The bounded Python subset intentionally rejects unsupported candidate syntax.",
+    "Cloud admission and remote execution receipts are recorded by T5 under evidence/lab04, separately from these local tests.",
+    "Revised grader remote compatibility is unverified; earlier remote receipts cover the earlier source hash. T5 owns the required fresh remote check.",
+    "Deterministic work budgets reduce amplification but do not guarantee a host wall-clock deadline."
+  ],
+  "prior_runs": [
+    {
+      "job_id": "J105",
+      "completed_utc": "2026-12-11T00:57:10Z",
+      "passed": 55,
+      "pytest_seconds": 4.02,
+      "source_sha256": {
+        "labs/lab04/prepare_data.py": "3366cc15d4f4196fa4b64527da7b15296de554d0d02e7b57eab3ced3ff864c5c",
+        "labs/lab04/grader.py": "5ed7b933a3691b1f95e9bb03bed030885c644d58130abe181e97040e74d09f1b",
+        "labs/lab04/tests/test_data_grader.py": "1aa7c736d2d1b56f65cc37408c17592f8db937ef11835659e111d1e77acafa38"
+      }
+    },
+    {
+      "job_id": "J107",
+      "completed_utc": "2026-12-11T00:59:18Z",
+      "passed": 55,
+      "pytest_seconds": 3.51,
+      "source_sha256": {
+        "labs/lab04/prepare_data.py": "3366cc15d4f4196fa4b64527da7b15296de554d0d02e7b57eab3ced3ff864c5c",
+        "labs/lab04/grader.py": "be1d706bb2752ae73282eb1d421d2e63050ad63264ae6dc068248724d6a10ddf",
+        "labs/lab04/tests/test_data_grader.py": "1aa7c736d2d1b56f65cc37408c17592f8db937ef11835659e111d1e77acafa38"
+      }
+    },
+    {
+      "job_id": "J121",
+      "completed_utc": "2026-12-11T01:04:52Z",
+      "passed": 59,
+      "pytest_seconds": 2.77,
+      "source_sha256": {
+        "labs/lab04/prepare_data.py": "337d8bd25400468a690c3a1855691512c4d287d1967ef157570c429a846e07a4",
+        "labs/lab04/grader.py": "7d20a1e8b596ac09c124aac1b90c8bf421b0437caae45f0bd50e7d714cb31fa9",
+        "labs/lab04/tests/test_data_grader.py": "6e2ed9302ac313d22f476cf909bb9f40dc4c692ef33906b79950fe6a06ad40f7"
+      }
+    },
+    {
+      "job_id": "J130",
+      "completed_utc": "2026-12-11T01:19:19Z",
+      "command": ".venv/Scripts/python.exe -m pytest -q labs/lab04/tests/test_data_grader.py labs/lab04/tests/test_cloud_runner.py harness/tests/test_jobs.py harness/tests/test_submission_recovery.py",
+      "passed": 159,
+      "failed": 0,
+      "pytest_seconds": 56.82,
+      "source_sha256": {
+        "labs/lab04/prepare_data.py": "dc20c2a079ced53c345690c6be77aaf7bc5e1d273015762c6f14d4aa49b94dae",
+        "labs/lab04/grader.py": "7d20a1e8b596ac09c124aac1b90c8bf421b0437caae45f0bd50e7d714cb31fa9",
+        "labs/lab04/tests/test_data_grader.py": "261f6ba4be0dc4c383c3a39e291fe623b40b967f27f3f8b63d3ed12546e3d47e",
+        "labs/lab04/tests/test_cloud_runner.py": "f8db3891c6a1695f1a6fc32a129a202a3f2843a1a932ddb19d49c9851ae4b6b2",
+        "labs/lab04/run_cloud.py": "6de8a04e2353eff21df93d2055769d8111d30fb1e9718ee0e7a0dd89374d68a2",
+        "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+        "harness/tests/test_jobs.py": "d73f83cb0076c382e5643306702719fa032a7e17a066651ea16e00a69b650f0c",
+        "harness/tests/test_submission_recovery.py": "c3964a8ec25dbd16a9eb74c2bec907d7cc3a5d6c750f2e867265d15b1bb747af"
+      },
+      "dataset_version": "1.1.0",
+      "coverage": [
+        "independent numeric/date/checksum anchors",
+        "all 70 original references agree with native Python on every test",
+        "all 70 seeded bugs detected",
+        "16 malicious syntax or execution-limit cases",
+        "deterministic generation and disjoint split IDs",
+        "messages omit reference and hidden tests",
+        "hidden-test input immutability",
+        "self-contained grader packaging",
+        "all incorrect repairs have zero reward, including partial hidden-test success",
+        "malformed loop control and unexpected exceptions do not escape",
+        "manifest separates disjoint split counts from derived views",
+        "eight algorithm families stay in one split; zero cross-split alpha-equivalent algorithms or identical complete hidden-test suites",
+        "canonical all-row hash proves only15 split memberships changed; all70 functions/tests/prompts and10 realistic scenarios preserved",
+        "smoke/full inference reuses first response; raw response survives grader revision",
+        "incompatible baseline prevents training uploads",
+        "independent watchdog ready before paid POST; original deadline retained through restart and GET failure",
+        "bounded cancellation; service failure does not abandon monitoring cleanup",
+        "each input file deleted on original route; uncertain job/upload/ownership prevents deletion",
+        "harness RFT wire payload and no-repeat submission recovery"
+      ]
+    }
+  ],
+  "dataset_version": "1.2.0",
+  "compatibility_change": "F83 cumulative value-work accounting;F86 static lexical validation;F87 callable limitations and late imports. Source and prompt changed,requiring fresh remote validation and a newly frozen baseline contract."
+}

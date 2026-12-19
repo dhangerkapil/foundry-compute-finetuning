@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "89a33de4eb576807759be2dbc9a5d29359f88bae145442b93e9bbe687b08ee80",
+    "record_id": "a-extract-r3val-0134",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "a45efa0853ee366553082529b7c7a0a246c70ab83d95ad98f54592d87bfc9aa6",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: MKTPL *TESTWOOD TICKET AG SAMPLETON OH\nAmount: 90.62\nDate: 2026-04-15"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e1-resume2",
+    "identity_sha256": "fb83524fe158570271b47752ee9f9afe1961f3bae6a9962072690ed8f1bfc2b2"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Testwood Ticket\", \"aggregator\": \"MKTPL\", \"city\": \"Sampleton\", \"state\": \"OH\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"in_store\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 4.35922710003797,
+    "prompt_tokens": 682,
+    "completion_tokens": 372,
+    "total_tokens": 1054,
+    "finish_reason": "stop",
+    "request_id": "0c188017-d126-4eca-873d-2153f5e99a39",
+    "response_id": "chatcmpl-0c188017-d126-4eca-873d-2153f5e99a39",
+    "model_reported": "rp-80a9585b2b8713ccbc91effb40958a3d-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have raw transaction descriptor: \"MKTPL *TESTWOOD TICKET AG SAMPLETON OH\". So aggregator prefix is \"MKTPL\". Merchant name: likely \"TESTWOOD TICKET\". The word \"AG\" maybe stands for \"Association\" but should we include \"AG\" in name? The instruction: merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL). So we remove aggregator prefix \"MKTPL *\", and we should also remove location \"SAMPLETON OH\". The name likely is \"TESTWOOD TICKET\". We should preserve Title Case. So merchant_name: \"Testwood Ticket\". The aggregator: \"MKTPL\". City: \"Sampleton\", State: \"OH\" (which is US state, so two-letter code). Country: Since state provided, it's US. Phone: UNKNOWN. URL: UNKNOWN. Store_number: UNKNOWN. Channel: in_store (since it includes a city and state). descriptor_type: aggregated (since there's aggregator prefix). So JSON:\n\n{\n  \"merchant_name\": \"Testwood Ticket\",\n  \"aggregator\": \"MKTPL\",\n  \"city\": \"Sampleton\",\n  \"state\": \"OH\",\n  \"country\": \"US\",\n  \"phone\": \"UNKNOWN\",\n  \"url\": \"UNKNOWN\",\n  \"store_number\": \"UNKNOWN\",\n  \"channel\": \"in_store\",\n  \"descriptor_type\": \"aggregated\"\n}\n\n",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "8b8da8f1e9254feec44c495a6bd073fce51a45d319fdc0b32d2f6ed008f7f30e",
+    "sample_index": 1
+  },
+  "response_sha256": "3cd6c3e3b21a33cb263418fb7b449588e93a9e082dc0f728d4f4dfbaa0c2fad7"
+}

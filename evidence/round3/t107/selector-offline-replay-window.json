@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "recorded_at": "2026-12-16T05:41:48.174214+00:00",
+  "kind": "existing-selector-offline-timeout-adjustment",
+  "change": "Pass timeout=2400 to the existing bridge.replay call. Fresh process-local proof and registered scoring/ranking are unchanged. Later heldout selection rebuilds use this same call.",
+  "previous_default_seconds": 1200,
+  "offline_timeout_seconds": 2400,
+  "basis": "J1860 reproduced all 600 A-extract epoch-one records byte-for-byte in 1317 seconds using the existing2400-second API option. Prior J1851 timeout remains retained.",
+  "historical_evidence": "evidence/round3/t107/historical-replay-J1860/preservation.json",
+  "source_sha256": {
+    "labs/round3/recovery_select.py": "f680206c34cc405ac7e86e8728be57b27a0d71b13fdd155310f092b28a086301",
+    "labs/round3/tests/test_source_aware_selection.py": "557a8b9ba7beee6327df6c09dfdd11e0c82745b5de57e922e49fd636d9e7a6ba"
+  },
+  "validation": {
+    "job_id": "J1865",
+    "status": "passed",
+    "started": "2026-12-16T05:37:48+00:00",
+    "ended": "2026-12-16T05:40:42+00:00",
+    "seconds": 174,
+    "tests": 57,
+    "passed": 57,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": [
+      "labs/round3/tests/test_source_aware_selection.py",
+      "labs/round3/tests/test_recovery_select_continuation.py"
+    ],
+    "artifacts": [
+      {
+        "path": "evidence/round3/t107/selector-offline-replay-window/tests.xml",
+        "sha256": "35235f603a10adf47ff98d2bfb3e0326fe93874392ab564469bb01bbc10f8a35"
+      },
+      {
+        "path": "evidence/round3/t107/selector-offline-replay-window/job.log",
+        "sha256": "59e6103a9e157873f10bbbe539381c733312bcda25c35444d43fa2383dc2e6de"
+      }
+    ]
+  },
+  "frozen_capture_metadata_checked": [
+    {
+      "path": "evidence/round3/measurement-hosts/a-extract-e3-t107/spec.json",
+      "sha256": "6c62858ef41a13bd21ec6744b1a4345c8fe54c00b1bcff949a62b982941357c9"
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e3-lr03-bs1-r1/continuations/a-extract-e3-t107/registration.json",
+      "sha256": "d0d7333f0976b5b6a9872752bf0ce5ccb6ac8491dec5198e86a6669d5519c0a4"
+    },
+    {
+      "path": "evidence/round3/measurement-hosts/a-code-e3-t107/spec.json",
+      "sha256": "be656b67584460dc8fd75631757ee9d436a130b13eb7fa3156a59145ce3f0e26"
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/continuations/a-code-e3-t107/registration.json",
+      "sha256": "9a2a11de00124ba1ec379eb5906fa4836a87a7a3dcbc224880b09136027969df"
+    },
+    {
+      "path": "evidence/round3/measurement-hosts/b-extract-e1-t107/spec.json",
+      "sha256": "7438bc78bcf848432b7bcfc564d964031da35fa03d04a79747f8ae9f98fb1030"
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-t107/registration.json",
+      "sha256": "88c42cebf5b20b3fcd8a7de16068427df45496c09bd04d468e0f4dcbd60e451b"
+    },
+    {
+      "path": "evidence/round3/measurement-hosts/b-extract-e2-t107/spec.json",
+      "sha256": "0235c66f7fc2a7b491a9de417b51ef2ab3f9362d14947dd15f98876295980827"
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e2-lr03-bs1-r1/continuations/b-extract-e2-t107/registration.json",
+      "sha256": "f9acc46c1d3a2bc0be677fdda886722220817773f485e07af4acd4d438ebfa17"
+    },
+    {
+      "path": "evidence/round3/measurement-hosts/b-code-e1-t107/spec.json",
+      "sha256": "c6712f00f23dc5158a80ad38e5db0b589639c2ec7e8f72a7642642815c57a898"
+    },
+    {
+      "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e1-lr03-bs1-r1/continuations/b-code-e1-t107/registration.json",
+      "sha256": "283ce0313c6998be3fbc38bb5cc2b74f9e662ddc932b78e3c838308bc983b6ab"
+    }
+  ],
+  "selector_or_bridge_bound_by_checked_capture_metadata": false,
+  "frozen_capture_sources_changed": false,
+  "real_selection_executed": false,
+  "real_replay_executed_by_this_change": false,
+  "cloud_calls": 0,
+  "heldout_opened": false,
+  "limitations": "Focused fixture tests only. Complete real grids and fresh selector reconstruction remain required; a saved proof is not an execution substitute."
+}

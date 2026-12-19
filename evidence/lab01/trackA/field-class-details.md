@@ -1,0 +1,76 @@
+# a-extract: field/class details
+
+Each split is reported separately. The realistic split is not human gold.
+
+| Split | Field or class | Base support | Base exact_match | Tuned exact_match | Base F1 | Tuned F1 |
+|---|---|---:|---:|---:|---:|---:|
+| test | descriptor.aggregator | 99 | 0.4242 | 0.9697 | 0.5874 | 0.9846 |
+| test | descriptor.channel | 91 | 0.9596 | 0.9495 | 0.9724 | 0.9724 |
+| test | descriptor.city | 76 | 0.7576 | 0.9091 | 0.7059 | 0.9139 |
+| test | descriptor.country | 76 | 0.9596 | 0.9394 | 0.9737 | 0.9536 |
+| test | descriptor.descriptor_type | 99 | 1.0000 | 0.9697 | 1.0000 | 0.9846 |
+| test | descriptor.merchant_name | 99 | 0.7071 | 0.7879 | 0.7071 | 0.8000 |
+| test | descriptor.phone | 33 | 0.9697 | 0.9495 | 0.9524 | 0.9206 |
+| test | descriptor.state | 74 | 0.9798 | 0.9495 | 0.9867 | 0.9660 |
+| test | descriptor.store_number | 10 | 0.9798 | 0.9697 | 0.9091 | 1.0000 |
+| test | descriptor.url | 13 | 0.9697 | 0.9495 | 0.8000 | 0.8000 |
+| test | dispute.amount | 102 | 1.0000 | 0.9804 | 1.0000 | 0.9901 |
+| test | dispute.card_last4 | 100 | 1.0000 | 0.9804 | 1.0000 | 0.9899 |
+| test | dispute.card_rail | 102 | 1.0000 | 0.9804 | 1.0000 | 0.9901 |
+| test | dispute.cardholder_name | 102 | 1.0000 | 0.9706 | 1.0000 | 0.9802 |
+| test | dispute.claimed_issue | 102 | 0.8627 | 0.9510 | 0.8627 | 0.9604 |
+| test | dispute.currency | 102 | 1.0000 | 0.9804 | 1.0000 | 0.9901 |
+| test | dispute.merchant_name | 102 | 0.9902 | 0.8824 | 0.9902 | 0.8911 |
+| test | dispute.merchant_response | 55 | 0.7157 | 0.9804 | 0.7914 | 0.9908 |
+| test | dispute.notice_date | 100 | 0.9804 | 0.9804 | 0.9849 | 0.9899 |
+| test | dispute.posting_date | 96 | 1.0000 | 0.9804 | 1.0000 | 0.9895 |
+| test | dispute.refund_amount | 25 | 0.9804 | 0.9510 | 0.9615 | 0.9434 |
+| test | dispute.transaction_date | 102 | 0.9804 | 0.9706 | 0.9804 | 0.9802 |
+| test | settlement.counterparty_bic | 99 | 0.9899 | 0.9293 | 0.9899 | 0.9583 |
+| test | settlement.currency | 95 | 1.0000 | 0.9394 | 1.0000 | 0.9674 |
+| test | settlement.isin | 99 | 0.9899 | 0.9394 | 0.9899 | 0.9688 |
+| test | settlement.message_type | 99 | 1.0000 | 0.9394 | 1.0000 | 0.9688 |
+| test | settlement.place_of_settlement | 99 | 0.9798 | 0.8788 | 0.9898 | 0.9355 |
+| test | settlement.quantity | 99 | 0.9899 | 0.9394 | 0.9899 | 0.9688 |
+| test | settlement.reason_text | 96 | 0.9899 | 0.9293 | 0.9948 | 0.9626 |
+| test | settlement.related_reference | 96 | 0.8081 | 0.9091 | 0.8462 | 0.9412 |
+| test | settlement.sender_reference | 99 | 0.8182 | 0.9091 | 0.8265 | 0.9424 |
+| test | settlement.settlement_amount | 95 | 1.0000 | 0.9394 | 1.0000 | 0.9674 |
+| test | settlement.settlement_date | 99 | 0.9899 | 0.9394 | 0.9899 | 0.9688 |
+| test | settlement.status | 99 | 1.0000 | 0.9394 | 1.0000 | 0.9688 |
+| test | settlement.trade_date | 99 | 0.9899 | 0.9394 | 0.9899 | 0.9688 |
+| realistic | descriptor.aggregator | 6 | 0.5000 | 1.0000 | 0.6667 | 1.0000 |
+| realistic | descriptor.channel | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | descriptor.city | 4 | 0.8333 | 1.0000 | 0.7500 | 1.0000 |
+| realistic | descriptor.country | 5 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | descriptor.descriptor_type | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | descriptor.merchant_name | 6 | 0.6667 | 0.6667 | 0.6667 | 0.6667 |
+| realistic | descriptor.phone | 1 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | descriptor.state | 4 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | descriptor.store_number | 3 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | descriptor.url | 1 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.amount | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.card_last4 | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.card_rail | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.cardholder_name | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.claimed_issue | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.currency | 7 | 0.4286 | 0.8571 | 0.6000 | 0.9231 |
+| realistic | dispute.merchant_name | 7 | 0.5714 | 0.5714 | 0.5714 | 0.5714 |
+| realistic | dispute.merchant_response | 5 | 0.7143 | 1.0000 | 0.8333 | 1.0000 |
+| realistic | dispute.notice_date | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.posting_date | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.refund_amount | 2 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | dispute.transaction_date | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.counterparty_bic | 7 | 0.7143 | 0.7143 | 0.7143 | 0.7143 |
+| realistic | settlement.currency | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.isin | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.message_type | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.place_of_settlement | 7 | 0.8571 | 1.0000 | 0.9231 | 1.0000 |
+| realistic | settlement.quantity | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.reason_text | 6 | 0.8571 | 1.0000 | 0.9231 | 1.0000 |
+| realistic | settlement.related_reference | 5 | 0.8571 | 1.0000 | 0.8000 | 1.0000 |
+| realistic | settlement.sender_reference | 7 | 0.8571 | 1.0000 | 0.8571 | 1.0000 |
+| realistic | settlement.settlement_amount | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.settlement_date | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.status | 7 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| realistic | settlement.trade_date | 6 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |

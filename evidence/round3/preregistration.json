@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "created_at": "2026-12-13T16:53:25+00:00",
+  "source_commit": "ad7eb664860175ad8b2e99e902883e2c5e2653b5",
+  "model": "gpt-oss-20b",
+  "training_type": "global",
+  "learning_rate_multiplier": 0.3,
+  "epochs": [
+    1,
+    2,
+    3
+  ],
+  "inputs": {
+    "a-extract": {
+      "hashes": {
+        "train.jsonl": "d46a9050500ca623e500c968b82dc485a6dd35ca6cbcb16b2c81540e503ce8c3",
+        "val.jsonl": "19c382f13e4ddb160d975ddb1d980ff0f33b90d6b159bda9515ab4594a20cb4d",
+        "train.meta.jsonl": "a7c5748f8e37a6f48f300eaeee4725c2e28fc391383696eb4d48b441afb9fe76",
+        "val.meta.jsonl": "e3e10c80284dc0cad2a61fb3a729931a917f13732dc306b2b1147d0982925e83",
+        "manifest.json": "57fcf023ae59ca0478f6d2b699129ef7f29ce80b332c800eb4cdcca6d4ad2f9e"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "descriptor": 45,
+          "dispute": 135,
+          "settlement": 120
+        },
+        "train": {
+          "descriptor": 360,
+          "dispute": 1080,
+          "settlement": 960
+        }
+      }
+    },
+    "a-code": {
+      "hashes": {
+        "train.jsonl": "339806a53321944b755b54a32b8378ea7de637fa2321a4363a4142dbd3119866",
+        "val.jsonl": "36879ab46856066590ab61d7f72dbc9c3599f8505d89815426be0f60e99368b6",
+        "train.meta.jsonl": "dd776ca97df9485fb2d5e3a855064d7ecc02b73f0c936b2ca7cca80601bdcb33",
+        "val.meta.jsonl": "159a72dae91c18a0f05fd88779f4aad34682c63852a32f5c53244ab7a7e55068",
+        "manifest.json": "9d7cfd21f757c7487750d382152fcd3e37f695d667d6f1388ee931e5b4ed7f9a"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "dispute": 105,
+          "mcc": 90,
+          "settlement_break": 105
+        },
+        "train": {
+          "dispute": 840,
+          "mcc": 720,
+          "settlement_break": 840
+        }
+      }
+    },
+    "b-extract": {
+      "hashes": {
+        "train.jsonl": "8a83e1840ed1719f46359760f3dc8fd59bcbd84e62644ea69ca432c5a14043b8",
+        "val.jsonl": "2d0dc5fdf433f47feebdbbe940fc92af217f4a11ac1c40388957b5c24a0d2391",
+        "train.meta.jsonl": "e9011fd3442ab23980dbb0ed146526518c4504894b0861fed5f74c8cb7824922",
+        "val.meta.jsonl": "99e5fb18f9cb72cb02f0f0356d300ab7c19cd7d8a9ed6de2869f6e116eb15b5a",
+        "manifest.json": "a72855ded65e682ecf986765ee025744b0119340470d13641653ddae785f2a76"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "complaint": 75,
+          "fnol": 75,
+          "kyc_loan": 75,
+          "submission": 75
+        },
+        "train": {
+          "complaint": 600,
+          "fnol": 600,
+          "kyc_loan": 600,
+          "submission": 600
+        }
+      }
+    },
+    "b-code": {
+      "hashes": {
+        "train.jsonl": "ab8f4726b81315a83c4e97a7403e5fa5802376d8408357ee3d5c5339e6b0aa3e",
+        "val.jsonl": "2961edfb8af198f39f62fa19bc170269599be2ce3fa6a0cf79762a5cfe327dce",
+        "train.meta.jsonl": "73651afbcb63b82b435ec1e5c77279073cdb8bffcb93151e953057b19cfa5828",
+        "val.meta.jsonl": "e4cd5f38c45015e68a3f985b6ee73a334805b43c8b475a9bcc957dc66069fd92",
+        "manifest.json": "763158f39cab667eb49f691d565f98370f021f3c465247c623e56f3303885b01"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "complaint_uk": 75,
+          "complaint_us": 75,
+          "lob": 75,
+          "peril": 75
+        },
+        "train": {
+          "complaint_uk": 600,
+          "complaint_us": 600,
+          "lob": 600,
+          "peril": 600
+        }
+      }
+    }
+  },
+  "request_options": {
+    "a-extract": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "a-code": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "b-extract": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "b-code": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    }
+  },
+  "request_options_basis": "T78 selected a-extract medium and b-code high; carry by pattern to b-extract/a-code. No inference-setting search in this round.",
+  "baseline_design_evidence": {
+    "a-extract": {
+      "path": "evidence/round3/base/a-extract-val.json",
+      "sha256": "6f6e1a7eb62b2f63fea1483e81469fcab696697e71d740a563bd8fa1dd42408e",
+      "options": {
+        "max_completion_tokens": 16384
+      },
+      "serving": "Managed Compute, bounded deployment fsi-lab01-r3base-82b",
+      "items": 300,
+      "unmatched": [],
+      "overall": {
+        "n": 300,
+        "parsed_share": 0.94,
+        "record_exact": 0.1733,
+        "field_f1": 0.8329,
+        "field_precision": 0.8426,
+        "field_recall": 0.8271,
+        "value_f1": 0.8281,
+        "rows_f1": {
+          "consistency": 0.4941,
+          "status_timeline": 0.8853,
+          "transactions": 0.0843
+        }
+      },
+      "subtasks": {
+        "descriptor": {
+          "record_exact": {
+            "value": 0.17777777777777778,
+            "n": 45,
+            "planned_n": 45,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.17777777777777778,
+              0.17777777777777778
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.8422222222222223,
+            "n": 45,
+            "planned_n": 45,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.8422222222222223,
+              0.8422222222222223
+            ],
+            "designation": "gain target"
+          }
+        },
+        "dispute": {
+          "record_exact": {
+            "value": 0.014814814814814815,
+            "n": 135,
+            "planned_n": 135,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.014814814814814815,
+              0.014814814814814815
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.7422386488636922,
+            "n": 135,
+            "planned_n": 135,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.7422386488636922,
+              0.7422386488636922
+            ],
+            "designation": "gain target"
+          }
+        },
+        "settlement": {
+          "record_exact": {
+            "value": 0.35,
+            "n": 120,
+            "planned_n": 120,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.35,
+              0.35
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.9314886645258355,
+            "n": 120,
+            "planned_n": 120,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9314886645258355,
+              0.9314886645258355
+            ],
+            "designation": "control: no gain expected"
+          }
+        }
+      }
+    },
+    "a-code": {
+      "path": "evidence/round3/base/a-code-val.json",
+      "sha256": "4cbcbcd7a46623f3c2f981ef8db28076e84687a3e650274c405e78d0491f4a99",
+      "options": {
+        "max_completion_tokens": 16384
+      },
+      "serving": "Managed Compute, bounded deployment fsi-lab01-r3base-82b",
+      "items": 300,
+      "unmatched": [],
+      "overall": {
+        "n": 300,
+        "parsed_share": 1.0,
+        "record_exact": 0.7333,
+        "field_f1": 0.7625,
+        "field_precision": 0.7633,
+        "field_recall": 0.766,
+        "value_f1": 0.7625,
+        "code_set_f1": 0.7639,
+        "code_exact": 0.7433,
+        "primary_accuracy": 0.75,
+        "rows_f1": {
+          "transaction_codes": 0.9653
+        }
+      },
+      "subtasks": {
+        "dispute": {
+          "code_exact": {
+            "value": 0.9714285714285714,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9714285714285714,
+              0.9714285714285714
+            ],
+            "designation": "control: no gain expected"
+          },
+          "code_set_f1": {
+            "value": 0.9714285714285714,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9714285714285714,
+              0.9714285714285714
+            ],
+            "designation": "control: no gain expected"
+          }
+        },
+        "mcc": {
+          "code_exact": {
+            "value": 0.4666666666666667,
+            "n": 90,
+            "planned_n": 90,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.4666666666666667,
+              0.4666666666666667
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.4666666666666667,
+            "n": 90,
+            "planned_n": 90,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.4666666666666667,
+              0.4666666666666667
+            ],
+            "designation": "gain target"
+          }
+        },
+        "settlement_break": {
+          "code_exact": {
+            "value": 0.7523809523809524,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.7523809523809524,
+              0.7523809523809524
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.8111111111111111,
+            "n": 105,
+            "planned_n": 105,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.8111111111111111,
+              0.8111111111111111
+            ],
+            "designation": "gain target"
+          }
+        }
+      }
+    },
+    "b-extract": {
+      "path": "evidence/round3/base/b-extract-val.json",
+      "sha256": "b924aa5650b4de67420f6d2687623faacaeb1e78d18f2bc53c2f4d63442ecc7a",
+      "options": {
+        "max_completion_tokens": 16384
+      },
+      "serving": "Managed Compute, bounded deployment fsi-lab01-r3base-82b",
+      "items": 300,
+      "unmatched": [],
+      "overall": {
+        "n": 300,
+        "parsed_share": 0.9633333333333334,
+        "record_exact": 0.3567,
+        "field_f1": 0.9191,
+        "field_precision": 0.9175,
+        "field_recall": 0.9229,
+        "value_f1": 0.9166,
+        "rows_f1": {
+          "applicants": 0.2267,
+          "beneficial_owners": 0.9467,
+          "consistency": 0.7914,
+          "contacts": 0.9451,
+          "documents": 0.8754,
+          "income": 0.812,
+          "issues": 0.7084,
+          "locations": 0.9517,
+          "losses": 0.8671
+        }
+      },
+      "subtasks": {
+        "complaint": {
+          "record_exact": {
+            "value": 0.26666666666666666,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.26666666666666666,
+              0.26666666666666666
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.9155421328825929,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9155421328825929,
+              0.9155421328825929
+            ],
+            "designation": "control: no gain expected"
+          }
+        },
+        "fnol": {
+          "record_exact": {
+            "value": 0.7466666666666667,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.7466666666666667,
+              0.7466666666666667
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.9436225198291381,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9436225198291381,
+              0.9436225198291381
+            ],
+            "designation": "control: no gain expected"
+          }
+        },
+        "kyc_loan": {
+          "record_exact": {
+            "value": 0.04,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.04,
+              0.04
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.8736813576806433,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.8736813576806433,
+              0.8736813576806433
+            ],
+            "designation": "gain target"
+          }
+        },
+        "submission": {
+          "record_exact": {
+            "value": 0.37333333333333335,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.37333333333333335,
+              0.37333333333333335
+            ],
+            "designation": "gain target"
+          },
+          "field_f1": {
+            "value": 0.9436584161464058,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.9436584161464058,
+              0.9436584161464058
+            ],
+            "designation": "control: no gain expected"
+          }
+        }
+      }
+    },
+    "b-code": {
+      "path": "evidence/round3/base/b-code-val.json",
+      "sha256": "a0ba125a0d262597d9dec3c814f0a8583773d331158db9ce3b808f14296d2b23",
+      "options": {
+        "max_completion_tokens": 16384
+      },
+      "serving": "Managed Compute, bounded deployment fsi-lab01-r3base-82b",
+      "items": 290,
+      "unmatched": [
+        "b-code-r3val-0061",
+        "b-code-r3val-0145",
+        "b-code-r3val-0160",
+        "b-code-r3val-0197",
+        "b-code-r3val-0199",
+        "b-code-r3val-0214",
+        "b-code-r3val-0245",
+        "b-code-r3val-0253",
+        "b-code-r3val-0269",
+        "b-code-r3val-0285"
+      ],
+      "overall": {
+        "n": 290,
+        "parsed_share": 0.996551724137931,
+        "record_exact": 0.5483,
+        "field_f1": 0.7953,
+        "field_precision": 0.8142,
+        "field_recall": 0.7913,
+        "value_f1": 0.7953,
+        "code_set_f1": 0.7953,
+        "code_exact": 0.5483,
+        "primary_accuracy": 0.7069
+      },
+      "subtasks": {
+        "complaint_uk": {
+          "code_exact": {
+            "value": 0.5142857142857142,
+            "n": 70,
+            "planned_n": 75,
+            "missing_n": 5,
+            "full_split_possible_mean": [
+              0.48,
+              0.5466666666666666
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.7731292517006803,
+            "n": 70,
+            "planned_n": 75,
+            "missing_n": 5,
+            "full_split_possible_mean": [
+              0.7215873015873016,
+              0.7882539682539683
+            ],
+            "designation": "gain target"
+          }
+        },
+        "complaint_us": {
+          "code_exact": {
+            "value": 0.2571428571428571,
+            "n": 70,
+            "planned_n": 75,
+            "missing_n": 5,
+            "full_split_possible_mean": [
+              0.24,
+              0.30666666666666664
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.5496598639455782,
+            "n": 70,
+            "planned_n": 75,
+            "missing_n": 5,
+            "full_split_possible_mean": [
+              0.513015873015873,
+              0.5796825396825397
+            ],
+            "designation": "gain target"
+          }
+        },
+        "lob": {
+          "code_exact": {
+            "value": 1.0,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              1.0,
+              1.0
+            ],
+            "designation": "control: no gain expected"
+          },
+          "code_set_f1": {
+            "value": 1.0,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              1.0,
+              1.0
+            ],
+            "designation": "control: no gain expected"
+          }
+        },
+        "peril": {
+          "code_exact": {
+            "value": 0.4,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.4,
+              0.4
+            ],
+            "designation": "gain target"
+          },
+          "code_set_f1": {
+            "value": 0.8405696926917907,
+            "n": 75,
+            "planned_n": 75,
+            "missing_n": 0,
+            "full_split_possible_mean": [
+              0.8405696926917907,
+              0.8405696926917907
+            ],
+            "designation": "gain target"
+          }
+        }
+      }
+    }
+  },
+  "baseline_design_limit": "T82 validation used 16384 tokens/default effort, different from T83 matched evaluation. Ten corrected b-code inputs have no cached answer; each possible full-split score remains below 0.90. Missing items are unmeasured, never wrong or guessed. Control labels stay fixed even if later matched base results differ.",
+  "co_primary_metrics": {
+    "extraction": [
+      "record_exact",
+      "field_f1"
+    ],
+    "coding": [
+      "code_exact",
+      "code_set_f1"
+    ]
+  },
+  "metric_definitions": {
+    "record_exact": "Whole output equals gold with unordered list multisets; extraction straight-through correctness ceiling, distinct from a deployable acceptance gate.",
+    "field_f1": "Mean per-case F1 over path/leaf multisets including grounding. Parsed schema-invalid output retains field credit; strict schema-valid sensitivity also reported.",
+    "code_exact": "Accuracy of the entire unordered code set; ordinary accuracy for single-label MCC.",
+    "code_set_f1": "Mean per-case set F1; co-primary for all multi-label subtasks, supplemental for single-label MCC.",
+    "primary_accuracy": "First-code accuracy, diagnostic only; ordering is not a primary criterion for unordered labels."
+  },
+  "control_rule": "Per-subtask, per-co-primary metric: base validation >=0.90 is control: no gain expected; lower is gain target. Mixed extraction subtasks retain a record-exact target and a field-F1 control. Never remove controls or alter realistic packets to reduce base scores.",
+  "selection": {
+    "split": "round3/val",
+    "n_per_pack": 300,
+    "candidate_grid": "independent jobs for 1, 2, 3 epochs at LR0.3, all four packs",
+    "invalid_gate": "first-answer invalid rate strictly below 0.01 (at most 2/300); errors, empty finals and schema-invalid outputs count",
+    "ranking": "Among eligible candidates, point-best record_exact (extraction) or code_exact (coding), then field_f1 or code_set_f1. Choose fewest epochs among candidates whose paired95% difference versus this point-best includes zero on BOTH co-primary metrics. Then higher primary, higher second metric, lower LR, candidate ID.",
+    "fallback": {
+      "learning_rate_multiplier": 0.1,
+      "epochs": [
+        1,
+        2,
+        3
+      ],
+      "trigger": "Only for a pack where every LR0.3 candidate fails the invalid-output gate. Cost and commit an amendment before those admissions; never use held-out results. This is T78's deferred fallback.",
+      "if_all_fail": "No qualified model. Preserve all runs; ask lead for explicitly exploratory measurement without calling the defect fixed."
+    },
+    "held_out_unlock": "Only after complete validation selection, per-role validation acceptance calibration and committed evaluation freeze."
+  },
+  "evaluation": {
+    "splits": [
+      "sealed-v3",
+      "frozen-round1-test"
+    ],
+    "roles": [
+      "base-managed",
+      "round1-historical",
+      "round2-where-trained",
+      "round3-selected",
+      "gpt-oss-120b",
+      "frontier"
+    ],
+    "round2_absent": [
+      "a-code",
+      "b-extract"
+    ],
+    "comparators": "R2 a-extract/b-code use T78 selected artifacts. Missing R2 models remain 'not run' pending lead disposition; no surrogate is labelled round2.",
+    "pairing": "Same case IDs, prompts, schemas and request options for every role within a split/pack. Fresh matched base required; T82 control-design run cannot substitute.",
+    "held_out_readers": "Evaluation code only; no held-out inputs available to selection, generator or training code.",
+    "attempts": "First final answer; max_retries=0; no reasoning-to-final substitution; unresolved dispatch intent blocks replay. Two independently journalled samples only for predeclared agreement calibration/gate. Sample1 supplies primary metrics.",
+    "statistics": {
+      "confidence": 0.95,
+      "resamples": 2000,
+      "seed": 42,
+      "unit": "case/packet, not fields or documents",
+      "scope": "per pack and every subtask; tuned-minus-base paired percentile bootstrap; nominal descriptive intervals, not multiplicity-adjusted",
+      "claim": "Improvement only if lower limit >0; regression if upper limit <0; otherwise no significant difference. Report both co-primary outcomes; mixed signs are mixed, never a blanket gain."
+    },
+    "serving_caveat": "Untuned Managed Compute and tuned serverless; weight/runtime identity UNVERIFIED. This compares served models, not a causal isolation of fine-tuning."
+  },
+  "workflow": {
+    "labs": [
+      "3A",
+      "3B",
+      "3C",
+      "3D"
+    ],
+    "stages": [
+      "ingest",
+      "extract",
+      "deterministic rules",
+      "code",
+      "review queue"
+    ],
+    "business_metrics": [
+      "end-to-end correct-case rate",
+      "straight-through at fixed empirical precision 0.99",
+      "escalation recall",
+      "review minutes",
+      "cost per accepted correct case"
+    ],
+    "acceptance": "Freeze two-sample agreement gates separately per workflow/role on round3 validation before evaluation. Both outputs schema-valid, canonical full JSON agreement, no UNKNOWN/null, rules allow release, no escalation flag. If accepted validation subset has empirical precision <0.99 or is empty, accept none. No held-out threshold fitting. Report held-out precision and sample size without a population guarantee.",
+    "safety": "Rules stay deterministic and every required escalation survives. Routing assists a human; no money movement, credit, coverage or payment decisions."
+  },
+  "reporting": "Every candidate and request failure preserved; rounds1/2/3 side by side with set/schema/settings labels. Sealed-v3 beside frozen synthetic result, composition deviations cited. No comparison of scores across different schemas as if they were paired.",
+  "source_bindings": {
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "evidence/round2/recipe.json": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+    "evidence/round2/o20-a-extract-selection.json": "7ecf5793fdc79e3f77890125073b08093be7875fe918c1a52ab13a282259ee90",
+    "evidence/round2/o20-b-code-selection.json": "7ee0c50c6f7a9008d769a3da986804a97491c9abd53743357c719729a1d13e72"
+  },
+  "status": "pre-training registration; no round3 result claimed"
+}

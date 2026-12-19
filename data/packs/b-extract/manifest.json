@@ -1,0 +1,109 @@
+{
+ "pack": "b-extract",
+ "kind": "extract",
+ "generator_version": "0.4.1",
+ "seed": 20261210,
+ "format": "chat JSONL, one {\"messages\": [system, user, assistant]} per line; metadata in <split>.meta.jsonl, same line order",
+ "subtasks": {
+  "complaint": 0.3,
+  "fnol": 0.25,
+  "kyc_loan": 0.2,
+  "submission": 0.25
+ },
+ "workflow": {
+  "complaint": "3C",
+  "fnol": "3D",
+  "kyc_loan": "3C",
+  "submission": "3D"
+ },
+ "difficulty_mix": {
+  "clean": 0.4,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.1,
+  "adversarial": 0.1
+ },
+ "counts": {
+  "train": {
+   "total": 900,
+   "by_subtask": {
+    "complaint": 270,
+    "fnol": 225,
+    "kyc_loan": 180,
+    "submission": 225
+   },
+   "by_difficulty": {
+    "adversarial": 91,
+    "ambiguous": 136,
+    "clean": 360,
+    "missing": 89,
+    "noisy": 224
+   }
+  },
+  "val": {
+   "total": 100,
+   "by_subtask": {
+    "complaint": 30,
+    "fnol": 25,
+    "kyc_loan": 20,
+    "submission": 25
+   },
+   "by_difficulty": {
+    "adversarial": 11,
+    "ambiguous": 16,
+    "clean": 40,
+    "missing": 9,
+    "noisy": 24
+   }
+  },
+  "test": {
+   "total": 300,
+   "by_subtask": {
+    "complaint": 90,
+    "fnol": 75,
+    "kyc_loan": 60,
+    "submission": 75
+   },
+   "by_difficulty": {
+    "adversarial": 31,
+    "ambiguous": 45,
+    "clean": 120,
+    "missing": 29,
+    "noisy": 75
+   }
+  },
+  "realistic": {
+   "total": 20,
+   "by_subtask": {
+    "complaint": 6,
+    "fnol": 5,
+    "kyc_loan": 4,
+    "submission": 5
+   },
+   "by_difficulty": {
+    "realistic": 20
+   }
+  }
+ },
+ "label_sweep": {},
+ "train_label_coverage": {},
+ "taxonomies": {},
+ "sha256": {
+  "realistic.jsonl": "40555a9279ccb14be6a653146ae24b09045cd4b1d24b3148a4c5163ee814bf5b",
+  "realistic.meta.jsonl": "5a179ca9264a75ec95a134ab8e12fef7c545efa24e87c8af1fbb924c0401fad5",
+  "test.jsonl": "ca6519e20d4adc40273ffcf8f546c8b5a12b40069d2fb8290eb08ac0bead5d6f",
+  "test.meta.jsonl": "715e9e76e62f25f2bd917d70e59cff3b930b186a71ee1395f71eac2633fcc012",
+  "train.jsonl": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+  "train.meta.jsonl": "90fb1701b59ffe0307d2e089db267e9b93ac37dfc405f9b19391d48c8cfbc756",
+  "val.jsonl": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+  "val.meta.jsonl": "4088c4fffe2cab73b6121cbfd690f4740f4cc9be06b953ac4d3ba066a26e123b",
+  "../../prompts/b-extract.complaint.system.txt": "c75a47766d364308c854bb872033ec940375370e079676d9df31b4af5c24d7ed",
+  "../../schemas/b-extract.complaint.schema.json": "969c01621e77319c07a3d2007b5cc7d8b5cec58b6e91ac384c7b149d98a9f390",
+  "../../prompts/b-extract.fnol.system.txt": "afed3faccf2a7ccce4ff4448a69f2a154516d36c948a59f4d53bca91c92d8a64",
+  "../../schemas/b-extract.fnol.schema.json": "c06abd9556510b81bc92db0fc203335a0a232d4431426eeb97777610034f8426",
+  "../../prompts/b-extract.kyc_loan.system.txt": "dab0705d3718ff39a39558a486628579c37636bb6c2e69b4ef5dbdfad9807e3a",
+  "../../schemas/b-extract.kyc_loan.schema.json": "f390db80c075e8525c3f6ec6bddf69ef0f10829b05cae8e67f2320b4acf5fc4a",
+  "../../prompts/b-extract.submission.system.txt": "03f7a5b078bdf0ea896bb79eddb3f13a762cbc2818341b042a53bb24ced88e7b",
+  "../../schemas/b-extract.submission.schema.json": "9a5e7598861d386f052ab8aebc82c04c309b5487d6095843c78ac6bbf1afc933"
+ }
+}

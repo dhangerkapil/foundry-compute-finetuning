@@ -1,0 +1,173 @@
+{
+  "at": "2026-12-11T13:13:08.748750+00:00",
+  "task": "T60",
+  "status": "passed",
+  "paid_operations": false,
+  "scope": "Local actual-journal dry-run, four training bindings, twelve baseline/comparator frozen runs, twelve retention rows",
+  "same_journal_resume": {
+    "training_submit_calls": 0,
+    "baseline_gate_replayed": false,
+    "baseline_cleanup_replayed": false,
+    "external_subprocess_calls": 0,
+    "finalizer_dispatches": 1,
+    "workflow_run": "base-mc6c"
+  },
+  "sources": {
+    "labs/lab01/pipeline.py": "01f8bd60355e892a2fea101dacda8fe2693c65142ce53c8232ec10be5ca04faa",
+    "labs/lab01/live.py": "82706fa7c102512c8b64fd542c747ad26cd21ecf4745d1af97ff9015d4c5da55",
+    "labs/lab01/finalize.py": "029a50c27592bd133f19e9f5b3d9ac99ac5fcde0fe71a1830927d3c2ec060dc5",
+    "labs/lab01/evaluate.py": "526bfded30b6b1250d95b11cefef4703eab467b0fca2dd554625bc4394852c0e",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+    "harness/fsi_ft/cleanup.py": "417ac6fd31d448a37bca130e1a3ecc42845e3dc93dbc7bbdd50b5e428390213a"
+  },
+  "packs": {
+    "a-extract": {
+      "job_id": "ftjob-4d63dc794f604600bcf5871f126ac20a",
+      "journal_recorded": true,
+      "data_manifest_sha256": "36aaa750d5c4548f90d0ac15f47a8e43a2ffbd8a0ca7a241f95f5847a22238cc",
+      "run_counts": {
+        "base": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        },
+        "oss120b": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        },
+        "frontier": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        }
+      },
+      "retention_rows_checked": 3,
+      "saved_training_status": "succeeded",
+      "status_snapshot_sha256": "d82689875316791cec3510e0c4aa2250c8f89e27ed66f660897aa4e4a7166c9e",
+      "terminal_summary_present": true,
+      "deployment_receipt_present": true,
+      "readiness_receipt_present": true
+    },
+    "a-code": {
+      "job_id": "ftjob-19daead453bb447cb7eb132a94034f49",
+      "journal_recorded": true,
+      "data_manifest_sha256": "0ba8eef2264d23445297a96366361b9b80dc3bddbca561a619fc0447428bb366",
+      "run_counts": {
+        "base": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20,
+          "sweep/dispute/010": 100,
+          "sweep/dispute/full": 100,
+          "sweep/mcc/010": 100,
+          "sweep/mcc/050": 100,
+          "sweep/mcc/150": 100,
+          "sweep/mcc/full": 100,
+          "sweep/settlement_break/010": 100,
+          "sweep/settlement_break/full": 100
+        },
+        "oss120b": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        },
+        "frontier": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        }
+      },
+      "retention_rows_checked": 3,
+      "saved_training_status": "pending",
+      "status_snapshot_sha256": "b1a89241557df449e6b67f4d6aadcd86e304a05ff05200dc52b68aa9a2338867",
+      "terminal_summary_present": false,
+      "deployment_receipt_present": false,
+      "readiness_receipt_present": false
+    },
+    "b-extract": {
+      "job_id": "ftjob-52e2ec6b722a4277ab8a9c2fbfabedee",
+      "journal_recorded": true,
+      "data_manifest_sha256": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+      "run_counts": {
+        "base": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        },
+        "oss120b": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        },
+        "frontier": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        }
+      },
+      "retention_rows_checked": 3,
+      "saved_training_status": "pending",
+      "status_snapshot_sha256": "999ebaef1570f2f7b6c6ec87b3ece99c2a0848389bf3ed327d4e6fb344bc212e",
+      "terminal_summary_present": false,
+      "deployment_receipt_present": false,
+      "readiness_receipt_present": false
+    },
+    "b-code": {
+      "job_id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+      "journal_recorded": true,
+      "data_manifest_sha256": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+      "run_counts": {
+        "base": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20,
+          "sweep/complaint_uk/010": 100,
+          "sweep/complaint_uk/full": 100,
+          "sweep/complaint_us/010": 100,
+          "sweep/complaint_us/050": 100,
+          "sweep/complaint_us/full": 100,
+          "sweep/lob/full": 100,
+          "sweep/peril/010": 100,
+          "sweep/peril/050": 100,
+          "sweep/peril/full": 100
+        },
+        "oss120b": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        },
+        "frontier": {
+          "val": 100,
+          "test": 300,
+          "realistic": 20
+        }
+      },
+      "retention_rows_checked": 3,
+      "saved_training_status": "pending",
+      "status_snapshot_sha256": "8323697f54754c1168e103ff4a5199b6ee5c077bb475a4d66d2c79d2fdc6e918",
+      "terminal_summary_present": false,
+      "deployment_receipt_present": false,
+      "readiness_receipt_present": false
+    }
+  },
+  "limitations": [
+    "Saved status is a snapshot; this audit does not poll the service.",
+    "No tuned score or final T6 acceptance is established.",
+    "Finalizer's five-hour slice requires same-journal continuation if training remains pending.",
+    "T35 owns exact due-deployment cleanup; retention registry alone is passive."
+  ],
+  "provenance_annotation": {
+    "added_at": "2026-12-11T14:56:24+00:00",
+    "generator_path": "outputs/lab01/t60_resume_audit.py",
+    "generator_sha256": "de0120f0d734739e8c4eb470298ff09b941599083ccdbd94aff6496c207b956f",
+    "qualification": "Recovered from the retained local generator after the original audit. This hash was not recorded at execution time; the original result and source hashes remain unchanged.",
+    "historical_retention_basis": "estimated training finish plus 48 hours for twelve job/input rows",
+    "retention_superseded_at": "2026-12-11T13:27:07+00:00",
+    "current_retention_basis": "48-hour audit retention from observed terminal checkpoint",
+    "superseding_receipt": "evidence/lab01/terminal-retention.json",
+    "superseding_receipt_sha256": "3032d9e0029abd88a372064f7802be4c933fdfb8856d0953549e7824887960d8",
+    "rerun_limitation": "The historical generator is not a current retention validator and now fails its superseded estimated-finish assertion."
+  }
+}

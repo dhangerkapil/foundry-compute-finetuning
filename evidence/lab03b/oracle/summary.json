@@ -1,0 +1,149 @@
+{
+  "manifest": {
+    "lab": "lab03b",
+    "run": "oracle",
+    "status": "offline rules check",
+    "date": "2026-12-11",
+    "extract_deployment": "oracle-extract",
+    "code_deployment": "oracle-code",
+    "requests_sha256": "8e2a2cc6a04e2cf24d6ec6dfad4ebd202e07ecbd0bda5da5c3243ceaa010a0b5",
+    "model_note": "",
+    "splits": [
+      "test",
+      "realistic"
+    ],
+    "price_routes": null,
+    "hosting_usd": null,
+    "case_source": "data/packs/a-extract (settlement items)",
+    "hashes": {
+      "a-extract/test.jsonl": "27b68adcba38114829a09881c13da976d335e015bae56231c6d3c00566764469",
+      "a-extract/realistic.jsonl": "f5af6859a89788ca3e8bc2f7cf8cf882f49d19e709f1099be1ec3e68a3ef2219",
+      "a-extract/test.meta.jsonl": "d86c3b7157a002cfea5f5e7eaf558adc60e9000e5245146c160fcfe7c7e7b951",
+      "a-extract/realistic.meta.jsonl": "59084e90c6cfcb0bcf4cec0aaf9c9c30313be852256cf734c5e1a5268c9da56a"
+    },
+    "prompts": {
+      "prompts/a-extract.settlement.system.txt": "8a593e5d69cc2bd01a9696301c9214f9f05ed54d032f546d17a5f9d357e1795e",
+      "schemas/a-extract.settlement.schema.json": "1959a9ab82a346a6b89da2b59c12c541d2e6a384c78c29ad90dbf6960572c774",
+      "prompts/a-code.settlement_break.system.txt": "277f632d1695474977528f083fcfcf4db4f35d23ff51a4153bdf3a40a2e37b10",
+      "schemas/a-code.settlement_break.schema.json": "0714390c7dfbbda860e7efceb3acaf5b071b2e6ce73c5039532a17f975ac8ada"
+    },
+    "scoring_code": {
+      "labs/lab03b_settlement/rules.py": "6a2029caeaa2d31fcf517aef2da3c7bb0f78a700d83aa5710db8a80ffc915102",
+      "labs/lab03_common/workflow.py": "d4549f5d47d1bddac26e5ce0378ac74123f43e4bc614bcfce52754d09082ca48",
+      "data/taxonomies/settlement_break_reasons.json": "da16369ad03f7d9029b61b9c00b1b501b9117d3f46a864c1b328b5da3739d577"
+    },
+    "chat_options": {
+      "max_completion_tokens": 2048
+    },
+    "minutes_assumptions": {
+      "manual": 10.0,
+      "review": 7.0,
+      "stp_check": 2.0
+    },
+    "assumptions": {
+      "target_precision": 0.95,
+      "min_gate_cases": 30,
+      "labour_usd_per_minute": 1.0
+    },
+    "guardrails": "No money movement, no trade or instruction change; tickets propose work for a person.",
+    "cases_sha256": "fdbe2fc8bfda6cbc71a3b0fa04efc20a201d6db3cf84f9ebe158bdeb93f1c50a"
+  },
+  "summary": {
+    "realistic": {
+      "n": 7,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "message_type": 1.0,
+        "sender_reference": 1.0,
+        "related_reference": 1.0,
+        "isin": 1.0,
+        "quantity": 1.0,
+        "settlement_date": 1.0,
+        "trade_date": 1.0,
+        "counterparty_bic": 1.0,
+        "place_of_settlement": 1.0,
+        "status": 1.0,
+        "reason_text": 1.0,
+        "settlement_amount": 1.0,
+        "currency": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.14285714285714285,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.8571428571428571,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": false,
+      "min_gate_cases": 30,
+      "gate_meets_target": false,
+      "stp_rate_at_target": null,
+      "flag_recall": null,
+      "gold_flags": 0,
+      "flags_missed": 0,
+      "review_minutes_total": 49.0,
+      "manual_minutes_total": 70.0,
+      "review_minutes_per_case": 7.0,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 7,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "test": {
+      "n": 99,
+      "extract_json_valid": 1.0,
+      "extract_all_fields_exact": 1.0,
+      "extract_critical_fields_exact": 1.0,
+      "extract_field_accuracy": {
+        "message_type": 1.0,
+        "sender_reference": 1.0,
+        "related_reference": 1.0,
+        "isin": 1.0,
+        "quantity": 1.0,
+        "settlement_date": 1.0,
+        "trade_date": 1.0,
+        "counterparty_bic": 1.0,
+        "place_of_settlement": 1.0,
+        "status": 1.0,
+        "reason_text": 1.0,
+        "settlement_amount": 1.0,
+        "currency": 1.0
+      },
+      "code_accuracy": 1.0,
+      "code_invalid_rate": 0.0,
+      "code_unknown_rate": 0.0,
+      "ticket_correct": 1.0,
+      "queue_correct": 1.0,
+      "gate_rate": 0.9494949494949495,
+      "gate_precision": 1.0,
+      "target_precision": 0.95,
+      "gate_judged": true,
+      "min_gate_cases": 30,
+      "gate_meets_target": true,
+      "stp_rate_at_target": 0.9494949494949495,
+      "flag_recall": 1.0,
+      "gold_flags": 5,
+      "flags_missed": 0,
+      "review_minutes_total": 223.0,
+      "manual_minutes_total": 990.0,
+      "review_minutes_per_case": 2.2525252525252526,
+      "escaped_errors": 0,
+      "review_corrections": 0,
+      "accepted_cases": 99,
+      "accepted_assumes": "review corrects every reviewed case; only straight-through errors escape",
+      "call_errors": 0,
+      "latency_p50_seconds": 0.0,
+      "latency_p95_seconds": 0.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  }
+}

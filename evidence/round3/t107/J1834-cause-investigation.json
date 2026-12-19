@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "J1834-offline-cause-investigation",
+  "investigated_at": "2026-12-16T03:53:58.097637+00:00",
+  "candidate_id": "a-code-e3-lr03-bs1-r1",
+  "source_job": "J1834",
+  "original_failure": {
+    "phase": "sample0",
+    "error_type": "ValueError",
+    "cause_status": "UNVERIFIED",
+    "exact_location": null,
+    "explanation": "The original failure helper retained only phase and exception type. No exception message, traceback frame, failed record id, per-call ARM response or heartbeat history was retained. This investigation does not identify an exact cause."
+  },
+  "evidence": {
+    "archive": {
+      "path": "evidence/round3/t107/a-code-e3-partial-archive.json",
+      "sha256": "94ee43a2e8896abebad98b64d689f4678fb4ee9859cfc23da4a6cbf4c4e0b030"
+    },
+    "plan_reference": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/plan.json",
+      "sha256": "7d6157484f500920ca3ea530ffd306e2e7561c517a5be24c88a86907e249b398"
+    },
+    "lifecycle_reference": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/lifecycle/5a306477544646989252099b2f88b103.json",
+      "sha256": "2fe5b744d64b53f61913bbf5b39d11ae3e0d1d9c63f391c05c474cab80055f44"
+    },
+    "host_state_reference": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-code-e3-lr03-bs1-r1/state.json",
+      "sha256": "9b1c6996634943f7b393381762c0e8d32a835aa17ca5a3e07c13a24554708233"
+    },
+    "host_intent_reference": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/a-code-e3-lr03-bs1-r1/intent.json",
+      "sha256": "4a3f3ace6e74d41152d0df309c0eca39388cf7326d33dbc2168105a32e14c0fb"
+    },
+    "initial_forecast": {
+      "path": "outputs/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/preflight-sample0.json",
+      "sha256": "9b7cf3ce5836eab78b80b4d4a2a942c0cd289ac6f71fa97fa3a141edb5a90b7e"
+    },
+    "last_ready_snapshot": {
+      "path": "outputs/round3/recovery/bs1-r1/hosting/a-code-e3-lr03-bs1-r1/ready.json",
+      "sha256": "91091441c9c785a61c08c3fe3fb8e786b86984600840daaa90790a5ab479aefb"
+    }
+  },
+  "offline_rechecks": {
+    "archive_file_count": 350,
+    "resolved_pairs_by_sample": [
+      175,
+      0
+    ],
+    "unresolved_intents": 0,
+    "distinct_saved_positions": 175,
+    "journal_sha256": "dda2a9e4e56d24c2dfc23f2b767aaa68a029c564e56a156841b1f8cc2bba8a9f",
+    "private_public_bytes_equal": true,
+    "saved_contract_and_response_hashes_match": true,
+    "all_11_lifecycle_source_pins_match_recorded_git_blobs": true,
+    "all_9_capture_plan_sources_match_current_bytes": true,
+    "current_lifecycle_source_differences": [
+      "labs/round3/validate_one.py"
+    ],
+    "current_metadata_hashes_match": {
+      "evidence/round3/preregistration.json": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+      "evidence/round3/recovery/bs1-r1/amendment.json": "7cf31e9b59b0ea22b9a09444467d96e5f9bfedb5e40e4f9afdc2f1b61f9504bf",
+      "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+      "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/intent.json": "13dc6f8597362a05f5f6fac8ba53f75224ec4821264548cc760c938368118b42",
+      "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/submit.json": "64d49ab9f9463d702b5298c9092e5150cd5ecf0102c23e34ff50163b7eec21e8",
+      "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/status.json": "92bbd3891f8c35aa085c37235d1a45a56d441e5a0ec68c6cc6b84ee1b0c7debc",
+      "evidence/round3/recovery/bs1-r1/training/a-code-e3-lr03-bs1-r1/summary.json": "8929497417f8441217970de2ddd6a4bf3f4e83e561951a2ee36373032cfd3691"
+    },
+    "last_ready_identity_equals_plan": true,
+    "last_ready_capture_remaining_seconds": 12245.918303966522,
+    "initial_forecast_fits": true,
+    "initial_required_seconds": 5088.86856,
+    "initial_available_seconds": 13896.676331043243
+  },
+  "code_locations_in_original_pinned_sources": {
+    "labs/round3/capture.py": {
+      "sha256": "9c8a5d52252db3b7a04c395afa59824fd8c924906e820d1202444da813dac63a",
+      "commit": "935c0ac401772c01fe8c9534fd4a8d7757310c1c",
+      "functions": {
+        "sample_once": 74,
+        "capture": 130,
+        "check": 210,
+        "one": 228
+      }
+    },
+    "labs/round3/host.py": {
+      "sha256": "67e1904fdf37b653dad7b135f77835c42dd1ed9fc40d189f98e6b2185e4515f2",
+      "commit": "935c0ac401772c01fe8c9534fd4a8d7757310c1c",
+      "functions": {
+        "verify": 348,
+        "checked_state": 370,
+        "live_identity": 387,
+        "identity": 403,
+        "run": 482
+      }
+    },
+    "labs/round2/infer.py": {
+      "sha256": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+      "commit": "66d2f8d8da68d71b0d6654d6086a422fb8a7a393",
+      "functions": {
+        "write_once": 135,
+        "_capture": 209,
+        "sample_once": 247,
+        "acquire": 112,
+        "one": 364
+      }
+    },
+    "labs/round3/validate_one.py": {
+      "sha256": "a1d4683fb6048bece2cdd03b95587d0cd86bc4f78384e42648296b37c62bded8",
+      "commit": "c7f2c3c8eda23d7d068a20e637d939cb608b0e0e",
+      "functions": {
+        "failure": 80,
+        "capture_child": 182,
+        "run_capture": 199,
+        "sample_receipt": 236,
+        "run": 351
+      }
+    }
+  },
+  "ruled_out_as_the_reported_failure": [
+    {
+      "path": "Initial candidate, successful-training, schema, source-commit, sample-index and quota-admission rejection",
+      "basis": "The worker passed these checks before producing 175 first-answer pairs. They cannot be the later failure in the same capture invocation."
+    },
+    {
+      "path": "Full-grid raw publication, candidate scoring or validate_one.sample_receipt",
+      "basis": "capture.pool.map must return all 300 envelopes before those paths. Only 175 first answers exist, sample0 is failed and sample1 never started. No complete sample receipt or candidate was produced."
+    },
+    {
+      "path": "A request exception escaping client.chat.completions.create",
+      "basis": "The pinned infer._capture catches Exception at the request boundary and returns a saved error observation. An ordinary request ValueError is retained, not propagated as this worker failure."
+    },
+    {
+      "path": "Unresolved intent replay protection",
+      "basis": "All 175 intents have matching responses; zero unresolved intents remain. That explicit guard raises PendingInferenceError, while the original receipt records ValueError."
+    },
+    {
+      "path": "Normal hosting expiry or the 250-minute lifecycle deadline",
+      "basis": "The attempt ended after 2031.93 seconds; the last ready snapshot had 12245.92 capture seconds remaining. The lifecycle deadline branch raises TimeoutError. This does not reconstruct an unrecorded clock discontinuity."
+    }
+  ],
+  "not_reproduced_by_current_saved_bytes": [
+    {
+      "path": "capture.sample_once saved-envelope contract/hash mismatch",
+      "basis": "Every retained envelope now matches its request key, plan, identity, sample and response hash, with equal archived/private bytes. Transient in-flight filesystem state was not recorded."
+    },
+    {
+      "path": "capture.check source, registration, training/amendment or resource-amendment mismatch; host.checked_state immutable intent mismatch",
+      "basis": "All capture pins and these metadata hashes match now, and final state retains the exact intent. Current equality does not prove no temporary change occurred at the failing instant."
+    }
+  ],
+  "still_unverified_runtime_paths": [
+    {
+      "path": "host.identity before/after GET liveness checks",
+      "locations": [
+        "labs/round3/host.py:413",
+        "labs/round3/host.py:426"
+      ],
+      "missing_evidence": "The exact failing check time, owner lock state, stop-file state and ready heartbeat age."
+    },
+    {
+      "path": "host.get/verify/live_identity or capture.check identity equality",
+      "locations": [
+        "labs/round3/host.py:348",
+        "labs/round3/host.py:421",
+        "labs/round3/capture.py:225"
+      ],
+      "missing_evidence": "The failing live ARM response, provisioning state, incarnation and quota ordering/values. A final matching ready identity cannot reconstruct an intermediate GET."
+    },
+    {
+      "path": "Transient heartbeat staleness is a candidate explanation, not a diagnosed defect",
+      "locations": [
+        "labs/round3/host.py:45",
+        "labs/round3/host.py:46",
+        "labs/round3/host.py:563",
+        "labs/round3/host.py:571"
+      ],
+      "basis": "The heartbeat limit and GET timeout are both 90 seconds; host.run refreshes after GET and then sleeps up to 20 seconds. That permits a timing interaction, but no retained duration or heartbeat history proves it occurred."
+    }
+  ],
+  "offline_verification_route": {
+    "functions": [
+      "validation_resume.records_for",
+      "validation_resume.envelope_check",
+      "validation_resume.prior_snapshot"
+    ],
+    "existing_archive_receipt": {
+      "path": "evidence/round3/t107/a-code-e3-partial-archive.json",
+      "sha256": "94ee43a2e8896abebad98b64d689f4678fb4ee9859cfc23da4a6cbf4c4e0b030"
+    },
+    "scope": "The existing archive operation verified the registered 600-position validation grid and exact first-dispatch envelopes. This investigation independently rechecked 350 archived/private files and bound metadata without scoring or inference.",
+    "remaining_by_sample": [
+      125,
+      300
+    ],
+    "remaining_positions": 425,
+    "limitation": "Do not call the deleted host identity and label its expected stopped/absent rejection a reproduction of the original failure. prepare_t107 must bind the preserved attempt and assert 425 never-requested positions before any Q168 admission."
+  },
+  "prospective_diagnostics": {
+    "commit": "379eaa3206207d82bc97903b6b9eed5cdac51893",
+    "path": "labs/round3/validate_one.py",
+    "sha256": "62b686e01489ecc0a180099ffa3f6106074272f7b13526a9d6080755e2af1ef8",
+    "change": "Existing failure receipts retain optional repository-relative file/function/line frames, also across the worker handoff. No messages, locals, request data, retry, launcher or new journal. Original J1834 evidence remains unchanged.",
+    "original_source_sha256": "a1d4683fb6048bece2cdd03b95587d0cd86bc4f78384e42648296b37c62bded8"
+  },
+  "conclusion": "Exact cause remains UNVERIFIED. No code defect is established by retained evidence. Q168 condition 2 permits its one bounded admission if the cause cannot be found; this receipt itself is not admission or evidence of completion.",
+  "cloud_calls": 0,
+  "new_inference": false,
+  "scoring_performed": false,
+  "ranking_performed": false,
+  "heldout_opened": false
+}

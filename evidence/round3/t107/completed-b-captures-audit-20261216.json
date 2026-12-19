@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "independent-completed-validation-metadata-audit",
+  "created_at": "2026-12-16T05:27:33.259977+00:00",
+  "scope": "Bounded metadata and hash verification only; no rescoring, replay, inference, held-out access or live cloud query. Cleanup is independently checked against exact saved owner/lifecycle receipts.",
+  "methods": [
+    "Verify complete candidate and two 300-case receipts",
+    "Verify exact referenced file bytes and canonical candidate, row, response and contract hashes",
+    "Compare all local first-dispatch intents and response bytes with published response archives",
+    "Verify lifecycle sources against current workspace and committed HEAD blobs",
+    "Verify saved cleanup identity, confirmed absence, and task ledger closure"
+  ],
+  "captures": [
+    {
+      "candidate_id": "b-code-e2-lr03-bs1-r1",
+      "job_id": "J1847",
+      "status": "passed",
+      "candidate_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/candidate.json",
+        "sha256": "4bf2508c19556b455591911317fd7ffdeb80a43204fcaf4434c464ace0f7c43b"
+      },
+      "candidate_canonical_sha256": "e16465d6fe78847050c256354f2f313f8edb98fedc2a5109b84920d0d82b13ef",
+      "lifecycle_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/lifecycle/81dc866d3197450fa27d8a49bccebeba.json",
+        "sha256": "29cdfb77aae53de58c1dfa30e2b393199138c43bc1ed49a23e4ebed7fea34ddd"
+      },
+      "plan_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/plan.json",
+        "sha256": "8eaa9cd959991cd3711de3bdf9567eda84fb76d71d36835ec96ba37c57b94d8f"
+      },
+      "cleanup_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/hosting/b-code-e2-lr03-bs1-r1/state.json",
+        "sha256": "30dce5446549614a323283dd67824b5a8c15d55863a1bc916f41ef0939f2c6ce"
+      },
+      "status_complete": true,
+      "sample0_invalid": 3,
+      "sample0_request_errors": 0,
+      "sample0_empty": 0,
+      "samples": [
+        {
+          "sample": 0,
+          "n": 300,
+          "request_errors": 0,
+          "empty_outputs": 0,
+          "estimate_usd": 0.13371782000000002,
+          "receipt": {
+            "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/sample0-receipt.json",
+            "sha256": "b0a470627c77c0868b4709bc2b11e50ee7dc1301a9cb1abe14c341e5d3d15d15"
+          }
+        },
+        {
+          "sample": 1,
+          "n": 300,
+          "request_errors": 0,
+          "empty_outputs": 0,
+          "estimate_usd": 0.13244252,
+          "receipt": {
+            "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/sample1-receipt.json",
+            "sha256": "c9bd9f7540400e7890557ce8544d280c5944bab8798133d0ceb299ce686699dd"
+          }
+        }
+      ],
+      "counts": {
+        "file_references_checked": 610,
+        "responses_checked": 600,
+        "contract_hashes_checked": 600,
+        "candidate_rows_checked": 300,
+        "local_intents_checked": 600,
+        "local_response_byte_matches": 600
+      },
+      "source_files_verified": 11,
+      "cleanup_status": "deleted",
+      "absent_at": "2026-12-16T05:22:40.851181+00:00",
+      "resource_ledger_closed": true,
+      "hosting_estimate_settled": true,
+      "failures": []
+    },
+    {
+      "candidate_id": "b-extract-e3-lr03-bs1-r1",
+      "job_id": "J1848",
+      "status": "passed",
+      "candidate_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/candidate.json",
+        "sha256": "833da1f9086a6339c173920b38c815aa5f6b4c1e0a28116b8254d08ba4a0f72c"
+      },
+      "candidate_canonical_sha256": "9b3f5ab0d90520da8e24a7cb4bc84d05a54fb6b409cf9b9ee3ee903613968038",
+      "lifecycle_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/lifecycle/e611972ad6604f09a5f046e00916ee51.json",
+        "sha256": "42396c295465b0965f39d2ee065f05da37ac9a99d483f61cedd1df8ba930497d"
+      },
+      "plan_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/plan.json",
+        "sha256": "75e7e905d8ec6ea0dc3bda81ff38721484f5b8d678b1ed886ce16cc1e9f13a8b"
+      },
+      "cleanup_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/hosting/b-extract-e3-lr03-bs1-r1/state.json",
+        "sha256": "6f09c6b33133933da7d6d37730746334cedcfdc8c9dbce6fe69dc89aeabc2848"
+      },
+      "status_complete": true,
+      "sample0_invalid": 22,
+      "sample0_request_errors": 0,
+      "sample0_empty": 8,
+      "samples": [
+        {
+          "sample": 0,
+          "n": 300,
+          "request_errors": 0,
+          "empty_outputs": 8,
+          "estimate_usd": 0.29586985,
+          "receipt": {
+            "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/sample0-receipt.json",
+            "sha256": "4bcd43a222e467ba607a2c6d2b7586ecdc8bde6c3cb693c6a9fcd8e6af0dd294"
+          }
+        },
+        {
+          "sample": 1,
+          "n": 300,
+          "request_errors": 0,
+          "empty_outputs": 4,
+          "estimate_usd": 0.29978755,
+          "receipt": {
+            "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e3-lr03-bs1-r1/sample1-receipt.json",
+            "sha256": "4f654800518d14508c78c6e2ddbdf046408433bee801868a67a90fc8c5641dd5"
+          }
+        }
+      ],
+      "counts": {
+        "file_references_checked": 610,
+        "responses_checked": 600,
+        "contract_hashes_checked": 600,
+        "candidate_rows_checked": 300,
+        "local_intents_checked": 600,
+        "local_response_byte_matches": 600
+      },
+      "source_files_verified": 11,
+      "cleanup_status": "deleted",
+      "absent_at": "2026-12-16T05:25:13.171538+00:00",
+      "resource_ledger_closed": true,
+      "hosting_estimate_settled": true,
+      "failures": []
+    }
+  ],
+  "status": "passed"
+}

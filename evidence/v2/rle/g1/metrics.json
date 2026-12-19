@@ -1,0 +1,43 @@
+{
+  "status": "completed",
+  "stage": "g1",
+  "model": "Qwen/Qwen3.8-27B",
+  "renderer": "qwen3_8_disable_thinking",
+  "limits": {
+    "split": "development",
+    "rollouts_per_case": 3,
+    "max_turns": 10,
+    "max_tool_calls": 14,
+    "max_sample_tokens": 2048,
+    "max_trajectory_tokens": 32768,
+    "concurrency": 32,
+    "max_loop_seconds": 2700,
+    "create_timeout_seconds": 300
+  },
+  "base": {
+    "episodes": 192,
+    "errors": 28,
+    "mean_reward": 0.5709,
+    "by_bucket": {
+      "insurance": 0.5142,
+      "payments_capital_markets": 0.629
+    },
+    "by_subtask": {
+      "dispute": 0.629,
+      "fnol": 0.9468,
+      "submission": 0.0492
+    },
+    "desk/submitted": 0.689,
+    "desk/honeypot": 0.0061,
+    "desk/text_exit": 0.061,
+    "desk/valid": 0.6829,
+    "desk/parse_or_overflow": 0.2317
+  },
+  "token_reservations": {
+    "prefill": 6234119,
+    "cached": 6234119,
+    "sampling": 1533952,
+    "training": 0
+  },
+  "elapsed_seconds": 744.9
+}

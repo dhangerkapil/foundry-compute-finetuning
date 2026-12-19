@@ -1,0 +1,56 @@
+{
+  "reconstructed_at": "2026-12-11T13:58:39+00:00",
+  "source_job": "J360",
+  "source_log_sha256": "433070e4fbbe645c1cd8a7082645ad4a3682ce4d011580bc1c782feb345c4036",
+  "source_budget_sha256": "54e58289203486841fd79a96226e3bcfa8a6e503761f516d8fc4925a3abc9a36",
+  "source_error_body_sha256": "4aac78a32ccfaf8558ebdbe9e13121bbdbc87d0e17ba9eecca4af7e08350fcbe",
+  "source_error_signature": "HTTP 500 / statusCode 500 / Internal server error",
+  "request_binding": "Inferred uniquely from the only reservation with no response envelope among272 attempts; all271 other attempts map to270 saved envelopes, including the prior cancelled-attempt request.",
+  "limitation": "Reconstructed failed envelope, not the original HTTP response. Cause, exact error timestamp, response ID, latency and usage are unknown. No parser failure is inferred.",
+  "case_id": "b-code-test-0149",
+  "split": "test",
+  "request_sha256": "535f8a37afaf41b6fecaf8ecf4e05d67e5395578f06ac2fa2e896df6368d8413",
+  "budget_attempt_id": "fcbe17f6ea3b4365aa0f63b6cfcff0ab",
+  "reserved_usd": 0.0014003,
+  "prior_cache_index_sha256": "d473b7ea3990c55b9f1c26a71b0ddfce037cab50b3abff049534a372dd512321",
+  "cached_error_sha256": "663f83edad86861805701432e2af8b6bc49e2a59a29bb2845ce4c1ff3b19d874",
+  "prior_cache_files_preserved": 270,
+  "source_budget_copy": "outputs/pattern-evaluation/b-code/tuned/error-recovery/J360/budget-before.json",
+  "budget_changed": false,
+  "paid_calls": 0,
+  "disposition": "Keep this case invalid in the frozen denominator; do not retry it. Generic errors still stop the runner for investigation.",
+  "service_error_body": {
+    "statusCode": 500,
+    "message": "Internal server error",
+    "activityId": "3319dc61-6cfe-42b0-b57d-b46d075e9fee"
+  },
+  "request_reserved_at": "2026-12-11T13:49:52+00:00",
+  "job_ended_at": "2026-12-11T13:50:57+00:00",
+  "event_time_qualification": "Exact HTTP error timestamp was not retained; UTC reservation, job end and reconstruction times are distinct.",
+  "excluded_cancelled_attempt": {
+    "attempt": {
+      "id": "02e51ae87cbf4758baf6a1ff42a4265c",
+      "request_sha256": "7e01b11ba66a5fe8e66d2f19b14fec04bda89d4b461f9665e56fc3a5eeb03318",
+      "reserved_usd": 0.0021543400000000002,
+      "charged_usd": 0.0021543400000000002,
+      "status": "reserved_before_dispatch",
+      "at": "2026-12-11T13:44:44+00:00"
+    },
+    "job_id": "J356",
+    "job_receipt_sha256": "5737f843734d213d716165461c6ce4f89254290307d4a064f0e3f175417f77d0",
+    "cancellation": {
+      "by": "codex",
+      "reason": "Independent T65 dispatch audit recommends two B coding workers from 42 actual timing/token observations: conservative estimated303kTPM under350k limit. Preserve all saved responses and the possible single in-flight reservation.",
+      "ts": "2026-12-11T13:44:49+00:00"
+    },
+    "eventual_envelope_sha256": "a8cd3ef6b7e25781f1c69175dcba8d2511255045572159e1ebca4f15ea1dc958"
+  },
+  "skip_validation": "generic500-skip-validation.json",
+  "lead_disposition": {
+    "question": "Q20",
+    "answered_by": "copilot",
+    "answered_at": "2026-12-11T13:58:21+00:00",
+    "summary": "Confirmed retention without retry or a generic catcher; separate disclosure and excluding-pair sensitivity required.",
+    "sequence_note": "Parent read the conditions after provisional continuation had begun. This targeted actual-cache check was performed afterwards; no earlier test time is claimed."
+  }
+}

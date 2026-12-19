@@ -1,0 +1,175 @@
+{
+  "asOf": "16 December 2026",
+  "intro": "Each card is one example use case. Each row is one rung of its climb, with the status its evidence records today. A gain is shown only where a paired interval measured one.",
+  "statuses": {
+    "passed": { "label": "Passed development gates", "tone": "good" },
+    "measured": { "label": "Measured", "tone": "info" },
+    "no-gain": { "label": "No significant difference", "tone": "neutral" },
+    "kept-baseline": { "label": "Optimizer kept the baseline", "tone": "neutral" },
+    "rejected": { "label": "Rejected by a gate", "tone": "warn" },
+    "no-headroom": { "label": "Stopped at G1: no headroom", "tone": "warn" },
+    "invalid": { "label": "Invalid baseline", "tone": "warn" },
+    "timeboxed": { "label": "Not completed (time-boxed)", "tone": "warn" },
+    "in-progress": { "label": "In progress", "tone": "info" },
+    "not-available": { "label": "Not available", "tone": "neutral" },
+    "not-run": { "label": "Not run", "tone": "neutral" }
+  },
+  "cards": [
+    {
+      "id": "mc2-a-code",
+      "title": "Same-serving demonstration: coding (Track A)",
+      "lane": "Model lane, gpt-oss-120b on one Managed Compute target",
+      "page": "docs/managed-compute/mc-02-lora-multi-lora.md",
+      "pageLabel": "MC-2",
+      "rungs": [
+        { "rung": "R0 Baseline", "status": "measured", "detail": "Accuracy 0.71 on 50 development cases, two repeats", "evidence": "evidence/v2/mc/mc02/scores.json" },
+        { "rung": "R3 RFT adapter, step 10", "status": "passed", "detail": "+0.12 (+0.04 to +0.20) on development; a partial checkpoint, sealed final not run", "evidence": "evidence/v2/mc/mc02/scores.json" },
+        { "rung": "R3 RFT adapter, step 5", "status": "rejected", "detail": "G4: one malformed answer in 100", "evidence": "evidence/v2/mc/mc02/scores.json" }
+      ]
+    },
+    {
+      "id": "lab00-banking",
+      "title": "Banking intents",
+      "lane": "Model lane, gpt-oss-120b",
+      "page": "docs/labs/lab00.md",
+      "pageLabel": "Lab 0",
+      "rungs": [
+        { "rung": "R0 Baseline", "status": "measured", "detail": "Accuracy 0.813 on 300 development cases, 600 observations", "evidence": "evidence/v2/hc4/slots/slot-1/gates.md" },
+        { "rung": "R1 Prompt search", "status": "no-gain", "detail": "Best challenger rejected on development; original prompt kept", "evidence": "evidence/v2/hc4/r1-90f/README.md" },
+        { "rung": "R2 SFT adapter", "status": "timeboxed", "detail": "No adapter trained", "evidence": "evidence/v2/hc4/slots/slot-1/gates.md" }
+      ]
+    },
+    {
+      "id": "lab01-a",
+      "title": "Extraction, Track A",
+      "lane": "Model lane, gpt-oss-120b",
+      "page": "docs/labs/lab01.md",
+      "pageLabel": "Lab 1",
+      "rungs": [
+        { "rung": "R0 Baseline", "status": "measured", "detail": "Field F1 0.908 on 300 synthetic development cases", "evidence": "evidence/v2/hc4/slots/slot-2/gates.md" },
+        { "rung": "R2 SFT adapter", "status": "no-headroom", "detail": "Base already at 90% or more; no training spent", "evidence": "evidence/v2/hc4/slots/slot-2/gates.md" }
+      ]
+    },
+    {
+      "id": "lab01-b",
+      "title": "Extraction, Track B",
+      "lane": "Model lane, gpt-oss-120b",
+      "page": "docs/labs/lab01.md",
+      "pageLabel": "Lab 1",
+      "rungs": [
+        { "rung": "R0 Baseline", "status": "measured", "detail": "Field F1 0.927 on 300 synthetic development cases", "evidence": "evidence/v2/hc4/slots/slot-3/gates.md" },
+        { "rung": "R2 SFT adapter", "status": "no-headroom", "detail": "Base already at 90% or more; no training spent", "evidence": "evidence/v2/hc4/slots/slot-3/gates.md" }
+      ]
+    },
+    {
+      "id": "lab02-a",
+      "title": "Taxonomy coding, Track A",
+      "lane": "Model lane, gpt-oss-120b",
+      "page": "docs/labs/lab02.md",
+      "pageLabel": "Lab 2",
+      "rungs": [
+        { "rung": "R0 Baseline", "status": "invalid", "detail": "The baseline capture did not meet its admission rules", "evidence": "evidence/v2/hc4/slots/slot-4/gates.md" },
+        { "rung": "R2 SFT adapter", "status": "timeboxed", "detail": "No adapter trained", "evidence": "evidence/v2/hc4/slots/slot-4/gates.md" },
+        { "rung": "R3 RFT adapter", "status": "timeboxed", "detail": "No adapter trained", "evidence": "evidence/v2/hc4/slots/slot-6/gates.md" }
+      ]
+    },
+    {
+      "id": "lab02-b",
+      "title": "Taxonomy coding, Track B",
+      "lane": "Model lane, gpt-oss-120b",
+      "page": "docs/labs/lab02.md",
+      "pageLabel": "Lab 2",
+      "rungs": [
+        { "rung": "R0 Baseline", "status": "measured", "detail": "Exact-code score 0.528 on 300 development cases; 47% fail, inside the RFT headroom band", "evidence": "evidence/v2/hc4/slots/slot-5/gates.md" },
+        { "rung": "R1 Prompt search", "status": "no-gain", "detail": "Best challenger rejected on development; original prompt kept", "evidence": "evidence/v2/hc4/r1-90f/README.md" },
+        { "rung": "R2 SFT adapter", "status": "timeboxed", "detail": "No adapter trained", "evidence": "evidence/v2/hc4/slots/slot-5/gates.md" },
+        { "rung": "R3 RFT adapter", "status": "timeboxed", "detail": "No adapter trained", "evidence": "evidence/v2/hc4/slots/slot-7/gates.md" }
+      ]
+    },
+    {
+      "id": "lab03a",
+      "title": "Card disputes agent",
+      "lane": "Agent lane, hosted agent with gpt-oss-120b specialists as tools",
+      "page": "docs/labs/lab03a.md",
+      "pageLabel": "Lab 3A",
+      "rungs": [
+        { "rung": "R0 Baseline agent", "status": "measured", "detail": "Correct straight-through 10.6% of 135 development cases, 3 rollouts (ceiling 15.6%); escaped errors 2.0%; nothing released at precision 0.95", "evidence": "evidence/v2/hc5/3A/gates.md" },
+        { "rung": "R1 Agent Optimizer", "status": "rejected", "detail": "Rewritten tool descriptions: correct straight-through +0.0 points (-1.2 to +1.5), no significant difference; a clock flag raised less often on 2 cases, so G2 and G4 failed and R0 stays", "evidence": "evidence/v2/hc5/3A/gates.md" },
+        { "rung": "Tuned-adapter tools", "status": "not-available", "detail": "No gpt-oss-120b adapter was trained to use as a tool", "evidence": "evidence/v2/hc4/slot-outcomes.md" }
+      ]
+    },
+    {
+      "id": "lab03b",
+      "title": "Settlement exceptions agent",
+      "lane": "Agent lane, hosted agent with gpt-oss-120b specialists as tools",
+      "page": "docs/labs/lab03b.md",
+      "pageLabel": "Lab 3B",
+      "rungs": [
+        { "rung": "R0 Baseline agent", "status": "measured", "detail": "Correct straight-through 1.7% of 120 development cases, equal to the 2-of-120 ceiling; ticket accuracy 76.7%; too few eligible cases to release any", "evidence": "evidence/v2/hc5/3B/gates.md" },
+        { "rung": "R1 Agent Optimizer", "status": "rejected", "detail": "Orchestrator moved to gpt-5.4: correct straight-through +0.0 points; ticket accuracy -1.7 points (-5.0 to +1.7), no significant difference; schema validity fell from 98.9% to 98.3%, so G2 and G4 failed and R0 stays, at USD 0.096 a case against 0.035", "evidence": "evidence/v2/hc5/3B/gates.md" },
+        { "rung": "Tuned-adapter tools", "status": "not-available", "detail": "No gpt-oss-120b adapter was trained to use as a tool", "evidence": "evidence/v2/hc4/slot-outcomes.md" }
+      ]
+    },
+    {
+      "id": "lab03c",
+      "title": "Complaints and notices agent",
+      "lane": "Agent lane, hosted agent with gpt-oss-120b specialists as tools",
+      "page": "docs/labs/lab03c.md",
+      "pageLabel": "Lab 3C",
+      "rungs": [
+        { "rung": "R0 Baseline agent", "status": "measured", "detail": "Correct straight-through 28.0% of 75 development cases (ceiling 34.7%); each fold's release policy met the 0.95 precision target on its four calibration folds, USD 0.105 per accepted case; issue codes not scored (no linked gold)", "evidence": "evidence/v2/hc5/3C/gates.md" },
+        { "rung": "R1 Agent Optimizer", "status": "rejected", "detail": "Rewritten instructions: correct straight-through +4.0 points (+0.9 to +7.6), so G2 passed; escalation flags raised less often on 3 cases, so G4 failed and R0 stays", "evidence": "evidence/v2/hc5/3C/gates.md" },
+        { "rung": "Tuned-adapter tools", "status": "not-available", "detail": "No gpt-oss-120b adapter was trained to use as a tool", "evidence": "evidence/v2/hc4/slot-outcomes.md" }
+      ]
+    },
+    {
+      "id": "lab03d",
+      "title": "Claims and submissions agent",
+      "lane": "Agent lane, hosted agent with gpt-oss-120b specialists as tools",
+      "page": "docs/labs/lab03d.md",
+      "pageLabel": "Lab 3D",
+      "rungs": [
+        { "rung": "R0 Baseline agent", "status": "measured", "detail": "Correct straight-through 17.8% of 150 development cases (claims 35.6% against a 48.0% ceiling; every submission goes to a person); escaped errors 5.6%; nothing released", "evidence": "evidence/v2/hc5/3D/gates.md" },
+        { "rung": "R1 Agent Optimizer", "status": "kept-baseline", "detail": "None of 3 candidates beat the baseline on the optimizer's own score, so R1 is R0 and nothing new was measured", "evidence": "evidence/v2/hc5/3D/gates.md" },
+        { "rung": "Tuned-adapter tools", "status": "not-available", "detail": "No gpt-oss-120b adapter was trained to use as a tool", "evidence": "evidence/v2/hc4/slot-outcomes.md" }
+      ]
+    },
+    {
+      "id": "mai2",
+      "title": "MAI code repair with RFT",
+      "lane": "Model lane, MAI-Code-1.1-Flash reinforcement fine-tuning",
+      "page": "docs/mai/mai-02-fine-tune-mai-code-with-rft.md",
+      "pageLabel": "MAI-2",
+      "rungs": [
+        { "rung": "First run (Lab 4)", "status": "measured", "detail": "Tuned 20 of 20 frozen tasks, as was a frontier reference; no base score, so no gain claimed", "evidence": "evidence/lab04/scorecard.md" },
+        { "rung": "R0 Base at the job's Step 0", "status": "measured", "detail": "pass@1 42.5% (17 of 40 frozen test tasks)", "evidence": "evidence/lab04/t79/main2/scorecard.json" },
+        { "rung": "RFT, final step 19", "status": "no-gain", "detail": "pass@1 40.0%; paired -2.5 points (-12.5 to +5.0) on the same 40 tasks", "evidence": "evidence/lab04/t79/main2/scorecard.json" }
+      ]
+    },
+    {
+      "id": "mai3",
+      "title": "MAI code-repair agent",
+      "lane": "MAI agent lane, MAI-Code-1.1-Flash",
+      "page": "docs/mai/mai-03-mai-agent-hill-climb.md",
+      "pageLabel": "MAI-3",
+      "rungs": [
+        { "rung": "R0 Baseline agent", "status": "measured", "detail": "Mean repair reward 0.400 on 40 development tasks, 3 rollouts; gate 1 failed (60% of attempts failed, above the 25 to 50% band)", "evidence": "evidence/v2/hc6/ledger/gates.md" },
+        { "rung": "R1 Agent Optimizer", "status": "rejected", "detail": "One candidate 0.425: +0.025 (-0.050 to +0.100), no significant difference; failed G2 and G3", "evidence": "evidence/v2/hc6/ledger/gates.md" },
+        { "rung": "R4 RFT with the tool", "status": "not-run", "detail": "Skipped because gate 1 failed", "evidence": "evidence/v2/hc6/dispositions.md" },
+        { "rung": "Model swap (comparator)", "status": "no-gain", "detail": "MAI-Code-2-Flash 0.490: +0.091 (-0.017 to +0.199) on development; descriptive, not a candidate", "evidence": "evidence/v2/hc6/serving.md" },
+        { "rung": "Select and sealed final", "status": "not-run", "detail": "Nothing promoted, so the baseline stays; the sealed check was not run", "evidence": "evidence/v2/hc6/dispositions.md" }
+      ]
+    },
+    {
+      "id": "serverless-20b",
+      "title": "Serverless gpt-oss-20b lane",
+      "lane": "Cross-serving: the untuned model runs on Managed Compute, the tuned model serverless",
+      "page": "docs/concepts/04-reading-the-evidence.md",
+      "pageLabel": "Reading the evidence",
+      "rungs": [
+        { "rung": "R2 SFT, rounds 1 and 2", "status": "measured", "detail": "Per-lab scorecards with paired intervals; the serving difference means the tuning effect is not isolated", "evidence": "evidence/round2/scorecard.md" },
+        { "rung": "R2 SFT, round 3", "status": "timeboxed", "detail": "Models trained; A-code selected epoch 2 on validation data, the other packs fell back or were incomplete; the held-out comparison captured no tuned answers; no gain claimed", "evidence": "evidence/round3/RESULTS-R3.md" }
+      ]
+    }
+  ]
+}

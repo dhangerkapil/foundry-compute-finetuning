@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-11T13:26:07+00:00",
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "name": "fsi-lab02-b-code-6a01",
+  "job_id": "ftjob-dd72bef27ddf4418b98e129bc281833a",
+  "deployment": {
+    "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab02-b-code-6a01",
+    "type": "Microsoft.CognitiveServices/accounts/deployments",
+    "name": "fsi-lab02-b-code-6a01",
+    "sku": {
+      "name": "GlobalStandard",
+      "capacity": 100
+    },
+    "properties": {
+      "model": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01"
+      },
+      "versionUpgradeOption": "NoAutoUpgrade",
+      "currentCapacity": 100,
+      "capabilities": {
+        "area": "US",
+        "chatCompletion": "true"
+      },
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "provisioningState": "Succeeded",
+      "rateLimits": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 100
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 100000
+        }
+      ],
+      "headerOverrides": {
+        "azureml-maas-model": "azureml://registries/azureml-openaioss-ft-eastus2/models/rp-d254e9b1e3856e783512b95ce893a503/versions/1",
+        "x-ms-model-mesh-model-name": "gpt-oss-20b"
+      }
+    },
+    "systemData": {
+      "createdBy": "[REDACTED EMAIL]",
+      "createdByType": "User",
+      "createdAt": "2026-12-11T13:25:22.2908018Z",
+      "lastModifiedBy": "[REDACTED EMAIL]",
+      "lastModifiedByType": "User",
+      "lastModifiedAt": "2026-12-11T13:25:22.2908018Z"
+    },
+    "etag": "\"860a81ed-1bb4-4390-9deb-b8be44857d67\"",
+    "tags": {
+      "workshop": "fsi-ft"
+    }
+  }
+}

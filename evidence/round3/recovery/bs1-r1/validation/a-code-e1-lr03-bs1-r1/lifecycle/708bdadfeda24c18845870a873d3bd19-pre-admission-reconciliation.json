@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "validation-pre-admission-no-dispatch-reconciliation",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "created_at": "2026-12-14T00:52:45.039192+00:00",
+  "failed_lifecycle": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19.json",
+    "sha256": "54c3edc5f76853991593e019391835d1076cce7428235edea3550d4cdce06b9e"
+  },
+  "durable_job": {
+    "job_id": "J1160",
+    "status": "failed",
+    "exit_code": 1,
+    "ended_at": "2026-12-14T00:44:45+00:00",
+    "process_alive": false,
+    "evidence_basis": "AgentBus job_status read during independent verification; failed lifecycle confirms owner_joined."
+  },
+  "target": {
+    "resource_role": "round3-secondary",
+    "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+    "deployment_name": "fsi-r3-a-code-e1-bs1-83v1",
+    "account_hash_matches_training_lineage": true,
+    "binding_basis": "Current mapped secondary settings match the failed lifecycle's registered account hash. Root performed the exact-target GET; the verifier inspected its sanitized receipt without another cloud request."
+  },
+  "absence": {
+    "status": "confirmed_absent",
+    "observed_at": "2026-12-14T00:46:34.242585+00:00",
+    "method": "GET",
+    "error_code": "NotFound",
+    "source_receipt": {
+      "path": "outputs/T83/validation-prehost-get-20261214.json",
+      "sha256": "2106d50de712f485478ccde3860b4f6ae7d62231469135cd33bed65852b20658"
+    },
+    "calls": [
+      {
+        "returncode": 1,
+        "error_code": "NotFound"
+      },
+      {
+        "returncode": 0,
+        "error_code": null
+      }
+    ],
+    "provenance": "Root's exact-target GET, inspected read-only; original sanitized receipt retained in ignored operational storage."
+  },
+  "independent_verification": {
+    "reviewer": "codex scoped verifier",
+    "source_checks": [
+      {
+        "path": "labs/round3/capture.py",
+        "sha256": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/evaluate.py",
+        "sha256": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/score.py",
+        "sha256": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/host.py",
+        "sha256": "36d3d0aa6c4dcc89431490473418dd1126c247329bdd20da61621f3dbd03797b",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round2/infer.py",
+        "sha256": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "harness/fsi_ft/clients.py",
+        "sha256": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/candidate_lineage.py",
+        "sha256": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/recovery_validation.py",
+        "sha256": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/resource_recovery.py",
+        "sha256": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/train.py",
+        "sha256": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      },
+      {
+        "path": "labs/round3/validate_one.py",
+        "sha256": "8b7913abc91a7ad9fd1a4b55e8c524720a97f43cfcd5dc917aca7801a9e32776",
+        "matches_failed_lifecycle": true,
+        "current_equals_committed": true
+      }
+    ],
+    "source_ordering": [
+      {
+        "path": "labs/round3/host.py",
+        "function": "run",
+        "evidence": "The initial exact-name GET precedes public_once(intent), persist(planned state), account_start and the PUT. No branch removes hosting intent or state files."
+      },
+      {
+        "path": "labs/round3/validate_one.py",
+        "function": "run",
+        "evidence": "wait_ready must return before run_capture starts either sample. Both sample states remain not_started."
+      },
+      {
+        "path": "labs/round3/validate_one.py",
+        "function": "finish_host",
+        "evidence": "The finally path writes stop.json even when the host failed before an intent existed. owner_joined is true; cleanup_unconfirmed in the failed receipt is preserved, not rewritten."
+      }
+    ],
+    "inventory": {
+      "evidence/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1": [],
+      "outputs/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1": [
+        "host.lock",
+        "stop.json"
+      ],
+      "outputs/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1": [
+        "lifecycle.lock"
+      ],
+      "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1": [
+        "lifecycle/708bdadfeda24c18845870a873d3bd19.json"
+      ]
+    },
+    "public_host_intent_present": false,
+    "local_host_state_present": false,
+    "inference_request_journals_present": false,
+    "samples_started": 0,
+    "host_owner_joined": true
+  },
+  "conclusion": {
+    "hosting_put_dispatched": false,
+    "inference_dispatched": false,
+    "basis": "Verified committed source ordering, absence of all earlier mandatory hosting artifacts, no started sample or request journal, stopped durable owner, and exact-target absence GET."
+  },
+  "failure_cause": {
+    "status": "UNVERIFIED",
+    "observed": "ArmError in host before hosting intent; readiness RuntimeError in orchestrator.",
+    "hypothesis": "A difference in inherited CLI authentication context may explain the failed initial GET, but it has not been established."
+  },
+  "stop_marker": {
+    "source": {
+      "path": "outputs/round3/recovery/bs1-r1/hosting/a-code-e1-lr03-bs1-r1/stop.json",
+      "sha256": "eb0d2535dfc52b47027743bc2bccafb071fb42e4031443748d06065fbb11425f"
+    },
+    "content": {
+      "task": "T83",
+      "at": "2026-12-14T00:44:40.821434+00:00",
+      "reason": "validation_job_finished"
+    },
+    "archived": false
+  },
+  "rearm": {
+    "performed": false,
+    "classification": "First hosting admission after a pre-intent failure; no existing hosting lifetime is renewed and no answer is replayed.",
+    "required_actions": [
+      "Preserve this reconciliation, the failed lifecycle and its source GET receipt.",
+      "Reconfirm the failed owner is stopped and no concurrent owner, new intent, state or request journal has appeared.",
+      "Archive only the preserved stop.json outside the candidate hosting directory, retaining its exact bytes; keep lock files and all failed lifecycle evidence.",
+      "Rerun unchanged validate_one preflight against the mapped secondary settings and registered training lineage.",
+      "Launch the same candidate through a mapped CLI AgentBus durable job with its inherited project profile; do not set AZURE_CONFIG_DIR or alter source/data/settings.",
+      "If any hosting intent or request journal exists by recheck, stop this rearm route and reconcile that exact lifecycle instead."
+    ],
+    "needs_new_framework": false
+  }
+}

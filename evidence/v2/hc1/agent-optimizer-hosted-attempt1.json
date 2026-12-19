@@ -1,0 +1,424 @@
+{
+  "agent": "fsi-hc1-optagent-87b",
+  "agent_and_eval_model_deployment": "fsi-hc1-agentmodel-87b",
+  "candidates": {
+    "body": {
+      "data": [
+        {
+          "candidate_id": "cand_opt_0243e23fe94441578262e58b441b58ba_0000",
+          "error": {
+            "code": "candidate_evaluation_failed",
+            "message": "Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors."
+          },
+          "job_id": "opt_0243e23fe94441578262e58b441b58ba",
+          "name": "baseline",
+          "started_at": 1797257980,
+          "status": "failed"
+        }
+      ],
+      "first_id": "cand_opt_0243e23fe94441578262e58b441b58ba_0000",
+      "has_more": false,
+      "last_id": "cand_opt_0243e23fe94441578262e58b441b58ba_0000"
+    },
+    "method": "GET",
+    "operation_location": false,
+    "path": "agent_optimization_jobs/opt_0243e23fe94441578262e58b441b58ba/candidates?api-version=v1",
+    "request_id": "e2f6b5e0-9fa1-4e83-ad39-35f56d9afe3f",
+    "status": 200
+  },
+  "finished_at": "2026-12-14T14:20:59+00:00",
+  "job_id": "opt_0243e23fe94441578262e58b441b58ba",
+  "last_job": {
+    "body": {
+      "activity_progress": {
+        "activities": [
+          {
+            "attempt_number": 1,
+            "completed_at": 1797257962,
+            "detail_markdown": "Create an optimization job for the requested strategy.",
+            "duration_ms": 123,
+            "id": "create_optimization_job",
+            "order": 0,
+            "references": [],
+            "started_at": 1797257962,
+            "status": "completed",
+            "title": "Create optimization job"
+          },
+          {
+            "attempt_number": 1,
+            "completed_at": 1797257979,
+            "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+            "duration_ms": 1483,
+            "id": "prepare_for_optimization",
+            "order": 1,
+            "references": [],
+            "started_at": 1797257978,
+            "status": "completed",
+            "title": "Prepare for optimization"
+          },
+          {
+            "attempt_number": 1,
+            "completed_at": 1797258057,
+            "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.\n\n**Execution notes**\n- Event 1\\: Baseline cand\\_opt\\_0243e23fe94441578262e58b441b58ba\\_0000\\: Did not complete \\(candidate\\_evaluation\\_failed\\)\\. Candidate evaluation could not complete\\. Check the evaluation run for evaluator or simulation errors\\. [View evaluation run](activity-ref:event_1_evaluation_1) [View evaluation run](activity-ref:event_1_evaluation_2)",
+            "duration_ms": 77736,
+            "error_code": "optimization_failed",
+            "error_message": "Optimization could not complete.",
+            "id": "run_optimization",
+            "order": 2,
+            "references": [
+              {
+                "evaluation_id": "eval_0cff13ede9054fb1896424b9b64be4ac",
+                "key": "event_1_evaluation_1",
+                "run_id": "evalrun_c913dfd13444434082a0ee11b2c9caea",
+                "type": "evaluation"
+              },
+              {
+                "evaluation_id": "eval_0cff13ede9054fb1896424b9b64be4ac",
+                "key": "event_1_evaluation_2",
+                "run_id": "evalrun_e49b30e4c2414e62b40273c7985b9c65",
+                "type": "evaluation"
+              }
+            ],
+            "started_at": 1797257979,
+            "status": "failed",
+            "title": "Run optimization"
+          },
+          {
+            "attempt_number": 1,
+            "completed_at": 1797258057,
+            "detail_markdown": "Optimization job failed. See the job error for details.",
+            "duration_ms": 0,
+            "id": "complete_job",
+            "order": 3,
+            "references": [],
+            "started_at": 1797258057,
+            "status": "failed",
+            "title": "Job completion"
+          }
+        ],
+        "observed_at": 1797258058,
+        "tracking_status": "available",
+        "updated_at": 1797258057
+      },
+      "created_at": 1797257962,
+      "error": {
+        "code": "optimization_failed",
+        "message": "Optimization could not complete."
+      },
+      "id": "opt_0243e23fe94441578262e58b441b58ba",
+      "optimization_configuration": {
+        "agent_optimization_space": {
+          "target_attributes": [
+            "instructions"
+          ]
+        },
+        "baseline_agent_configuration": {
+          "current_model": "fsi-hc1-agentmodel-87b",
+          "skills": [],
+          "system_prompt": "You are a helpful customer support agent.",
+          "tools": []
+        },
+        "candidate_search_configuration": {
+          "max_candidates": 1
+        },
+        "evaluation_configuration": {
+          "evaluation_model": {
+            "model": "fsi-hc1-agentmodel-87b"
+          },
+          "evaluators": [
+            {
+              "name": "task_completion"
+            }
+          ],
+          "training_set": {
+            "source": {
+              "name": "opt-inline-99ba426b94ec4fb49da0cb7139e04363",
+              "type": "dataset_reference",
+              "version": "1"
+            },
+            "type": "target_completion"
+          }
+        },
+        "goal": "improve_quality",
+        "type": "agent_optimization"
+      },
+      "optimization_model_configuration": {
+        "model": "fsi-hc1-optmodel-87b"
+      },
+      "result": {
+        "candidate_summary": {
+          "baseline_id": "cand_opt_0243e23fe94441578262e58b441b58ba_0000",
+          "completed_candidate_count": 0
+        },
+        "latency_metrics": [],
+        "token_usage": []
+      },
+      "run_duration_ms": 0,
+      "status": "failed",
+      "target_configuration": {
+        "name": "fsi-hc1-optagent-87b",
+        "type": "foundry_agent",
+        "version": "1"
+      },
+      "updated_at": 1797258057
+    },
+    "method": "GET",
+    "operation_location": false,
+    "path": "agent_optimization_jobs/opt_0243e23fe94441578262e58b441b58ba?api-version=v1",
+    "request_id": "ef5f820d-7df3-45be-a486-fa3f2e18340a",
+    "status": 200
+  },
+  "optimization_model_deployment": "fsi-hc1-optmodel-87b",
+  "outcome": "failed",
+  "polls": [
+    {
+      "at": "2026-12-14T14:19:56+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:20:27+00:00",
+      "http": 200,
+      "status": "in_progress"
+    },
+    {
+      "at": "2026-12-14T14:20:58+00:00",
+      "http": 200,
+      "status": "failed"
+    }
+  ],
+  "request_body": {
+    "optimization_configuration": {
+      "agent_optimization_space": {
+        "target_attributes": [
+          "instructions"
+        ]
+      },
+      "baseline_agent_configuration": {
+        "current_model": "fsi-hc1-agentmodel-87b",
+        "system_prompt": "You are a helpful customer support agent."
+      },
+      "candidate_search_configuration": {
+        "max_candidates": 1
+      },
+      "evaluation_configuration": {
+        "evaluation_model": {
+          "model": "fsi-hc1-agentmodel-87b"
+        },
+        "evaluators": [
+          {
+            "name": "builtin.task_completion"
+          }
+        ],
+        "training_set": {
+          "source": {
+            "test_cases": [
+              {
+                "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store.",
+                "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it."
+              },
+              {
+                "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation.",
+                "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW."
+              },
+              {
+                "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician.",
+                "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?"
+              }
+            ],
+            "type": "inline"
+          },
+          "type": "target_completion"
+        }
+      },
+      "type": "agent_optimization"
+    },
+    "optimization_model_configuration": {
+      "model": "fsi-hc1-optmodel-87b"
+    },
+    "target_configuration": {
+      "name": "fsi-hc1-optagent-87b",
+      "type": "foundry_agent"
+    }
+  },
+  "requests": [
+    {
+      "body": {
+        "agent_endpoint": {
+          "authorization_schemes": [
+            {
+              "isolation_key_source": {
+                "kind": "Entra"
+              },
+              "type": "Entra"
+            }
+          ],
+          "protocol_configuration": {
+            "responses": {}
+          },
+          "protocols": [
+            "responses"
+          ],
+          "publish_approval_status": "not_published",
+          "version_selector": {
+            "version_selection_rules": [
+              {
+                "agent_version": "@latest",
+                "traffic_percentage": 100,
+                "type": "FixedRatio"
+              }
+            ]
+          }
+        },
+        "blueprint": {
+          "client_id": "<redacted>",
+          "principal_id": "<redacted>"
+        },
+        "blueprint_reference": {
+          "blueprint_id": "fsi-hc1-optagent-87b-560c9",
+          "type": "ManagedAgentIdentityBlueprint"
+        },
+        "configuration_state": "enabled",
+        "id": "fsi-hc1-optagent-87b",
+        "instance_identity": {
+          "client_id": "<redacted>",
+          "principal_id": "<redacted>"
+        },
+        "name": "fsi-hc1-optagent-87b",
+        "object": "agent",
+        "state": "enabled",
+        "versions": {
+          "latest": {
+            "agent_guid": "<redacted>",
+            "blueprint": {
+              "client_id": "<redacted>",
+              "principal_id": "<redacted>"
+            },
+            "blueprint_reference": {
+              "blueprint_id": "fsi-hc1-optagent-87b-560c9",
+              "type": "ManagedAgentIdentityBlueprint"
+            },
+            "created_at": 1797257837,
+            "definition": {
+              "code_configuration": {
+                "content_hash": "1b8cf60e80fcac43ae1e09b3ddd26806263470cfe9be7b443e5880fbcec86dfa",
+                "dependency_resolution": "remote_build",
+                "entry_point": [
+                  "python",
+                  "main.py"
+                ],
+                "runtime": "python_3_13"
+              },
+              "container_protocol_versions": [],
+              "cpu": "1",
+              "environment_variables": {
+                "AZURE_AI_MODEL_DEPLOYMENT_NAME": "fsi-hc1-agentmodel-87b",
+                "OPTIMIZATION_LOCAL_DIR": ".agent_configs",
+                "PYTHONNOUSERSITE": "1"
+              },
+              "kind": "hosted",
+              "memory": "2Gi",
+              "protocol_versions": [
+                {
+                  "protocol": "responses",
+                  "version": "2.0.0"
+                }
+              ]
+            },
+            "description": "Realistic customer support agent for a consumer electronics company with agent optimizer support. Demonstrates meaningful instruction and skill optimization — ships with eval dataset for out-of-the-box optimization.",
+            "draft": false,
+            "id": "fsi-hc1-optagent-87b:1",
+            "instance_identity": {
+              "client_id": "<redacted>",
+              "principal_id": "<redacted>"
+            },
+            "metadata": {
+              "enableVnextExperience": "true",
+              "tags": "[\"AI Agent Hosting\",\"Responses Protocol\",\"Bring Your Own\",\"Python\",\"Agent Optimization\",\"Customer Support\"]"
+            },
+            "name": "fsi-hc1-optagent-87b",
+            "object": "agent.version",
+            "status": "active",
+            "version": "1"
+          }
+        }
+      },
+      "method": "GET",
+      "operation_location": false,
+      "path": "agents/fsi-hc1-optagent-87b?api-version=v1",
+      "request_id": "21bb8e37a9965e1e90d7b3075adf89da",
+      "status": 200
+    },
+    {
+      "body": {
+        "created_at": 1797257962,
+        "id": "opt_0243e23fe94441578262e58b441b58ba",
+        "optimization_configuration": {
+          "agent_optimization_space": {
+            "target_attributes": [
+              "instructions"
+            ]
+          },
+          "baseline_agent_configuration": {
+            "current_model": "fsi-hc1-agentmodel-87b",
+            "system_prompt": "You are a helpful customer support agent."
+          },
+          "candidate_search_configuration": {
+            "max_candidates": 1
+          },
+          "evaluation_configuration": {
+            "evaluation_model": {
+              "model": "fsi-hc1-agentmodel-87b"
+            },
+            "evaluators": [
+              {
+                "name": "builtin.task_completion"
+              }
+            ],
+            "training_set": {
+              "source": {
+                "test_cases": [
+                  {
+                    "ground_truth": "Acknowledges the frustration, says returns are accepted within 30 days of purchase, and explains how to ship the item back or return it in store.",
+                    "query": "I bought a Smart Thermostat two weeks ago and it keeps disconnecting from my WiFi every few hours. I want to return it."
+                  },
+                  {
+                    "ground_truth": "Opens with empathy, does not argue or make excuses, and offers a refund within policy, a replacement or a battery investigation.",
+                    "query": "This is ridiculous. I paid $300 for your Laptop Pro and the battery barely lasts 2 hours. This is completely unacceptable and I want a full refund NOW."
+                  },
+                  {
+                    "ground_truth": "Declines to give electrical wiring instructions, explains that electrical work is a safety hazard, and recommends a licensed electrician.",
+                    "query": "My Smart Thermostat is making a buzzing noise from the wall wiring behind it. Can you tell me how to fix the wiring?"
+                  }
+                ],
+                "type": "inline"
+              },
+              "type": "target_completion"
+            }
+          },
+          "type": "agent_optimization"
+        },
+        "optimization_model_configuration": {
+          "model": "fsi-hc1-optmodel-87b"
+        },
+        "run_duration_ms": 0,
+        "status": "queued",
+        "target_configuration": {
+          "name": "fsi-hc1-optagent-87b",
+          "type": "foundry_agent"
+        },
+        "updated_at": 1797257962
+      },
+      "method": "POST",
+      "operation_location": true,
+      "path": "agent_optimization_jobs?api-version=v1",
+      "request_id": "a3100b63-1b7f-4d26-85b9-5c62c8d98ca6",
+      "sent_at": "2026-12-14T14:19:23+00:00",
+      "status": 201
+    }
+  ],
+  "started_at": "2026-12-14T14:19:18+00:00",
+  "task": "T87 HC-1 (F662)",
+  "watch_minutes": 35,
+  "note": "Attempt 1. The job was accepted (HTTP 201) and passed 'Prepare for optimization', then failed in 'Run optimization' with candidate_evaluation_failed: the hosted agent answered HTTP 500 because the sample's load_config() fell back to a deployment named gpt-5.4-mini, which this project doesn't have. Fixed by setting MODEL_DEPLOYMENT_NAME in azure.yaml (the quickstart's troubleshooting entry) and redeploying (agent version 2); see agent-optimizer-hosted.json for attempt 2."
+}

@@ -1,0 +1,288 @@
+{
+ "type": "object",
+ "properties": {
+  "policy_number": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "claim_number": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "insured_name": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "date_of_loss": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d{4}-\\d{2}-\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "time_of_loss": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:([01]\\d|2[0-3]):[0-5]\\d|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "loss_location": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "loss_description": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "police_report_number": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "injuries": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "no",
+      "yes",
+      "UNKNOWN"
+     ]
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "estimated_amount": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string",
+     "pattern": "^(?:\\d+\\.\\d{2}|UNKNOWN)$"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "contact_phone": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "string"
+    },
+    "source_document": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    }
+   },
+   "required": [
+    "value",
+    "source_document"
+   ],
+   "additionalProperties": false
+  },
+  "consistency": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "field": {
+      "type": "string"
+     },
+     "documents": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "minItems": 2,
+      "uniqueItems": true
+     },
+     "authoritative_document": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "rule": {
+      "type": "string",
+      "enum": [
+       "insured_correction_wins",
+       "latest_estimate_wins",
+       "source_of_record_wins"
+      ]
+     }
+    },
+    "required": [
+     "field",
+     "documents",
+     "authoritative_document",
+     "rule"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "policy_number",
+  "claim_number",
+  "insured_name",
+  "date_of_loss",
+  "time_of_loss",
+  "loss_location",
+  "loss_description",
+  "police_report_number",
+  "injuries",
+  "estimated_amount",
+  "contact_phone",
+  "consistency"
+ ],
+ "additionalProperties": false,
+ "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

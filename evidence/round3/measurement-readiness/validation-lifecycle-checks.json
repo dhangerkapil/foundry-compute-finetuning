@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "validation-lookup-and-shutdown-verification",
+  "observed_at": "2026-12-14T01:23:54.537Z",
+  "job": "J1169",
+  "status": "passed",
+  "pytest_passed": 48,
+  "pytest_seconds": 143.48,
+  "log_sha256": "5c8a7963d0a62c6c2ee48def2c327b2227e0691e0ea85b2996e8f68c7456c4f2",
+  "job_metadata_sha256": "bf7f14c091b3cb1467afa04fcb69bf23434517ebd8efd14b21646b2171d179e5",
+  "source_snapshot_observed_at": "2026-12-14T01:20:03.698Z",
+  "source_checks": {
+    "labs/round3/host.py": {
+      "sha256": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+      "matches_snapshot": true,
+      "modified_before_start": true
+    },
+    "labs/round3/validate_one.py": {
+      "sha256": "978777340a7a2e02b0e5d7bff2d6959b64ca6b388b36e8191b398cd8ba0fb7cc",
+      "matches_snapshot": true,
+      "modified_before_start": true
+    },
+    "labs/round3/tests/test_host.py": {
+      "sha256": "6c993babd42c439d924cf8dd85505f80ccc7970e5120c2319c94f14be300c7e1",
+      "matches_snapshot": true,
+      "modified_before_start": true
+    },
+    "labs/round3/tests/test_host_lookup.py": {
+      "sha256": "2f9f447bb12cd8b15b18ae638493f54efae98513a52d0a83e280b528c1ac3aec",
+      "matches_snapshot": true,
+      "modified_before_start": true
+    },
+    "labs/round3/tests/test_validation_cleanup_budget.py": {
+      "sha256": "94b899eda233321ae928ba8e902428ee32548a4ab8b53e8328614a1aeb137953",
+      "matches_snapshot": true,
+      "modified_before_start": true
+    }
+  },
+  "source_binding_note": "The snapshot was observed during execution; every recorded modification predates job start and every hash was rechecked after its terminal result.",
+  "changes": [
+    "90-second total exact deployment GET and parent-inventory lookup budget",
+    "Stop and original expiry rechecked after pre-PUT lookup, before dispatch",
+    "900-second owner shutdown allowance subtracted within the unchanged 15000-second validation runtime"
+  ],
+  "limits": {
+    "host_lifetime_seconds": 14400,
+    "readiness_seconds": 900,
+    "cleanup_poll_seconds": 300,
+    "heartbeat_age_seconds": 90,
+    "validation_runtime_seconds": 15000,
+    "join_allowance_seconds": 900
+  },
+  "independent_static_review": "Separate scoped reviewer found no blocking concern; no task-level agreement or live result is claimed.",
+  "diagnostic_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/7f28b465a10b4b07a2b7515d50537867-get-budget-diagnostic.json",
+    "sha256": "915ca30ebd7972e2cb07d27281a533b9275033460938094571ee7111c57f31ad"
+  },
+  "earlier_workflow_checks": {
+    "path": "evidence/round3/workflows/live-driver-checks.json",
+    "sha256": "0b7c5d5799657604ad15872d569bffc66f3d8a8d1ee83efbff83c69063b054ac",
+    "note": "That earlier receipt binds the historical host source. This receipt covers subsequent stop and cleanup changes; no single whole-suite run against all final source bytes is claimed."
+  },
+  "scope": "Generated fixtures only. No training, inference, hosting PUT or DELETE was performed by these tests.",
+  "limitations": [
+    "The 900-second join reserve is a conservative allowance, not a guarantee; an unjoined owner stays cleanup_unconfirmed.",
+    "Live candidate validation, epoch selection and held-out quality remain pending."
+  ]
+}

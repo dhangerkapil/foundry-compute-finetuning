@@ -1,0 +1,132 @@
+{
+  "adapter_created": false,
+  "adapter_slot": 4,
+  "changes_to_frozen_data_or_rules": false,
+  "charts": {
+    "new_charts_generated": false,
+    "reason": "The frozen empty-answer rule prevented a valid baseline ledger. No hill-climb or Pareto chart is fabricated.",
+    "status": "not_generated"
+  },
+  "content_safety": {
+    "checks": 1800,
+    "content_safety_passed": true,
+    "errors": 0,
+    "failed": 0,
+    "missing": 0,
+    "required": 1800
+  },
+  "decision": "Blocked: one empty final answer invalidates headroom admission; no adapter",
+  "decision_reference": "Q111",
+  "final_comparison": false,
+  "further_iteration": "A separate prospective iteration is required before any redesign or remeasurement. This receipt authorizes no retry or training.",
+  "gates": {
+    "G1": {
+      "details": {
+        "empty_answers": 1,
+        "errors": 0,
+        "n_cases": 300,
+        "non_stop_answers": 0,
+        "observations": 900,
+        "truncated": 0
+      },
+      "gate": "G1",
+      "passed": null,
+      "reason": "blocked: request errors, incomplete finish reasons or empty answers cannot establish model headroom",
+      "status": "invalid_admission"
+    },
+    "G2": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G3": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G4": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G5": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G6": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison was run for this slot.",
+      "status": "not_evaluated"
+    },
+    "G7": {
+      "passed": null,
+      "reason": "No training admission, upload or job was run for this slot. This field does not restate the earlier calibration approval.",
+      "status": "not_run_for_training"
+    }
+  },
+  "method": "SFT",
+  "metrics": {
+    "paired_gain": {
+      "confidence_interval": null,
+      "difference": null,
+      "status": "unmeasured"
+    },
+    "realistic_final": {
+      "mean": null,
+      "status": "not_evaluated"
+    },
+    "synthetic_development": {
+      "interpretation": "Descriptive invalid-admission capture only",
+      "mean": 0.7544444444444445,
+      "metric": "exact_code_accuracy",
+      "n_cases": 300,
+      "observations": 900,
+      "repeats": 3
+    }
+  },
+  "pack": "a-code",
+  "r1_run_for_this_slot": false,
+  "receipt_sha256": "019789b12fd3e9a9976b68566331ceab98a89a4a4d65082d53525801f66aeee5",
+  "record_status": "complete_disposition_record",
+  "remeasurement": false,
+  "retained_failures": {
+    "empty_answers": 1,
+    "non_stop_answers": 0,
+    "request_errors": 0,
+    "truncated": 0
+  },
+  "schema_version": 1,
+  "scope": "Completed gate outcome for this iteration; not a trained adapter, final evidence acceptance or task completion.",
+  "source_evidence": [
+    {
+      "bytes": 16229,
+      "path": "evidence/v2/hc4/calibration-summary.json",
+      "sha256": "4cc62d59002cd99d420214d35b0e697a4482c07399ae2600243a93f99481a03c"
+    },
+    {
+      "bytes": 563,
+      "path": "evidence/v2/hc4/a-code/r0-summary.json",
+      "sha256": "1784165af2b84694ac342a889a38b1c298c321dad745dd4f62accacc28bc3e3e"
+    },
+    {
+      "bytes": 791,
+      "path": "evidence/v2/hc4/a-code/gates.md",
+      "sha256": "4ec70dfef2e6b2c2b2e4f0301adf6d5a4a6c8642aa623b6944e80fd6bcbe7e93"
+    },
+    {
+      "bytes": 557579,
+      "path": "evidence/v2/hc4/a-code/observation-vectors.json",
+      "sha256": "3048ae9c54c91b13f3c394d5b9e966d1fb16492a0aa661e3290e14aea87ae4b2"
+    },
+    {
+      "bytes": 23197,
+      "path": "evidence/v2/hc4/a-code/evaluation-policy.json",
+      "sha256": "2055a66b6b691e1f38459d347a62fc0cda52be429a75ca2ef5c6939cfb617f2c"
+    }
+  ],
+  "sources_unchanged": true,
+  "status": "incomplete_configuration",
+  "task": "T90",
+  "training_submitted": false
+}

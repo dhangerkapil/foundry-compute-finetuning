@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "candidate_id": "b-code-e1-lr03-bs1-r1",
+  "attempt_id": "0a77d83e76264781866edd2b0261e9f7",
+  "started_at": "2026-12-14T04:03:00.438225+00:00",
+  "max_runtime_seconds": 15000,
+  "samples": [
+    {
+      "sample_index": 0,
+      "status": "failed"
+    },
+    {
+      "sample_index": 1,
+      "status": "not_started"
+    }
+  ],
+  "failures": [
+    {
+      "phase": "sample0",
+      "error_type": "TimeoutExpired"
+    },
+    {
+      "phase": "host",
+      "error_type": "TimeoutExpired"
+    }
+  ],
+  "cleanup": {
+    "status": "cleanup_unconfirmed",
+    "confirmed_absent": false,
+    "owner_joined": true,
+    "intent": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/b-code-e1-lr03-bs1-r1/intent.json",
+      "sha256": "bbb8b90727a9829dba5bc1669b75576846c261690e12a3bf8dd876e7539481f4"
+    },
+    "receipt": {
+      "path": "evidence/round3/recovery/bs1-r1/hosting/b-code-e1-lr03-bs1-r1/state.json",
+      "sha256": "652d35a0efa2312e612955825aa8b06fbdd1ce1885cfe95bf58956d04c9830e1"
+    }
+  },
+  "binding": {
+    "lineage": {
+      "model": "gpt-oss-20b-11.ft-36e6eb9ce3dd4e9d8fa25ecb76c29c10-fsi-r3-b-code-e1-lr03-bs1-83q80",
+      "job_id": "ftjob-36e6eb9ce3dd4e9d8fa25ecb76c29c10",
+      "candidate_id": "b-code-e1-lr03-bs1-r1",
+      "original_candidate_id": "b-code-e1-lr03",
+      "batch_size": 1,
+      "amendment_sha256": "7cf31e9b59b0ea22b9a09444467d96e5f9bfedb5e40e4f9afdc2f1b61f9504bf",
+      "recovery_contract_sha256": "e9dfe1ec83b2d05c670a0df0fcc457f78496c91664f0e15fc6f54d975ecd2429",
+      "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+      "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+      "training_bindings": {
+        "intent.json": "6dd6a5fd63c1555898f57125b1651739fef3da8022387d6672c6b9ed3dfe1f0d",
+        "submit.json": "7d09593f4ed6d7dd70c86d734332309006e023d1f68c2bfe424127a904b5b6ba",
+        "status.json": "845d846716d83e99c0eb6d218867d43fe06e293945f158fb03fb9f7c0782441e",
+        "summary.json": "3d49f7da7b1f3c20917b0a9f527d0dc1bc96f02f4dbb37a5eac47d4ecad670af"
+      },
+      "resource_amendment_sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+      "training_account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "training_endpoint_sha256": "6008a9848241c7f7cca2c5ee4e26dc6c9fe7659958da21378bfab1074ce13342",
+      "training_endpoint_identity_sha256": "d3e478a3f39fd49e4046e322261588ab581586d6983897344eac069a8544c0a3"
+    },
+    "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+    "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+    "source_hashes": {
+      "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+      "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+      "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+      "labs/round3/host.py": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+      "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+      "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+      "labs/round3/candidate_lineage.py": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+      "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+      "labs/round3/resource_recovery.py": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+      "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+      "labs/round3/validate_one.py": "978777340a7a2e02b0e5d7bff2d6959b64ca6b388b36e8191b398cd8ba0fb7cc"
+    },
+    "implementation_commits": {
+      "labs/round3/capture.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/evaluate.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/score.py": "cf0b760f9757374f15a0bfe7f3b61b4fa00613f3",
+      "labs/round3/host.py": "78b9edf15be5f9bc25984c8f578c5862a632846b",
+      "labs/round2/infer.py": "66d2f8d8da68d71b0d6654d6086a422fb8a7a393",
+      "harness/fsi_ft/clients.py": "5c02eac51ba091f77c09d19e57e0fe4be857c59b",
+      "labs/round3/candidate_lineage.py": "88b42779385d7f1ec44b3d085a4b6a5d81d8585f",
+      "labs/round3/recovery_validation.py": "d8b734745f7ee8c0aa3ddba19d7fe5aae066585a",
+      "labs/round3/resource_recovery.py": "f637e8f9f8233586634ecb4ec1807e2d2b825bd8",
+      "labs/round3/train.py": "87bae4cec15faefc2272bf6929f6a129de21a8ca",
+      "labs/round3/validate_one.py": "78b9edf15be5f9bc25984c8f578c5862a632846b"
+    },
+    "validation_records_sha256": "6bada391c57fe39c02d4e803ee21ba90ffa5b92c733fdce73e3ba19bf60ea513",
+    "capacity_100_forecast": {
+      "records": 300,
+      "samples": 2,
+      "requests": 600,
+      "rates_per_second": {
+        "request": 1.6666666666666667,
+        "token": 1666.6666666666667
+      },
+      "reserved_tokens_per_sample": 6721648,
+      "per_sample_pacing_seconds": 4032.9887999999996,
+      "pacing_seconds": 8065.977599999999,
+      "latency_margin_seconds": 1613.19552,
+      "required_seconds": 9679.17312,
+      "available_seconds": 13159.989458699973,
+      "fits_remaining_window": true,
+      "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee",
+      "quota_assumption": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 100
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 100000
+        }
+      ],
+      "quota_basis": "Conservative planning assumption from prior capacity-100 observations; capture's live ARM quota preflight remains authoritative"
+    }
+  },
+  "status": "failed",
+  "finished_at": "2026-12-14T04:40:40.485392+00:00",
+  "elapsed_seconds": 2260.047185800009
+}

@@ -1,0 +1,18 @@
+{"phase": "spec", "candidate_id": "a-extract-e2-lr03-bs1-r1", "status": "checking"}
+{"status": "failed", "receipt": "outputs/T83/q102_preparation_failure_7ac4e87d1b574083a1f5f6b403ce0c93.json"}
+Traceback (most recent call last):
+  File "[WORKSPACE]\outputs\T83\q102_prepare.py", line 167, in <module>
+    main()
+    ~~~~^^
+  File "[WORKSPACE]\outputs\T83\q102_prepare.py", line 127, in main
+    fresh = mh.prepare(settings, value["pack"], "validation", operation_id=operation,
+        workload=workload, validation_reference=reference, capacity=capacity, lifetime=64800,
+        startup_grace_seconds=900, root=ROOT)
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\measurement_host.py", line 296, in prepare
+    sources = {name: hashlib.sha256(committed(Path(root), name, {})).hexdigest() for name in source_paths}
+                                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\measurement_host.py", line 87, in committed
+    raw = recovery_validation._committed(Path(root), relative)
+  File "[WORKSPACE]\outputs\T83\q102-source\labs\round3\recovery_validation.py", line 225, in _committed
+    raise ValueError("Recovery evidence must be committed with exact bytes: " + relative)
+ValueError: Recovery evidence must be committed with exact bytes: harness/fsi_ft/deploy.py

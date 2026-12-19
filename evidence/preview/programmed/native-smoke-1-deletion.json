@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-11T15:47:32+00:00",
+  "session_id": "session_aaca72ba",
+  "before": {
+    "session_id": "session_aaca72ba",
+    "type": "training",
+    "status": "succeeded",
+    "model_data": {
+      "base_model": "openai/gpt-oss-120b",
+      "lora_config": {
+        "rank": 32,
+        "alpha": 32.0,
+        "seed": 42,
+        "freeze_vision_tower": true,
+        "freeze_multi_modal_projector": true
+      },
+      "model_name": "openai/gpt-oss-120b"
+    }
+  },
+  "reason": "Owned T11 smoke/admission finished; preserve receipts then remove session and its checkpoints under repository cleanup authorization.",
+  "scope": "Only exact locally accepted session IDs, no enumeration or sweep.",
+  "checkpoints_before": {
+    "checkpoints": [
+      {
+        "checkpoint_id": "fsi-native-step-0",
+        "checkpoint_type": "sampler",
+        "time": "2026-12-11T15:40:08.526111Z",
+        "status": "completed",
+        "step_number": null,
+        "metrics": null,
+        "publication": null,
+        "publication_required": false,
+        "deployment_eligible": null
+      },
+      {
+        "checkpoint_id": "fsi-native-step-1",
+        "checkpoint_type": "sampler",
+        "time": "2026-12-11T15:41:16.232266Z",
+        "status": "completed",
+        "step_number": null,
+        "metrics": null,
+        "publication": null,
+        "publication_required": false,
+        "deployment_eligible": null
+      },
+      {
+        "checkpoint_id": "fsi-native-step-2",
+        "checkpoint_type": "sampler",
+        "time": "2026-12-11T15:42:14.822146Z",
+        "status": "completed",
+        "step_number": null,
+        "metrics": null,
+        "publication": null,
+        "publication_required": false,
+        "deployment_eligible": null
+      },
+      {
+        "checkpoint_id": "fsi-native-final",
+        "checkpoint_type": "training",
+        "time": "2026-12-11T15:42:28.067757Z",
+        "status": "completed",
+        "step_number": null,
+        "metrics": null,
+        "publication": null,
+        "publication_required": false,
+        "deployment_eligible": null
+      }
+    ]
+  },
+  "delete_http": 200,
+  "delete_body": {
+    "session_id": "session_aaca72ba",
+    "deleted": true,
+    "type": "delete_session"
+  },
+  "after_get": {
+    "status": 404,
+    "type": "ResourceNotFoundError"
+  },
+  "after_checkpoints": {
+    "status": 404,
+    "type": "ResourceNotFoundError"
+  },
+  "session_absence_confirmed": true,
+  "checkpoint_scope_absent_or_empty": true
+}

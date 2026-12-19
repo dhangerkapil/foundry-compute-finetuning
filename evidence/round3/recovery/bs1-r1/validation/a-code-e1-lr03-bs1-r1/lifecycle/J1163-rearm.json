@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "validation-pre-admission-rearm",
+  "at": "2026-12-14T00:56:46.777293+00:00",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "failed_job": "J1160",
+  "successor_job": "J1163",
+  "reconciliation": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/708bdadfeda24c18845870a873d3bd19-pre-admission-reconciliation.json",
+    "sha256": "8d4045165623d33a4d913629b0bd6775cb63229a6b3f699f7dc1e4e874ca037e"
+  },
+  "absence_receipt": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e1-lr03-bs1-r1/lifecycle/J1160-absence-get.json",
+    "sha256": "2106d50de712f485478ccde3860b4f6ae7d62231469135cd33bed65852b20658"
+  },
+  "stop_marker_archive": {
+    "path": "outputs/T83/failed-validation-J1160/stop.json",
+    "sha256": "eb0d2535dfc52b47027743bc2bccafb071fb42e4031443748d06065fbb11425f",
+    "exact_bytes_preserved": true
+  },
+  "pre_archive_recheck": {
+    "hosting_directory_files": [
+      "host.lock",
+      "stop.json"
+    ],
+    "public_hosting_files": [],
+    "local_validation_files": [
+      "lifecycle.lock"
+    ],
+    "matching_source_files": 11
+  },
+  "action": "Archived only pre-intent stop marker after stopped owner and no-dispatch verification; retained all failed evidence and lock files. Launched unchanged validate_one through inherited mapped-profile CLI. Its ordinary preflight remains authoritative.",
+  "inherited_mapped_profile_confirmed": true,
+  "source_changes": false,
+  "inference_retries": 0,
+  "cloud_mutation_in_reconciliation": false,
+  "failure_cause": "UNVERIFIED",
+  "validation_outcome": "pending",
+  "undo": "Before a new host intent exists, restore archived stop marker to the original hosting directory. After admission, use the hosting owner and original deadline cleanup; do not restore or renew its lifetime."
+}

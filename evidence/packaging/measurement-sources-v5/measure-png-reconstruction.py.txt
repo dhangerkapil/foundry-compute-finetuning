@@ -1,0 +1,321 @@
+"""In-memory PNG reconstruction feasibility audit; never changes delivery files.
+
+Run only through a durable job. No PNG or pixel payload is written. This is not
+an exporter change or approval to transform a customer delivery.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import UTC, datetime
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import stat
+import struct
+import subprocess
+import tarfile
+import time
+import zlib
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MAX_FILTERED_BYTES = 512 * 1024 * 1024
+
+
+def enabled():
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.is_file() else shutil.which("agentbus")
+    if not command:
+        raise RuntimeError("AgentBus is-enabled is unavailable")
+    result = subprocess.run([command, "is-enabled", str(ROOT)], cwd=ROOT,
+                            capture_output=True, timeout=60)
+    if result.returncode:
+        raise SystemExit("AgentBus is disabled; PNG audit did not start")
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def file_sha(path):
+    result = hashlib.sha256()
+    with path.open("rb") as stream:
+        while raw := stream.read(1024 * 1024):
+            result.update(raw)
+    return result.hexdigest()
+
+
+def safe_name(name):
+    if (not isinstance(name, str) or not name or "\\" in name or ":" in name
+            or PurePosixPath(name).is_absolute()
+            or any(part in {"", ".", ".."} for part in name.split("/"))):
+        raise ValueError("Unsafe archive or manifest member path")
+    return name
+
+
+def no_links(path, boundary):
+    while True:
+        if path.exists() or path.is_symlink():
+            value = path.lstat()
+            if (stat.S_ISLNK(value.st_mode) or getattr(value, "st_file_attributes", 0)
+                    & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)):
+                raise ValueError("Links and reparse points are refused")
+        if path == boundary:
+            return
+        if path.parent == path or not path.is_relative_to(boundary):
+            raise ValueError("Path escaped this repository")
+        path = path.parent
+
+
+def write_json(path, value):
+    with path.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def source_inventory(source, manifest):
+    expected = {safe_name(name): item["sha256"] for name, item in manifest["files"].items()
+                if item["storage"] == "file"}
+    archive = safe_name(manifest["archive"]["path"])
+    if archive in expected or archive == "CUSTOMER-COPY.json":
+        raise ValueError("Special delivery paths collide")
+    expected[archive] = manifest["archive"]["sha256"]
+    expected["CUSTOMER-COPY.json"] = file_sha(source / "CUSTOMER-COPY.json")
+    result = {}
+    for path in source.rglob("*"):
+        no_links(path, source)
+        if path.is_file():
+            result[path.relative_to(source).as_posix()] = {
+                "sha256": file_sha(path), "bytes": path.stat().st_size}
+    if set(result) != set(expected):
+        raise ValueError("Input is not an exact unrestored export")
+    if any(result[name]["sha256"] != digest for name, digest in expected.items()):
+        raise ValueError("Source hash differs from the delivery manifest")
+    if sum(item["bytes"] for item in result.values()) != manifest["delivered_bytes"]:
+        raise ValueError("Source byte size differs from the delivery manifest")
+    return result
+
+
+def parse_png(raw):
+    if not raw.startswith(SIGNATURE):
+        raise ValueError("PNG signature differs")
+    offset, chunks, idats, ended, idat_ended = 8, [], [], False, False
+    while offset < len(raw):
+        if len(raw) - offset < 12:
+            raise ValueError("Truncated PNG chunk framing")
+        length = struct.unpack_from(">I", raw, offset)[0]
+        end = offset + 12 + length
+        if end > len(raw):
+            raise ValueError("Truncated PNG chunk payload")
+        kind, payload = raw[offset + 4:offset + 8], raw[offset + 8:offset + 8 + length]
+        crc = struct.unpack_from(">I", raw, offset + 8 + length)[0]
+        if zlib.crc32(kind + payload) & 0xffffffff != crc:
+            raise ValueError("PNG chunk CRC differs")
+        if not chunks and (kind != b"IHDR" or length != 13):
+            raise ValueError("PNG must begin with a 13-byte IHDR")
+        if chunks and kind == b"IHDR":
+            raise ValueError("Duplicate IHDR")
+        if kind == b"IDAT":
+            if idat_ended:
+                raise ValueError("IDAT chunks are not consecutive")
+            idats.append(payload)
+        elif idats:
+            idat_ended = True
+        chunks.append((kind, payload, raw[offset:end]))
+        offset = end
+        if kind == b"IEND":
+            if length or offset != len(raw):
+                raise ValueError("Invalid IEND or trailing PNG bytes")
+            ended = True
+            break
+    if not ended or not idats:
+        raise ValueError("PNG is missing IEND or IDAT")
+    compressed = b"".join(idats)
+    decompressor = zlib.decompressobj()
+    filtered = decompressor.decompress(compressed, MAX_FILTERED_BYTES + 1)
+    if (len(filtered) > MAX_FILTERED_BYTES or not decompressor.eof
+            or decompressor.unused_data or decompressor.unconsumed_tail):
+        raise ValueError("IDAT is oversized, incomplete or contains extra zlib data")
+    filtered += decompressor.flush()
+    if len(filtered) > MAX_FILTERED_BYTES:
+        raise ValueError("Filtered PNG bytes exceed the memory guard")
+    return chunks, compressed, filtered
+
+
+def reconstruct(chunks, compressed):
+    result, offset = bytearray(SIGNATURE), 0
+    for kind, payload, original_chunk in chunks:
+        if kind == b"IDAT":
+            part = compressed[offset:offset + len(payload)]
+            if len(part) != len(payload):
+                raise ValueError("Reconstructed IDAT boundaries differ")
+            result.extend(struct.pack(">I", len(part)) + kind + part
+                          + struct.pack(">I", zlib.crc32(kind + part) & 0xffffffff))
+            offset += len(part)
+        else:
+            result.extend(original_chunk)
+    if offset != len(compressed):
+        raise ValueError("Reconstructed zlib stream has trailing bytes")
+    return bytes(result)
+
+
+def audit_png(name, raw, storage, encoders, deadline):
+    row = {"path": name, "storage": storage, "original_bytes": len(raw),
+           "original_sha256": sha(raw), "matches": [], "attempts": [],
+           "fallback": "unchanged PNG identity bytes"}
+    try:
+        chunks, compressed, filtered = parse_png(raw)
+        row.update(chunk_count=len(chunks), idat_chunk_lengths=[len(p) for k, p, _ in chunks if k == b"IDAT"],
+                   idat_bytes=len(compressed), idat_sha256=sha(compressed),
+                   filtered_payload_bytes=len(filtered), filtered_payload_sha256=sha(filtered),
+                   non_idat_chunk_bytes=sum(len(c) for k, _, c in chunks if k != b"IDAT") + 8,
+                   all_chunk_crcs_valid=True)
+        for encoder_name, backend, identity in encoders:
+            for level in (6, 9):
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("PNG feasibility audit reached its time bound")
+                rebuilt_stream = backend.compress(filtered, level)
+                matches = rebuilt_stream == compressed
+                row["attempts"].append({"encoder": encoder_name, "level": level,
+                                        "compressed_bytes": len(rebuilt_stream), "exact_stream": matches})
+                if matches:
+                    rebuilt = reconstruct(chunks, rebuilt_stream)
+                    if rebuilt != raw or sha(rebuilt) != row["original_sha256"]:
+                        raise ValueError("Complete reconstructed PNG differs")
+                    row["matches"].append({"encoder": encoder_name, "runtime": identity, "level": level,
+                                           "complete_png_sha256": sha(rebuilt), "complete_png_byte_exact": True})
+        row["status"] = "exact_reconstruction_available" if row["matches"] else "identity_fallback"
+    except TimeoutError:
+        raise
+    except Exception as exc:
+        row.update(status="parse_or_reconstruction_error", error=f"{type(exc).__name__}: {exc}")
+    return row
+
+
+def main():
+    enabled()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=ROOT / "outputs/t74-customer-prototype-v5")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--max-seconds", type=int, default=540)
+    args = parser.parse_args()
+    if not 1 <= args.max_seconds <= 600:
+        raise ValueError("Time bound must be between 1 and 600 seconds")
+    started = datetime.now(UTC).isoformat()
+    began, rows = time.monotonic(), []
+    deadline = began + args.max_seconds
+    source = args.source.absolute()
+    no_links(source, ROOT)
+    source = source.resolve()
+    token = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    output = (args.output_dir or ROOT / "outputs/t74" / ("png-feasibility-" + token)).absolute()
+    no_links(output, ROOT)
+    output = output.resolve()
+    if (not source.is_relative_to(ROOT / "outputs") or not output.is_relative_to(ROOT / "outputs")
+            or output.exists() or output == source or output.is_relative_to(source)
+            or source.is_relative_to(output)):
+        raise ValueError("Use a completed source and separate fresh ignored output folder")
+    if subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", str(output)],
+                      capture_output=True, timeout=60).returncode:
+        raise ValueError("Output must be Git-ignored")
+    manifest_raw = (source / "CUSTOMER-COPY.json").read_bytes()
+    manifest = json.loads(manifest_raw)
+    if manifest.get("status") not in {"complete", "too_large"}:
+        raise ValueError("Source export has not completed")
+    before = source_inventory(source, manifest)
+    pngs = {safe_name(n): f for n, f in manifest["files"].items() if n.lower().endswith(".png")}
+    if not pngs:
+        raise ValueError("No PNG assets are listed")
+    from zlib_ng import zlib_ng
+    package_version = importlib.metadata.version("zlib-ng")
+    if package_version != "1.1.0":
+        raise ValueError("PNG audit requires the already-pinned zlib-ng==1.1.0")
+    encoders = [
+        ("stdlib_zlib", zlib, {"compile": zlib.ZLIB_VERSION, "runtime": zlib.ZLIB_RUNTIME_VERSION}),
+        ("pinned_zlib_ng", zlib_ng, {"package": "zlib-ng", "package_version": package_version,
+                                    "runtime": getattr(zlib_ng, "ZLIBNG_RUNTIME_VERSION", "unknown"),
+                                    "compatibility": getattr(zlib_ng, "ZLIB_VERSION", "unknown")}),
+    ]
+    output.mkdir(parents=True, exist_ok=False)
+    write_json(output / "source-before.json", before)
+    status, error, seen = "passed", None, set()
+    try:
+        def consume(name, raw, storage):
+            if time.monotonic() >= deadline:
+                raise TimeoutError("PNG feasibility audit reached its time bound")
+            item = pngs[name]
+            if name in seen or len(raw) != item["bytes"] or sha(raw) != item["sha256"]:
+                raise ValueError("PNG identity is duplicated or differs from the manifest")
+            seen.add(name)
+            rows.append(audit_png(name, raw, storage, encoders, deadline))
+            print(json.dumps({"path": name, "status": rows[-1]["status"],
+                              "matches": len(rows[-1]["matches"])}), flush=True)
+
+        for name, item in sorted(pngs.items()):
+            if item["storage"] == "file":
+                consume(name, (source / name).read_bytes(), "file")
+        enabled()
+        archived = {}
+        for name, item in pngs.items():
+            if item["storage"] == "archive":
+                if item.get("archive_encoding") != "identity":
+                    raise ValueError("Existing PNG archive uses a non-identity encoding")
+                member = safe_name(item["archive_path"])
+                if member in archived:
+                    raise ValueError("PNG archive paths collide")
+                archived[member] = name
+        with tarfile.open(source / manifest["archive"]["path"], mode="r|xz") as archive:
+            for member in archive:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("PNG feasibility audit reached its time bound")
+                if member.name not in archived:
+                    continue
+                name = archived[member.name]
+                if not member.isfile() or member.size != pngs[name]["bytes"]:
+                    raise ValueError("PNG tar member type or size differs")
+                stream = archive.extractfile(member)
+                if stream is None:
+                    raise ValueError("PNG tar member cannot be read")
+                consume(name, stream.read(), "archive")
+        if seen != set(pngs):
+            raise ValueError("Some manifest PNGs were not audited")
+        if any(row["status"] == "parse_or_reconstruction_error" for row in rows):
+            status = "failed"
+    except BaseException as exc:
+        status = "partial" if isinstance(exc, TimeoutError) else "failed"
+        error = f"{type(exc).__name__}: {exc}".replace(str(ROOT), "<repo>")
+    finally:
+        after = source_inventory(source, manifest)
+        write_json(output / "source-after.json", after)
+        unchanged = before == after and sha((source / "CUSTOMER-COPY.json").read_bytes()) == sha(manifest_raw)
+        if not unchanged:
+            status, error = "failed", "Source changed during the feasibility audit"
+        write_json(output / "png-results.json", rows)
+        matching = [row for row in rows if row["matches"]]
+        receipt = {"status": status, "error": error, "feasibility_only": True,
+                   "delivery_transformation_approved": False, "png_files_written": 0,
+                   "source_unchanged": unchanged, "source_manifest_sha256": sha(manifest_raw),
+                   "source_revision": manifest.get("source_revision"), "source_files_verified": len(before),
+                   "started_at": started, "completed_at": datetime.now(UTC).isoformat(),
+                   "seconds": round(time.monotonic() - began, 2), "time_bound_seconds": args.max_seconds,
+                   "script_sha256": file_sha(Path(__file__)), "png_files_expected": len(pngs),
+                   "png_files_audited": len(rows), "exact_reconstructable_files": len(matching),
+                   "identity_fallback_files": sum(row["status"] == "identity_fallback" for row in rows),
+                   "reconstructable_original_bytes": sum(row["original_bytes"] for row in matching),
+                   "reconstructable_filtered_bytes": sum(row["filtered_payload_bytes"] for row in matching),
+                   "matches_by_encoder_level": {name + ":" + str(level): sum(
+                       any(match["encoder"] == name and match["level"] == level for match in row["matches"])
+                       for row in rows) for name, _, _ in encoders for level in (6, 9)},
+                   "inventories": {name: file_sha(output / name) for name in
+                                   ("source-before.json", "source-after.json", "png-results.json")},
+                   "scope": "Filtered pixel bytes stay in memory, with original filtering intact. Exact matches reconstruct every original chunk and full PNG SHA. Unmatched files retain identity fallback. No exporter implementation or measured XZ saving."}
+        write_json(output / "receipt.json", receipt)
+        print(json.dumps(receipt), flush=True)
+    return 0 if status == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

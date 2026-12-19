@@ -1,0 +1,64 @@
+{
+ "what": "Gold-input (correct straight-through) ceiling: cases whose gold extraction and gold codes give a straight-through ticket through labs.round3.workflows.adapt(). It bounds correct releases only: a wrong extraction can remove an abstention, and a 0.95 policy allows some wrong releases",
+ "exact": [
+  "3D fnol",
+  "3A dispute"
+ ],
+ "ingress": {
+  "3A dispute": "locale and per-transaction notice dates from the generator's rules metadata; no billing-cycle end (not modelled), so Reg Z resolution clocks stay UNKNOWN",
+  "3D fnol": "none"
+ },
+ "by_design": {
+  "3D submission": "never straight-through; the appetite advisory sends every submission to a person"
+ },
+ "not_counted": {
+  "3B settlement": "joint rows not emitted yet",
+  "3C complaint": "joint rows not emitted yet"
+ },
+ "splits": {
+  "3D fnol optimizer": {
+   "cases": 25,
+   "gold_straight_through": 14,
+   "rate": 0.56,
+   "cases_blocked_by": {
+    "abstain:REQUIRED_FACTS_MISSING": 7,
+    "flag:INJURY_REVIEW": 4
+   }
+  },
+  "3D fnol development": {
+   "cases": 75,
+   "gold_straight_through": 36,
+   "rate": 0.48,
+   "cases_blocked_by": {
+    "flag:INJURY_REVIEW": 29,
+    "abstain:REQUIRED_FACTS_MISSING": 10
+   }
+  },
+  "3A dispute optimizer": {
+   "cases": 45,
+   "gold_straight_through": 7,
+   "rate": 0.156,
+   "cases_blocked_by": {
+    "flag:CLOCK_UNKNOWN": 27,
+    "abstain:BILLING_CYCLES_REQUIRED": 23,
+    "flag:FRAUD_REVIEW": 23,
+    "abstain:EXTENDED_CLOCK_FACTS_REQUIRED": 12,
+    "abstain:CLOCK_DATES_REQUIRED": 7,
+    "flag:LATE_NOTICE": 5
+   }
+  },
+  "3A dispute development": {
+   "cases": 135,
+   "gold_straight_through": 21,
+   "rate": 0.156,
+   "cases_blocked_by": {
+    "flag:CLOCK_UNKNOWN": 64,
+    "abstain:BILLING_CYCLES_REQUIRED": 58,
+    "flag:FRAUD_REVIEW": 58,
+    "abstain:EXTENDED_CLOCK_FACTS_REQUIRED": 40,
+    "flag:LATE_NOTICE": 18,
+    "abstain:CLOCK_DATES_REQUIRED": 15
+   }
+  }
+ }
+}

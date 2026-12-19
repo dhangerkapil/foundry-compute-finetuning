@@ -1,0 +1,44 @@
+{
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "created_at": "2026-12-16T18:12:47.100099+00:00",
+  "delete_by": "2026-12-16T20:12:47.100099+00:00",
+  "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+  "execution_owner": "T107",
+  "forecast": {
+    "available_seconds": 7200,
+    "basis": "Q172 provisional A-code basis: J1022 captured 300 validation inference timings on gpt-oss-20b asset version 10 and one A100_80GB; the mean is 8.160533217333723 seconds. J1858 independently reproduced this mean with zero cloud calls. Sources: evidence/round3/t107/managed-latency-prior.json and evidence/round3/t107/managed-latency-verification.json. historical concurrency 12, cap 16384, no explicit reasoning. Current serial ARM identity checks and the registered reasoning/cap 8192 are UNMEASURED. The existing forecast and remaining-window capture_preflight remain authoritative.",
+    "concurrency": 1,
+    "estimated_inference_seconds": 3264.2132869334896,
+    "fits": true,
+    "limitation": "Planning estimate with 20% inference headroom, not a runtime guarantee",
+    "request_count": 400,
+    "required_seconds": 5117.055944320187
+  },
+  "kind": "round3-managed-host",
+  "max_accelerators": 1,
+  "maximum_estimated_usd": 7.9,
+  "name": "fsi-lab03-a-code-base-107a",
+  "request": {
+    "properties": {
+      "acceleratorType": "A100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/versions/16",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    }
+  },
+  "source_hashes": {
+    "labs/lab00/managed_base.py": "715c48d51021eaadb5d8e6f07da85bdebcc388edb2c51fa82fd631315c115116",
+    "labs/round2/scoped_host.py": "9951cace97a6b5ae0e753dea600a89a9d1dfb36c32eb994afddf55f4eedd425f",
+    "labs/round3/managed_owner.py": "0ac046420fe9e1dda487f94e64ea91c83dfbc3f64f1649e1a4ccb5ebc33dc181",
+    "labs/round3/managed_transport.py": "b4af274eeed4c797774a13f3ace004956ee7de2b49eb8b5d7a820d57ada48fa5"
+  },
+  "task": "T83",
+  "workload_reference": {
+    "path": "evidence/round3/managed/fsi-lab03-a-code-base-107a/workload.json",
+    "sha256": "da9dbe7dbc0d4453f72582522e97fd745459ee10ec7e046e18119238c69d22de"
+  }
+}

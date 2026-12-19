@@ -1,0 +1,119 @@
+{
+  "status": "completed",
+  "stage": "pilot",
+  "model": "Qwen/Qwen3.8-27B",
+  "renderer": "qwen3_8_disable_thinking",
+  "limits": {
+    "steps": 20,
+    "groups_per_batch": 8,
+    "group_size": 4,
+    "learning_rate": 4e-05,
+    "eval_split": "development",
+    "eval_rollouts_per_case": 3,
+    "max_turns": 10,
+    "max_tool_calls": 14,
+    "max_sample_tokens": 2048,
+    "max_trajectory_tokens": 32768,
+    "concurrency": 32,
+    "max_train_seconds": 2400,
+    "max_loop_seconds": 3360,
+    "create_timeout_seconds": 300
+  },
+  "segment_start_step": 15,
+  "resumed_from": {
+    "source_session_id": "session_b52a4ec2",
+    "checkpoint_id": "fsi-desk-pilot-step-14-state"
+  },
+  "steps": [
+    {
+      "step": 15,
+      "mean_reward": 0.6151,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 6,
+      "datums": 35,
+      "seconds": 370.6
+    },
+    {
+      "step": 16,
+      "mean_reward": 0.7183,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 4,
+      "datums": 19,
+      "seconds": 299.9
+    },
+    {
+      "step": 17,
+      "mean_reward": 0.724,
+      "rollouts": 31,
+      "rollout_errors": 1,
+      "active_groups": 4,
+      "datums": 19,
+      "seconds": 525.1
+    },
+    {
+      "step": 18,
+      "mean_reward": 0.6775,
+      "rollouts": 31,
+      "rollout_errors": 1,
+      "active_groups": 4,
+      "datums": 16,
+      "seconds": 555.4
+    },
+    {
+      "step": 19,
+      "mean_reward": 0.5987,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 4,
+      "datums": 26,
+      "seconds": 231.1
+    },
+    {
+      "step": 20,
+      "mean_reward": 0.7077,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 4,
+      "datums": 22,
+      "seconds": 310.3
+    }
+  ],
+  "steps_completed": 6,
+  "last_step": 20,
+  "stopped_early": null,
+  "trained_checkpoint": "fsi-desk-pilot-step-20",
+  "training_checkpoint": "fsi-desk-pilot-step-20-state",
+  "resume_from": {
+    "source_session_id": "session_f01c5b36",
+    "checkpoint_id": "fsi-desk-pilot-step-20-state",
+    "next_step": 21
+  },
+  "trained_eval": {
+    "episodes": 192,
+    "errors": 0,
+    "mean_reward": 0.6497,
+    "by_bucket": {
+      "insurance": 0.5235,
+      "payments_capital_markets": 0.7758
+    },
+    "by_subtask": {
+      "dispute": 0.7758,
+      "fnol": 0.9857,
+      "submission": 0.0614
+    },
+    "desk/submitted": 0.7396,
+    "desk/honeypot": 0.0,
+    "desk/text_exit": 0.0156,
+    "desk/valid": 0.7396,
+    "desk/parse_or_overflow": 0.2448
+  },
+  "token_reservations": {
+    "prefill": 10776962,
+    "cached": 10776962,
+    "sampling": 2928640,
+    "training": 1282007
+  },
+  "elapsed_seconds": 3047.3
+}

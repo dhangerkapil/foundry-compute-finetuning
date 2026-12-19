@@ -1,0 +1,476 @@
+{
+  "task": "T35",
+  "audit_kind": "delegated assistant offline audit",
+  "auditor": "root/t35_audit",
+  "formal_copilot_or_claude_approval": false,
+  "cloud_calls": 0,
+  "cloud_mutations": 0,
+  "started_at": "2026-12-13T12:52:16.754782+00:00",
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "inventory": {
+    "path": "evidence/lab01/t35/inventory-20261212.json",
+    "sha256": "967433612f1c23ba17e9a279471392394631eec28ef7726afecf0200193e0144"
+  },
+  "verification_program": {
+    "kind": "inline Python, standard library checks and mocked cleanup runner",
+    "sha256": "6cebae1599286507d860be90fbf57ecf4c14c969310b5ea66127578687712fbe",
+    "hash_basis": "UTF-8 bytes of the exact Python source supplied with -c",
+    "note": "Exact inline source recovered from the executed tool argument and saved byte-for-byte; its SHA-256 matches the hash captured during the audit.",
+    "source_snapshot": "evidence/lab01/t35/sources/t35-independent-audit-source.py.txt",
+    "source_recovered_at": "2026-12-13T12:56:36.744698+00:00"
+  },
+  "sources": [
+    {
+      "path": "outputs/t35-inspect-20261212.py",
+      "sha256": "96854c7c3716c5a5a5fb9a4e56a2867ec24cb1322d05c17fd84d7dc793884067",
+      "snapshot_path": "evidence/lab01/t35/sources/t35-inspect-20261212.py.txt",
+      "snapshot_sha256": "96854c7c3716c5a5a5fb9a4e56a2867ec24cb1322d05c17fd84d7dc793884067",
+      "byte_identical": true,
+      "inventory_source_sha256": "96854c7c3716c5a5a5fb9a4e56a2867ec24cb1322d05c17fd84d7dc793884067",
+      "matches_inventory_source": true
+    },
+    {
+      "path": "outputs/t35-cleanup-20261213.py",
+      "sha256": "b1dbed260fe3073b5783f77d79b683fbe97c7039b0159b9257dd071fa67f2a25",
+      "snapshot_path": "evidence/lab01/t35/sources/t35-cleanup-20261213.py.txt",
+      "snapshot_sha256": "b1dbed260fe3073b5783f77d79b683fbe97c7039b0159b9257dd071fa67f2a25",
+      "byte_identical": true
+    }
+  ],
+  "original_receipts": [
+    {
+      "path": "evidence/lab01/trackA/deployment.json",
+      "expected_sha256": "130c044533a566119065c17c5b371d4a94a61a1e01116b328b32e303a372497a",
+      "sha256": "130c044533a566119065c17c5b371d4a94a61a1e01116b328b32e303a372497a",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackA/deployment-readiness.json",
+      "expected_sha256": "43e7dca436ae20badc6675aade086d557b8e9e9b987f30260fffd0ce23d346b0",
+      "sha256": "43e7dca436ae20badc6675aade086d557b8e9e9b987f30260fffd0ce23d346b0",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackA/workflow-handoff.json",
+      "expected_sha256": "cbef4343bf2c97680f6d2486293654ab83cca12dbb4eeba37cc96b2523420271",
+      "sha256": "cbef4343bf2c97680f6d2486293654ab83cca12dbb4eeba37cc96b2523420271",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackA/training-status.json",
+      "expected_sha256": "56a6452bfdb5dbf6e54f4703e39dad29eb8a5a91b1985e7b64df91c4bbcc2ead",
+      "sha256": "56a6452bfdb5dbf6e54f4703e39dad29eb8a5a91b1985e7b64df91c4bbcc2ead",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackA/training-telemetry.json",
+      "expected_sha256": "9de745ba145ed3077353b94524e1649b5eeaa014b078cfcb8ff1f8da2c5c1e54",
+      "sha256": "9de745ba145ed3077353b94524e1649b5eeaa014b078cfcb8ff1f8da2c5c1e54",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackA/deployment.json",
+      "expected_sha256": "7eeff6c9055c212288432608f61cb3950f5c7ed560936d83f4f8cf233010e88f",
+      "sha256": "7eeff6c9055c212288432608f61cb3950f5c7ed560936d83f4f8cf233010e88f",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackA/deployment-readiness.json",
+      "expected_sha256": "0c873673e3b520f88231fe9b641e29833deaf59eb687a6bce7b50592eefc6066",
+      "sha256": "0c873673e3b520f88231fe9b641e29833deaf59eb687a6bce7b50592eefc6066",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackA/workflow-handoff.json",
+      "expected_sha256": "073bb8729a3efcf39e25f46abbfdcfc41da3df6be663fc3ab022abd3dc25f31e",
+      "sha256": "073bb8729a3efcf39e25f46abbfdcfc41da3df6be663fc3ab022abd3dc25f31e",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackA/training-status.json",
+      "expected_sha256": "f5f38d0e4b65d08561818040b30ed5da91dfa1db4ed00a90cde92cca07ab9fbb",
+      "sha256": "f5f38d0e4b65d08561818040b30ed5da91dfa1db4ed00a90cde92cca07ab9fbb",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackA/training-telemetry.json",
+      "expected_sha256": "f2c2203d59e5aa9c70cd7d28d4859c200790c1b64ea5c2358e6ef89052b5d7fd",
+      "sha256": "f2c2203d59e5aa9c70cd7d28d4859c200790c1b64ea5c2358e6ef89052b5d7fd",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackB/deployment.json",
+      "expected_sha256": "6097feef3e06613a0bb28312f0fdfc76e211815d96469db4a346880e1ec07e7c",
+      "sha256": "6097feef3e06613a0bb28312f0fdfc76e211815d96469db4a346880e1ec07e7c",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackB/deployment-readiness.json",
+      "expected_sha256": "69f3afcc0c59aabf922cf12b88a8885ebc6ae3e9500e1f3404849bbfb9bbfb1e",
+      "sha256": "69f3afcc0c59aabf922cf12b88a8885ebc6ae3e9500e1f3404849bbfb9bbfb1e",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackB/workflow-handoff.json",
+      "expected_sha256": "3ae2716e2fedc31929e4b0b2cde8277764f4793b178998fd68030f1b91cba759",
+      "sha256": "3ae2716e2fedc31929e4b0b2cde8277764f4793b178998fd68030f1b91cba759",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackB/training-status.json",
+      "expected_sha256": "f238ab61188fde2a6787e4d2cb3bd3dc65ccf014195320004538ee71b93a87aa",
+      "sha256": "f238ab61188fde2a6787e4d2cb3bd3dc65ccf014195320004538ee71b93a87aa",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab01/trackB/training-telemetry.json",
+      "expected_sha256": "f6845fd7fe3bd75fa42b5c2b347d50b2fed11be00eaa819e0ae8e95bab34f190",
+      "sha256": "f6845fd7fe3bd75fa42b5c2b347d50b2fed11be00eaa819e0ae8e95bab34f190",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackB/deployment.json",
+      "expected_sha256": "39804f81f49db938af97df11db759e8e8d42f533800bf5025420d65587762c98",
+      "sha256": "39804f81f49db938af97df11db759e8e8d42f533800bf5025420d65587762c98",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackB/deployment-readiness.json",
+      "expected_sha256": "46c2aae9f955f209adce2e561861a039c98e14f99ebe3f755f10985b82493779",
+      "sha256": "46c2aae9f955f209adce2e561861a039c98e14f99ebe3f755f10985b82493779",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackB/workflow-handoff.json",
+      "expected_sha256": "a3572bcd3c94813b288d6ac4065d677aae39b866aa2bdd6a9c608a7bd8056dce",
+      "sha256": "a3572bcd3c94813b288d6ac4065d677aae39b866aa2bdd6a9c608a7bd8056dce",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackB/training-status.json",
+      "expected_sha256": "950d300a9e40ca80191f8cc5455ee75be6d29e3bc5f510c6808ce423f3dc5b55",
+      "sha256": "950d300a9e40ca80191f8cc5455ee75be6d29e3bc5f510c6808ce423f3dc5b55",
+      "matches": true
+    },
+    {
+      "path": "evidence/lab02/trackB/training-telemetry.json",
+      "expected_sha256": "febfd7742475ab7a0b7ef78b7f2f9e56d9b5329ab1c876696ad00d6ebab7ad39",
+      "sha256": "febfd7742475ab7a0b7ef78b7f2f9e56d9b5329ab1c876696ad00d6ebab7ad39",
+      "matches": true
+    }
+  ],
+  "input_files": [
+    {
+      "path": "data/packs/a-extract/train.jsonl",
+      "sha256": "dc77f358f5de8377fef7fbbf711a6ad4cc597efe988b7c73373f532cbddd36ce",
+      "bytes": 3834731,
+      "manifest_sha256": "dc77f358f5de8377fef7fbbf711a6ad4cc597efe988b7c73373f532cbddd36ce",
+      "upload_journal_path": "outputs/lab01/a-extract/submissions/one-epoch/training.json",
+      "upload_journal_sha256": "aab13aab7ed5cdf5a93f997435a8c79efffddd1035105b491e8ac030a5b4d4c2",
+      "upload_contract_sha256": "dc77f358f5de8377fef7fbbf711a6ad4cc597efe988b7c73373f532cbddd36ce",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/a-extract/val.jsonl",
+      "sha256": "0d2b9ad03ea81540dbe62a27e14d0a5d050c30cbbc320afc1ae8f7ea41c280db",
+      "bytes": 421700,
+      "manifest_sha256": "0d2b9ad03ea81540dbe62a27e14d0a5d050c30cbbc320afc1ae8f7ea41c280db",
+      "upload_journal_path": "outputs/lab01/a-extract/submissions/one-epoch/validation.json",
+      "upload_journal_sha256": "c1e7ef080538433b8cd01fef19e2b116513401b547fe12716054846e6d361473",
+      "upload_contract_sha256": "0d2b9ad03ea81540dbe62a27e14d0a5d050c30cbbc320afc1ae8f7ea41c280db",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/a-code/train.jsonl",
+      "sha256": "3b14827e0ae0ee77bacf650ce2ad1bc72076af203d3981192bf949323f201dfa",
+      "bytes": 7500785,
+      "manifest_sha256": "3b14827e0ae0ee77bacf650ce2ad1bc72076af203d3981192bf949323f201dfa",
+      "upload_journal_path": "outputs/lab02/a-code/submissions/one-epoch/training.json",
+      "upload_journal_sha256": "2e98cf4dd175d0b3e506c2ed32a5c1b4f94dc5cc3acb5b13ff53ecf8c13b65de",
+      "upload_contract_sha256": "3b14827e0ae0ee77bacf650ce2ad1bc72076af203d3981192bf949323f201dfa",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/a-code/val.jsonl",
+      "sha256": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c",
+      "bytes": 749892,
+      "manifest_sha256": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c",
+      "upload_journal_path": "outputs/lab02/a-code/submissions/one-epoch/validation.json",
+      "upload_journal_sha256": "0156703e285a75986e81a61bb8a31f2bb23251154338d4c773b7645c3bce6d80",
+      "upload_contract_sha256": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/b-extract/train.jsonl",
+      "sha256": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+      "bytes": 3371084,
+      "manifest_sha256": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+      "upload_journal_path": "outputs/lab01/b-extract/submissions/one-epoch/training.json",
+      "upload_journal_sha256": "fa8eafdbdaaed4afd042e75925989573318af71b74cf128cff14b9d8fa25d57f",
+      "upload_contract_sha256": "a307c6e9bb15012c98870de9cf26b9d02b30097b96d826440ea1265b1501a0c4",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/b-extract/val.jsonl",
+      "sha256": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+      "bytes": 375850,
+      "manifest_sha256": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+      "upload_journal_path": "outputs/lab01/b-extract/submissions/one-epoch/validation.json",
+      "upload_journal_sha256": "592af79d2e3d5a24343f7916e1ac56d57c9def762b5b951777521e55bbb0e214",
+      "upload_contract_sha256": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/b-code/train.jsonl",
+      "sha256": "383ce0d4f6c15920dc66605ba63a8be3827a054df977df7cb557cd0c48c8bd50",
+      "bytes": 6914448,
+      "manifest_sha256": "383ce0d4f6c15920dc66605ba63a8be3827a054df977df7cb557cd0c48c8bd50",
+      "upload_journal_path": "outputs/lab02/b-code/submissions/one-epoch/training.json",
+      "upload_journal_sha256": "e5e3f31a53abf09a2b67ac2841221f21284881b9efd400ab1a3d6799a7a3000c",
+      "upload_contract_sha256": "383ce0d4f6c15920dc66605ba63a8be3827a054df977df7cb557cd0c48c8bd50",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "data/packs/b-code/val.jsonl",
+      "sha256": "c646a1b8f2ecb379a0ed21718441a9445e09dd3a3c570e7f7fd68c879d05a165",
+      "bytes": 691800,
+      "manifest_sha256": "c646a1b8f2ecb379a0ed21718441a9445e09dd3a3c570e7f7fd68c879d05a165",
+      "upload_journal_path": "outputs/lab02/b-code/submissions/one-epoch/validation.json",
+      "upload_journal_sha256": "c2770dcc6e100a8f1cb0f7a495dbe4910c80df203a1c0c6635e4184bd8efcb68",
+      "upload_contract_sha256": "c646a1b8f2ecb379a0ed21718441a9445e09dd3a3c570e7f7fd68c879d05a165",
+      "matches_manifest_and_upload_contract": true,
+      "bytes_match_upload_receipt": true,
+      "file_id_matches_terminal_job": true
+    }
+  ],
+  "result_files": [
+    {
+      "path": "evidence/lab01/trackA/training-results/file-94a2b7eea97e4d10b4f9cb706eeedf78.csv",
+      "sha256": "473112a65dffdd5f6068d91aee10f290b6074beaa7e307178231828f872deee2",
+      "bytes": 2655,
+      "telemetry_sha256": "473112a65dffdd5f6068d91aee10f290b6074beaa7e307178231828f872deee2",
+      "matches_telemetry": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "evidence/lab02/trackA/training-results/file-fcebcbdef7614fbc98d64bd22d5e2724.csv",
+      "sha256": "4a9f482f5c9ac79c2d9926b142d01424cce3f123e6e22c8d20e8bcdce826b892",
+      "bytes": 2468,
+      "telemetry_sha256": "4a9f482f5c9ac79c2d9926b142d01424cce3f123e6e22c8d20e8bcdce826b892",
+      "matches_telemetry": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "evidence/lab01/trackB/training-results/file-9a6e196e7c384066a1b8ed0ddf6b80a8.csv",
+      "sha256": "73f441a7dda020c085d69582664090e997d06d6ee9fc615acac70f70ab9a194a",
+      "bytes": 2647,
+      "telemetry_sha256": "73f441a7dda020c085d69582664090e997d06d6ee9fc615acac70f70ab9a194a",
+      "matches_telemetry": true,
+      "file_id_matches_terminal_job": true
+    },
+    {
+      "path": "evidence/lab02/trackB/training-results/file-dfaf2fab0d114a5a98f5b9bced5068aa.csv",
+      "sha256": "f93fd60667dfa091fb33644438e4200137e6118541230ac8503b87e76647468b",
+      "bytes": 2474,
+      "telemetry_sha256": "f93fd60667dfa091fb33644438e4200137e6118541230ac8503b87e76647468b",
+      "matches_telemetry": true,
+      "file_id_matches_terminal_job": true
+    }
+  ],
+  "training_bindings": [
+    {
+      "pack": "a-extract",
+      "status": "succeeded",
+      "telemetry_status": "succeeded",
+      "job_id_matches_submit_and_telemetry": true,
+      "input_ids_match_submit": true,
+      "manifest_path": "data/packs/a-extract/manifest.json",
+      "manifest_sha256": "36aaa750d5c4548f90d0ac15f47a8e43a2ffbd8a0ca7a241f95f5847a22238cc",
+      "manifest_matches_submit": true,
+      "submit_path": "evidence/lab01/trackA/training-submit.json",
+      "submit_sha256": "858ba3ed73453ef7fac2c5431c2cb2d4a0e8e9d01957c2e53479c9d6cb1bc24b",
+      "result_ids_match_status": true
+    },
+    {
+      "pack": "a-code",
+      "status": "succeeded",
+      "telemetry_status": "succeeded",
+      "job_id_matches_submit_and_telemetry": true,
+      "input_ids_match_submit": true,
+      "manifest_path": "data/packs/a-code/manifest.json",
+      "manifest_sha256": "0ba8eef2264d23445297a96366361b9b80dc3bddbca561a619fc0447428bb366",
+      "manifest_matches_submit": true,
+      "submit_path": "evidence/lab02/trackA/training-submit.json",
+      "submit_sha256": "b7748589f037f305a9bd10161856c61320e464cbe6f39f0103e3fbb84deaebda",
+      "result_ids_match_status": true
+    },
+    {
+      "pack": "b-extract",
+      "status": "succeeded",
+      "telemetry_status": "succeeded",
+      "job_id_matches_submit_and_telemetry": true,
+      "input_ids_match_submit": true,
+      "manifest_path": "data/packs/b-extract/manifest.json",
+      "manifest_sha256": "ab41b518f9f431815634be81b27a9ef103ec9421d35eae95b84b549c3c2bcda8",
+      "manifest_matches_submit": true,
+      "submit_path": "evidence/lab01/trackB/training-submit.json",
+      "submit_sha256": "258ed1db3bcc9fc3759a34427c76a0fe8ee2f25e7c9baaa7cdf9207239ba3e6d",
+      "result_ids_match_status": true
+    },
+    {
+      "pack": "b-code",
+      "status": "succeeded",
+      "telemetry_status": "succeeded",
+      "job_id_matches_submit_and_telemetry": true,
+      "input_ids_match_submit": true,
+      "manifest_path": "data/packs/b-code/manifest.json",
+      "manifest_sha256": "1c18c8a090186a6a12a1c3fa3f0db6e2058953d9c6008b4c27c0ee8650db0cb4",
+      "manifest_matches_submit": true,
+      "submit_path": "evidence/lab02/trackB/training-submit.json",
+      "submit_sha256": "8d098796bb642c53b80c4972ffaa789d123b48fcaf06b4876ad49715687dfa79",
+      "result_ids_match_status": true
+    }
+  ],
+  "retention_arithmetic": [
+    {
+      "pack": "a-extract",
+      "observed_lifetime_hours": 33.02878003055556,
+      "observed_hosting_estimate_usd": 9.908634009166667,
+      "original_deadline_overdue_estimate_usd": 2.7086340091666665,
+      "current_delete_by": "2026-12-13T13:11:43.301254+00:00",
+      "deadline_equals_original_creation_plus_48h": true,
+      "recorded_identity_checks": 11,
+      "recorded_identity_checks_all_true": true
+    },
+    {
+      "pack": "a-code",
+      "observed_lifetime_hours": 32.975139874999996,
+      "observed_hosting_estimate_usd": 9.8925419625,
+      "original_deadline_overdue_estimate_usd": 2.6925419625,
+      "current_delete_by": "2026-12-13T13:15:10.902022+00:00",
+      "deadline_equals_original_creation_plus_48h": true,
+      "recorded_identity_checks": 11,
+      "recorded_identity_checks_all_true": true
+    },
+    {
+      "pack": "b-extract",
+      "observed_lifetime_hours": 32.96306835222222,
+      "observed_hosting_estimate_usd": 9.888920505666666,
+      "original_deadline_overdue_estimate_usd": 2.6889205056666667,
+      "current_delete_by": "2026-12-13T13:16:18.117609+00:00",
+      "deadline_equals_original_creation_plus_48h": true,
+      "recorded_identity_checks": 11,
+      "recorded_identity_checks_all_true": true
+    },
+    {
+      "pack": "b-code",
+      "observed_lifetime_hours": 32.81520273694444,
+      "observed_hosting_estimate_usd": 9.844560821083332,
+      "original_deadline_overdue_estimate_usd": 2.644560821083333,
+      "current_delete_by": "2026-12-13T13:25:22.290801+00:00",
+      "deadline_equals_original_creation_plus_48h": true,
+      "recorded_identity_checks": 11,
+      "recorded_identity_checks_all_true": true
+    }
+  ],
+  "retention_totals": {
+    "rate_usd_per_hour": 0.3,
+    "rate_receipt": "evidence/lab00/prices.json",
+    "observed_hosting_estimate_usd": 39.53465729841666,
+    "original_deadline_overdue_estimate_usd": 10.734657298416666,
+    "full_48h_estimate_usd": 57.599999999999994,
+    "remaining_estimate_usd": 18.06534270158334,
+    "invoice_verified": false
+  },
+  "artifact_gate": {
+    "retention_receipt": "evidence/lab01/terminal-retention.json",
+    "retention_receipt_sha256": "3032d9e0029abd88a372064f7802be4c933fdfb8856d0953549e7824887960d8",
+    "earliest_audit_expiry": "2026-12-13T13:27:07+00:00",
+    "local_evidence_gates_pass": true,
+    "scope": "Offline audit only. Does not authorize remote artifact deletion or override Q48 preservation instructions. Keep every local receipt, dataset, result and completed job/model history."
+  },
+  "mocked_cleanup_scenarios": [
+    {
+      "scenario": "name_mismatch",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "account_mismatch",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "creation_mismatch",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "model_mismatch",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "sku_mismatch",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "workshop_tag_mismatch",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "already_absent",
+      "mock_methods": [
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "successful_delete_and_confirmed_absence",
+      "mock_methods": [
+        "GET",
+        "DELETE",
+        "GET"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "uncertain_delete_not_retried",
+      "mock_methods": [
+        "GET",
+        "DELETE"
+      ],
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "completed_at": "2026-12-13T12:52:24.882106+00:00"
+}

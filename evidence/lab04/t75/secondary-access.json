@@ -1,0 +1,635 @@
+{
+  "checked_at": "2026-12-11T19:25:16+00:00",
+  "environment": "mapped_secondary",
+  "region": "eastus2",
+  "azure_methods": [
+    "GET"
+  ],
+  "azure_mutations": 0,
+  "paid_operations": 0,
+  "checks": {
+    "regional_models": {
+      "method": "GET",
+      "pages": [
+        {
+          "status_code": 200,
+          "response_sha256": "eb9ff6dca13cfb0b883b905edaf150e47400fa2848bc3b63ed7045cfa3acf0e1"
+        }
+      ],
+      "complete": true,
+      "row_count": 482
+    },
+    "quota": {
+      "method": "GET",
+      "pages": [
+        {
+          "status_code": 200,
+          "response_sha256": "4e92f930c3f3c1915861a661224c5f876ac58ea604c16705bcb0cea339ea6fbf"
+        }
+      ],
+      "complete": true,
+      "row_count": 332
+    },
+    "features": {
+      "method": "GET",
+      "pages": [
+        {
+          "status_code": 200,
+          "response_sha256": "ca74e5702ae1bc8750b4d170eda3df6c4cd6129c860e3e5e21ac582b7253c70e"
+        }
+      ],
+      "complete": true,
+      "row_count": 249
+    },
+    "account_discovery": {
+      "method": "GET",
+      "pages": [
+        {
+          "status_code": 200,
+          "response_sha256": "d5ef3df0e43ea304a996cefae521b0e547a67499fc67db129183215ab2ca1505"
+        }
+      ],
+      "complete": true,
+      "row_count": 1
+    },
+    "account_models": {
+      "method": "GET",
+      "pages": [
+        {
+          "status_code": 200,
+          "response_sha256": "db5a528cc84a56063f177e320061f87ed5740c17d87fddcefe6c48e1837c8915"
+        }
+      ],
+      "complete": true,
+      "row_count": 247
+    }
+  },
+  "account_catalog": [
+    {
+      "name": "MAI-Code-1.1-Flash",
+      "version": "2026-09-15",
+      "format": "Microsoft",
+      "publisher": "Microsoft",
+      "lifecycleStatus": "Preview",
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "capabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "blossomFineTune": "true",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "FineTuneTokensMaxValue": "2000000000"
+      },
+      "finetuneCapabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "blossomFineTune": "true",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "FineTuneTokensMaxValue": "2000000000"
+      },
+      "skus": [
+        {
+          "name": "GlobalStandard",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+          "capacity": {
+            "maximum": 1000000,
+            "default": 10
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "rateLimits": [
+            {
+              "key": "request",
+              "renewalPeriod": 60,
+              "count": 1
+            },
+            {
+              "key": "token",
+              "renewalPeriod": 60,
+              "count": 1000
+            }
+          ],
+          "costs": [
+            {
+              "name": "Hosting",
+              "meterId": "",
+              "unit": "1 Hour",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58"
+            },
+            {
+              "name": "GeneratedToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a"
+            },
+            {
+              "name": "NoCachedContextToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf"
+            },
+            {
+              "name": "CachedContextToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576"
+            }
+          ]
+        },
+        {
+          "name": "DeveloperTier",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+          "capacity": {
+            "maximum": 250,
+            "default": 50
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "rateLimits": [
+            {
+              "key": "request",
+              "renewalPeriod": 60,
+              "count": 1
+            },
+            {
+              "key": "token",
+              "renewalPeriod": 60,
+              "count": 1000
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "regional_catalog": [
+    {
+      "name": "MAI-Code-1.1-Flash",
+      "version": "2026-09-15",
+      "format": "Microsoft",
+      "publisher": "Microsoft",
+      "lifecycleStatus": "Preview",
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "capabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "blossomFineTune": "true",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "FineTuneTokensMaxValue": "2000000000"
+      },
+      "finetuneCapabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "blossomFineTune": "true",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "FineTuneTokensMaxValue": "2000000000"
+      },
+      "skus": [
+        {
+          "name": "GlobalStandard",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+          "capacity": {
+            "maximum": 1000000,
+            "default": 10
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "rateLimits": [
+            {
+              "key": "request",
+              "renewalPeriod": 60,
+              "count": 1
+            },
+            {
+              "key": "token",
+              "renewalPeriod": 60,
+              "count": 1000
+            }
+          ],
+          "costs": [
+            {
+              "name": "Hosting",
+              "meterId": "",
+              "unit": "1 Hour",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58"
+            },
+            {
+              "name": "GeneratedToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a"
+            },
+            {
+              "name": "NoCachedContextToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf"
+            },
+            {
+              "name": "CachedContextToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576"
+            }
+          ]
+        },
+        {
+          "name": "DeveloperTier",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+          "capacity": {
+            "maximum": 250,
+            "default": 50
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "rateLimits": [
+            {
+              "key": "request",
+              "renewalPeriod": 60,
+              "count": 1
+            },
+            {
+              "key": "token",
+              "renewalPeriod": 60,
+              "count": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MAI-Code-1.1-Flash",
+      "version": "2026-09-15",
+      "format": "Microsoft",
+      "publisher": "Microsoft",
+      "lifecycleStatus": "Preview",
+      "deprecation": {
+        "fineTune": "2027-12-09T00:00:00Z",
+        "inference": "2027-02-09T00:00:00Z"
+      },
+      "capabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "blossomFineTune": "true",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "FineTuneTokensMaxValue": "2000000000"
+      },
+      "finetuneCapabilities": {
+        "chatCompletion": "true",
+        "responses": "true",
+        "agentsV2": "true",
+        "devTierFineTune": "true",
+        "globalFineTune": "true",
+        "blossomFineTune": "true",
+        "FineTuneTokensMaxValuePerExample": "196608",
+        "FineTuneTokensMaxValue": "2000000000"
+      },
+      "skus": [
+        {
+          "name": "GlobalStandard",
+          "usageName": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+          "capacity": {
+            "maximum": 1000000,
+            "default": 10
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "rateLimits": [
+            {
+              "key": "request",
+              "renewalPeriod": 60,
+              "count": 1
+            },
+            {
+              "key": "token",
+              "renewalPeriod": 60,
+              "count": 1000
+            }
+          ],
+          "costs": [
+            {
+              "name": "Hosting",
+              "meterId": "",
+              "unit": "1 Hour",
+              "offeringId": "f4d9a4fe-ca7d-513b-94e1-c9f641270e58"
+            },
+            {
+              "name": "GeneratedToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "bd772910-3226-5919-978b-b44d23c5473a"
+            },
+            {
+              "name": "NoCachedContextToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "19368d54-02bc-5764-be78-96ee54e5efaf"
+            },
+            {
+              "name": "CachedContextToken",
+              "meterId": "",
+              "unit": "1M Tokens",
+              "offeringId": "c3ac1981-51fe-590e-a07c-2f295d637576"
+            }
+          ]
+        },
+        {
+          "name": "DeveloperTier",
+          "usageName": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+          "capacity": {
+            "maximum": 250,
+            "default": 50
+          },
+          "deprecationDate": "2028-02-09T00:00:00Z",
+          "rateLimits": [
+            {
+              "key": "request",
+              "renewalPeriod": 60,
+              "count": 1
+            },
+            {
+              "key": "token",
+              "renewalPeriod": 60,
+              "count": 1000
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "account_discovery": {
+    "matching_accounts": 1,
+    "catalog_checked": true
+  },
+  "mai_feature_registrations": [
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Allow-Content-Safety-Bypass-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Audio-EarlyAccess",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Audio-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Ears-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-IMAGE-2-FLASH-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Image-2.5-Customers-EarlyAccess",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Image-2.5-Flash-Customers-EarlyAccess",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Image-2.6-Customers-EarlyAccess",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Image-Customers-EarlyAccess",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Image-Internal",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Image-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Transcribe-2-Streaming-Customers-EarlyAccess",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Transcribe-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI-Voice-PP",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAI.Image.AddRewrittenPromptToResponse",
+      "state": "NotRegistered"
+    },
+    {
+      "name": "Microsoft.CognitiveServices/MAIExperimental",
+      "state": "NotRegistered"
+    }
+  ],
+  "mai_quotas": [
+    {
+      "name": {
+        "value": "AIServices.GlobalStandard.MAI-DS-R1",
+        "localizedValue": "Tokens Per Minute (thousands) - MAI-DS-R1"
+      },
+      "unit": "Count",
+      "currentValue": 0,
+      "limit": 1000
+    },
+    {
+      "name": {
+        "value": "AIServices.GlobalStandard.MAI-Thinking-1",
+        "localizedValue": "Tokens Per Minute (thousands) - MAI-Thinking-1"
+      },
+      "unit": "Count",
+      "currentValue": 0,
+      "limit": 500
+    },
+    {
+      "name": {
+        "value": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+        "localizedValue": "Tokens Per Minute (thousands) - MAI-Code-1.1-Flash - GlobalStandard - FineTune"
+      },
+      "unit": "Count",
+      "currentValue": 0,
+      "limit": 2000
+    },
+    {
+      "name": {
+        "value": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+        "localizedValue": "Tokens Per Minute (thousands) - MAI-Code-1.1-Flash - DeveloperTier - FineTune"
+      },
+      "unit": "Count",
+      "currentValue": 0,
+      "limit": 2000
+    },
+    {
+      "name": {
+        "value": "AIServices.GlobalStandard.MAI-Transcribe-2-Streaming",
+        "localizedValue": "Requests Per Minute - MAI-Transcribe-2-Streaming - GlobalStandard"
+      },
+      "unit": "Count",
+      "currentValue": 0,
+      "limit": 10
+    }
+  ],
+  "summary": {
+    "MAI-Code-1.1-Flash": {
+      "account": {
+        "visible": true,
+        "versions": [
+          {
+            "version": "2026-09-15",
+            "format": "Microsoft",
+            "lifecycle_status": "Preview",
+            "deprecation": {
+              "fineTune": "2027-12-09T00:00:00Z",
+              "inference": "2027-02-09T00:00:00Z"
+            },
+            "skus": [
+              {
+                "name": "GlobalStandard",
+                "usage_name": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+                "target": "tuned",
+                "quota_available_units": 2000,
+                "quota_unit": "Count"
+              },
+              {
+                "name": "DeveloperTier",
+                "usage_name": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+                "target": "tuned",
+                "quota_available_units": 2000,
+                "quota_unit": "Count"
+              }
+            ],
+            "explicit_techniques": [],
+            "training_tiers": [
+              "Developer",
+              "Global"
+            ]
+          }
+        ],
+        "catalog_base_or_unspecified_sku_advertised": false,
+        "catalog_tuned_sku_advertised": true,
+        "existing_base_deployment_observed": null,
+        "existing_base_deployments": [],
+        "deployable": "UNVERIFIED",
+        "inference_verified": false,
+        "interpretation": "Deployment admission is UNVERIFIED. Catalog flags and quota do not prove access."
+      },
+      "regional": {
+        "visible": true,
+        "versions": [
+          {
+            "version": "2026-09-15",
+            "format": "Microsoft",
+            "lifecycle_status": "Preview",
+            "deprecation": {
+              "fineTune": "2027-12-09T00:00:00Z",
+              "inference": "2027-02-09T00:00:00Z"
+            },
+            "skus": [
+              {
+                "name": "GlobalStandard",
+                "usage_name": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+                "target": "tuned",
+                "quota_available_units": 2000,
+                "quota_unit": "Count"
+              },
+              {
+                "name": "DeveloperTier",
+                "usage_name": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+                "target": "tuned",
+                "quota_available_units": 2000,
+                "quota_unit": "Count"
+              }
+            ],
+            "explicit_techniques": [],
+            "training_tiers": [
+              "Developer",
+              "Global"
+            ]
+          },
+          {
+            "version": "2026-09-15",
+            "format": "Microsoft",
+            "lifecycle_status": "Preview",
+            "deprecation": {
+              "fineTune": "2027-12-09T00:00:00Z",
+              "inference": "2027-02-09T00:00:00Z"
+            },
+            "skus": [
+              {
+                "name": "GlobalStandard",
+                "usage_name": "AIServices.GlobalStandard.MAI-Code-1.1-Flash-finetune",
+                "target": "tuned",
+                "quota_available_units": 2000,
+                "quota_unit": "Count"
+              },
+              {
+                "name": "DeveloperTier",
+                "usage_name": "AIServices.DeveloperTier.MAI-Code-1.1-Flash-finetune",
+                "target": "tuned",
+                "quota_available_units": 2000,
+                "quota_unit": "Count"
+              }
+            ],
+            "explicit_techniques": [],
+            "training_tiers": [
+              "Developer",
+              "Global"
+            ]
+          }
+        ],
+        "catalog_base_or_unspecified_sku_advertised": false,
+        "catalog_tuned_sku_advertised": true,
+        "existing_base_deployment_observed": null,
+        "existing_base_deployments": [],
+        "deployable": "UNVERIFIED",
+        "inference_verified": false,
+        "interpretation": "Deployment admission is UNVERIFIED. Catalog flags and quota do not prove access."
+      }
+    },
+    "MAI-Code-2-Flash": {
+      "account": {
+        "visible": false,
+        "versions": [],
+        "catalog_base_or_unspecified_sku_advertised": false,
+        "catalog_tuned_sku_advertised": false,
+        "existing_base_deployment_observed": null,
+        "existing_base_deployments": [],
+        "deployable": "UNVERIFIED",
+        "inference_verified": false,
+        "interpretation": "Deployment admission is UNVERIFIED. Catalog flags and quota do not prove access."
+      },
+      "regional": {
+        "visible": false,
+        "versions": [],
+        "catalog_base_or_unspecified_sku_advertised": false,
+        "catalog_tuned_sku_advertised": false,
+        "existing_base_deployment_observed": null,
+        "existing_base_deployments": [],
+        "deployable": "UNVERIFIED",
+        "inference_verified": false,
+        "interpretation": "Deployment admission is UNVERIFIED. Catalog flags and quota do not prove access."
+      }
+    }
+  },
+  "ok": true,
+  "interpretation": "Read-only inventory. Catalog visibility, quota and generic feature registrations do not establish deployment admission. The primary environment's fine-tuned artifact was not copied or tested here. No second training run was submitted."
+}

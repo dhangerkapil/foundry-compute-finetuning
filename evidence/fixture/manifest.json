@@ -1,0 +1,685 @@
+{
+  "abstention": {
+    "base": null,
+    "comparator_1": null,
+    "tuned": null
+  },
+  "artifacts_sha256": {
+    "charts/accuracy.png": "c3194639d415c6870f917de71c9ea2cfbdb723f17b9f441a196bae020cc2ce15",
+    "charts/confusion_base.png": "d454a66701ae636b44cb582cf76b91f9aaf40ddaaf5db73c5d33263773781d8e",
+    "charts/confusion_tuned.png": "d812251ed33f3f77f60af9e2916e3045471fd442cacb52323057cc2b431df4d1",
+    "charts/invalid_label_rate.png": "32ce996e3b32f510daef4b52553d219237b4ed3346da70d060a6c76b5e1beaf0",
+    "charts/lowest_per_class_recall.png": "9765fb6ebd8ec7be341fa3aa840ca7ed3c8bb214241a7e382a0b105d4a616255",
+    "charts/macro_f1.png": "72d459f06ee088a15c14ac265e2234ee9f513988487114682d65dbc97fafe6b8",
+    "charts/per_class_or_field_delta.png": "cffc4effb0244841088531b3cb322b16e2e4bdd155dd2b0587f93479c094353b",
+    "cost_latency.md": "523cdb100e50a1165f26797c4f2556f000bbb132068cd7801c8e367156191cd3",
+    "examples.md": "819cdf2ab9bfa8e2f8f19c2115aeb434faea1f3c886b042ec0007dcfd0abfec4",
+    "scorecard.html": "f71ace595052ae43b34e7c3da96ffb88b5c5fceb3f9459373437f712a3a2f282",
+    "scorecard.md": "9daf835f459df6704293a2c1486619d0d0cff9093925830942e7e94a701734c4",
+    "training.png": "49bf60b0a7c9dc4c555b6febe9e0ddc9bfd1c98daa7dbeaa080e4992481e2c2f"
+  },
+  "bootstrap": {
+    "confidence": 0.95,
+    "resamples": 2000,
+    "seed": 42
+  },
+  "break_even_items": 1500,
+  "conclusion": "FIXTURE ONLY: authored outputs, no model-quality claim",
+  "cost_estimate": {
+    "base": {
+      "as_of": "2026-12-10",
+      "hosting_amortization_items": 10000,
+      "hosting_hours": 0,
+      "hosting_usd": 0.0,
+      "per_1000_items_usd": 0.054000000000000006,
+      "rate_card": {
+        "as_of": "2026-12-10",
+        "hosting_per_hour": 0.0,
+        "input_per_million": 1.0,
+        "output_per_million": 2.0,
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "status": "illustrative fixture, not a live price"
+      },
+      "source": "harness/tests/fixtures/evidence/README.md",
+      "status": "illustrative fixture, not a live price",
+      "token_usd": 0.000648,
+      "total_usd": 0.000648
+    },
+    "comparator_1": {
+      "as_of": "2026-12-10",
+      "hosting_amortization_items": 10000,
+      "hosting_hours": 0,
+      "hosting_usd": 0.0,
+      "per_1000_items_usd": 0.054000000000000006,
+      "rate_card": {
+        "as_of": "2026-12-10",
+        "hosting_per_hour": 0.0,
+        "input_per_million": 1.0,
+        "output_per_million": 2.0,
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "status": "illustrative fixture, not a live price"
+      },
+      "source": "harness/tests/fixtures/evidence/README.md",
+      "status": "illustrative fixture, not a live price",
+      "token_usd": 0.000648,
+      "total_usd": 0.000648
+    },
+    "tuned": {
+      "as_of": "2026-12-10",
+      "hosting_amortization_items": 10000,
+      "hosting_hours": 1,
+      "hosting_usd": 0.01,
+      "per_1000_items_usd": 0.034999999999999996,
+      "rate_card": {
+        "as_of": "2026-12-10",
+        "hosting_per_hour": 0.01,
+        "input_per_million": 1.0,
+        "output_per_million": 2.0,
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "status": "illustrative fixture, not a live price"
+      },
+      "source": "harness/tests/fixtures/evidence/README.md",
+      "status": "illustrative fixture, not a live price",
+      "token_usd": 0.000408,
+      "total_usd": 0.010408
+    }
+  },
+  "created_at": "2026-12-10T00:00:00+00:00",
+  "data_hashes": {
+    "test": "7e3683156aca5089d743b0335e97bb7c6dee603cb4742b93a0a9e6c99d29fa98"
+  },
+  "dataset_type": "synthetic",
+  "examples": {
+    "other_cases_available": 5,
+    "wins_available": 7
+  },
+  "fixture": true,
+  "grader": {},
+  "hyperparameters": {
+    "n_epochs": 2
+  },
+  "inference_options": {
+    "temperature": 0
+  },
+  "job_ids": [
+    "fixture-job-not-submitted"
+  ],
+  "kind": "classification",
+  "lab": "fixture",
+  "mcnemar": {
+    "base_only_correct": 1,
+    "discordant": 8,
+    "method": "exact two-sided McNemar",
+    "n": 12,
+    "p_value": 0.0703125,
+    "tuned_only_correct": 7
+  },
+  "metrics": {
+    "base": {
+      "abstention": null,
+      "accuracy": 0.4166666666666667,
+      "confusion_labels": [
+        "card",
+        "transfer",
+        "balance",
+        "<INVALID>"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0
+        ]
+      ],
+      "invalid_label_rate": 0.0,
+      "lowest_per_class_recall": 0.25,
+      "macro_f1": 0.41005291005291006,
+      "n": 12,
+      "per_class": {
+        "balance": {
+          "f1": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "support": 4
+        },
+        "card": {
+          "f1": 0.2857142857142857,
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "support": 4
+        },
+        "transfer": {
+          "f1": 0.4444444444444444,
+          "precision": 0.4,
+          "recall": 0.5,
+          "support": 4
+        }
+      },
+      "per_class_recall": {
+        "balance": 0.5,
+        "card": 0.25,
+        "transfer": 0.5
+      }
+    },
+    "comparator_1": {
+      "abstention": null,
+      "accuracy": 0.75,
+      "confusion_labels": [
+        "card",
+        "transfer",
+        "balance",
+        "<INVALID>"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0
+        ]
+      ],
+      "invalid_label_rate": 0.0,
+      "lowest_per_class_recall": 0.75,
+      "macro_f1": 0.75,
+      "n": 12,
+      "per_class": {
+        "balance": {
+          "f1": 0.75,
+          "precision": 0.75,
+          "recall": 0.75,
+          "support": 4
+        },
+        "card": {
+          "f1": 0.75,
+          "precision": 0.75,
+          "recall": 0.75,
+          "support": 4
+        },
+        "transfer": {
+          "f1": 0.75,
+          "precision": 0.75,
+          "recall": 0.75,
+          "support": 4
+        }
+      },
+      "per_class_recall": {
+        "balance": 0.75,
+        "card": 0.75,
+        "transfer": 0.75
+      }
+    },
+    "tuned": {
+      "abstention": null,
+      "accuracy": 0.9166666666666666,
+      "confusion_labels": [
+        "card",
+        "transfer",
+        "balance",
+        "<INVALID>"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0
+        ]
+      ],
+      "invalid_label_rate": 0.0,
+      "lowest_per_class_recall": 0.75,
+      "macro_f1": 0.9153439153439153,
+      "n": 12,
+      "per_class": {
+        "balance": {
+          "f1": 0.8888888888888888,
+          "precision": 0.8,
+          "recall": 1.0,
+          "support": 4
+        },
+        "card": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 4
+        },
+        "transfer": {
+          "f1": 0.8571428571428571,
+          "precision": 1.0,
+          "recall": 0.75,
+          "support": 4
+        }
+      },
+      "per_class_recall": {
+        "balance": 1.0,
+        "card": 1.0,
+        "transfer": 0.75
+      }
+    }
+  },
+  "models": {
+    "base": {
+      "base_model_id": "fixture-model",
+      "base_model_version": "fixture-v1",
+      "deployment": "fixture-base",
+      "model_id": "fixture-model",
+      "model_version": "fixture-v1"
+    },
+    "comparator_1": {
+      "base_model_id": "fixture-comparator",
+      "base_model_version": "fixture-v1",
+      "deployment": "fixture-comparator",
+      "model_id": "fixture-comparator",
+      "model_version": "fixture-v1"
+    },
+    "tuned": {
+      "base_model_id": "fixture-model",
+      "base_model_version": "fixture-v1",
+      "deployment": "fixture-tuned",
+      "model_id": "fixture-model-ft",
+      "model_version": "fixture-v1"
+    }
+  },
+  "n": 12,
+  "paired_intervals": {
+    "accuracy": {
+      "ci_high": 0.8333333333333334,
+      "ci_low": 0.08333333333333337,
+      "conclusion": "improvement",
+      "confidence": 0.95,
+      "delta": 0.49999999999999994,
+      "difference": 0.49999999999999994,
+      "direction": "higher is better",
+      "high": 0.8333333333333334,
+      "higher_is_better": true,
+      "low": 0.08333333333333337,
+      "method": "paired percentile bootstrap",
+      "n": 12,
+      "n_resamples": 2000,
+      "seed": 42,
+      "significant": true
+    },
+    "invalid_label_rate": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "conclusion": "no significant difference",
+      "confidence": 0.95,
+      "delta": 0.0,
+      "difference": 0.0,
+      "direction": "lower is better",
+      "high": 0.0,
+      "higher_is_better": false,
+      "low": 0.0,
+      "method": "paired percentile bootstrap",
+      "n": 12,
+      "n_resamples": 2000,
+      "seed": 42,
+      "significant": false
+    },
+    "lowest_per_class_recall": {
+      "ci_high": 1.0,
+      "ci_low": -0.09535714285714264,
+      "conclusion": "no significant difference",
+      "confidence": 0.95,
+      "delta": 0.5,
+      "difference": 0.5,
+      "direction": "higher is better",
+      "high": 1.0,
+      "higher_is_better": true,
+      "low": -0.09535714285714264,
+      "method": "paired percentile bootstrap",
+      "n": 12,
+      "n_resamples": 2000,
+      "seed": 42,
+      "significant": false
+    },
+    "macro_f1": {
+      "ci_high": 0.850046296296296,
+      "ci_low": 0.10898268398268432,
+      "conclusion": "improvement",
+      "confidence": 0.95,
+      "delta": 0.5052910052910053,
+      "difference": 0.5052910052910053,
+      "direction": "higher is better",
+      "high": 0.850046296296296,
+      "higher_is_better": true,
+      "low": 0.10898268398268432,
+      "method": "paired percentile bootstrap",
+      "n": 12,
+      "n_resamples": 2000,
+      "seed": 42,
+      "significant": true
+    }
+  },
+  "primary_metric": "accuracy",
+  "prompt_sha256": "db4def5e94e8781f5dfa1289bb51bb72cd88795d49f5f2c71059ea5a68564362",
+  "realistic": {
+    "intervals": {
+      "accuracy": {
+        "ci_high": 0.25000000000000006,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.08333333333333337,
+        "difference": 0.08333333333333337,
+        "direction": "higher is better",
+        "high": 0.25000000000000006,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 12,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "invalid_label_rate": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "direction": "lower is better",
+        "high": 0.0,
+        "higher_is_better": false,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 12,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "lowest_per_class_recall": {
+        "ci_high": 0.42857142857142855,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.0,
+        "difference": 0.0,
+        "direction": "higher is better",
+        "high": 0.42857142857142855,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 12,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      },
+      "macro_f1": {
+        "ci_high": 0.24999999999999994,
+        "ci_low": 0.0,
+        "conclusion": "no significant difference",
+        "confidence": 0.95,
+        "delta": 0.07936507936507942,
+        "difference": 0.07936507936507942,
+        "direction": "higher is better",
+        "high": 0.24999999999999994,
+        "higher_is_better": true,
+        "low": 0.0,
+        "method": "paired percentile bootstrap",
+        "n": 12,
+        "n_resamples": 2000,
+        "seed": 42,
+        "significant": false
+      }
+    },
+    "metrics": {
+      "base": {
+        "abstention": null,
+        "accuracy": 0.5,
+        "confusion_labels": [
+          "card",
+          "transfer",
+          "balance",
+          "<INVALID>"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            0
+          ]
+        ],
+        "invalid_label_rate": 0.0,
+        "lowest_per_class_recall": 0.5,
+        "macro_f1": 0.5,
+        "n": 12,
+        "per_class": {
+          "balance": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "card": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "transfer": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "per_class_recall": {
+          "balance": 0.5,
+          "card": 0.5,
+          "transfer": 0.5
+        }
+      },
+      "tuned": {
+        "abstention": null,
+        "accuracy": 0.5833333333333334,
+        "confusion_labels": [
+          "card",
+          "transfer",
+          "balance",
+          "<INVALID>"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0
+          ]
+        ],
+        "invalid_label_rate": 0.0,
+        "lowest_per_class_recall": 0.5,
+        "macro_f1": 0.5793650793650794,
+        "n": 12,
+        "per_class": {
+          "balance": {
+            "f1": 0.6666666666666666,
+            "precision": 0.6,
+            "recall": 0.75,
+            "support": 4
+          },
+          "card": {
+            "f1": 0.5714285714285714,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "support": 4
+          },
+          "transfer": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "per_class_recall": {
+          "balance": 0.75,
+          "card": 0.5,
+          "transfer": 0.5
+        }
+      }
+    },
+    "n": 12,
+    "note": "Realistic workshop examples are not human gold unless independently documented.",
+    "realistic_minus_main": {
+      "base": 0.08333333333333331,
+      "tuned": -0.33333333333333326
+    },
+    "test_set_sha256": "958561d8cc2390a1aefeb7e941c4c5a8391811fce35f726459f109f4afe062af"
+  },
+  "schema_version": 1,
+  "sources": {
+    "Microsoft Foundry cost management": "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management",
+    "Training telemetry is supporting evidence": "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown",
+    "Workshop evidence contract": "../../the build plan (not published)#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab"
+  },
+  "telemetry": {
+    "base": {
+      "completion_tokens": 24,
+      "cost": {
+        "as_of": "2026-12-10",
+        "hosting_amortization_items": 10000,
+        "hosting_hours": 0,
+        "hosting_usd": 0.0,
+        "per_1000_items_usd": 0.054000000000000006,
+        "rate_card": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 0.0,
+          "input_per_million": 1.0,
+          "output_per_million": 2.0,
+          "source": "harness/tests/fixtures/evidence/README.md",
+          "status": "illustrative fixture, not a live price"
+        },
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "status": "illustrative fixture, not a live price",
+        "token_usd": 0.000648,
+        "total_usd": 0.000648
+      },
+      "latency_observations": 12,
+      "latency_p50_seconds": 0.2825,
+      "latency_p95_seconds": 0.35674999999999996,
+      "prompt_tokens": 600,
+      "token_observations": 12,
+      "total_tokens": 624
+    },
+    "comparator_1": {
+      "completion_tokens": 24,
+      "cost": {
+        "as_of": "2026-12-10",
+        "hosting_amortization_items": 10000,
+        "hosting_hours": 0,
+        "hosting_usd": 0.0,
+        "per_1000_items_usd": 0.054000000000000006,
+        "rate_card": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 0.0,
+          "input_per_million": 1.0,
+          "output_per_million": 2.0,
+          "source": "harness/tests/fixtures/evidence/README.md",
+          "status": "illustrative fixture, not a live price"
+        },
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "status": "illustrative fixture, not a live price",
+        "token_usd": 0.000648,
+        "total_usd": 0.000648
+      },
+      "latency_observations": 12,
+      "latency_p50_seconds": 0.2825,
+      "latency_p95_seconds": 0.35674999999999996,
+      "prompt_tokens": 600,
+      "token_observations": 12,
+      "total_tokens": 624
+    },
+    "tuned": {
+      "completion_tokens": 24,
+      "cost": {
+        "as_of": "2026-12-10",
+        "hosting_amortization_items": 10000,
+        "hosting_hours": 1,
+        "hosting_usd": 0.01,
+        "per_1000_items_usd": 0.034999999999999996,
+        "rate_card": {
+          "as_of": "2026-12-10",
+          "hosting_per_hour": 0.01,
+          "input_per_million": 1.0,
+          "output_per_million": 2.0,
+          "source": "harness/tests/fixtures/evidence/README.md",
+          "status": "illustrative fixture, not a live price"
+        },
+        "source": "harness/tests/fixtures/evidence/README.md",
+        "status": "illustrative fixture, not a live price",
+        "token_usd": 0.000408,
+        "total_usd": 0.010408
+      },
+      "latency_observations": 12,
+      "latency_p50_seconds": 0.2525,
+      "latency_p95_seconds": 0.32675,
+      "prompt_tokens": 360,
+      "token_observations": 12,
+      "total_tokens": 384
+    }
+  },
+  "training_cost_usd": 0.02,
+  "training_telemetry_available": true
+}

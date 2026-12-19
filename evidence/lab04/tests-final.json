@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-11T02:41:24+00:00",
+  "completed_utc": "2026-12-11T02:42:35+00:00",
+  "passed": 235,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pytest_seconds": 60.38,
+  "command": ".venv/Scripts/python.exe -m pytest labs/lab04/tests harness/tests/test_jobs.py harness/tests/test_submission_recovery.py -q --junitxml=outputs/lab04/tests-final.xml",
+  "source_sha256": {
+    "labs/lab04/grader.py": "372152da5919cdcbadb5fc6dcffedc118bf71c878c73a0b7b283eb0fed94917a",
+    "labs/lab04/prepare_data.py": "ba5c64513d1fac613cb0bdfde313c8ba072e10c46752a194a48c39ae3d7d95c7",
+    "labs/lab04/run_cloud.py": "7aff4eaab3bdf5d049871159ae07e6490f4d511565278a4925c00de16baf4358",
+    "labs/lab04/evidence_pack.py": "afadf48cdeb5680e8a4f538cd8f8ee14050633cc96a904bad63f01ae5443d0b1",
+    "labs/lab04/validate_local.py": "d69457055227e5d9a4138d4cef5d8f2946256cdae7207730df0c7e7635a76dfd",
+    "labs/lab04/tests/test_cloud_runner.py": "c407eca9aba8853ebb1f8b1409d5411c3cd7684407036a905280177411c30ade",
+    "labs/lab04/tests/test_data_grader.py": "ca7ce3d95b8896199cfbe3745dc349edd1cdb8af59fa731c46ea725a67b04954",
+    "labs/lab04/tests/test_evidence_pack.py": "83fe3ba82f3573d900a81bfa357dbcfd0ac308823a119f5c518621e80e5dc5b6",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "harness/tests/test_jobs.py": "d73f83cb0076c382e5643306702719fa032a7e17a066651ea16e00a69b650f0c",
+    "harness/tests/test_submission_recovery.py": "c3964a8ec25dbd16a9eb74c2bec907d7cc3a5d6c750f2e867265d15b1bb747af"
+  },
+  "data_revision": "1.2.0",
+  "data_manifest_sha256": "cc00ab53e6b7dbed9c71542292f6cd9ed2e6340af328186c8e70dd1e6f308b6b",
+  "source_stable_during_run": true,
+  "limits": [
+    "Offline regression coverage, not a completed cloud fine-tune or security certification."
+  ],
+  "job_id": "J150",
+  "local_validation_job_id": "J148",
+  "junit_seconds": 60.189,
+  "negative_control": {
+    "job_id": "J145",
+    "passed": 0,
+    "failed": 2,
+    "deselected": 22,
+    "purpose": "Confirmed the new committed-pack regressions fail against the stale pre-1.2.0 artifacts before regeneration."
+  }
+}

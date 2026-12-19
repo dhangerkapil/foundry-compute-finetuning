@@ -1,0 +1,924 @@
+<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Track B workflow evidence</title><style>body{font:16px/1.5 system-ui;color:#172539;max-width:1100px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #cbd4df;padding:.45rem;text-align:left}th{background:#edf3fa}img{max-width:100%;height:auto}code{overflow-wrap:anywhere}a{color:#145a91}</style><main><h1>Lab 3D measured workflow evidence</h1>
+<p>Status: <strong>measured</strong>.</p>
+<p>Synthetic test cases and agent-written realistic stand-ins are shown together. Neither is human gold.</p>
+<h2>Run <code>base</code></h2>
+<p>Historical baseline note, preserved from before training completed: Actual untuned 20B catalog version 10; W5 training version 11 pending. Serving and weight equivalence UNVERIFIED. Base repeat diagnoses sampling variability.</p>
+<p>Deployment and model provenance: <a href="base/manifest.json">manifest</a>. Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain.</p>
+<table>
+<thead>
+<tr>
+  <th>Measure</th>
+  <th style="text-align:right">Synthetic test</th>
+  <th style="text-align:right">Realistic stand-ins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cases</td>
+  <td style="text-align:right">150</td>
+  <td style="text-align:right">10</td>
+</tr>
+<tr>
+  <td>Valid extraction JSON</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>All fields exact</td>
+  <td style="text-align:right">56.7%</td>
+  <td style="text-align:right">50.0%</td>
+</tr>
+<tr>
+  <td>Critical fields exact</td>
+  <td style="text-align:right">56.7%</td>
+  <td style="text-align:right">50.0%</td>
+</tr>
+<tr>
+  <td>Code accuracy</td>
+  <td style="text-align:right">92.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>Ticket exact reference agreement</td>
+  <td style="text-align:right">48.7%</td>
+  <td style="text-align:right">50.0%</td>
+</tr>
+<tr>
+  <td>Review flag recall</td>
+  <td style="text-align:right">84.6%</td>
+  <td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+  <td>Review flag precision</td>
+  <td style="text-align:right">84.6%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>Straight-through at target precision</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">unavailable</td>
+</tr>
+<tr>
+  <td>Assumed review minutes/case</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">10.0000</td>
+</tr>
+<tr>
+  <td>Call errors</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>FNOL page reference exact</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+</tbody>
+</table>
+<p>A straight-through gate needs the recorded minimum case count and precision target. An unavailable gate result is not evidence that the target was met.</p>
+<h3>Review flags: completeness, injury and coding</h3>
+<table>
+<thead>
+<tr>
+  <th>Flag</th>
+  <th style="text-align:right">Test hits/gold</th>
+  <th style="text-align:right">Test extra</th>
+  <th style="text-align:right">Realistic hits/gold</th>
+  <th style="text-align:right">Realistic extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CODE_FACT_CONFLICT</td>
+  <td style="text-align:right">no positive cases</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1/1</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>CODE_REVIEW</td>
+  <td style="text-align:right">no positive cases</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">no positive cases</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>COMPLETENESS_REVIEW</td>
+  <td style="text-align:right">8/10</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1/2</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>INJURY_REVIEW</td>
+  <td style="text-align:right">1/1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">2/2</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>INJURY_STATUS_UNKNOWN</td>
+  <td style="text-align:right">2/2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">no positive cases</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>These are intake review flags, not regulatory escalation flags. Hits count recovered gold flags; extra flags are predicted without a matching gold flag. A split with no positive cases has no measurable recall. Completeness rules read extracted fields, so an invented value can hide a missing fact and suppress its review flag (<a href="../../labs/lab03d_claims/rules.py">rules</a>, <a href="base/cases.jsonl">scored cases</a>).</p>
+<h3>Prompted appetite check on submissions</h3>
+<table>
+<thead>
+<tr>
+  <th>Measure</th>
+  <th style="text-align:right">Synthetic test</th>
+  <th style="text-align:right">Realistic stand-ins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Submissions</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">5</td>
+</tr>
+<tr>
+  <td>Valid advisory JSON</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>Exact advisory result</td>
+  <td style="text-align:right">89.3%</td>
+  <td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+  <td>Recommendation accuracy</td>
+  <td style="text-align:right">90.7%</td>
+  <td style="text-align:right">80.0%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+  <th>Gold recommendation class</th>
+  <th style="text-align:right">Synthetic recall (n)</th>
+  <th style="text-align:right">Realistic recall (n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>refer</td>
+  <td style="text-align:right">90.5% (n=42)</td>
+  <td style="text-align:right">0.0% (n=1)</td>
+</tr>
+<tr>
+  <td>request_information</td>
+  <td style="text-align:right">71.4% (n=7)</td>
+  <td style="text-align:right">100.0% (n=1)</td>
+</tr>
+<tr>
+  <td>manual_review</td>
+  <td style="text-align:right">96.2% (n=26)</td>
+  <td style="text-align:right">100.0% (n=3)</td>
+</tr>
+</tbody>
+</table>
+<p>The appetite guideline stays prompted. It produces advisory review work and cannot determine coverage, liability or payment (<a href="../../labs/lab03d_claims/appetite-guideline.md">guideline</a>).</p>
+<p>The frozen W5 submission schema has no gold page-reference target. Supplementary literal source spans are not trained or scored as gold pages (<a href="../../data/schemas/b-extract.submission.schema.json">schema</a>).</p>
+<p>This run sampled its own appetite responses. A same-deployment repeat can change them. The repeat diagnoses that variation; later tuned and mixed variants must import the chosen base appetite rows rather than sample them again.</p>
+<h2>Run <code>tuned</code></h2>
+<p>Fine-tuned extractor and coder. An improvement claim requires a paired comparison with the untuned base.</p>
+<p>Deployment and model provenance: <a href="tuned/manifest.json">manifest</a>. Weight identity, runtime and quantization equivalence are UNVERIFIED; serving confounds remain.</p>
+<table>
+<thead>
+<tr>
+  <th>Measure</th>
+  <th style="text-align:right">Synthetic test</th>
+  <th style="text-align:right">Realistic stand-ins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cases</td>
+  <td style="text-align:right">150</td>
+  <td style="text-align:right">10</td>
+</tr>
+<tr>
+  <td>Valid extraction JSON</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>All fields exact</td>
+  <td style="text-align:right">94.7%</td>
+  <td style="text-align:right">50.0%</td>
+</tr>
+<tr>
+  <td>Critical fields exact</td>
+  <td style="text-align:right">94.7%</td>
+  <td style="text-align:right">60.0%</td>
+</tr>
+<tr>
+  <td>Code accuracy</td>
+  <td style="text-align:right">96.7%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>Ticket exact reference agreement</td>
+  <td style="text-align:right">86.0%</td>
+  <td style="text-align:right">50.0%</td>
+</tr>
+<tr>
+  <td>Review flag recall</td>
+  <td style="text-align:right">92.3%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>Review flag precision</td>
+  <td style="text-align:right">92.3%</td>
+  <td style="text-align:right">71.4%</td>
+</tr>
+<tr>
+  <td>Straight-through at target precision</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">unavailable</td>
+</tr>
+<tr>
+  <td>Assumed review minutes/case</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">10.0000</td>
+</tr>
+<tr>
+  <td>Call errors</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>FNOL page reference exact</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+</tbody>
+</table>
+<p>A straight-through gate needs the recorded minimum case count and precision target. An unavailable gate result is not evidence that the target was met.</p>
+<h3>Review flags: completeness, injury and coding</h3>
+<table>
+<thead>
+<tr>
+  <th>Flag</th>
+  <th style="text-align:right">Test hits/gold</th>
+  <th style="text-align:right">Test extra</th>
+  <th style="text-align:right">Realistic hits/gold</th>
+  <th style="text-align:right">Realistic extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CODE_FACT_CONFLICT</td>
+  <td style="text-align:right">no positive cases</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">1/1</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>COMPLETENESS_REVIEW</td>
+  <td style="text-align:right">9/10</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">2/2</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>INJURY_REVIEW</td>
+  <td style="text-align:right">1/1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">2/2</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>INJURY_STATUS_UNKNOWN</td>
+  <td style="text-align:right">2/2</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">no positive cases</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<p>These are intake review flags, not regulatory escalation flags. Hits count recovered gold flags; extra flags are predicted without a matching gold flag. A split with no positive cases has no measurable recall. Completeness rules read extracted fields, so an invented value can hide a missing fact and suppress its review flag (<a href="../../labs/lab03d_claims/rules.py">rules</a>, <a href="tuned/cases.jsonl">scored cases</a>).</p>
+<h3>Prompted appetite check on submissions</h3>
+<table>
+<thead>
+<tr>
+  <th>Measure</th>
+  <th style="text-align:right">Synthetic test</th>
+  <th style="text-align:right">Realistic stand-ins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Submissions</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">5</td>
+</tr>
+<tr>
+  <td>Valid advisory JSON</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>Exact advisory result</td>
+  <td style="text-align:right">89.3%</td>
+  <td style="text-align:right">80.0%</td>
+</tr>
+<tr>
+  <td>Recommendation accuracy</td>
+  <td style="text-align:right">90.7%</td>
+  <td style="text-align:right">80.0%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+  <th>Gold recommendation class</th>
+  <th style="text-align:right">Synthetic recall (n)</th>
+  <th style="text-align:right">Realistic recall (n)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>refer</td>
+  <td style="text-align:right">90.5% (n=42)</td>
+  <td style="text-align:right">0.0% (n=1)</td>
+</tr>
+<tr>
+  <td>request_information</td>
+  <td style="text-align:right">71.4% (n=7)</td>
+  <td style="text-align:right">100.0% (n=1)</td>
+</tr>
+<tr>
+  <td>manual_review</td>
+  <td style="text-align:right">96.2% (n=26)</td>
+  <td style="text-align:right">100.0% (n=3)</td>
+</tr>
+</tbody>
+</table>
+<p>The appetite guideline stays prompted. It produces advisory review work and cannot determine coverage, liability or payment (<a href="../../labs/lab03d_claims/appetite-guideline.md">guideline</a>).</p>
+<p>The frozen W5 submission schema has no gold page-reference target. Supplementary literal source spans are not trained or scored as gold pages (<a href="../../data/schemas/b-extract.submission.schema.json">schema</a>).</p>
+<p>Appetite rows reused from run <code>base</code>. The recorded source manifest, case and call digests bind the exact advisory rows. Later tuned or mixed variants must use these same rows to isolate extractor and coder changes (<a href="tuned/manifest.json">import provenance</a>).</p>
+<h2>Paired changes</h2>
+<p>After minus before, using the same frozen cases, prompts and scoring contract. A gain is an improvement only when the entire paired 95% confidence interval is above zero. An interval containing zero means <strong>no significant difference</strong>.</p>
+<table>
+<thead>
+<tr>
+  <th>Split</th>
+  <th>Measure</th>
+  <th style="text-align:right">Difference</th>
+  <th>Paired 95% CI</th>
+  <th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>test</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0467</td>
+  <td>[+0.0067, +0.0867]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.3733</td>
+  <td>[+0.2867, +0.4600]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.1000</td>
+  <td>[-0.3000, +0.5000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+  <td>no significant difference</td>
+</tr>
+</tbody>
+</table>
+<p>These small, templated samples are smoke tests. The percentile bootstrap assumes independent cases; shared templates and serving differences limit generalisation.</p>
+<h2>Untuned repeatability beside the workflow change</h2>
+<p>Fresh calls to the same untuned deployments measure run-to-run variation. Read this interval beside any base-to-tuned interval. A measured difference alone does not establish a causal fine-tuning gain; model-version and serving differences also remain.</p>
+<table>
+<thead>
+<tr>
+  <th>Split</th>
+  <th>Measure</th>
+  <th style="text-align:right">Base-repeat minus base</th>
+  <th>Repeat paired 95% CI</th>
+  <th style="text-align:right">Selected after minus before</th>
+  <th>Selected paired 95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>test</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.0200</td>
+  <td>[-0.0733, +0.1000]</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.0200</td>
+  <td>[-0.0733, +0.1000]</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0267</td>
+  <td>[-0.0133, +0.0667]</td>
+  <td style="text-align:right">+0.0467</td>
+  <td>[+0.0067, +0.0867]</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.0267</td>
+  <td>[-0.0667, +0.1133]</td>
+  <td style="text-align:right">+0.3733</td>
+  <td>[+0.2867, +0.4600]</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">-0.1000</td>
+  <td>[-0.3000, +0.0000]</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">-0.1000</td>
+  <td>[-0.3000, +0.0000]</td>
+  <td style="text-align:right">+0.1000</td>
+  <td>[-0.3000, +0.5000]</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">-0.2000</td>
+  <td>[-0.5000, +0.0000]</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+</tr>
+</tbody>
+</table>
+<p>Repeat source: <a href="base/manifest.json">base</a> and <a href="base-repeat/manifest.json">base-repeat</a>.</p>
+<h3>Independent appetite repeatability</h3>
+<p>These are fresh, independently sampled appetite responses from the same untuned deployment. Agreement measures sampling stability, not accuracy or a tuning benefit.</p>
+<table>
+<thead>
+<tr>
+  <th>Split</th>
+  <th style="text-align:right">Submissions</th>
+  <th style="text-align:right">Both valid</th>
+  <th style="text-align:right">Raw output agreement</th>
+  <th style="text-align:right">Valid advisory agreement</th>
+  <th style="text-align:right">Recommendation agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>test</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">69.3%</td>
+  <td style="text-align:right">86.7%</td>
+  <td style="text-align:right">88.0%</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">40.0%</td>
+  <td style="text-align:right">40.0%</td>
+  <td style="text-align:right">40.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Every agreement uses all submissions as its denominator. Invalid outputs count as disagreements for advisory and recommendation agreement. Matching raw text alone does not make an output valid.</p>
+<h3>Frozen appetite row control</h3>
+<p>These appetite rows are frozen from the comparison source. Their agreement confirms controlled row reuse, not independently sampled stability or a tuning benefit.</p>
+<table>
+<thead>
+<tr>
+  <th>Split</th>
+  <th style="text-align:right">Submissions</th>
+  <th style="text-align:right">Both valid</th>
+  <th style="text-align:right">Raw output agreement</th>
+  <th style="text-align:right">Valid advisory agreement</th>
+  <th style="text-align:right">Recommendation agreement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>test</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">100.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Every agreement uses all submissions as its denominator. Invalid outputs count as disagreements for advisory and recommendation agreement. Matching raw text alone does not make an output valid.</p>
+<h2>Full and single-step comparisons</h2>
+<p>The full tuned run calls the two tuned models. Single-step variants replay exact saved answers from the base and tuned runs. Each model sees the original document, so replay holds the other step constant. Replay is not a fresh service call or a new latency measurement. Lab 3D also holds the exact base appetite answers constant.</p>
+<table>
+<thead>
+<tr>
+  <th>Run</th>
+  <th>Split</th>
+  <th style="text-align:right">Exact extraction</th>
+  <th style="text-align:right">Code accuracy</th>
+  <th style="text-align:right">Ticket agreement</th>
+  <th style="text-align:right">Flag recall</th>
+  <th style="text-align:right">Straight-through at 95% precision</th>
+  <th style="text-align:right">Review min/case</th>
+  <th style="text-align:right">USD/accepted case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="base/manifest.json">base</a></td>
+  <td>test</td>
+  <td style="text-align:right">56.7%</td>
+  <td style="text-align:right">92.0%</td>
+  <td style="text-align:right">48.7%</td>
+  <td style="text-align:right">84.6%</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0098</td>
+</tr>
+<tr>
+  <td><a href="base/manifest.json">base</a></td>
+  <td>realistic</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">80.0%</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0097</td>
+</tr>
+<tr>
+  <td><a href="tuned/manifest.json">tuned</a></td>
+  <td>test</td>
+  <td style="text-align:right">94.7%</td>
+  <td style="text-align:right">96.7%</td>
+  <td style="text-align:right">86.0%</td>
+  <td style="text-align:right">92.3%</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0021</td>
+</tr>
+<tr>
+  <td><a href="tuned/manifest.json">tuned</a></td>
+  <td>realistic</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0020</td>
+</tr>
+<tr>
+  <td><a href="tuned-extract-only/manifest.json">tuned-extract-only</a></td>
+  <td>test</td>
+  <td style="text-align:right">94.7%</td>
+  <td style="text-align:right">92.0%</td>
+  <td style="text-align:right">81.3%</td>
+  <td style="text-align:right">92.3%</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0107</td>
+</tr>
+<tr>
+  <td><a href="tuned-extract-only/manifest.json">tuned-extract-only</a></td>
+  <td>realistic</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0107</td>
+</tr>
+<tr>
+  <td><a href="tuned-code-only/manifest.json">tuned-code-only</a></td>
+  <td>test</td>
+  <td style="text-align:right">56.7%</td>
+  <td style="text-align:right">96.7%</td>
+  <td style="text-align:right">52.7%</td>
+  <td style="text-align:right">84.6%</td>
+  <td style="text-align:right">0.0%</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0106</td>
+</tr>
+<tr>
+  <td><a href="tuned-code-only/manifest.json">tuned-code-only</a></td>
+  <td>realistic</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">100.0%</td>
+  <td style="text-align:right">50.0%</td>
+  <td style="text-align:right">80.0%</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">10.0000</td>
+  <td style="text-align:right">USD 10.0105</td>
+</tr>
+</tbody>
+</table>
+<p>A gate needs at least 30 eligible cases and observed precision of 95%. Unavailable means the gate could not be judged; it does not mean acceptance is safe. Review times, perfect human correction and hosting allocations are scenarios. Costs use the common 10,000-cases/day, 24-hour-retention basis in <a href="cost_latency.md">cost and latency</a>. Missing usage makes the full cost unavailable.</p>
+<table>
+<thead>
+<tr>
+  <th>After minus base</th>
+  <th>Split</th>
+  <th>Measure</th>
+  <th style="text-align:right">Difference</th>
+  <th>Paired 95% CI</th>
+  <th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>tuned</td>
+  <td>test</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>test</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>test</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0467</td>
+  <td>[+0.0067, +0.0867]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>test</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.3733</td>
+  <td>[+0.2867, +0.4600]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>realistic</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>realistic</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.1000</td>
+  <td>[-0.3000, +0.5000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>realistic</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>realistic</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>test</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>test</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.3800</td>
+  <td>[+0.2933, +0.4667]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>test</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>test</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.3267</td>
+  <td>[+0.2333, +0.4133]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>realistic</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>realistic</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.1000</td>
+  <td>[-0.3000, +0.5000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>realistic</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-extract-only</td>
+  <td>realistic</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[-0.4000, +0.4000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>test</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>test</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>test</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0467</td>
+  <td>[+0.0067, +0.0867]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>test</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.0400</td>
+  <td>[+0.0133, +0.0733]</td>
+  <td>improvement</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>realistic</td>
+  <td>extract_all_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>realistic</td>
+  <td>extract_critical_fields_exact</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>realistic</td>
+  <td>code_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>tuned-code-only</td>
+  <td>realistic</td>
+  <td>ticket_correct</td>
+  <td style="text-align:right">+0.0000</td>
+  <td>[+0.0000, +0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+</tbody>
+</table>
+<p>All intervals resample the same case IDs 2,000 times (seed 42). They describe observed differences under the frozen scoring contract. Model-version and serving differences remain; these intervals do not isolate a causal fine-tuning effect.</p>
+<h2>Charts</h2>
+<p><img src="charts/metrics.png" alt="Workflow metrics, with both data splits" /></p>
+<p><img src="charts/fields.png" alt="Per-field exact match, with both data splits" /></p>
+<p><img src="charts/confusion.png" alt="Code confusion counts, with both data splits" /></p>
+<p>The confusion chart groups less frequent labels as OTHER. Its OTHER diagonal can include errors between omitted labels. Use the <a href="charts/confusion-counts.csv">complete nonzero counts</a> for class-level analysis.</p>
+<h3>Paired field and class deltas</h3>
+<p>After minus before, in percentage points. Each label shows its denominator in each split. A class absent from a split is unavailable, not a zero change. Class recall covers labels present in the scored gold set. These are point differences, not confidence intervals or causal fine-tuning claims.</p>
+<p><img src="charts/field-deltas.png" alt="Paired field exact-match deltas" /></p>
+<p><img src="charts/class-deltas.png" alt="Paired class recall deltas" /></p>
+<p><a href="charts/deltas.json">Delta values, denominators and run provenance</a></p>
+<h2>Sources</h2>
+<ul>
+<li><a href="tuned/manifest.json">Scored manifest</a></li>
+<li><a href="tuned/cases.jsonl">Per-case snapshots</a></li>
+<li><a href="../../data/packs/b-extract/README.md">Frozen data provenance</a></li>
+<li><a href="../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab">Workshop evidence standard</a></li>
+<li><a href="../../docs/labs/lab03d.md">Participant guide</a></li>
+<li><a href="../lab00/prices.json">Dated price evidence</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management">Microsoft Foundry cost management</a></li>
+<li><a href="https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview">Managed Compute</a></li>
+</ul>
+</main></html>

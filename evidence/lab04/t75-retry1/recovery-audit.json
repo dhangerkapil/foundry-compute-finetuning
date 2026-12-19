@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-12T00:12:44.728166+00:00",
+  "task": "T75",
+  "training_job": "ftjob-e2c79e98a86149efbf52a1795260b782",
+  "recovery_job": "J658",
+  "recovery_status": "complete",
+  "prior_finalizer_job": "J648",
+  "original_deadline_unchanged": true,
+  "original_completion": "completion-attempt-J648.json",
+  "original_completion_sha256": "86785e27639e10cd55977dc7a281e806591638e8d99dcd7325347a0aa7ccd50b",
+  "recovery_source": "recovery-finalizer.py",
+  "recovery_source_sha256": "ac2041bb5fe3c02d4b706bfc1aadc3b6c363293d86882ee2210d184df146465e",
+  "late_input_cleanup": [
+    {
+      "id": "file-6ee10966e50441148b178af6f9f219e5",
+      "delete_by": "2026-12-12T00:08:32.180385+00:00",
+      "confirmed_at": "2026-12-12T00:10:49+00:00",
+      "late_seconds": 136.819615
+    },
+    {
+      "id": "file-8e2f24db806e42f1b96f21d717983f66",
+      "delete_by": "2026-12-12T00:08:39.154554+00:00",
+      "confirmed_at": "2026-12-12T00:10:52+00:00",
+      "late_seconds": 132.845446
+    }
+  ],
+  "training_submissions_during_recovery": 0,
+  "serving_or_inference_replays_during_recovery": 0,
+  "owned_hosting_remaining": 0,
+  "retained_terminal_assets": [
+    {
+      "kind": "job",
+      "id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+      "reason": "Terminal job history is retained."
+    },
+    {
+      "kind": "model",
+      "id": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+      "reason": "No verified safe model deletion API; final model is retained."
+    },
+    {
+      "kind": "checkpoints",
+      "count": 3,
+      "reason": "No verified safe checkpoint deletion API; checkpoint assets are retained."
+    }
+  ]
+}

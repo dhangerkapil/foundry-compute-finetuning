@@ -1,0 +1,87 @@
+{
+  "task": "T83",
+  "kind": "read-only-exact-committed-dependency-diagnosis",
+  "recorded_at": "2026-12-14T21:56:44.756856+00:00",
+  "results": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont3",
+      "status": "original_check_failed",
+      "error_type": "ValueError",
+      "reader_finish_calls": 1,
+      "dependency_sets": [
+        {
+          "count": 227,
+          "differences": [
+            {
+              "path": "harness/fsi_ft/config.py",
+              "expected_sha256": "3d6efea600b06d923ee44bd1049d9f232d8e43ab307c3e2504414646029e0768",
+              "worktree_sha256": "3d6efea600b06d923ee44bd1049d9f232d8e43ab307c3e2504414646029e0768",
+              "head_blob_sha256": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+              "worktree_bytes": 3579,
+              "head_blob_bytes": 3496,
+              "crlf_only_difference": true
+            },
+            {
+              "path": "harness/fsi_ft/data.py",
+              "expected_sha256": "5daf5ccc0d45ab96b566ad8de9b33d6d57fd1c256cd0dfa6486f1a3adc8f5e2e",
+              "worktree_sha256": "5daf5ccc0d45ab96b566ad8de9b33d6d57fd1c256cd0dfa6486f1a3adc8f5e2e",
+              "head_blob_sha256": "1ae5061c60dbb3a67779c278917c527cb4c5fe063f837a275ab3efbce6940d40",
+              "worktree_bytes": 19419,
+              "head_blob_bytes": 18996,
+              "crlf_only_difference": true
+            },
+            {
+              "path": "harness/fsi_ft/jobs.py",
+              "expected_sha256": "754f419568d482d5a53e7d364c7074f63390ba834581f3b63524d553ef06ecec",
+              "worktree_sha256": "754f419568d482d5a53e7d364c7074f63390ba834581f3b63524d553ef06ecec",
+              "head_blob_sha256": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+              "worktree_bytes": 14176,
+              "head_blob_bytes": 13892,
+              "crlf_only_difference": true
+            },
+            {
+              "path": "labs/lab00/run_cloud.py",
+              "expected_sha256": "801f2f9318ca0f26a9ce7a9f08cfd35c08ddbcac50270ee1917494ea2d6478a2",
+              "worktree_sha256": "801f2f9318ca0f26a9ce7a9f08cfd35c08ddbcac50270ee1917494ea2d6478a2",
+              "head_blob_sha256": "26d9c4a6495e23f619c4e8b735bd6103d759f8d2e198f4542d62611f468749f5",
+              "worktree_bytes": 24230,
+              "head_blob_bytes": 23812,
+              "crlf_only_difference": true
+            },
+            {
+              "path": "labs/lab04/run_cloud.py",
+              "expected_sha256": "2c3d8d274babb651afae78dd2a1c63ae16eb6126669f07c8703cf8660711612a",
+              "worktree_sha256": "2c3d8d274babb651afae78dd2a1c63ae16eb6126669f07c8703cf8660711612a",
+              "head_blob_sha256": "d755de9886effe68fa25c8f8d337f9d154c12173bd8eabdd3be6e69966bcb95f",
+              "worktree_bytes": 39783,
+              "head_blob_bytes": 39093,
+              "crlf_only_difference": true
+            },
+            {
+              "path": "labs/round2/model_identity.py",
+              "expected_sha256": "7c348c67f3536cadebe02ce16e8f58425ff66a9c34da3c20a522b01df8758a7d",
+              "worktree_sha256": "7c348c67f3536cadebe02ce16e8f58425ff66a9c34da3c20a522b01df8758a7d",
+              "head_blob_sha256": "1cc81a30c42c72bef869803096aa40c1b1f9ca3a4c4fa00c4b01bacd47868598",
+              "worktree_bytes": 705,
+              "head_blob_bytes": 691,
+              "crlf_only_difference": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont3",
+      "status": "original_check_failed",
+      "error_type": "ValueError",
+      "reader_finish_calls": 0,
+      "dependency_sets": []
+    }
+  ],
+  "original_checker_executed": true,
+  "checks_bypassed": false,
+  "source_or_evidence_mutations": 0,
+  "cloud_calls": 0
+}

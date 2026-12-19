@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-15T20:14:49.029780+00:00",
+  "complete_customer_bundle_checked": false,
+  "exit_code": 0,
+  "job": "J1795",
+  "limitations": [
+    "These are offline synthetic and local-loopback checks, with service behavior supplied by test fixtures.",
+    "The seven changed files are bound by exact raw-byte hashes before and after this regression; this receipt does not rebind every repository dependency.",
+    "The separate live attempt stopped before readiness and admission. These tests do not establish live readiness, cloud admission, training, adapter selection or final-task acceptance.",
+    "The associated confidentiality check is a narrow working-tree snapshot, not a complete customer export or site build. The final delivered export still requires its normal reviewed publication checks."
+  ],
+  "live_acceptance": false,
+  "policy": {
+    "admission_seconds": 1200,
+    "cancel_reserve_seconds": 1800,
+    "lifetime_seconds": 82500
+  },
+  "previous_attempts": [
+    {
+      "exit_code": 1,
+      "job": "J1790",
+      "observed_failures": "Five stale lifetime fixture values and one local-loopback startup deadline miss.",
+      "pytest_log_sha256": "75940d0be78451b7763882c24e7f573316907501c126d28047ae3448054e8d84",
+      "pytest_summary": "6 failed, 267 passed in 312.13s (0:05:12)",
+      "status": "failed"
+    },
+    {
+      "job": "J1793",
+      "partial_log_sha256": "66ebda2d34f0f465ec72d66c6319e089186f5060a99ab80a499420a2c926e7f7",
+      "reason": "Superseded before completion by the combined regression after the unarmed polling change. No passing result is claimed.",
+      "status": "cancelled"
+    }
+  ],
+  "pytest_command": ".venv/Scripts/python.exe -B -m pytest labs/hc4/tests/test_training_runtime.py labs/hc4/tests/test_training_registration.py labs/hc4/tests/test_training_driver.py labs/hc4/tests/test_training_prearm.py -q -p no:cacheprovider",
+  "pytest_log_sha256": "6755a001401ce84f76f5d89c742548fe1c4490e7aa8543f51b7ea4ad363b6b5a",
+  "pytest_summary": "277 passed in 344.41s (0:05:44)",
+  "schema_version": 1,
+  "scope": "Shorter training lifetime policy and unarmed enabled-state polling, with runtime, registration, driver and prearm regression checks.",
+  "source_raw_sha256_before_and_after": {
+    "labs/hc4/tests/test_training_driver.py": "4a4332c7e68e99d16c6ede9f081eee212ffad19fbe39c5779328554c14679b03",
+    "labs/hc4/tests/test_training_prearm.py": "f40f5490d7669ab09efa236c9360e45dfd944873288795138c0f949051030a72",
+    "labs/hc4/tests/test_training_registration.py": "6d2601c7cd66f0b221394644cbc41797dd894d831b3baf061a4c37bdf5c2702a",
+    "labs/hc4/tests/test_training_runtime.py": "1097ebcb28600a5cde7dfaba06a7dcfc8d2bda09c6cee5304c8b7f54f8377cdb",
+    "labs/hc4/training_prearm.py": "e799ad1295089ae9c775be9c175407308f5838eac44d727a367e4487e2c4d6a9",
+    "labs/hc4/training_registration.py": "680862d36ebecb060ddad688ada945a0a6322fdabf4a86dc2a7517d4d328940a",
+    "labs/hc4/training_runtime.py": "624bbd93689f19d02ab13649507b7ac7ed597fee94894b300d3d145ee222cf70"
+  },
+  "source_snapshot_sha256": "321c4328124ec2068a67f8a0fddfdb58c9802afbfbf1c43dcfba579925a5f557",
+  "source_unchanged_since_pre_run_snapshot": true,
+  "status": "offline_regression_passed",
+  "unarmed_enabled_state_polling": {
+    "consecutive_timeout_limit": 3,
+    "interval_seconds": 15,
+    "timeout_state": "unknown"
+  }
+}

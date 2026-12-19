@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "98baf735dbdaa26b573a49164bbf2bd9873c0d4fcaf04ae9b7e88f872d4353b4",
+    "record_id": "a-extract-r3val-0291",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "a4abda3f6849db839be10ecca582bd9bcaeb8ec634b3f654f8446efda8355eda",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: QPAY *NULLBERG POLITICAL RECURRING AUTH 154915 312-555-0160 GA\nAmount: 189.33\nDate: 2026-04-15"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e3-cont2",
+    "identity_sha256": "9faafc19232f14fffbe37c0ab0d51f79b40ba86c53d033f43a79426a3e7fddc0"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Nullberg Political\", \"aggregator\": \"QPAY\", \"city\": \"UNKNOWN\", \"state\": \"GA\", \"country\": \"US\", \"phone\": \"312-555-0160\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"recurring\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 1.3470758000039496,
+    "prompt_tokens": 694,
+    "completion_tokens": 293,
+    "total_tokens": 987,
+    "finish_reason": "stop",
+    "request_id": "73f703d8-a54e-4e29-becd-66615d164c08",
+    "response_id": "chatcmpl-73f703d8-a54e-4e29-becd-66615d164c08",
+    "model_reported": "rp-5d584b5261f5be7ce3785582e72e44f6-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We need to parse the raw descriptor: \"QPAY *NULLBERG POLITICAL RECURRING AUTH 154915 312-555-0160 GA\"\n\nRules: aggregator is the prefix before asterisk. So prefix \"QPAY\" -> aggregator \"QPAY\".\n\nmerchant_name is \"NULLBERG POLITICAL\" with Title Case, no aggregator prefix. But Title Case: \"Nullberg Political\" maybe. The aggregator prefix before asterisk, \"QPAY *NULLBERG POLITICAL\". So merchant_name = \"Nullberg Political\".\n\nState: \"GA\" means US. Country: US.\n\nPhone: \"312-555-0160\" is in the correct format.\n\nStore_number: no digits after hash. None. So UNKNOWN.\n\nChannel: recurring is present: \"RECURRING\". Also we need to check if online appears (through WWW or ONLINE). Does not. So recurring.\n\nDescriptor_type: aggregated because aggregator prefix present.\n\nCity: None. So UNKNOWN.\n\nURL: none: UNKNOWN.\n\nThus JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "b0b8e3bcecf73ea5ec504a97c86cf2a4c0c358fdf44c7858ed52885cefc1a6a6",
+    "sample_index": 0
+  },
+  "response_sha256": "48de24fb2490b3941041964a502f4cb2c1638657724aa5847264932399a5c501"
+}

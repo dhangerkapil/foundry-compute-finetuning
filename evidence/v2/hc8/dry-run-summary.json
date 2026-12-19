@@ -1,0 +1,78 @@
+{
+  "skill": "fsi-hillclimb",
+  "use_case": "uc2-b",
+  "mode": "dry-run",
+  "notice": "SIMULATED dry run: stand-in scores, not model evidence. Nothing here is model evidence.",
+  "steps": [
+    {
+      "step": "S0",
+      "status": "passed",
+      "root": "<clean-clone>",
+      "python": "3.14.8",
+      "git_head": "e9c12ee9a7701e10ebe0ba9964d12abe986e993d",
+      "tracked_changes": 0
+    },
+    {
+      "step": "S1",
+      "status": "passed",
+      "contract_sha256": "ad03b6900be38373507bfd834dff6fccbdbc0554d1d074ea0a59061a23c2f4b2",
+      "splits": "development,optimizer,sealed_final,train,validation",
+      "schema_limitation": "Optimizer/train/validation/sealed-final use round-3 schemas. The historical development file uses legacy schemas. Evaluation must declare how it measures compatible outcomes; input isolation does not certify schema compatibility."
+    },
+    {
+      "step": "S2",
+      "status": "passed",
+      "policy": "bundled, placeholder SLA limits",
+      "policy_sha256": "cd24b380152375b0faf4c523420e395cfaa9e19be5a947651f3279117e1b8074",
+      "slices": "complaint_uk,complaint_us,lob,peril",
+      "slice_field": "subtask"
+    },
+    {
+      "step": "R0",
+      "status": "recorded",
+      "decision": "baseline",
+      "G1": true,
+      "mean": 0.563
+    },
+    {
+      "step": "R1",
+      "status": "recorded",
+      "decision": "promote",
+      "gates": "G1=True,G2=True,G3=True,G4=True,G5=True,G6=None,G7=None"
+    },
+    {
+      "step": "R2",
+      "status": "stopped at G7 (expected)",
+      "refusal": "Billable execution requires --execute --approve-billable"
+    },
+    {
+      "step": "R3",
+      "status": "planned, not run",
+      "gates": "G1 with 25 to 50% base failure, G7, then G2 to G5",
+      "readiness": "Training submission works through `train`. Deploying the adapter is PENDING HC-2 (UNVERIFIED): the harness has no Managed Compute target or adapter command yet (fsi_ft.deploy.deploy_managed_compute raises NotImplementedError) and no same-serving scorer. The live model lane stops after the dry run until HC-2 ships them."
+    },
+    {
+      "step": "R4",
+      "status": "planned, not run",
+      "gates": "G1, G7, then G2 to G5",
+      "readiness": "PENDING HC-6 (UNVERIFIED): `fsi_ft rft submit` has no tools option, so no harness command exists. Probes only: no tool-using job has trained."
+    },
+    {
+      "step": "R5",
+      "status": "planned, not run",
+      "gates": "Not decidable by the current engine",
+      "readiness": "PENDING (UNVERIFIED): the harness engine accepts only prompt, sft and rft rungs, G2 needs a strictly positive gain, and G5 checks absolute SLA limits with no incumbent-cost comparison. An equally good, cheaper candidate is rejected. No reviewed non-inferiority rule exists."
+    },
+    {
+      "step": "FINAL",
+      "status": "planned, not run",
+      "gates": "G6 once per chosen package",
+      "readiness": "PENDING HC-2 (UNVERIFIED): the harness has no Managed Compute target or adapter command yet (fsi_ft.deploy.deploy_managed_compute raises NotImplementedError) and no same-serving scorer. The live model lane stops after the dry run until HC-2 ships them."
+    },
+    {
+      "step": "views",
+      "status": "labelled SIMULATED",
+      "files": "gates.md,ledger.md,hillclimb.png,pareto.png"
+    }
+  ]
+}

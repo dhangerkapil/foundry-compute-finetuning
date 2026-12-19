@@ -1,0 +1,93 @@
+{
+  "adapter_put": {
+    "at": "2026-12-11T19:27:49+00:00",
+    "error": null,
+    "status": 201
+  },
+  "adapter_ready": {
+    "createdAt": "2026-12-11T19:27:46.6636471Z",
+    "name": "fsi-lab05-rftckpt-41a1",
+    "provisioningState": "Succeeded",
+    "sku": null,
+    "sourceModelId": "azureai://accounts/<redacted>/projects/<redacted>/models/model_381d4bf8-10/versions/1",
+    "targetDeploymentName": "fsi-lab05-lora-41a1"
+  },
+  "adapter_ready_at": "2026-12-11T19:29:08+00:00",
+  "adapter_source": "model_381d4bf8-10 version 1",
+  "calls": {
+    "adapter": {
+      "content": "Duplicate charge (duplicate transaction).",
+      "finish_reason": "stop",
+      "model_requested": "fsi-lab05-rftckpt-41a1",
+      "model_returned": "rp-980da8d4afa8dfdf959b1d521c800177-1",
+      "ok": true,
+      "seconds": 17.88,
+      "usage": {
+        "completion_tokens": 106,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens": 94,
+        "prompt_tokens_details": null,
+        "total_tokens": 200
+      }
+    },
+    "base": {
+      "content": "This is a duplicate\u2011charge (billing\u2011error) dispute.",
+      "finish_reason": "stop",
+      "model_requested": "fsi-lab05-lora-41a1",
+      "model_returned": "openai--gpt-oss-120b",
+      "ok": true,
+      "seconds": 20.9,
+      "usage": {
+        "completion_tokens": 131,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens": 94,
+        "prompt_tokens_details": null,
+        "total_tokens": 225
+      }
+    }
+  },
+  "cleanup": {
+    "adapters": {
+      "fsi-lab05-rftckpt-41a1": {
+        "confirmed_absent_at": "2026-12-11T19:32:31+00:00",
+        "delete_status": 202,
+        "requested_at": "2026-12-11T19:31:03+00:00"
+      }
+    },
+    "target": {
+      "confirmed_absent_at": "2026-12-11T19:34:20+00:00",
+      "delete_status": 202,
+      "requested_at": "2026-12-11T19:32:45+00:00"
+    }
+  },
+  "cleanup_state": "deleted",
+  "finished_at": "2026-12-11T19:34:20+00:00",
+  "label": "10-step partial RFT checkpoint from a cancelled pilot job, used only to show adapter serving; no quality claim",
+  "mode": "run",
+  "prompt": "A cardholder says a restaurant charged them twice for the same meal. Which card dispute category fits best? Answer in one short sentence.",
+  "started_at": "2026-12-11T19:07:02+00:00",
+  "state": "called",
+  "target_ready": {
+    "acceleratorType": "H100_80GB",
+    "createdAt": "2026-12-11T19:06:35.4410627Z",
+    "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+    "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+    "name": "fsi-lab05-lora-41a1",
+    "provisioningState": "Succeeded",
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    }
+  },
+  "target_ready_at": "2026-12-11T19:27:07+00:00"
+}

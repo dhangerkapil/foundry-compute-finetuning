@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "16542c740c29d4bc74cda63670b06a1aa26de8f194caed7115e66ed06c0c9c1f",
+    "record_id": "b-code-r3val-0293",
+    "source_sha256": "60d50c88ca04937d7bcc61eda2ffd134a0ff5789e74aca1823faf7b474c5c275",
+    "binding_sha256": "e932872359d1efc76e4b8d4771d3a993fc44c539c7647f8a3b2bcaa6b214ef79",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Task: read a commercial insurance submission packet (broker covering email, schedule of values, one or more loss runs, prior coverage summary, sometimes a follow-up email or a duplicate attachment) and code the lines of business the broker asks to quote now.\n\nReturn the line of business codes requested in the broker's covering email, as one list sorted by code. A submission can request one line or several (for example property, general liability and umbrella).\n\nRules:\n- Code only the lines the broker asks to quote in this submission. Lines on the prior coverage summary, lines the email says stay with the incumbent or are placed elsewhere, and loss runs for other lines do not add a code.\n- A written name maps to its line: \"Property\" and \"Building and Contents\" are commercial property; \"CGL\" is general liability; \"Excess Liability\" is umbrella; \"WC/EL\" is workers compensation; \"Business Auto\" is commercial auto; \"Equipment Floater\" and contractors equipment are inland marine.\n- Never invent a code. Use only codes from the list below.\n\nThe user message is a packet of documents. Each document starts with a header line \"=== Document k of n: <type>, <date>, <source> ===\". The header date is when the document was received, logged or uploaded; it is not a fact about the case unless the task says so.\n\nGeneral rules:\n- Return only one JSON object with one key, \"code\", whose value is a list of allowed codes sorted by code. No other text, no markdown.\n- Do not compute totals, regulatory outcomes, deadlines or flags.\n\nAllowed codes:\nLOB-BOP: Business owners policy\nLOB-CA: Commercial auto\nLOB-CP: Commercial property\nLOB-CR: Crop\nLOB-CY: Cyber\nLOB-GL: General liability\nLOB-HO: Homeowners\nLOB-IM: Inland marine\nLOB-OM: Ocean marine and cargo\nLOB-PA: Personal auto\nLOB-PET: Pet\nLOB-PL: Professional liability\nLOB-RN: Renters\nLOB-TRV: Travel\nLOB-UMB: Umbrella and excess liability\nLOB-WC: Workers compensation\n\nJSON schema:\n{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"LOB-BOP\",\"LOB-CA\",\"LOB-CP\",\"LOB-CR\",\"LOB-CY\",\"LOB-GL\",\"LOB-HO\",\"LOB-IM\",\"LOB-OM\",\"LOB-PA\",\"LOB-PET\",\"LOB-PL\",\"LOB-RN\",\"LOB-TRV\",\"LOB-UMB\",\"LOB-WC\"]},\"uniqueItems\":true,\"maxItems\":16}},\"required\":[\"code\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "=== Document 1 of 4: Broker covering email, 2025-12-17, submissions inbox ===\nFrom: Femi Testwood <ftestwood@northgate.example.com>\nTo: submissions@example.com\nDate: 2025-12-17\nSubject: New business submission - Nullberg Printing LLC - eff 2026-03-01\n\nHi Elio,\n\nPlease find attached our new business submission for Nullberg Printing LLC, which operates commercial printing and packaging from 8 locations, including a central warehouse.\n\nLines requested: Commercial General Liability\nProposed effective date: 2026-03-01\nRequesting limits of $2,000,000.00 per occurrence / $4,000,000.00 general aggregate.\nThe property is insured separately; the schedule of values is attached for the premises.\n\nExposures:\n- General liability: annual gross sales $234,550,000.00; 8 premises.\n\nRisk details:\n- Certificates of insurance are collected from all subcontractors and vendors.\n- Floors are inspected and logged every two hours during opening hours.\n- Contracts include hold-harmless wording in the insured's favor.\n\nAttachments: Schedule of values; General Liability loss run; Prior coverage summary.\nLoss runs are valued within the last 90 days; let me know if you need anything else.\n\nThanks,\nFemi Testwood\nNorthgate Brokerage Group\n(808) 555-0172\n\n=== Document 2 of 4: Schedule of values, 2025-12-17, email attachment ===\nSchedule of Values: Nullberg Printing LLC\nValues in USD\n\nLoc # | Street Address                                | Construction            | Occupancy           | Year Built | Stories | Sprinklered | Building     | Contents    | Business Income | Total TIV   \n------+-----------------------------------------------+-------------------------+---------------------+------------+---------+-------------+--------------+-------------+-----------------+-------------\n1     | 8855 Mock Boulevard, Synthfield, IL 00070     | ISO 3 - Non-Combustible | Light Manufacturing | 2011       | 1       | P           | 11,135,000   | 11,923,000  | $2,332,000      | 25,390,000  \n2     | 859 Mock Boulevard, Synthfield, IL 00041      | Metal Building          | Light Manufacturing |            | 1       |             | 6,073,000    | $6,591,000  | 1,323,000       | 13,987,000  \n3     | 6602 Demo Drive, Synthfield, IL 00074         | Tilt-up Concrete        | Light Manufacturing | 2014       | 2       |             | 32,402,000   | 22,019,000  | $11,298,000     | $65,719,000 \n4     | 8375 Demo Drive, Synthfield, IL 00004         | Fire Resistive          | Light Manufacturing | 1929       | 1       | Y           | $18,862,000  | $19,223,000 | $7,216,000      | 45,301,000  \n5     | 9203 Placeholder Avenue, Synthfield, IL 00075 | Metal Building          | Light Manufacturing | 2000       | 1       | Y           | 3,906,000    | $4,527,000  | 728,000         | $9,161,000  \n6     | 9390 Placeholder Avenue, Synthfield, IL 00048 | Non-Combustible         | Light Manufacturing | 1954       | 1       |             | 11,337,000   | 11,808,000  | 1,384,000       | $24,529,000 \n7     | 6157 Demo Drive, Synthfield, IL 00099         | ISO 3 - Non-Combustible | Warehouse           | 1958       | 1       | Y           | $8,964,000   | 7,017,000   | 510,000         | $16,491,000 \n8     | 2370 Stub Close, Synthfield, IL 00080         | Tilt-up Concrete        | Light Manufacturing | 1992       | 2       | Y           | $18,248,000  | 21,519,000  | 2,819,000       | 42,586,000  \n      | Subtotal IL (8 locations)                     |                         |                     |            |         |             | $110,927,000 | 104,627,000 | 27,610,000      | $243,164,000\n      | TOTAL                                         |                         |                     |            |         |             | $110,927,000 | 104,627,000 | $27,610,000     | 243,164,000 \n\nValues per insured; not appraised.\n\n=== Document 3 of 4: General Liability loss run, 2025-11-07, Demo Fire and Marine Insurance Co. ===\nDemo Fire and Marine Insurance Co.\nLOSS RUN REPORT - GENERAL LIABILITY\nNamed insured: Nullberg Printing LLC\nPolicy: CGL9709740   Terms: 2021-03-01 to 2026-03-01\nValued as of: 2025-11-07\n\nNo claims reported for the policy terms shown.\n\n=== Document 4 of 4: Prior coverage summary, 2025-12-17, broker ===\nLine              | Carrier                            | Expiring term from | Limit                   | Premium    \n------------------+------------------------------------+--------------------+-------------------------+------------\nGeneral Liability | Demo Fire and Marine Insurance Co. | 2025-03-01         | $1,000,000 / $2,000,000 | $513,300.00"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-b-code-e1-t107",
+    "identity_sha256": "aa0a5efde040f6061fa379f6e747d5b106a6798adc9507aa6c02294346c6a487"
+  },
+  "response": {
+    "output": "{\"code\": [\"LOB-GL\"]}",
+    "error": null,
+    "latency_seconds": 2.1535357999964617,
+    "prompt_tokens": 1882,
+    "completion_tokens": 104,
+    "total_tokens": 1986,
+    "finish_reason": "stop",
+    "request_id": "1c009863-7099-42b0-b524-8c74deb0c463",
+    "response_id": "chatcmpl-1c009863-7099-42b0-b524-8c74deb0c463",
+    "model_reported": "rp-531c9a1142ce4adf33c8c568704c99c9-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "The user message contains the packet including broker email and attachments. In the broker covering email, the \"Lines requested: Commercial General Liability\". So we only need to quote General Liability, i.e., LOB-GL. The other documents provide schedules of values etc. but the request only asks for General Liability.\n\nThus output is [\"LOB-GL\"].\n\nWe'll output a JSON object with \"code\": [\"LOB-GL\"].",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "7b5580def998b907411ecdd4b3a2fcb0beeeb0abb263d2f44f4cfe4b34f46a9d",
+    "sample_index": 0
+  },
+  "response_sha256": "80f98e5632cc11ad64981fa4cd6855e1b6add976ada2234ed440eec883e3eece"
+}

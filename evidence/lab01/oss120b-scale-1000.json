@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-11T08:06:11+00:00",
+  "name": "fsi-lab00-oss120b-b77a",
+  "prior_capacity": 100,
+  "requested_capacity": 1000,
+  "model": {
+    "format": "OpenAI-OSS",
+    "name": "gpt-oss-120b",
+    "version": "1"
+  },
+  "undo_capacity": 100,
+  "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+  "status": "intent",
+  "note": "Request quota change only; inference remains bounded by recorded allowances",
+  "http_status": 200,
+  "response": {
+    "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab00-oss120b-b77a",
+    "type": "Microsoft.CognitiveServices/accounts/deployments",
+    "name": "fsi-lab00-oss120b-b77a",
+    "sku": {
+      "name": "GlobalStandard",
+      "capacity": 1000
+    },
+    "properties": {
+      "model": {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-120b",
+        "version": "1"
+      },
+      "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
+      "currentCapacity": 1000,
+      "capabilities": {
+        "area": "US",
+        "chatCompletion": "true",
+        "agentsV2": "true"
+      },
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "provisioningState": "Succeeded",
+      "rateLimits": [
+        {
+          "key": "request",
+          "renewalPeriod": 60,
+          "count": 1000
+        },
+        {
+          "key": "token",
+          "renewalPeriod": 60,
+          "count": 1000000
+        }
+      ]
+    },
+    "systemData": {
+      "createdBy": "[REDACTED EMAIL]",
+      "createdByType": "User",
+      "createdAt": "2026-12-10T23:23:20.6124163Z",
+      "lastModifiedBy": "[REDACTED EMAIL]",
+      "lastModifiedByType": "User",
+      "lastModifiedAt": "2026-12-11T08:06:19.8203734Z"
+    },
+    "etag": "\"1f3f0758-bfb0-4eb8-8c0f-d316da7dca14\"",
+    "tags": {
+      "workshop": "fsi-ft"
+    }
+  }
+}

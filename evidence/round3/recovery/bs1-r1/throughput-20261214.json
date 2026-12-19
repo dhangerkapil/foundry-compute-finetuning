@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "observed_at": "2026-12-14T00:21:13.313192+00:00",
+  "kind": "first-completed-bs1-throughput",
+  "candidate_id": "a-code-e1-lr03-bs1-r1",
+  "job_id": "ftjob-1026c384267144db9190a04bdb853376",
+  "status": "succeeded",
+  "sources": {
+    "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/status.json": "c23535b6815fa00eb58cfcc049b46f1a6dbfd74d7cbe8cd83c3ede80ea01b29c",
+    "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/events.json": "fa6dfcec99fb8a5d101ce8ae059f9a8b17ebcc666585ced93db3957a090a6381",
+    "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/summary.json": "22cf2b1d8fedcef4b60f104ef8539257562a92624afbe651a038c5bfea68ba06",
+    "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/results/file-13c0a9dd05f44ac0944ab1642abb3a4f.csv": "f437980a3891304141876db00615c74e353a408c01fc7779751263b813267b69"
+  },
+  "reported_service_metrics": {
+    "csv_rows": 301,
+    "final_step": 300,
+    "epochs": 1.0,
+    "training_runtime_seconds": 1873.3814,
+    "training_steps_per_second": 0.16,
+    "training_samples_per_second": 1.281
+  },
+  "observed_lifecycle": {
+    "training_started_at": "2026-12-13T22:09:56+00:00",
+    "finished_at": "2026-12-13T23:41:47+00:00",
+    "submission_to_terminal_seconds": 5814,
+    "training_start_to_terminal_seconds": 5511,
+    "unattributed_time_outside_reported_training_runtime_seconds": 3637.6186
+  },
+  "conditional_same_pack_forecast": [
+    {
+      "candidate_epochs": 2,
+      "training_runtime_seconds_if_linear": 3746.7628,
+      "time_from_training_start_if_same_residual_seconds": 7384.3814
+    },
+    {
+      "candidate_epochs": 3,
+      "training_runtime_seconds_if_linear": 5620.1442,
+      "time_from_training_start_if_same_residual_seconds": 9257.762799999999
+    }
+  ],
+  "whole_grid_finish_utc": null,
+  "limitations": [
+    "One completed A-code candidate does not establish a measured throughput for other packs.",
+    "Linear epoch scaling and equal non-training residual are unverified scenario assumptions, not completion bounds. Queue time is additional and unknown.",
+    "Metric-event timestamp deltas are not used as wall-clock training throughput; the event series implies about one step per second, inconsistent with the service runtime summary. Service-reported runtime/rates are retained verbatim.",
+    "Successful training is not held-out quality evidence. Every epoch still requires validation-only selection.",
+    "The two-hour first-forecast deadline was missed during a timed-out owner run; the saved terminal receipt first became available at 2026-12-13T23:42:18+00:00."
+  ],
+  "cost_estimate_usd": 36.4266936,
+  "billed_training_tokens_from_service_event": 10118526,
+  "invoice": false
+}

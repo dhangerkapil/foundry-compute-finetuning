@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "93db4df8cf299c91c60af80fcee7e3178214d1f746f3f9f0539c3c89b7f96714",
+    "record_id": "a-extract-r3val-0073",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "b49dfc2200444ad926bb56087353e580c99f74bc86800f6888f187140ecaf687",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: PROXLEY BULK BUY CLUB STORE 7333 SAMPLETON OH\nAmount: 163.49\nDate: 2026-05-27"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e2-cont1",
+    "identity_sha256": "224b8bee34cf8c004cf263ab9143e9df70bbbb611ab3c4e21c78ae792a86b550"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Proxley Bulk Buy Club\", \"aggregator\": \"none\", \"city\": \"Sampleton\", \"state\": \"OH\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"7333\", \"channel\": \"in_store\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 10.47580240003299,
+    "prompt_tokens": 684,
+    "completion_tokens": 271,
+    "total_tokens": 955,
+    "finish_reason": "stop",
+    "request_id": "5a95c821-5ae6-4f6c-9f06-ff67de9db06f",
+    "response_id": "chatcmpl-5a95c821-5ae6-4f6c-9f06-ff67de9db06f",
+    "model_reported": "rp-b14c76bc96c4fb8b0484eb320e1b6416-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have raw descriptor: \"PROXLEY BULK BUY CLUB STORE 7333 SAMPLETON OH\".\n\nWe need to produce JSON with all fields.\n\nmerchant_name: \"Proxley Bulk Buy Club\" (title case; no store number, etc). Title case: \"Proxley Bulk Buy Club\". The descriptor says \"PROXLEY BULK BUY CLUB STORE 7333 SAMPLETON OH\". Remove \"STORE\" prefix. and no aggregator? No prefix like SP* etc. So aggregator = \"none\".\n\ncity: \"Sampleton\" (Title Case). state: \"OH\". country: \"US\". phone: \"UNKNOWN\". url: \"UNKNOWN\". store_number: \"7333\" (digits after # or STORE, leading zeros kept). channel: \"in_store\" (since only store number and city, state; yes in_store). descriptor_type: \"direct\" (no aggregator prefix). Good. Let's produce JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "55a0016060a547c25dfe7627265a2b404e5b380241c92404ee41209d5e17ec2d",
+    "sample_index": 0
+  },
+  "response_sha256": "889e64bd8610d1c52b0a05e247eac64ce867ade435f33c2994d3a813f65902e0"
+}

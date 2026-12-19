@@ -1,0 +1,56 @@
+{
+  "owner_task": "T11",
+  "generation": "d166f183c80946d4a234e12cbe59b762",
+  "issued_at": 1797003789.3771963,
+  "key": "oss120b-user-v2",
+  "route": "project",
+  "job_id": "ftjob-1263eb36c4ea4ae59b48a17804801bc7",
+  "endpoint_sha256": "8f2e2c95f6a66aff810356452a1cbf749668f4c6e9a423bee4767446954380d4",
+  "created_at": 1797002747,
+  "old_generation": "c7d6e9c8edd84846a244843daa3fae31",
+  "old_deadline": 1797006036.8944888,
+  "cancel_at": 1797014447,
+  "absolute_deadline": 1797015347,
+  "context_sha256": "299b5a7f055861f043fdb990d5fa3d56636275bf55482539ab2b81b2f62485e1",
+  "journal_sha256": "2db1d6ab7752f4d0ee6842c64fecf4bc6779a99bad0aa99f3f4d7eeb7acd6878",
+  "watchdog_intent_sha256": "1a4eedf8f151130374b9fc88644ab471890feb3f1df6328beafbf04e1aa12e18",
+  "watchdog_start_sha256": "5d49ff46beb271f97a085f6ffdecf092c55df76c483f3771acdbf96d5149679a",
+  "original_budget_path": "evidence\\lab02\\preview\\budget-single-user.json",
+  "estimate_usd": 280,
+  "prior_estimate_usd": 80,
+  "additional_reservation_usd": 200,
+  "hourly_training_usd": 80,
+  "cancellation_buffer_seconds": 900,
+  "project_total_after_usd": 739.03,
+  "spend_entry": "t11-preview-rft-extension-reservation-20261211",
+  "previous_jobs": [
+    {
+      "job_id": "J453",
+      "action": "submit",
+      "command_sha256": "82e26b70a6f6fa80ef00524be306e913330365d43e4206bf3159e044a4beae15"
+    },
+    {
+      "job_id": "J455",
+      "action": "watchdog",
+      "command_sha256": "957a7c6f790803ec3187bd26c7801f97da57283c27248c0221c7bdcda4789417"
+    }
+  ],
+  "stop_policy": "cancel",
+  "pause_assessment": {
+    "status": "UNVERIFIED",
+    "source": "https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown",
+    "basis": "Pinned native RFT recipe does not establish pause support for this model/route."
+  },
+  "checkpoint_usability": "UNVERIFIED; list observations are not proof of a deployable adapter",
+  "checkpoint_query_policy": "terminal_only",
+  "throughput_policy": {
+    "minimum_observations": 2,
+    "minimum_elapsed_seconds": 60,
+    "required_event_fields": [
+      "created_at",
+      "data.step",
+      "data.total_steps"
+    ],
+    "action_if_forecast_after_cancel_at": "cancel this job; parent reviews a separate stratified-subset fallback"
+  }
+}

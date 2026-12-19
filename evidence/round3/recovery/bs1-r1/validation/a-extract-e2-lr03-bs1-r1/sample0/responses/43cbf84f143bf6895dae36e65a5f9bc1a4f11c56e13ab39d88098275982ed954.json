@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "3732255051fb2b48f44117c5b949caca50d25db763003c9a5122eea860360385",
+    "record_id": "a-extract-r3val-0007",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "8a99223ca70cbf3b239d8bd758f3980cbfa9b6e320ffb9c4388bb95bba16ce00",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Raw descriptor: QPAY*SP*PSEUDON SPECIALTY FIXTURE CITY AZ\nAmount: 19.64\nDate: 2026-07-27"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-a-extract-e2-bs1-83v1",
+    "identity_sha256": "1f7a70b555ba860a99345f1895c3b7da4f206b827cdd79727a060ed5cf4a3c06"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Pseudon Specialty Fixture\", \"aggregator\": \"QPAY\", \"city\": \"Fixture\", \"state\": \"AZ\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"in_store\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 10.999723100016126,
+    "prompt_tokens": 685,
+    "completion_tokens": 234,
+    "total_tokens": 919,
+    "finish_reason": "stop",
+    "request_id": "2bbdd58a-3f7d-4a69-b08c-68041d0a4d21",
+    "response_id": "chatcmpl-2bbdd58a-3f7d-4a69-b08c-68041d0a4d21",
+    "model_reported": "rp-8cbbde838f2b16abb0a797374d8cd0c6-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have descriptor: QPAY*SP*PSEUDON SPECIALTY FIXTURE CITY AZ. Aggregator prefix before asterisk: QPAY? Actually descriptor shows \"QPAY*SP*PSEUDON SPECIALTY FIXTURE CITY AZ\". There's two prefixes? There's \"QPAY*SP*...\" So first aggregator is QPAY. merchant_name: \"PSEUDON SPECIALTY FIXTURE\". Remove aggregator prefix QPAY*. The store number? None. City: \"FIXTURE\". State: \"AZ\" (Arizona => US). country: US (since US state). phone: UNKNOWN. url: UNKNOWN. channel: in_store, as city and state present, no online URL. descriptor_type: aggregated (has aggregator). So JSON accordingly.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "43cbf84f143bf6895dae36e65a5f9bc1a4f11c56e13ab39d88098275982ed954",
+    "sample_index": 0
+  },
+  "response_sha256": "b254326af42d068597e41602d41a6467096b96e89d30c22e750f6e260ff4584d"
+}

@@ -1,0 +1,182 @@
+{
+  "runs": {
+    "probe1": {
+      "job": "ftjob-9f127eae92f74d36a4425bb1be597ceb",
+      "eval": "eval_6b1ce70ccf8881918e10cd0866e1020b",
+      "source_commit": "cd280fb",
+      "source_method": "build_pack.py from cd280fb run in a temporary copy",
+      "rows_file": "validation.jsonl",
+      "rows_sha256": "66bc721d4bb7471cc6b257810b72698f4206a914f6fad0b47a41899225377e23",
+      "preparation_sha256": "66bc721d4bb7471cc6b257810b72698f4206a914f6fad0b47a41899225377e23",
+      "rows_match_preparation": true,
+      "rows": 16,
+      "report_pack_commit": "2c72653",
+      "outputs": {
+        "step0-outputs.jsonl": {
+          "sha256": "a97c1cf884dab1b67a1925dfb335714d54c7366fd189afacbf53971d9ed40e02",
+          "items": 16,
+          "run_id": "evalrun_6b1ce7114c3c8191ae94ac785fc0d5c3",
+          "matches_per_task_json": true
+        }
+      },
+      "replay_commands": [
+        ".venv/Scripts/python.exe labs/lab04/r2/regrade_steps.py --run probe1 --split validation --steps first --offline evidence/lab04/t79/replay/probe1 --out outputs/lab04-r2/replay/probe1/regrade.json"
+      ],
+      "label_rows_check": {
+        "label": "2c72653",
+        "ids_present": true,
+        "rows_identical": true
+      }
+    },
+    "probe2": {
+      "job": "ftjob-2f47b3214d1e41bca8c442e539b08f67",
+      "eval": "eval_6b1dbe06091c81919f78226ad2c740a8",
+      "source_commit": "1a0d055",
+      "source_method": "git show 1a0d055:data/packs/mai-code-repair-r2/validation.jsonl",
+      "rows_file": "validation.jsonl",
+      "rows_sha256": "05b66fccc1a5263b84c460927709e9f5894894a6ee12a8d652c723144c7fdd74",
+      "preparation_sha256": "05b66fccc1a5263b84c460927709e9f5894894a6ee12a8d652c723144c7fdd74",
+      "rows_match_preparation": true,
+      "rows": 20,
+      "report_pack_commit": "1a0d055",
+      "outputs": {
+        "step0-outputs.jsonl": {
+          "sha256": "5a7c8bbb0e0873cd63291dbb54e06197f7c984583ec8553700963cc94528943d",
+          "items": 20,
+          "run_id": "evalrun_6b1dbe0f16688191b4c4acebd913a733",
+          "matches_per_task_json": true
+        }
+      },
+      "replay_commands": [
+        ".venv/Scripts/python.exe labs/lab04/r2/regrade_steps.py --run probe2 --split validation --steps first --offline evidence/lab04/t79/replay/probe2 --out outputs/lab04-r2/replay/probe2/regrade.json",
+        ".venv/Scripts/python.exe labs/lab04/r2/missed_defects.py --run probe2 --offline evidence/lab04/t79/replay/probe2 --out outputs/lab04-r2/replay/probe2/missed-defects.json"
+      ]
+    },
+    "probe3": {
+      "job": "ftjob-c78e2a27dc984cc8be20a302752ae446",
+      "eval": "eval_6b1dde9ecd6c819184d1549bfbb629d3",
+      "source_commit": "f657394",
+      "source_method": "git show f657394:data/packs/mai-code-repair-r2/validation.jsonl",
+      "rows_file": "validation.jsonl",
+      "rows_sha256": "b63916cfc948dee39d36a4f5cd58fea07a977efdead28959ebbe0f0cd9f78ead",
+      "preparation_sha256": "b63916cfc948dee39d36a4f5cd58fea07a977efdead28959ebbe0f0cd9f78ead",
+      "rows_match_preparation": true,
+      "rows": 20,
+      "report_pack_commit": "f657394",
+      "outputs": {
+        "step0-outputs.jsonl": {
+          "sha256": "5b15900588cce7b98665b1f9f03d57e6823bcfe028812c86c6e881942703692f",
+          "items": 20,
+          "run_id": "evalrun_6b1ddea34a40819180438d585a5c9785",
+          "matches_per_task_json": true
+        }
+      },
+      "replay_commands": [
+        ".venv/Scripts/python.exe labs/lab04/r2/regrade_steps.py --run probe3 --split validation --steps first --offline evidence/lab04/t79/replay/probe3 --out outputs/lab04-r2/replay/probe3/regrade.json",
+        ".venv/Scripts/python.exe labs/lab04/r2/missed_defects.py --run probe3 --offline evidence/lab04/t79/replay/probe3 --out outputs/lab04-r2/replay/probe3/missed-defects.json"
+      ]
+    },
+    "probe4": {
+      "job": "ftjob-64fcfa94040f4820a414a0506ac2a3c5",
+      "eval": "eval_6b1e0d57b3c8819185d901ec5e099ee4",
+      "source_commit": "5eda2dc",
+      "source_method": "git show 5eda2dc:data/packs/mai-code-repair-r2/validation.jsonl",
+      "rows_file": "validation.jsonl",
+      "rows_sha256": "2978d7166fbb3a4c580cf345a575532778b9c42901e5e08216d602552e60683b",
+      "preparation_sha256": "2978d7166fbb3a4c580cf345a575532778b9c42901e5e08216d602552e60683b",
+      "rows_match_preparation": true,
+      "rows": 20,
+      "report_pack_commit": "5eda2dc",
+      "outputs": {
+        "step0-outputs.jsonl": {
+          "sha256": "1999556604ab75f53219f8d5145ff455daf2c2c06e76594640db14157b4b4c88",
+          "items": 20,
+          "run_id": "evalrun_6b1e0d5cbe188191a6a46cedb22fdd4e",
+          "matches_per_task_json": true
+        }
+      },
+      "replay_commands": [
+        ".venv/Scripts/python.exe labs/lab04/r2/regrade_steps.py --run probe4 --split validation --steps first --offline evidence/lab04/t79/replay/probe4 --out outputs/lab04-r2/replay/probe4/regrade.json",
+        ".venv/Scripts/python.exe labs/lab04/r2/missed_defects.py --run probe4 --offline evidence/lab04/t79/replay/probe4 --out outputs/lab04-r2/replay/probe4/missed-defects.json"
+      ]
+    },
+    "main2": {
+      "job": "ftjob-c174e6c485c24513876ac8aa07a75220",
+      "eval": "eval_6b1f9d988e488191acc0475249e0112e",
+      "source_commit": "2731c3f",
+      "source_method": "git show 2731c3f:data/packs/mai-code-repair-r2/test.jsonl",
+      "rows_file": "test.jsonl",
+      "rows_sha256": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4",
+      "preparation_sha256": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4",
+      "rows_match_preparation": true,
+      "rows": 40,
+      "report_pack_commit": "2731c3f",
+      "outputs": {
+        "step0-outputs.jsonl": {
+          "sha256": "4cd127fdb03f7d5479ea9240d990cd0c64dcff6ddfe1907141a83de431656681",
+          "items": 40,
+          "eval_id": "eval_6b1f9d988e488191acc0475249e0112e",
+          "run_id": "evalrun_6b1f9d9fe8148191959f69a03c6cb50a",
+          "rows_name_selected_run": true,
+          "matches_per_task_json": true
+        },
+        "step19-outputs.jsonl": {
+          "sha256": "e0289edb0c9cc93ce0b46f4628b7924579c0c569443b2860379517e5768c21b5",
+          "items": 40,
+          "eval_id": "eval_6b1f9d988e488191acc0475249e0112e",
+          "run_id": "evalrun_6b20280e2a18819198e4ffad6395eff5",
+          "rows_name_selected_run": true,
+          "matches_per_task_json": true
+        }
+      },
+      "replay_commands": [
+        ".venv/Scripts/python.exe labs/lab04/r2/regrade_steps.py --run main2 --split test --steps first,last --offline evidence/lab04/t79/replay/main2 --out outputs/lab04-r2/replay/main2/regrade.json"
+      ]
+    },
+    "main1": {
+      "job": "ftjob-1418667cd2984c53b972db75bb7d26c3",
+      "eval": "eval_6b1e2ead26dc819184cc0e5a444f2715",
+      "source_commit": "2731c3f",
+      "source_method": "git show 2731c3f:data/packs/mai-code-repair-r2/test.jsonl",
+      "rows_file": "test.jsonl",
+      "rows_sha256": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4",
+      "preparation_sha256": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4",
+      "rows_match_preparation": true,
+      "rows": 40,
+      "report_pack_commit": "2731c3f",
+      "outputs": {
+        "step0-outputs.jsonl": {
+          "sha256": "de5d7f7b1d60adc792b1cb9686dfcf44ae8d56dcc9515f89efdd2817235d5e35",
+          "items": 40,
+          "eval_id": "eval_6b1e2ead26dc819184cc0e5a444f2715",
+          "run_id": "evalrun_6b1e2eb12878819198618aab8c419a06",
+          "rows_name_selected_run": true,
+          "matches_per_task_json": true
+        }
+      },
+      "replay_commands": [
+        ".venv/Scripts/python.exe labs/lab04/r2/regrade_steps.py --run main1 --split test --steps first --offline evidence/lab04/t79/replay/main1 --out outputs/lab04-r2/replay/main1/regrade.json"
+      ]
+    }
+  },
+  "note": "MAI base outputs: evaluation evidence only, never training data (O1 rule 6)",
+  "grader_revision": "2.0.0",
+  "code_sha256_lf": {
+    "repo_grader.py": "6fc0cd76a1f4b82f840321f0efa4cce09f263e2c3436244657c00df5f58e3c7d",
+    "build_pack.py": "63807be353704fda055abe1151abdbf60b8a3fa8124dc38c477c2a687d839e83",
+    "regrade_steps.py": "75445b2de509b135c7f9e072605d71493a4979be7d8360da13efc9862bebb97c",
+    "missed_defects.py": "14bc1accd74fe8ed45eeb494f0f675acb983cab266a48fcc6cde82bce45b3571",
+    "replay_bundle.py": "37ec944255354e5508606b9a838c8b978f9f5f551baf67d7dc85f4cbd126148d"
+  },
+  "codebases_sha256_lf": "e9d092a6baaef2c309e92372247682416443f5bafda727ac5be5dfd6226aa6be",
+  "codebases_files": 47,
+  "hashing": "code and codebases hashed with CRLF folded to LF; rows and outputs raw bytes",
+  "confidentiality": {
+    "check": "scripts/customer_copy.py confidentiality_check",
+    "files_checked": 15,
+    "identifiers_loaded": 12,
+    "exceptions": [],
+    "failures": [],
+    "passed": true
+  }
+}

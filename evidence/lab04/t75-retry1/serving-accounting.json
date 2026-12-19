@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-12T00:10:55+00:00",
+  "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+  "training_status": "succeeded",
+  "serving_status": "scored",
+  "currency": "USD",
+  "inference": {
+    "tuned": {
+      "status": "complete",
+      "attempted_requests": 20,
+      "reported_requests": 20,
+      "expected_requests": 20,
+      "request_errors": 0,
+      "private_attempt_receipts": 20,
+      "prompt_tokens": 5426,
+      "completion_tokens": 15403,
+      "reported_prompt_tokens": 5426,
+      "reported_completion_tokens": 15403,
+      "missing_prompt_tokens_rows": 0,
+      "missing_completion_tokens_rows": 0,
+      "missing_token_rows": 0,
+      "latency_observations": 20,
+      "missing_latency_rows": 0,
+      "latency_p50_seconds": 2.5925083500005712,
+      "latency_p95_seconds": 8.651541230003573,
+      "inference_estimate_usd": 0.0195688,
+      "reported_usage_estimate_usd": 0.0195688,
+      "rate": {
+        "status": "dated_list_rate",
+        "evidence": "evidence/lab04/prices.json",
+        "as_of": "2026-12-11",
+        "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+        "input_per_million": 0.2,
+        "output_per_million": 1.2,
+        "hosting_per_hour": 0.36,
+        "assumption": "All input is priced at the uncached rate; cache-write surcharges and invoice adjustments are excluded."
+      }
+    },
+    "frontier": {
+      "status": "complete",
+      "attempted_requests": 20,
+      "reported_requests": 20,
+      "expected_requests": 20,
+      "request_errors": 0,
+      "private_attempt_receipts": 20,
+      "prompt_tokens": 5426,
+      "completion_tokens": 1356,
+      "reported_prompt_tokens": 5426,
+      "reported_completion_tokens": 1356,
+      "missing_prompt_tokens_rows": 0,
+      "missing_completion_tokens_rows": 0,
+      "missing_token_rows": 0,
+      "latency_observations": 20,
+      "missing_latency_rows": 0,
+      "latency_p50_seconds": 1.556297650000488,
+      "latency_p95_seconds": 2.0817906700001925,
+      "inference_estimate_usd": 0.12206,
+      "reported_usage_estimate_usd": 0.12206,
+      "rate": {
+        "status": "dated_list_rate",
+        "evidence": "evidence/lab00/prices.json",
+        "as_of": "2026-12-10",
+        "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+        "input_per_million": 10.0,
+        "output_per_million": 50.0,
+        "hosting_per_hour": 0.0,
+        "assumption": "All input is priced at the uncached rate; cache-write surcharges and invoice adjustments are excluded."
+      }
+    }
+  },
+  "owned_hosting": {
+    "status": "estimated",
+    "deployment_attempts": 1,
+    "deployments": [
+      {
+        "name": "fsi-lab04-tuned-t75-retry1a-globalstandard",
+        "sku": "GlobalStandard",
+        "status": "confirmed_absent",
+        "intent_epoch": 1797033820.3263302,
+        "confirmed_absent_epoch": 1797034171.0,
+        "intent_to_absence_seconds": 350.6736698150635,
+        "hosting_estimate_usd": 0.035067366981506344,
+        "lifetime_basis": "Intent to inventory-confirmed absence includes provisioning, idle and deletion time; not billed hosting duration."
+      }
+    ],
+    "hosting_estimate_usd": 0.035067366981506344,
+    "rate": {
+      "status": "dated_list_rate",
+      "evidence": "evidence/lab04/prices.json",
+      "as_of": "2026-12-11",
+      "source": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/microsoft/",
+      "input_per_million": 0.2,
+      "output_per_million": 1.2,
+      "hosting_per_hour": 0.36,
+      "assumption": "All input is priced at the uncached rate; cache-write surcharges and invoice adjustments are excluded."
+    }
+  },
+  "serving_estimate_usd": 0.17669616698150634,
+  "status": "estimated",
+  "sources_sha256": {
+    "evidence/lab04/t75-retry1/training-status.json": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+    "evidence/lab04/t75-retry1/serving-outcome.json": "8cb869f902d3ea00fbda31bdb45133e495cc1c1dd80e3aea4e6ecf7d4c1ad215",
+    "evidence/lab04/t75-retry1/preparation.json": "dca7461936040363d2307343cc361d31eed066a4556574419c13ba6fb1894435",
+    "evidence/lab04/t75-retry1/intent.json": "acd3c262be9f90f19f664f894511da64ea0d9db7f48068128b4d829bebeac994",
+    "evidence/lab04/t75-retry1/tuned.json": "6d8d5e4b192b27029e78100e15bbed04c43c96a01a22d095078ceec67f0a237f",
+    "evidence/lab04/t75-retry1/frontier-deployment.json": "f8a87a96f80fa2cd516b7e9ec072554a16dbb58902b1d287b580fe34dff55152",
+    "evidence/lab04/prices.json": "fea0fe2bfce11b799aec9a3305a64999cdaf415007b4bea9fe748d28bb8f5a36",
+    "evidence/lab04/t75-retry1/frontier.json": "c5e883050d49e59b3f9222ccff32f963b86fb328f799d44dfaf3ce7eb8b97833",
+    "evidence/lab00/prices.json": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca",
+    "outputs/lab04/t75-retry1/deployments.json": "47313b879acef01bd7f61b14a3fb437a594c1c09dd1994f912f24d8a37028de8",
+    "evidence/lab04/t75-retry1/deployment-fsi-lab04-tuned-t75-retry1a-globalstandard-cleanup.json": "c08044172e7fa2a44afc897e182df29adbcfbdbe60d461f4270aa478b3ced9f4"
+  },
+  "limitations": [
+    "Offline first-attempt receipts only. No inference calls, resampling or cloud inventory calls were made.",
+    "Missing token usage or unconfirmed deployment lifetimes are unknown, never zero.",
+    "All monetary values are dated list-price estimates, not invoices. Training is accounted for separately.",
+    "Hosting estimates apply the recorded MAI 1.1 rate to elapsed owned-deployment time; SKU billing, rounding and discounts remain unverified.",
+    "Latency uses reported response observations with linear-interpolated percentiles; failed requests with no latency are excluded."
+  ]
+}

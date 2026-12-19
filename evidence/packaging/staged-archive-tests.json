@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "accepted_delivery": false,
+  "scope": "Q54 focused exporter/restore/validator regressions, not full customer-copy validation",
+  "job": "J860",
+  "implementation_commit": "5b825885ee0a0b9c552f51c613d653a32a15b3e2",
+  "command": ".venv/Scripts/python.exe -B -m pytest scripts/tests -q -p no:cacheprovider",
+  "passed": 77,
+  "skipped": 2,
+  "skip_reason": "Operating-system symlink creation is unavailable in these two Windows cases; traversal and path-guard tests still run.",
+  "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:49:17) [MSC v.1944 64 bit (ARM64)]",
+  "source_sha256": {
+    "scripts/customer_copy.py": "9524555b5c17ad0d6f163fe52017a65950c4d557bf6fe5b9b58a09f17e6a3da1",
+    "scripts/tests/test_customer_copy.py": "146ae53180158479c77f4036b84e5c3b16ce86b546e3f62eb0b99992893b50a2"
+  },
+  "original_log_sha256": "e09bc47f8f3a8eb6cb7a79e0bfca65b1c9b25ea1fd59c3acb2366ba603c3192d",
+  "remaining": "New complete strict-size export and clean-runtime notebook/evidence/link checks; final snapshot after T78/T83 stable."
+}

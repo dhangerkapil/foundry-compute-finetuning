@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "implementation-verification-checkpoint",
+  "observed_at": "2026-12-14T01:22:56.871818+00:00",
+  "status": "listed_offline_regressions_passed_across_two_runs",
+  "source_hashes": {
+    "labs/round3/heldout.py": "2fb02c6c4be1dcd118552c3d06a1141907e918e2dae4094f2e012369b5858b07",
+    "labs/round3/heldout_capture.py": "c323677eb84ca0f7615d13c47f4d6fa55a07807cc4883f603de543e1f51f7378",
+    "labs/round3/heldout_recovery.py": "bab0332fb86ea63c3f21084dae66679f69d845466288f36122747202fe9c1cf9",
+    "labs/round3/measurement_host.py": "22ba6c10f01fab19248ce53522c1bf85f66bd335d1bb6d01fd3a1b9b31072b91",
+    "labs/round3/managed_transport.py": "c26d6b3f5a105a5098015bf8c17522466943c8e4bb9028afdeec52bdb6f52980",
+    "labs/round3/managed_owner.py": "0ab19c6577a467ca6455164b90492dbf40ba33181294526500c79120f3b2c921",
+    "labs/round3/workflows.py": "e0ecb61ef09651ecdbaf8e730a9fa5dce8db5a043bfaaf114841cd76cd8a086c",
+    "labs/round3/workflow_capture.py": "6939144e70cb6a70101e8aedf6f08f0a0b7133e9a348454dc3b43c85c1be01c9",
+    "labs/round3/tests/test_heldout_recovery.py": "708f60cd418c7827e2bd0171ead8bdfd4e6fb9de46c4dc288f71e8b17573cb26",
+    "labs/round3/tests/test_heldout_transports.py": "55d4c724958f52d0913b53e07826c4065f83fa2c5ad963285c6141de5c04dc9b",
+    "labs/round3/tests/test_measurement_host.py": "596a6caf35c7c01dda3f464bd82d21e808bf7af75f1d64d73e3a1e13a4df33d3",
+    "labs/round3/tests/test_managed_transport.py": "5bc94fdad206ea20ed32d29b12771f05dcb33b4799cb8c42133a6d0aa0fd43eb",
+    "labs/round3/tests/test_managed_owner.py": "92b2634e72e046552c4cda9c1bf12091f1ad86a3b1acbcbd4050f30bdf1f64f0",
+    "labs/round3/tests/test_workflows.py": "b9b0fe18cb1404c9e648170ba9fd1b395d9951776944c424c22a2ed819802c22",
+    "labs/round3/tests/test_workflow_capture.py": "7ba2a38d5f6e36ae10527a2ce9fea5fb4e31645ad1fa0e3f09794ea1be4e6e69"
+  },
+  "active_training_plan_checks": {
+    "evidence/round3/recovery/bs1-r1/resource-amendment-q80.json": {
+      "sha256": "ae2ff3ced4c63779691c911acd8ff8e9c204699f31cfc9c540ef210c85aeceb4",
+      "checked_source_count": 9,
+      "mismatches": []
+    },
+    "evidence/round3/training-window-v2/plan.json": {
+      "sha256": "e31afce989a3d9fdfdd8aaad93f914304d9006bdc9869a0b60871fc288a422c2",
+      "checked_source_count": 11,
+      "mismatches": []
+    }
+  },
+  "completed_earlier_checks": [
+    {
+      "job": "J1128",
+      "scope": "Recovery selection adapter",
+      "passed": 20,
+      "seconds": 459.9
+    },
+    {
+      "job": "J1130",
+      "scope": "Earlier held-out plan/capture implementation",
+      "passed": 47,
+      "seconds": 376.89
+    },
+    {
+      "job": "J1132",
+      "scope": "Earlier measurement/managed implementation",
+      "passed": 74,
+      "seconds": 82.35
+    },
+    {
+      "job": "J1135",
+      "scope": "Earlier sequential workflow driver",
+      "passed": 22,
+      "seconds": 99.81
+    },
+    {
+      "job": "J1136",
+      "scope": "Serving fixtures before final independent-review fixes",
+      "passed": 85,
+      "seconds": 180.33
+    }
+  ],
+  "earlier_check_limitation": "These checks preceded later integration or review fixes. They do not establish a passing verdict for all current source bytes.",
+  "final_attempts": [
+    {
+      "status": "timed_out",
+      "rc": 1,
+      "started": "2026-12-13T22:24:20+00:00",
+      "ended": "2026-12-13T22:49:48+00:00",
+      "seconds": 1527,
+      "timeout_minutes": 25,
+      "job": "J1139",
+      "scope": "t83-final-heldout-serving-workflow-integration",
+      "log_sha256": "90d1dd74cc6998e93ce835696cb76694431c92b521d78ddc66ea39954d735642",
+      "functional_verdict": null,
+      "pytest_passed": null,
+      "pytest_failed": null,
+      "pytest_seconds": null,
+      "observed_passed_without_summary": 0,
+      "note": "No complete pytest summary. Observed partial passes are not a full-suite verdict.",
+      "collected_n": null,
+      "observed_passed_by_module": {},
+      "last_started_test": null,
+      "unfinished_last_test": null
+    },
+    {
+      "status": "failed",
+      "rc": 1,
+      "started": "2026-12-13T22:51:21+00:00",
+      "ended": "2026-12-13T22:52:56+00:00",
+      "seconds": 94,
+      "timeout_minutes": 30,
+      "job": "J1145",
+      "scope": "t83-focused-serving-workflow-regressions",
+      "log_sha256": "1341cef3ae58a44f5d568bb1588ef7e563cebc915b98524ca2535980623c2910",
+      "functional_verdict": "failed",
+      "pytest_passed": 256,
+      "pytest_failed": 1,
+      "pytest_seconds": 80.79,
+      "observed_passed_without_summary": null
+    },
+    {
+      "status": "timed_out",
+      "rc": 1,
+      "started": "2026-12-13T22:54:16+00:00",
+      "ended": "2026-12-13T23:14:57+00:00",
+      "seconds": 1240,
+      "timeout_minutes": 20,
+      "job": "J1147",
+      "scope": "t83-final-serving-workflow-regressions",
+      "log_sha256": "7da3208cfa0525db6442969b8ac0d8d2523cd94d1b908e9f04f6c686022f52ff",
+      "functional_verdict": null,
+      "pytest_passed": null,
+      "pytest_failed": null,
+      "pytest_seconds": null,
+      "observed_passed_without_summary": 0,
+      "note": "No complete pytest summary. Observed partial passes are not a full-suite verdict.",
+      "collected_n": null,
+      "observed_passed_by_module": {},
+      "last_started_test": null,
+      "unfinished_last_test": null
+    },
+    {
+      "status": "cancelled",
+      "rc": 1,
+      "started": "2026-12-14T00:27:49+00:00",
+      "ended": "2026-12-14T00:32:02+00:00",
+      "seconds": 252,
+      "timeout_minutes": 20,
+      "job": "J1155",
+      "scope": "t83-final-measurement-workflow-regressions-verbose",
+      "log_sha256": "4606e757f3d18fb7ad38f871ad515bc5a294239fc93cc7ef4adfa9cc291d83f3",
+      "functional_verdict": null,
+      "pytest_passed": null,
+      "pytest_failed": null,
+      "pytest_seconds": null,
+      "observed_passed_without_summary": 12,
+      "note": "No complete pytest summary. Observed partial passes are not a full-suite verdict.",
+      "collected_n": 325,
+      "observed_passed_by_module": {
+        "labs/round3/tests/test_measurement_host.py": 12
+      },
+      "last_started_test": "labs/round3/tests/test_measurement_host.py::test_foreign_or_replaced_incarnation_never_deleted[tag]",
+      "unfinished_last_test": "labs/round3/tests/test_measurement_host.py::test_foreign_or_replaced_incarnation_never_deleted[tag]"
+    },
+    {
+      "status": "cancelled",
+      "rc": 1,
+      "started": "2026-12-14T00:32:06+00:00",
+      "ended": "2026-12-14T00:34:17+00:00",
+      "seconds": 131,
+      "timeout_minutes": 20,
+      "job": "J1157",
+      "scope": "t83-final-measurement-workflow-collection-diagnostics",
+      "log_sha256": "0681e39407feca952cc94f8381734496925f6e7b89feb76efba15080750ea9d3",
+      "functional_verdict": null,
+      "pytest_passed": null,
+      "pytest_failed": null,
+      "pytest_seconds": null,
+      "observed_passed_without_summary": 8,
+      "note": "No complete pytest summary. Observed partial passes are not a full-suite verdict.",
+      "collected_n": 325,
+      "observed_passed_by_module": {
+        "labs/round3/tests/test_measurement_host.py": 8
+      },
+      "last_started_test": "labs/round3/tests/test_measurement_host.py::test_foreign_or_replaced_incarnation_never_deleted[model]",
+      "unfinished_last_test": "labs/round3/tests/test_measurement_host.py::test_foreign_or_replaced_incarnation_never_deleted[model]"
+    },
+    {
+      "status": "timed_out",
+      "rc": 1,
+      "started": "2026-12-14T00:34:25+00:00",
+      "ended": "2026-12-14T00:54:37+00:00",
+      "seconds": 1211,
+      "timeout_minutes": 20,
+      "job": "J1159",
+      "scope": "t83-final-measurement-workflow-unbuffered-diagnostics",
+      "log_sha256": "551ee2d1d40cf6ef5b04175245ccf0dc116aa937cb57b41297d850e4469573ce",
+      "functional_verdict": null,
+      "pytest_passed": null,
+      "pytest_failed": null,
+      "pytest_seconds": null,
+      "observed_passed_without_summary": 304,
+      "note": "No complete pytest summary. Observed partial passes are not a full-suite verdict.",
+      "collected_n": 325,
+      "observed_passed_by_module": {
+        "labs/round3/tests/test_measurement_host.py": 50,
+        "labs/round3/tests/test_managed_transport.py": 26,
+        "labs/round3/tests/test_managed_owner.py": 27,
+        "labs/round3/tests/test_workflows.py": 63,
+        "labs/round3/tests/test_workflow_gold.py": 41,
+        "labs/round3/tests/test_workflow_capture.py": 31,
+        "labs/round3/tests/test_heldout.py": 24,
+        "labs/round3/tests/test_heldout_capture.py": 23,
+        "labs/round3/tests/test_heldout_recovery.py": 19
+      },
+      "last_started_test": "labs/round3/tests/test_heldout_recovery.py::test_bridge_replays_real_saved_first_answers_and_rejects_changed_raw",
+      "unfinished_last_test": "labs/round3/tests/test_heldout_recovery.py::test_bridge_replays_real_saved_first_answers_and_rejects_changed_raw"
+    },
+    {
+      "job": "J1164",
+      "scope": "t83-final-unfinished21-measurement-checks",
+      "status": "done",
+      "rc": 0,
+      "started": "2026-12-14T01:01:09+00:00",
+      "ended": "2026-12-14T01:21:46+00:00",
+      "seconds": 1237,
+      "timeout_minutes": 25,
+      "log_sha256": "4059426c1c0f0cfbf6b02a10c94f198af43b31d3d39389ac3a13655238390eaf",
+      "functional_verdict": "passed",
+      "pytest_passed": 21,
+      "pytest_failed": 0,
+      "pytest_seconds": 1173.17,
+      "observed_passed_without_summary": null,
+      "collected_n": 21,
+      "observed_passed_by_module": {
+        "labs/round3/tests/test_heldout_recovery.py": 1,
+        "labs/round3/tests/test_heldout_transports.py": 20
+      },
+      "note": "Complete exact continuation of the 21 tests unfinished in J1159. Generated fixtures only; no live inference.",
+      "expected_nodeids_sha256": "cccdb1e2799b9a27430a7197442ac077c659d6fe74c67ad73a406e173f5d866c",
+      "source_stability": {
+        "before_sha256": "9fd2e795173ca5351c538a012628a4216b991358332bee05103171555a945a5c",
+        "after_sha256": "3a5242e57436133e900346e76ea50e085c23a4f93c6e911d80d44f1cd60a2512",
+        "checked_source_count": 27,
+        "changed_sources": [],
+        "modified_after_J1159_start": [],
+        "source_hashes": {
+          "harness/fsi_ft/data.py": "1ae5061c60dbb3a67779c278917c527cb4c5fe063f837a275ab3efbce6940d40",
+          "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+          "harness/fsi_ft/stats.py": "207fb1a53d7f9bddc8a93365f8b2719b1678efde151bd99d2f582d045863e545",
+          "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+          "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+          "labs/round3/heldout.py": "2fb02c6c4be1dcd118552c3d06a1141907e918e2dae4094f2e012369b5858b07",
+          "labs/round3/heldout_capture.py": "c323677eb84ca0f7615d13c47f4d6fa55a07807cc4883f603de543e1f51f7378",
+          "labs/round3/heldout_recovery.py": "bab0332fb86ea63c3f21084dae66679f69d845466288f36122747202fe9c1cf9",
+          "labs/round3/managed_owner.py": "0ab19c6577a467ca6455164b90492dbf40ba33181294526500c79120f3b2c921",
+          "labs/round3/managed_transport.py": "c26d6b3f5a105a5098015bf8c17522466943c8e4bb9028afdeec52bdb6f52980",
+          "labs/round3/measurement_host.py": "22ba6c10f01fab19248ce53522c1bf85f66bd335d1bb6d01fd3a1b9b31072b91",
+          "labs/round3/recovery_select.py": "3e15a9a89833779252ce0ff88fff4099453f18ae6a952b1f034e5186c09ef939",
+          "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+          "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+          "labs/round3/tests/test_evaluate.py": "2b92f457c24946e298a492c35496c25236da080fa69d1d8138b15a62b61af168",
+          "labs/round3/tests/test_heldout.py": "0e88699ddc1f7c2a01edde799422e450eb5f917be6561c97a8bc485cd315df59",
+          "labs/round3/tests/test_heldout_recovery.py": "708f60cd418c7827e2bd0171ead8bdfd4e6fb9de46c4dc288f71e8b17573cb26",
+          "labs/round3/tests/test_heldout_transports.py": "55d4c724958f52d0913b53e07826c4065f83fa2c5ad963285c6141de5c04dc9b",
+          "labs/round3/tests/test_managed_owner.py": "92b2634e72e046552c4cda9c1bf12091f1ad86a3b1acbcbd4050f30bdf1f64f0",
+          "labs/round3/tests/test_managed_transport.py": "5bc94fdad206ea20ed32d29b12771f05dcb33b4799cb8c42133a6d0aa0fd43eb",
+          "labs/round3/tests/test_measurement_host.py": "596a6caf35c7c01dda3f464bd82d21e808bf7af75f1d64d73e3a1e13a4df33d3",
+          "labs/round3/tests/test_recovery_select.py": "deea50c6379796004252725eee29a8fafa69f3548ce4e0c63a6e9e0f634603e9",
+          "labs/round3/tests/test_recovery_validation.py": "52d19584d4bc382ab10ed4003f31fce2cb985083261212d51774ea3adcfb9671",
+          "labs/round3/tests/test_workflow_capture.py": "7ba2a38d5f6e36ae10527a2ce9fea5fb4e31645ad1fa0e3f09794ea1be4e6e69",
+          "labs/round3/tests/test_workflows.py": "b9b0fe18cb1404c9e648170ba9fd1b395d9951776944c424c22a2ed819802c22",
+          "labs/round3/workflow_capture.py": "6939144e70cb6a70101e8aedf6f08f0a0b7133e9a348454dc3b43c85c1be01c9",
+          "labs/round3/workflows.py": "e0ecb61ef09651ecdbaf8e730a9fa5dce8db5a043bfaaf114841cd76cd8a086c"
+        }
+      }
+    }
+  ],
+  "live_measurement_executed": false,
+  "round3_training_success_observed": true,
+  "round3_selection_available": false,
+  "heldout_results_available": false,
+  "limitations": [
+    "The 325-case collection passed across two runs: 304 observed passes before J1159 timed out, then a complete 21-test continuation in J1164. There is no single completed 325-test run.",
+    "No new measurement host or held-out inference was executed by this verification.",
+    "Candidate validation on the existing host/capture route is tracked separately.",
+    "Joint workflow gold, live adapters, appetite capture and held-out workflow reporting require their own evidence.",
+    "No gain, fixed-precision workflow result or completed evidence pack is claimed."
+  ],
+  "source_stability": {
+    "job": "J1159",
+    "snapshot_observed_at": "2026-12-14T00:40:34+00:00",
+    "changed_since_snapshot": [],
+    "files_modified_after_job_start": [],
+    "note": "All recorded source modification times precede the run; hashes rechecked after its terminal state."
+  },
+  "new_measurement_hosts_live_verified": false,
+  "workflow_live_verified": false,
+  "training_success_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/training/a-code-e1-lr03-bs1-r1/status.json",
+    "sha256": "c23535b6815fa00eb58cfcc049b46f1a6dbfd74d7cbe8cd83c3ede80ea01b29c"
+  },
+  "verification_scope": "Generated offline fixtures only. No repository sealed or frozen case was read by this test run.",
+  "regression_fixes": [
+    "Measurement cleanup locks no longer read a sentinel before Windows OS-lock acquisition.",
+    "Managed owner locks use the same no-sentinel behavior; a real competing-owner test checks contention and release."
+  ],
+  "composed_regression_coverage": {
+    "jobs": [
+      "J1159",
+      "J1164"
+    ],
+    "collected_n": 325,
+    "unique_observed_passed": 325,
+    "J1159_observed_passed_without_summary": 304,
+    "J1164_complete_continuation_passed": 21,
+    "single_completed_325_test_run": false,
+    "checkpoint_source_bindings_unchanged": 15,
+    "continuation_bound_files_unchanged": 27,
+    "note": "The two runs have disjoint passing test IDs covering the original collection. J1159 remains timed out; no single full-run summary or live result is claimed."
+  }
+}

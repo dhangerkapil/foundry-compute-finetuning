@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "decision": "Q125",
+  "kind": "initial-read-only-launch-preflight",
+  "observed_at": "2026-12-15T11:49:44.675230+00:00",
+  "maximum_simultaneous_hosts": 2,
+  "requested_pair_capacity": 400,
+  "accounts": [
+    {
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "active_round3_hosts": [],
+      "active_round3_host_count": 0,
+      "initial_names_absent": true,
+      "prior_operation_names_absent": true,
+      "requested_capacity": 0
+    },
+    {
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "active_round3_hosts": [],
+      "active_round3_host_count": 0,
+      "initial_names_absent": true,
+      "prior_operation_names_absent": true,
+      "requested_capacity": 400,
+      "catalog_model": "gpt-oss-20b",
+      "catalog_version": "11",
+      "supported_capacity": {
+        "maximum": 1000,
+        "default": 50
+      },
+      "catalog_rates": [
+        {
+          "key": "request",
+          "per_minute_at_capacity_200": 200.0
+        },
+        {
+          "key": "token",
+          "per_minute_at_capacity_200": 200000.0
+        }
+      ],
+      "quota": {
+        "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+        "current": 0,
+        "limit": 1000
+      }
+    }
+  ],
+  "cloud_mutations": 0,
+  "inference_requests": 0,
+  "billing_queries": 0,
+  "automatic_retry": false,
+  "selection_allowed": false,
+  "initial_pair_admitted": false,
+  "status": "passed_read_only_preflight",
+  "review_window_created": false,
+  "admission_still_requires": "Current root admission decision and all frozen supervisor gates; committed live intents and segments before capture. This helper adds no approval.",
+  "helper_reference": {
+    "path": "outputs/T83/initial-supervisor-dev-053744/initial_preflight.py",
+    "sha256": "a525f181c7471304536a0456d3140ec30ab0ce78ae73622c75022f8862931ec3"
+  },
+  "original_helper_reference": {
+    "path": "outputs/T83/q102_cont3_preflight.py",
+    "sha256": "5042ef9536af007d241d202e17525e601be4e1490fdecba9b92d6ee9213a3ee2"
+  },
+  "proof_source_commit": "a17b8f519207a6b0cdcd31b23fe3a06b0c5933d1",
+  "operational_source_commit": "a17b8f519207a6b0cdcd31b23fe3a06b0c5933d1",
+  "actual_group_preflight": [
+    {
+      "operation_id": "a-code-e3-initial1",
+      "root_local_settings_loaded": true,
+      "parent_environment_bytes_equal": true,
+      "full_load_spec_passed": true,
+      "full_registration_reconstruction_passed": true,
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597"
+    },
+    {
+      "operation_id": "b-code-e2-initial1",
+      "root_local_settings_loaded": true,
+      "parent_environment_bytes_equal": true,
+      "full_load_spec_passed": true,
+      "full_registration_reconstruction_passed": true,
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597"
+    }
+  ],
+  "launch_config": {
+    "path": "outputs/T83/initial-firstpair-config.json",
+    "sha256": "02842fb169cde2e57e56a599d4d9dfe7b0e8785a0545d0ea0eacdf0176a8c85f"
+  },
+  "full_config": {
+    "path": "outputs/T83/initial-four-config.json",
+    "sha256": "23709fead304dec0713e7630bf57091815c938afaa109427b0956d043c6e61eb"
+  },
+  "integration_proof": {
+    "path": "evidence/round3/verification/Q125-initial/binding-proof.json",
+    "sha256": "1182427dffa34fa5cbc2c6fa7470d2138ad284dac1831c9c452d16ecc34b67f6"
+  },
+  "lead_decision": {
+    "path": "evidence/round3/verification/Q125-decision.json",
+    "sha256": "ea5bb2864ae8aaf30a4311f48bd04391d0922550acd6b2e790895691ebad38f6"
+  },
+  "supervisor_manifest": {
+    "path": "outputs/T83/initial-supervisor-dev-053744/proposal-files.json",
+    "sha256": "b79423ed10161effcc7698164e9379e13cc37a037b46bd1e93c3276096580745"
+  },
+  "source_hashes": {
+    "labs/round3/validation_initial.py": "e2e0eda22cdbf0229f1cd9073dcadadde366ba20499c5a943d6799c0cd18de1e",
+    "labs/round3/validation_initial_capture.py": "5c6757ba2684eda17a95aa741f0f8a4c6faf9dd7f921abff2bb928c57987aa8f",
+    "labs/round3/measurement_host.py": "39e4982acae474c1e753c360dc30f1457fd19e9146259b4641c1e25f02394236",
+    "labs/round3/host.py": "9e414ad164639b3c6cd367d52d0d750a16a5940a7be40a002a8cfca812a843f5",
+    "labs/round3/candidate_lineage.py": "96a9ca7025d210cc2216bc708986ff5b29f601bac466ce7424a23f4178dfd6e6",
+    "labs/round3/heldout_recovery.py": "bab0332fb86ea63c3f21084dae66679f69d845466288f36122747202fe9c1cf9",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "harness/fsi_ft/deploy.py": "de7405c1e939871181faf1ff155ce0d12ba784350d08764768f85ef855b19656",
+    "harness/fsi_ft/cleanup.py": "417ac6fd31d448a37bca130e1a3ecc42845e3dc93dbc7bbdd50b5e428390213a",
+    "labs/round3/validation_resume.py": "868e80ba8a943bcafaba92f6fc273d88a7f25417ec7de4e0eee43d8c8055db86",
+    "labs/round3/capture.py": "50f28b70c1008daaed08b7234e95e210c14a79ffb785f5bc2335d89a23f8399f",
+    "labs/round3/evaluate.py": "3f66b794856872f4584fce1a2a08108da1dac37af6f616ba9ef52618327f15f7",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "labs/round3/recovery_validation.py": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b",
+    "labs/round3/resource_recovery.py": "b57ff330b67faa0412f831465add3f60bba75103d2e999cfb6460865ef223999",
+    "labs/round3/recover_grid.py": "98c998c98d6b598e368f9203a45895ffce861b84cdcb42bee2abaf2bed3f4a3b",
+    "labs/round3/recovery_guard.py": "a93526965a3494b3d6aeb6c5340671566cfdf70f2e52042a4c65104b3d45eb81",
+    "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+    "labs/round3/ledger.py": "6d187f12deee6472471231da96e9524d9125799eab66d1e847ca12b1cac8dc58",
+    "labs/round3/terminal_collection.py": "ac19802b49b7bfd7a0fd3a198ef7c43401a248ed7cb5690aa886536a770e5365",
+    "harness/fsi_ft/jobs.py": "711faa5a6f173e7771e184ffce29c2ee1a063f61c00fa7690d6ddd7ba50be4d6",
+    "labs/round2/model_identity.py": "1cc81a30c42c72bef869803096aa40c1b1f9ca3a4c4fa00c4b01bacd47868598",
+    "labs/round2/scoped_host.py": "9951cace97a6b5ae0e753dea600a89a9d1dfb36c32eb994afddf55f4eedd425f",
+    "harness/fsi_ft/data.py": "1ae5061c60dbb3a67779c278917c527cb4c5fe063f837a275ab3efbce6940d40",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "labs/lab00/run_cloud.py": "26d9c4a6495e23f619c4e8b735bd6103d759f8d2e198f4542d62611f468749f5",
+    "labs/lab01/evaluate.py": "db7e39305654adf9432583cb86bb709187e9ea503857aa19f1d260cd544c42c8",
+    "labs/lab04/run_cloud.py": "d755de9886effe68fa25c8f8d337f9d154c12173bd8eabdd3be6e69966bcb95f",
+    "labs/round2/scoped_eval.py": "e8c1fac7650abbb09098951e945497a847c11a5d435011f03d23386808c8153a"
+  },
+  "proof_source_files": {
+    "outputs/T83/initial_four_binding_proof.py": "b8d3b1ae4e0c01a0cc7b487cbb989b7233b3a6e828fa1d5ed7755d4b1b45145f",
+    "outputs/T83/initial_four_prepare.py": "f858016d737947a71222bd4846e8090e92b491078d3b269e60e66f636b4aa7df",
+    "outputs/T83/secondpair-prep/secondpair_prepare.py": "053c5516925991c6adeb71feff95499dbc8987c8d879c3566b9ead09000aa23d"
+  },
+  "operations": [
+    {
+      "candidate_id": "a-code-e3-lr03-bs1-r1",
+      "operation_id": "a-code-e3-initial1",
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-code-e3-initial1/spec.json",
+        "sha256": "0a9686577117c63498f65f4fabb6d34395636d8419e1a122957d46d94e498661"
+      },
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/initial/a-code-e3-initial1/registration.json",
+        "sha256": "4c2d3649ebacdcff9c78113ed9e8a8029156b853fec24fbff5a1aa67249f99e3"
+      },
+      "remaining_requests": 600,
+      "capacity": 200
+    },
+    {
+      "candidate_id": "b-code-e2-lr03-bs1-r1",
+      "operation_id": "b-code-e2-initial1",
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e2-initial1/spec.json",
+        "sha256": "3d12d115c6589a416a75244ca9b145a221f50ba864349e58fed7709ffcc36750"
+      },
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/initial/b-code-e2-initial1/registration.json",
+        "sha256": "774893668a57c6839ea1e8fdb06778010b58a6c9d66a42f65fec9fba8b550c24"
+      },
+      "remaining_requests": 600,
+      "capacity": 200
+    }
+  ],
+  "operational_admissions_absent": true,
+  "source_and_proof_checks_passed": true,
+  "active_host_count_observed": 0,
+  "distinct_accounts_inventoried": 2,
+  "shared_quota_checks": [
+    {
+      "requested": 400,
+      "available": 1000
+    }
+  ],
+  "deployment_get_rates_still_required_before_capture": true,
+  "finished_at": "2026-12-15T11:52:55.291556+00:00"
+}

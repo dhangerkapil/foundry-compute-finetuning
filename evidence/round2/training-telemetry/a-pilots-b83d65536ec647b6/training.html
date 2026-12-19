@@ -1,0 +1,62 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>A-pilot training telemetry</title><style>body{font:16px system-ui;max-width:1250px;margin:2rem auto;padding:1rem;line-height:1.5}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #aaa;padding:.5rem}th{background:#eef2f8}img{max-width:100%;height:auto}</style></head><body><h1>A-pilot training telemetry</h1>
+<p><strong>Supporting training telemetry, not quality or gain evidence.</strong></p>
+<p>These are loss measurements reported by the training service. They are not task accuracy, extraction quality or held-out results. Missing validation measurements remain unavailable. No candidate is selected here.</p>
+<table>
+<thead>
+<tr>
+  <th>Candidate</th>
+  <th style="text-align:right">Epochs</th>
+  <th style="text-align:right">Last step</th>
+  <th style="text-align:right">Train observations</th>
+  <th style="text-align:right">Last train loss</th>
+  <th style="text-align:right">Validation observations</th>
+  <th style="text-align:right">Last validation loss (step)</th>
+  <th style="text-align:right">Reported training seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>a-extract-e1-lr03</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">75</td>
+  <td style="text-align:right">0.0002</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0.000299041 (75)</td>
+  <td style="text-align:right">438.435</td>
+</tr>
+<tr>
+  <td>a-extract-e2-lr03</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">150</td>
+  <td style="text-align:right">150</td>
+  <td style="text-align:right">0.0005</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">0.000852497 (150)</td>
+  <td style="text-align:right">783.728</td>
+</tr>
+<tr>
+  <td>a-extract-e3-lr03</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">225</td>
+  <td style="text-align:right">225</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">0.000804579 (225)</td>
+  <td style="text-align:right">1137.47</td>
+</tr>
+</tbody>
+</table>
+<p><img src="charts/training-loss.png" alt="Recorded training loss and validation loss for all three A pilots" /></p>
+<p>Training curves show recorded optimizer steps. Validation markers show only saved eval_loss observations; absent evaluations are not interpolated. Each pilot is a separate training run.</p>
+<p>Exact observations and job/model identifiers are in <a href="training.json">training.json</a>. Input and artifact SHA-256 hashes are in <a href="manifest.json">manifest.json</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="../../training/a-extract-e1-lr03/status.json">a-extract-e1-lr03: status.json</a>.</li>
+<li><a href="../../training/a-extract-e1-lr03/results/file-45a0d74d6f1342038896300dc412b785.csv">a-extract-e1-lr03: file-45a0d74d6f1342038896300dc412b785.csv</a>.</li>
+<li><a href="../../training/a-extract-e2-lr03/status.json">a-extract-e2-lr03: status.json</a>.</li>
+<li><a href="../../training/a-extract-e2-lr03/results/file-931f9135006a40a7a9618646a906cf22.csv">a-extract-e2-lr03: file-931f9135006a40a7a9618646a906cf22.csv</a>.</li>
+<li><a href="../../training/a-extract-e3-lr03/status.json">a-extract-e3-lr03: status.json</a>.</li>
+<li><a href="../../training/a-extract-e3-lr03/results/file-58e1b8ee45f847528baa0c4e60704c15.csv">a-extract-e3-lr03: file-58e1b8ee45f847528baa0c4e60704c15.csv</a>.</li>
+</ul>
+</body></html>

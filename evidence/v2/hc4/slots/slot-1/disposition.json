@@ -1,0 +1,141 @@
+{
+  "adapter_created": false,
+  "adapter_slot": 1,
+  "changes_to_frozen_data_or_rules": false,
+  "charts": {
+    "new_charts_generated": false,
+    "reason": "Original R1 charts show prompt search only; no training or sealed-final result is supplied.",
+    "status": "existing_R1_calibration_only"
+  },
+  "decision": "Not completed (time-boxed): final authorized launch failed unarmed.",
+  "decision_reference": [
+    "O49",
+    "Q152"
+  ],
+  "final_comparison": false,
+  "further_iteration": "No further slot-1 fix or retry is authorized under Q152.",
+  "gates": {
+    "G1": {
+      "details": {
+        "checks": {
+          "base_below_90_percent": true,
+          "measurable_gap": true
+        },
+        "ci_high": 0.855,
+        "ci_low": 0.77,
+        "confidence": 0.95,
+        "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+        "headroom_mean_max_exclusive": 0.9,
+        "mean": 0.8133333333333334,
+        "min_rollouts_per_case": 2,
+        "n_cases": 300,
+        "n_observations": 600,
+        "n_resamples": 10000,
+        "numerical_tolerance": 1e-12,
+        "pass_threshold": 1.0,
+        "quality_target": 1.0,
+        "rft": false,
+        "seed": 42
+      },
+      "gate": "G1",
+      "passed": true,
+      "reason": "Measurable headroom",
+      "status": "pass"
+    },
+    "G2": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G3": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G4": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G5": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G6": {
+      "passed": null,
+      "reason": "No trained candidate or final comparison exists.",
+      "status": "not_evaluated_for_training"
+    },
+    "G7": {
+      "passed": null,
+      "reason": "The authorized launch failed before arming or writing a training approval event.",
+      "status": "not_run_for_training"
+    }
+  },
+  "method": "SFT",
+  "metrics": {
+    "paired_training_gain": {
+      "confidence_interval": null,
+      "difference": null,
+      "status": "unmeasured"
+    },
+    "public_development": {
+      "interpretation": "Prior fresh G1 calibration",
+      "mean": 0.8133333333333334,
+      "n_cases": 300,
+      "observations": 600
+    },
+    "realistic_final": {
+      "mean": null,
+      "status": "not_evaluated"
+    }
+  },
+  "pack": "banking77",
+  "receipt_sha256": "61b266e6b35a7a3c9c40f3cff71dc6226b27aecadd16ae425f4131dfe47506cc",
+  "record_status": "complete_disposition_record",
+  "remeasurement": false,
+  "schema_version": 1,
+  "scope": "Operational outcome; no trained adapter, paired fine-tuning gain or sealed-final result.",
+  "source_evidence": [
+    {
+      "bytes": 10870,
+      "path": "evidence/v2/hc4/training-preflight-90c-final.json",
+      "sha256": "21d912dbb78ea27288cfb6bd49e3a9c90535ae677ca469a8ea74742129787e79"
+    },
+    {
+      "bytes": 1197,
+      "path": "evidence/v2/hc4/r1-90f/banking77/disposition.json",
+      "sha256": "2777fc0a1cce4f860a5576f6a02d8a5d3560178758b380c01d4c3967fb94be66"
+    },
+    {
+      "bytes": 106952,
+      "path": "evidence/v2/hc4/r1-90f/banking77/ledger.jsonl",
+      "sha256": "a888bde4b36275db86c1387d1072c0435e3dc9d0e8d30ea67ffec2330225bc2f"
+    },
+    {
+      "bytes": 34924,
+      "path": "evidence/v2/hc4/r1-90f/banking77/ledger.md",
+      "sha256": "2bb57ba232142956eec4b92f5efaca60882a730e138b178742cd73e3eba16141"
+    },
+    {
+      "bytes": 44135,
+      "path": "evidence/v2/hc4/r1-90f/banking77/gates.md",
+      "sha256": "7738d98df541aa1a4e4171f23f81e8a914e482ac77f95074eea29ad42d2fda8f"
+    },
+    {
+      "bytes": 100814,
+      "path": "evidence/v2/hc4/r1-90f/banking77/hillclimb.png",
+      "sha256": "f5b703fb43df2994432f65e7fee212880c4ca66d53a332095db8e84cd2fcad94"
+    },
+    {
+      "bytes": 89070,
+      "path": "evidence/v2/hc4/r1-90f/banking77/pareto.png",
+      "sha256": "869d2dbca3bc1d1af8e37adc446df26bdd2492110653b0d1d2c702a4a525ffa7"
+    }
+  ],
+  "sources_unchanged": true,
+  "status": "not_completed_timeboxed",
+  "task": "T90",
+  "training_submitted": false
+}

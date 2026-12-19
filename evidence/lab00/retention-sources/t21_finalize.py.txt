@@ -1,0 +1,83 @@
+"""Apply T21-only documentation/ledger edits after confirmed cleanup."""
+from pathlib import Path
+import difflib
+import json
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+r = json.loads((ROOT / 'evidence/lab00/retention-cleanup.json').read_text(encoding='utf-8'))
+assert r['status'] == 'completed'
+h = r['hosting']
+ops = r['operations']
+deleted = {o.get('id', o.get('name')): o['at'] for o in ops if o['kind'].endswith('_delete_confirmed')}
+assert len(deleted) == 5
+end = h['confirmed_absent_at']
+cost = h['estimate_usd']
+hours = h['lifetime_hours']
+overdue = h['overdue_hours']
+receipt = '[cleanup receipt](lab00/retention-cleanup.json)'
+
+def resource_edit(text):
+    start = text.index('Its final artifact remains')
+    tail = 'The local CSV and its verified SHA-256 remain after remote cleanup.'
+    stop = text.index(tail, start) + len(tail)
+    text = text[:start] + (
+        f'The training artifact remains available. T21 confirmed its tuned deployment absent at\n'
+        f'{end}, after T7, T72 and T73 were approved and T7 released its claim.\n'
+        f'The original 2026-12-12T03:20:19Z deadline was missed by {overdue:.4f} hours;\n'
+        f'no retrospective extension is recorded. T21 also deleted the two exact saved\n'
+        f'evaluation runs, their definition and the backed-up remote metrics file\n'
+        f'({receipt}). The deployment row now uses the service creation time;\n'
+        f'the earlier 03:20:19 entry was its local registration time. The local CSV,\n'
+        f'all saved results and the successful training job/model remain retained.\n'
+        f'The shared frontier deployment was verified unchanged. Remote report links\n'
+        f'are archival; use the saved results and screenshots after cleanup.'
+    ) + text[stop:]
+    lines = []
+    for line in text.splitlines(keepends=True):
+        parts = line.split('|')
+        name = parts[1].strip() if len(parts) > 2 else ''
+        if name in deleted:
+            assert len(parts) == 8, (name, parts)
+            parts[6] = f' deleted at {deleted[name]}; T21 '
+            if name == 'fsi-lab00-tuned-b77a':
+                parts[3] = f" {h['created_at']} "
+            line = '|'.join(parts)
+        lines.append(line)
+    return ''.join(lines)
+
+def spend_edit(text):
+    old = '| Tuned hosting while later labs require it, initial 24-hour allowance | T3 | 12.00 | Planned; reassess before extending | `RESOURCES.md` |'
+    new = f'| Completed Lab 0 tuned hosting through confirmed deletion | T3 / T21 | {cost:.8f} | Replaces the initial USD 12 allowance; lifetime estimate, final invoice unverified | {receipt} |'
+    if old in text:
+        assert text.count(old) == 1
+        text = text.replace(old, new)
+    else:
+        assert text.count(new) == 1
+    text = text.replace('serving rate. T21 handles expiry; a new owner must record its own window',
+                        'serving rate. T21 reconciles the completed lifecycle below; this scenario is unchanged')
+    paragraph = f"""T21 confirmed deployment absence at 2026-12-12T22:21:43Z. Its service creation
+was 2026-12-11T03:20:12.5437752Z: 43.0251267292 hours at USD 0.30/hour gives
+**USD 12.90753802**, replacing the hosting allowance in the table above.
+That is **USD 5.70753802 above the USD 7.20 scenario** and **USD 0.90753802 above
+the original USD 12 allowance**. The initial delete-by was missed by 19.0233 hours;
+no retrospective extension is claimed. This is elapsed-lifetime arithmetic,
+not a final invoice ([cleanup receipt](lab00/retention-cleanup.json),
+[dated rate](lab00/prices.json), [pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/))."""
+    if paragraph not in text:
+        anchor = '\n\nBoth optional deterministic cloud evaluations'
+        assert text.count(anchor) == 1
+        text = text.replace(anchor, '\n\n' + paragraph + anchor)
+    return text
+
+patches = []
+for name, edit in [('evidence/RESOURCES.md', resource_edit), ('evidence/SPEND.md', spend_edit)]:
+    path = ROOT / name
+    before = path.read_text(encoding='utf-8')
+    after = edit(before)
+    path.write_text(after, encoding='utf-8', newline='')
+    head = subprocess.check_output(['git', 'show', 'HEAD:' + name], cwd=ROOT).decode('utf-8')
+    staged = edit(head)
+    patches.extend(difflib.unified_diff(head.splitlines(keepends=True), staged.splitlines(keepends=True), fromfile='a/' + name, tofile='b/' + name))
+(ROOT / 'outputs/lab00/t21-stage-ledgers.patch').write_text(''.join(patches), encoding='utf-8', newline='')
+print(json.dumps({'changed': ['evidence/RESOURCES.md', 'evidence/SPEND.md'], 'hosting_estimate_usd': cost, 'confirmed_absent_at': end, 'deleted': deleted}))

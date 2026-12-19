@@ -1,0 +1,52 @@
+{
+  "task": "T83",
+  "decision": "Q127",
+  "kind": "binding-launcher-offline-fix-verification",
+  "source_commit": "eefcdfde3770a7c6b490cc7c48b54b96187d16cb",
+  "source_manifest": {
+    "path": "outputs/T83/initial-supervisor-dev-053744/operational-files.json",
+    "sha256": "a4cb091e562e7aeb8c407fb7bd0ba8cd191513b9e007d4e0540304f4d3693ee9"
+  },
+  "source_files": {
+    "outputs/T83/initial-supervisor-dev-053744/readiness-launch.ps1": "db3d27b2d369ee9debbb5d94aff57e08453595a1aeb7654759d81109f5989c52",
+    "outputs/T83/initial-supervisor-dev-053744/readiness-worker.ps1": "0e4d4b076291adcb82286dd1b8c99ac0c2e10decaf9aa2731ecf05560bf663bf",
+    "outputs/T83/initial-supervisor-dev-053744/binding-launch.ps1": "d1d95cb3ad5b0f092a856ccf93febb66174439d1a898c2ce57eae2bcc651993a",
+    "outputs/T83/initial-supervisor-dev-053744/binding-worker.ps1": "f43d45cc532b8d7e8bbb0ef4dc4114c33da9cb5121d44156e893b6300ff7a9ee",
+    "outputs/T83/initial-supervisor-dev-053744/binding-launch-revision2.ps1": "727796180a5c1ced478222e757673faedff45b8f0710197e8d3dc36d5e2e82b4",
+    "outputs/T83/initial-supervisor-dev-053744/binding-worker-revision2.ps1": "02d246af5f04e3a1aa0313ec511c359f536c1e724d9f890f0d78560f48450998",
+    "outputs/T83/initial-supervisor-dev-053744/binding_wrapper_tests.ps1": "1bd8b2d005549bb2911c8b8a49871b04ed1a306535af699e7ad0e3d766ab359f",
+    "outputs/T83/initial-supervisor-dev-053744/initial_bind.py": "f3445a91a96479ddc315584657e20ec76d2c3b32de155d7a1e4f6b74ae49b3e3",
+    "outputs/T83/initial-supervisor-dev-053744/initial_bind_attempt1.py": "034115c19bf5f47041373b1d4e73abbba9017862bd8e31d726ca0b68ba76dc40",
+    "outputs/T83/initial-supervisor-dev-053744/initial_operational_tests.py": "7724a0efdc4f2348463ab1025290a439e9043eb6cd602c70c91df76be5c9e7a2",
+    "outputs/T83/initial-supervisor-dev-053744/OPERATIONS.md": "12aafb78a01c3325465f1a8c7b00c455fc362b35e46ef4c2e728190004d6a135"
+  },
+  "regression_job": "J1719",
+  "python_tests": 7,
+  "mocked_wrapper_cases": 22,
+  "powershell_syntax_files": 5,
+  "status": "passed_offline",
+  "log": {
+    "path": "evidence/round3/verification/Q125-initial/q127-tests-090409.log",
+    "sha256": "9d7a2207ba710fa60cde25962a08618dea0c90f087df91cd6d35dfe4d37d7aea"
+  },
+  "live_cleanup_proven": false,
+  "scope": "Mocked early setup and process failures request exact local stop fences; no live host or timeout exercised.",
+  "cloud_calls": 0,
+  "model_requests": 0,
+  "host_admissions": 0,
+  "epoch_selection": false,
+  "prior_commit_attempt": {
+    "job": "J1692",
+    "status": "failed_before_index_mutation",
+    "reason": "Public scanner was applied to internal orchestration files excluded from export.",
+    "findings": 16
+  },
+  "successful_commit_attempt": {
+    "job": "J1720",
+    "all_inputs_private_identifier_scan_passed": true,
+    "public_receipt_scan_passed": true,
+    "public_scanner_changed": false,
+    "export_rule": "scripts/customer_copy.py PRIVATE_PARTS excludes outputs"
+  },
+  "readiness_requirement": "Fresh current GET-only receipt after source commit; historical readiness alone is not admission."
+}

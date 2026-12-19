@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-11T21:04:56.711200+00:00",
+  "task": "T73",
+  "lab": "3d",
+  "checks": {
+    "tuned": {
+      "paired_cases": 160,
+      "contract_identical": true,
+      "calls_failed": 0,
+      "source_model_lineage_verified": true,
+      "exact_base_appetite_receipts": true
+    },
+    "tuned-extract-only": {
+      "paired_cases": 160,
+      "contract_identical": true,
+      "calls_failed": 0,
+      "source_model_lineage_verified": true,
+      "exact_base_appetite_receipts": true
+    },
+    "tuned-code-only": {
+      "paired_cases": 160,
+      "contract_identical": true,
+      "calls_failed": 0,
+      "source_model_lineage_verified": true,
+      "exact_base_appetite_receipts": true
+    }
+  },
+  "new_model_calls": 0,
+  "compositions": {
+    "lab": "3d",
+    "variants": [
+      {
+        "run": "tuned-extract-only",
+        "cases": 160,
+        "cases_sha256": "0e1f5164e033e5cb39d6541bddc70f0f2b8bc5d81ad2b8c95a96b219c396e960",
+        "failed_calls_preserved": 0,
+        "new_paid_usd": 0
+      },
+      {
+        "run": "tuned-code-only",
+        "cases": 160,
+        "cases_sha256": "0823607973fd9e61b0bce16b754ba7466a3fe46155907d89f7864ac197bc7272",
+        "failed_calls_preserved": 0,
+        "new_paid_usd": 0
+      }
+    ],
+    "new_api_calls": 0,
+    "new_paid_usd": 0
+  },
+  "preserved_source_sha256": {
+    "evidence/lab03d/base/manifest.json": "fe915724587c18a4d8e218bb6fe9b92839a68e72a93abcceecdc84d5a1ba1850",
+    "evidence/lab03d/base/summary.json": "3cfb5231ba10b914284cb91a989c43e4429792461619057cd629cada864ba998",
+    "evidence/lab03d/base/cases.jsonl": "adebe54e6e95ae46d0ca51b6a5632e0a6141716b21c26e0d993a6d1b41739b25",
+    "evidence/lab03d/base-repeat/manifest.json": "13ffe7fe756724aafb270382fc60cb04f882b6928c5b63ed80dc1df258bede52",
+    "evidence/lab03d/base-repeat/summary.json": "0da8d9d50776433c88a1d416bb8d44d458e352bb0544da4efacdaf02de825551",
+    "evidence/lab03d/base-repeat/cases.jsonl": "ca0979f7696430fd9015412b0c174c7284b6b08f0563de5f5a271552961ef521"
+  },
+  "report": {
+    "lab": "3d",
+    "run": "tuned",
+    "paired": true,
+    "files": 13
+  },
+  "cost_basis": "Common decision scenario: 10,000 cases/day and 24-hour retention per distinct required deployment. Historical spend allocations stay separate."
+}

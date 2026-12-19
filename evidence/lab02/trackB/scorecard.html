@@ -1,0 +1,423 @@
+<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Pattern lab scorecard</title><style>body{font:16px system-ui;max-width:1200px;margin:2rem auto;padding:1rem}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #bbb;padding:.5rem}code{overflow-wrap:anywhere}</style><body><h1>b-code: paired evaluation</h1>
+<p>Generated 2026-12-11T14:11:09+00:00.</p>
+<p>Untuned model: gpt-oss-20b, recorded version 10, serving managed. Tuned base lineage: gpt-oss-20b, recorded version 11, serving serverless. The recorded version identifiers differ. Weight identity, runtime and quantization equivalence are UNVERIFIED. The observed paired difference does not isolate the effect of fine-tuning.
+<a href="../../CHECKS.md">Serving provenance</a>.</p>
+<p>Synthetic results are always shown beside the 20-item realistic set. The realistic set is agent-written and is <strong>not human gold</strong>.</p>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Split</th>
+  <th style="text-align:right">n</th>
+  <th style="text-align:right">accuracy</th>
+  <th style="text-align:right">macro_f1</th>
+  <th style="text-align:right">parent_accuracy</th>
+  <th style="text-align:right">invalid_label_rate</th>
+  <th style="text-align:right">lowest_per_class_recall</th>
+  <th style="text-align:right">lowest_supported_class_recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>base</td>
+  <td>test</td>
+  <td style="text-align:right">300</td>
+  <td style="text-align:right">0.7233</td>
+  <td style="text-align:right">0.4003</td>
+  <td style="text-align:right">0.9167</td>
+  <td style="text-align:right">0.0033</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>base</td>
+  <td>realistic</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0.9000</td>
+  <td style="text-align:right">0.0667</td>
+  <td style="text-align:right">0.9500</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>test</td>
+  <td style="text-align:right">300</td>
+  <td style="text-align:right">0.8600</td>
+  <td style="text-align:right">0.5298</td>
+  <td style="text-align:right">0.9633</td>
+  <td style="text-align:right">0.0067</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>realistic</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0.7500</td>
+  <td style="text-align:right">0.0566</td>
+  <td style="text-align:right">0.9500</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>oss120b</td>
+  <td>test</td>
+  <td style="text-align:right">300</td>
+  <td style="text-align:right">0.8233</td>
+  <td style="text-align:right">0.4934</td>
+  <td style="text-align:right">0.9533</td>
+  <td style="text-align:right">0.0133</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>oss120b</td>
+  <td>realistic</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0.9000</td>
+  <td style="text-align:right">0.0667</td>
+  <td style="text-align:right">0.9500</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>frontier</td>
+  <td>test</td>
+  <td style="text-align:right">300</td>
+  <td style="text-align:right">0.9367</td>
+  <td style="text-align:right">0.5755</td>
+  <td style="text-align:right">0.9700</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+<tr>
+  <td>frontier</td>
+  <td>realistic</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0.9500</td>
+  <td style="text-align:right">0.0717</td>
+  <td style="text-align:right">1.0000</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">0.0000</td>
+</tr>
+</tbody>
+</table>
+<h2>Request failures</h2>
+<p>The service returned no assistant output for these requests. Each saved error is an invalid empty-output sentinel, remains in the quality and paired denominators, and is not retried. Missing usage stays unavailable; its full inference reservation is retained. Latency summaries use only known observations.</p>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Split</th>
+  <th style="text-align:right">Failed requests / n</th>
+  <th style="text-align:right">Usage observations / n</th>
+  <th style="text-align:right">Latency observations / n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>tuned</td>
+  <td>test</td>
+  <td style="text-align:right">1 / 300</td>
+  <td style="text-align:right">299 / 300</td>
+  <td style="text-align:right">299 / 300</td>
+</tr>
+</tbody>
+</table>
+<h2>Paired tuned minus base</h2>
+<table>
+<thead>
+<tr>
+  <th>Split</th>
+  <th>Metric</th>
+  <th style="text-align:right">Difference</th>
+  <th>95% interval</th>
+  <th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>test</td>
+  <td>accuracy</td>
+  <td style="text-align:right">0.1367</td>
+  <td>[0.0833, 0.1900]</td>
+  <td>observed favorable difference; tuning effect not isolated</td>
+</tr>
+<tr>
+  <td>test</td>
+  <td>macro_f1</td>
+  <td style="text-align:right">0.1295</td>
+  <td>[0.0642, 0.1146]</td>
+  <td>observed favorable difference; tuning effect not isolated</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>accuracy</td>
+  <td style="text-align:right">-0.1500</td>
+  <td>[-0.3000, 0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+<tr>
+  <td>realistic</td>
+  <td>macro_f1</td>
+  <td style="text-align:right">-0.0101</td>
+  <td>[-0.0113, 0.0000]</td>
+  <td>no significant difference</td>
+</tr>
+</tbody>
+</table>
+<p>The paired percentile bootstrap uses independent document resampling, 95% confidence, seed 42. Template correlation can make these intervals optimistic. A difference whose interval includes zero is reported as no significant difference.</p>
+<h2>Validation-selected gate</h2>
+<p>The score is 1 only for a schema-valid answer with no UNKNOWN. The frozen threshold accepts that group only when its validation precision reaches 99%. Otherwise all records go to review. This preserves the original prompt. It is an empirical gate, not a probability model or a precision guarantee.</p>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th style="text-align:right">Validation precision</th>
+  <th>Threshold</th>
+  <th style="text-align:right">Test auto share</th>
+  <th style="text-align:right">Test precision</th>
+  <th style="text-align:right">Realistic auto share</th>
+  <th style="text-align:right">Realistic precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>base</td>
+  <td style="text-align:right">0.8090</td>
+  <td>accept none</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td style="text-align:right">0.9222</td>
+  <td>accept none</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+</tr>
+<tr>
+  <td>oss120b</td>
+  <td style="text-align:right">0.7978</td>
+  <td>accept none</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+</tr>
+<tr>
+  <td>frontier</td>
+  <td style="text-align:right">0.9663</td>
+  <td>accept none</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+  <td style="text-align:right">0.0000</td>
+  <td style="text-align:right">unavailable</td>
+</tr>
+</tbody>
+</table>
+<h2>Provenance</h2>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th>Deployment</th>
+  <th>Model ID</th>
+  <th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>base</td>
+  <td>fsi-lab01-base-mc6c</td>
+  <td>gpt-oss-20b</td>
+  <td>10</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td>fsi-lab02-b-code-6a01</td>
+  <td>gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01</td>
+  <td>UNREPORTED</td>
+</tr>
+<tr>
+  <td>oss120b</td>
+  <td>fsi-lab00-oss120b-b77a</td>
+  <td>gpt-oss-120b</td>
+  <td>1</td>
+</tr>
+<tr>
+  <td>frontier</td>
+  <td>gpt-6-astra</td>
+  <td>gpt-6-astra</td>
+  <td>2026-09-03</td>
+</tr>
+</tbody>
+</table>
+<p>Field/class details: <a href="field-class-details.md">before and after table</a>.</p>
+<p>Frozen test SHA-256: <code>4445a25c5697f8fd3309c05c510c869e78ae931cf682bb62aeb48d8f8bb85603</code>.
+Realistic SHA-256: <code>d72e2bb22329d2a53136b29541103e4f24e89663ddc3b2cfe8c356172c81f168</code>.</p>
+<h2>Generic service failure and paired sensitivity</h2>
+<p>The headline keeps all <strong>300 frozen test pairs</strong>, including the failed case. This separate sensitivity removes only <code>b-code-test-0149</code> from both models, leaving <strong>299 pairs</strong>. The service returned HTTP 500 with <code>Internal server error</code>; its cause is <strong>unknown</strong>, and it is not classified as a parser-signature failure. No failed case was retried.</p>
+<p>Failure counts below cover each model's complete saved run, including sweeps where present.</p>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th style="text-align:right">Saved rows</th>
+  <th style="text-align:right">Generic service HTTP 500</th>
+  <th style="text-align:right">Parser-signature failures</th>
+  <th style="text-align:right">Other failures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>base</td>
+  <td style="text-align:right">1320</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td style="text-align:right">1320</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>oss120b</td>
+  <td style="text-align:right">420</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>frontier</td>
+  <td style="text-align:right">420</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+  <td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+  <th>Analysis</th>
+  <th style="text-align:right">Pairs</th>
+  <th>Metric</th>
+  <th style="text-align:right">Tuned minus base</th>
+  <th>95% interval</th>
+  <th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Headline, unchanged</td>
+  <td style="text-align:right">300</td>
+  <td>accuracy</td>
+  <td style="text-align:right">0.1367</td>
+  <td>[0.0833, 0.1900]</td>
+  <td>observed favorable difference; tuning effect not isolated</td>
+</tr>
+<tr>
+  <td>Headline, unchanged</td>
+  <td style="text-align:right">300</td>
+  <td>macro_f1</td>
+  <td style="text-align:right">0.1295</td>
+  <td>[0.0642, 0.1146]</td>
+  <td>observed favorable difference; tuning effect not isolated</td>
+</tr>
+<tr>
+  <td>Excluding only the generic failure pair</td>
+  <td style="text-align:right">299</td>
+  <td>accuracy</td>
+  <td style="text-align:right">0.1405</td>
+  <td>[0.0870, 0.1940]</td>
+  <td>observed favorable difference; tuning effect not isolated</td>
+</tr>
+<tr>
+  <td>Excluding only the generic failure pair</td>
+  <td style="text-align:right">299</td>
+  <td>macro_f1</td>
+  <td style="text-align:right">0.1299</td>
+  <td>[0.0653, 0.1143]</td>
+  <td>observed favorable difference; tuning effect not isolated</td>
+</tr>
+</tbody>
+</table>
+<p>Both analyses use the existing paired percentile bootstrap, 95% confidence, seed 42 and 2000 resamples. All other errors stay in both denominators. The 20-case realistic result above is unchanged; this synthetic sensitivity does not replace it.</p>
+<p>Macro-F1's percentile interval does not contain its observed point estimate. Sparse class support shifts the resampling distribution; nominal 95% coverage has not been calibrated here. The <a href="macro-f1-bootstrap-audit.md">independent audit</a> reproduces the full 300-pair headline and explains this limitation. The prescribed scorer is unchanged.</p>
+<p>Untuned model: gpt-oss-20b, recorded version 10, serving managed. Tuned base lineage: gpt-oss-20b, recorded version 11, serving serverless. The recorded version identifiers differ. Weight identity, runtime and quantization equivalence are UNVERIFIED. The observed paired difference does not isolate the effect of fine-tuning.</p>
+<p><a href="serving-error-recovery.json">Recovery and unknown-cause provenance</a> · <a href="generic500-sensitivity.json">Sensitivity receipt</a></p>
+<p>Unchanged realistic set, shown alongside this synthetic sensitivity. These 20 hand-written cases are not human gold.</p>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th style="text-align:right">Realistic cases</th>
+  <th style="text-align:right">Accuracy</th>
+  <th style="text-align:right">Macro-F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>base</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0.9000</td>
+  <td style="text-align:right">0.0667</td>
+</tr>
+<tr>
+  <td>tuned</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">0.7500</td>
+  <td style="text-align:right">0.0566</td>
+</tr>
+</tbody>
+</table>
+<h2>Reading confusion-matrix labels</h2>
+<p>Large confusion-matrix figures show numerical indices. Each sibling <code>confusion-*.json</code> supplies the exact ordered <code>labels</code>: rows are gold labels and columns are predicted labels. <a href="charts/confusion-base-complaint_uk.json">confusion-base-complaint_uk.json</a> · <a href="charts/confusion-base-complaint_us.json">confusion-base-complaint_us.json</a> · <a href="charts/confusion-base-lob.json">confusion-base-lob.json</a> · <a href="charts/confusion-base-peril.json">confusion-base-peril.json</a> · <a href="charts/confusion-tuned-complaint_uk.json">confusion-tuned-complaint_uk.json</a> · <a href="charts/confusion-tuned-complaint_us.json">confusion-tuned-complaint_us.json</a> · <a href="charts/confusion-tuned-lob.json">confusion-tuned-lob.json</a> · <a href="charts/confusion-tuned-peril.json">confusion-tuned-peril.json</a></p>
+<h2>Sources</h2>
+<ul>
+<li><p><a href="../../../docs/PLAN.md#7-beforeafter-evidence-standard-mandatory-for-every-fine-tuning-lab">Workshop evidence contract</a></p>
+</li>
+<li><p><a href="https://github.com/microsoft-foundry/fine-tuning/tree/295bda3136a2bbc8d3c095d23ca65ae5c3c7e9c6/managed_training/03-core-rft/01-rft-countdown">Training telemetry limitations</a></p>
+</li>
+<li><p><a href="https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management">Cost management</a></p>
+</li>
+<li><p><a href="serving-error-recovery.json">Generic HTTP 500 recovery</a></p>
+</li>
+<li><p><a href="generic500-sensitivity.json">Generic HTTP 500 paired sensitivity</a></p>
+</li>
+<li><p><a href="macro-f1-bootstrap-audit.md">Independent macro-F1 bootstrap audit</a></p>
+</li>
+<li><p><a href="macro-f1-bootstrap-audit.json">Macro-F1 audit receipt</a></p>
+</li>
+<li><p><a href="charts/confusion-base-complaint_uk.json">Confusion labels: confusion-base-complaint_uk.json</a></p>
+</li>
+<li><p><a href="charts/confusion-base-complaint_us.json">Confusion labels: confusion-base-complaint_us.json</a></p>
+</li>
+<li><p><a href="charts/confusion-base-lob.json">Confusion labels: confusion-base-lob.json</a></p>
+</li>
+<li><p><a href="charts/confusion-base-peril.json">Confusion labels: confusion-base-peril.json</a></p>
+</li>
+<li><p><a href="charts/confusion-tuned-complaint_uk.json">Confusion labels: confusion-tuned-complaint_uk.json</a></p>
+</li>
+<li><p><a href="charts/confusion-tuned-complaint_us.json">Confusion labels: confusion-tuned-complaint_us.json</a></p>
+</li>
+<li><p><a href="charts/confusion-tuned-lob.json">Confusion labels: confusion-tuned-lob.json</a></p>
+</li>
+<li><p><a href="charts/confusion-tuned-peril.json">Confusion labels: confusion-tuned-peril.json</a></p>
+</li>
+</ul>
+</body></html>

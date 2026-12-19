@@ -1,0 +1,64 @@
+{
+ "type": "object",
+ "properties": {
+  "merchant_name": {
+   "type": "string"
+  },
+  "aggregator": {
+   "type": "string"
+  },
+  "city": {
+   "type": "string"
+  },
+  "state": {
+   "type": "string",
+   "pattern": "^(?:[A-Z]{2}|UNKNOWN)$"
+  },
+  "country": {
+   "type": "string",
+   "pattern": "^(?:[A-Z]{2}|UNKNOWN)$"
+  },
+  "phone": {
+   "type": "string",
+   "pattern": "^(?:\\d{3}-555-01\\d{2}|UNKNOWN)$"
+  },
+  "url": {
+   "type": "string"
+  },
+  "store_number": {
+   "type": "string",
+   "pattern": "^(?:\\d+|UNKNOWN)$"
+  },
+  "channel": {
+   "type": "string",
+   "enum": [
+    "online",
+    "in_store",
+    "recurring",
+    "UNKNOWN"
+   ]
+  },
+  "descriptor_type": {
+   "type": "string",
+   "enum": [
+    "direct",
+    "aggregated",
+    "atm",
+    "UNKNOWN"
+   ]
+  }
+ },
+ "required": [
+  "merchant_name",
+  "aggregator",
+  "city",
+  "state",
+  "country",
+  "phone",
+  "url",
+  "store_number",
+  "channel",
+  "descriptor_type"
+ ],
+ "additionalProperties": false
+}

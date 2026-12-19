@@ -1,0 +1,1883 @@
+{
+ "name": "CFPB consumer complaint product and issue pairs",
+ "version": "1.0",
+ "source": "CFPB Consumer Complaint Database, public search API aggregations (/search/api/v1/?size=0)",
+ "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+ "licence": "US government work, public domain (CFPB data)",
+ "retrieved": "2026-12-10",
+ "notes": "Built from aggregation counts only; consumer complaint narratives are NOT used. Query per product: https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=0&product=<product>&date_received_min=2024-01-01, reading aggregations.issue buckets. Only the 11 products with complaints received on or after 2024-01-01 are included. Selection rule: keep every product and issue pair with at least 50 complaints received on or after 2024-01-01; this gave 126 source pairs. Codes were numbered within each product by descending complaint count (CFPB-<product abbreviation>-<nnn>). Alias merge: the CFPB data lists some issues twice under the same product with equivalent wording (renamed issues kept side by side). A model cannot tell those apart from a complaint, so each equivalent pair was merged into one label: the lower-numbered code is kept, and the merged CFPB issue text, its old code and its count are recorded on the kept label under source_aliases. Merged: CFPB-PL-028 into CFPB-PL-018 (didn't receive money / didn't receive the money), CFPB-CR-007 into CFPB-CR-003 (investigation into an existing issue / problem), CFPB-CR-008 into CFPB-CR-006 (identity theft protection or other monitoring services / credit monitoring or identity theft protection services), CFPB-PL-022 into CFPB-PL-001 (unexpected fees / charged fees or interest you didn't expect) and CFPB-PL-014 into CFPB-PL-002 (issues with repayment / problem when making payments). The removed codes are not reused. This leaves 121 labels, inside the 120-220 target. Some issues appear under products other than their usual home (for example credit report issues under Credit card) because the CFPB data records them that way. name is the exact CFPB issue text and parent the exact product text. definition and cues are original text written for this workshop, not CFPB text. complaints_since_2024 is the count at retrieval for the kept issue text only and will change as the database grows. Per product after the merge: Credit reporting or other personal consumer reports (CR): 6 issues; Debt collection (DC): 7 issues; Credit card (CC): 15 issues; Checking or savings account (CSA): 10 issues; Money transfer, virtual currency, or money service (MT): 16 issues; Mortgage (MTG): 9 issues; Vehicle loan or lease (VL): 10 issues; Student loan (SL): 10 issues; Payday loan, title loan, personal loan, or advance loan (PL): 26 issues; Prepaid card (PP): 6 issues; Debt or credit management (DCM): 6 issues.",
+ "label_count": 121,
+ "source_pair_count": 126,
+ "labels": [
+  {
+   "code": "CFPB-CC-001",
+   "name": "Problem with a purchase shown on your statement",
+   "parent": "Credit card",
+   "definition": "The cardholder disputes a charge on their credit card statement, such as an unrecognized, duplicate or undelivered purchase.",
+   "cues": [
+    "there's a charge on my card I don't recognize",
+    "I was charged twice for the same order",
+    "the item never arrived and they won't refund",
+    "my dispute for this charge was denied"
+   ],
+   "product": "Credit card",
+   "issue": "Problem with a purchase shown on your statement",
+   "complaints_since_2024": 66198
+  },
+  {
+   "code": "CFPB-CC-002",
+   "name": "Incorrect information on your report",
+   "parent": "Credit card",
+   "definition": "The cardholder says the card issuer reported inaccurate balances, limits or payment history to the credit bureaus.",
+   "cues": [
+    "my card shows as late on my report but I paid",
+    "the issuer reported the wrong credit limit",
+    "my closed card still shows a balance",
+    "they reported a card I never had"
+   ],
+   "product": "Credit card",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 32702
+  },
+  {
+   "code": "CFPB-CC-003",
+   "name": "Getting a credit card",
+   "parent": "Credit card",
+   "definition": "The consumer had trouble applying for or receiving a credit card, including denials, delays or unexpected terms at approval.",
+   "cues": [
+    "my application was denied with no clear reason",
+    "I was approved but the card never came",
+    "they gave me a much lower limit than promised",
+    "I didn't apply for this card"
+   ],
+   "product": "Credit card",
+   "issue": "Getting a credit card",
+   "complaints_since_2024": 31237
+  },
+  {
+   "code": "CFPB-CC-004",
+   "name": "Other features, terms, or problems",
+   "parent": "Credit card",
+   "definition": "The cardholder has an issue with card features or terms not covered elsewhere, such as rewards, benefits or account changes.",
+   "cues": [
+    "my rewards points disappeared",
+    "they changed my card terms without notice",
+    "the travel benefit wasn't honored",
+    "my card was switched to a different product"
+   ],
+   "product": "Credit card",
+   "issue": "Other features, terms, or problems",
+   "complaints_since_2024": 26300
+  },
+  {
+   "code": "CFPB-CC-005",
+   "name": "Fees or interest",
+   "parent": "Credit card",
+   "definition": "The cardholder disputes fees or interest charged on the credit card, such as late fees, annual fees or rate increases.",
+   "cues": [
+    "I was charged a late fee even though I paid on time",
+    "my interest rate went up out of nowhere",
+    "they charged interest during my promo period",
+    "there's an annual fee I wasn't told about"
+   ],
+   "product": "Credit card",
+   "issue": "Fees or interest",
+   "complaints_since_2024": 24024
+  },
+  {
+   "code": "CFPB-CC-006",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Credit card",
+   "definition": "The cardholder is unhappy with how the issuer investigated a dispute about a credit card charge or report item.",
+   "cues": [
+    "the bank closed my dispute without asking me anything",
+    "they sided with the merchant despite my proof",
+    "nobody explained why my claim was denied",
+    "the investigation took months"
+   ],
+   "product": "Credit card",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 23096
+  },
+  {
+   "code": "CFPB-CC-007",
+   "name": "Closing your account",
+   "parent": "Credit card",
+   "definition": "The cardholder had trouble closing their credit card account or the issuer closed it unexpectedly.",
+   "cues": [
+    "they closed my card without warning",
+    "I asked to close the account but it's still open",
+    "closing my card hurt my credit and they never told me",
+    "I lost my rewards when they shut the account"
+   ],
+   "product": "Credit card",
+   "issue": "Closing your account",
+   "complaints_since_2024": 16860
+  },
+  {
+   "code": "CFPB-CC-008",
+   "name": "Problem when making payments",
+   "parent": "Credit card",
+   "definition": "The cardholder had trouble paying their credit card bill, such as payments not posting, misapplied or rejected.",
+   "cues": [
+    "my payment didn't post on time",
+    "the autopay pulled the wrong amount",
+    "they applied my payment to the wrong balance",
+    "the website won't take my payment"
+   ],
+   "product": "Credit card",
+   "issue": "Problem when making payments",
+   "complaints_since_2024": 13462
+  },
+  {
+   "code": "CFPB-CC-009",
+   "name": "Advertising and marketing, including promotional offers",
+   "parent": "Credit card",
+   "definition": "The consumer says credit card ads or promotional offers were misleading or not honored.",
+   "cues": [
+    "the sign-up bonus was never credited",
+    "the zero percent offer wasn't what they advertised",
+    "the mailer promised no annual fee",
+    "they didn't honor the balance transfer promo"
+   ],
+   "product": "Credit card",
+   "issue": "Advertising and marketing, including promotional offers",
+   "complaints_since_2024": 10179
+  },
+  {
+   "code": "CFPB-CC-010",
+   "name": "Trouble using your card",
+   "parent": "Credit card",
+   "definition": "The cardholder could not use the credit card as expected, such as declined transactions or a blocked card.",
+   "cues": [
+    "my card keeps getting declined",
+    "they froze my card without telling me",
+    "my new card won't activate",
+    "the card stopped working while I was traveling"
+   ],
+   "product": "Credit card",
+   "issue": "Trouble using your card",
+   "complaints_since_2024": 9127
+  },
+  {
+   "code": "CFPB-CC-011",
+   "name": "Struggling to pay your bill",
+   "parent": "Credit card",
+   "definition": "The cardholder is having financial difficulty paying the credit card and has trouble getting help or a hardship plan.",
+   "cues": [
+    "I lost my job and can't make the minimum",
+    "they won't offer me a hardship plan",
+    "I asked for lower payments and got nowhere",
+    "the payment plan they gave me is still too high"
+   ],
+   "product": "Credit card",
+   "issue": "Struggling to pay your bill",
+   "complaints_since_2024": 3543
+  },
+  {
+   "code": "CFPB-CC-012",
+   "name": "Improper use of your report",
+   "parent": "Credit card",
+   "definition": "The consumer says a card issuer pulled or used their credit report without a valid reason or consent.",
+   "cues": [
+    "the card company ran a hard pull I didn't approve",
+    "an inquiry for a card I never applied for",
+    "they checked my credit after I closed the account",
+    "I never authorized this credit check"
+   ],
+   "product": "Credit card",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 2097
+  },
+  {
+   "code": "CFPB-CC-013",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Credit card",
+   "definition": "The cardholder has a problem with a monitoring or identity protection add-on sold with or through their credit card.",
+   "cues": [
+    "they added a protection plan to my card bill",
+    "I can't cancel the monitoring charge on my card",
+    "I never agreed to this identity service",
+    "the monitoring missed fraud on my card"
+   ],
+   "product": "Credit card",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 538
+  },
+  {
+   "code": "CFPB-CC-014",
+   "name": "Problem with fraud alerts or security freezes",
+   "parent": "Credit card",
+   "definition": "The consumer says a card was opened or used despite a fraud alert or freeze, or the issuer ignored the alert.",
+   "cues": [
+    "a card was opened even though my credit was frozen",
+    "the issuer ignored my fraud alert",
+    "they approved an application despite the alert",
+    "I can't get my freeze honored by the card company"
+   ],
+   "product": "Credit card",
+   "issue": "Problem with fraud alerts or security freezes",
+   "complaints_since_2024": 250
+  },
+  {
+   "code": "CFPB-CC-015",
+   "name": "Unable to get your credit report or credit score",
+   "parent": "Credit card",
+   "definition": "The cardholder could not see the credit score or report the card issuer offers or used.",
+   "cues": [
+    "the free score on my card account won't update",
+    "they won't tell me which score they used",
+    "I can't see the report they based the decision on",
+    "the score feature in the app is broken"
+   ],
+   "product": "Credit card",
+   "issue": "Unable to get your credit report or credit score",
+   "complaints_since_2024": 123
+  },
+  {
+   "code": "CFPB-CR-001",
+   "name": "Incorrect information on your report",
+   "parent": "Credit reporting or other personal consumer reports",
+   "definition": "The consumer says a credit or consumer report lists accounts, balances, payment history or personal details that are wrong.",
+   "cues": [
+    "my report shows an account I never opened",
+    "a late payment is listed that I paid on time",
+    "my old address is still on my file",
+    "the balance on my report is wrong"
+   ],
+   "product": "Credit reporting or other personal consumer reports",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 7866716
+  },
+  {
+   "code": "CFPB-CR-002",
+   "name": "Improper use of your report",
+   "parent": "Credit reporting or other personal consumer reports",
+   "definition": "The consumer believes someone pulled or used their consumer report without a valid reason or permission.",
+   "cues": [
+    "a hard inquiry I never authorized",
+    "someone checked my credit without asking",
+    "my report was pulled for an account I didn't apply for",
+    "I never gave permission for this inquiry"
+   ],
+   "product": "Credit reporting or other personal consumer reports",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 3124318
+  },
+  {
+   "code": "CFPB-CR-003",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Credit reporting or other personal consumer reports",
+   "definition": "The consumer disputed an item on their report and is unhappy with how the reporting company looked into it or what it concluded.",
+   "cues": [
+    "my dispute was closed without a real review",
+    "they verified the error without checking my proof",
+    "I never got the results of my dispute",
+    "the bureau keeps saying the item is accurate",
+    "they ignored the documents I sent with my dispute",
+    "my investigation result makes no sense",
+    "they took longer than 30 days to answer",
+    "the same error came back after my dispute"
+   ],
+   "product": "Credit reporting or other personal consumer reports",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 2544651,
+   "source_aliases": [
+    {
+     "code": "CFPB-CR-007",
+     "issue": "Problem with a company's investigation into an existing issue",
+     "complaints_since_2024": 9115
+    }
+   ]
+  },
+  {
+   "code": "CFPB-CR-004",
+   "name": "Problem with fraud alerts or security freezes",
+   "parent": "Credit reporting or other personal consumer reports",
+   "definition": "The consumer had trouble placing, lifting or relying on a fraud alert or security freeze on their credit file.",
+   "cues": [
+    "I can't lift the freeze on my file",
+    "my fraud alert was never added",
+    "someone opened credit even with my freeze in place",
+    "the PIN for my freeze doesn't work"
+   ],
+   "product": "Credit reporting or other personal consumer reports",
+   "issue": "Problem with fraud alerts or security freezes",
+   "complaints_since_2024": 42755
+  },
+  {
+   "code": "CFPB-CR-005",
+   "name": "Unable to get your credit report or credit score",
+   "parent": "Credit reporting or other personal consumer reports",
+   "definition": "The consumer could not obtain a copy of their credit report or score from the reporting company.",
+   "cues": [
+    "I keep getting denied when I request my free report",
+    "the site says it can't verify my identity",
+    "I paid for my score and never got it",
+    "my report request has been pending for weeks"
+   ],
+   "product": "Credit reporting or other personal consumer reports",
+   "issue": "Unable to get your credit report or credit score",
+   "complaints_since_2024": 41982
+  },
+  {
+   "code": "CFPB-CR-006",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Credit reporting or other personal consumer reports",
+   "definition": "The consumer has a problem with a paid or free credit monitoring or identity protection service linked to their reports.",
+   "cues": [
+    "I was billed for monitoring I didn't sign up for",
+    "the monitoring service missed a new account",
+    "I can't cancel the identity protection plan",
+    "alerts stopped coming after I paid",
+    "the protection service never warned me about the fraud",
+    "I keep getting charged after canceling",
+    "the monitoring dashboard won't load my report",
+    "I signed up for a trial and was charged"
+   ],
+   "product": "Credit reporting or other personal consumer reports",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 25901,
+   "source_aliases": [
+    {
+     "code": "CFPB-CR-008",
+     "issue": "Identity theft protection or other monitoring services",
+     "complaints_since_2024": 1458
+    }
+   ]
+  },
+  {
+   "code": "CFPB-CSA-001",
+   "name": "Managing an account",
+   "parent": "Checking or savings account",
+   "definition": "The account holder has a problem with day-to-day use of a checking or savings account, such as deposits, withdrawals, holds or errors.",
+   "cues": [
+    "my deposit is on hold for no reason",
+    "money disappeared from my checking account",
+    "the bank won't let me withdraw my own funds",
+    "my debit card transaction was posted twice"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Managing an account",
+   "complaints_since_2024": 125760
+  },
+  {
+   "code": "CFPB-CSA-002",
+   "name": "Closing an account",
+   "parent": "Checking or savings account",
+   "definition": "The consumer had trouble closing a checking or savings account, or the bank closed it and the consumer objects.",
+   "cues": [
+    "the bank closed my account without explanation",
+    "they won't send me my remaining balance",
+    "I closed the account but they keep charging fees",
+    "my account was shut down and my money is stuck"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Closing an account",
+   "complaints_since_2024": 29057
+  },
+  {
+   "code": "CFPB-CSA-003",
+   "name": "Problem with a lender or other company charging your account",
+   "parent": "Checking or savings account",
+   "definition": "The consumer says a lender or other company took money from their bank account without authorization or after they revoked it.",
+   "cues": [
+    "a company keeps debiting my account after I canceled",
+    "an automatic withdrawal I never set up",
+    "the lender pulled payment twice",
+    "the bank won't stop this recurring charge"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Problem with a lender or other company charging your account",
+   "complaints_since_2024": 28228
+  },
+  {
+   "code": "CFPB-CSA-004",
+   "name": "Problem caused by your funds being low",
+   "parent": "Checking or savings account",
+   "definition": "The consumer faces overdraft, returned payment or insufficient funds fees and related problems when their balance runs low.",
+   "cues": [
+    "I got hit with multiple overdraft fees in one day",
+    "they charged me an NSF fee and still returned the payment",
+    "the bank reordered my transactions to cause overdrafts",
+    "I never opted in to overdraft coverage"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Problem caused by your funds being low",
+   "complaints_since_2024": 20144
+  },
+  {
+   "code": "CFPB-CSA-005",
+   "name": "Opening an account",
+   "parent": "Checking or savings account",
+   "definition": "The consumer had trouble opening a checking or savings account, such as a denial, verification delays or a missing bonus.",
+   "cues": [
+    "my application was denied and they won't say why",
+    "they never paid the new account bonus",
+    "I'm stuck in identity verification",
+    "they opened an account I didn't ask for"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Opening an account",
+   "complaints_since_2024": 18651
+  },
+  {
+   "code": "CFPB-CSA-006",
+   "name": "Incorrect information on your report",
+   "parent": "Checking or savings account",
+   "definition": "The consumer says a bank reported inaccurate account history about their checking or savings account to a consumer reporting company.",
+   "cues": [
+    "the bank reported me for an account I closed in good standing",
+    "my banking history report has wrong information",
+    "they listed a negative balance I never had",
+    "a closed account shows as unpaid"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 632
+  },
+  {
+   "code": "CFPB-CSA-007",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Checking or savings account",
+   "definition": "The account holder is unhappy with how the bank investigated a dispute about their deposit account.",
+   "cues": [
+    "the bank denied my fraud claim without explanation",
+    "they never got back to me on my dispute",
+    "my error claim was closed too quickly",
+    "they ignored the evidence I sent"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 529
+  },
+  {
+   "code": "CFPB-CSA-008",
+   "name": "Improper use of your report",
+   "parent": "Checking or savings account",
+   "definition": "The consumer says a bank pulled a credit or banking history report without permission when dealing with a deposit account.",
+   "cues": [
+    "the bank ran a credit check I didn't agree to",
+    "an inquiry from a bank I never contacted",
+    "they pulled my report to open an account I didn't request",
+    "I didn't authorize this banking report pull"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 183
+  },
+  {
+   "code": "CFPB-CSA-009",
+   "name": "Problem with fraud alerts or security freezes",
+   "parent": "Checking or savings account",
+   "definition": "The consumer says a deposit account was opened or changed despite a fraud alert or freeze they had placed.",
+   "cues": [
+    "a checking account was opened in my name despite my freeze",
+    "the bank didn't respect my fraud alert",
+    "they let someone change my account details anyway",
+    "I can't get the bank to recognize my alert"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Problem with fraud alerts or security freezes",
+   "complaints_since_2024": 123
+  },
+  {
+   "code": "CFPB-CSA-010",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Checking or savings account",
+   "definition": "The account holder has a problem with a monitoring or identity protection service offered with their bank account.",
+   "cues": [
+    "the bank charges me for an identity service I didn't want",
+    "I can't cancel the protection add-on",
+    "the monitoring never flagged the fraud on my account",
+    "they enrolled me automatically"
+   ],
+   "product": "Checking or savings account",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 89
+  },
+  {
+   "code": "CFPB-DC-001",
+   "name": "Attempts to collect debt not owed",
+   "parent": "Debt collection",
+   "definition": "The consumer says a collector is pursuing a debt that is not theirs, was already paid, or is otherwise not owed.",
+   "cues": [
+    "this debt isn't mine",
+    "I already paid this off years ago",
+    "they're collecting on a bill that was discharged",
+    "the amount they want is wrong"
+   ],
+   "product": "Debt collection",
+   "issue": "Attempts to collect debt not owed",
+   "complaints_since_2024": 322178
+  },
+  {
+   "code": "CFPB-DC-002",
+   "name": "Written notification about debt",
+   "parent": "Debt collection",
+   "definition": "The consumer did not receive, or received an unclear, written notice from the collector describing the debt and their rights.",
+   "cues": [
+    "I never got a validation letter",
+    "the letter doesn't say who the original creditor is",
+    "they won't send anything in writing",
+    "the notice had the wrong amount"
+   ],
+   "product": "Debt collection",
+   "issue": "Written notification about debt",
+   "complaints_since_2024": 158111
+  },
+  {
+   "code": "CFPB-DC-003",
+   "name": "Took or threatened to take negative or legal action",
+   "parent": "Debt collection",
+   "definition": "The consumer says the collector sued, reported, garnished or threatened such steps in a way they believe is improper.",
+   "cues": [
+    "they threatened to sue me over a small balance",
+    "the collector said I'd be arrested",
+    "my wages were garnished without notice",
+    "they said they'd ruin my credit if I didn't pay today"
+   ],
+   "product": "Debt collection",
+   "issue": "Took or threatened to take negative or legal action",
+   "complaints_since_2024": 120991
+  },
+  {
+   "code": "CFPB-DC-004",
+   "name": "False statements or representation",
+   "parent": "Debt collection",
+   "definition": "The consumer believes the collector lied or misled them about the debt, the amount, who they are, or what would happen.",
+   "cues": [
+    "they pretended to be an attorney",
+    "they told me the debt would never expire",
+    "the caller lied about the amount I owed",
+    "they said paying would remove it from my report right away"
+   ],
+   "product": "Debt collection",
+   "issue": "False statements or representation",
+   "complaints_since_2024": 88059
+  },
+  {
+   "code": "CFPB-DC-005",
+   "name": "Communication tactics",
+   "parent": "Debt collection",
+   "definition": "The consumer objects to how often, when or how a collector contacts them, such as repeated calls or abusive language.",
+   "cues": [
+    "they call me ten times a day",
+    "the agent yelled and cursed at me",
+    "they keep calling after I asked them to stop",
+    "they called me at work after I said not to"
+   ],
+   "product": "Debt collection",
+   "issue": "Communication tactics",
+   "complaints_since_2024": 24060
+  },
+  {
+   "code": "CFPB-DC-006",
+   "name": "Electronic communications",
+   "parent": "Debt collection",
+   "definition": "The consumer has a problem with collection emails, texts or social media messages, such as unwanted or misleading digital contact.",
+   "cues": [
+    "I keep getting collection texts I didn't agree to",
+    "they emailed my work address about the debt",
+    "there's no way to opt out of their emails",
+    "they messaged me on social media about the debt"
+   ],
+   "product": "Debt collection",
+   "issue": "Electronic communications",
+   "complaints_since_2024": 10722
+  },
+  {
+   "code": "CFPB-DC-007",
+   "name": "Threatened to contact someone or share information improperly",
+   "parent": "Debt collection",
+   "definition": "The consumer says the collector told, or threatened to tell, family, employers or others about the debt.",
+   "cues": [
+    "they called my mother about my debt",
+    "they told my boss I owe money",
+    "they threatened to tell my neighbors",
+    "they left details about my debt with my roommate"
+   ],
+   "product": "Debt collection",
+   "issue": "Threatened to contact someone or share information improperly",
+   "complaints_since_2024": 6676
+  },
+  {
+   "code": "CFPB-DCM-001",
+   "name": "Didn't provide services promised",
+   "parent": "Debt or credit management",
+   "definition": "The consumer paid a debt relief, settlement or credit repair company that did not deliver the services it promised.",
+   "cues": [
+    "they took my money and settled nothing",
+    "my creditors were never contacted",
+    "nothing was removed from my credit like they promised",
+    "the company stopped doing anything after I paid"
+   ],
+   "product": "Debt or credit management",
+   "issue": "Didn't provide services promised",
+   "complaints_since_2024": 2885
+  },
+  {
+   "code": "CFPB-DCM-002",
+   "name": "Confusing or missing disclosures",
+   "parent": "Debt or credit management",
+   "definition": "The consumer says a debt or credit management company did not clearly explain its fees, risks or how the program works.",
+   "cues": [
+    "nobody told me my credit would drop",
+    "the contract didn't explain the fees",
+    "I didn't know they'd stop paying my creditors",
+    "they never explained how long it would take"
+   ],
+   "product": "Debt or credit management",
+   "issue": "Confusing or missing disclosures",
+   "complaints_since_2024": 2322
+  },
+  {
+   "code": "CFPB-DCM-003",
+   "name": "Charged upfront or unexpected fees",
+   "parent": "Debt or credit management",
+   "definition": "The consumer was charged fees before any service was delivered, or fees they did not expect, by a debt or credit management company.",
+   "cues": [
+    "they charged me before settling any debt",
+    "the fees were much higher than they said",
+    "they took a big enrollment fee",
+    "there's a monthly fee I didn't agree to"
+   ],
+   "product": "Debt or credit management",
+   "issue": "Charged upfront or unexpected fees",
+   "complaints_since_2024": 1740
+  },
+  {
+   "code": "CFPB-DCM-004",
+   "name": "Problem with customer service",
+   "parent": "Debt or credit management",
+   "definition": "The consumer had trouble reaching or getting help from a debt or credit management company.",
+   "cues": [
+    "I can't reach my debt relief company",
+    "no one returns my calls",
+    "they won't give me an update on my program",
+    "support keeps transferring me around"
+   ],
+   "product": "Debt or credit management",
+   "issue": "Problem with customer service",
+   "complaints_since_2024": 1465
+  },
+  {
+   "code": "CFPB-DCM-005",
+   "name": "Confusing or misleading advertising or marketing",
+   "parent": "Debt or credit management",
+   "definition": "The consumer believes ads for a debt relief or credit repair company made false or misleading promises.",
+   "cues": [
+    "they promised to cut my debt in half",
+    "the ad said it was a government program",
+    "they guaranteed my score would go up",
+    "the marketing said there were no fees"
+   ],
+   "product": "Debt or credit management",
+   "issue": "Confusing or misleading advertising or marketing",
+   "complaints_since_2024": 1192
+  },
+  {
+   "code": "CFPB-DCM-006",
+   "name": "Unauthorized withdrawals or charges",
+   "parent": "Debt or credit management",
+   "definition": "The consumer says a debt or credit management company took money from their account without permission.",
+   "cues": [
+    "they took money from my account after I canceled",
+    "there are withdrawals I didn't approve",
+    "they charged my card without asking",
+    "they pulled a larger amount than agreed"
+   ],
+   "product": "Debt or credit management",
+   "issue": "Unauthorized withdrawals or charges",
+   "complaints_since_2024": 1166
+  },
+  {
+   "code": "CFPB-MT-001",
+   "name": "Other transaction problem",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer has a problem with a money transfer, wallet or money service transaction that is not covered by a more specific issue.",
+   "cues": [
+    "my transfer is stuck in pending",
+    "the payment app reversed my transfer",
+    "the recipient never got the money",
+    "my transaction failed but the money left my account"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Other transaction problem",
+   "complaints_since_2024": 62670
+  },
+  {
+   "code": "CFPB-MT-002",
+   "name": "Fraud or scam",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer sent money through a transfer service or app as a result of a scam or fraud and is seeking help or a refund.",
+   "cues": [
+    "I was tricked into sending money to a scammer",
+    "the seller took my payment and disappeared",
+    "the app won't refund money I lost to a scam",
+    "someone posing as my bank told me to send money"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Fraud or scam",
+   "complaints_since_2024": 28306
+  },
+  {
+   "code": "CFPB-MT-003",
+   "name": "Unauthorized transactions or other transaction problem",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer reports transfers or payments from their money service account that they did not authorize.",
+   "cues": [
+    "someone sent money from my app account",
+    "there are transfers I didn't make",
+    "my account was hacked and drained",
+    "they won't reimburse unauthorized transfers"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Unauthorized transactions or other transaction problem",
+   "complaints_since_2024": 14491
+  },
+  {
+   "code": "CFPB-MT-004",
+   "name": "Trouble accessing funds in your mobile or digital wallet",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer cannot reach or withdraw money held in a mobile or digital wallet.",
+   "cues": [
+    "my wallet balance is frozen",
+    "I can't cash out my funds",
+    "the app locked me out with my money inside",
+    "my withdrawal to my bank keeps failing"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Trouble accessing funds in your mobile or digital wallet",
+   "complaints_since_2024": 8461
+  },
+  {
+   "code": "CFPB-MT-005",
+   "name": "Money was not available when promised",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer says transferred money did not arrive or become available by the time the provider promised.",
+   "cues": [
+    "the transfer was supposed to be instant but took days",
+    "my family still hasn't received the money",
+    "the funds weren't available when they said",
+    "the pickup location said the money wasn't there"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Money was not available when promised",
+   "complaints_since_2024": 6970
+  },
+  {
+   "code": "CFPB-MT-006",
+   "name": "Managing, opening, or closing your mobile wallet account",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer had trouble opening, running or closing a mobile wallet or payment app account.",
+   "cues": [
+    "I can't close my payment app account",
+    "my wallet account was suspended",
+    "they won't let me verify my account",
+    "I can't change the bank linked to my wallet"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Managing, opening, or closing your mobile wallet account",
+   "complaints_since_2024": 5235
+  },
+  {
+   "code": "CFPB-MT-007",
+   "name": "Other service problem",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer has a service-related problem with a money transfer or wallet provider not covered by other issues.",
+   "cues": [
+    "the service keeps failing with no explanation",
+    "they changed how the app works without notice",
+    "the provider shut down a feature I relied on",
+    "features keep breaking and nothing gets fixed"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Other service problem",
+   "complaints_since_2024": 3648
+  },
+  {
+   "code": "CFPB-MT-008",
+   "name": "Confusing or missing disclosures",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer says the provider did not clearly explain fees, exchange rates, timing or terms for a transfer.",
+   "cues": [
+    "nobody told me about the transfer fee",
+    "the receipt didn't show the exchange rate",
+    "the terms were buried and unclear",
+    "I didn't know the transfer couldn't be canceled"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Confusing or missing disclosures",
+   "complaints_since_2024": 3126
+  },
+  {
+   "code": "CFPB-MT-009",
+   "name": "Unexpected or other fees",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer was charged a transfer or service fee they did not expect or think is unfair.",
+   "cues": [
+    "I was charged a fee I didn't see coming",
+    "there's a fee for instant transfer I didn't choose",
+    "they charged me to receive money",
+    "an inactivity fee drained my balance"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Unexpected or other fees",
+   "complaints_since_2024": 1514
+  },
+  {
+   "code": "CFPB-MT-010",
+   "name": "Problem with customer service",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer had a poor experience reaching or getting help from the money transfer or wallet provider's support.",
+   "cues": [
+    "I can't reach a real person",
+    "support keeps closing my ticket",
+    "the agent hung up on me",
+    "they never respond to my emails"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Problem with customer service",
+   "complaints_since_2024": 1493
+  },
+  {
+   "code": "CFPB-MT-011",
+   "name": "Wrong amount charged or received",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer says the amount debited or delivered in a transfer differs from what was agreed.",
+   "cues": [
+    "the recipient got less than I sent",
+    "I was charged more than the transfer amount",
+    "the amount changed after I confirmed",
+    "they took the money twice"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Wrong amount charged or received",
+   "complaints_since_2024": 975
+  },
+  {
+   "code": "CFPB-MT-012",
+   "name": "Lost or stolen money order",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer has trouble getting a refund or replacement for a money order that was lost, stolen or not delivered.",
+   "cues": [
+    "my money order was lost in the mail",
+    "someone cashed my stolen money order",
+    "the refund on my money order is taking forever",
+    "they won't trace my money order"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Lost or stolen money order",
+   "complaints_since_2024": 709
+  },
+  {
+   "code": "CFPB-MT-013",
+   "name": "Confusing or misleading advertising or marketing",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer believes ads or promotions for a transfer service gave a false impression of fees, speed or rewards.",
+   "cues": [
+    "they advertised no fees but charged me",
+    "the promo bonus never showed up",
+    "the ad said instant but it took days",
+    "the marketing hid the real exchange rate"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Confusing or misleading advertising or marketing",
+   "complaints_since_2024": 694
+  },
+  {
+   "code": "CFPB-MT-014",
+   "name": "Problem adding money",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer could not load or add funds to a wallet or money service account, or the load did not show up.",
+   "cues": [
+    "my deposit to the app never showed up",
+    "the cash I loaded at the store isn't in my balance",
+    "I can't add money from my bank",
+    "the top-up was charged but not credited"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Problem adding money",
+   "complaints_since_2024": 457
+  },
+  {
+   "code": "CFPB-MT-015",
+   "name": "Overdraft, savings, or rewards features",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer has a problem with overdraft, savings or rewards features attached to a payment app or wallet account.",
+   "cues": [
+    "my cash back rewards never posted",
+    "the app let my balance go negative and charged me",
+    "the savings feature stopped paying interest",
+    "my boost offer wasn't applied"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Overdraft, savings, or rewards features",
+   "complaints_since_2024": 189
+  },
+  {
+   "code": "CFPB-MT-016",
+   "name": "Incorrect exchange rate",
+   "parent": "Money transfer, virtual currency, or money service",
+   "definition": "The consumer says a currency conversion in a transfer used a worse rate than shown or promised.",
+   "cues": [
+    "the exchange rate was worse than what was quoted",
+    "they used a different rate than the app showed",
+    "my family received less because of the rate",
+    "the conversion rate changed after I paid"
+   ],
+   "product": "Money transfer, virtual currency, or money service",
+   "issue": "Incorrect exchange rate",
+   "complaints_since_2024": 77
+  },
+  {
+   "code": "CFPB-MTG-001",
+   "name": "Trouble during payment process",
+   "parent": "Mortgage",
+   "definition": "The borrower has a problem with mortgage payments, such as misapplied payments, escrow errors or servicing transfers.",
+   "cues": [
+    "my mortgage payment wasn't applied",
+    "the escrow shortage doesn't make sense",
+    "my loan was transferred and the new servicer lost my payment",
+    "they charged a late fee even though I paid"
+   ],
+   "product": "Mortgage",
+   "issue": "Trouble during payment process",
+   "complaints_since_2024": 40235
+  },
+  {
+   "code": "CFPB-MTG-002",
+   "name": "Struggling to pay mortgage",
+   "parent": "Mortgage",
+   "definition": "The borrower is having difficulty paying the mortgage and has trouble with forbearance, modification or foreclosure avoidance.",
+   "cues": [
+    "my loan modification keeps getting denied",
+    "they started foreclosure while I was applying for help",
+    "I can't get a forbearance plan",
+    "they lost my hardship paperwork again"
+   ],
+   "product": "Mortgage",
+   "issue": "Struggling to pay mortgage",
+   "complaints_since_2024": 20817
+  },
+  {
+   "code": "CFPB-MTG-003",
+   "name": "Applying for a mortgage or refinancing an existing mortgage",
+   "parent": "Mortgage",
+   "definition": "The consumer had trouble applying for a mortgage or refinance, such as delays, denials or changed terms.",
+   "cues": [
+    "my refinance has been stuck for months",
+    "the rate changed right before approval",
+    "they denied my application with no reason",
+    "the lender kept asking for the same documents"
+   ],
+   "product": "Mortgage",
+   "issue": "Applying for a mortgage or refinancing an existing mortgage",
+   "complaints_since_2024": 7889
+  },
+  {
+   "code": "CFPB-MTG-004",
+   "name": "Closing on a mortgage",
+   "parent": "Mortgage",
+   "definition": "The consumer had a problem at the mortgage closing, such as unexpected costs, delays or document errors.",
+   "cues": [
+    "closing costs were much higher than estimated",
+    "my closing got delayed at the last minute",
+    "the closing papers had the wrong rate",
+    "they added fees at the closing table"
+   ],
+   "product": "Mortgage",
+   "issue": "Closing on a mortgage",
+   "complaints_since_2024": 6036
+  },
+  {
+   "code": "CFPB-MTG-005",
+   "name": "Incorrect information on your report",
+   "parent": "Mortgage",
+   "definition": "The borrower says the mortgage servicer reported wrong payment or balance information to the credit bureaus.",
+   "cues": [
+    "my mortgage shows late on my report but I paid",
+    "the servicer reported a foreclosure that never happened",
+    "my report still shows the loan I refinanced",
+    "they reported me delinquent during forbearance"
+   ],
+   "product": "Mortgage",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 2338
+  },
+  {
+   "code": "CFPB-MTG-006",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Mortgage",
+   "definition": "The borrower is dissatisfied with how a mortgage company investigated a dispute about their loan or its reporting.",
+   "cues": [
+    "the servicer never answered my error notice",
+    "my dispute was closed without fixing anything",
+    "they keep sending form letters",
+    "they verified the late payment without checking"
+   ],
+   "product": "Mortgage",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 1311
+  },
+  {
+   "code": "CFPB-MTG-007",
+   "name": "Improper use of your report",
+   "parent": "Mortgage",
+   "definition": "The consumer says a mortgage company pulled their credit report without permission or a valid reason.",
+   "cues": [
+    "a lender pulled my credit after I said no",
+    "an inquiry from a mortgage company I never applied with",
+    "they ran my credit again without asking",
+    "a hard pull for a refinance I didn't request"
+   ],
+   "product": "Mortgage",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 259
+  },
+  {
+   "code": "CFPB-MTG-008",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Mortgage",
+   "definition": "The borrower has a problem with a monitoring or identity protection service connected to their mortgage.",
+   "cues": [
+    "I was enrolled in identity protection with my loan",
+    "the monitoring fee was added to my escrow",
+    "I can't cancel this protection plan",
+    "I never agreed to the monitoring service"
+   ],
+   "product": "Mortgage",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 95
+  },
+  {
+   "code": "CFPB-MTG-009",
+   "name": "Unable to get your credit report or credit score",
+   "parent": "Mortgage",
+   "definition": "The consumer could not get the credit report or score a mortgage lender used in their application.",
+   "cues": [
+    "the lender won't give me the score they used",
+    "I can't get a copy of the report from my application",
+    "they won't tell me which bureau they checked",
+    "my score disclosure never arrived"
+   ],
+   "product": "Mortgage",
+   "issue": "Unable to get your credit report or credit score",
+   "complaints_since_2024": 50
+  },
+  {
+   "code": "CFPB-PL-001",
+   "name": "Charged fees or interest you didn't expect",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower was charged fees or interest on a short-term, title or personal loan that they did not expect or agree to.",
+   "cues": [
+    "the interest is way more than they told me",
+    "I was charged a fee nobody mentioned",
+    "my loan cost twice what I expected",
+    "they added a rollover fee without asking",
+    "there was a fee I never agreed to",
+    "they charged an express fee automatically",
+    "a membership fee showed up on my loan",
+    "the fees were hidden in the fine print"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Charged fees or interest you didn't expect",
+   "complaints_since_2024": 9887,
+   "source_aliases": [
+    {
+     "code": "CFPB-PL-022",
+     "issue": "Unexpected fees",
+     "complaints_since_2024": 187
+    }
+   ]
+  },
+  {
+   "code": "CFPB-PL-002",
+   "name": "Problem when making payments",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower had trouble paying the loan, such as payments not accepted, misapplied or processed incorrectly.",
+   "cues": [
+    "my loan payment didn't go through",
+    "they applied my payment only to fees",
+    "the online portal won't accept my payment",
+    "my payment was taken but not recorded",
+    "my repayment schedule changed without notice",
+    "they won't let me pay early",
+    "the repayment amount doesn't match my contract",
+    "I was never told when the payments start"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problem when making payments",
+   "complaints_since_2024": 6346,
+   "source_aliases": [
+    {
+     "code": "CFPB-PL-014",
+     "issue": "Issues with repayment",
+     "complaints_since_2024": 425
+    }
+   ]
+  },
+  {
+   "code": "CFPB-PL-003",
+   "name": "Struggling to pay your loan",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower is in financial difficulty and cannot keep up with loan payments or get help from the lender.",
+   "cues": [
+    "I can't keep up with these payments",
+    "the lender won't offer a payment plan",
+    "I keep rolling the loan over and can't get out",
+    "they won't give me more time"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Struggling to pay your loan",
+   "complaints_since_2024": 4359
+  },
+  {
+   "code": "CFPB-PL-004",
+   "name": "Getting the loan",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer had trouble applying for or receiving a short-term, title or personal loan.",
+   "cues": [
+    "my loan application was denied for no reason",
+    "the loan terms changed at signing",
+    "they asked for an upfront fee before approving",
+    "I'm stuck in verification for my loan"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Getting the loan",
+   "complaints_since_2024": 3840
+  },
+  {
+   "code": "CFPB-PL-005",
+   "name": "Problem with additional add-on products or services",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower objects to extra products, such as insurance or memberships, added to or sold with the loan.",
+   "cues": [
+    "they added insurance to my loan without asking",
+    "I'm paying for a membership I didn't want",
+    "I can't cancel the add-on product",
+    "the extra service was required to get the loan"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problem with additional add-on products or services",
+   "complaints_since_2024": 3248
+  },
+  {
+   "code": "CFPB-PL-006",
+   "name": "Problem with the payoff process at the end of the loan",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower had trouble paying off the loan in full, such as wrong payoff amounts or the loan not being closed.",
+   "cues": [
+    "I paid off my loan but they say I still owe",
+    "they won't give me a payoff amount",
+    "my lien wasn't released after payoff",
+    "the payoff quote kept changing"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problem with the payoff process at the end of the loan",
+   "complaints_since_2024": 3046
+  },
+  {
+   "code": "CFPB-PL-007",
+   "name": "Incorrect information on your report",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower says the lender reported wrong balances, late payments or account status to the credit bureaus.",
+   "cues": [
+    "my paid loan still shows as open",
+    "they reported me late when I was on time",
+    "a loan I never took shows on my report",
+    "the balance reported is wrong"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 2661
+  },
+  {
+   "code": "CFPB-PL-008",
+   "name": "Getting a line of credit",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer had trouble applying for or receiving a personal line of credit.",
+   "cues": [
+    "my line of credit application was denied with no reason",
+    "they approved a much smaller line than offered",
+    "the line was never funded",
+    "they changed the terms after approval"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Getting a line of credit",
+   "complaints_since_2024": 1186
+  },
+  {
+   "code": "CFPB-PL-009",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower is unhappy with how the lender investigated their dispute about the loan or its reporting.",
+   "cues": [
+    "the lender ignored my dispute",
+    "they closed my complaint without fixing the error",
+    "nobody reviewed my proof of payment",
+    "they said the information is correct without checking"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 984
+  },
+  {
+   "code": "CFPB-PL-010",
+   "name": "Can't stop withdrawals from your bank account",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower revoked permission but the lender keeps taking payments from their bank account.",
+   "cues": [
+    "they keep debiting my account after I revoked permission",
+    "I can't stop the automatic withdrawals",
+    "the lender pulls money every payday",
+    "my bank says the lender still has access"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Can't stop withdrawals from your bank account",
+   "complaints_since_2024": 689
+  },
+  {
+   "code": "CFPB-PL-011",
+   "name": "Received a loan you didn't apply for",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer received or was billed for a loan they did not request, possibly due to error or identity theft.",
+   "cues": [
+    "money showed up from a loan I never applied for",
+    "I'm being billed for a loan I didn't take",
+    "someone took out a loan in my name",
+    "they deposited a loan and now want it back with fees"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Received a loan you didn't apply for",
+   "complaints_since_2024": 674
+  },
+  {
+   "code": "CFPB-PL-012",
+   "name": "Can't contact lender or servicer",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower cannot reach their lender or loan servicer by phone, email or online.",
+   "cues": [
+    "the lender's phone number is disconnected",
+    "no one answers my emails",
+    "the website is down and I can't pay",
+    "I can't reach anyone about my loan"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Can't contact lender or servicer",
+   "complaints_since_2024": 564
+  },
+  {
+   "code": "CFPB-PL-013",
+   "name": "Improper use of your report",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer says a lender pulled their credit report without a valid reason or their permission.",
+   "cues": [
+    "a lender pulled my credit without asking",
+    "an inquiry for a loan I never applied for",
+    "they checked my credit after I declined",
+    "multiple pulls from one loan application"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 505
+  },
+  {
+   "code": "CFPB-PL-015",
+   "name": "Loan payment wasn't credited to your account",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower made a loan payment but the lender did not credit it to the account.",
+   "cues": [
+    "my payment cleared my bank but isn't on my loan",
+    "they say they never got my payment",
+    "I have a receipt but they show it missing",
+    "my payment wasn't credited and now I have a late fee"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Loan payment wasn't credited to your account",
+   "complaints_since_2024": 376
+  },
+  {
+   "code": "CFPB-PL-016",
+   "name": "Vehicle was repossessed or sold the vehicle",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower says the title lender repossessed or sold their vehicle improperly.",
+   "cues": [
+    "they took my car over a title loan I was paying",
+    "my car was sold before I could get it back",
+    "they repossessed my car without notice",
+    "they won't tell me how much they sold my car for"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Vehicle was repossessed or sold the vehicle",
+   "complaints_since_2024": 369
+  },
+  {
+   "code": "CFPB-PL-017",
+   "name": "Money was taken from your bank account on the wrong day or for the wrong amount",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower says the lender withdrew a loan payment on the wrong date or for a different amount than agreed.",
+   "cues": [
+    "they took my payment early",
+    "the lender withdrew more than my payment",
+    "they debited my account twice",
+    "the withdrawal came on the wrong day and overdrew me"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Money was taken from your bank account on the wrong day or for the wrong amount",
+   "complaints_since_2024": 356
+  },
+  {
+   "code": "CFPB-PL-018",
+   "name": "Was approved for a loan, but didn't receive the money",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower was approved for a loan but the funds never arrived.",
+   "cues": [
+    "they approved my loan but never sent the money",
+    "my funds have been pending for days",
+    "the loan shows funded but nothing is in my account",
+    "they're charging me for a loan I never received",
+    "my loan was approved and the money never came",
+    "they say it was sent but my bank has nothing",
+    "I'm still waiting on my approved funds",
+    "they won't explain where my loan money went"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Was approved for a loan, but didn't receive the money",
+   "complaints_since_2024": 266,
+   "source_aliases": [
+    {
+     "code": "CFPB-PL-028",
+     "issue": "Was approved for a loan, but didn't receive money",
+     "complaints_since_2024": 62
+    }
+   ]
+  },
+  {
+   "code": "CFPB-PL-019",
+   "name": "Confusing or misleading advertising or marketing",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer believes ads for the loan gave a false picture of the cost, terms or approval odds.",
+   "cues": [
+    "the ad said no credit check but they ran one",
+    "they advertised low rates I never saw",
+    "the marketing promised guaranteed approval",
+    "the ad didn't mention the real cost"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Confusing or misleading advertising or marketing",
+   "complaints_since_2024": 235
+  },
+  {
+   "code": "CFPB-PL-020",
+   "name": "Confusing or missing disclosures",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower says the lender did not clearly explain the loan's cost, terms or payment schedule.",
+   "cues": [
+    "nobody explained the APR to me",
+    "the loan documents were confusing",
+    "they never told me about the rollover",
+    "I didn't get a copy of my loan terms"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Confusing or missing disclosures",
+   "complaints_since_2024": 218
+  },
+  {
+   "code": "CFPB-PL-021",
+   "name": "Problems receiving the advance",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer had trouble getting an advance, such as an earned wage or cash advance, to arrive as promised.",
+   "cues": [
+    "my advance never hit my account",
+    "the instant advance took days",
+    "they took the fee but didn't send the advance",
+    "the app cut my advance limit without warning"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problems receiving the advance",
+   "complaints_since_2024": 214
+  },
+  {
+   "code": "CFPB-PL-023",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower has a problem with a monitoring or identity protection product sold with the loan.",
+   "cues": [
+    "they added credit monitoring to my loan",
+    "I can't cancel the identity service from my lender",
+    "I never signed up for this monitoring",
+    "the monitoring fee keeps getting taken"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 167
+  },
+  {
+   "code": "CFPB-PL-024",
+   "name": "Problem with cash advance",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer has a problem with a cash advance product, such as the amount, fees or repayment.",
+   "cues": [
+    "the cash advance fee was higher than shown",
+    "they took repayment before my payday",
+    "my cash advance limit was reduced suddenly",
+    "the advance repayment overdrew my account"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problem with cash advance",
+   "complaints_since_2024": 153
+  },
+  {
+   "code": "CFPB-PL-025",
+   "name": "Vehicle was damaged or destroyed the vehicle",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower says their vehicle was damaged or destroyed while held by the title lender or during repossession.",
+   "cues": [
+    "my car was damaged when they repossessed it",
+    "they returned my car with dents",
+    "the tow company wrecked my vehicle",
+    "they won't pay for the damage to my car"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Vehicle was damaged or destroyed the vehicle",
+   "complaints_since_2024": 99
+  },
+  {
+   "code": "CFPB-PL-026",
+   "name": "Credit limit changed",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The borrower objects to a change in the credit limit on a line of credit or advance product.",
+   "cues": [
+    "they lowered my credit limit without notice",
+    "my limit was cut after I paid on time",
+    "they raised my limit when I didn't ask",
+    "my available credit dropped to zero"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Credit limit changed",
+   "complaints_since_2024": 96
+  },
+  {
+   "code": "CFPB-PL-027",
+   "name": "Problem with fraud alerts or security freezes",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer says a loan was approved despite a fraud alert or freeze on their credit file.",
+   "cues": [
+    "a loan was approved even with my credit frozen",
+    "the lender ignored my fraud alert",
+    "my freeze didn't stop this loan",
+    "they won't recognize my identity theft alert"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Problem with fraud alerts or security freezes",
+   "complaints_since_2024": 76
+  },
+  {
+   "code": "CFPB-PL-029",
+   "name": "Unable to get your credit report or credit score",
+   "parent": "Payday loan, title loan, personal loan, or advance loan",
+   "definition": "The consumer could not obtain the credit report or score a short-term lender used.",
+   "cues": [
+    "the lender won't tell me my score",
+    "I can't get the report they used to deny me",
+    "they won't say which bureau they checked",
+    "no credit score notice was given"
+   ],
+   "product": "Payday loan, title loan, personal loan, or advance loan",
+   "issue": "Unable to get your credit report or credit score",
+   "complaints_since_2024": 58
+  },
+  {
+   "code": "CFPB-PP-001",
+   "name": "Trouble using the card",
+   "parent": "Prepaid card",
+   "definition": "The cardholder cannot use a prepaid card as expected, such as declined purchases, a locked card or no access to funds.",
+   "cues": [
+    "my prepaid card keeps getting declined",
+    "my card was locked with money on it",
+    "I can't access my balance",
+    "the card won't work at stores"
+   ],
+   "product": "Prepaid card",
+   "issue": "Trouble using the card",
+   "complaints_since_2024": 7892
+  },
+  {
+   "code": "CFPB-PP-002",
+   "name": "Problem with a purchase or transfer",
+   "parent": "Prepaid card",
+   "definition": "The cardholder has a problem with a purchase or transfer made with a prepaid card, such as unauthorized or disputed transactions.",
+   "cues": [
+    "there's a charge on my prepaid card I didn't make",
+    "my transfer from the card never arrived",
+    "they won't refund a fraudulent purchase",
+    "my dispute on the card was denied"
+   ],
+   "product": "Prepaid card",
+   "issue": "Problem with a purchase or transfer",
+   "complaints_since_2024": 5745
+  },
+  {
+   "code": "CFPB-PP-003",
+   "name": "Problem getting a card or closing an account",
+   "parent": "Prepaid card",
+   "definition": "The consumer had trouble getting, activating or closing a prepaid card account, or getting the remaining balance back.",
+   "cues": [
+    "my prepaid card never arrived",
+    "I can't activate the card",
+    "they won't send me my balance after closing",
+    "I can't close my prepaid account"
+   ],
+   "product": "Prepaid card",
+   "issue": "Problem getting a card or closing an account",
+   "complaints_since_2024": 2833
+  },
+  {
+   "code": "CFPB-PP-004",
+   "name": "Unexpected or other fees",
+   "parent": "Prepaid card",
+   "definition": "The cardholder was charged prepaid card fees they did not expect or think are unfair.",
+   "cues": [
+    "a monthly fee is eating my balance",
+    "they charged an inactivity fee",
+    "I paid a fee just to check my balance",
+    "there was a reload fee I didn't know about"
+   ],
+   "product": "Prepaid card",
+   "issue": "Unexpected or other fees",
+   "complaints_since_2024": 2067
+  },
+  {
+   "code": "CFPB-PP-005",
+   "name": "Advertising",
+   "parent": "Prepaid card",
+   "definition": "The consumer believes ads for a prepaid card were misleading about fees or features.",
+   "cues": [
+    "they advertised no fees but there are fees",
+    "the cash back promised in the ad isn't real",
+    "the ad said free reloads",
+    "the card doesn't work like they advertised"
+   ],
+   "product": "Prepaid card",
+   "issue": "Advertising",
+   "complaints_since_2024": 232
+  },
+  {
+   "code": "CFPB-PP-006",
+   "name": "Problem with overdraft",
+   "parent": "Prepaid card",
+   "definition": "The cardholder has a problem with overdraft features or charges on a prepaid card account.",
+   "cues": [
+    "my prepaid card went negative and I was charged",
+    "I never signed up for overdraft on my card",
+    "they charged an overdraft fee on prepaid",
+    "the overdraft feature was turned on without asking"
+   ],
+   "product": "Prepaid card",
+   "issue": "Problem with overdraft",
+   "complaints_since_2024": 72
+  },
+  {
+   "code": "CFPB-SL-001",
+   "name": "Dealing with your lender or servicer",
+   "parent": "Student loan",
+   "definition": "The borrower has a problem with their student loan servicer, such as billing errors, repayment plans or poor communication.",
+   "cues": [
+    "my servicer put me on the wrong repayment plan",
+    "my payment count for forgiveness is wrong",
+    "they lost my income-driven application",
+    "my loans were transferred and the records are a mess"
+   ],
+   "product": "Student loan",
+   "issue": "Dealing with your lender or servicer",
+   "complaints_since_2024": 33458
+  },
+  {
+   "code": "CFPB-SL-002",
+   "name": "Struggling to repay your loan",
+   "parent": "Student loan",
+   "definition": "The borrower cannot afford student loan payments and has trouble getting deferment, forbearance or an affordable plan.",
+   "cues": [
+    "I can't afford my student loan payments",
+    "my forbearance request was ignored",
+    "they say I don't qualify for a lower payment",
+    "my loans went into default while I asked for help"
+   ],
+   "product": "Student loan",
+   "issue": "Struggling to repay your loan",
+   "complaints_since_2024": 10504
+  },
+  {
+   "code": "CFPB-SL-003",
+   "name": "Incorrect information on your report",
+   "parent": "Student loan",
+   "definition": "The borrower says the student loan holder reported wrong balances, statuses or late payments to the credit bureaus.",
+   "cues": [
+    "my student loans show late even during deferment",
+    "my forgiven loans still show a balance",
+    "the same loan is reported twice",
+    "they reported my loans as defaulted by mistake"
+   ],
+   "product": "Student loan",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 5598
+  },
+  {
+   "code": "CFPB-SL-004",
+   "name": "Improper use of your report",
+   "parent": "Student loan",
+   "definition": "The consumer says a student lender or servicer pulled their credit without permission or a valid reason.",
+   "cues": [
+    "a student lender ran my credit without asking",
+    "there's an inquiry for a private loan I didn't apply for",
+    "they checked my credit when I only asked for information",
+    "I didn't authorize this pull"
+   ],
+   "product": "Student loan",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 1778
+  },
+  {
+   "code": "CFPB-SL-005",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Student loan",
+   "definition": "The borrower is unhappy with how a student loan company investigated their dispute.",
+   "cues": [
+    "my servicer never investigated my complaint",
+    "they closed my dispute without correcting my count",
+    "the response didn't address my problem",
+    "they keep saying their records are right"
+   ],
+   "product": "Student loan",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 1549
+  },
+  {
+   "code": "CFPB-SL-006",
+   "name": "Getting a loan",
+   "parent": "Student loan",
+   "definition": "The consumer had trouble applying for or receiving a student loan, such as denials, disbursement delays or wrong terms.",
+   "cues": [
+    "my loan wasn't disbursed before the semester started",
+    "the rate is higher than what they quoted",
+    "my application is stuck in review",
+    "they denied my cosigner without reason"
+   ],
+   "product": "Student loan",
+   "issue": "Getting a loan",
+   "complaints_since_2024": 1134
+  },
+  {
+   "code": "CFPB-SL-007",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Student loan",
+   "definition": "The borrower has a problem with a monitoring or identity protection service linked to their student loan.",
+   "cues": [
+    "I was charged for monitoring through my loan account",
+    "I can't cancel the identity protection add-on",
+    "I never agreed to this service",
+    "the monitoring service didn't flag the fake loan"
+   ],
+   "product": "Student loan",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 258
+  },
+  {
+   "code": "CFPB-SL-008",
+   "name": "Issue with income share agreement",
+   "parent": "Student loan",
+   "definition": "The consumer has a problem with an income share agreement used to pay for education, such as payment amounts or terms.",
+   "cues": [
+    "my income share payments are higher than promised",
+    "they're counting income they shouldn't",
+    "I don't understand when my agreement ends",
+    "they won't pause payments while I'm unemployed"
+   ],
+   "product": "Student loan",
+   "issue": "Issue with income share agreement",
+   "complaints_since_2024": 217
+  },
+  {
+   "code": "CFPB-SL-009",
+   "name": "Issue where my lender is my school",
+   "parent": "Student loan",
+   "definition": "The consumer has a problem with financing provided directly by their school, such as tuition plans or institutional loans.",
+   "cues": [
+    "my school is holding my transcript over the loan",
+    "the school's payment plan terms changed",
+    "they sent my school loan to collections",
+    "the school never explained the interest"
+   ],
+   "product": "Student loan",
+   "issue": "Issue where my lender is my school",
+   "complaints_since_2024": 180
+  },
+  {
+   "code": "CFPB-SL-010",
+   "name": "Problem with fraud alerts or security freezes",
+   "parent": "Student loan",
+   "definition": "The consumer says a student loan was opened or changed despite a fraud alert or freeze on their credit file.",
+   "cues": [
+    "a student loan was taken out in my name despite my freeze",
+    "the lender ignored my fraud alert",
+    "my freeze didn't stop the new loan",
+    "they won't recognize my alert"
+   ],
+   "product": "Student loan",
+   "issue": "Problem with fraud alerts or security freezes",
+   "complaints_since_2024": 137
+  },
+  {
+   "code": "CFPB-VL-001",
+   "name": "Managing the loan or lease",
+   "parent": "Vehicle loan or lease",
+   "definition": "The borrower has a problem with ongoing handling of a car loan or lease, such as billing, payments, fees or account changes.",
+   "cues": [
+    "my car payment wasn't credited",
+    "they charged a fee I don't understand",
+    "the lender won't fix my payment due date",
+    "my account shows a balance that's wrong"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Managing the loan or lease",
+   "complaints_since_2024": 17143
+  },
+  {
+   "code": "CFPB-VL-002",
+   "name": "Repossession",
+   "parent": "Vehicle loan or lease",
+   "definition": "The borrower says their vehicle was repossessed, or threatened with repossession, in a way they believe was wrong.",
+   "cues": [
+    "they repossessed my car even though I was current",
+    "my car was taken without notice",
+    "they sold my car and still say I owe thousands",
+    "my personal items were in the car when they took it"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Repossession",
+   "complaints_since_2024": 15413
+  },
+  {
+   "code": "CFPB-VL-003",
+   "name": "Problems at the end of the loan or lease",
+   "parent": "Vehicle loan or lease",
+   "definition": "The consumer has trouble when a car loan is paid off or a lease ends, such as title delays or end-of-lease charges.",
+   "cues": [
+    "I paid off my car and still don't have the title",
+    "they charged huge fees when I returned the lease",
+    "the payoff amount kept changing",
+    "they say I owe for damage that isn't there"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Problems at the end of the loan or lease",
+   "complaints_since_2024": 8674
+  },
+  {
+   "code": "CFPB-VL-004",
+   "name": "Getting a loan or lease",
+   "parent": "Vehicle loan or lease",
+   "definition": "The consumer had trouble getting a car loan or lease, such as changed terms, denials or added products at signing.",
+   "cues": [
+    "the dealer changed my interest rate after I signed",
+    "they added extras to my loan without asking",
+    "my financing fell through after I took the car",
+    "I was denied even though I was preapproved"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Getting a loan or lease",
+   "complaints_since_2024": 7057
+  },
+  {
+   "code": "CFPB-VL-005",
+   "name": "Incorrect information on your report",
+   "parent": "Vehicle loan or lease",
+   "definition": "The borrower says the auto lender reported wrong payment, balance or repossession information to the credit bureaus.",
+   "cues": [
+    "my car loan shows late payments I didn't make",
+    "the lender reported a repossession by mistake",
+    "my paid off auto loan still shows a balance",
+    "they reported my lease as charged off"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Incorrect information on your report",
+   "complaints_since_2024": 4830
+  },
+  {
+   "code": "CFPB-VL-006",
+   "name": "Struggling to pay your loan",
+   "parent": "Vehicle loan or lease",
+   "definition": "The borrower is having financial trouble keeping up with car loan or lease payments and has trouble getting help.",
+   "cues": [
+    "I asked to defer a payment and they refused",
+    "I can't afford my car payment after losing hours",
+    "they won't work with me on a payment plan",
+    "the extension they gave me added fees"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Struggling to pay your loan",
+   "complaints_since_2024": 2798
+  },
+  {
+   "code": "CFPB-VL-007",
+   "name": "Problem with a company's investigation into an existing problem",
+   "parent": "Vehicle loan or lease",
+   "definition": "The borrower is unhappy with how the auto lender investigated their dispute about the loan or its reporting.",
+   "cues": [
+    "the lender ignored my dispute",
+    "they said the late mark is accurate without looking",
+    "nobody followed up on my complaint",
+    "they closed my dispute with no explanation"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Problem with a company's investigation into an existing problem",
+   "complaints_since_2024": 1679
+  },
+  {
+   "code": "CFPB-VL-008",
+   "name": "Improper use of your report",
+   "parent": "Vehicle loan or lease",
+   "definition": "The consumer says a dealer or auto lender pulled their credit without permission or a valid reason.",
+   "cues": [
+    "the dealer ran my credit with multiple lenders without asking",
+    "there's an auto loan inquiry I didn't authorize",
+    "they pulled my credit just to look at a car",
+    "several inquiries from lenders I never contacted"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Improper use of your report",
+   "complaints_since_2024": 772
+  },
+  {
+   "code": "CFPB-VL-009",
+   "name": "Credit monitoring or identity theft protection services",
+   "parent": "Vehicle loan or lease",
+   "definition": "The borrower has a problem with a monitoring or identity protection product sold with their auto loan.",
+   "cues": [
+    "the dealer added an identity protection plan to my loan",
+    "I can't get a refund for the monitoring add-on",
+    "I never asked for this service",
+    "they keep billing me for credit monitoring"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Credit monitoring or identity theft protection services",
+   "complaints_since_2024": 186
+  },
+  {
+   "code": "CFPB-VL-010",
+   "name": "Unable to get your credit report or credit score",
+   "parent": "Vehicle loan or lease",
+   "definition": "The consumer could not get the report or score an auto lender used to decide on their financing.",
+   "cues": [
+    "the dealer won't show me my credit score",
+    "I can't get the report they used to price my loan",
+    "they won't say why my rate was high",
+    "no score disclosure was given to me"
+   ],
+   "product": "Vehicle loan or lease",
+   "issue": "Unable to get your credit report or credit score",
+   "complaints_since_2024": 75
+  }
+ ]
+}

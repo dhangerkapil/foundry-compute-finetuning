@@ -1,0 +1,175 @@
+{
+  "at": "2026-12-11T15:09:33+00:00",
+  "result": {
+    "at": "2026-12-11T15:08:34+00:00",
+    "grader_sha256": "796c42699d03f690352dcde6bf8c0f239194ceb1d594e9170610e733cd470d81",
+    "checks": [
+      {
+        "operation": "validate",
+        "response": {
+          "grader": {
+            "name": "fsi_exact_code",
+            "source": "import json\n\n\ndef _unique_object(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON key\")\n        result[key] = value\n    return result\n\n\ndef _reject_constant(value):\n    raise ValueError(\"Non-finite JSON value\")\n\n\ndef grade(sample, item):\n    try:\n        expected = item[\"reference_code\"]\n        if not isinstance(expected, str) or not expected:\n            return 0.0\n        text = sample.get(\"output_text\")\n        if not isinstance(text, str) or not 0 < len(text) <= 4096:\n            return 0.0\n        output = json.loads(text, object_pairs_hook=_unique_object,\n                            parse_constant=_reject_constant)\n        if not isinstance(output, dict) or set(output) != {\"code\"}:\n            return 0.0\n        return float(isinstance(output[\"code\"], str) and output[\"code\"] == expected)\n    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):\n        return 0.0\n",
+            "type": "python",
+            "image_tag": null
+          }
+        },
+        "expected_reward": null,
+        "passed": true
+      },
+      {
+        "operation": "known-pass",
+        "response": {
+          "metadata": {
+            "errors": {
+              "formula_parse_error": false,
+              "invalid_variable_error": false,
+              "api_model_grader_parse_error": false,
+              "api_model_grader_refusal_error": false,
+              "api_model_grader_server_error": false,
+              "api_model_grader_server_error_details": null,
+              "other_error": false,
+              "python_grader_runtime_error": false,
+              "python_grader_runtime_error_details": null,
+              "python_grader_server_error": false,
+              "python_grader_server_error_type": null,
+              "sample_parse_error": false,
+              "truncated_observation_error": false,
+              "unresponsive_reward_error": false,
+              "sample_parse_error_details": null,
+              "invalid_variable_error_details": null,
+              "model_grader_server_error": false,
+              "model_grader_refusal_error": false,
+              "model_grader_refusal_error_details": null,
+              "model_grader_parse_error": false,
+              "model_grader_parse_error_details": null,
+              "model_grader_exceeded_max_tokens_error": false,
+              "model_grader_server_error_details": null,
+              "endpoint_grader_internal_error": false,
+              "endpoint_grader_internal_error_details": null,
+              "endpoint_grader_server_error": false,
+              "endpoint_grader_server_error_details": null,
+              "endpoint_grader_safety_check_error": false
+            },
+            "execution_time": 1.4487769603729248,
+            "name": "fsi_exact_code",
+            "sampled_model_name": null,
+            "scores": {},
+            "token_usage": null,
+            "type": "python",
+            "metadata": {}
+          },
+          "api_model_grader_token_usage_per_model": {},
+          "reward": 1.0,
+          "sub_rewards": {},
+          "model_grader_token_usage_per_model": {}
+        },
+        "expected_reward": 1,
+        "passed": true
+      },
+      {
+        "operation": "known-fail",
+        "response": {
+          "metadata": {
+            "errors": {
+              "formula_parse_error": false,
+              "invalid_variable_error": false,
+              "api_model_grader_parse_error": false,
+              "api_model_grader_refusal_error": false,
+              "api_model_grader_server_error": false,
+              "api_model_grader_server_error_details": null,
+              "other_error": false,
+              "python_grader_runtime_error": false,
+              "python_grader_runtime_error_details": null,
+              "python_grader_server_error": false,
+              "python_grader_server_error_type": null,
+              "sample_parse_error": false,
+              "truncated_observation_error": false,
+              "unresponsive_reward_error": false,
+              "sample_parse_error_details": null,
+              "invalid_variable_error_details": null,
+              "model_grader_server_error": false,
+              "model_grader_refusal_error": false,
+              "model_grader_refusal_error_details": null,
+              "model_grader_parse_error": false,
+              "model_grader_parse_error_details": null,
+              "model_grader_exceeded_max_tokens_error": false,
+              "model_grader_server_error_details": null,
+              "endpoint_grader_internal_error": false,
+              "endpoint_grader_internal_error_details": null,
+              "endpoint_grader_server_error": false,
+              "endpoint_grader_server_error_details": null,
+              "endpoint_grader_safety_check_error": false
+            },
+            "execution_time": 1.0094046592712402,
+            "name": "fsi_exact_code",
+            "sampled_model_name": null,
+            "scores": {},
+            "token_usage": null,
+            "type": "python",
+            "metadata": {}
+          },
+          "api_model_grader_token_usage_per_model": {},
+          "reward": 0.0,
+          "sub_rewards": {},
+          "model_grader_token_usage_per_model": {}
+        },
+        "expected_reward": 0,
+        "passed": true
+      },
+      {
+        "operation": "extra-field",
+        "response": {
+          "metadata": {
+            "errors": {
+              "formula_parse_error": false,
+              "invalid_variable_error": false,
+              "api_model_grader_parse_error": false,
+              "api_model_grader_refusal_error": false,
+              "api_model_grader_server_error": false,
+              "api_model_grader_server_error_details": null,
+              "other_error": false,
+              "python_grader_runtime_error": false,
+              "python_grader_runtime_error_details": null,
+              "python_grader_server_error": false,
+              "python_grader_server_error_type": null,
+              "sample_parse_error": false,
+              "truncated_observation_error": false,
+              "unresponsive_reward_error": false,
+              "sample_parse_error_details": null,
+              "invalid_variable_error_details": null,
+              "model_grader_server_error": false,
+              "model_grader_refusal_error": false,
+              "model_grader_refusal_error_details": null,
+              "model_grader_parse_error": false,
+              "model_grader_parse_error_details": null,
+              "model_grader_exceeded_max_tokens_error": false,
+              "model_grader_server_error_details": null,
+              "endpoint_grader_internal_error": false,
+              "endpoint_grader_internal_error_details": null,
+              "endpoint_grader_server_error": false,
+              "endpoint_grader_server_error_details": null,
+              "endpoint_grader_safety_check_error": false
+            },
+            "execution_time": 0.8380835056304932,
+            "name": "fsi_exact_code",
+            "sampled_model_name": null,
+            "scores": {},
+            "token_usage": null,
+            "type": "python",
+            "metadata": {}
+          },
+          "api_model_grader_token_usage_per_model": {},
+          "reward": 0.0,
+          "sub_rewards": {},
+          "model_grader_token_usage_per_model": {}
+        },
+        "expected_reward": 0,
+        "passed": true
+      }
+    ],
+    "route": "openai",
+    "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+    "passed": true
+  }
+}

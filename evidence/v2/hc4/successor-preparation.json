@@ -1,0 +1,78 @@
+{
+  "create_request": {
+    "body_sha256": "7f6d327049467a3d3292a6c346f86511c7c0ea54cd0c263894b6816012a51e57",
+    "file": "target-create-request.json",
+    "file_sha256": "76c796cf5eefea1fc0fe163841a8aab4289edd131ced79a8f70f9cd3913c7c4c",
+    "hash_policy": "canonical JSON request body; file SHA binds retained exact bytes"
+  },
+  "decision": "Q108",
+  "limitations": [
+    "Template observations do not enforce an immutable service template pin.",
+    "R1, training, references, final comparison and sealed evaluation remain unrun."
+  ],
+  "next_stage_source_sha256": {
+    "labs/hc4/prompt_search.py": "0f86e643aef5c05eead2a775669b1989ad47bf496c19ad121bb9b914e777a068",
+    "labs/hc4/rft_grader.py": "a9c33e0055f65fd39b0b62eaa8fd965162d53ac1717bd3a81b2264d115d7d0ac",
+    "labs/hc4/training.py": "d1fec8f8c47fd6a459cde8c35507f19c78ae14de6175fc6ae74318a6bcb60e73"
+  },
+  "prior_attempt": "90a was definitely refused; no resources or model calls; evidence/v2/hc4/numeric-template-refusal.json",
+  "prior_full_suite": {
+    "errors": 0,
+    "failures": 0,
+    "receipt_sha256": "12e0e0bc16a73f8937898d9e5a072c61a916e457ad4af17b723e43c6d14dd47d",
+    "skipped": 0,
+    "tests": 353
+  },
+  "registration_sha256": "794951acbb19aea176e548107deb5aeca733c5de34aa84101fc5d7e965ff5115",
+  "rft_grader_source_sha256": "59b0fda8fd45345b4d6b5ba62101c7c5c24f2fbaf024e9fcd6db12f069a0fefa",
+  "serving_plan_sha256": "d407ae3393e8b55ad18fc221612390c09e23d2bdd70188c7d7b3d930a7374c15",
+  "source_commit": "pending commit before create",
+  "source_sha256": {
+    "harness/fsi_ft/cleanup.py": "841ce39c4c9cb5e05bd2f472953bca4960e4f1572a62759f4a2413bf6d4d514f",
+    "harness/fsi_ft/clients.py": "bbb3ad4c74d7a28e448555d8cbd0da8876d120019d06bef3c164ad2e87d37a62",
+    "harness/fsi_ft/config.py": "a660d543c4945c3a2237113d3a550517273ff094ea5c1a980992ea19418b88c1",
+    "harness/fsi_ft/content_safety.py": "9b1abe7c52fbff0626bbe99a39802df9ee7d9a8d28edea92c291517c9a94f679",
+    "harness/fsi_ft/evaluate.py": "aed5df8959c1d7942015f06c615efe4aaf9bc8cbc08aa9460a84ec4c769d444a",
+    "harness/fsi_ft/gates.py": "5eef067899b3cb4d7dd20a59c2b3122efb83f101fad6606482bf5061acc9fb87",
+    "harness/fsi_ft/hillclimb.py": "6534339d97144e39b7de03de0c822bb3447b783dec0aa5b21d7256e0b6ea57b0",
+    "harness/fsi_ft/hillclimb_reports.py": "dcc1b0dcbf8f1c8a409defa3404b8a3fa5b62faf7323ccc9f0d830b8cab9c79e",
+    "harness/fsi_ft/ledger.py": "1d310627a81350e33417d4849485141a968a3b86dad21974c3530163afdc9bb6",
+    "harness/fsi_ft/managed.py": "57182a69b3a39284bcdf77eb7565a8f8486666b413d6096d6eff9c9ba5151d4c",
+    "harness/fsi_ft/splits.py": "5b71419430b76aaaec8a8706cbb17ba78748b1181ee4606649533059842e790d",
+    "labs/hc4/r0.py": "957e22439682dc0e25d2edf9a07ee50068b0524ad78d2352bfae1ce36e8fd118",
+    "labs/hc4/template_identity.py": "3ea224bf768715e11419d85a0757eb794fecef7a6d8296467b58c2cb6cb83bb2",
+    "labs/lab05/hc2_dry_run.py": "9ca64ada6077987a9bf58f59917d7d8575c9254d39e7735fab46bc9a8bab4315",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad"
+  },
+  "status": "verified preparation; no successor create yet",
+  "target": "fsi-hc4-r0-90b",
+  "task": "T90",
+  "template_observation": {
+    "api_version": "2026-05-01-preview",
+    "checked_at": "2026-12-14T23:50:14.936063+00:00",
+    "discovery_status": 200,
+    "expected_version": "5",
+    "hash_policy": "canonical-json-properties-except-audit-v1",
+    "label": "latest",
+    "label_status": 200,
+    "limitation": "Registry label observations are not an atomic deployment pin. The label can change between checks or between a check and target creation. A target that echoes the label does not reveal its applied numeric template version.",
+    "properties_sha256": "ed2d4bb5159f4b8ec465b71c6aad0b7c088157a44faa4d53ae596d696513ac46",
+    "receipt_sha256": "0553ddab57ed8dd316bcc6db438d6dbb9ada842c8476c1f348acb55ef8d730f5",
+    "registry": "azure-huggingface",
+    "resolution_source": "exact_registry_label_get",
+    "resolved_version": "5",
+    "schema_version": 1,
+    "server_enforced_pin": false,
+    "status": "observed",
+    "target_applied_version": "not_observed_by_this_registry_request",
+    "template_name": "openai--gpt-oss-120b--lora-64k-nvidia-2xh100",
+    "template_uri": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest"
+  },
+  "test_receipt_sha256": "c9de7271bb1579f7225c13f9fb5b41afcbdb6d5bd31f71709795884e280043e0",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 262
+  }
+}

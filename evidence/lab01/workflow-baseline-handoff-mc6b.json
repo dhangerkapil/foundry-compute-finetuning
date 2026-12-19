@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-11T08:42:56+00:00",
+  "deployment": "fsi-lab01-base-mc6b",
+  "incarnation": {
+    "name": "fsi-lab01-base-mc6b",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "created_at": "2026-12-11T08:14:17.761027+00:00",
+    "create_requested_at": "2026-12-11T08:14:40.922298+00:00",
+    "accepted_at": "2026-12-11T08:14:51.505774+00:00",
+    "request": {
+      "properties": {
+        "acceleratorType": "A100_80GB",
+        "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+        "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+        "versionUpgradeOption": "NoAutoUpgrade"
+      },
+      "sku": {
+        "capacity": 1,
+        "name": "GlobalManagedCompute"
+      }
+    }
+  },
+  "delete_by": "2026-12-11T10:14:17.761027+00:00",
+  "source_jobs": {
+    "3a": "J244",
+    "3b": "J246"
+  },
+  "workflows": {
+    "3a": {
+      "successful_unique_calls": 218,
+      "call_errors": 0,
+      "requests_sha256": "6f14eabd94ff237af07abd0bb84267fd89c64e4b60bfcd00476f1ac88683945b",
+      "cases_sha256": "b446a13d7f263eca7f68d67522f7c20ff958e4436fed3b733aaf1ee9bc909c04",
+      "first_call_started_at": "2026-12-11T08:29:26.773388+00:00",
+      "last_call_started_at": "2026-12-11T08:38:04.751983+00:00",
+      "timestamp_basis": "Cache ts records request start, not response completion; exact completion timestamps were not captured",
+      "summary": "evidence/lab03a/base/summary.json"
+    },
+    "3b": {
+      "successful_unique_calls": 212,
+      "call_errors": 0,
+      "requests_sha256": "104b24aad309d8487d4505668229cb95c057ceeea141e7acb7b79b251de1714e",
+      "cases_sha256": "0d619810cc08f8b1555cbc96c35416b7966e43bc891e13b48d88b92ed3a5e3b7",
+      "first_call_started_at": "2026-12-11T08:37:25.892884+00:00",
+      "last_call_started_at": "2026-12-11T08:40:19.881682+00:00",
+      "timestamp_basis": "Cache ts records request start, not response completion; exact completion timestamps were not captured",
+      "summary": "evidence/lab03b/base/summary.json"
+    }
+  },
+  "timing_note": "Call timestamps are request starts; response completion timestamps were not recorded.",
+  "next_owner": "T8: independent verification, commit, later hosting allocation and mixed-run cache reuse.",
+  "attempt_jobs": {
+    "3a": [
+      "J236",
+      "J244"
+    ],
+    "3b": [
+      "J237",
+      "J246"
+    ]
+  },
+  "resume_note": "Successful calls from the interrupted first attempt are retained exactly once. Failed authentication attempts remain in cache history; no output-based retries were selected."
+}

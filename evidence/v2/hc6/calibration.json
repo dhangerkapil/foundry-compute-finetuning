@@ -1,0 +1,1222 @@
+{
+  "at": "2026-12-15T05:48:00+00:00",
+  "owner_task": "T92",
+  "deployment": "fsi-mai03-agent-92a",
+  "model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+  "label": "T79 main2 tuned MAI-Code-1.1-Flash: the deployable MAI package nearest the base (never the base)",
+  "settings": {
+    "role": "developer",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 16000,
+    "max_turns": 6
+  },
+  "kind": "descriptive calibration on validation, not a gate record; the formal G1 is the R0 record on development",
+  "cases": 20,
+  "split": "validation",
+  "repeats": 3,
+  "episodes": 60,
+  "request_errors": 0,
+  "failure_rate": 0.45,
+  "full_passes": 33,
+  "outcomes": {
+    "incorrect": 15,
+    "no_files": 11,
+    "passed": 33,
+    "unsupported_syntax": 1
+  },
+  "finish_reasons": {
+    "length": 1,
+    "max_turns": 10,
+    "stop": 49
+  },
+  "episodes_with_tool_calls": 59,
+  "tool_calls": 205,
+  "mean_turns": 4.25,
+  "prompt_tokens": 2739029,
+  "completion_tokens": 1795677,
+  "p95_episode_seconds": 184.3,
+  "gate1_descriptive": {
+    "gate": "G1",
+    "passed": true,
+    "status": "pass",
+    "reason": "Measurable headroom",
+    "details": {
+      "mean": 0.5494634038333334,
+      "ci_low": 0.3988436585125036,
+      "ci_high": 0.7159405404291667,
+      "quality_target": 1.0,
+      "n_cases": 20,
+      "n_observations": 60,
+      "min_rollouts_per_case": 3,
+      "pass_threshold": 0.5,
+      "seed": 42,
+      "n_resamples": 10000,
+      "confidence": 0.95,
+      "rft": true,
+      "headroom_mean_max_exclusive": 0.9,
+      "numerical_tolerance": 1e-12,
+      "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+      "failure_rate": 0.45,
+      "calibration": {
+        "failure_rate_min": 0.25,
+        "failure_rate_max": 0.5,
+        "min_cases": 20,
+        "min_rollouts_per_case": 3,
+        "min_observations": 60,
+        "failure_definition": "score below pass_threshold"
+      },
+      "checks": {
+        "base_below_90_percent": true,
+        "measurable_gap": true,
+        "failure_rate_25_to_50": true,
+        "at_least_60_observations": true,
+        "at_least_20_cases": true,
+        "at_least_3_rollouts": true
+      }
+    }
+  },
+  "episodes_detail": [
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 50,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 78082,
+        "completion_tokens": 31690
+      },
+      "seconds": 138.7,
+      "error": null,
+      "rate_limited_attempts": [
+        "RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24"
+      ]
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value",
+      "repeat_id": 0,
+      "score": 0.99971098,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 27188,
+        "completion_tokens": 25320
+      },
+      "seconds": 177.7,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-join-space+mtmx-wrap-boundary",
+      "repeat_id": 0,
+      "score": 0.99664634,
+      "outcome": "passed",
+      "passed": 48,
+      "total": 48,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 12464,
+        "completion_tokens": 13904
+      },
+      "seconds": 64.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order",
+      "repeat_id": 0,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 4,
+      "tool_calls": 3,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 31918,
+        "completion_tokens": 25598
+      },
+      "seconds": 107.4,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 46,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 89308,
+        "completion_tokens": 43065
+      },
+      "seconds": 155.7,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 48,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 69773,
+        "completion_tokens": 41307
+      },
+      "seconds": 164.4,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "repeat_id": 0,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 16690,
+        "completion_tokens": 14902
+      },
+      "seconds": 56.6,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-normalise-leading-zeros",
+      "repeat_id": 0,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 56899,
+        "completion_tokens": 36602
+      },
+      "seconds": 140.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar",
+      "repeat_id": 0,
+      "score": 0.99972973,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 17235,
+        "completion_tokens": 14122
+      },
+      "seconds": 53.3,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "repeat_id": 0,
+      "score": 0.9980663,
+      "outcome": "passed",
+      "passed": 53,
+      "total": 53,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 58794,
+        "completion_tokens": 33062
+      },
+      "seconds": 123.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "repeat_id": 0,
+      "score": 0.99972973,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 32021,
+        "completion_tokens": 22674
+      },
+      "seconds": 144.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 49,
+      "total": 50,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 44249,
+        "completion_tokens": 27274
+      },
+      "seconds": 102.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "repeat_id": 0,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 66982,
+        "completion_tokens": 39846
+      },
+      "seconds": 154.4,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 45,
+      "total": 48,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 24211,
+        "completion_tokens": 22445
+      },
+      "seconds": 90.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-wrap-boundary",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 48,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 72416,
+        "completion_tokens": 45034
+      },
+      "seconds": 167.9,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "repeat_id": 0,
+      "score": 0.99889503,
+      "outcome": "passed",
+      "passed": 53,
+      "total": 53,
+      "turns": 4,
+      "tool_calls": 3,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 40792,
+        "completion_tokens": 26686
+      },
+      "seconds": 102.2,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur",
+      "repeat_id": 0,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 29424,
+        "completion_tokens": 16673
+      },
+      "seconds": 60.4,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 33,
+      "total": 50,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 52869,
+        "completion_tokens": 33415
+      },
+      "seconds": 135.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-weekend-weight",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 53,
+      "turns": 1,
+      "tool_calls": 0,
+      "finish_reason": "length",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 6460,
+        "completion_tokens": 16000
+      },
+      "seconds": 52.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 0,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 43,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 17540,
+        "completion_tokens": 15549
+      },
+      "seconds": 57.5,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 78006,
+        "completion_tokens": 34065
+      },
+      "seconds": 127.9,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value",
+      "repeat_id": 1,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 80753,
+        "completion_tokens": 48874
+      },
+      "seconds": 185.6,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-join-space+mtmx-wrap-boundary",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 48,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 43955,
+        "completion_tokens": 35535
+      },
+      "seconds": 150.9,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "unsupported_syntax",
+      "passed": 0,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 48397,
+        "completion_tokens": 34077
+      },
+      "seconds": 137.9,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 1,
+      "score": 0.99956647,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 4,
+      "tool_calls": 3,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 42733,
+        "completion_tokens": 22094
+      },
+      "seconds": 76.5,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 44,
+      "total": 48,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 14040,
+        "completion_tokens": 15484
+      },
+      "seconds": 62.5,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 86264,
+        "completion_tokens": 43657
+      },
+      "seconds": 173.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-normalise-leading-zeros",
+      "repeat_id": 1,
+      "score": 0.99956897,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 21815,
+        "completion_tokens": 18954
+      },
+      "seconds": 70.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 47,
+      "total": 50,
+      "turns": 4,
+      "tool_calls": 3,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 47297,
+        "completion_tokens": 28923
+      },
+      "seconds": 116.3,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "repeat_id": 1,
+      "score": 0.99737569,
+      "outcome": "passed",
+      "passed": 53,
+      "total": 53,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 67433,
+        "completion_tokens": 36161
+      },
+      "seconds": 146.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "repeat_id": 1,
+      "score": 0.99972973,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 17375,
+        "completion_tokens": 19114
+      },
+      "seconds": 76.0,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "repeat_id": 1,
+      "score": 0.99971264,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 21908,
+        "completion_tokens": 23689
+      },
+      "seconds": 89.0,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "repeat_id": 1,
+      "score": 0.99685714,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 12626,
+        "completion_tokens": 13229
+      },
+      "seconds": 52.7,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 45,
+      "total": 48,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 71128,
+        "completion_tokens": 57712
+      },
+      "seconds": 228.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-wrap-boundary",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 48,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 68737,
+        "completion_tokens": 49050
+      },
+      "seconds": 182.6,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 76159,
+        "completion_tokens": 36479
+      },
+      "seconds": 140.6,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur",
+      "repeat_id": 1,
+      "score": 0.99986523,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 4,
+      "tool_calls": 3,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 45418,
+        "completion_tokens": 22270
+      },
+      "seconds": 79.0,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 49,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 66420,
+        "completion_tokens": 37844
+      },
+      "seconds": 144.0,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-weekend-weight",
+      "repeat_id": 1,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 75757,
+        "completion_tokens": 48197
+      },
+      "seconds": 184.3,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 1,
+      "score": 0.99884393,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 18344,
+        "completion_tokens": 18463
+      },
+      "seconds": 67.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 50489,
+        "completion_tokens": 23358
+      },
+      "seconds": 92.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value",
+      "repeat_id": 2,
+      "score": 0.99971098,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 16133,
+        "completion_tokens": 13651
+      },
+      "seconds": 54.3,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-join-space+mtmx-wrap-boundary",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 45,
+      "total": 48,
+      "turns": 4,
+      "tool_calls": 3,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 30888,
+        "completion_tokens": 34156
+      },
+      "seconds": 147.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order",
+      "repeat_id": 2,
+      "score": 0.99828571,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 49646,
+        "completion_tokens": 36489
+      },
+      "seconds": 135.2,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 47,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 93720,
+        "completion_tokens": 45036
+      },
+      "seconds": 167.6,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 44,
+      "total": 48,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 13972,
+        "completion_tokens": 16686
+      },
+      "seconds": 67.0,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "repeat_id": 2,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 16529,
+        "completion_tokens": 13673
+      },
+      "seconds": 50.2,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-normalise-leading-zeros",
+      "repeat_id": 2,
+      "score": 0.99712644,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 67907,
+        "completion_tokens": 40674
+      },
+      "seconds": 158.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar",
+      "repeat_id": 2,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 31653,
+        "completion_tokens": 25184
+      },
+      "seconds": 93.0,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-30360-us-d2-rule+accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "repeat_id": 2,
+      "score": 0.9980663,
+      "outcome": "passed",
+      "passed": 53,
+      "total": 53,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 59760,
+        "completion_tokens": 35566
+      },
+      "seconds": 134.5,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur+payval-joint-calendar+payval-tz-utc-slip",
+      "repeat_id": 2,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 17378,
+        "completion_tokens": 15530
+      },
+      "seconds": 58.1,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-fx-usd-leg-rounding+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 48,
+      "total": 50,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 65007,
+        "completion_tokens": 43976
+      },
+      "seconds": 166.9,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-recon-val-recon-fx-jpy-quote-decimals+recon-matcher-tiebreak-input-order+recon-normalise-leading-zeros",
+      "repeat_id": 2,
+      "score": 0.99728571,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 55753,
+        "completion_tokens": 36644
+      },
+      "seconds": 139.7,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-trunc-indicator+mtmx-wrap-boundary",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "no_files",
+      "passed": 0,
+      "total": 48,
+      "turns": 6,
+      "tool_calls": 6,
+      "finish_reason": "max_turns",
+      "empty_answer": true,
+      "usage": {
+        "prompt_tokens": 58322,
+        "completion_tokens": 52377
+      },
+      "seconds": 215.3,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-mtmx-val-mtmx-chrgbr-sha+mtmx-join-space+mtmx-wrap-boundary",
+      "repeat_id": 2,
+      "score": 0.99679878,
+      "outcome": "passed",
+      "passed": 48,
+      "total": 48,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 56541,
+        "completion_tokens": 43898
+      },
+      "seconds": 167.2,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-intermediate-rounding+accrual-compounding-weekend-weight",
+      "repeat_id": 2,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 53,
+      "total": 53,
+      "turns": 6,
+      "tool_calls": 5,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 70850,
+        "completion_tokens": 35900
+      },
+      "seconds": 138.9,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-payval-val-payval-ccy-clp-minor+payval-gbp-copied-from-eur",
+      "repeat_id": 2,
+      "score": 1.0,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 29334,
+        "completion_tokens": 15454
+      },
+      "seconds": 55.4,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 2,
+      "score": 0.0,
+      "outcome": "incorrect",
+      "passed": 33,
+      "total": 50,
+      "turns": 2,
+      "tool_calls": 1,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 16483,
+        "completion_tokens": 11739
+      },
+      "seconds": 44.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-accrual-val-accrual-actual-days-inclusive+accrual-compounding-weekend-weight",
+      "repeat_id": 2,
+      "score": 0.99709945,
+      "outcome": "passed",
+      "passed": 53,
+      "total": 53,
+      "turns": 5,
+      "tool_calls": 4,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 55722,
+        "completion_tokens": 42128
+      },
+      "seconds": 163.8,
+      "error": null,
+      "rate_limited_attempts": null
+    },
+    {
+      "case_id": "r2-secsettle-val-secsettle-business-day-count+secsettle-cad-onboarding+secsettle-cusip-letter-value+secsettle-fx-usd-intermediate",
+      "repeat_id": 2,
+      "score": 0.99913295,
+      "outcome": "passed",
+      "passed": 50,
+      "total": 50,
+      "turns": 3,
+      "tool_calls": 2,
+      "finish_reason": "stop",
+      "empty_answer": false,
+      "usage": {
+        "prompt_tokens": 33062,
+        "completion_tokens": 24519
+      },
+      "seconds": 89.8,
+      "error": null,
+      "rate_limited_attempts": null
+    }
+  ]
+}

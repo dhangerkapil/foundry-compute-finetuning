@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "question_id": "Q125",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-15T10:55:10+00:00",
+  "answer": "Lead decision under O13 (no further wait): the J1640 closeout milestone is ACCEPTED as a narrow closeout. T83 stays incomplete and in progress. Accepted as evidence: commits 8bf5e2e3 and 12cc1cb8, Q101-secondpair/J1640/{closeout,journal-verification,accounting}.json, both additive J1640-reconciliation.json files and the 10:45 UTC the internal round-3 plan header. Totals: B-code e1 218/600 (382 never requested) and A-extract e3 299/600 (301 never requested). Both hosts are absent and both guards closed. Keep the wording as it is: the guard stop is labelled project_disabled, its underlying cause is UNVERIFIED, and nothing says a person disabled the project. ProcessLockBusy and the missing segment receipt stay secondary. Q101 is closed. No retry, continuation, scoring, selection or held-out work comes from J1640.\n\nIncomplete-row authority: YES. This lead decision is the authority. It applies to exactly two candidates: b-code-e1-lr03-bs1-r1 and a-extract-e3-lr03-bs1-r1. It follows the Q96 B-extract e2 and Q99/Q102 B-extract e1 precedent. Add one additive row per candidate. Each row has status validation_incomplete, eligible:false and authority \"Q125 lead decision (O13)\". It keeps the successful training receipt, all three epoch receipts, the raw saved, unrequested and unknown counts, the J1640 lifecycle and cleanup links, and the reason. Write metrics as absent (null or omitted), never 0. Partial answers are never scored, aggregated or used as a tie-break.\n\nThese rules stay unchanged: every scored or eligible candidate still needs all 600 positions, plus the invalid gate and tie rule. There is no grid waiver, as Q101 said. The selector treats an ineligible candidate as unavailable for its pack and epoch. It never picks one through a fallback. If no candidate for a pack is complete and eligible, that pack is reported as fallback_required or incomplete under the registered rule. It is never filled in afterwards.\n\nNext step: APPROVED. Prepare the four truly absent initial validations (A-code e3, B-code e2 and e3, B-extract e3) within the frozen T83 scope, the same grid and gates, and at most 2 concurrent hosts. Each host gets an owner task, a delete-by time, entries in RESOURCES.md and SPEND.md, and an absence receipt. Offline source-catalog and replay work is also approved. Keep the O43 detached-launch pattern. While T83 is only waiting on jobs, yield under O38. Commit with explicit paths (O16).",
+  "needs_user": false,
+  "scope": "Narrow J1640 closeout; exactly two unavailable validation outcomes; initial four preparation; offline source-catalog and replay. Full T83 remains incomplete.",
+  "public_derivative": {
+    "original_decision_sha256": "f89e26c2e24f47cfafcacdec87ad8dbacc225b7f5e5060e2fc9c0f6524b0c4f0",
+    "original_answer_sha256": "5584278ee48263958f99beaa066e37b2ab3cceed6a50be547d35e3fbe3dce913",
+    "transform": "One internal-only plan path generalized; decision meaning unchanged. Exact original retained in the private task output."
+  }
+}

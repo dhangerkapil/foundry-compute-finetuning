@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "action": "recover_oom_grid",
+  "recovery_id": "bs1-r1",
+  "created_at": "2026-12-13T18:09:25+00:00",
+  "delete_by": "2026-12-14T18:09:25+00:00",
+  "decision": {
+    "by": "copilot",
+    "question_id": "Q79",
+    "answered_at": "2026-12-13T18:06:51+00:00",
+    "rule": "Let every original job finish under its unchanged guard. Admit full batch-size-one epoch1/2/3 grid immediately for a-extract, and for another pack only after an original terminal out-of-memory failure. Select only recovery candidates for recovered packs, report original successes as supplementary, use original grid elsewhere."
+  },
+  "original_preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+  "original_guard_plan_sha256": "722e6868bcd6da799f3ca380f5d24c8cfb40cf49ca47939afe4059323ed703c4",
+  "packs": {
+    "a-extract": "immediate_full_grid",
+    "a-code": "terminal_oom_only",
+    "b-extract": "terminal_oom_only",
+    "b-code": "terminal_oom_only"
+  },
+  "epochs": [
+    1,
+    2,
+    3
+  ],
+  "hyperparameters": {
+    "batch_size": 1,
+    "learning_rate_multiplier": 0.3
+  },
+  "model": "gpt-oss-20b",
+  "training_type": "global",
+  "metrics_unchanged": true,
+  "inputs": {
+    "a-extract": {
+      "hashes": {
+        "train.jsonl": "d46a9050500ca623e500c968b82dc485a6dd35ca6cbcb16b2c81540e503ce8c3",
+        "val.jsonl": "19c382f13e4ddb160d975ddb1d980ff0f33b90d6b159bda9515ab4594a20cb4d",
+        "train.meta.jsonl": "a7c5748f8e37a6f48f300eaeee4725c2e28fc391383696eb4d48b441afb9fe76",
+        "val.meta.jsonl": "e3e10c80284dc0cad2a61fb3a729931a917f13732dc306b2b1147d0982925e83",
+        "manifest.json": "57fcf023ae59ca0478f6d2b699129ef7f29ce80b332c800eb4cdcca6d4ad2f9e"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "descriptor": 45,
+          "dispute": 135,
+          "settlement": 120
+        },
+        "train": {
+          "descriptor": 360,
+          "dispute": 1080,
+          "settlement": 960
+        }
+      }
+    },
+    "a-code": {
+      "hashes": {
+        "train.jsonl": "339806a53321944b755b54a32b8378ea7de637fa2321a4363a4142dbd3119866",
+        "val.jsonl": "36879ab46856066590ab61d7f72dbc9c3599f8505d89815426be0f60e99368b6",
+        "train.meta.jsonl": "dd776ca97df9485fb2d5e3a855064d7ecc02b73f0c936b2ca7cca80601bdcb33",
+        "val.meta.jsonl": "159a72dae91c18a0f05fd88779f4aad34682c63852a32f5c53244ab7a7e55068",
+        "manifest.json": "9d7cfd21f757c7487750d382152fcd3e37f695d667d6f1388ee931e5b4ed7f9a"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "dispute": 105,
+          "mcc": 90,
+          "settlement_break": 105
+        },
+        "train": {
+          "dispute": 840,
+          "mcc": 720,
+          "settlement_break": 840
+        }
+      }
+    },
+    "b-extract": {
+      "hashes": {
+        "train.jsonl": "8a83e1840ed1719f46359760f3dc8fd59bcbd84e62644ea69ca432c5a14043b8",
+        "val.jsonl": "2d0dc5fdf433f47feebdbbe940fc92af217f4a11ac1c40388957b5c24a0d2391",
+        "train.meta.jsonl": "e9011fd3442ab23980dbb0ed146526518c4504894b0861fed5f74c8cb7824922",
+        "val.meta.jsonl": "99e5fb18f9cb72cb02f0f0356d300ab7c19cd7d8a9ed6de2869f6e116eb15b5a",
+        "manifest.json": "a72855ded65e682ecf986765ee025744b0119340470d13641653ddae785f2a76"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "complaint": 75,
+          "fnol": 75,
+          "kyc_loan": 75,
+          "submission": 75
+        },
+        "train": {
+          "complaint": 600,
+          "fnol": 600,
+          "kyc_loan": 600,
+          "submission": 600
+        }
+      }
+    },
+    "b-code": {
+      "hashes": {
+        "train.jsonl": "ab8f4726b81315a83c4e97a7403e5fa5802376d8408357ee3d5c5339e6b0aa3e",
+        "val.jsonl": "2961edfb8af198f39f62fa19bc170269599be2ce3fa6a0cf79762a5cfe327dce",
+        "train.meta.jsonl": "73651afbcb63b82b435ec1e5c77279073cdb8bffcb93151e953057b19cfa5828",
+        "val.meta.jsonl": "e4cd5f38c45015e68a3f985b6ee73a334805b43c8b475a9bcc957dc66069fd92",
+        "manifest.json": "763158f39cab667eb49f691d565f98370f021f3c465247c623e56f3303885b01"
+      },
+      "generator_version": "1.7.8",
+      "sizes": {
+        "val": 300,
+        "train": 2400
+      },
+      "subtask_counts": {
+        "val": {
+          "complaint_uk": 75,
+          "complaint_us": 75,
+          "lob": 75,
+          "peril": 75
+        },
+        "train": {
+          "complaint_uk": 600,
+          "complaint_us": 600,
+          "lob": 600,
+          "peril": 600
+        }
+      }
+    }
+  },
+  "request_options": {
+    "a-extract": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "a-code": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "b-extract": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "b-code": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    }
+  },
+  "selection": {
+    "split": "round3/val",
+    "n_per_pack": 300,
+    "candidate_grid": "independent jobs for 1, 2, 3 epochs at LR0.3, all four packs",
+    "invalid_gate": "first-answer invalid rate strictly below 0.01 (at most 2/300); errors, empty finals and schema-invalid outputs count",
+    "ranking": "Among eligible candidates, point-best record_exact (extraction) or code_exact (coding), then field_f1 or code_set_f1. Choose fewest epochs among candidates whose paired95% difference versus this point-best includes zero on BOTH co-primary metrics. Then higher primary, higher second metric, lower LR, candidate ID.",
+    "fallback": {
+      "learning_rate_multiplier": 0.1,
+      "epochs": [
+        1,
+        2,
+        3
+      ],
+      "trigger": "Only for a pack where every LR0.3 candidate fails the invalid-output gate. Cost and commit an amendment before those admissions; never use held-out results. This is T78's deferred fallback.",
+      "if_all_fail": "No qualified model. Preserve all runs; ask lead for explicitly exploratory measurement without calling the defect fixed."
+    },
+    "held_out_unlock": "Only after complete validation selection, per-role validation acceptance calibration and committed evaluation freeze."
+  },
+  "primary_sample_index": 0,
+  "agreement_sample_index": 1,
+  "selection_pool_policy": {
+    "recovered_pack": "bs1-r1 epochs1/2/3 only; all originals supplementary, never substituted",
+    "other_pack": "original preregistered grid",
+    "no_eligible_recovery": "Existing LR0.1 fallback after separate committed amendment, now batch_size1; invalid gate remains at most2/300",
+    "recovery_oom": "Preserve failure and ask the lead; never assume batch1 cures OOM"
+  },
+  "oom_evidence": {
+    "candidate_id": "a-extract-e1-lr03",
+    "status": {
+      "path": "evidence/round3/training/a-extract-e1-lr03/status.json",
+      "sha256": "51301ef4bdc11387e169c2561cfb3616aedd2b37b51ce25301a567a2b32acda5"
+    },
+    "summary": {
+      "path": "evidence/round3/training/a-extract-e1-lr03/summary.json",
+      "sha256": "2f6bb1744bcf716b75c2c3fdeb32fd124bac228804abc090125fc22a5c3bd8b3"
+    }
+  },
+  "versioned_validation_contract": {
+    "path": "labs/round3/recovery_validation.py",
+    "sha256": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b"
+  },
+  "estimates": {
+    "basis": "Unchanged original UTF-8 training byte estimate and dated USD3.60/million token rate; planning estimate, not invoice",
+    "a_extract_grid_usd": 403.841592,
+    "conditional_all_four_grids_usd": 1579.7242296,
+    "per_pack_grid_usd": {
+      "a-extract": 403.841592,
+      "a-code": 371.3641992,
+      "b-extract": 457.4009736,
+      "b-code": 347.1174648
+    }
+  },
+  "limits": [
+    "Smaller batch is unverified memory recovery, not evidence of model improvement.",
+    "Original registration, admissions and guard sources stay unchanged.",
+    "No held-out data is opened or used for recovery selection.",
+    "No admission after the independent guard margin or absolute deadline; a later window requires a prospective amendment."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+  "job_status": "succeeded",
+  "training_tasks": 40,
+  "validation_tasks": 10,
+  "trained_tokens": 21308,
+  "trained_tokens_are_pricing_basis": false,
+  "service_billing": {
+    "billed_duration_seconds": 4500.0,
+    "billed_job_hours": 1.25,
+    "fields_used": [],
+    "events_used": [
+      {
+        "source": "event:ftevent-3e9eeef032214acfb7a71abbe08e85cb",
+        "event_id": "ftevent-3e9eeef032214acfb7a71abbe08e85cb",
+        "field": "message",
+        "message": "Training hours billed: 1.250",
+        "created_at": 1797026076,
+        "raw": "1.250",
+        "unit": "hours",
+        "hours": 1.25,
+        "seconds": 4500.0
+      }
+    ],
+    "invoice_verified": false,
+    "status": "service_reported_duration_not_invoice",
+    "raw_billing_or_duration_fields": {}
+  },
+  "timeline": {
+    "start": {
+      "kind": "training_start",
+      "at": 1797020915.0,
+      "event_id": "ftevent-25bf40730f744467b829c10a0c421384",
+      "message": "Training started."
+    },
+    "end": {
+      "kind": "terminal_finish_proxy",
+      "at": 1797026077.0,
+      "event_id": null,
+      "message": "Job finished_at; may include nontraining work"
+    },
+    "observations": [
+      {
+        "kind": "running_proxy",
+        "at": 1797020221.0,
+        "event_id": "ftevent-4d586859f3a0481cb5b105ec0b26a571",
+        "message": "Job started."
+      },
+      {
+        "kind": "finetuning_start_proxy",
+        "at": 1797020224.0,
+        "event_id": "ftevent-44469f05b7ca47f9adc3d02495dcf374",
+        "message": "Finetuning started."
+      },
+      {
+        "kind": "training_start",
+        "at": 1797020915.0,
+        "event_id": "ftevent-25bf40730f744467b829c10a0c421384",
+        "message": "Training started."
+      }
+    ],
+    "paired_pauses": [],
+    "unpaired_pause_events": [],
+    "known_paired_pause_seconds": 0,
+    "training_timeline_proxy_seconds": 5162.0,
+    "creation_to_finish_seconds": 6350.0,
+    "interpretation": "Prefer the explicit Training started event over broader Finetuning/Job started phases. Observed interval, less only explicit pause/resume pairs; not a billed-duration measurement."
+  },
+  "rate": {
+    "usd_per_job_hour": 40.0,
+    "meter_name": "MAI code flash 11 RFT Dev Unit",
+    "effective_start": "2026-10-01T00:00:00Z",
+    "retrieved_at": "2026-12-11T19:06:51+00:00",
+    "source": "https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27MAI%20Models%27%20and%20armRegionName%20eq%20%27eastus2%27",
+    "interpretation": "Public list price, not an invoice or negotiated price."
+  },
+  "status_snapshots": [
+    {
+      "role": "immutable_cleanup_archive",
+      "file": "artifact-archive/training-status.json",
+      "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+      "archived_at": "2026-12-12T00:10:44+00:00",
+      "status": "succeeded",
+      "created_at": 1797019727,
+      "finished_at": 1797026077,
+      "creation_to_finish_seconds": 6350.0,
+      "used_for_current_elapsed_totals": false,
+      "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json"
+    },
+    {
+      "role": "current_saved_service_status",
+      "file": "training-status.json",
+      "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+      "status": "succeeded",
+      "created_at": 1797019727,
+      "finished_at": 1797026077,
+      "creation_to_finish_seconds": 6350.0,
+      "used_for_current_elapsed_totals": true,
+      "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json"
+    }
+  ],
+  "training_timeline_estimate_job_hours": 1.433888888888889,
+  "training_timeline_estimate_usd": 57.35555555555556,
+  "service_reported_duration_cost_estimate_usd": 50.0,
+  "wall_clock_hours": 1.7638888888888888,
+  "completion_cost_established": true,
+  "invoice_cost_usd": null,
+  "allowance_usd": 120,
+  "billing_source": "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management",
+  "sources": [
+    {
+      "file": "training-status.json",
+      "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json",
+      "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb"
+    },
+    {
+      "file": "training-submit.json",
+      "snapshot_file": "summary-inputs/444ef6113f034cc215ea1cd7c1ec79a2ff0c05ac848783d2319b583acf11dca8-training-submit.json",
+      "sha256": "444ef6113f034cc215ea1cd7c1ec79a2ff0c05ac848783d2319b583acf11dca8"
+    },
+    {
+      "file": "training-request.json",
+      "snapshot_file": "summary-inputs/aba362e61f5257f9a8397980b6264b722913c958b1dc43db3459b0c5c6b42a64-training-request.json",
+      "sha256": "aba362e61f5257f9a8397980b6264b722913c958b1dc43db3459b0c5c6b42a64"
+    },
+    {
+      "file": "pricing.json",
+      "snapshot_file": "summary-inputs/4a8cec7025bf7ac009d14884e89ae8f88ec5c51a786d7f51b32d8cead245f9de-pricing.json",
+      "sha256": "4a8cec7025bf7ac009d14884e89ae8f88ec5c51a786d7f51b32d8cead245f9de"
+    },
+    {
+      "file": "artifact-archive.json",
+      "snapshot_file": "summary-inputs/2027d2214765c66b0da9cdd7e6cffffd69f8fa8c0c1c3b6f139d2e6543cbb157-artifact-archive.json",
+      "sha256": "2027d2214765c66b0da9cdd7e6cffffd69f8fa8c0c1c3b6f139d2e6543cbb157"
+    },
+    {
+      "file": "artifact-archive/training-status.json",
+      "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json",
+      "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb"
+    },
+    {
+      "file": "training-events.json",
+      "snapshot_file": "summary-inputs/fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6-training-events.json",
+      "sha256": "fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6"
+    },
+    {
+      "file": "result-file-aeafddd8a1534c4496b6d337eea9781c.csv",
+      "snapshot_file": "summary-inputs/2c9e4eb8b0f7037a17eaf4f2be7f658bc9aedb3b6588b6decb0dbe8120604025-result-file-aeafddd8a1534c4496b6d337eea9781c.csv",
+      "sha256": "2c9e4eb8b0f7037a17eaf4f2be7f658bc9aedb3b6588b6decb0dbe8120604025"
+    }
+  ],
+  "caveats": [
+    "Timeline estimates are not billed duration or an invoice.",
+    "Each source hash binds the exact parsed bytes retained at snapshot_file; scheduled refreshes may change the original file later.",
+    "Current saved status supplies elapsed totals; any earlier cleanup snapshot is retained with its original hash and timestamp.",
+    "Terminal-finish and running-event boundaries can include nontraining work.",
+    "Only explicit paired pauses are subtracted; unobserved or unmatched pauses are not invented.",
+    "A capped or otherwise incomplete run cannot establish cost to complete training.",
+    "Hosting and inference require separate accounting."
+  ]
+}

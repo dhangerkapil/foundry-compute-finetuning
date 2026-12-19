@@ -1,0 +1,64 @@
+{
+  "at": 1797003806.8339553,
+  "response": {
+    "id": "ftjob-1263eb36c4ea4ae59b48a17804801bc7",
+    "created_at": 1797002747,
+    "error": null,
+    "fine_tuned_model": null,
+    "finished_at": null,
+    "hyperparameters": null,
+    "model": "gpt-oss-120b",
+    "object": "fine_tuning.job",
+    "organization_id": null,
+    "result_files": null,
+    "seed": 906201866,
+    "status": "pending",
+    "trained_tokens": null,
+    "training_file": "file-868a6c0690164643a199c4df4926e739",
+    "validation_file": "file-c0024ad664ab42d68effb80f4dcfac8c",
+    "estimated_finish": 1797115187,
+    "integrations": null,
+    "metadata": {
+      "base_model": "gpt-oss-120b",
+      "model_version": "1",
+      "created_by": "System Administrator",
+      "created_by_email": "[REDACTED EMAIL]"
+    },
+    "method": {
+      "type": "reinforcement",
+      "dpo": null,
+      "reinforcement": {
+        "grader": {
+          "input": null,
+          "name": null,
+          "operation": null,
+          "reference": null,
+          "type": "python",
+          "image_tag": "2025-05-08",
+          "source": "import json\n\n\ndef _unique_object(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError(\"Duplicate JSON key\")\n        result[key] = value\n    return result\n\n\ndef _reject_constant(value):\n    raise ValueError(\"Non-finite JSON value\")\n\n\ndef grade(sample, item):\n    try:\n        expected = item[\"reference_code\"]\n        if not isinstance(expected, str) or not expected:\n            return 0.0\n        text = sample.get(\"output_text\")\n        if not isinstance(text, str) or not 0 < len(text) <= 4096:\n            return 0.0\n        output = json.loads(text, object_pairs_hook=_unique_object,\n                            parse_constant=_reject_constant)\n        if not isinstance(output, dict) or set(output) != {\"code\"}:\n            return 0.0\n        return float(isinstance(output[\"code\"], str) and output[\"code\"] == expected)\n    except (ValueError, TypeError, KeyError, AttributeError, RecursionError):\n        return 0.0\n"
+        },
+        "hyperparameters": {
+          "batch_size": 4,
+          "compute_multiplier": null,
+          "eval_interval": 5,
+          "eval_samples": 1,
+          "learning_rate_multiplier": 1.0,
+          "n_epochs": 1,
+          "reasoning_effort": null
+        }
+      },
+      "supervised": null
+    },
+    "suffix": "fsi-lab02-rft-oss120b-user-v2",
+    "trainingType": "globalStandard"
+  },
+  "generation": "d166f183c80946d4a234e12cbe59b762",
+  "verification": {
+    "identity": "exact job ID, creation time, model, input files and grader verified",
+    "unreported_hyperparameters": [
+      "compute_multiplier"
+    ],
+    "compute_multiplier": "UNREPORTED"
+  },
+  "basis": "Verified exact job identity before readiness"
+}

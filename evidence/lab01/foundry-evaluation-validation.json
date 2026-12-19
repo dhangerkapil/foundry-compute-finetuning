@@ -1,0 +1,72 @@
+{
+  "task": "T63",
+  "observed_at": "2026-12-11T13:29:33.758577+00:00",
+  "scope": "Offline adapter validation only; simulated HTTP transport and unit-test responses are not live service evidence.",
+  "implementation_commit": "1575807",
+  "job_id": "J339",
+  "command": ".venv\\Scripts\\python.exe -m pytest labs/lab01/tests/test_pattern_foundry_eval.py labs/lab03_trackb/tests/test_foundry_eval.py -q",
+  "return_code": 0,
+  "tests_passed": 44,
+  "duration_seconds": 67.02,
+  "external_operations": 0,
+  "source_sha256": {
+    "labs/lab01/foundry_eval.py": "e7463e9737cc7ffb84dbe07ea91cdbb55fcfb75c94acdc4d94275c1fad14dadb",
+    "labs/lab01/tests/test_pattern_foundry_eval.py": "56d889c7492ad38679a1be33e7be77eeae6e2c893baea969b450c1f40758cdd1",
+    "labs/lab01/FOUNDRY_EVALUATION.md": "1a93f0f5a08b74ab1d9e624040f97d97b37c5d99438242f815c15e567dc71059",
+    "labs/lab03_trackb/foundry_eval.py": "61ae4835345a16c196d1aa4ccb39d82225053d9bffee5e3d7a10d3f9560ad555"
+  },
+  "checks": [
+    "Four frozen schema projections with invalid outputs retained",
+    "Raw envelope output, telemetry, error and timestamp binding",
+    "Complete paired preparation and source/scorer freshness",
+    "Partial, changed, stale and wrong-lineage evidence rejected",
+    "Service HTTP definitions, datasets, counts and no-model-usage verification",
+    "POST outcome journals, exact resume and resource de-duplication",
+    "Service source/count/model-usage drift refusal"
+  ],
+  "citation_checks": [
+    {
+      "url": "https://learn.microsoft.com/azure/foundry/observability/how-to/cloud-evaluation-datasets",
+      "http_status": 200
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/azure-openai-graders",
+      "http_status": 200
+    }
+  ],
+  "prior_attempts": [
+    {
+      "job_id": "J333",
+      "outcome": "pytest collection stopped on duplicate test module basename; new test file renamed"
+    },
+    {
+      "job_id": "J337",
+      "outcome": "42 passed; one regex expected different error text while incomplete evidence was correctly rejected; assertion corrected"
+    }
+  ],
+  "followup_validation": {
+    "observed_at": "2026-12-11T13:36:47.671801+00:00",
+    "job_id": "J347",
+    "return_code": 0,
+    "tests_passed": 46,
+    "duration_seconds": 86.75,
+    "findings": [
+      "F257",
+      "F260",
+      "F261"
+    ],
+    "source_sha256": {
+      "labs/lab01/foundry_eval.py": "e5d5febce1f6aadb680f33814f618a99ce7c51ddc95adc36eae7f920c25bd028",
+      "labs/lab01/tests/test_pattern_foundry_eval.py": "99915b2cb616c07f767e4cbf704a96fd34da7c2ac88a41b8e88406d3b64b97b7",
+      "labs/lab01/FOUNDRY_EVALUATION.md": "8bfd4fb002846a814e48025ed6535a5da63ac455275a88b308c0787dfab9aa30"
+    },
+    "checks": [
+      "Reconstruction disclosure per run/split with per-case and aggregate basis hashes",
+      "Original reconstructed-envelope bytes preserved",
+      "Completed service receipt carries reconstruction counts",
+      "Terminal failed service run leaves incomplete receipt with failed status",
+      "All earlier projection/source/restart checks still pass"
+    ],
+    "external_operations": 0
+  }
+}

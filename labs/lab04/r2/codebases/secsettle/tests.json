@@ -1,0 +1,892 @@
+[
+ {
+  "id": "secsettle-001-isin-digits",
+  "call": "secsettle.identifiers.isin_check_digit",
+  "args": [
+   "US037833100"
+  ],
+  "kwargs": {},
+  "expected": "5",
+  "spec": "SPEC 2.2"
+ },
+ {
+  "id": "secsettle-002-isin-letters",
+  "call": "secsettle.identifiers.isin_check_digit",
+  "args": [
+   "US38259P508"
+  ],
+  "kwargs": {},
+  "expected": "9",
+  "spec": "SPEC 2.2 doubling from the right with letters"
+ },
+ {
+  "id": "secsettle-003-isin-normalise",
+  "call": "secsettle.identifiers.validate_identifier",
+  "args": [
+   "ISIN",
+   "us 0378 3310 05"
+  ],
+  "kwargs": {},
+  "expected": [],
+  "spec": "SPEC 2.1, 2.5"
+ },
+ {
+  "id": "secsettle-004-isin-bad-check",
+  "call": "secsettle.identifiers.validate_identifier",
+  "args": [
+   "ISIN",
+   "US0378331006"
+  ],
+  "kwargs": {},
+  "expected": [
+   "CHECK_DIGIT"
+  ],
+  "spec": "SPEC 2.5"
+ },
+ {
+  "id": "secsettle-005-isin-country",
+  "call": "secsettle.identifiers.validate_identifier",
+  "args": [
+   "ISIN",
+   "120378331005"
+  ],
+  "kwargs": {},
+  "expected": [
+   "COUNTRY"
+  ],
+  "spec": "SPEC 2.5"
+ },
+ {
+  "id": "secsettle-006-cusip-letter",
+  "call": "secsettle.identifiers.cusip_check_digit",
+  "args": [
+   "38259P50"
+  ],
+  "kwargs": {},
+  "expected": "8",
+  "spec": "SPEC 2.3 letter values"
+ },
+ {
+  "id": "secsettle-007-cusip-special",
+  "call": "secsettle.identifiers.cusip_check_digit",
+  "args": [
+   "ABC*@#12"
+  ],
+  "kwargs": {},
+  "expected": "5",
+  "spec": "SPEC 2.3 special characters"
+ },
+ {
+  "id": "secsettle-008-sedol-digits",
+  "call": "secsettle.identifiers.sedol_check_digit",
+  "args": [
+   "026349"
+  ],
+  "kwargs": {},
+  "expected": "4",
+  "spec": "SPEC 2.4"
+ },
+ {
+  "id": "secsettle-009-sedol-letters",
+  "call": "secsettle.identifiers.sedol_check_digit",
+  "args": [
+   "B0YBKJ"
+  ],
+  "kwargs": {},
+  "expected": "7",
+  "spec": "SPEC 2.4"
+ },
+ {
+  "id": "secsettle-010-sedol-valid",
+  "call": "secsettle.identifiers.validate_identifier",
+  "args": [
+   "SEDOL",
+   "B0YBKJ7"
+  ],
+  "kwargs": {},
+  "expected": [],
+  "spec": "SPEC 2.4"
+ },
+ {
+  "id": "secsettle-011-sedol-inner-vowel",
+  "call": "secsettle.identifiers.validate_identifier",
+  "args": [
+   "SEDOL",
+   "B0YAKJ7"
+  ],
+  "kwargs": {},
+  "expected": [
+   "FORMAT"
+  ],
+  "spec": "SPEC 2.4 vowel in any body position"
+ },
+ {
+  "id": "secsettle-012-sedol-bad-check",
+  "call": "secsettle.identifiers.validate_identifier",
+  "args": [
+   "SEDOL",
+   "0263495"
+  ],
+  "kwargs": {},
+  "expected": [
+   "CHECK_DIGIT"
+  ],
+  "spec": "SPEC 2.5"
+ },
+ {
+  "id": "secsettle-013-cusip-to-isin",
+  "call": "secsettle.identifiers.to_isin",
+  "args": [
+   "CUSIP",
+   "38259P508",
+   "US"
+  ],
+  "kwargs": {},
+  "expected": "US38259P5089",
+  "spec": "SPEC 2.6"
+ },
+ {
+  "id": "secsettle-014-cusip-to-isin-ca",
+  "call": "secsettle.identifiers.to_isin",
+  "args": [
+   "CUSIP",
+   "56501R106",
+   "CA"
+  ],
+  "kwargs": {},
+  "expected": "CA56501R1064",
+  "spec": "SPEC 2.6"
+ },
+ {
+  "id": "secsettle-015-sedol-to-isin",
+  "call": "secsettle.identifiers.to_isin",
+  "args": [
+   "SEDOL",
+   "0263494",
+   "GB"
+  ],
+  "kwargs": {},
+  "expected": "GB0002634946",
+  "spec": "SPEC 2.6"
+ },
+ {
+  "id": "secsettle-016-sedol-to-isin-letters",
+  "call": "secsettle.identifiers.to_isin",
+  "args": [
+   "SEDOL",
+   "b0ybkj7",
+   "GB"
+  ],
+  "kwargs": {},
+  "expected": "GB00B0YBKJ77",
+  "spec": "SPEC 2.6"
+ },
+ {
+  "id": "secsettle-017-cycle-us-first-t1",
+  "call": "secsettle.rules.settlement_cycle",
+  "args": [
+   "EQUITY",
+   "US",
+   "2024-05-28"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 5.3 first T+1 trade date"
+ },
+ {
+  "id": "secsettle-018-cycle-us-legacy",
+  "call": "secsettle.rules.settlement_cycle",
+  "args": [
+   "EQUITY",
+   "US",
+   "2024-05-24"
+  ],
+  "kwargs": {},
+  "expected": 2,
+  "spec": "SPEC 5.3"
+ },
+ {
+  "id": "secsettle-019-cycle-us-corp",
+  "call": "secsettle.rules.settlement_cycle",
+  "args": [
+   "CORP_BOND",
+   "US",
+   "2025-03-03"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 5.2"
+ },
+ {
+  "id": "secsettle-020-cycle-us-govt-2024",
+  "call": "secsettle.rules.settlement_cycle",
+  "args": [
+   "GOVT_BOND",
+   "US",
+   "2024-01-10"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 5.3 treasuries unaffected"
+ },
+ {
+  "id": "secsettle-021-cycle-ca-first-t1",
+  "call": "secsettle.rules.settlement_cycle",
+  "args": [
+   "EQUITY",
+   "CA",
+   "2024-05-27"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 5.3"
+ },
+ {
+  "id": "secsettle-022-cycle-unsupported",
+  "call": "secsettle.rules.settlement_cycle",
+  "args": [
+   "CORP_BOND",
+   "JP",
+   "2025-03-03"
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 5.1"
+ },
+ {
+  "id": "secsettle-023-lag-cadusd",
+  "call": "secsettle.rules.fx_spot_lag",
+  "args": [
+   "CAD",
+   "USD"
+  ],
+  "kwargs": {},
+  "expected": 1,
+  "spec": "SPEC 6.1"
+ },
+ {
+  "id": "secsettle-024-us-normal",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "ISIN",
+    "identifier": "US0378331005",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-03-06",
+    "booked_time": "10:15"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US0378331005",
+   "trade_date": "2025-03-06",
+   "settlement_date": "2025-03-07",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 7.1"
+ },
+ {
+  "id": "secsettle-025-us-good-friday",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "ISIN",
+    "identifier": "US0378331005",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-04-17",
+    "booked_time": "11:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US0378331005",
+   "trade_date": "2025-04-17",
+   "settlement_date": "2025-04-21",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 4.1, 3.1"
+ },
+ {
+  "id": "secsettle-026-us-cutoff-exact",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "CUSIP",
+    "identifier": "594918104",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-02-14",
+    "booked_time": "16:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US5949181045",
+   "trade_date": "2025-02-18",
+   "settlement_date": "2025-02-19",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 4.2 at the cut-off rolls; holiday Monday"
+ },
+ {
+  "id": "secsettle-027-us-cutoff-before",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "CUSIP",
+    "identifier": "594918104",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-02-14",
+    "booked_time": "15:59"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US5949181045",
+   "trade_date": "2025-02-14",
+   "settlement_date": "2025-02-18",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 4.2"
+ },
+ {
+  "id": "secsettle-028-us-saturday",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "ISIN",
+    "identifier": "US0378331005",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-05-31",
+    "booked_time": "09:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US0378331005",
+   "trade_date": "2025-06-02",
+   "settlement_date": "2025-06-03",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 4.2 weekend booking"
+ },
+ {
+  "id": "secsettle-029-us-month-end",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "ISIN",
+    "identifier": "US0378331005",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-01-31",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US0378331005",
+   "trade_date": "2025-01-31",
+   "settlement_date": "2025-02-03",
+   "cycle": 1,
+   "settles_next_month": true,
+   "errors": []
+  },
+  "spec": "SPEC 4.3"
+ },
+ {
+  "id": "secsettle-030-gb-year-end",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "GB",
+    "id_type": "SEDOL",
+    "identifier": "0263494",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-12-30",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "GB0002634946",
+   "trade_date": "2025-12-30",
+   "settlement_date": "2026-01-02",
+   "cycle": 2,
+   "settles_next_month": true,
+   "errors": []
+  },
+  "spec": "SPEC 4.3 year end"
+ },
+ {
+  "id": "secsettle-031-gb-before-close",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "GB",
+    "id_type": "ISIN",
+    "identifier": "GB0002634946",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-08-21",
+    "booked_time": "16:15"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "GB0002634946",
+   "trade_date": "2025-08-21",
+   "settlement_date": "2025-08-26",
+   "cycle": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 5.4 GB close 16:30"
+ },
+ {
+  "id": "secsettle-032-de-easter-2025",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "DE",
+    "id_type": "ISIN",
+    "identifier": "DE000BAY0017",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-04-16",
+    "booked_time": "17:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "DE000BAY0017",
+   "trade_date": "2025-04-16",
+   "settlement_date": "2025-04-22",
+   "cycle": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 5.4, 3.1"
+ },
+ {
+  "id": "secsettle-033-de-easter-2026",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "DE",
+    "id_type": "ISIN",
+    "identifier": "DE000BAY0017",
+    "asset_class": "EQUITY",
+    "trade_date": "2026-04-02",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "DE000BAY0017",
+   "trade_date": "2026-04-02",
+   "settlement_date": "2026-04-08",
+   "cycle": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 3.1 TARGET Easter Monday 2026"
+ },
+ {
+  "id": "secsettle-034-jp-before-close",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "JP",
+    "id_type": "ISIN",
+    "identifier": "JP3633400001",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-05-02",
+    "booked_time": "15:10"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "JP3633400001",
+   "trade_date": "2025-05-02",
+   "settlement_date": "2025-05-08",
+   "cycle": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 5.4 JP close 15:30"
+ },
+ {
+  "id": "secsettle-035-jp-at-close",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "JP",
+    "id_type": "ISIN",
+    "identifier": "JP3633400001",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-05-02",
+    "booked_time": "15:30"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "JP3633400001",
+   "trade_date": "2025-05-07",
+   "settlement_date": "2025-05-09",
+   "cycle": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 4.2"
+ },
+ {
+  "id": "secsettle-036-ca-cutover-late",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "CA",
+    "id_type": "CUSIP",
+    "identifier": "56501R106",
+    "asset_class": "EQUITY",
+    "trade_date": "2024-05-24",
+    "booked_time": "16:10"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "CA56501R1064",
+   "trade_date": "2024-05-27",
+   "settlement_date": "2024-05-28",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 7.1 cycle from the effective trade date"
+ },
+ {
+  "id": "secsettle-037-us-corp-veterans",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "US",
+    "id_type": "ISIN",
+    "identifier": "US0378331005",
+    "asset_class": "CORP_BOND",
+    "trade_date": "2025-11-10",
+    "booked_time": "12:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "isin": "US0378331005",
+   "trade_date": "2025-11-10",
+   "settlement_date": "2025-11-12",
+   "cycle": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 5.2"
+ },
+ {
+  "id": "secsettle-038-reject-market",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "CH",
+    "id_type": "ISIN",
+    "identifier": "US0378331005",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-03-06",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "REJECTED",
+   "errors": [
+    "UNSUPPORTED_MARKET"
+   ]
+  },
+  "spec": "SPEC 7.1"
+ },
+ {
+  "id": "secsettle-039-reject-no-isin",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "GB",
+    "id_type": "CUSIP",
+    "identifier": "037833100",
+    "asset_class": "EQUITY",
+    "trade_date": "2025-03-06",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "REJECTED",
+   "errors": [
+    "NO_ISIN"
+   ]
+  },
+  "spec": "SPEC 7.1"
+ },
+ {
+  "id": "secsettle-040-reject-two",
+  "call": "secsettle.booking.book_security_trade",
+  "args": [
+   {
+    "market": "JP",
+    "id_type": "ISIN",
+    "identifier": "US0378331006",
+    "asset_class": "CORP_BOND",
+    "trade_date": "2025-03-06",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "REJECTED",
+   "errors": [
+    "IDENTIFIER_CHECK_DIGIT",
+    "UNSUPPORTED_ASSET_CLASS"
+   ]
+  },
+  "spec": "SPEC 7.1 order"
+ },
+ {
+  "id": "secsettle-041-fx-eurusd-july4",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "EURUSD",
+    "trade_date": "2025-07-03",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-07-03",
+   "value_date": "2025-07-07",
+   "lag": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.2 USD holiday on value date only"
+ },
+ {
+  "id": "secsettle-042-fx-eurgbp-usd",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "EURGBP",
+    "trade_date": "2025-07-02",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-07-02",
+   "value_date": "2025-07-07",
+   "lag": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.2 cross needs a USD value date"
+ },
+ {
+  "id": "secsettle-043-fx-usdcad-july4",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "USDCAD",
+    "trade_date": "2025-07-03",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-07-03",
+   "value_date": "2025-07-07",
+   "lag": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.1, 6.2"
+ },
+ {
+  "id": "secsettle-044-fx-cadusd-civic",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "cadusd",
+    "trade_date": "2025-08-01",
+    "booked_time": "09:30"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-08-01",
+   "value_date": "2025-08-05",
+   "lag": 1,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.2 CAD holiday"
+ },
+ {
+  "id": "secsettle-045-fx-usdjpy-golden-week",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "USDJPY",
+    "trade_date": "2025-05-02",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-05-02",
+   "value_date": "2025-05-08",
+   "lag": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.2"
+ },
+ {
+  "id": "secsettle-046-fx-usdjpy-on-jp-holiday",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "USDJPY",
+    "trade_date": "2025-05-05",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-05-05",
+   "value_date": "2025-05-08",
+   "lag": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.3, 4.1 start never counted"
+ },
+ {
+  "id": "secsettle-047-fx-late-friday",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "EURUSD",
+    "trade_date": "2025-12-19",
+    "booked_time": "17:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-12-22",
+   "value_date": "2025-12-24",
+   "lag": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.3"
+ },
+ {
+  "id": "secsettle-048-fx-weekend",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "EURUSD",
+    "trade_date": "2025-03-08",
+    "booked_time": "11:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-03-10",
+   "value_date": "2025-03-12",
+   "lag": 2,
+   "settles_next_month": false,
+   "errors": []
+  },
+  "spec": "SPEC 6.3"
+ },
+ {
+  "id": "secsettle-049-fx-gbpusd-year-end",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "GBPUSD",
+    "trade_date": "2025-12-30",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "BOOKED",
+   "trade_date": "2025-12-30",
+   "value_date": "2026-01-02",
+   "lag": 2,
+   "settles_next_month": true,
+   "errors": []
+  },
+  "spec": "SPEC 6.2, 4.3"
+ },
+ {
+  "id": "secsettle-050-fx-reject-chf",
+  "call": "secsettle.booking.book_fx_trade",
+  "args": [
+   {
+    "pair": "EURCHF",
+    "trade_date": "2025-03-06",
+    "booked_time": "10:00"
+   }
+  ],
+  "kwargs": {},
+  "expected": {
+   "status": "REJECTED",
+   "errors": [
+    "UNSUPPORTED_PAIR"
+   ]
+  },
+  "spec": "SPEC 7.2"
+ }
+]

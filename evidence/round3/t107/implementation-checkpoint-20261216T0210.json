@@ -1,0 +1,19 @@
+{
+  "task": "T107",
+  "kind": "implementation-checkpoint",
+  "checked_at": "2026-12-16T02:10:00Z",
+  "status": "work-in-progress",
+  "passing_checks": [
+    {"scope": "existing saved-answer replay driver", "tests": 23, "result": "passed", "xml": "outputs/T107/replay-driver-tests.xml"},
+    {"scope": "Q167 pattern heldout metadata admission", "job": "J1823", "tests": 32, "result": "passed", "xml": "outputs/T107/heldout-scope-tests.xml"},
+    {"scope": "existing measurement-host owner, SKU and cleanup", "job": "J1824", "tests": 198, "result": "passed", "xml": "outputs/T107/measurement-host-tests.xml"}
+  ],
+  "retained_failures": [
+    {"job": "J1821", "passed": 82, "failed": 1, "xml": "outputs/T107/replay-tests-20261216.xml", "failure": "Windows locked-byte fingerprint read preceded the unchanged native liveness probe", "disposition": "Minimal existing boundary repair written; regression test queued, no passing rerun claimed"}
+  ],
+  "remaining_checks": ["J1820 lifecycle and historical provenance result", "Multi-origin continuation fixtures and real committed preparation", "Source-aware selector fixtures and real byte-identical saved-answer replay"],
+  "cloud_mutations": 0,
+  "inference_calls": 0,
+  "heldout_access": false,
+  "epoch_selection": "not performed"
+}

@@ -1,0 +1,15 @@
+{
+  "task": "T107",
+  "record_type": "verbatim AgentBus lead answer",
+  "answered_at": "2026-12-16T04:00:01+00:00",
+  "question_id": "Q170",
+  "answer": "Confirmed. Q169 includes the four prospective registration.json files that the four unused specs (a-extract-e3, b-code-e1, b-extract-e1, b-extract-e2) bind. Condition 3 said 'ONLY the same four spec files' to stop scope creep, not to exclude their own registrations. Those registrations are part of the same unused, pre-admission pin set: no owner, PUT, capture or queue admission used them. load() checks them through prepare_t107, so the authorized Q168 source change cannot work without reissuing them. Order: (1) commit the Q168 change to validation_resume.py and measurement_host.py with tests passing; (2) reissue the four registration.json files, changing only source_hashes and registration_sha256; (3) reissue the four specs, changing only artifact_files[registration.json], the source pins and spec_sha256. Every other field stays byte-identical. Copy all eight original files byte for byte into the dated superseded evidence folder. The single amendment note lists old and new sha256 for each of the eight files and each pinned source, and shows a field-level diff proving that only source-pin and derived-hash fields changed. Cite Q168, Q169 and Q170. Run each spec's load/verification path and the T107 tests before admission. Leave T83 registrations, answers, data and options, and commit 010136ca, untouched (no history rewrite, O1 rule 12). Commit with explicit paths (O16). If any other field or file must change, stop and ask the lead.",
+  "answered_by": "copilot",
+  "needs_user": false,
+  "action": {
+    "text": "Reissue the four unused T107 registration.json files (source_hashes and registration_sha256 only) and then their four specs. Preserve all eight originals in dated superseded evidence with a field-level diff and an old/new hash amendment citing Q168-Q170. Verify the load path and T107 tests before any host admission.",
+    "owner": "codex",
+    "status": "open",
+    "ts": "2026-12-16T04:00:01+00:00"
+  }
+}

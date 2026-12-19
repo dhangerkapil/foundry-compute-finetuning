@@ -1,0 +1,959 @@
+{
+ "task": "T91",
+ "step": 7,
+ "recorded_at": "2026-12-16T03:11:16+00:00",
+ "what": "Agent Optimizer (R1) submissions for the Lab 3A and 3D hosted agents with azd ai agent optimize (azd 1.40.1, microsoft.foundry 1.3.0, azure.ai.evaluations 1.0.0-beta.2): the probes that found the working route, and the two R1 jobs.",
+ "common": {
+  "optimization_model": "fsi-lab03-optmodel-91a (gpt-5.4)",
+  "eval_model": "fsi-lab03-orch-91a (gpt-5.4-mini)",
+  "datasets": {
+   "t91-opt-3a:1.0": {
+    "rows": 45,
+    "sha256": "012880be4b62fef947bdcea66e581b7affe35875a22092bc3d5be903a3432080"
+   },
+   "t91-opt-3d:1.0": {
+    "rows": 50,
+    "sha256": "4c2f341c0aa2c3829b295df619efa96bbcd0e3bad4b7aeaa53c8ebd4fb6f4c79"
+   }
+  },
+  "dataset_builder": "python -m labs.lab03_agents.optimizer_set --lab <3A|3D> --out outputs/t91/optimizer (HC-3 optimizer split only)"
+ },
+ "findings": [
+  "azd ai agent optimize --eval refuses an evaluation whose evaluator has a dataMapping ('optimization cannot represent' it), and azd ai eval create refuses builtin.task_level_rubric without one (rubric_dimensions must be mapped as {{item.<column>}}), so the eval route cannot carry a per-row rubric.",
+  "--dataset with a local file sent only the query column inline; --dataset name:version sends the registered dataset with all its columns.",
+  "Model search (--target-model) failed at prepare_for_optimization until the local baseline metadata.yaml named the current model (model: fsi-lab03-orch-91a); with it, prepare completed. The deployed agent is unchanged: its baseline model is the same deployment through AZURE_AI_MODEL_DEPLOYMENT_NAME.",
+  "builtin.task_level_rubric on the registered dataset (column test_case_rubric) passed prepare, then the baseline candidate's evaluation failed within about a minute on 3A and 3D (candidate_evaluation_failed); the job gives no further detail (cause UNVERIFIED).",
+  "builtin.task_completion (the evaluator HC-1 succeeded with) passed prepare and the baseline evaluation started, so R1 uses it. It judges the query, the response and the tool definitions, with no per-row gold, so the optimizer ranks candidates by a task-completion judgement; the gate decision stays with the repository's exact ticket scorer on development (score.py)."
+ ],
+ "rubric_check_runs": {
+  "what": "Evaluation runs through the eval API (not the optimizer) of the per-row rubric evaluations, started 15 December 23:19 UTC, as a check that builtin.task_level_rubric with an explicit mapping (rubric_dimensions: {{item.test_case_rubric}}) works outside the optimizer. Each run invokes the agent once per optimizer row.",
+  "3A": {
+   "eval_id": "eval_d6413b66116c4ae8a4a6a9d1a46679ce",
+   "eval": "t91-3a-rubric",
+   "run_id": "evalrun_7140a24ffa0a40d69106930723abee0d",
+   "result": {
+    "status": "completed",
+    "result_counts": {
+     "errored": 0,
+     "failed": 18,
+     "passed": 27,
+     "skipped": 0,
+     "total": 45
+    },
+    "duration": "PT23M14.4362195S",
+    "target_latency_ms": {
+     "p50_ms": 26286.66,
+     "p95_ms": 52642.53,
+     "sample_count": 45
+    },
+    "agent_version": "3",
+    "per_model_usage": [
+     {
+      "model_name": "fsi-lab03-orch-91a",
+      "invocation_count": 45,
+      "total_tokens": 189020,
+      "prompt_tokens": 174459,
+      "completion_tokens": 14561,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_agent_target",
+      "invocation_count": 45,
+      "total_tokens": 647556,
+      "prompt_tokens": 641846,
+      "completion_tokens": 5710,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_evaluation",
+      "invocation_count": 45,
+      "total_tokens": 189020,
+      "prompt_tokens": 174459,
+      "completion_tokens": 14561,
+      "cached_tokens": 0
+     }
+    ],
+    "row_passes_when": "every rubric dimension of the row passes",
+    "dimensions": {
+     "flags": {
+      "pass": 44,
+      "fail": 1,
+      "other": 0
+     },
+     "queue": {
+      "pass": 45,
+      "fail": 0,
+      "other": 0
+     },
+     "release_decision": {
+      "pass": 41,
+      "fail": 4,
+      "other": 0
+     },
+     "transaction_<i>": {
+      "pass": 62,
+      "fail": 36,
+      "other": 0
+     },
+     "used_tools": {
+      "pass": 45,
+      "fail": 0,
+      "other": 0
+     }
+    }
+   }
+  },
+  "3D": {
+   "eval_id": "eval_dadb1542d32a43b69b4e4f629474509c",
+   "eval": "t91-3d-rubric",
+   "run_id": "evalrun_7592d91425ec4ef2b9723828e2b1a005",
+   "result": {
+    "status": "completed",
+    "result_counts": {
+     "errored": 0,
+     "failed": 7,
+     "passed": 43,
+     "skipped": 0,
+     "total": 50
+    },
+    "duration": "PT39M25.4928007S",
+    "target_latency_ms": {
+     "p50_ms": 23976.4,
+     "p95_ms": 184467.85,
+     "sample_count": 50
+    },
+    "agent_version": "3",
+    "per_model_usage": [
+     {
+      "model_name": "fsi-lab03-orch-91a",
+      "invocation_count": 50,
+      "total_tokens": 178661,
+      "prompt_tokens": 165966,
+      "completion_tokens": 12695,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_agent_target",
+      "invocation_count": 50,
+      "total_tokens": 741088,
+      "prompt_tokens": 734936,
+      "completion_tokens": 6152,
+      "cached_tokens": 0
+     },
+     {
+      "model_name": "azure_ai_evaluation",
+      "invocation_count": 50,
+      "total_tokens": 178661,
+      "prompt_tokens": 165966,
+      "completion_tokens": 12695,
+      "cached_tokens": 0
+     }
+    ],
+    "row_passes_when": "every rubric dimension of the row passes",
+    "dimensions": {
+     "appetite_advisory": {
+      "pass": 19,
+      "fail": 6,
+      "other": 0
+     },
+     "codes": {
+      "pass": 44,
+      "fail": 6,
+      "other": 0
+     },
+     "flags": {
+      "pass": 45,
+      "fail": 5,
+      "other": 0
+     },
+     "queue": {
+      "pass": 44,
+      "fail": 6,
+      "other": 0
+     },
+     "release_decision": {
+      "pass": 50,
+      "fail": 0,
+      "other": 0
+     },
+     "used_tools": {
+      "pass": 45,
+      "fail": 5,
+      "other": 0
+     }
+    }
+   }
+  }
+ },
+ "jobs": [
+  {
+   "job_id": "opt_a6610309a5dd486d941deceaa0b32399",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "local file (CLI sent the query column only, inline)",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_f7bfe10d689d4305816e6012270dcd62",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_7149865208174f16b5b24e6b1bc05a6f",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_completion",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_3d765d7bf09c4d818a888671ecbeb106",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": null,
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "run_optimization",
+   "failed_after_seconds": 58,
+   "service_note": "- Event 1: Baseline cand_opt_3d765d7bf09c4d818a888671ecbeb106_0000: Did not complete (candidate_evaluation_failed). Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors.",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_2f7d9ed2657540d685f2fd6a43c44687",
+   "lab": "3D",
+   "role": "probe",
+   "agent": "fsi-lab03d-agent-91a",
+   "agent_version": "1",
+   "dataset": "registered t91-opt-3d:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": null,
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "prepare_for_optimization",
+   "failed_after_seconds": 1,
+   "service_note": null,
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_cedce74dea4543d59e83a782432331de",
+   "lab": "3D",
+   "role": "probe",
+   "agent": "fsi-lab03d-agent-91a",
+   "agent_version": "1",
+   "dataset": "registered t91-opt-3d:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "run_optimization",
+   "failed_after_seconds": 44,
+   "service_note": "- Event 1: Baseline cand_opt_cedce74dea4543d59e83a782432331de_0000: Did not complete (candidate_evaluation_failed). Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors.",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_0adc1548d6ba4ce29af66adef51633a7",
+   "lab": "3A",
+   "role": "probe",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_level_rubric",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "failed",
+   "failed_stage": "run_optimization",
+   "failed_after_seconds": 54,
+   "service_note": "- Event 1: Baseline cand_opt_0adc1548d6ba4ce29af66adef51633a7_0000: Did not complete (candidate_evaluation_failed). Candidate evaluation could not complete. Check the evaluation run for evaluator or simulation errors.",
+   "error": {
+    "code": "optimization_failed",
+    "message": "Optimization could not complete."
+   }
+  },
+  {
+   "job_id": "opt_6216c64a1cd44d29b2554b42f6d4a9c0",
+   "lab": "3D",
+   "role": "R1 job",
+   "agent": "fsi-lab03d-agent-91a",
+   "agent_version": "1",
+   "dataset": "registered t91-opt-3d:1.0",
+   "evaluator": "builtin.task_completion",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "succeeded",
+   "failed_stage": null,
+   "failed_after_seconds": null,
+   "service_note": null,
+   "error": null
+  },
+  {
+   "job_id": "opt_0633003d60a34392b08669d8764c0bfa",
+   "lab": "3A",
+   "role": "R1 job",
+   "agent": "fsi-lab03a-agent-91a",
+   "agent_version": "3",
+   "dataset": "registered t91-opt-3a:1.0",
+   "evaluator": "builtin.task_completion",
+   "model_search_space": [
+    "fsi-lab03-orch-91a",
+    "fsi-lab03-optmodel-91a"
+   ],
+   "baseline_model_in_request": "fsi-lab03-orch-91a",
+   "max_candidates": 3,
+   "status_when_recorded": "succeeded",
+   "failed_stage": null,
+   "failed_after_seconds": null,
+   "service_note": null,
+   "error": null
+  }
+ ],
+ "r1_results": {
+  "3A": {
+   "job_id": "opt_0633003d60a34392b08669d8764c0bfa",
+   "status": "succeeded",
+   "candidate_summary": {
+    "completed_candidate_count": 3,
+    "baseline_id": "cand_opt_0633003d60a34392b08669d8764c0bfa_0000",
+    "best_id": "cand_opt_0633003d60a34392b08669d8764c0bfa_0001",
+    "baseline_score": 0.642158,
+    "best_score": 0.6529186666666666
+   },
+   "token_usage": [
+    {
+     "stage": "agent",
+     "input_tokens": 3459904,
+     "output_tokens": 26402,
+     "total_tokens": 3486306,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "input_tokens": 1115157,
+     "output_tokens": 31185,
+     "total_tokens": 1146342,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "fsi-lab03-orch-91a",
+     "input_tokens": 4028334,
+     "output_tokens": 67602,
+     "total_tokens": 4095936,
+     "cached_tokens": 472832,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "optimization",
+     "model": "fsi-lab03-optmodel-91a",
+     "input_tokens": 47840,
+     "output_tokens": 4710,
+     "total_tokens": 52550,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    }
+   ],
+   "latency_metrics": [
+    {
+     "stage": "agent",
+     "avg_latency_ms": 30805,
+     "call_count": 207
+    }
+   ],
+   "termination_reason": "completed",
+   "candidates": [
+    {
+     "candidate_id": "cand_opt_0633003d60a34392b08669d8764c0bfa_0000",
+     "name": "baseline",
+     "status": "completed",
+     "mutations": [],
+     "score": 0.642158,
+     "evaluator_scores": {
+      "task_completion": 0.6
+     },
+     "avg_tokens": 15129.755555555555,
+     "avg_latency_ms": 29450,
+     "estimated_cost_usd": 0.53309925,
+     "estimated_cost_per_task_usd": 0.01184665,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_b40f10087f05464da2207bd4800dc2af"
+    },
+    {
+     "candidate_id": "cand_opt_0633003d60a34392b08669d8764c0bfa_0001",
+     "name": "candidate_1",
+     "status": "completed",
+     "mutations": [
+      "tools"
+     ],
+     "score": 0.6529186666666666,
+     "evaluator_scores": {
+      "task_completion": 0.711111
+     },
+     "avg_tokens": 16442.0,
+     "avg_latency_ms": 29717,
+     "estimated_cost_usd": 0.5325554999999998,
+     "estimated_cost_per_task_usd": 0.012679892857142853,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_b3ddb34bc7b94bfebb3a428d1510f459"
+    },
+    {
+     "candidate_id": "cand_opt_0633003d60a34392b08669d8764c0bfa_0002",
+     "name": "candidate_2",
+     "status": "completed",
+     "mutations": [
+      "instructions"
+     ],
+     "score": 0.651408,
+     "evaluator_scores": {
+      "task_completion": 0.8
+     },
+     "avg_tokens": 18044.533333333333,
+     "avg_latency_ms": 31055,
+     "estimated_cost_usd": 0.5849759999999999,
+     "estimated_cost_per_task_usd": 0.013928,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_51825f0599ff494c879595787a617513"
+    },
+    {
+     "candidate_id": "cand_opt_0633003d60a34392b08669d8764c0bfa_0003",
+     "name": "candidate_3",
+     "status": "completed",
+     "mutations": [
+      "tools"
+     ],
+     "score": 0.6307222222222222,
+     "evaluator_scores": {
+      "task_completion": 0.777778
+     },
+     "avg_tokens": 17584.977777777778,
+     "avg_latency_ms": 30274,
+     "estimated_cost_usd": 0.572409,
+     "estimated_cost_per_task_usd": 0.013628785714285713,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_05ffab241e8649e49cb7063f72c5ba7c"
+    }
+   ]
+  },
+  "3D": {
+   "job_id": "opt_6216c64a1cd44d29b2554b42f6d4a9c0",
+   "status": "succeeded",
+   "candidate_summary": {
+    "completed_candidate_count": 3,
+    "baseline_id": "cand_opt_6216c64a1cd44d29b2554b42f6d4a9c0_0000",
+    "best_id": "cand_opt_6216c64a1cd44d29b2554b42f6d4a9c0_0000",
+    "baseline_score": 0.8367266,
+    "best_score": 0.8367266
+   },
+   "token_usage": [
+    {
+     "stage": "agent",
+     "input_tokens": 3499777,
+     "output_tokens": 28257,
+     "total_tokens": 3528034,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "input_tokens": 1125718,
+     "output_tokens": 32477,
+     "total_tokens": 1158195,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "fsi-lab03-orch-91a",
+     "input_tokens": 3343145,
+     "output_tokens": 50402,
+     "total_tokens": 3393547,
+     "cached_tokens": 302336,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "optimization",
+     "model": "fsi-lab03-optmodel-91a",
+     "input_tokens": 40300,
+     "output_tokens": 4338,
+     "total_tokens": 44638,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    }
+   ],
+   "latency_metrics": [
+    {
+     "stage": "agent",
+     "avg_latency_ms": 45018,
+     "call_count": 229
+    }
+   ],
+   "termination_reason": "completed",
+   "candidates": [
+    {
+     "candidate_id": "cand_opt_6216c64a1cd44d29b2554b42f6d4a9c0_0000",
+     "name": "baseline",
+     "status": "completed",
+     "mutations": [],
+     "score": 0.8367266,
+     "evaluator_scores": {
+      "task_completion": 0.72
+     },
+     "avg_tokens": 13876.08,
+     "avg_latency_ms": 41344,
+     "estimated_cost_usd": 0.540948,
+     "estimated_cost_per_task_usd": 0.010818959999999999,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_f73d4b74991047bfab7d1dad30d91d24"
+    },
+    {
+     "candidate_id": "cand_opt_6216c64a1cd44d29b2554b42f6d4a9c0_0001",
+     "name": "candidate_1",
+     "status": "completed",
+     "mutations": [
+      "tools"
+     ],
+     "score": 0.8204168,
+     "evaluator_scores": {
+      "task_completion": 0.74
+     },
+     "avg_tokens": 18134.448979591838,
+     "avg_latency_ms": 48645,
+     "estimated_cost_usd": 0.6379590000000002,
+     "estimated_cost_per_task_usd": 0.013868673913043483,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_f47ce4536ae74a418be18605eb4926b7"
+    },
+    {
+     "candidate_id": "cand_opt_6216c64a1cd44d29b2554b42f6d4a9c0_0002",
+     "name": "candidate_2",
+     "status": "completed",
+     "mutations": [
+      "model"
+     ],
+     "score": 0.793524,
+     "evaluator_scores": {
+      "task_completion": 0.68
+     },
+     "avg_tokens": 14055.34,
+     "avg_latency_ms": 41091,
+     "estimated_cost_usd": 1.6781975,
+     "estimated_cost_per_task_usd": 0.035706329787234044,
+     "cost_models": [
+      "gpt-5.4"
+     ],
+     "eval_run_id": "evalrun_240282017ece4db0890180b1711d326f"
+    },
+    {
+     "candidate_id": "cand_opt_6216c64a1cd44d29b2554b42f6d4a9c0_0003",
+     "name": "candidate_3",
+     "status": "completed",
+     "mutations": [
+      "tools"
+     ],
+     "score": 0.8106422000000001,
+     "evaluator_scores": {
+      "task_completion": 0.76
+     },
+     "avg_tokens": 16385.88,
+     "avg_latency_ms": 42903,
+     "estimated_cost_usd": 0.593457,
+     "estimated_cost_per_task_usd": 0.012626744680851064,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_7e8a9de0c64143d5b164dc73ee4b2c08"
+    }
+   ]
+  },
+  "3B": {
+   "job_id": "opt_f69bb65833d142e7ab9779c72101ba41",
+   "status": "succeeded",
+   "candidate_summary": {
+    "completed_candidate_count": 3,
+    "baseline_id": "cand_opt_f69bb65833d142e7ab9779c72101ba41_0000",
+    "best_id": "cand_opt_f69bb65833d142e7ab9779c72101ba41_0003",
+    "baseline_score": 0.4976045,
+    "best_score": 0.525,
+    "latest_promoted_candidate": {
+     "promoted_at": 1797432479,
+     "promoted_agent": {
+      "type": "agent_reference",
+      "name": "fsi-lab03b-agent-91a",
+      "version": "1"
+     }
+    }
+   },
+   "token_usage": [
+    {
+     "stage": "agent",
+     "input_tokens": 2403477,
+     "output_tokens": 21529,
+     "total_tokens": 2425006,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "input_tokens": 871276,
+     "output_tokens": 28275,
+     "total_tokens": 899551,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "fsi-lab03-orch-91a",
+     "input_tokens": 2116642,
+     "output_tokens": 40446,
+     "total_tokens": 2157088,
+     "cached_tokens": 231168,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "optimization",
+     "model": "fsi-lab03-optmodel-91a",
+     "input_tokens": 33436,
+     "output_tokens": 4923,
+     "total_tokens": 38359,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    }
+   ],
+   "latency_metrics": [
+    {
+     "stage": "agent",
+     "avg_latency_ms": 30024,
+     "call_count": 190
+    }
+   ],
+   "termination_reason": "completed",
+   "candidates": [
+    {
+     "candidate_id": "cand_opt_f69bb65833d142e7ab9779c72101ba41_0000",
+     "name": "baseline",
+     "status": "completed",
+     "mutations": [],
+     "score": 0.4976045,
+     "evaluator_scores": {
+      "task_completion": 0.025
+     },
+     "avg_tokens": 10462.35,
+     "avg_latency_ms": 28918,
+     "estimated_cost_usd": 0.32917425000000006,
+     "estimated_cost_per_task_usd": 0.008229356250000002,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_fe72fb31bd47474bab442afa92d96c86"
+    },
+    {
+     "candidate_id": "cand_opt_f69bb65833d142e7ab9779c72101ba41_0001",
+     "name": "candidate_1",
+     "status": "completed",
+     "mutations": [
+      "tools"
+     ],
+     "score": 0.5206252499999999,
+     "evaluator_scores": {
+      "task_completion": 0.1
+     },
+     "avg_tokens": 14683.5,
+     "avg_latency_ms": 28674,
+     "estimated_cost_usd": 0.4313317499999999,
+     "estimated_cost_per_task_usd": 0.011657614864864862,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_9b031fa6f6374b25a3fe78a297e8ab08"
+    },
+    {
+     "candidate_id": "cand_opt_f69bb65833d142e7ab9779c72101ba41_0002",
+     "name": "candidate_2",
+     "status": "completed",
+     "mutations": [
+      "model",
+      "tools"
+     ],
+     "score": 0.5163545,
+     "evaluator_scores": {
+      "task_completion": 0.025
+     },
+     "avg_tokens": 14917.65,
+     "avg_latency_ms": 32881,
+     "estimated_cost_usd": 1.4356225,
+     "estimated_cost_per_task_usd": 0.038800608108108106,
+     "cost_models": [
+      "gpt-5.4"
+     ],
+     "eval_run_id": "evalrun_047df23facc64729b06167a5b32c1035"
+    },
+    {
+     "candidate_id": "cand_opt_f69bb65833d142e7ab9779c72101ba41_0003",
+     "name": "candidate_3",
+     "status": "completed",
+     "mutations": [
+      "model"
+     ],
+     "score": 0.525,
+     "evaluator_scores": {
+      "task_completion": 0.125
+     },
+     "avg_tokens": 11305.25,
+     "avg_latency_ms": 30262,
+     "estimated_cost_usd": 1.0151450000000002,
+     "estimated_cost_per_task_usd": 0.029857205882352945,
+     "cost_models": [
+      "gpt-5.4"
+     ],
+     "eval_run_id": "evalrun_601b7128ba54449d9b8ac86ff8c0ffdf"
+    }
+   ]
+  },
+  "3C": {
+   "job_id": "opt_21ff1910642e4b2c9fd0d9415b5183fe",
+   "status": "succeeded",
+   "candidate_summary": {
+    "completed_candidate_count": 3,
+    "baseline_id": "cand_opt_21ff1910642e4b2c9fd0d9415b5183fe_0000",
+    "best_id": "cand_opt_21ff1910642e4b2c9fd0d9415b5183fe_0002",
+    "baseline_score": 0.7926664,
+    "best_score": 0.8224996
+   },
+   "token_usage": [
+    {
+     "stage": "agent",
+     "input_tokens": 1378252,
+     "output_tokens": 31692,
+     "total_tokens": 1409944,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "gpt-5.4-mini-2026-03-17",
+     "input_tokens": 537953,
+     "output_tokens": 18151,
+     "total_tokens": 556104,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "evaluation",
+     "model": "fsi-lab03-orch-91a",
+     "input_tokens": 1276265,
+     "output_tokens": 26483,
+     "total_tokens": 1302748,
+     "cached_tokens": 111360,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    },
+    {
+     "stage": "optimization",
+     "model": "fsi-lab03-optmodel-91a",
+     "input_tokens": 32020,
+     "output_tokens": 4532,
+     "total_tokens": 36552,
+     "cached_tokens": 0,
+     "cache_creation_tokens": 0,
+     "reasoning_tokens": 0
+    }
+   ],
+   "latency_metrics": [
+    {
+     "stage": "agent",
+     "avg_latency_ms": 35044,
+     "call_count": 121
+    }
+   ],
+   "termination_reason": "completed",
+   "candidates": [
+    {
+     "candidate_id": "cand_opt_21ff1910642e4b2c9fd0d9415b5183fe_0000",
+     "name": "baseline",
+     "status": "completed",
+     "mutations": [],
+     "score": 0.7926664,
+     "evaluator_scores": {
+      "task_completion": 0.36
+     },
+     "avg_tokens": 9866.08,
+     "avg_latency_ms": 30243,
+     "estimated_cost_usd": 0.19666275000000003,
+     "estimated_cost_per_task_usd": 0.00786651,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_99fa5ab895cf4fd7b0e2ba9732f98880"
+    },
+    {
+     "candidate_id": "cand_opt_21ff1910642e4b2c9fd0d9415b5183fe_0001",
+     "name": "candidate_1",
+     "status": "completed",
+     "mutations": [
+      "model"
+     ],
+     "score": 0.8203332,
+     "evaluator_scores": {
+      "task_completion": 0.36
+     },
+     "avg_tokens": 10606.64,
+     "avg_latency_ms": 40110,
+     "estimated_cost_usd": 0.637175,
+     "estimated_cost_per_task_usd": 0.028962500000000002,
+     "cost_models": [
+      "gpt-5.4"
+     ],
+     "eval_run_id": "evalrun_62dc10e1790b4ba7a7b99a93d4fd8d9c"
+    },
+    {
+     "candidate_id": "cand_opt_21ff1910642e4b2c9fd0d9415b5183fe_0002",
+     "name": "candidate_2",
+     "status": "completed",
+     "mutations": [
+      "instructions"
+     ],
+     "score": 0.8224996,
+     "evaluator_scores": {
+      "task_completion": 0.48
+     },
+     "avg_tokens": 12994.28,
+     "avg_latency_ms": 31205,
+     "estimated_cost_usd": 0.22150575,
+     "estimated_cost_per_task_usd": 0.010068443181818182,
+     "cost_models": [
+      "gpt-5.4-mini"
+     ],
+     "eval_run_id": "evalrun_6c4f99989458464798615dc6deba4af9"
+    },
+    {
+     "candidate_id": "cand_opt_21ff1910642e4b2c9fd0d9415b5183fe_0003",
+     "name": "candidate_3",
+     "status": "completed",
+     "mutations": [
+      "model",
+      "instructions"
+     ],
+     "score": 0.8091652,
+     "evaluator_scores": {
+      "task_completion": 0.44
+     },
+     "avg_tokens": 13153.76,
+     "avg_latency_ms": 36013,
+     "estimated_cost_usd": 0.9419475,
+     "estimated_cost_per_task_usd": 0.042815795454545454,
+     "cost_models": [
+      "gpt-5.4"
+     ],
+     "eval_run_id": "evalrun_736ef9d840164c8e91e82ac5a1649078"
+    }
+   ]
+  }
+ }
+}

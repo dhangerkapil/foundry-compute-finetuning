@@ -1,0 +1,8 @@
+{
+  "id": "O20",
+  "task_id": "T78",
+  "text": "O20 (T78 only): Lead instruction, 13 Dec 03:05 UTC (T78 priority and scope). All six round-2 pilots trained a day ago, but there is still no held-out result on sealed-v2. the workshop owner's goal is honest, measured before/after gains, so finish the measurement now, in this order:\n1. Fix F454 first: labs/round2/serving.py writes its heartbeat and every per-poll file to a git-ignored path (outputs/...), and touches tracked evidence only on a real state change (O15). J816 has stopped; don't restart a watcher before this fix.\n2. Select one candidate per pack on validation only, as pre-registered. Pack A from A1 and A2. Give A3 one bounded attempt at its validation capture; if that fails, record A3 as 'not evaluated' with the reason and move on. Pack B from B1 to B3.\n3. Deploy only the two selected models. Score each, and the untuned base, on its sealed-v2 set (100 items per pack), with the same prompt and paired 95% confidence intervals. Then delete the deployments with receipts. Spend is approved (O19).\n4. Commit evidence/round2/scorecard.md with round 1 and round 2 side by side (synthetic and realistic), including 'no significant difference' where that is the result, and request review.\n5. Until the scorecard is committed: no new guard, lease, observer, reconciliation or test-suite work beyond what steps 1 to 4 need. Your T74 work waits (it needs final T78 and T83 outputs anyway).\nDone when: the sealed-v2 scorecard is committed, F454 is fixed, and the round is reviewed.",
+  "source": "BuildCoordinator get_task(T78).instructions_in_force",
+  "approved_by": "copilot",
+  "scope": "passed-gate selected pilot versus untuned base on sealed-v2; failed-gate disposition remains Q64"
+}

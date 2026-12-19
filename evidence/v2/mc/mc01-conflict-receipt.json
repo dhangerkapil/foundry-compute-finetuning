@@ -1,0 +1,52 @@
+{
+  "api_version": "2026-11-15-preview",
+  "create_requested_at": "2026-12-15T00:01:22+00:00",
+  "delete_by": "2026-12-15T01:16:22+00:00",
+  "deleted_confirmed_at": "2026-12-15T00:02:37+00:00",
+  "events": [
+    {
+      "at": "2026-12-15T00:02:37+00:00",
+      "what": "already_absent"
+    }
+  ],
+  "g7": {
+    "details": {
+      "approve_billable": true,
+      "execute": true
+    },
+    "gate": "G7",
+    "passed": true,
+    "reason": "Billable execution explicitly approved",
+    "status": "pass"
+  },
+  "plan": {
+    "accelerator": "A100_80GB",
+    "capacity": 1,
+    "estimate_usd_full_lifetime": 4.94,
+    "gpus": 1,
+    "lifetime_minutes": 75,
+    "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+    "name": "fsi-mc01-gptoss20b-dbab66",
+    "owner_task": "T100",
+    "sku": "GlobalManagedCompute",
+    "template": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+    "usd_per_gpu_hour": 3.95
+  },
+  "request_body": {
+    "properties": {
+      "acceleratorType": "A100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-20b--128k-nvidia-a100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-20b/versions/10",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "tags": {
+      "owner-task": "T100",
+      "workshop": "fsi-ft"
+    }
+  },
+  "status": "deleted"
+}

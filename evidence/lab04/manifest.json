@@ -1,0 +1,778 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-12T00:10:56+00:00",
+  "status": "measured_after_only",
+  "task": "T75",
+  "run_key": "t75-retry1",
+  "attempts": [
+    {
+      "run_key": "t75",
+      "job_id": "ftjob-01027c3d0dd14a3eadbc219497c7cf3a",
+      "status": "failed",
+      "billed_job_hours": 0.0,
+      "fine_tuned_model": null,
+      "status_source": "t75/training-status.json",
+      "accounting_source": "t75/accounting-summary.json"
+    },
+    {
+      "run_key": "t75-retry1",
+      "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+      "status": "succeeded",
+      "billed_job_hours": 1.25,
+      "fine_tuned_model": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+      "status_source": "t75-retry1/report-status.json",
+      "accounting_source": "t75-retry1/accounting-summary.json"
+    }
+  ],
+  "authorized_no_base_run_keys": [
+    "t75",
+    "t75-retry1"
+  ],
+  "fixture": false,
+  "human_gold": false,
+  "n": 20,
+  "cohorts": {
+    "synthetic": 10,
+    "realistic": 10
+  },
+  "expected_evaluation_contract": {
+    "base_model": "MAI-Code-1.1-Flash",
+    "base_version": "2026-09-15",
+    "dataset_sha256": "fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e",
+    "grader_sha256": "372152da5919cdcbadb5fc6dcffedc118bf71c878c73a0b7b283eb0fed94917a",
+    "options": {
+      "max_completion_tokens": 4096
+    },
+    "prompt_sha256": "8963b85e013f01c3181df86497ed71111a280586996b51eedcc86a09c75070f7",
+    "sample_count": 20,
+    "status": "expected configuration, not execution evidence"
+  },
+  "training_job": "ftjob-e2c79e98a86149efbf52a1795260b782",
+  "training_status": "succeeded",
+  "model_config": {
+    "model_id": "MAI-Code-1.1-Flash",
+    "version": "2026-09-15",
+    "technique": "rft",
+    "training_tier": "Developer",
+    "format": "Microsoft",
+    "technique_evidence": "evidence/lab04/v3-developer-tier-wire.json",
+    "training_model": "MAI-Code-1.1-Flash-2026-09-15",
+    "method_type": "reinforcement",
+    "training_type_wire": "developerTier"
+  },
+  "requested_hyperparameters": {
+    "batch_size": 4,
+    "n_epochs": 1,
+    "learning_rate_multiplier": 1.0,
+    "compute_multiplier": 1.0,
+    "eval_interval": 1,
+    "eval_samples": 1
+  },
+  "data_sha256": {
+    "train.jsonl": "82655205438d2e7f8a6592af4e880c8b4febb60b444a8aa5a94d60b545188827",
+    "validation.jsonl": "60cb0e1895059284fd6266addd6797e7913ae1be31621db0524c2320ce82742e",
+    "test.jsonl": "fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e",
+    "realistic.jsonl": "d58002e77b900dc0ec19234a27f0654d35ff5e53473c98cebfd08c67e316b365",
+    "probe_train.jsonl": "2d4c4550db32179dc0843f4162b463a747b1784b69ee601eada3d0f1d3765a94"
+  },
+  "prepared_sha256": {
+    "train.jsonl": "a030500b380902e4d7981cf8b190e7b0507c6182a5cd788d019d4c651db42f32",
+    "validation.jsonl": "2e173509d5e338b0a9d12cd4493d32708ff8e9cc53f04a547708a7e39fd62848"
+  },
+  "grader_sha256": "d8c629ce3731c408fa0a4221c8996eb365b9be1784b9d023ac810b611da4854a",
+  "service_telemetry": "t75-retry1/telemetry.json",
+  "base": {
+    "deployed": false,
+    "score": null,
+    "reason": "Earlier admitted-serving attempts rejected; only t75 and the Q34 corrected t75-retry1 authorize a telemetry-only reference."
+  },
+  "evaluations": {
+    "tuned": {
+      "model": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+      "version": null,
+      "deployment": "fsi-lab04-tuned-t75-retry1a-globalstandard",
+      "cohorts": {
+        "all": {
+          "n": 20,
+          "passed": 20,
+          "pass_at_1": 1.0,
+          "wilson_ci95": [
+            0.8388748419471806,
+            1
+          ],
+          "request_errors": 0
+        },
+        "synthetic": {
+          "n": 10,
+          "passed": 10,
+          "pass_at_1": 1.0,
+          "wilson_ci95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "request_errors": 0
+        },
+        "realistic": {
+          "n": 10,
+          "passed": 10,
+          "pass_at_1": 1.0,
+          "wilson_ci95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "request_errors": 0
+        }
+      },
+      "source": "t75-retry1/tuned.json"
+    },
+    "frontier": {
+      "model": "gpt-6-astra",
+      "version": "2026-09-03",
+      "deployment": "gpt-6-astra",
+      "cohorts": {
+        "all": {
+          "n": 20,
+          "passed": 20,
+          "pass_at_1": 1.0,
+          "wilson_ci95": [
+            0.8388748419471806,
+            1
+          ],
+          "request_errors": 0
+        },
+        "synthetic": {
+          "n": 10,
+          "passed": 10,
+          "pass_at_1": 1.0,
+          "wilson_ci95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "request_errors": 0
+        },
+        "realistic": {
+          "n": 10,
+          "passed": 10,
+          "pass_at_1": 1.0,
+          "wilson_ci95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "request_errors": 0
+        }
+      },
+      "source": "t75-retry1/frontier.json"
+    }
+  },
+  "paired_comparisons": null,
+  "significance": "No paired base-versus-tuned significance test is possible.",
+  "serving": {
+    "at": "2026-12-12T00:03:39+00:00",
+    "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+    "final_model": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+    "attempts": [
+      {
+        "sku": "GlobalStandard",
+        "ready": true
+      }
+    ],
+    "tuned": {
+      "items": 20,
+      "passed": 20,
+      "request_errors": 0
+    },
+    "frontier": {
+      "items": 20,
+      "passed": 20,
+      "request_errors": 0
+    },
+    "status": "scored",
+    "cleanup": [
+      {
+        "name": "fsi-lab04-tuned-t75-retry1a-globalstandard",
+        "status": "deleted",
+        "at": "2026-12-12T00:09:31+00:00",
+        "confirmation": {
+          "at": "2026-12-12T00:09:29+00:00",
+          "method": "GET",
+          "path": "/deployments/fsi-lab04-tuned-t75-retry1a-globalstandard",
+          "status_code": 404,
+          "request": null,
+          "response": {
+            "error": {
+              "code": "NotFound",
+              "message": "Specified resource '/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab04-tuned-t75-retry1a-globalstandard' cannot be found."
+            }
+          }
+        },
+        "inventory_confirmation": {
+          "at": "2026-12-12T00:09:31+00:00",
+          "method": "GET",
+          "path": "/deployments",
+          "status_code": 200,
+          "request": null,
+          "response": {
+            "value": [
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/gpt-6-astra",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "gpt-6-astra",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 1000
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI",
+                    "name": "gpt-6-astra",
+                    "version": "2026-09-03"
+                  },
+                  "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
+                  "currentCapacity": 1000,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true",
+                    "responses": "true",
+                    "agentsV2": "true",
+                    "assistants": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 1000
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 1000000
+                    }
+                  ]
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-11-15T03:15:51.706198Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-11-15T03:15:51.706198Z"
+                },
+                "etag": "\"a86e3fe0-9a54-4636-9cae-4c0bb2749688\""
+              },
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab00-oss120b-b77a",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "fsi-lab00-oss120b-b77a",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 1000
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI-OSS",
+                    "name": "gpt-oss-120b",
+                    "version": "1"
+                  },
+                  "versionUpgradeOption": "OnceNewDefaultVersionAvailable",
+                  "currentCapacity": 1000,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true",
+                    "agentsV2": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 1000
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 1000000
+                    }
+                  ]
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-12-10T23:23:20.6124163Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-12-11T08:06:19.8203734Z"
+                },
+                "etag": "\"1f3f0758-bfb0-4eb8-8c0f-d316da7dca14\"",
+                "tags": {
+                  "workshop": "fsi-ft"
+                }
+              },
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab00-tuned-b77a",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "fsi-lab00-tuned-b77a",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 100
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI-OSS",
+                    "name": "gpt-oss-20b-11.ft-95c693a9b1ce4e969a2004f371869fa8-fsi-lab00-sft-b77a"
+                  },
+                  "versionUpgradeOption": "NoAutoUpgrade",
+                  "currentCapacity": 100,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 100
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 100000
+                    }
+                  ],
+                  "headerOverrides": {
+                    "azureml-maas-model": "azureml://registries/azureml-openaioss-ft-eastus2/models/rp-d008979f665366830fb9a639390f6678/versions/1",
+                    "x-ms-model-mesh-model-name": "gpt-oss-20b"
+                  }
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-12-11T03:20:12.5437752Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-12-11T03:20:12.5437752Z"
+                },
+                "etag": "\"32ddaec0-2013-4a3a-a60b-60482fa04b2f\"",
+                "tags": {
+                  "workshop": "fsi-ft"
+                }
+              },
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab01-a-extract-6a01",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "fsi-lab01-a-extract-6a01",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 100
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI-OSS",
+                    "name": "gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01"
+                  },
+                  "versionUpgradeOption": "NoAutoUpgrade",
+                  "currentCapacity": 100,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 100
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 100000
+                    }
+                  ],
+                  "headerOverrides": {
+                    "azureml-maas-model": "azureml://registries/azureml-openaioss-ft-eastus2/models/rp-78be7cf1e91866f63bded16efde37f4a/versions/1",
+                    "x-ms-model-mesh-model-name": "gpt-oss-20b"
+                  }
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-12-11T13:11:43.3012542Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-12-11T13:11:43.3012542Z"
+                },
+                "etag": "\"343463a4-1a5a-4ff8-95a8-f4bdc88fc11e\"",
+                "tags": {
+                  "workshop": "fsi-ft"
+                }
+              },
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab02-a-code-6a01",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "fsi-lab02-a-code-6a01",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 100
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI-OSS",
+                    "name": "gpt-oss-20b-11.ft-19daead453bb447cb7eb132a94034f49-fsi-lab02-a-code-6a01"
+                  },
+                  "versionUpgradeOption": "NoAutoUpgrade",
+                  "currentCapacity": 100,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 100
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 100000
+                    }
+                  ],
+                  "headerOverrides": {
+                    "azureml-maas-model": "azureml://registries/azureml-openaioss-ft-eastus2/models/rp-81b35a7fce0c10cecc58b780439cc606/versions/1",
+                    "x-ms-model-mesh-model-name": "gpt-oss-20b"
+                  }
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-12-11T13:15:10.9020228Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-12-11T14:09:37.1177045Z"
+                },
+                "etag": "\"8e650c68-39a7-4e3d-b0b5-b83a54260d5c\"",
+                "tags": {
+                  "workshop": "fsi-ft"
+                }
+              },
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab01-b-extract-6a01",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "fsi-lab01-b-extract-6a01",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 100
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI-OSS",
+                    "name": "gpt-oss-20b-11.ft-52e2ec6b722a4277ab8a9c2fbfabedee-fsi-lab01-b-extract-6a01"
+                  },
+                  "versionUpgradeOption": "NoAutoUpgrade",
+                  "currentCapacity": 100,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 100
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 100000
+                    }
+                  ],
+                  "headerOverrides": {
+                    "azureml-maas-model": "azureml://registries/azureml-openaioss-ft-eastus2/models/rp-a460ff58060a24d53e1dabc350e94fa7/versions/1",
+                    "x-ms-model-mesh-model-name": "gpt-oss-20b"
+                  }
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-12-11T13:16:18.1176094Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-12-11T13:16:18.1176094Z"
+                },
+                "etag": "\"00bcf339-71cc-485e-bb11-c8b01399fbf7\"",
+                "tags": {
+                  "workshop": "fsi-ft"
+                }
+              },
+              {
+                "id": "/subscriptions/[REDACTED]/resourceGroups/[REDACTED]/providers/Microsoft.CognitiveServices/accounts/[REDACTED]/deployments/fsi-lab02-b-code-6a01",
+                "type": "Microsoft.CognitiveServices/accounts/[REDACTED]",
+                "name": "fsi-lab02-b-code-6a01",
+                "sku": {
+                  "name": "GlobalStandard",
+                  "capacity": 100
+                },
+                "properties": {
+                  "model": {
+                    "format": "OpenAI-OSS",
+                    "name": "gpt-oss-20b-11.ft-dd72bef27ddf4418b98e129bc281833a-fsi-lab02-b-code-6a01"
+                  },
+                  "versionUpgradeOption": "NoAutoUpgrade",
+                  "currentCapacity": 100,
+                  "capabilities": {
+                    "area": "US",
+                    "chatCompletion": "true"
+                  },
+                  "raiPolicyName": "Microsoft.DefaultV2",
+                  "provisioningState": "Succeeded",
+                  "rateLimits": [
+                    {
+                      "key": "request",
+                      "renewalPeriod": 60,
+                      "count": 100
+                    },
+                    {
+                      "key": "token",
+                      "renewalPeriod": 60,
+                      "count": 100000
+                    }
+                  ],
+                  "headerOverrides": {
+                    "azureml-maas-model": "azureml://registries/azureml-openaioss-ft-eastus2/models/rp-d254e9b1e3856e783512b95ce893a503/versions/1",
+                    "x-ms-model-mesh-model-name": "gpt-oss-20b"
+                  }
+                },
+                "systemData": {
+                  "createdBy": "[REDACTED EMAIL]",
+                  "createdByType": "User",
+                  "createdAt": "2026-12-11T13:25:22.2908018Z",
+                  "lastModifiedBy": "[REDACTED EMAIL]",
+                  "lastModifiedByType": "User",
+                  "lastModifiedAt": "2026-12-11T14:09:39.3661932Z"
+                },
+                "etag": "\"ad1e93ea-c88c-4d71-98b5-173d91ca4985\"",
+                "tags": {
+                  "workshop": "fsi-ft"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "accounting": {
+    "schema_version": 1,
+    "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+    "job_status": "succeeded",
+    "training_tasks": 40,
+    "validation_tasks": 10,
+    "trained_tokens": 21308,
+    "trained_tokens_are_pricing_basis": false,
+    "service_billing": {
+      "billed_duration_seconds": 4500.0,
+      "billed_job_hours": 1.25,
+      "fields_used": [],
+      "events_used": [
+        {
+          "source": "event:ftevent-3e9eeef032214acfb7a71abbe08e85cb",
+          "event_id": "ftevent-3e9eeef032214acfb7a71abbe08e85cb",
+          "field": "message",
+          "message": "Training hours billed: 1.250",
+          "created_at": 1797026076,
+          "raw": "1.250",
+          "unit": "hours",
+          "hours": 1.25,
+          "seconds": 4500.0
+        }
+      ],
+      "invoice_verified": false,
+      "status": "service_reported_duration_not_invoice",
+      "raw_billing_or_duration_fields": {}
+    },
+    "timeline": {
+      "start": {
+        "kind": "training_start",
+        "at": 1797020915.0,
+        "event_id": "ftevent-25bf40730f744467b829c10a0c421384",
+        "message": "Training started."
+      },
+      "end": {
+        "kind": "terminal_finish_proxy",
+        "at": 1797026077.0,
+        "event_id": null,
+        "message": "Job finished_at; may include nontraining work"
+      },
+      "observations": [
+        {
+          "kind": "running_proxy",
+          "at": 1797020221.0,
+          "event_id": "ftevent-4d586859f3a0481cb5b105ec0b26a571",
+          "message": "Job started."
+        },
+        {
+          "kind": "finetuning_start_proxy",
+          "at": 1797020224.0,
+          "event_id": "ftevent-44469f05b7ca47f9adc3d02495dcf374",
+          "message": "Finetuning started."
+        },
+        {
+          "kind": "training_start",
+          "at": 1797020915.0,
+          "event_id": "ftevent-25bf40730f744467b829c10a0c421384",
+          "message": "Training started."
+        }
+      ],
+      "paired_pauses": [],
+      "unpaired_pause_events": [],
+      "known_paired_pause_seconds": 0,
+      "training_timeline_proxy_seconds": 5162.0,
+      "creation_to_finish_seconds": 6350.0,
+      "interpretation": "Prefer the explicit Training started event over broader Finetuning/Job started phases. Observed interval, less only explicit pause/resume pairs; not a billed-duration measurement."
+    },
+    "rate": {
+      "usd_per_job_hour": 40.0,
+      "meter_name": "MAI code flash 11 RFT Dev Unit",
+      "effective_start": "2026-10-01T00:00:00Z",
+      "retrieved_at": "2026-12-11T19:06:51+00:00",
+      "source": "https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27MAI%20Models%27%20and%20armRegionName%20eq%20%27eastus2%27",
+      "interpretation": "Public list price, not an invoice or negotiated price."
+    },
+    "status_snapshots": [
+      {
+        "role": "immutable_cleanup_archive",
+        "file": "artifact-archive/training-status.json",
+        "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+        "archived_at": "2026-12-12T00:10:44+00:00",
+        "status": "succeeded",
+        "created_at": 1797019727,
+        "finished_at": 1797026077,
+        "creation_to_finish_seconds": 6350.0,
+        "used_for_current_elapsed_totals": false,
+        "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json"
+      },
+      {
+        "role": "current_saved_service_status",
+        "file": "training-status.json",
+        "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+        "status": "succeeded",
+        "created_at": 1797019727,
+        "finished_at": 1797026077,
+        "creation_to_finish_seconds": 6350.0,
+        "used_for_current_elapsed_totals": true,
+        "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json"
+      }
+    ],
+    "training_timeline_estimate_job_hours": 1.433888888888889,
+    "training_timeline_estimate_usd": 57.35555555555556,
+    "service_reported_duration_cost_estimate_usd": 50.0,
+    "wall_clock_hours": 1.7638888888888888,
+    "completion_cost_established": true,
+    "invoice_cost_usd": null,
+    "allowance_usd": 120,
+    "billing_source": "https://learn.microsoft.com/azure/foundry/fine-tuning/cost-management",
+    "sources": [
+      {
+        "file": "training-status.json",
+        "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json",
+        "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb"
+      },
+      {
+        "file": "training-submit.json",
+        "snapshot_file": "summary-inputs/444ef6113f034cc215ea1cd7c1ec79a2ff0c05ac848783d2319b583acf11dca8-training-submit.json",
+        "sha256": "444ef6113f034cc215ea1cd7c1ec79a2ff0c05ac848783d2319b583acf11dca8"
+      },
+      {
+        "file": "training-request.json",
+        "snapshot_file": "summary-inputs/aba362e61f5257f9a8397980b6264b722913c958b1dc43db3459b0c5c6b42a64-training-request.json",
+        "sha256": "aba362e61f5257f9a8397980b6264b722913c958b1dc43db3459b0c5c6b42a64"
+      },
+      {
+        "file": "pricing.json",
+        "snapshot_file": "summary-inputs/4a8cec7025bf7ac009d14884e89ae8f88ec5c51a786d7f51b32d8cead245f9de-pricing.json",
+        "sha256": "4a8cec7025bf7ac009d14884e89ae8f88ec5c51a786d7f51b32d8cead245f9de"
+      },
+      {
+        "file": "artifact-archive.json",
+        "snapshot_file": "summary-inputs/2027d2214765c66b0da9cdd7e6cffffd69f8fa8c0c1c3b6f139d2e6543cbb157-artifact-archive.json",
+        "sha256": "2027d2214765c66b0da9cdd7e6cffffd69f8fa8c0c1c3b6f139d2e6543cbb157"
+      },
+      {
+        "file": "artifact-archive/training-status.json",
+        "snapshot_file": "summary-inputs/982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb-training-status.json",
+        "sha256": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb"
+      },
+      {
+        "file": "training-events.json",
+        "snapshot_file": "summary-inputs/fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6-training-events.json",
+        "sha256": "fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6"
+      },
+      {
+        "file": "result-file-aeafddd8a1534c4496b6d337eea9781c.csv",
+        "snapshot_file": "summary-inputs/2c9e4eb8b0f7037a17eaf4f2be7f658bc9aedb3b6588b6decb0dbe8120604025-result-file-aeafddd8a1534c4496b6d337eea9781c.csv",
+        "sha256": "2c9e4eb8b0f7037a17eaf4f2be7f658bc9aedb3b6588b6decb0dbe8120604025"
+      }
+    ],
+    "caveats": [
+      "Timeline estimates are not billed duration or an invoice.",
+      "Each source hash binds the exact parsed bytes retained at snapshot_file; scheduled refreshes may change the original file later.",
+      "Current saved status supplies elapsed totals; any earlier cleanup snapshot is retained with its original hash and timestamp.",
+      "Terminal-finish and running-event boundaries can include nontraining work.",
+      "Only explicit paired pauses are subtracted; unobserved or unmatched pauses are not invented.",
+      "A capped or otherwise incomplete run cannot establish cost to complete training.",
+      "Hosting and inference require separate accounting."
+    ]
+  },
+  "historical_admission": "v3-developer-tier-wire.json",
+  "input_sha256": {
+    "test.jsonl": "fcf48c094d0f88783d0353cc0e9956769b70dd570f7f717f4ffb961f49aca84e",
+    "prices.json": "fea0fe2bfce11b799aec9a3305a64999cdaf415007b4bea9fe748d28bb8f5a36",
+    "t75/catalog.json": "968e229ca3f98887d6d8e7a7ee206e5b568a6ebb428782568a8155b8924359de",
+    "t75/mai-code-2-probe.json": "3bb64f3b7f2440c4dd63af153e38b8bacccfe2f7a495747feb9e12ba6c614f64",
+    "t75/secondary-access.json": "da88a89b71a1f9c898632843b57da4d47f377dcdd81b153cec37ee5c0d85324c",
+    "t75/access-monitor-registration.json": "a2596a8c61e98a3eea0d471973931a045313491155d0503ebc7401697d2bd49b",
+    "t75/report-status.json": "5d40abc8f013f7f594264c5a728ff64ea039df32cbaabe25307d250afc31dc8a",
+    "t75/training-submit.json": "883087f23ce58b1bb2578cd656d7db7aa9fe19a7df4be1cec11780a33b6af7dd",
+    "t75/training-request.json": "96f9cac84b50a1f6d55d9cc198ff1a05331ea358cdf092ab058c443f0c6d0fd8",
+    "t75/training-events.json": "e97ea540c0cf75ab2358da984278551282e8e537809f10f128cd99716d909bb4",
+    "t75/preparation.json": "6ef9ade991b0402a6a05025a76df3348633ccf3c4cc64eb48d0f2aabeb337ab2",
+    "t75/telemetry.json": "e4dd7a73e8a042102c43ffbbc9bb9136b310a16bddb171d09942852bc816ccfc",
+    "t75/accounting-summary.json": "fd2fb6db444d1fb7d99db78a0ff1f5d517b4e18d9d81e76c878922ec551e9de6",
+    "t75/pricing.json": "4a8cec7025bf7ac009d14884e89ae8f88ec5c51a786d7f51b32d8cead245f9de",
+    "t75/serving-accounting.json": "844fad3a934ea44ddd40a30bff16ed9c8ab5f881428aa6134dd8e7fa4743de70",
+    "t75/artifact-cleanup.json": "7f7fac44248272fe3ac782762ee67125f7b9177c28ff9c3664b55d94bff80078",
+    "t75/artifact-archive.json": "b3702f37f681d23ee15abffd4a062dca696061c24f89a5e172cc9cb6f8d6995e",
+    "t75/serving-outcome.json": "a86ecd6c03c8ead4647a8f4280039da9ef096cc02f44fbf70adf24f0da53abd2",
+    "t75/training-status.json": "5d40abc8f013f7f594264c5a728ff64ea039df32cbaabe25307d250afc31dc8a",
+    "t75-retry1/report-status.json": "982c01ac47f4f0b044f2c46f624dba5f785432595ff05df77f91e4f0239bc6bb",
+    "t75-retry1/training-submit.json": "444ef6113f034cc215ea1cd7c1ec79a2ff0c05ac848783d2319b583acf11dca8",
+    "t75-retry1/training-request.json": "aba362e61f5257f9a8397980b6264b722913c958b1dc43db3459b0c5c6b42a64",
+    "t75-retry1/training-events.json": "fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6",
+    "t75-retry1/preparation.json": "dca7461936040363d2307343cc361d31eed066a4556574419c13ba6fb1894435",
+    "t75-retry1/telemetry.json": "42e43bed1dd8fa91580382898844312cacf8123b2589b5789ebbdced2ca216a4",
+    "t75-retry1/accounting-summary.json": "807dcadb9bcdf569a41b29ec0747aa9368da9626136e5d09fe02c19d9413da91",
+    "t75-retry1/pricing.json": "4a8cec7025bf7ac009d14884e89ae8f88ec5c51a786d7f51b32d8cead245f9de",
+    "t75-retry1/serving-accounting.json": "702a3c9b103a91de7469b251aacb2f04f5aa8424c57b127baab7b25f5a570b92",
+    "t75-retry1/artifact-cleanup.json": "fe36e5ce1b4ae1ef2fc55368cd05845b0f027aa3eb38cec3acb38bbbbec6491d",
+    "t75-retry1/artifact-archive.json": "2027d2214765c66b0da9cdd7e6cffffd69f8fa8c0c1c3b6f139d2e6543cbb157",
+    "t75-retry1/serving-outcome.json": "8cb869f902d3ea00fbda31bdb45133e495cc1c1dd80e3aea4e6ecf7d4c1ad215",
+    "t75-retry1/tuned.json": "6d8d5e4b192b27029e78100e15bbed04c43c96a01a22d095078ceec67f0a237f",
+    "t75-retry1/frontier.json": "c5e883050d49e59b3f9222ccff32f963b86fb328f799d44dfaf3ce7eb8b97833",
+    "t75-retry1/retry-payload-diff.json": "8f93bd082e868324e19c0c9e6fe35e7eca150df09a60c4e6449e75baf4f7058f"
+  },
+  "artifacts_sha256": {
+    "README.md": "8420bbbc3aec58068615a59d707994a1e7156bd3da5eb90a0ed7a1c69df1bddd",
+    "scorecard.md": "93f6a1018f6fa72a763d7c06f635ccc4ad322eedfcd7f15a454b5172be044020",
+    "scorecard.html": "0bf4401551ec958f9b449d7840abd9cc2698c19fc90f0ba488e24992d4824c00"
+  }
+}

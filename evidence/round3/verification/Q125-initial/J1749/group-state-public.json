@@ -1,0 +1,110 @@
+{
+  "task": "T83",
+  "group_id": "q125-initial-firstpair-20261215",
+  "config_sha256": "02842fb169cde2e57e56a599d4d9dfe7b0e8785a0545d0ea0eacdf0176a8c85f",
+  "started_at": "2026-12-15T16:42:03.010151+00:00",
+  "automatic_retry": false,
+  "status": "failed",
+  "candidates": [
+    {
+      "candidate_id": "a-code-e3-lr03-bs1-r1",
+      "operation_id": "a-code-e3-initial1",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/initial/a-code-e3-initial1/registration.json",
+        "sha256": "4c2d3649ebacdcff9c78113ed9e8a8029156b853fec24fbff5a1aa67249f99e3"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-code-e3-initial1/spec.json",
+        "sha256": "0a9686577117c63498f65f4fabb6d34395636d8419e1a122957d46d94e498661"
+      },
+      "stage": "owner_starting",
+      "children": {
+        "guard": {
+          "started": true,
+          "pid": 379908,
+          "log": "[OPERATIONAL_CHECKOUT]\\outputs\\T83\\initial-groups\\q125-initial-firstpair-20261215\\a-code-e3-initial1-guard.log",
+          "exit_code": 1
+        },
+        "owner": {
+          "started": true,
+          "pid": 54084,
+          "log": "[OPERATIONAL_CHECKOUT]\\outputs\\T83\\initial-groups\\q125-initial-firstpair-20261215\\a-code-e3-initial1-owner.log",
+          "exit_code": 1
+        }
+      },
+      "stop_result": "requested",
+      "stop_requested": true,
+      "cleanup_race_final_check_error": {
+        "error_type": "RuntimeError",
+        "message": "Only owner cleanup contention can be observed after capture classification",
+        "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_continue_group.py\", line 234, in finalize_child_outcomes\n    accepted = observe_owner_cleanup_race(item, root=root, mh=mh, vr=vr,\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        now=now, hard_end=hard_end) == \"complete\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_cleanup_race.py\", line 187, in observe_owner_cleanup_race\n    _require(set(codes) == {\"owner\", \"guard\", \"capture\"} and codes[\"owner\"] == 1\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"guard\"] in (None, 0) and codes[\"capture\"] in (None, 0),\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"Only owner cleanup contention can be observed after capture classification\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_cleanup_race.py\", line 16, in _require\n    raise RuntimeError(message)\nRuntimeError: Only owner cleanup contention can be observed after capture classification\n",
+        "redacted": true,
+        "raw_diagnostic_written": false,
+        "qualified_error_type": "builtins.RuntimeError",
+        "errno": null,
+        "winerror": null,
+        "touched_paths": {},
+        "traceback_locals_captured": false
+      },
+      "children_joined": true
+    },
+    {
+      "candidate_id": "b-code-e2-lr03-bs1-r1",
+      "operation_id": "b-code-e2-initial1",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-code-e2-lr03-bs1-r1/initial/b-code-e2-initial1/registration.json",
+        "sha256": "774893668a57c6839ea1e8fdb06778010b58a6c9d66a42f65fec9fba8b550c24"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e2-initial1/spec.json",
+        "sha256": "3d12d115c6589a416a75244ca9b145a221f50ba864349e58fed7709ffcc36750"
+      },
+      "stage": "owner_starting",
+      "children": {
+        "guard": {
+          "started": true,
+          "pid": 478140,
+          "log": "[OPERATIONAL_CHECKOUT]\\outputs\\T83\\initial-groups\\q125-initial-firstpair-20261215\\b-code-e2-initial1-guard.log",
+          "exit_code": 1
+        },
+        "owner": {
+          "started": true,
+          "pid": 467896,
+          "log": "[OPERATIONAL_CHECKOUT]\\outputs\\T83\\initial-groups\\q125-initial-firstpair-20261215\\b-code-e2-initial1-owner.log",
+          "exit_code": 1
+        }
+      },
+      "stop_result": "requested",
+      "stop_requested": true,
+      "cleanup_race_final_check_error": {
+        "error_type": "RuntimeError",
+        "message": "Only owner cleanup contention can be observed after capture classification",
+        "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_continue_group.py\", line 234, in finalize_child_outcomes\n    accepted = observe_owner_cleanup_race(item, root=root, mh=mh, vr=vr,\n               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        now=now, hard_end=hard_end) == \"complete\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_cleanup_race.py\", line 187, in observe_owner_cleanup_race\n    _require(set(codes) == {\"owner\", \"guard\", \"capture\"} and codes[\"owner\"] == 1\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"guard\"] in (None, 0) and codes[\"capture\"] in (None, 0),\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"Only owner cleanup contention can be observed after capture classification\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_cleanup_race.py\", line 16, in _require\n    raise RuntimeError(message)\nRuntimeError: Only owner cleanup contention can be observed after capture classification\n",
+        "redacted": true,
+        "raw_diagnostic_written": false,
+        "qualified_error_type": "builtins.RuntimeError",
+        "errno": null,
+        "winerror": null,
+        "touched_paths": {},
+        "traceback_locals_captured": false
+      },
+      "children_joined": true
+    }
+  ],
+  "supervisor_final_until": "2026-12-16T11:26:04.688113+00:00",
+  "updated_at": "2026-12-15T17:00:14.404731+00:00",
+  "error_type": "RuntimeError",
+  "failure_diagnostic": {
+    "error_type": "RuntimeError",
+    "message": "Only owner cleanup contention can be observed after capture classification",
+    "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_continue_group.py\", line 409, in main\n    race = observe_owner_cleanup_race(item, root=root, mh=mh, vr=vr,\n                                      now=now, hard_end=hard_end)\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_cleanup_race.py\", line 187, in observe_owner_cleanup_race\n    _require(set(codes) == {\"owner\", \"guard\", \"capture\"} and codes[\"owner\"] == 1\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             and codes[\"guard\"] in (None, 0) and codes[\"capture\"] in (None, 0),\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n             \"Only owner cleanup contention can be observed after capture classification\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\initial-supervisor-dev-053744\\initial_cleanup_race.py\", line 16, in _require\n    raise RuntimeError(message)\nRuntimeError: Only owner cleanup contention can be observed after capture classification\n",
+    "redacted": true,
+    "raw_diagnostic_written": false,
+    "qualified_error_type": "builtins.RuntimeError",
+    "errno": null,
+    "winerror": null,
+    "touched_paths": {},
+    "traceback_locals_captured": false
+  },
+  "finished_at": "2026-12-15T17:00:14.404685+00:00"
+}

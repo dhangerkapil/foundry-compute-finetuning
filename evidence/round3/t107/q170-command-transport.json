@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "kind": "queued-command-transport-correction",
+  "recorded_at": "2026-12-16T05:29:23.129782+00:00",
+  "failure": "BuildCoordinator start_job refused command length 23,307 above limit 20,000. No durable job or verification execution started.",
+  "original_spec_sha256": "71fbeed693db96b2507ea81d579b6157b5aa1d5c4e8ad12f36ac5fa48fb6c5ee",
+  "original_command_characters": 23307,
+  "payload_path": "outputs/jobq/scripts/T107-reissue-verification-q170.ps1",
+  "payload_sha256": "bd6b415d83b9181135693473c4f60fa2846daf588501445e2ba54a086ab2b66c",
+  "payload_exact_original_command": true,
+  "queue_spec_path": "outputs/jobq/pending/T107-reissue-verification-q170.json",
+  "queue_spec_sha256": "a8a562e0d35fbd2ce1a11dd7444b06183fc8ca327c387dc9085a204ffdb2cf07",
+  "changed_fields": [
+    "command"
+  ],
+  "new_command": "powershell -NoProfile -ExecutionPolicy Bypass -File outputs\\jobq\\scripts\\T107-reissue-verification-q170.ps1",
+  "new_control_layer": false,
+  "cloud_calls": 0,
+  "heldout_opened": false,
+  "authority": "Q174",
+  "payload_tracking": "Explicitly committed despite ignored outputs directory; no content change."
+}

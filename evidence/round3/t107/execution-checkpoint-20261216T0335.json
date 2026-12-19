@@ -1,0 +1,101 @@
+{
+  "task": "T107",
+  "checked_at": "2026-12-16T03:36:10.258275+00:00",
+  "status": "in-progress",
+  "validation": {
+    "job": "J1834",
+    "status": "failed",
+    "exit_code": 1,
+    "candidate": "a-code-e3-lr03-bs1-r1",
+    "failure_phase": "sample0",
+    "error_type": "ValueError",
+    "cause": "UNVERIFIED; the worker retained only the exception type",
+    "saved_first_responses_by_sample": [
+      175,
+      0
+    ],
+    "matching_intents": 175,
+    "unresolved_intents": 0,
+    "remaining_positions_by_sample": [
+      125,
+      300
+    ],
+    "remaining_positions": 425,
+    "lifecycle_reference": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-code-e3-lr03-bs1-r1/lifecycle/5a306477544646989252099b2f88b103.json",
+      "sha256": "2fe5b744d64b53f61913bbf5b39d11ae3e0d1d9c63f391c05c474cab80055f44"
+    },
+    "host": "fsi-r3-a-code-e3-bs1-107v1",
+    "cleanup": {
+      "status": "deleted",
+      "confirmed_absent": true,
+      "absent_at": "2026-12-16T03:05:52.170601+00:00",
+      "state_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/hosting/a-code-e3-lr03-bs1-r1/state.json",
+        "sha256": "9b1c6996634943f7b393381762c0e8d32a835aa17ca5a3e07c13a24554708233"
+      }
+    },
+    "disposition": "Preserve all first answers. The partial capture is not a complete validation candidate."
+  },
+  "historical_replay": {
+    "job": "J1836",
+    "status": "failed",
+    "exit_code": 1,
+    "summary_reference": {
+      "path": "outputs/T107/replay-known-three-20261216/summary.json",
+      "sha256": "3219054513f7804b93a0732bdada4716bc13d7d48948d87ffb27774905a4f41d"
+    },
+    "candidates": [
+      "a-code-e1-lr03-bs1-r1",
+      "a-extract-e1-lr03-bs1-r1",
+      "a-code-e2-lr03-bs1-r1"
+    ],
+    "cause": "All three workers reached JSON result output, which failed with UnicodeEncodeError for U+2192 under Windows cp1252.",
+    "candidate_replaced": false,
+    "successful_replay_proof": false,
+    "cloud_calls": 0,
+    "disposition": "Retain the failed outputs. Correct only the existing bridge output encoding before another offline replay."
+  },
+  "measurement_specifications": {
+    "job": "J1839",
+    "status": "failed",
+    "exit_code": 1,
+    "cause": "Exact committed-byte check rejected harness/fsi_ft/cleanup.py during preparation of the first specification.",
+    "specifications_published": 0,
+    "aggregate_receipt_written": false,
+    "cloud_calls": 0,
+    "disposition": "Preserve failure; reconcile exact source bytes without weakening verification before preparation."
+  },
+  "first_scoring": {
+    "job": "J1840",
+    "job_exit_code": 0,
+    "status": "first score created; ancillary hash command failed",
+    "candidate": "a-extract-e2-lr03-bs1-r1",
+    "service_responses": 600,
+    "first_scoring": true,
+    "byte_identical_to_prior_candidate": null,
+    "candidate_reference": {
+      "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/candidate.json",
+      "sha256": "c35db6867e5bde77373e540fe74b111125de930202c436be165f927bb2ef3838"
+    },
+    "receipt_reference": {
+      "path": "outputs/T107/a-extract-e2-first-score-receipt.json",
+      "sha256": "d1bb04d09e5a6199145e2d0768bf9c8ded40d7e3a8e605bd2607e17bc694a477"
+    },
+    "candidate_canonical_sha256": "759b4fb85d5ca7186f32f604d1bd083d2c1d6d768ca26c0ab371d8d90fe27fbc",
+    "ancillary_error": "Get-FileHash was unavailable after the candidate and receipt had been written; the job nevertheless printed EXIT=0.",
+    "independent_verification": "SHA-256 computed directly from both files with hashlib; candidate file hash and canonical content hash match the first-score receipt.",
+    "cloud_calls": 0,
+    "heldout_opened": false,
+    "ranking_performed": false,
+    "selection_allowed": false
+  },
+  "final_acceptance": {
+    "validation_grids": "pending",
+    "epoch_selection": "not performed",
+    "heldout_access": false,
+    "paired_results": "pending",
+    "final_resource_closeout": "pending",
+    "task_complete": false
+  }
+}

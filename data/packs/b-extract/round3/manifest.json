@@ -1,0 +1,215 @@
+{
+ "pack": "b-extract",
+ "round": 3,
+ "generator_version": "1.7.8",
+ "seed": 20261210,
+ "sizes": {
+  "val": 300,
+  "train": 2400
+ },
+ "subtask_counts": {
+  "val": {
+   "complaint": 75,
+   "fnol": 75,
+   "kyc_loan": 75,
+   "submission": 75
+  },
+  "train": {
+   "complaint": 600,
+   "fnol": 600,
+   "kyc_loan": 600,
+   "submission": 600
+  }
+ },
+ "digests": {
+  "val": "6d9f556d8bf01cb0ac8d19091812e7bf02e6b291465f17d6727db49c20a0c7da",
+  "train": "1df1cf09449ed95f23e6657ccc96d2f1ece8350667db47ad8c7a1b2082a88b62"
+ },
+ "sha256": {
+  "val.jsonl": "2d0dc5fdf433f47feebdbbe940fc92af217f4a11ac1c40388957b5c24a0d2391",
+  "val.meta.jsonl": "99e5fb18f9cb72cb02f0f0356d300ab7c19cd7d8a9ed6de2869f6e116eb15b5a",
+  "train.jsonl": "8a83e1840ed1719f46359760f3dc8fd59bcbd84e62644ea69ca432c5a14043b8",
+  "train.meta.jsonl": "e9011fd3442ab23980dbb0ed146526518c4504894b0861fed5f74c8cb7824922"
+ },
+ "missing_subtasks": [],
+ "validation_problems": 0,
+ "composition": {
+  "val": {
+   "complaint": {
+    "n": 75,
+    "documents_mean": 4.41,
+    "documents_max": 5,
+    "chars_median": 4458,
+    "layouts": {
+     "chat": 11,
+     "email": 28,
+     "letter": 11,
+     "social_media": 8,
+     "web_form": 17
+    },
+    "noise_ops": {
+     "changed_request": 13,
+     "correction": 16,
+     "name_variant": 46,
+     "ocr": 11,
+     "quoted_thread": 30,
+     "tone": 20
+    }
+   },
+   "fnol": {
+    "n": 75,
+    "documents_mean": 3.29,
+    "documents_max": 4,
+    "chars_median": 2640,
+    "layouts": {
+     "broker_email": 12,
+     "call_note": 12,
+     "fax": 20,
+     "voicemail": 13,
+     "web_form": 18
+    },
+    "noise_ops": {
+     "correction": 25,
+     "duplicate_attachment": 5,
+     "forwarded": 9,
+     "mixed_date_formats": 34,
+     "ocr": 20,
+     "prior_loss_mention": 21,
+     "quoted_thread": 8,
+     "stale_reference": 21
+    }
+   },
+   "kyc_loan": {
+    "n": 75,
+    "documents_mean": 6.72,
+    "documents_max": 8,
+    "chars_median": 7596,
+    "layouts": {
+     "application_first": 22,
+     "cover_first": 23,
+     "upload_order": 30
+    },
+    "noise_ops": {
+     "duplicate_attachment": 14,
+     "mixed_date_formats": 36,
+     "name_variant": 18,
+     "ocr": 66,
+     "stale_document": 21
+    }
+   },
+   "submission": {
+    "n": 75,
+    "documents_mean": 4.69,
+    "documents_max": 5,
+    "chars_median": 8723,
+    "layouts": {
+     "abbrev": 19,
+     "abbrev-fwd": 11,
+     "classic": 33,
+     "classic-fwd": 12
+    },
+    "noise_ops": {
+     "broken_alignment": 18,
+     "correction": 13,
+     "duplicate_attachment": 4,
+     "forwarded": 23,
+     "ocr": 38,
+     "revaluation": 12,
+     "stale_total": 12,
+     "subtotal_rows": 29,
+     "thousands": 16,
+     "valuation_date_mismatch": 26
+    }
+   }
+  },
+  "train": {
+   "complaint": {
+    "n": 600,
+    "documents_mean": 4.38,
+    "documents_max": 5,
+    "chars_median": 4019,
+    "layouts": {
+     "chat": 71,
+     "email": 203,
+     "letter": 135,
+     "social_media": 51,
+     "web_form": 140
+    },
+    "noise_ops": {
+     "changed_request": 137,
+     "correction": 138,
+     "name_variant": 309,
+     "ocr": 135,
+     "quoted_thread": 198,
+     "tone": 207
+    }
+   },
+   "fnol": {
+    "n": 600,
+    "documents_mean": 3.33,
+    "documents_max": 4,
+    "chars_median": 2741,
+    "layouts": {
+     "broker_email": 109,
+     "call_note": 126,
+     "fax": 122,
+     "voicemail": 125,
+     "web_form": 118
+    },
+    "noise_ops": {
+     "correction": 145,
+     "duplicate_attachment": 69,
+     "forwarded": 118,
+     "mixed_date_formats": 316,
+     "ocr": 122,
+     "prior_loss_mention": 182,
+     "quoted_thread": 78,
+     "stale_reference": 144
+    }
+   },
+   "kyc_loan": {
+    "n": 600,
+    "documents_mean": 6.79,
+    "documents_max": 8,
+    "chars_median": 7640,
+    "layouts": {
+     "application_first": 195,
+     "cover_first": 200,
+     "upload_order": 205
+    },
+    "noise_ops": {
+     "duplicate_attachment": 88,
+     "mixed_date_formats": 295,
+     "name_variant": 159,
+     "ocr": 544,
+     "stale_document": 162
+    }
+   },
+   "submission": {
+    "n": 600,
+    "documents_mean": 4.69,
+    "documents_max": 5,
+    "chars_median": 8484,
+    "layouts": {
+     "abbrev": 256,
+     "abbrev-fwd": 69,
+     "classic": 194,
+     "classic-fwd": 81
+    },
+    "noise_ops": {
+     "broken_alignment": 159,
+     "correction": 109,
+     "duplicate_attachment": 43,
+     "forwarded": 150,
+     "ocr": 258,
+     "revaluation": 55,
+     "stale_total": 74,
+     "subtotal_rows": 198,
+     "thousands": 126,
+     "valuation_date_mismatch": 201
+    }
+   }
+  }
+ },
+ "paraphrase": "none: generator 1.0 packets are not paraphrased"
+}

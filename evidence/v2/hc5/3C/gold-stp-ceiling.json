@@ -1,0 +1,43 @@
+{
+ "floor_cases": 10,
+ "four_fold_pool_ceiling": 20.8,
+ "lab": "3C",
+ "release_policy_judgeable": true,
+ "splits": {
+  "development": {
+   "cases": 75,
+   "cases_blocked_by": {
+    "abstain:CONTACT_DATES_REQUIRED": 2,
+    "flag:BILLING_CYCLES_REQUIRED": 12,
+    "flag:BUSINESS_CALENDAR_REQUIRED": 7,
+    "flag:CLOCK_UNKNOWN": 48,
+    "flag:MISSING_INFORMATION": 4,
+    "flag:PRODUCT_UNKNOWN": 1,
+    "flag:UK_CLOCK_REVIEW": 30,
+    "flag:fca_complaint_review": 30,
+    "flag:reg_e_error_notice": 7,
+    "flag:reg_x_notice_of_error": 1,
+    "flag:reg_z_billing_error_notice": 12
+   },
+   "gold_straight_through": 26,
+   "rate": 0.347
+  },
+  "optimizer": {
+   "cases": 25,
+   "cases_blocked_by": {
+    "flag:BILLING_CYCLES_REQUIRED": 3,
+    "flag:BUSINESS_CALENDAR_REQUIRED": 1,
+    "flag:CLOCK_UNKNOWN": 16,
+    "flag:MISSING_INFORMATION": 2,
+    "flag:PRODUCT_UNKNOWN": 1,
+    "flag:UK_CLOCK_REVIEW": 12,
+    "flag:fca_complaint_review": 12,
+    "flag:reg_e_error_notice": 1,
+    "flag:reg_z_billing_error_notice": 3
+   },
+   "gold_straight_through": 8,
+   "rate": 0.32
+  }
+ },
+ "what": "Gold-input straight-through ceiling on the HC-3 optimizer and HC-4 development rows, on the code-independent gold ticket (fallback B, Q176), decided before any model sees them"
+}

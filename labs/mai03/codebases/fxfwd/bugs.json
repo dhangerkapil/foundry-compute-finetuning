@@ -1,0 +1,431 @@
+[
+ {
+  "id": "fxfwd-spot-calendar-days",
+  "bug_class": "spot lag counted in calendar days",
+  "edits": [
+   {
+    "file": "fxfwd/dates.py",
+    "find": "        if is_business_day(day, counting):\n            counted += 1\n",
+    "replace": "        counted += 1\n"
+   }
+  ],
+  "ticket": "Friday EURUSD trades are settling a day early. A spot deal traded on Friday 13 June 2025 was booked for value Monday 16 June; the counterparty confirmation and our settlement instructions say Tuesday 17 June.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "        counted += 1\n",
+      "replace": "        if day.weekday() < 5:\n            counted += 1\n"
+     }
+    ],
+    "why": "skips weekends but still counts the foreign currency's holidays, so Christmas, Golden Week and Canada Day trades settle early"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-usd-holiday-count",
+  "bug_class": "USD holiday wrongly stops the spot count",
+  "edits": [
+   {
+    "file": "fxfwd/dates.py",
+    "find": "    counting = calendars_for([c for c in currencies if c != \"USD\"], False)\n",
+    "replace": "    counting = calendars_for(currencies, True)\n"
+   }
+  ],
+  "ticket": "EURUSD spot traded on Thursday 3 July 2025 was booked for value Tuesday 8 July. Every other bank in the confirmation run has Monday 7 July; 4 July is a US holiday but a normal TARGET2 day.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "    counting = calendars_for(currencies, True)\n",
+      "replace": "    counting = calendars_for(currencies, False)\n"
+     }
+    ],
+    "why": "stops adding USNY explicitly, but a USD pair still brings USNY in through its own USD leg"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-cross-usd-spot",
+  "bug_class": "spot date allowed on a USNY holiday",
+  "edits": [
+   {
+    "file": "fxfwd/calendars.py",
+    "find": "    if include_usd and \"USNY\" not in names:\n",
+    "replace": "    if include_usd and \"USD\" in currencies and \"USNY\" not in names:\n"
+   },
+   {
+    "file": "fxfwd/dates.py",
+    "find": "    settle = calendars_for(currencies, True)\n",
+    "replace": "    settle = counting\n"
+   }
+  ],
+  "ticket": "Spot settlements are landing on New York holidays since the calendar clean-up. EURUSD traded on 25 November 2025 shows value 27 November (Thanksgiving), and an EURGBP deal traded on 16 January 2025 shows value 20 January (Martin Luther King Day); nostro funding failed on both.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "    settle = counting\n",
+      "replace": "    settle = calendars_for(currencies, True)\n"
+     }
+    ],
+    "why": "checks the settlement calendars again, but calendars_for still drops USNY for crosses"
+   },
+   {
+    "edits": [
+     {
+      "file": "fxfwd/calendars.py",
+      "find": "    if include_usd and \"USD\" in currencies and \"USNY\" not in names:\n",
+      "replace": "    if include_usd and \"USNY\" not in names:\n"
+     }
+    ],
+    "why": "restores USNY in the joint calendar, but the spot date is still only checked on the counting calendars"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-cad-calendar",
+  "bug_class": "wrong holiday calendar for a currency",
+  "edits": [
+   {
+    "file": "fxfwd/conventions.py",
+    "find": "    \"CAD\": \"CATO\",\n",
+    "replace": "    \"CAD\": \"USNY\",\n"
+   },
+   {
+    "file": "fxfwd/calendars.py",
+    "find": "\"2025-05-19\", \"2025-07-01\", \"2025-08-04\",",
+    "replace": "\"2025-05-19\", \"2025-08-04\","
+   }
+  ],
+  "ticket": "USDCAD spot traded on Monday 30 June 2025 was booked for value 1 July, Canada Day, and the Toronto correspondent returned the payment. We expected Wednesday 2 July.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/conventions.py",
+      "find": "    \"CAD\": \"USNY\",\n",
+      "replace": "    \"CAD\": \"CATO\",\n"
+     }
+    ],
+    "why": "maps CAD back to the Toronto calendar, but its 2025 Canada Day entry is still missing"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-t1-pair-format",
+  "bug_class": "T+1 pair list in the wrong pair format",
+  "edits": [
+   {
+    "file": "fxfwd/conventions.py",
+    "find": "T1_PAIRS = [\"USDCAD\"]\n",
+    "replace": "T1_PAIRS = [\"USD/CAD\"]\n"
+   }
+  ],
+  "ticket": "Since the reference data migration, USDCAD spot is settling T+2. A deal on Friday 27 June 2025 shows value 2 July; USDCAD spot is T+1, so it should be Monday 30 June.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "    joined = [currencies[0] + currencies[1], currencies[1] + currencies[0]]\n",
+      "replace": "    joined = [pair.strip().upper(), pair.strip().upper()]\n"
+     }
+    ],
+    "why": "matches the raw pair text, so 'USD/CAD' works but 'USDCAD' and 'CADUSD' are T+2 again"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-eom-calendar-month-end",
+  "bug_class": "end-of-month rule keyed on the calendar month end",
+  "edits": [
+   {
+    "file": "fxfwd/dates.py",
+    "find": "    elif spot == last_business_day(spot.year, spot.month, names):\n",
+    "replace": "    elif spot.day == month_length(spot.year, spot.month):\n"
+   }
+  ],
+  "ticket": "Month-end forwards are short-dated. A 2M EURUSD forward traded on 28 May 2025 (spot Friday 30 May) has value 30 July; the market date is 31 July. A 1M from spot 29 August 2025 shows 29 September instead of 30 September.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "    elif spot.day == month_length(spot.year, spot.month):\n",
+      "replace": "    elif spot.day >= month_length(spot.year, spot.month) - 1:\n"
+     }
+    ],
+    "why": "catches a Saturday month end but not a Sunday or holiday month end, such as 29 August 2025"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-modfol-following",
+  "bug_class": "modified following replaced by following",
+  "edits": [
+   {
+    "file": "fxfwd/dates.py",
+    "find": "        result = modified_following(add_months(spot, count), names)\n",
+    "replace": "        result = roll_forward(add_months(spot, count), names)\n"
+   }
+  ],
+  "ticket": "A 1M EURUSD forward traded on 28 July 2025 (spot 30 July) was booked for value 2 September, in the next month. The broker confirmation says Friday 29 August.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "        result = roll_forward(add_months(spot, count), names)\n",
+      "replace": "        result = roll_backward(add_months(spot, count), names)\n"
+     }
+    ],
+    "why": "always moves back (preceding), so a mid-month weekend value date moves to the Friday instead of the Monday"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-month-overflow",
+  "bug_class": "month arithmetic overflows into the next month",
+  "edits": [
+   {
+    "file": "fxfwd/dates.py",
+    "find": "    return date(year, month, min(day.day, month_length(year, month)))\n",
+    "replace": "    return date(year, month, 1) + timedelta(days=day.day - 1)\n"
+   }
+  ],
+  "ticket": "A 1M EURUSD forward from spot 30 January 2025 was booked for value 3 March. The counterparty has 28 February.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "    return date(year, month, 1) + timedelta(days=day.day - 1)\n",
+      "replace": "    return date(year, month, min(day.day, 28))\n"
+     }
+    ],
+    "why": "caps every day at 28, so a 3M from 30 January becomes 28 April instead of 30 April"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-jpy-pips",
+  "bug_class": "pip factor and outright decimals for JPY pairs",
+  "edits": [
+   {
+    "file": "fxfwd/points.py",
+    "find": "    return PIP_FACTOR.get(currencies[1], DEFAULT_PIP_FACTOR)\n",
+    "replace": "    return PIP_FACTOR.get(currencies[0], DEFAULT_PIP_FACTOR)\n"
+   },
+   {
+    "file": "fxfwd/conventions.py",
+    "find": "OUTRIGHT_DECIMALS = {100: 4, 10000: 6}\n",
+    "replace": "OUTRIGHT_DECIMALS = {100: 6, 10000: 6}\n"
+   }
+  ],
+  "ticket": "USDJPY forwards are mispriced since the pricing release. Spot 151.235 with -45.67 points was booked at 151.230433; the dealer's outright is 150.7783.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/points.py",
+      "find": "    return PIP_FACTOR.get(currencies[0], DEFAULT_PIP_FACTOR)\n",
+      "replace": "    return PIP_FACTOR.get(currencies[1], DEFAULT_PIP_FACTOR)\n"
+     }
+    ],
+    "why": "fixes the JPY pip factor, but yen outrights still carry 6 decimals (150.778300)"
+   },
+   {
+    "edits": [
+     {
+      "file": "fxfwd/conventions.py",
+      "find": "OUTRIGHT_DECIMALS = {100: 6, 10000: 6}\n",
+      "replace": "OUTRIGHT_DECIMALS = {100: 4, 10000: 6}\n"
+     }
+    ],
+    "why": "fixes the yen decimals, but the pip factor still comes from the base currency"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-unsigned-points",
+  "bug_class": "sign of unsigned points quotes inverted",
+  "edits": [
+   {
+    "file": "fxfwd/points.py",
+    "find": "    if not signed and bid > ask:\n",
+    "replace": "    if not signed and bid < ask:\n"
+   }
+  ],
+  "ticket": "The points feed is rejecting EURUSD quotes as crossed since this morning. The screen shows 12.5/11.0 for 1M, which is a normal discount quote, and premium quotes such as 11.0/12.5 are rejected too.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/points.py",
+      "find": "    if not signed and bid < ask:\n",
+      "replace": "    if bid > ask:\n"
+     }
+    ],
+    "why": "flips every quote with bid above ask, so a genuinely crossed signed quote such as -11.0/-12.5 is accepted"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-points-sign",
+  "bug_class": "forward points applied with the wrong sign",
+  "edits": [
+   {
+    "file": "fxfwd/points.py",
+    "find": "    rate = Decimal(spot_rate) + Decimal(points) / Decimal(factor)\n",
+    "replace": "    rate = Decimal(spot_rate) - Decimal(points) / Decimal(factor)\n"
+   }
+  ],
+  "ticket": "EURUSD forward outrights are above spot when the points are negative. Spot 1.08525 with -12.5 points was booked at 1.086500; it should be 1.084000.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/points.py",
+      "find": "    rate = Decimal(spot_rate) - Decimal(points) / Decimal(factor)\n",
+      "replace": "    rate = Decimal(spot_rate) + abs(Decimal(points)) / Decimal(factor)\n"
+     }
+    ],
+    "why": "adds the points as a magnitude, so every discount is priced as a premium"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-interp-from-trade",
+  "bug_class": "broken-date interpolation anchored on the trade date",
+  "edits": [
+   {
+    "file": "fxfwd/points.py",
+    "find": "    spot = to_date(spot)\n",
+    "replace": "    spot = to_date(trade_date)\n"
+   }
+  ],
+  "ticket": "Short broken dates are mispriced. EURUSD traded 11 June 2025, value 16 June (3 days after spot), 1W at -7: our system shows -3.89 points; the desk's spreadsheet shows -3.00.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/points.py",
+      "find": "    days = (to_date(target_date) - spot).days\n",
+      "replace": "    days = (to_date(target_date) - spot).days - 2\n"
+     }
+    ],
+    "why": "shifts only the target by a fixed two days, which is wrong for T+1 pairs and for pillars measured from the trade date"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-minor-units-rounding",
+  "bug_class": "minor units and rounding mode",
+  "edits": [
+   {
+    "file": "fxfwd/conventions.py",
+    "find": "\"JPY\": 0}",
+    "replace": "\"JPY\": 2}"
+   },
+   {
+    "file": "fxfwd/settlement.py",
+    "find": "from decimal import Decimal, ROUND_HALF_UP\n",
+    "replace": "from decimal import Decimal, ROUND_HALF_EVEN\n"
+   },
+   {
+    "file": "fxfwd/settlement.py",
+    "find": "rounding=ROUND_HALF_UP))",
+    "replace": "rounding=ROUND_HALF_EVEN))"
+   }
+  ],
+  "ticket": "Since the rounding refactor, yen settlements carry decimals (a USDJPY settlement shows 3192500.00 JPY) and exact half cents round down: EUR 250,500 at 1.00001 gives USD 250502.50, but the expected figure is 250502.51.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/conventions.py",
+      "find": "\"JPY\": 2}",
+      "replace": "\"JPY\": 0}"
+     }
+    ],
+    "why": "fixes yen minor units but keeps banker's rounding on exact halves"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-ndf-divisor",
+  "bug_class": "base-currency settlement divided by the contract rate",
+  "edits": [
+   {
+    "file": "fxfwd/settlement.py",
+    "find": "    return money(amount / Decimal(fixing_rate), currencies[0])\n",
+    "replace": "    return money(amount / Decimal(contract_rate), currencies[0])\n"
+   }
+  ],
+  "ticket": "USD settlement of a USDJPY cash-settled forward is overstated. USD 1m bought at 150.00, fixing 151.20, settled USD 8000.00; the counterparty paid 7936.51.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/settlement.py",
+      "find": "    return money(amount / Decimal(contract_rate), currencies[0])\n",
+      "replace": "    return money(Decimal(money(amount, currencies[1])) / Decimal(fixing_rate), currencies[0])\n"
+     }
+    ],
+    "why": "divides by the fixing rate but rounds the yen amount first, so it rounds twice"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-net-round-per-trade",
+  "bug_class": "netting rounds each trade before summing",
+  "edits": [
+   {
+    "file": "fxfwd/settlement.py",
+    "find": "        total = total + amount\n",
+    "replace": "        total = total + Decimal(money(amount, currencies[1]))\n"
+   }
+  ],
+  "ticket": "The netted EURUSD settlement for the 1.08505 fixing is one cent short of the counterparty's statement: we show 300.00 USD for three trades, they show 300.01.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/settlement.py",
+      "find": "        total = total + Decimal(money(amount, currencies[1]))\n",
+      "replace": "        total = total + amount.quantize(Decimal(\"0.001\"), rounding=ROUND_HALF_UP)\n"
+     }
+    ],
+    "why": "rounds each trade to a tenth of a cent instead, which still moves the total (300.02)"
+   }
+  ]
+ },
+ {
+  "id": "fxfwd-sn-calendar-day",
+  "bug_class": "spot-next as a calendar day",
+  "edits": [
+   {
+    "file": "fxfwd/dates.py",
+    "find": "        result = next_business_day(spot, names)\n",
+    "replace": "        result = spot + timedelta(days=1)\n"
+   }
+  ],
+  "ticket": "Spot-next swaps from a Friday spot are booked for value Saturday. EURUSD traded on 11 June 2025 (spot 13 June) shows SN value 14 June; it should be Monday 16 June.",
+  "near_miss": [
+   {
+    "edits": [
+     {
+      "file": "fxfwd/dates.py",
+      "find": "        result = spot + timedelta(days=1)\n",
+      "replace": "        result = next_business_day(spot, calendars_for(currencies, False))\n"
+     }
+    ],
+    "why": "uses business days but only the pair's own calendars, so a cross can land on a USNY holiday"
+   }
+  ]
+ }
+]

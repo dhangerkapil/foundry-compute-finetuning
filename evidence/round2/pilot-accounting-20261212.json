@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "task": "T78",
+  "recorded_at": "2026-12-12T20:11:00.485066+00:00",
+  "status": "Immutable accounting snapshot. Estimates, not invoices. No cloud operation, allowance change or reservation release.",
+  "data_scope": "Saved training, lifecycle, cost and validation-summary telemetry only. No test, realistic or sealed dataset opened. No labels or model outputs are included.",
+  "pricing": {
+    "input_per_million": 0.07,
+    "output_per_million": 0.3,
+    "hosting_per_hour": 0.3,
+    "training_per_million": 3.6,
+    "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "as_of": "2026-12-10",
+    "status": "retail estimate; service tier labels require billing reconciliation",
+    "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher.",
+    "receipt": {
+      "path": "evidence/lab00/prices.json",
+      "sha256": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca"
+    }
+  },
+  "training": [
+    {
+      "candidate": "a-extract-e1-lr03",
+      "job_id": "ftjob-997672a2b1e443c58da05de6f7f658a0",
+      "trained_tokens": 2582557,
+      "billed_tokens": 2900122,
+      "billing_event": {
+        "id": "ftevent-60c8dcee67b743f0a18fc25888c2f1a7",
+        "created_at": 1797039853,
+        "message": "Training tokens billed: 2900122"
+      },
+      "billed_token_estimate_usd": 10.4404392,
+      "original_conservative_reservation_usd": 16.0539336,
+      "sources": {
+        "status": {
+          "path": "evidence/round2/training/a-extract-e1-lr03/status.json",
+          "sha256": "99413b3db876c2363e5e9b855d7bfe01eeb3b8e44b718f304122815f8a8bd304"
+        },
+        "events": {
+          "path": "evidence/round2/training/a-extract-e1-lr03/events.json",
+          "sha256": "cc6db5241cbe5332437670dae8afc59f3f88e9374b73d8d47e974e09e3a5d389"
+        },
+        "submit": {
+          "path": "evidence/round2/training/a-extract-e1-lr03/submit.json",
+          "sha256": "a873c7ca6b0de1d13d9e8a942ebe083439760e1402173d3f9612f1d59588e67c"
+        }
+      }
+    },
+    {
+      "candidate": "a-extract-e2-lr03",
+      "job_id": "ftjob-5a6bc7bf8c7241229f5ccb4a73fb7a59",
+      "trained_tokens": 5165114,
+      "billed_tokens": 5800244,
+      "billing_event": {
+        "id": "ftevent-e0ae9cdd37bd49ebb65cb5fb2c8c2c1e",
+        "created_at": 1797038143,
+        "message": "Training tokens billed: 5800244"
+      },
+      "billed_token_estimate_usd": 20.8808784,
+      "original_conservative_reservation_usd": 32.1078672,
+      "sources": {
+        "status": {
+          "path": "evidence/round2/training/a-extract-e2-lr03/status.json",
+          "sha256": "ecfe34225b0d443286e08af1ba329c1bb3384f236eee9e6e5fb0ced2f37f05c7"
+        },
+        "events": {
+          "path": "evidence/round2/training/a-extract-e2-lr03/events.json",
+          "sha256": "64983e42a839c0c139ff8cf28cd1b6ac1eb91ce296e1b36c8655ca14528c4738"
+        },
+        "submit": {
+          "path": "evidence/round2/training/a-extract-e2-lr03/submit.json",
+          "sha256": "08e7351330cc29bfb2ec64a7a77714da8c0ea60860314bbf73a2c51e36ba1ad5"
+        }
+      }
+    },
+    {
+      "candidate": "a-extract-e3-lr03",
+      "job_id": "ftjob-f3fc7ad4360b4e7b8a25c8ca9ba41fc9",
+      "trained_tokens": 7747671,
+      "billed_tokens": 8700366,
+      "billing_event": {
+        "id": "ftevent-ef378f0c2de742c3b62d1b7017148edb",
+        "created_at": 1797043040,
+        "message": "Training tokens billed: 8700366"
+      },
+      "billed_token_estimate_usd": 31.3213176,
+      "original_conservative_reservation_usd": 48.1618008,
+      "sources": {
+        "status": {
+          "path": "evidence/round2/training/a-extract-e3-lr03/status.json",
+          "sha256": "a2c970288156684031e24573f1dbe20626fdf42e1327e348941f289a3b9c33c1"
+        },
+        "events": {
+          "path": "evidence/round2/training/a-extract-e3-lr03/events.json",
+          "sha256": "e5fd7d9a71db7dbaf6ef52b138590da14d5315eb776b13e1c6f990c81a36b296"
+        },
+        "submit": {
+          "path": "evidence/round2/training/a-extract-e3-lr03/submit.json",
+          "sha256": "8e35982d404e9e903e37b63c9b68392716d6e0da6757860d2fea077e6ee8fa15"
+        }
+      }
+    },
+    {
+      "candidate": "b-code-e1-lr03",
+      "job_id": "ftjob-73f8b2f55e0f4097a34ff620e52a8537",
+      "trained_tokens": 4163862,
+      "billed_tokens": 4661600,
+      "billing_event": {
+        "id": "ftevent-ac560df05fdc4e3f85894bb8ebadde45",
+        "created_at": 1797045105,
+        "message": "Training tokens billed: 4661600"
+      },
+      "billed_token_estimate_usd": 16.78176,
+      "original_conservative_reservation_usd": 25.5830652,
+      "sources": {
+        "status": {
+          "path": "evidence/round2/training/b-code-e1-lr03/status.json",
+          "sha256": "5e2dee6409a8e57f1f84518e3e3558cd9a38364beecfd7bbe4319788714f473f"
+        },
+        "events": {
+          "path": "evidence/round2/training/b-code-e1-lr03/events.json",
+          "sha256": "b7278c4b633b0423c7e811a5c291b1a589493f247a7ccd4117950a3c5c4395bc"
+        },
+        "submit": {
+          "path": "evidence/round2/training/b-code-e1-lr03/submit.json",
+          "sha256": "e58d154743d52098141be97b1935ec95793efb960459f1252b84084c71f722ab"
+        }
+      }
+    },
+    {
+      "candidate": "b-code-e2-lr03",
+      "job_id": "ftjob-a0a5ea2c53df484788f06950d6d5a005",
+      "trained_tokens": 8327724,
+      "billed_tokens": 9323200,
+      "billing_event": {
+        "id": "ftevent-613f9a9209334351a941487df794d417",
+        "created_at": 1797051586,
+        "message": "Training tokens billed: 9323200"
+      },
+      "billed_token_estimate_usd": 33.56352,
+      "original_conservative_reservation_usd": 51.1661304,
+      "sources": {
+        "status": {
+          "path": "evidence/round2/training/b-code-e2-lr03/status.json",
+          "sha256": "b60e17979d368046fc5d6fd3d52cd70c1a95074e3459546827364961cc750cc4"
+        },
+        "events": {
+          "path": "evidence/round2/training/b-code-e2-lr03/events.json",
+          "sha256": "48f372260ec1b020ecc1fc496e04f5cf9a946458a2e9a7e7ff80538251accace"
+        },
+        "submit": {
+          "path": "evidence/round2/training/b-code-e2-lr03/submit.json",
+          "sha256": "627daf2bc13544a2cf0cf747f56970f345f7ea4b61f259923d1a3605e110ba1c"
+        }
+      }
+    },
+    {
+      "candidate": "b-code-e3-lr03",
+      "job_id": "ftjob-1d4a320648e4448cb208370d0aa8312f",
+      "trained_tokens": 12491586,
+      "billed_tokens": 13984800,
+      "billing_event": {
+        "id": "ftevent-c476e190cfd842e5bb5eb4f194c6ae4d",
+        "created_at": 1797049176,
+        "message": "Training tokens billed: 13984800"
+      },
+      "billed_token_estimate_usd": 50.34528,
+      "original_conservative_reservation_usd": 76.74919560000001,
+      "sources": {
+        "status": {
+          "path": "evidence/round2/training/b-code-e3-lr03/status.json",
+          "sha256": "d37fd5cf035578de047f37cc14f779758900360b49921b155b89da134a03c6d6"
+        },
+        "events": {
+          "path": "evidence/round2/training/b-code-e3-lr03/events.json",
+          "sha256": "cc9d00846ca8cc2969bf43d1ee952a949bdaf0a9bc4d4e37c23c248f08ecb061"
+        },
+        "submit": {
+          "path": "evidence/round2/training/b-code-e3-lr03/submit.json",
+          "sha256": "78cbc6d84cf4f3b10083a45296f9d5a11295e93a3e946a5a7b448311b1d949d3"
+        }
+      }
+    }
+  ],
+  "hosting": [
+    {
+      "candidate": "a-extract-e1-lr03",
+      "status": "deleted",
+      "created_at": "2026-12-12T03:21:54.8228445Z",
+      "absent_at": "2026-12-12T04:21:21+00:00",
+      "lifetime_seconds": 3566.881576061249,
+      "observed_lifetime_estimate_usd": 0.2972401313384374,
+      "original_reservation_usd": 0.6,
+      "sources": {
+        "state": {
+          "path": "evidence/round2/serving/a-extract-e1-lr03/state.json",
+          "sha256": "1b4f0233b30ccaa3b5324b5d1fa0c1b3ddaf07bc174a00b8933f8c11487bddc5"
+        },
+        "intent": {
+          "path": "evidence/round2/serving/a-extract-e1-lr03/intent.json",
+          "sha256": "6a91b7aab7824626cfc3dfde5986f8023176426c0e63f1281c83f7bf5978d090"
+        }
+      },
+      "lifetime_basis": "ARM createdAt to confirmed absence"
+    },
+    {
+      "candidate": "a-extract-e2-lr03",
+      "status": "deleted",
+      "created_at": "2026-12-12T01:18:58.172334Z",
+      "absent_at": "2026-12-12T02:57:37+00:00",
+      "lifetime_seconds": 5919.298996448517,
+      "observed_lifetime_estimate_usd": 0.4932749163707097,
+      "original_reservation_usd": 0.6,
+      "sources": {
+        "state": {
+          "path": "evidence/round2/serving/a-extract-e2-lr03/state.json",
+          "sha256": "200cacdafc0ef7fe52591bfed2b4c4bbe1b2e6f36598e6400fa72ce72d1160fd"
+        },
+        "intent": {
+          "path": "evidence/round2/serving/a-extract-e2-lr03/intent.json",
+          "sha256": "e1bd42290624e0688a9c01506235950c1afaca016e2767dffab6154fef96c530"
+        }
+      },
+      "lifetime_basis": "ARM createdAt to confirmed absence"
+    },
+    {
+      "candidate": "b-code-e1-lr03",
+      "status": "deleted",
+      "created_at": "2026-12-12T04:41:47.2884771Z",
+      "absent_at": "2026-12-12T05:49:41+00:00",
+      "lifetime_seconds": 4074.0615243911743,
+      "observed_lifetime_estimate_usd": 0.33950512703259783,
+      "original_reservation_usd": 0.6,
+      "sources": {
+        "state": {
+          "path": "evidence/round2/serving/b-code-e1-lr03/state.json",
+          "sha256": "09ad1a2a0e74bd8dfb1d0ea2e31d4af07868e4c002cff3a3cf2412d1bc6c6ec0"
+        },
+        "intent": {
+          "path": "evidence/round2/serving/b-code-e1-lr03/intent.json",
+          "sha256": "a3fbf8701f1c1e74cfadeb18d039de1616b50ef372cbce92bc708f0bc0f43ad0"
+        }
+      },
+      "lifetime_basis": "ARM createdAt to confirmed absence"
+    },
+    {
+      "candidate": "b-code-e2-lr03",
+      "status": "deleted",
+      "created_at": "2026-12-12T05:53:22.9527155Z",
+      "absent_at": "2026-12-12T06:59:44+00:00",
+      "lifetime_seconds": 3981.4154858589172,
+      "observed_lifetime_estimate_usd": 0.3317846238215764,
+      "original_reservation_usd": 0.6,
+      "sources": {
+        "state": {
+          "path": "evidence/round2/serving/b-code-e2-lr03/state.json",
+          "sha256": "6cf7f60ea85c5ba1719dd0ddb9e36bd110265137094b2f12a1dd6812be121a3a"
+        },
+        "intent": {
+          "path": "evidence/round2/serving/b-code-e2-lr03/intent.json",
+          "sha256": "c35a787294bf71806c26cc81d7ed42973431ed04f784d535138214c83020d4d4"
+        }
+      },
+      "lifetime_basis": "ARM createdAt to confirmed absence"
+    },
+    {
+      "candidate": "b-code-e3-lr03",
+      "status": "deleted",
+      "created_at": "2026-12-12T07:01:56.2219075Z",
+      "absent_at": "2026-12-12T08:07:31+00:00",
+      "lifetime_seconds": 3935.2635219097137,
+      "observed_lifetime_estimate_usd": 0.3279386268258095,
+      "original_reservation_usd": 0.6,
+      "sources": {
+        "state": {
+          "path": "evidence/round2/serving/b-code-e3-lr03/state.json",
+          "sha256": "f74fd59e54c799f14eeb567f8fdae81ca7d96d2e69379f7030cca9c8881a6a22"
+        },
+        "intent": {
+          "path": "evidence/round2/serving/b-code-e3-lr03/intent.json",
+          "sha256": "4864c9b0455a2bd2603c9099c66e035d694ce50da69f8c4093474d2fb0db2f08"
+        }
+      },
+      "lifetime_basis": "ARM createdAt to confirmed absence"
+    }
+  ],
+  "inference": [
+    {
+      "run": "a-extract/a-extract-e1-lr03-high-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 196824,
+      "known_completion_tokens": 368370,
+      "usage_observations": 195,
+      "known_usage_estimate_usd": 0.12428868,
+      "unknown_usage_retained_usd": 0.0137839,
+      "charged_or_reserved_usd": 0.13807258,
+      "pending_reservations": 0,
+      "saved_error_reservations": 5,
+      "source": {
+        "path": "evidence/round2/a-extract/validation/a-extract-e1-lr03-high-8192.json",
+        "sha256": "8fa30c643432aace129c7c47671f6af1d378b847fdbf1222c2af8cdb68824f84"
+      }
+    },
+    {
+      "run": "a-extract/a-extract-e1-lr03-medium-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 199944,
+      "known_completion_tokens": 173814,
+      "usage_observations": 199,
+      "known_usage_estimate_usd": 0.06614028,
+      "unknown_usage_retained_usd": 0.00280592,
+      "charged_or_reserved_usd": 0.0689462,
+      "pending_reservations": 0,
+      "saved_error_reservations": 1,
+      "source": {
+        "path": "evidence/round2/a-extract/validation/a-extract-e1-lr03-medium-8192.json",
+        "sha256": "1374308482c9ab19103788421e1d79b7771c872d06a66240708a882c4a2d171e"
+      }
+    },
+    {
+      "run": "a-extract/a-extract-e2-lr03-high-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 197195,
+      "known_completion_tokens": 350425,
+      "usage_observations": 195,
+      "known_usage_estimate_usd": 0.11893115,
+      "unknown_usage_retained_usd": 0.01375387,
+      "charged_or_reserved_usd": 0.13268502,
+      "pending_reservations": 0,
+      "saved_error_reservations": 5,
+      "source": {
+        "path": "evidence/round2/a-extract/validation/a-extract-e2-lr03-high-8192.json",
+        "sha256": "9a40fbd320d1a0b6034c079a8a59655c263f8f957fcb8e7f38ac204e61d3b506"
+      }
+    },
+    {
+      "run": "a-extract/a-extract-e2-lr03-medium-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 194502,
+      "known_completion_tokens": 145091,
+      "usage_observations": 194,
+      "known_usage_estimate_usd": 0.05714244,
+      "unknown_usage_retained_usd": 0.01676482,
+      "charged_or_reserved_usd": 0.07390726,
+      "pending_reservations": 0,
+      "saved_error_reservations": 6,
+      "source": {
+        "path": "evidence/round2/a-extract/validation/a-extract-e2-lr03-medium-8192.json",
+        "sha256": "217d82fef712aa299671ab860441aa7010f901ae7d94d957f71006ff35f25374"
+      }
+    },
+    {
+      "run": "a-extract/r1-medium-4096",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 199008,
+      "known_completion_tokens": 153289,
+      "usage_observations": 198,
+      "known_usage_estimate_usd": 0.05991726,
+      "unknown_usage_retained_usd": 0.00318364,
+      "charged_or_reserved_usd": 0.0631009,
+      "pending_reservations": 0,
+      "saved_error_reservations": 2,
+      "source": {
+        "path": "evidence/round2/a-extract/validation/r1-medium-4096.json",
+        "sha256": "fe46040a19bd6e5f5cc70dd3b7e5147e917fa5114376c98065e8a374e75a0ef6"
+      }
+    },
+    {
+      "run": "b-code/b-code-e1-lr03-high-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 355809,
+      "known_completion_tokens": 102330,
+      "usage_observations": 200,
+      "known_usage_estimate_usd": 0.05560563,
+      "unknown_usage_retained_usd": 0.0,
+      "charged_or_reserved_usd": 0.05560563,
+      "pending_reservations": 0,
+      "saved_error_reservations": 0,
+      "source": {
+        "path": "evidence/round2/b-code/validation/b-code-e1-lr03-high-8192.json",
+        "sha256": "923d9c3810b27c34f80451162310bd8a3deea86bcccfbf2c120161f9b223a39a"
+      }
+    },
+    {
+      "run": "b-code/b-code-e1-lr03-medium-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 355809,
+      "known_completion_tokens": 40320,
+      "usage_observations": 200,
+      "known_usage_estimate_usd": 0.03700263,
+      "unknown_usage_retained_usd": 0.0,
+      "charged_or_reserved_usd": 0.03700263,
+      "pending_reservations": 0,
+      "saved_error_reservations": 0,
+      "source": {
+        "path": "evidence/round2/b-code/validation/b-code-e1-lr03-medium-8192.json",
+        "sha256": "548828a40c300e704886fe5b2ab9a60873b0e9a8cf8ff7cb7c15162d80fc8af0"
+      }
+    },
+    {
+      "run": "b-code/b-code-e2-lr03-high-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 355809,
+      "known_completion_tokens": 105606,
+      "usage_observations": 200,
+      "known_usage_estimate_usd": 0.05658843,
+      "unknown_usage_retained_usd": 0.0,
+      "charged_or_reserved_usd": 0.05658843,
+      "pending_reservations": 0,
+      "saved_error_reservations": 0,
+      "source": {
+        "path": "evidence/round2/b-code/validation/b-code-e2-lr03-high-8192.json",
+        "sha256": "29c0c61a0c466d068f2fe4a46655710173fdbc36eb538c68dbd177abb06b3649"
+      }
+    },
+    {
+      "run": "b-code/b-code-e2-lr03-medium-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 355809,
+      "known_completion_tokens": 39179,
+      "usage_observations": 200,
+      "known_usage_estimate_usd": 0.03666033,
+      "unknown_usage_retained_usd": 5e-18,
+      "charged_or_reserved_usd": 0.036660330000000005,
+      "pending_reservations": 0,
+      "saved_error_reservations": 0,
+      "source": {
+        "path": "evidence/round2/b-code/validation/b-code-e2-lr03-medium-8192.json",
+        "sha256": "df37b99c0e1fcc60cefc6649d786a812829f74219e7cb1457167997798b3f043"
+      }
+    },
+    {
+      "run": "b-code/b-code-e3-lr03-high-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 352833,
+      "known_completion_tokens": 82953,
+      "usage_observations": 199,
+      "known_usage_estimate_usd": 0.04958421,
+      "unknown_usage_retained_usd": 0.003389650000000005,
+      "charged_or_reserved_usd": 0.052973860000000005,
+      "pending_reservations": 0,
+      "saved_error_reservations": 1,
+      "source": {
+        "path": "evidence/round2/b-code/validation/b-code-e3-lr03-high-8192.json",
+        "sha256": "28e9c4f9b16d10d1239719b466931d326bc29319000d32ab9d61fec881080db6"
+      }
+    },
+    {
+      "run": "b-code/b-code-e3-lr03-medium-8192",
+      "n": 200,
+      "attempts_recorded": 200,
+      "known_prompt_tokens": 355397,
+      "known_completion_tokens": 27942,
+      "usage_observations": 199,
+      "known_usage_estimate_usd": 0.03326039,
+      "unknown_usage_retained_usd": 0.00263456,
+      "charged_or_reserved_usd": 0.03589495,
+      "pending_reservations": 0,
+      "saved_error_reservations": 1,
+      "source": {
+        "path": "evidence/round2/b-code/validation/b-code-e3-lr03-medium-8192.json",
+        "sha256": "b053bc27ca618233ab328ed84c0f9d9b78f3edd84f144c87f7f050ac14321fe4"
+      }
+    },
+    {
+      "run": "b-code/r1-medium-4096",
+      "n": 200,
+      "attempts_recorded": 201,
+      "known_prompt_tokens": 355809,
+      "known_completion_tokens": 42936,
+      "usage_observations": 200,
+      "known_usage_estimate_usd": 0.03778743,
+      "unknown_usage_retained_usd": 4e-18,
+      "charged_or_reserved_usd": 0.037787430000000004,
+      "pending_reservations": 0,
+      "saved_error_reservations": 0,
+      "source": {
+        "path": "evidence/round2/b-code/validation/r1-medium-4096.json",
+        "sha256": "4b6f38480dfb6454170729ef93d1873aacb469687f1b43ca3f72661474d2932a"
+      }
+    }
+  ],
+  "totals": {
+    "billed_training_tokens": 45370332,
+    "trained_tokens_separate": 40478514,
+    "training_billed_token_estimate_usd": 163.3331952,
+    "hosting_observed_lifetime_estimate_usd": 1.789743425389131,
+    "inference_known_usage_estimate_usd": 0.73290886,
+    "inference_unknown_usage_retained_usd": 0.05631636000000002,
+    "inference_charged_or_retained_usd": 0.7892252200000001,
+    "combined_estimate_and_retained_usd": 165.91216384538913,
+    "saved_error_reservations": 21,
+    "pending_inference_reservations": 0
+  },
+  "supersession": {
+    "old_four_pilot_estimate_usd": 70.7731344,
+    "corrected_same_four_pilot_estimate_usd": 79.4243952,
+    "rule": "Explicit billed-token events supersede earlier status.trained_tokens spending estimates for the same jobs. Six-job total adds B2 and B3 within the existing reserve. Do not sum old estimates, reservations or worker-loss intervals again."
+  },
+  "allowance_and_envelope": {
+    "task_reserve_usd": 635,
+    "training_usd": 400,
+    "inference_usd": 200,
+    "hosting_usd": 35,
+    "changed": false,
+    "recorded_project_envelope_usd": 1388.03,
+    "recorded_components_usd": {
+      "prior_project": 597.03,
+      "T75_reserve": 126,
+      "later_smaller_operations": 30,
+      "T78_reserve": 635
+    },
+    "recorded_cap_usd": 1500,
+    "recorded_headroom_usd": 111.97,
+    "current_all_project_reconciliation": "UNVERIFIED. This corrects T78 usage inside its unchanged reserve. Later T79/T82 operations and retention must be mapped to existing commitments before declaring current project headroom. T75 measured usage must not be added to its retained reserve.",
+    "source": {
+      "path": "evidence/round2/allowance.json",
+      "sha256": "ada3589603ad41e96cd480b799ac09aaa9130009a1d0ea7a8c27917a79fe10a9"
+    }
+  },
+  "fallback_A_lr01_if_predeclared_trigger_met": {
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "nominal_training_usd": 64.2157344,
+    "conservative_training_usd": 96.3236016,
+    "basis": "(1+2+3) times frozen per-epoch conservative estimate. Nominal removes the original 50% planning margin. No new token measurement.",
+    "known_training_usd": 163.3331952,
+    "remaining_two_finals_max_3_epoch_conservative_usd": 124.1844696,
+    "headroom_after_known_and_finals_usd": 112.48233520000001,
+    "headroom_after_known_finals_and_fallback_usd": 16.1587336,
+    "original_pilot_reservations_still_retained_usd": 249.8219928,
+    "current_unsettled_ledger_headroom_after_finals_usd": 25.993537599999993,
+    "additional_pilot_inference_reservations_usd": 6,
+    "additional_pilot_hosting_reservations_usd": 1.8,
+    "admission_condition": "Live ledger still retains original pilot estimates. Releasing differences requires audited receipt-bound settlement preserving originals. This report neither triggers fallback nor settles reservations or admits any operation.",
+    "sources": {
+      "estimates": {
+        "path": "evidence/round2/preparation-estimate.json",
+        "sha256": "635382e23472ea113e878ff32ca9b8cbde32a95a30e0580cb4ae842b5974b2c1"
+      },
+      "reservations": {
+        "path": "evidence/round2/training-reservations.json",
+        "sha256": "a9318f4293c811fa7cc40e2e7067f52200832b330490cb447580b5bbc89220c3"
+      }
+    }
+  },
+  "hosting_limit": "USD35 current hosting allowance cannot fund the Q38 eight-window USD71.60 scenario before fallback. Prospective USD80 allowance remains unapplied.",
+  "source_ledgers": {
+    "inference": {
+      "path": "outputs/round2/validation-allowance.json",
+      "sha256": "b43cf9b6727f3dd7a294230282bc94e468e54ea75ac382608e717848bd030884"
+    },
+    "hosting_reservations": {
+      "path": "evidence/round2/serving/reservations.json",
+      "sha256": "0c81380f60ca22686c958fa69f6b4817e976d637444367cbd49125d89371de7c"
+    }
+  },
+  "ledger_omissions": [
+    "SPEND completed-training narrative prices A1/A2/A3/B1 with trained_tokens instead of explicit billed-token events; B2/B3 completion estimates are missing.",
+    "SPEND needs completed A1/B1/B2/B3 inference reconciliation. References and A2 are already included once.",
+    "All five hosting cleanup ledger rows exist; their worker-loss intervals and reservations must not be added again."
+  ]
+}

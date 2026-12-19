@@ -1,0 +1,20 @@
+{
+  "error_type": "ValueError",
+  "message": "Independent measurement guard is stale, absent or outside its fixed admission window",
+  "traceback": "Traceback (most recent call last):\n  File \"[REDACTED]\\workshops\\foundry-fine-tuning\\fsi-finetuning-workshop\\outputs\\T83\\continue_validation_q96_once.py\", line 174, in main\n    result = (mh.guard if args.action == \"guard\" else mh.run)(settings, spec_ref, root=root)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 714, in run\n    guard_plan = guard_ready(spec, reference, root=root, admission=True)\n  File \"[REDACTED]\\labs\\round3\\measurement_host.py\", line 454, in guard_ready\n    raise ValueError(\"Independent measurement guard is stale, absent or outside its fixed admission window\")\nValueError: Independent measurement guard is stale, absent or outside its fixed admission window\n",
+  "redacted": true,
+  "raw_diagnostic_written": false,
+  "qualified_error_type": "builtins.ValueError",
+  "errno": null,
+  "winerror": null,
+  "touched_paths": {},
+  "traceback_locals_captured": false,
+  "task": "T83",
+  "decision": "Q96",
+  "candidate_id": "b-extract-e2-lr03-bs1-r1",
+  "operation_id": "b-extract-e2-cont1",
+  "attempt_id": "c0f96b7ad6cd452cbee3b2818614e67d",
+  "action": "owner",
+  "at": "2026-12-14T21:22:51.570363+00:00",
+  "automatic_retry": false
+}

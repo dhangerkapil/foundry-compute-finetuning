@@ -1,0 +1,140 @@
+{
+ "pack": "b-code",
+ "kind": "code",
+ "generator_version": "0.6.0",
+ "seed": 20261210,
+ "round": 2,
+ "task": "T77",
+ "format": "chat JSONL, same system prompts as round 1 (data/prompts); metadata in <split>.meta.jsonl",
+ "difficulty_mix": {
+  "clean": 0.3,
+  "noisy": 0.25,
+  "ambiguous": 0.15,
+  "missing": 0.15,
+  "adversarial": 0.15
+ },
+ "counts": {
+  "train": {
+   "total": 2400,
+   "by_subtask": {
+    "complaint_uk": 240,
+    "complaint_us": 960,
+    "lob": 480,
+    "peril": 720
+   },
+   "by_difficulty": {
+    "adversarial": 360,
+    "ambiguous": 360,
+    "clean": 720,
+    "missing": 360,
+    "noisy": 600
+   },
+   "by_renderer": {
+    "call_note": 745,
+    "email": 305,
+    "form": 1039,
+    "letter": 271,
+    "ocr": 40
+   },
+   "unknown_gold_items": 360,
+   "style_ops": {
+    "bullets": 176,
+    "email_footer": 58,
+    "export_wrapper": 413,
+    "external_banner": 20,
+    "forwarded": 55,
+    "kv_separator": 413,
+    "letter_stamp": 121,
+    "none:check_item": 24,
+    "note_tail": 310,
+    "ocr_light": 208,
+    "quoted_thread": 41,
+    "rewrap": 175,
+    "whitespace": 368
+   }
+  },
+  "val": {
+   "total": 200,
+   "by_subtask": {
+    "complaint_uk": 20,
+    "complaint_us": 80,
+    "lob": 40,
+    "peril": 60
+   },
+   "by_difficulty": {
+    "adversarial": 30,
+    "ambiguous": 30,
+    "clean": 60,
+    "missing": 30,
+    "noisy": 50
+   },
+   "by_renderer": {
+    "call_note": 63,
+    "email": 23,
+    "form": 92,
+    "letter": 18,
+    "ocr": 4
+   },
+   "unknown_gold_items": 30,
+   "style_ops": {
+    "bullets": 14,
+    "email_footer": 5,
+    "export_wrapper": 38,
+    "external_banner": 2,
+    "kv_separator": 37,
+    "letter_stamp": 4,
+    "none:check_item": 3,
+    "note_tail": 24,
+    "ocr_light": 16,
+    "quoted_thread": 3,
+    "rewrap": 10,
+    "whitespace": 32
+   }
+  }
+ },
+ "paraphrase": {
+  "model": "gpt-oss-120b",
+  "share_of_items_picked": 0.24,
+  "renderers": [
+   "email",
+   "letter",
+   "call_note",
+   "chat"
+  ],
+  "cache": "paraphrase-cache.jsonl",
+  "cache_sha256": "502d22adfd67a3a881e43b475bfd8171376109f66cab0dcae3af0ff84350fac3",
+  "cache_entries": 1556,
+  "by_split": {
+   "val": {
+    "picked": 46,
+    "cached": 46,
+    "accepted": 35,
+    "rejected": {
+     "dropped or changed": 3,
+     "lost numbers": 1
+    },
+    "balanced_out": 7
+   },
+   "train": {
+    "picked": 554,
+    "cached": 554,
+    "accepted": 456,
+    "rejected": {
+     "check_item": 1,
+     "dropped or changed": 43,
+     "duplicate": 17,
+     "lost numbers": 13,
+     "new numbers": 16
+    },
+    "balanced_out": 8
+   }
+  }
+ },
+ "round1_files_unchanged": "round-1 train, val, frozen test, realistic and sweep files are read, never written",
+ "sha256": {
+  "train.jsonl": "bd981b1d5a849b1e8454dfa842c9a1049c09a79245c7d325a35b3fd42a2d7c52",
+  "train.meta.jsonl": "b81dce121b8052393380a2b0b74111e0fb5a2be38cefc64cc7005f2175f70d7c",
+  "val.jsonl": "2c1410860927064e6f052207338974dae687ae05473cd23e5129f22e470514a8",
+  "val.meta.jsonl": "abd9c39e37b69bb296e423850a53b739e52abfbbf44d9e04e94f3e44432e19fe"
+ }
+}

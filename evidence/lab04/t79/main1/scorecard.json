@@ -1,0 +1,197 @@
+{
+  "at": "2026-12-14T10:04:53+00:00",
+  "run": "main1",
+  "generator_version": "1.3.0",
+  "test_sha256": "7c085a358aaba4c1fd9b0406eecd971ee92abb2fc1797768a9da8e111999e2e4",
+  "items": 40,
+  "service": {
+    "label": "Service validation on the frozen test tasks (RFT validation file); Step 0 precedes any training update",
+    "primary": false,
+    "job_status": "cancelled",
+    "fine_tuned_model": null,
+    "binding": {
+      "job": "ftjob-1418667cd2984c53b972db75bb7d26c3",
+      "eval": "eval_6b1e2ead26dc819184cc0e5a444f2715",
+      "attempt": 1,
+      "step0_attempt": 1,
+      "step0_run": "evalrun_6b1e2eb12878819198618aab8c419a06",
+      "final_run": "evalrun_6b1ef24730cc8191a160f0f574ee48e9",
+      "fallback": "The job ended cancelled with no model and its last attempt (2) reached no trained step, so these are attempt 1's own Step 0 and last step (Step 20)."
+    },
+    "step0_mean_reward": 0.44974723975,
+    "final_step": 20,
+    "final_mean_reward": 0.5489993895000002,
+    "reward_by_step": {
+      "0": 0.44974723975,
+      "1": 0.39970119475000004,
+      "2": 0.474651193,
+      "3": 0.47470654324999995,
+      "4": 0.44954963025000005,
+      "5": 0.449554415,
+      "6": 0.39970981975000003,
+      "7": 0.42473107800000004,
+      "8": 0.47448844875,
+      "9": 0.49946413524999994,
+      "10": 0.39958261025,
+      "11": 0.42473275525,
+      "12": 0.5244234027499999,
+      "13": 0.4993781299999999,
+      "14": 0.4994476464999999,
+      "15": 0.59934946475,
+      "16": 0.5742543292500001,
+      "17": 0.6490559047500001,
+      "18": 0.5744444419999999,
+      "19": 0.5742577025,
+      "20": 0.5489993895000002
+    },
+    "step0_pass": [
+      18,
+      40
+    ],
+    "step0_wilson95": [
+      0.3071,
+      0.6017
+    ],
+    "final_pass": [
+      22,
+      40
+    ],
+    "final_wilson95": [
+      0.3983,
+      0.6929
+    ],
+    "step0": {
+      "by_codebase": {
+        "accrual": [
+          0,
+          8
+        ],
+        "mtmx": [
+          2,
+          8
+        ],
+        "payval": [
+          3,
+          8
+        ],
+        "recon": [
+          8,
+          8
+        ],
+        "secsettle": [
+          5,
+          8
+        ]
+      },
+      "by_n_bugs": {
+        "2": [
+          5,
+          10
+        ],
+        "3": [
+          6,
+          15
+        ],
+        "4": [
+          7,
+          15
+        ]
+      }
+    },
+    "final": {
+      "by_codebase": {
+        "accrual": [
+          1,
+          8
+        ],
+        "mtmx": [
+          4,
+          8
+        ],
+        "payval": [
+          5,
+          8
+        ],
+        "recon": [
+          7,
+          8
+        ],
+        "secsettle": [
+          5,
+          8
+        ]
+      },
+      "by_n_bugs": {
+        "2": [
+          5,
+          10
+        ],
+        "3": [
+          7,
+          15
+        ],
+        "4": [
+          10,
+          15
+        ]
+      }
+    },
+    "note": "Descriptive only: the job did not finish with a tuned model, so no before/after claim is made. The job ended cancelled with no model and its last attempt (2) reached no trained step, so these are attempt 1's own Step 0 and last step (Step 20)."
+  },
+  "deployed": {
+    "frontier": {
+      "deployment": "gpt-6-astra",
+      "model": "gpt-6-astra 2026-09-03",
+      "items": 40,
+      "passed": 33,
+      "pass_at_1": 0.825,
+      "wilson95": [
+        0.6805,
+        0.9125
+      ],
+      "mean_reward": 0.8228,
+      "by_codebase": {
+        "accrual": [
+          8,
+          8
+        ],
+        "mtmx": [
+          8,
+          8
+        ],
+        "payval": [
+          2,
+          8
+        ],
+        "recon": [
+          8,
+          8
+        ],
+        "secsettle": [
+          7,
+          8
+        ]
+      },
+      "by_n_bugs": {
+        "2": [
+          8,
+          10
+        ],
+        "3": [
+          11,
+          15
+        ],
+        "4": [
+          14,
+          15
+        ]
+      },
+      "outcomes": {
+        "incorrect": 1,
+        "passed": 33,
+        "unsupported_syntax": 6
+      },
+      "request_errors": 0
+    }
+  }
+}

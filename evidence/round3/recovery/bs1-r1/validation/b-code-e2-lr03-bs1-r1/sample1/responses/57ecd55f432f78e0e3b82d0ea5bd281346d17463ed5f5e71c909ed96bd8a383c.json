@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "a8ddf296740c10cf05ccf612bc79fdc72a7f28c9b1391aeb567cd7a85f9e2196",
+    "record_id": "b-code-r3val-0259",
+    "source_sha256": "60d50c88ca04937d7bcc61eda2ffd134a0ff5789e74aca1823faf7b474c5c275",
+    "binding_sha256": "b26560972fbaaefb0b0526f8534546b48d1359cbaa83ec786785b6e9c7efdf10",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Task: read a UK customer complaint file sent to a bank, payment firm or insurer and return the FCA complaints-reporting code (product and issue) for every distinct issue the customer raises, with the primary root cause first.\n\nRules:\n- The user message is a packet of documents. Each document starts with a header line \"=== Document k of n: <type>, <date>, <source> ===\". Read the whole packet: an issue can first be raised in a follow-up message or a call note, not only in the first contact.\n- Code each distinct issue once. Text quoted from an earlier message (lines starting with \">\") does not raise an issue again. The firm's replies and internal case notes do not raise issues.\n- Work out the product from how the customer describes the account or service, even when the product name is not used. One file can involve more than one product.\n- When two labels for the product both fit an issue, choose the more specific one; a label whose name starts with Other is only for problems no other label covers.\n- Put the primary root cause first: the issue the customer says is the main reason for the complaint, or, when the customer does not say, the first issue raised. List the other codes after it in the order first raised.\n- Return only one JSON object that matches the JSON schema at the end. No other text, no markdown.\n\nAllowed codes:\nFCA-ATM-01: ATM withdrawals > Charges, Fees and Commission\nFCA-BC-01: Buildings and Contents Insurance > Claim Outcome\nFCA-BC-02: Buildings and Contents Insurance > Mis-selling/ Non-Disclosure/ Misrepresentation\nFCA-BC-03: Buildings and Contents Insurance > Customer Service and Policy Administration\nFCA-CPI-01: Card Protection Insurance > Mis-selling/ Non-Disclosure/ Misrepresentation\nFCA-DCC-01: Debit cards/cash cards > Chargebacks\nFCA-DCC-02: Debit cards/cash cards > Disputed transactions - card payments\nFCA-DCC-03: Debit cards/cash cards > Fraud - unauthorised payments\nFCA-DCC-04: Debit cards/cash cards > Account Operation - Blocks and Suspensions\nFCA-DCC-05: Debit cards/cash cards > Digital wallets - card/ account takeover fraud\nFCA-DCC-06: Debit cards/cash cards > Continuous payment authorities - cancellation issues and disputed payments\nFCA-EM-01: E-money (issuing/ distributing/redeeming) > Account access - app functionality issues\nFCA-EM-02: E-money (issuing/ distributing/redeeming) > Account access - customer due diligence checks and/or application declined\nFCA-EM-03: E-money (issuing/ distributing/redeeming) > Account closures/ terminations\nFCA-FPS-01: Credit transfer - FPS > Fraud - authorised push payments (APP) - FPS\nFCA-FPS-02: Credit transfer - FPS > Payment delays - operational disruptions (including IT issues)\nFCA-FPS-03: Credit transfer - FPS > Payment delays - customer due diligence checks\nFCA-GAD-01: Gadget (including Mobile Phone) Insurance > Product Performance/ Features\nFCA-INTL-01: Credit transfer - International > Fraud - authorised push payments (APP) - international payments\nFCA-MOT-01: Motor Insurance > Claims Handling and Delays\nFCA-MOT-02: Motor Insurance > Claim Outcome\nFCA-MOT-03: Motor Insurance > Product Fair Value\nFCA-MR-01: Money remittance > Misleading/unclear pricing for FX remittance services\nFCA-MR-02: Money remittance > Services provided by agents and distributors\nFCA-OD-01: Overdrafts > Irresponsibility of Lending and/or Unaffordability of Product\nFCA-OD-02: Overdrafts > Price, Sums, Fees and Charges\nFCA-OD-03: Overdrafts > Financial Difficulties\nFCA-PCA-01: Personal Current Account > Access to Product (inc. temporary restrictions)\nFCA-PCA-02: Personal Current Account > Product Features or Performance\nFCA-PCA-03: Personal Current Account > Price, Sums, Fees and Charges\nFCA-PCA-04: Personal Current Account > Errors/Not Following Instructions\nFCA-PCA-05: Personal Current Account > Delays/Timescales\nFCA-PCA-06: Personal Current Account > General administration and customer support during product life\nFCA-PCA-07: Personal Current Account > Fraud\nFCA-PET-01: Pet Insurance > Claims Handling and Delays\nFCA-PET-02: Pet Insurance > Fees and Charges\nFCA-PKG-01: Packaged accounts > Mis-Sale\nFCA-PKG-02: Packaged accounts > Information Provision or Content\nFCA-TRV-01: Travel Insurance > Claim Outcome\nFCA-TRV-02: Travel Insurance > Product Information Disclosure\n\nJSON schema:\n{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":6,\"uniqueItems\":true,\"items\":{\"type\":\"string\",\"enum\":[\"FCA-ATM-01\",\"FCA-BC-01\",\"FCA-BC-02\",\"FCA-BC-03\",\"FCA-CPI-01\",\"FCA-DCC-01\",\"FCA-DCC-02\",\"FCA-DCC-03\",\"FCA-DCC-04\",\"FCA-DCC-05\",\"FCA-DCC-06\",\"FCA-EM-01\",\"FCA-EM-02\",\"FCA-EM-03\",\"FCA-FPS-01\",\"FCA-FPS-02\",\"FCA-FPS-03\",\"FCA-GAD-01\",\"FCA-INTL-01\",\"FCA-MOT-01\",\"FCA-MOT-02\",\"FCA-MOT-03\",\"FCA-MR-01\",\"FCA-MR-02\",\"FCA-OD-01\",\"FCA-OD-02\",\"FCA-OD-03\",\"FCA-PCA-01\",\"FCA-PCA-02\",\"FCA-PCA-03\",\"FCA-PCA-04\",\"FCA-PCA-05\",\"FCA-PCA-06\",\"FCA-PCA-07\",\"FCA-PET-01\",\"FCA-PET-02\",\"FCA-PKG-01\",\"FCA-PKG-02\",\"FCA-TRV-01\",\"FCA-TRV-02\"]}}},\"required\":[\"code\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "=== Document 1 of 3: Web form, 11/07/2026, Complaints web form ===\nOnline complaint form\nSubmitted: 11 Jul 2026 19:13\nName: Bea Placeholt\nEmail: bplaceholt@example.org\nProduct: buildings and contents policy\nDescribe your complaint: This is about my buildings and contents policy with Demoshire Insurance Services. My policy number ends 6075. They only paid for part of the stolen items. When I raised this, your staff said it was being looked into. On top of that, I still haven't received my policy documents. Please treat this as the main reason for my complaint. The next time I called, I was told the problem would be cleared up by the end of the week. It meant I had to take time off work to sort it out. I kept a log of my calls to you. If you need documents from me, let me know which ones. I want an apology and some compensation for my time.\n\n=== Document 2 of 3: Email, 20 Jul 2026, Complaints mailbox ===\nFrom: Bea Placeholt <bplaceholt@example.org>\nTo: complaints@demoshire.example.com\nDate: 20 Jul 2026\nSubject: Still not resolved\n\nI am writing again about my complaint of 11/07/2026.\n\nThanks,\nBea Placeholt\n07700 900890\n\n=== Document 3 of 3: Activity extract (internal), 20/07/2026, Policy administration system ===\nPREMIUM COLLECTION HISTORY - EXTRACT FOR COMPLAINT REVIEW (INTERNAL)\nPeriod: 15/08/2025 to 11/07/2026    Currency: GBP\nPrinted: 20/07/2026 by complaints investigation\n\nDate        Description                                              Amount   Status\n08/09/2025  Monthly premium collected - direct debit                  18.88     Paid\n07/10/2025  Monthly premium collected - direct debit                  18.88     Paid\n07/11/2025  Monthly premium collected - direct debit                  18.88     Paid\n08/12/2025  Monthly premium collected - direct debit                  18.88     Paid\n07/01/2026  Monthly premium collected - direct debit                  18.88     Paid\n09/02/2026  Monthly premium collected - direct debit                  18.88     Paid\n09/03/2026  Monthly premium collected - direct debit                  18.88     Paid\n07/04/2026  Monthly premium collected - direct debit                  18.88     Paid\n07/05/2026  Monthly premium collected - direct debit                  18.88     Paid\n08/06/2026  Monthly premium collected - direct debit                  18.88     Paid\n07/07/2026  Monthly premium collected - direct debit                  18.88     Paid\n\nPosted items only; pending and declined items are not shown. Collections by direct debit."
+      }
+    ],
+    "options": {
+      "reasoning_effort": "high",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-b-code-e2-bs1-107v1",
+    "identity_sha256": "78b2cc931118f84c5ddceb8f6ae2086da1d1c40ab2a12f1941110d4b615fcbee"
+  },
+  "response": {
+    "output": "{\"code\": [\"FCA-BC-03\", \"FCA-BC-01\"]}",
+    "error": null,
+    "latency_seconds": 0.9834658000036143,
+    "prompt_tokens": 2106,
+    "completion_tokens": 158,
+    "total_tokens": 2264,
+    "finish_reason": "stop",
+    "request_id": "f7ed8932-4a79-459c-82db-43b8079f8584",
+    "response_id": "chatcmpl-f7ed8932-4a79-459c-82db-43b8079f8584",
+    "model_reported": "rp-a6ff52bc350f040eeb4741c1b37d7a78-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "The user has a complaint file regarding buildings and contents insurance policy. There are two main issues raised:\n\n1. Claim outcome: full loss claim only partly paid for stolen items => FCA-BC-01 (Buildings and Contents Insurance > Claim Outcome).\n2. Policy documents not received => FCA-BC-03 (Buildings and Contents Insurance > Customer Service and Policy Administration).\n\nSo we return: code list with FCA-BC-03 first (main reason stated), then FCA-BC-01.\n\nCheck allowed codes: Yes.\n\nThus final JSON: {\"code\": [\"FCA-BC-03\", \"FCA-BC-01\"]}.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "57ecd55f432f78e0e3b82d0ea5bd281346d17463ed5f5e71c909ed96bd8a383c",
+    "sample_index": 1
+  },
+  "response_sha256": "520abfc66dd40520369f074f5c9c13dcb7437cc55d5daca074268ee02274447c"
+}

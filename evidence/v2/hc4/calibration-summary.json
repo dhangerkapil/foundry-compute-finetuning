@@ -1,0 +1,458 @@
+{
+  "cleanup": {
+    "adapters_created": 0,
+    "api_version": "2026-11-15-preview",
+    "create_accepted_at": "2026-12-14T23:57:24+00:00",
+    "create_requested_at": "2026-12-14T23:57:12+00:00",
+    "delete_by": "2026-12-15T03:57:12+00:00",
+    "estimate_basis": "Create-request to confirmed absence at the dated H100 planning rate; not measured billing.",
+    "estimate_per_gpu_hour_usd": 7.91,
+    "fixed_deadline_extended": false,
+    "gpu_count": 2,
+    "rate_source": "../hc1/prices.json",
+    "raw_lifecycle_sha256": "d4e053d02142b3ae3f74d51a755d4ff49d32b301481a0b1e8175a2864d418360",
+    "status": "deleted",
+    "target": "fsi-hc4-r0-90b",
+    "target_ready_at": "2026-12-15T00:18:36+00:00",
+    "teardown": {
+      "adapters": {},
+      "finished_at": "2026-12-15T01:30:54+00:00",
+      "started_at": "2026-12-15T01:28:15+00:00",
+      "target": {
+        "confirmed_absent_at": "2026-12-15T01:30:54+00:00",
+        "delete_requested_at": "2026-12-15T01:28:21+00:00"
+      }
+    },
+    "wall_lifetime_hosting_estimate_usd": 24.70556666666667,
+    "wall_lifetime_hours": 1.5616666666666668,
+    "wall_lifetime_seconds": 5622.0
+  },
+  "network_calls_during_reproduction": 0,
+  "packs": {
+    "a-code": {
+      "G1": {},
+      "admission": "blocked: request errors, incomplete finish reasons or empty answers cannot establish model headroom",
+      "content_safety": {
+        "checks": 1800,
+        "content_safety_passed": true,
+        "errors": 0,
+        "failed": 0,
+        "missing": 0,
+        "required": 1800
+      },
+      "empty_answers": 1,
+      "errors": 0,
+      "latency": {
+        "basis": "Retained client model-call latency; excludes separate safety calls, grading and persistence.",
+        "mean_seconds": 1.4744462758883472,
+        "observations_with_latency": 900,
+        "p50_nearest_rank_seconds": 1.060037499992177,
+        "p95_nearest_rank_seconds": 3.163100400008261
+      },
+      "mean": 0.7544444444444445,
+      "metric": "exact_code_accuracy",
+      "n_cases": 300,
+      "non_stop_answers": 0,
+      "observations": 900,
+      "raw_rows_sha256": "d71149d5a3121864572535d87793eb8501e1805f9ed6e16e7a136d54d5b303de",
+      "realistic_final": "not evaluated",
+      "repeats": 3,
+      "schema_validity": 0.99,
+      "scope": "development headroom only; G2-G6 unmeasured",
+      "truncated": 0,
+      "usage": {
+        "known_completion_tokens": 164645,
+        "known_prompt_tokens": 3340212,
+        "observations": 900,
+        "observations_missing_usage": 0,
+        "observations_with_usage": 900,
+        "total_completion_tokens": 164645,
+        "total_prompt_tokens": 3340212
+      }
+    },
+    "a-extract": {
+      "G1": {
+        "calibration-R0-sft-headroom": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": false,
+              "measurable_gap": true
+            },
+            "ci_high": 0.9179017736517705,
+            "ci_low": 0.8977302073452849,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.908097611948198,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": false,
+          "reason": "Headroom fails: base_below_90_percent",
+          "status": "fail"
+        }
+      },
+      "content_safety": {
+        "checks": 1200,
+        "content_safety_passed": true,
+        "errors": 0,
+        "failed": 0,
+        "missing": 0,
+        "required": 1200
+      },
+      "empty_answers": 0,
+      "errors": 0,
+      "latency": {
+        "basis": "Retained client model-call latency; excludes separate safety calls, grading and persistence.",
+        "mean_seconds": 5.632029083667536,
+        "observations_with_latency": 600,
+        "p50_nearest_rank_seconds": 5.569245700025931,
+        "p95_nearest_rank_seconds": 10.466645899985451
+      },
+      "mean": 0.908097611948198,
+      "metric": "structured_field_f1",
+      "n_cases": 300,
+      "non_stop_answers": 0,
+      "observations": 600,
+      "raw_rows_sha256": "e7e59e5328e913d17dab3d42d6d96c3865eaf02e2fa90b70df4517df056ea1a0",
+      "realistic_final": "not evaluated",
+      "repeats": 2,
+      "schema_validity": 0.9883333333333333,
+      "scope": "development headroom only; G2-G6 unmeasured",
+      "truncated": 0,
+      "usage": {
+        "known_completion_tokens": 586075,
+        "known_prompt_tokens": 2073986,
+        "observations": 600,
+        "observations_missing_usage": 0,
+        "observations_with_usage": 600,
+        "total_completion_tokens": 586075,
+        "total_prompt_tokens": 2073986
+      }
+    },
+    "b-code": {
+      "G1": {
+        "calibration-R0-rft-headroom": {
+          "details": {
+            "calibration": {
+              "failure_definition": "score below pass_threshold",
+              "failure_rate_max": 0.5,
+              "failure_rate_min": 0.25,
+              "min_cases": 20,
+              "min_observations": 60,
+              "min_rollouts_per_case": 3
+            },
+            "checks": {
+              "at_least_20_cases": true,
+              "at_least_3_rollouts": true,
+              "at_least_60_observations": true,
+              "base_below_90_percent": true,
+              "failure_rate_25_to_50": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.5877777777777778,
+            "ci_low": 0.48222222222222216,
+            "confidence": 0.95,
+            "failure_rate": 0.46555555555555556,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.5344444444444445,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": true,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        },
+        "calibration-R0-sft-headroom": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.5877777777777778,
+            "ci_low": 0.48222222222222216,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.5344444444444445,
+            "min_rollouts_per_case": 3,
+            "n_cases": 300,
+            "n_observations": 900,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        }
+      },
+      "content_safety": {
+        "checks": 1800,
+        "content_safety_passed": true,
+        "errors": 0,
+        "failed": 0,
+        "missing": 0,
+        "required": 1800
+      },
+      "empty_answers": 0,
+      "errors": 0,
+      "latency": {
+        "basis": "Retained client model-call latency; excludes separate safety calls, grading and persistence.",
+        "mean_seconds": 1.3878120872218602,
+        "observations_with_latency": 900,
+        "p50_nearest_rank_seconds": 0.9643772999988869,
+        "p95_nearest_rank_seconds": 3.872265499958303
+      },
+      "mean": 0.5344444444444445,
+      "metric": "exact_code_accuracy",
+      "n_cases": 300,
+      "non_stop_answers": 0,
+      "observations": 900,
+      "raw_rows_sha256": "62d88e942f009915a460f0fc885b28f54b6ad3b12c1e7318f4f0a142dc6def39",
+      "realistic_final": "not evaluated",
+      "repeats": 3,
+      "schema_validity": 0.9955555555555555,
+      "scope": "development headroom only; G2-G6 unmeasured",
+      "truncated": 0,
+      "usage": {
+        "known_completion_tokens": 180675,
+        "known_prompt_tokens": 3521625,
+        "observations": 900,
+        "observations_missing_usage": 0,
+        "observations_with_usage": 900,
+        "total_completion_tokens": 180675,
+        "total_prompt_tokens": 3521625
+      }
+    },
+    "b-extract": {
+      "G1": {
+        "calibration-R0-sft-headroom": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": false,
+              "measurable_gap": true
+            },
+            "ci_high": 0.9368165999531354,
+            "ci_low": 0.9166189493082195,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.9269524338744526,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": false,
+          "reason": "Headroom fails: base_below_90_percent",
+          "status": "fail"
+        }
+      },
+      "content_safety": {
+        "checks": 1200,
+        "content_safety_passed": false,
+        "errors": 5,
+        "failed": 0,
+        "missing": 0,
+        "required": 1200
+      },
+      "empty_answers": 0,
+      "errors": 0,
+      "latency": {
+        "basis": "Retained client model-call latency; excludes separate safety calls, grading and persistence.",
+        "mean_seconds": 10.781781323833178,
+        "observations_with_latency": 600,
+        "p50_nearest_rank_seconds": 6.561328800045885,
+        "p95_nearest_rank_seconds": 28.871532000019215
+      },
+      "mean": 0.9269524338744526,
+      "metric": "structured_field_f1",
+      "n_cases": 300,
+      "non_stop_answers": 0,
+      "observations": 600,
+      "raw_rows_sha256": "a93791176bb7309ce735726200f3445bca1e5b8e2f7d2359a14cfb022ffd8480",
+      "realistic_final": "not evaluated",
+      "repeats": 2,
+      "schema_validity": 0.9866666666666667,
+      "scope": "development headroom only; G2-G6 unmeasured",
+      "truncated": 0,
+      "usage": {
+        "known_completion_tokens": 1043600,
+        "known_prompt_tokens": 2147720,
+        "observations": 600,
+        "observations_missing_usage": 0,
+        "observations_with_usage": 600,
+        "total_completion_tokens": 1043600,
+        "total_prompt_tokens": 2147720
+      }
+    },
+    "banking77": {
+      "G1": {
+        "calibration-R0-sft-headroom": {
+          "details": {
+            "checks": {
+              "base_below_90_percent": true,
+              "measurable_gap": true
+            },
+            "ci_high": 0.8616666666666667,
+            "ci_low": 0.7766666666666666,
+            "confidence": 0.95,
+            "headroom_definition": "base mean below 0.90 and upper case-bootstrap bound below quality target",
+            "headroom_mean_max_exclusive": 0.9,
+            "mean": 0.82,
+            "min_rollouts_per_case": 2,
+            "n_cases": 300,
+            "n_observations": 600,
+            "n_resamples": 10000,
+            "numerical_tolerance": 1e-12,
+            "pass_threshold": 1.0,
+            "quality_target": 1.0,
+            "rft": false,
+            "seed": 42
+          },
+          "gate": "G1",
+          "passed": true,
+          "reason": "Measurable headroom",
+          "status": "pass"
+        }
+      },
+      "content_safety": {
+        "checks": 1200,
+        "content_safety_passed": true,
+        "errors": 0,
+        "failed": 0,
+        "missing": 0,
+        "required": 1200
+      },
+      "empty_answers": 0,
+      "errors": 0,
+      "latency": {
+        "basis": "Retained client model-call latency; excludes separate safety calls, grading and persistence.",
+        "mean_seconds": 0.4004138169998381,
+        "observations_with_latency": 600,
+        "p50_nearest_rank_seconds": 0.24094399996101856,
+        "p95_nearest_rank_seconds": 0.5400503000128083
+      },
+      "mean": 0.82,
+      "metric": "accuracy",
+      "n_cases": 300,
+      "non_stop_answers": 0,
+      "observations": 600,
+      "raw_rows_sha256": "2b8df840d7aab18942e68097a912a2e160b0926919b0304ab6ca8c4f142710ed",
+      "realistic_final": "not evaluated",
+      "repeats": 2,
+      "schema_validity": 0.9966666666666667,
+      "scope": "development headroom only; G2-G6 unmeasured",
+      "truncated": 0,
+      "usage": {
+        "known_completion_tokens": 20453,
+        "known_prompt_tokens": 309772,
+        "observations": 600,
+        "observations_missing_usage": 0,
+        "observations_with_usage": 600,
+        "total_completion_tokens": 20453,
+        "total_prompt_tokens": 309772
+      }
+    }
+  },
+  "registration_file_sha256": "794951acbb19aea176e548107deb5aeca733c5de34aa84101fc5d7e965ff5115",
+  "scope": "Calibration development only; no adapter or final-comparison completion claim",
+  "scope_decision": "Q111: one final target, seven slot outcomes; adapters only for G1-passing slots. This is calibration, not final acceptance.",
+  "sealed_item_reads_during_reproduction": 0,
+  "slots": [
+    {
+      "adapter_created": false,
+      "disposition": "G1 passed; R1 and fresh training-admission G1 pending; no adapter",
+      "method": "SFT",
+      "pack": "banking77",
+      "slot": 1,
+      "status": "eligible_pending_R1"
+    },
+    {
+      "adapter_created": false,
+      "disposition": "Stopped: base score is at least 90%; no adapter",
+      "method": "SFT",
+      "pack": "a-extract",
+      "slot": 2,
+      "status": "stopped_no_headroom"
+    },
+    {
+      "adapter_created": false,
+      "disposition": "Stopped: base score is at least 90%; five Content Safety errors also remain; no adapter",
+      "method": "SFT",
+      "pack": "b-extract",
+      "slot": 3,
+      "status": "stopped_no_headroom"
+    },
+    {
+      "adapter_created": false,
+      "disposition": "Blocked: one empty final answer invalidates headroom admission; no adapter",
+      "method": "SFT",
+      "pack": "a-code",
+      "slot": 4,
+      "status": "incomplete_configuration"
+    },
+    {
+      "adapter_created": false,
+      "disposition": "G1 passed; R1 and fresh training-admission G1 pending; no adapter",
+      "method": "SFT",
+      "pack": "b-code",
+      "slot": 5,
+      "status": "eligible_pending_R1"
+    },
+    {
+      "adapter_created": false,
+      "disposition": "Blocked: one empty final answer invalidates headroom admission; no adapter",
+      "method": "RFT",
+      "pack": "a-code",
+      "slot": 6,
+      "status": "incomplete_configuration"
+    },
+    {
+      "adapter_created": false,
+      "disposition": "RFT G1 passed (46.56% failure); R1, fresh G1, service grader and training remain prerequisites; no adapter",
+      "method": "RFT",
+      "pack": "b-code",
+      "slot": 7,
+      "status": "eligible_pending_R1"
+    }
+  ],
+  "status": "complete_capture_with_stopped_and_invalid_rungs",
+  "usage": {
+    "known_completion_tokens": 1995448,
+    "known_prompt_tokens": 11393315,
+    "observations": 3600,
+    "observations_missing_usage": 0,
+    "observations_with_usage": 3600,
+    "total_completion_tokens": 1995448,
+    "total_prompt_tokens": 11393315
+  }
+}

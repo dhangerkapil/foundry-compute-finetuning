@@ -1,0 +1,64 @@
+{
+  "task": "T83",
+  "decision": "Q99",
+  "kind": "offline-cont2-development-checkpoint",
+  "recorded_at": "2026-12-14T16:30:17.877130+00:00",
+  "source_commit": "b78fc09613be9ee88af7c9f05d807f2bd464c050",
+  "source_files": {
+    "labs/round3/measurement_host.py": "80399b84f82f4c637ae49029022f9cc996bc7beb606944c43ab9888a4cbd17cf",
+    "labs/round3/validation_chain.py": "40586281ee31cadf33d694b47806c732ceb3556bcad7f2d0d64e6354d525faea",
+    "labs/round3/validation_chain_capture.py": "3b94c51af916e9aedf389ef2225c47599897ec76f777f8db60de814931f29537",
+    "labs/round3/tests/test_validation_chain.py": "3853499624ca6181425cb983045c65c8324ea24b97a86f9119d4cefa9d1c491a",
+    "labs/round3/tests/test_validation_chain_capture.py": "c588f18cfa1a7b6a26abb3f1feb806515368655893d3a88963cdb619c715ef71"
+  },
+  "separate_snapshot": true,
+  "tests": [
+    {
+      "job_id": "J1382",
+      "passed": 32,
+      "skipped": 2,
+      "subtests_passed": 6,
+      "junit_entries_including_subtests": 40,
+      "junit_sha256": "f81777dec66507507b550d1c3b7c4220f51dec1ad5711cd4f339d6899d774628",
+      "scope": "19 foundation cases plus 13 capture/scoring cases; two A-only closure cases do not apply. Full grids use in-memory fixture files and real envelope/scoring logic; two cases retain actual disk journals."
+    },
+    {
+      "job_id": "J1378",
+      "passed": 16,
+      "log_sha256": "8070830aa3dd356fc1b1ed62386de7940cdbefb26b7f911323a963eaeaf536a2",
+      "scope": "AST-extracted admission/routing/source checks and lifecycle equivalence, not live cloud execution."
+    }
+  ],
+  "earlier_subset": {
+    "job_id": "J1380",
+    "passed": 19,
+    "subtests_passed": 6,
+    "overlaps_final_suite": true
+  },
+  "interrupted_development_run": {
+    "job_id": "J1377",
+    "status": "cancelled",
+    "full_suite_passed": false,
+    "reason": "Batch concrete review fixes and reduce redundant physical fixture I/O."
+  },
+  "fixes_independently_checked": [
+    "retained raw-reference equality with pinned J1342",
+    "complete validation/schema/training dependency references",
+    "foreign cached import refusal",
+    "exact unknown closure with null service response and telemetry"
+  ],
+  "real_saved_evidence_check": {
+    "job_id": "J1387",
+    "status": "pending_at_this_checkpoint"
+  },
+  "limitations": [
+    "Cont2 registrations and hosting specs have not been published.",
+    "Cont2 has no lead review disposition or admission.",
+    "Cross-snapshot raw replay and selector integration remain required.",
+    "No epoch selected, no held-out or sealed-v3 claim."
+  ],
+  "cloud_calls": 0,
+  "model_requests_retried": 0,
+  "admitted_roots_changed": false,
+  "cont2_started": false
+}

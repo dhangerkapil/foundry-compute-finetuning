@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "job_id": "J1196",
+  "candidate_id": "a-extract-e2-lr03-bs1-r1",
+  "kind": "validation-prelaunch-failure",
+  "failure": {
+    "started_at": "2026-12-14T03:51:47+00:00",
+    "ended_at": "2026-12-14T03:52:06+00:00",
+    "exit_code": 1,
+    "phase": "pinned_launcher",
+    "error_type": "ValueError",
+    "exact_cause": "UNVERIFIED",
+    "note": "The historical launcher did not record the failing gate. The original job receipt is unchanged."
+  },
+  "original_job_log_sha256": "8308d39b1de940e15a9b9338a91b3f1431b32f9b0b89e6a6232a35f13e63f34e",
+  "diagnostic_observed_at": "2026-12-14T03:55:48.212561+00:00",
+  "diagnostic_receipt_sha256": "98257f6c5eb32f182101fd40f39051e6f43e0bde765b4d429c3d88a512e8e618",
+  "subsequent_shell_gate_check": {
+    "return_code": 0,
+    "receipts": [
+      {
+        "task": "T83",
+        "status": "prelaunch_checked",
+        "source_hashes_checked": 20,
+        "cloud_calls": 0
+      }
+    ],
+    "stderr_empty": true,
+    "mapped_profile_present": true
+  },
+  "candidate_metadata_at_diagnostic": {
+    "public_host_intent_present": false,
+    "local_host_json_count": 0,
+    "published_lifecycle_count": 0,
+    "published_response_count": 0
+  },
+  "diagnostic_cloud_calls": 0,
+  "validation_relaunched_by_diagnostic": false,
+  "interpretation": "All 20 admitted source hashes and the local launch gates pass in the diagnostic shell. An environment difference in the failed job is a hypothesis, not a verified cause. No host intent, local hosting state, lifecycle receipt, or response existed for this candidate at the diagnostic observation."
+}

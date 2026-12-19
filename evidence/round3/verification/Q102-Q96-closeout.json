@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "decision": "Q102",
+  "original_decision": "Q96",
+  "kind": "q96-zero-dispatch-failed-admission-closeout",
+  "operation_id": "b-extract-e2-cont1",
+  "candidate_id": "b-extract-e2-lr03-bs1-r1",
+  "status": "validation_incomplete",
+  "reason": "Independent measurement guard is stale, absent or outside its fixed admission window",
+  "observed_at": "2026-12-14T21:25:44.136466+00:00",
+  "jobs": [
+    {
+      "id": "J1460",
+      "status": "failed",
+      "rc": 1,
+      "started": "2026-12-14T21:14:48+00:00",
+      "ended": "2026-12-14T21:21:16+00:00",
+      "seconds": 387,
+      "original_log_sha256": "b7ec6c01026237d1aed20aefe6ca45e15702d418a1934cabf2e6dcfb5addede0"
+    },
+    {
+      "id": "J1463",
+      "status": "failed",
+      "rc": 1,
+      "started": "2026-12-14T21:17:08+00:00",
+      "ended": "2026-12-14T21:22:58+00:00",
+      "seconds": 349,
+      "original_log_sha256": "383d6ff23507e1273f3b590b477c82cb9690580131e457759d15b364e5100e5a"
+    },
+    {
+      "id": "J1466",
+      "status": "done",
+      "rc": 0,
+      "started": "2026-12-14T21:22:11+00:00",
+      "ended": "2026-12-14T21:23:16+00:00",
+      "seconds": 65,
+      "original_log_sha256": "ec7a3ff2880ca59c3982fedf7d5b02d543f624ab2aa38d1de4d1a0702e96f28d"
+    }
+  ],
+  "registration": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e2-lr03-bs1-r1/continuations/b-extract-e2-cont1/registration.json",
+    "sha256": "212b6a4ecf540dc7b6e82b91666fb5f5c94657df2661c9eee7e24e780bf2add7"
+  },
+  "spec": {
+    "path": "evidence/round3/measurement-hosts/b-extract-e2-cont1/spec.json",
+    "sha256": "f24cee2cb99f255d93ee2be20bd7f7bdf309cfdbba34ff3f8bd28877deee2a56"
+  },
+  "original_guard_intent": {
+    "path": "evidence/round3/measurement-hosts/b-extract-e2-cont1/guard-intent.json",
+    "sha256": "5d7133bb4438e9523141963ed6271b82a2ab1f6de322fbbf349ca7022643648b"
+  },
+  "terminal_guard": {
+    "path": "evidence/round3/measurement-hosts/b-extract-e2-cont1/guard-state.json",
+    "sha256": "aca64061b731cd490b9bf2d06c965796e06f6528fb502bf67381fa81881c3856"
+  },
+  "owner_diagnostic": {
+    "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e2-lr03-bs1-r1/continuations/b-extract-e2-cont1/lifecycle/q96-diagnostics/c0f96b7ad6cd452cbee3b2818614e67d-owner.json",
+    "sha256": "f49b3ce77d1899bc5121652928c033dc301402866601ea11f6132c1a44d4057f"
+  },
+  "stop_marker_sha256": "4f2461dbc61abe3487b479c4d891a1eafae1a77fb8024bd26a5d4a4aebc678ba",
+  "source_hashes_unchanged": true,
+  "host_intent_created": false,
+  "host_put_dispatched": false,
+  "segment_plans": 0,
+  "inference_requests_dispatched": 0,
+  "new_service_responses": 0,
+  "new_unknown_dispatches": 0,
+  "existing_responses_retained": 159,
+  "never_dispatched_positions": 441,
+  "retry": false,
+  "startup_grace_seconds": 300,
+  "maximum_hosting_seconds": 64800,
+  "absolute_horizon": "2026-12-20T19:30:00+00:00",
+  "cloud_mutations_by_closeout": 0,
+  "billing_queries": 0,
+  "hosting_estimate_usd": 0,
+  "inference_estimate_usd": 0,
+  "ledger_entry_required": false,
+  "ledger_reason": "No host was admitted and no inference request was sent.",
+  "accounts": [
+    {
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "active_round3_hosts": [],
+      "exact_q96_name_absent": true
+    },
+    {
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "active_round3_hosts": [],
+      "exact_q96_name_absent": true
+    }
+  ],
+  "selection_allowed": false,
+  "heldout_claim": false,
+  "confirmed_absent_at": "2026-12-14T21:26:22.937985+00:00"
+}

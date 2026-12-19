@@ -1,0 +1,2003 @@
+[
+ {
+  "id": "map-001",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4 full SHA message",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-002",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:OUR\r\n:71G:EUR25,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.5 4.6 OUR with 71G",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "DEBT",
+      "ChrgsInf": [
+       {
+        "Amt": {
+         "Ccy": "EUR",
+         "value": "25.00"
+        },
+        "Tp": "DEBT"
+       }
+      ],
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-003",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:BEN\r\n:71F:EUR10,\r\n:71F:USD7,5\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.6 two 71F in order",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "CRED",
+      "ChrgsInf": [
+       {
+        "Amt": {
+         "Ccy": "EUR",
+         "value": "10.00"
+        },
+        "Tp": "CRED"
+       },
+       {
+        "Amt": {
+         "Ccy": "USD",
+         "value": "7.50"
+        },
+        "Tp": "CRED"
+       }
+      ],
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-004",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:71F:EUR10,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.6 SHA one 71F",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "ChrgsInf": [
+       {
+        "Amt": {
+         "Ccy": "EUR",
+         "value": "10.00"
+        },
+        "Tp": "CRED"
+       }
+      ],
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-005",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:OUR\r\n:71F:EUR10,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.6 71F not allowed with OUR",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "71F NOT ALLOWED"
+   ]
+  }
+ },
+ {
+  "id": "map-006",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:71G:EUR5,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.6 71G not allowed with SHA",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "71G NOT ALLOWED"
+   ]
+  }
+ },
+ {
+  "id": "map-007",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314USD1000,\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:33B:EUR920,\r\n:36:1,0869565\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.3 4.4 33B and 36",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "USD",
+       "value": "1000.00"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "InstdAmt": {
+       "Ccy": "EUR",
+       "value": "920.00"
+      },
+      "XchgRate": "1.0869565",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-008",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:33B:EUR12500,5\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.3 InstdAmt same currency, no 36",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "InstdAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-009",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:33B:EUR12500,5\r\n:36:1,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.4 36 not allowed same ccy",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "36 NOT ALLOWED"
+   ]
+  }
+ },
+ {
+  "id": "map-010",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314USD1000,\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:33B:EUR920,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.4 missing 36",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "MISSING 36"
+   ]
+  }
+ },
+ {
+  "id": "map-011",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314JPY1500000,\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "2.3 JPY zero decimals",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "JPY",
+       "value": "1500000"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-012",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314JPY1500,50\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "2.2 JPY decimals invalid",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "INVALID 32A AMOUNT"
+   ]
+  }
+ },
+ {
+  "id": "map-013",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314KWD1500,125\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n:71F:USD15,\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "2.3 KWD 3 decimals, charge in own ccy",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "KWD",
+       "value": "1500.125"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "ChrgsInf": [
+       {
+        "Amt": {
+         "Ccy": "USD",
+         "value": "15.00"
+        },
+        "Tp": "CRED"
+       }
+      ],
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-014",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250229EUR100,\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "2.1 29 Feb 2025 invalid",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "INVALID 32A DATE"
+   ]
+  }
+ },
+ {
+  "id": "map-015",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:240229EUR100,\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "2.1 29 Feb 2024 valid",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "100.00"
+      },
+      "IntrBkSttlmDt": "2024-02-29",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-016",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/ONLY-E2E-REF\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.9 RmtInf omitted when empty",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "ONLY-E2E-REF"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-017",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.2 NOTPROVIDED, no RmtInf",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "NOTPROVIDED"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-018",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:PAYMENT FOR CONTRACT 2025-77 PART\r\n/ROC/REF-ON-LINE-TWO\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.2 ROC on second line",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "REF-ON-LINE-TWO"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "PAYMENT FOR CONTRACT 2025-77 PART"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-019",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:PAYMENT FOR INVOICES 2025-0001 TO 2\r\n025-0004 AND CREDIT NOTE 77\r\nPERIOD Q1\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "5.4 35-char continuation join",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "NOTPROVIDED"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "PAYMENT FOR INVOICES 2025-0001 TO 2025-0004 AND CREDIT NOTE 77 PERIOD Q1"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-020",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/ACCT1234567890123\r\nACME TRADING LLC\r\nNEW YORK NY\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "3.2 Othr account with letters",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ACME TRADING LLC",
+       "PstlAdr": {
+        "AdrLine": [
+         "NEW YORK NY"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "Othr": {
+         "Id": "ACCT1234567890123"
+        }
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-021",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:CAISSE DES DEPOTS\r\nPARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.7 no creditor account",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "CAISSE DES DEPOTS",
+       "PstlAdr": {
+        "AdrLine": [
+         "PARIS"
+        ]
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-022",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50F:/GB29NWBK60161331926819\r\n1/JOHN SMITH\r\n1/AND JANE SMITH\r\n2/1 HIGH STREET\r\n3/GB/LONDON\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "3.1 50F structured",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "JOHN SMITH AND JANE SMITH",
+       "PstlAdr": {
+        "AdrLine": [
+         "1 HIGH STREET",
+         "GB/LONDON"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "GB29NWBK60161331926819"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-023",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.8 agents omitted",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-024",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:SPRI\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.1 23B not CRED",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "UNSUPPORTED 23B"
+   ]
+  }
+ },
+ {
+  "id": "map-025",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "1.4 missing fields",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "MISSING 59",
+    "MISSING 71A"
+   ]
+  }
+ },
+ {
+  "id": "map-026",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:XYZ\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "1.4 invalid 71A",
+  "expected": {
+   "ok": false,
+   "errors": [
+    "INVALID 71A"
+   ]
+  }
+ },
+ {
+  "id": "map-027",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:/FR123\r\nBNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.8 BIC last line",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-028",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR12500,5\r\n:50K:/DE89370400440532013000\r\nMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "4.7 name kept",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "map-029",
+  "call": "mtmx.mapping.translate",
+  "args": [
+   ":20:FX-REF-0001\r\n:23B:CRED\r\n:32A:250314EUR0012500,50000\r\n:50K:/DE89370400440532013000\r\nMUELLER MASCHINENBAU GMBH\r\nHAUPTSTRASSE 12\r\n80331 MUENCHEN\r\n:52A:COBADEFFXXX\r\n:57A:BNPAFRPPXXX\r\n:59:/FR7630006000011234567890189\r\nATELIERS DUPONT SA\r\n12 RUE DE LA PAIX\r\n75002 PARIS\r\n:70:/ROC/E2E-2025-000123\r\nINVOICE 4711 AND 4712\r\n:71A:SHA\r\n-",
+   "MSG-0001",
+   "2025-03-14T09:30:00"
+  ],
+  "kwargs": {},
+  "spec": "2.2 leading zeros and trailing zeros",
+  "expected": {
+   "ok": true,
+   "document": {
+    "GrpHdr": {
+     "MsgId": "MSG-0001",
+     "CreDtTm": "2025-03-14T09:30:00",
+     "NbOfTxs": "1",
+     "SttlmInf": {
+      "SttlmMtd": "INDA"
+     }
+    },
+    "CdtTrfTxInf": [
+     {
+      "PmtId": {
+       "InstrId": "FX-REF-0001",
+       "EndToEndId": "E2E-2025-000123"
+      },
+      "IntrBkSttlmAmt": {
+       "Ccy": "EUR",
+       "value": "12500.50"
+      },
+      "IntrBkSttlmDt": "2025-03-14",
+      "ChrgBr": "SHAR",
+      "Dbtr": {
+       "Nm": "MUELLER MASCHINENBAU GMBH",
+       "PstlAdr": {
+        "AdrLine": [
+         "HAUPTSTRASSE 12",
+         "80331 MUENCHEN"
+        ]
+       }
+      },
+      "DbtrAcct": {
+       "Id": {
+        "IBAN": "DE89370400440532013000"
+       }
+      },
+      "DbtrAgt": {
+       "FinInstnId": {
+        "BICFI": "COBADEFFXXX"
+       }
+      },
+      "CdtrAgt": {
+       "FinInstnId": {
+        "BICFI": "BNPAFRPPXXX"
+       }
+      },
+      "Cdtr": {
+       "Nm": "ATELIERS DUPONT SA",
+       "PstlAdr": {
+        "AdrLine": [
+         "12 RUE DE LA PAIX",
+         "75002 PARIS"
+        ]
+       }
+      },
+      "CdtrAcct": {
+       "Id": {
+        "IBAN": "FR7630006000011234567890189"
+       }
+      },
+      "RmtInf": {
+       "Ustrd": "INVOICE 4711 AND 4712"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "fld-001",
+  "call": "mtmx.fields.value_date",
+  "args": [
+   "791231"
+  ],
+  "kwargs": {},
+  "spec": "2.1 79 is 2079",
+  "expected": "2079-12-31"
+ },
+ {
+  "id": "fld-002",
+  "call": "mtmx.fields.value_date",
+  "args": [
+   "800101"
+  ],
+  "kwargs": {},
+  "spec": "2.1 80 is 1980",
+  "expected": "1980-01-01"
+ },
+ {
+  "id": "fld-003",
+  "call": "mtmx.fields.value_date",
+  "args": [
+   "250431"
+  ],
+  "kwargs": {},
+  "spec": "2.1 31 April",
+  "expected": null
+ },
+ {
+  "id": "fld-004",
+  "call": "mtmx.fields.value_date",
+  "args": [
+   "000229"
+  ],
+  "kwargs": {},
+  "spec": "2.1 2000 leap",
+  "expected": "2000-02-29"
+ },
+ {
+  "id": "amt-001",
+  "call": "mtmx.amounts.mt_amount",
+  "args": [
+   "1234,5",
+   "EUR"
+  ],
+  "kwargs": {},
+  "spec": "2.2",
+  "expected": "1234.50"
+ },
+ {
+  "id": "amt-002",
+  "call": "mtmx.amounts.mt_amount",
+  "args": [
+   "12,5",
+   "BHD"
+  ],
+  "kwargs": {},
+  "spec": "2.3 BHD",
+  "expected": "12.500"
+ },
+ {
+  "id": "amt-003",
+  "call": "mtmx.amounts.mt_amount",
+  "args": [
+   "12,3456",
+   "EUR"
+  ],
+  "kwargs": {},
+  "spec": "2.2 too many decimals",
+  "expected": null
+ },
+ {
+  "id": "amt-004",
+  "call": "mtmx.amounts.mt_amount",
+  "args": [
+   "12.5",
+   "EUR"
+  ],
+  "kwargs": {},
+  "spec": "2.2 dot not comma",
+  "expected": null
+ },
+ {
+  "id": "amt-005",
+  "call": "mtmx.amounts.mt_rate",
+  "args": [
+   "0,912300"
+  ],
+  "kwargs": {},
+  "spec": "2.4",
+  "expected": "0.9123"
+ },
+ {
+  "id": "amt-006",
+  "call": "mtmx.amounts.mt_rate",
+  "args": [
+   "2,"
+  ],
+  "kwargs": {},
+  "spec": "2.4 integral rate",
+  "expected": "2"
+ },
+ {
+  "id": "trc-001",
+  "call": "mtmx.truncation.party_lines",
+  "args": [
+   "Müller & Söhne Maschinenbau GmbH",
+   [
+    "Straße des 17. Juni 135",
+    "10623 Berlin"
+   ]
+  ],
+  "kwargs": {},
+  "spec": "5.1 5.3",
+  "expected": [
+   "Mueller + Soehne Maschinenbau GmbH",
+   "Strasse des 17. Juni 135",
+   "10623 Berlin"
+  ]
+ },
+ {
+  "id": "trc-002",
+  "call": "mtmx.truncation.party_lines",
+  "args": [
+   "ALPHA BETA GAMMA DELTA EPSILON ZETA ETA THETA IOTA KAPPA",
+   [
+    "-BLOCK C, UNIT 4",
+    ":LEVEL 2"
+   ]
+  ],
+  "kwargs": {},
+  "spec": "5.2 5.3 safe start",
+  "expected": [
+   "ALPHA BETA GAMMA DELTA EPSILON ZETA",
+   "ETA THETA IOTA KAPPA",
+   ".BLOCK C, UNIT 4",
+   ".LEVEL 2"
+  ]
+ },
+ {
+  "id": "trc-003",
+  "call": "mtmx.truncation.remittance_lines",
+  "args": [
+   "INVOICE INV-0001 INV-0002 INV-0003 INV-0004 INV-0005 INV-0006 INV-0007 INV-0008 INV-0009 INV-0010 INV-0011 INV-0012 INV-0013 INV-0014 INV-0015 INV-0016 INV-0017 INV-0018 INV-0019"
+  ],
+  "kwargs": {},
+  "spec": "5.3 truncation indicator appended",
+  "expected": [
+   "INVOICE INV-0001 INV-0002 INV-0003",
+   "INV-0004 INV-0005 INV-0006 INV-0007",
+   "INV-0008 INV-0009 INV-0010 INV-0011",
+   "INV-0012 INV-0013 INV-0014 INV-001+"
+  ]
+ },
+ {
+  "id": "trc-004",
+  "call": "mtmx.truncation.remittance_lines",
+  "args": [
+   "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  ],
+  "kwargs": {},
+  "spec": "5.3 indicator replaces 35th char",
+  "expected": [
+   "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX+"
+  ]
+ },
+ {
+  "id": "trc-005",
+  "call": "mtmx.truncation.wrap",
+  "args": [
+   "PAYMENT OF INVOICES NUMBER 12345678 AND 7654321 FOR Q1"
+  ],
+  "kwargs": {},
+  "spec": "5.2 break at space position 35",
+  "expected": [
+   "PAYMENT OF INVOICES NUMBER 12345678",
+   "AND 7654321 FOR Q1"
+  ]
+ },
+ {
+  "id": "trc-006",
+  "call": "mtmx.truncation.join_lines",
+  "args": [
+   [
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "BC",
+    "DE"
+   ]
+  ],
+  "kwargs": {},
+  "spec": "5.4",
+  "expected": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABC DE"
+ },
+ {
+  "id": "trc-007",
+  "call": "mtmx.charset.to_x",
+  "args": [
+   "Café  \"Zürich\" @ 50% off_now"
+  ],
+  "kwargs": {},
+  "spec": "5.1",
+  "expected": "Cafe 'Zuerich' . 50. off-now"
+ },
+ {
+  "id": "trc-009",
+  "call": "mtmx.truncation.party_lines",
+  "args": [
+   "BANCO EXEMPLO SA",
+   [
+    "RUA AUGUSTA 100",
+    "ANDAR 3",
+    "1100-053 LISBOA",
+    "PORTUGAL"
+   ]
+  ],
+  "kwargs": {},
+  "spec": "5.3 indicator appended",
+  "expected": [
+   "BANCO EXEMPLO SA",
+   "RUA AUGUSTA 100",
+   "ANDAR 3",
+   "1100-053 LISBOA+"
+  ]
+ },
+ {
+  "id": "trc-008",
+  "call": "mtmx.truncation.party_lines",
+  "args": [
+   "Ørsted Søren Ågård",
+   []
+  ],
+  "kwargs": {},
+  "spec": "5.1 nordic",
+  "expected": [
+   "Orsted Soren Agard"
+  ]
+ }
+]

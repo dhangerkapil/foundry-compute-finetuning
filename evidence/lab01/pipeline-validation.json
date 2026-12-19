@@ -1,0 +1,70 @@
+{
+  "task": "T40",
+  "at": "2026-12-11T10:11:57.683165+00:00",
+  "status": "offline_checks_passed_review_required",
+  "job": "J265",
+  "command": ".venv/Scripts/python.exe -m pytest labs/lab01/tests -q",
+  "exit_code": 0,
+  "passed": 103,
+  "test_duration_seconds": 7.33,
+  "external_operations": "mocked",
+  "cloud_operations_by_this_repair": 0,
+  "findings_addressed": [
+    "F207"
+  ],
+  "source_sha256": {
+    "labs/lab01/pipeline.py": "78ca201c06fee81b5c65faecbdf8ed05d21f38c42c3f3b28f18447ccd0b59d23",
+    "labs/lab01/batch.py": "4a4970fb9249fc5c203568f29ff13589a7678486d28a6d91b01172b3c0ca81dd",
+    "labs/lab01/tests/test_pipeline.py": "246e37a0dfa52a15cfed17537931245c7c3640cb523ccfdbc06aacff2c3766a9",
+    "labs/lab01/tests/test_batch.py": "c47338965a1040441eb7a04f764961ef0e252e879750a189c04397d70e5f14a5",
+    "labs/lab01/tests/test_pipeline_notices.py": "795b98c782a53cf11f5d7e370b151131ccc7af41ceb7ebc0abfd22b6c9b77cb6",
+    "labs/lab01/tests/test_pipeline_expiry.py": "39b5ceebfb3a0ec39195b38f3ddec6a6e45bb55ce5884da5722a6b94bcc3a0a3",
+    "labs/lab01/tests/test_pipeline_guard.py": "cdf2067823b8f5a902b077e5d3bac78b76531d615be387ee600558c3d7b29f5e",
+    "labs/lab01/tests/test_pipeline_evidence.py": "8b7992eef924cb6dacb4b125855812410818c6fdc076377774da6c10696038c5"
+  },
+  "other_checks": [
+    "git diff --check for scoped test and receipt",
+    "scoped confidentiality/style scan"
+  ],
+  "live_acceptance": "T6 owns same-journal continuation, actual gate completion, GPU deletion, SFT and final evidence. None is established by these mocked tests.",
+  "gate_evidence": {
+    "path": "evidence/lab01/sft-admission-gate.json",
+    "phase_at_snapshot": "awaiting_baseline_gate"
+  },
+  "recovery_handoff": "T6 parent owns live recovery; this T40 repair performs offline tests only.",
+  "previous_validation": {
+    "task": "T36",
+    "at": "2026-12-11T09:20:40.757457+00:00",
+    "job": "J260",
+    "exit_code": 0,
+    "passed": 101,
+    "test_duration_seconds": 10.3,
+    "findings_addressed": [
+      "F180",
+      "F181",
+      "F182",
+      "F183",
+      "F184",
+      "F185"
+    ],
+    "other_checks": [
+      "pipeline CLI help",
+      "git diff --check",
+      "changed source and evidence confidentiality/style scan"
+    ]
+  },
+  "mutation_check": {
+    "job": "J266",
+    "operation": "Removed only the pre-delete identity guard in memory, leaving repository source unchanged.",
+    "pytest_exit_code": 1,
+    "failed": 2,
+    "deselected": 29,
+    "expected_failures": [
+      "created_at",
+      "account_sha256"
+    ],
+    "test_duration_seconds": 1.84,
+    "wrapper_exit_code": 0,
+    "result": "Both new tests detect guard removal."
+  }
+}

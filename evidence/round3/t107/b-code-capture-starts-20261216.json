@@ -1,0 +1,86 @@
+{
+  "task": "T107",
+  "kind": "in_progress_validation_job_snapshot",
+  "source": "BuildCoordinator job_status plus local response-journal file counts; no terminal or quality claim",
+  "jobs": [
+    {
+      "job_id": "J1906",
+      "name": "T107 B-code e1 existing continuation guard",
+      "status": "running",
+      "rc": null,
+      "started": "2026-12-16T10:58:03+00:00",
+      "ended": null,
+      "seconds": null,
+      "timeout_minutes": 340,
+      "process_alive": true
+    },
+    {
+      "job_id": "J1907",
+      "name": "T107 b-code-e3 existing validation lifecycle",
+      "status": "running",
+      "rc": null,
+      "started": "2026-12-16T10:58:05+00:00",
+      "ended": null,
+      "seconds": null,
+      "timeout_minutes": 270,
+      "process_alive": true
+    },
+    {
+      "job_id": "J1908",
+      "name": "T107 B-code e1 existing continuation owner",
+      "status": "running",
+      "rc": null,
+      "started": "2026-12-16T11:03:20+00:00",
+      "ended": null,
+      "seconds": null,
+      "timeout_minutes": 325,
+      "process_alive": true
+    },
+    {
+      "job_id": "J1910",
+      "name": "T107 B-code e1 existing continuation capture",
+      "status": "running",
+      "rc": null,
+      "started": "2026-12-16T11:20:23+00:00",
+      "ended": null,
+      "seconds": null,
+      "timeout_minutes": 310,
+      "process_alive": true
+    }
+  ],
+  "operations": [
+    {
+      "candidate": "b-code-e1-lr03-bs1-r1",
+      "operation": "b-code-e1-t107",
+      "new_positions": 382,
+      "retained_positions": 218,
+      "saved_response_files_sample0_at_observation": 18,
+      "saved_response_files_sample1_at_observation": 0,
+      "delete_by": "2026-12-16T16:06:57.458455+00:00",
+      "segment_commit": "b283bfd7",
+      "host_intent_commit": "da08c440"
+    },
+    {
+      "candidate": "b-code-e3-lr03-bs1-r1",
+      "new_positions": 600,
+      "saved_response_files_sample0_at_observation": 184,
+      "saved_response_files_sample1_at_observation": 0,
+      "delete_by": "2026-12-16T14:59:00.510935+00:00"
+    }
+  ],
+  "heldout_requests": 0,
+  "selected_b_code_epoch": null,
+  "required_next_steps": [
+    "Terminal capture outcomes and exact preserved logs",
+    "Both complete samples per candidate and confirmed cleanup",
+    "Committed raw/terminal receipts",
+    "Existing epoch-1 verification and committed candidate",
+    "All-three-candidate map then existing registered selection"
+  ],
+  "admission_reference": {
+    "path": "evidence/round3/t107/b-code-grid-admission-q178.json",
+    "commit": "8dee8897"
+  },
+  "binding_audit": "evidence/round3/t107/b-code-e1-binding-20261216.json",
+  "snapshot_recorded_at": "2026-12-16T11:24:06.807444+00:00"
+}

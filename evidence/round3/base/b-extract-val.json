@@ -1,0 +1,5529 @@
+{
+  "task": "T82",
+  "pack": "b-extract",
+  "split": "round3 val",
+  "model": "gpt-oss-20b (untuned)",
+  "serving": "Managed Compute, bounded deployment fsi-lab01-r3base-82b",
+  "options": {
+    "max_completion_tokens": 16384
+  },
+  "started": "2026-12-13T09:33:13+00:00",
+  "finished": "2026-12-13T09:49:44+00:00",
+  "build": {
+    "generator_version": "1.7.8",
+    "val_jsonl_sha256": "2d0dc5fdf433f47feebdbbe940fc92af217f4a11ac1c40388957b5c24a0d2391",
+    "manifest_val_jsonl_sha256": "2d0dc5fdf433f47feebdbbe940fc92af217f4a11ac1c40388957b5c24a0d2391",
+    "val_commit": "3a003f0362605e9ba1c73e85aaf69ab2b1e174ba",
+    "val_uncommitted": false
+  },
+  "rescored": {
+    "at": "2026-12-13T16:03:05+00:00",
+    "by": "labs.round3.rescore_base (cached completions, no cloud calls)",
+    "scorer": "labs/round3/score.py: invalid output or a missing or non-list field scores 0 row F1, even against an empty gold list (F531)",
+    "unmatched": []
+  },
+  "items": 300,
+  "errors": 0,
+  "schema_valid_share": 0.9367,
+  "overall": {
+    "n": 300,
+    "parsed_share": 0.9633333333333334,
+    "record_exact": 0.3567,
+    "field_f1": 0.9191,
+    "field_precision": 0.9175,
+    "field_recall": 0.9229,
+    "value_f1": 0.9166,
+    "rows_f1": {
+      "applicants": 0.2267,
+      "beneficial_owners": 0.9467,
+      "consistency": 0.7914,
+      "contacts": 0.9451,
+      "documents": 0.8754,
+      "income": 0.812,
+      "issues": 0.7084,
+      "locations": 0.9517,
+      "losses": 0.8671
+    }
+  },
+  "overall_excluding_errors": {
+    "n": 300,
+    "parsed_share": 0.9633333333333334,
+    "record_exact": 0.3567,
+    "field_f1": 0.9191,
+    "field_precision": 0.9175,
+    "field_recall": 0.9229,
+    "value_f1": 0.9166,
+    "rows_f1": {
+      "applicants": 0.2267,
+      "beneficial_owners": 0.9467,
+      "consistency": 0.7914,
+      "contacts": 0.9451,
+      "documents": 0.8754,
+      "income": 0.812,
+      "issues": 0.7084,
+      "locations": 0.9517,
+      "losses": 0.8671
+    }
+  },
+  "by_subtask": {
+    "complaint": {
+      "n": 75,
+      "parsed_share": 0.9866666666666667,
+      "record_exact": 0.2667,
+      "field_f1": 0.9155,
+      "field_precision": 0.9106,
+      "field_recall": 0.9245,
+      "value_f1": 0.9036,
+      "rows_f1": {
+        "consistency": 0.8489,
+        "contacts": 0.9451,
+        "issues": 0.7084
+      }
+    },
+    "fnol": {
+      "n": 75,
+      "parsed_share": 0.96,
+      "record_exact": 0.7467,
+      "field_f1": 0.9436,
+      "field_precision": 0.9448,
+      "field_recall": 0.9438,
+      "value_f1": 0.9361,
+      "rows_f1": {
+        "consistency": 0.8844
+      }
+    },
+    "kyc_loan": {
+      "n": 75,
+      "parsed_share": 0.9466666666666667,
+      "record_exact": 0.04,
+      "field_f1": 0.8737,
+      "field_precision": 0.8644,
+      "field_recall": 0.8848,
+      "value_f1": 0.8831,
+      "rows_f1": {
+        "applicants": 0.2267,
+        "beneficial_owners": 0.9467,
+        "consistency": 0.5333,
+        "documents": 0.8754,
+        "income": 0.812
+      }
+    },
+    "submission": {
+      "n": 75,
+      "parsed_share": 0.96,
+      "record_exact": 0.3733,
+      "field_f1": 0.9437,
+      "field_precision": 0.9504,
+      "field_recall": 0.9386,
+      "value_f1": 0.9437,
+      "rows_f1": {
+        "consistency": 0.8989,
+        "locations": 0.9517,
+        "losses": 0.8671
+      }
+    }
+  },
+  "per_item": [
+    {
+      "id": "b-extract-r3val-0000",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3884,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9807692307692307,
+      "field_recall": 0.9807692307692307,
+      "field_f1": 0.9807692307692307,
+      "value_f1": 0.9852941176470589,
+      "rows_f1": {
+        "applicants": 0.5,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0001",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2888,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9777777777777777,
+      "field_recall": 0.88,
+      "field_f1": 0.9263157894736842,
+      "value_f1": 0.911764705882353,
+      "rows_f1": {
+        "issues": 0.5714285714285715,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0002",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1630,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7777777777777778,
+      "field_recall": 0.8596491228070176,
+      "field_f1": 0.8166666666666668,
+      "value_f1": 0.825,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.3333333333333333,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0003",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2540,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9777777777777777,
+      "field_recall": 0.9777777777777777,
+      "field_f1": 0.9777777777777777,
+      "value_f1": 0.96875,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0004",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8840,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.996,
+      "field_recall": 0.996,
+      "field_f1": 0.996,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 0.9473684210526315,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0005",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4382,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0006",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2564,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0007",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9871,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0008",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 574,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0009",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1201,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0010",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 831,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0011",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3091,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8536585365853658,
+      "field_recall": 0.9722222222222222,
+      "field_f1": 0.9090909090909091,
+      "value_f1": 0.8867924528301887,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0012",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 731,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9545454545454546,
+      "field_recall": 0.9545454545454546,
+      "field_f1": 0.9545454545454546,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0013",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1777,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0014",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2759,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0015",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 14222,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9734513274336283,
+      "field_recall": 0.9734513274336283,
+      "field_f1": 0.9734513274336283,
+      "value_f1": 0.9731543624161074,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.8947368421052632,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0016",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 10186,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9900744416873449,
+      "field_recall": 0.925754060324826,
+      "field_f1": 0.9568345323741009,
+      "value_f1": 0.9597855227882036,
+      "rows_f1": {
+        "locations": 0.9666666666666667,
+        "losses": 0.7777777777777778,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0017",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1554,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.8333333333333334,
+      "field_f1": 0.8730158730158729,
+      "value_f1": 0.9156626506024097,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8571428571428571,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0018",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2483,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9210526315789473,
+      "field_recall": 0.9210526315789473,
+      "field_f1": 0.9210526315789473,
+      "value_f1": 0.9259259259259259,
+      "rows_f1": {
+        "issues": 0.5,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0019",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1012,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0020",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2690,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8969072164948454,
+      "field_recall": 0.8969072164948454,
+      "field_f1": 0.8969072164948453,
+      "value_f1": 0.90625,
+      "rows_f1": {
+        "applicants": 0.5,
+        "beneficial_owners": 1.0,
+        "income": 0.3333333333333333,
+        "documents": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0021",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9026,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9976470588235294,
+      "field_recall": 0.9976470588235294,
+      "field_f1": 0.9976470588235294,
+      "value_f1": 0.9973544973544973,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0022",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 6996,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "locations": 0.0,
+        "losses": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0023",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 7046,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9973821989528796,
+      "field_recall": 0.9973821989528796,
+      "field_f1": 0.9973821989528796,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 0.9666666666666667,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0024",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6111,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0025",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5857,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9941176470588236,
+      "field_recall": 0.9941176470588236,
+      "field_f1": 0.9941176470588236,
+      "value_f1": 0.9932432432432432,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0026",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 822,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0027",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1607,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.875,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0028",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 700,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0029",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2319,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9117647058823529,
+      "field_recall": 0.9841269841269841,
+      "field_f1": 0.9465648854961831,
+      "value_f1": 0.9425287356321839,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0030",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1795,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0031",
+      "subtask": "complaint",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1527,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0032",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2355,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.918918918918919,
+      "field_recall": 0.8095238095238095,
+      "field_f1": 0.860759493670886,
+      "value_f1": 0.8571428571428571,
+      "rows_f1": {
+        "issues": 0.5714285714285715,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0033",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2523,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0034",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3386,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8913043478260869,
+      "field_recall": 1.0,
+      "field_f1": 0.9425287356321839,
+      "value_f1": 0.9375,
+      "rows_f1": {
+        "issues": 0.4,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0035",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1179,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9545454545454546,
+      "field_recall": 0.9545454545454546,
+      "field_f1": 0.9545454545454546,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0036",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8955,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9851190476190477,
+      "field_recall": 0.6567460317460317,
+      "field_f1": 0.7880952380952381,
+      "value_f1": 0.793010752688172,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.33333333333333337,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0037",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1299,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0038",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2595,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0039",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3448,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8125,
+      "field_recall": 0.9069767441860465,
+      "field_f1": 0.8571428571428572,
+      "value_f1": 0.8484848484848486,
+      "rows_f1": {
+        "issues": 0.7272727272727272,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0040",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 13015,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9850746268656716,
+      "field_recall": 0.9850746268656716,
+      "field_f1": 0.9850746268656716,
+      "value_f1": 0.9856459330143541,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.7857142857142857,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0041",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 891,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8148148148148148,
+      "field_recall": 1.0,
+      "field_f1": 0.8979591836734693,
+      "value_f1": 0.8148148148148148,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0042",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1401,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0043",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1572,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 1.0,
+      "field_f1": 0.9253731343283582,
+      "value_f1": 0.9130434782608696,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0044",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3372,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9701492537313433,
+      "field_recall": 0.9701492537313433,
+      "field_f1": 0.9701492537313433,
+      "value_f1": 0.9545454545454546,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0045",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 11039,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0046",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 7568,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9893390191897654,
+      "field_recall": 0.9747899159663865,
+      "field_f1": 0.982010582010582,
+      "value_f1": 0.9809976247030878,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.9655172413793104,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0047",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2520,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9354838709677419,
+      "field_recall": 0.9354838709677419,
+      "field_f1": 0.9354838709677419,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0048",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2989,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.926829268292683,
+      "field_recall": 0.926829268292683,
+      "field_f1": 0.926829268292683,
+      "value_f1": 0.896551724137931,
+      "rows_f1": {
+        "issues": 0.3333333333333333,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0049",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1542,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9666666666666667,
+      "field_recall": 0.9666666666666667,
+      "field_f1": 0.9666666666666667,
+      "value_f1": 0.9743589743589743,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0050",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2364,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.975609756097561,
+      "field_recall": 0.975609756097561,
+      "field_f1": 0.975609756097561,
+      "value_f1": 0.9655172413793104,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0051",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2309,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0052",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1185,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0053",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1822,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9659090909090909,
+      "field_recall": 0.9659090909090909,
+      "field_f1": 0.9659090909090909,
+      "value_f1": 0.9473684210526315,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 0.4000000000000001,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0054",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2559,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8382352941176471,
+      "field_recall": 0.9047619047619048,
+      "field_f1": 0.8702290076335878,
+      "value_f1": 0.8965517241379309,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0055",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2644,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.9166666666666666,
+      "field_f1": 0.9166666666666666,
+      "value_f1": 0.9482758620689655,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0056",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6538,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0057",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 10588,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9789473684210527,
+      "field_recall": 0.8266666666666667,
+      "field_f1": 0.8963855421686748,
+      "value_f1": 0.8956043956043956,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.761904761904762,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0058",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3473,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8636363636363636,
+      "field_recall": 0.95,
+      "field_f1": 0.9047619047619048,
+      "value_f1": 0.8873239436619719,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.5,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0059",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 548,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0060",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4662,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0061",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 852,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0062",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 962,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0063",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 768,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0064",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 707,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0065",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1092,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0066",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8107,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0067",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1980,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9545454545454546,
+      "field_recall": 0.9545454545454546,
+      "field_f1": 0.9545454545454546,
+      "value_f1": 0.9772727272727273,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0068",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1254,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.84375,
+      "field_recall": 1.0,
+      "field_f1": 0.9152542372881356,
+      "value_f1": 0.8648648648648648,
+      "rows_f1": {
+        "consistency": 0.6666666666666666
+      }
+    },
+    {
+      "id": "b-extract-r3val-0069",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8455,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9905956112852664,
+      "field_recall": 0.9905956112852664,
+      "field_f1": 0.9905956112852664,
+      "value_f1": 0.993006993006993,
+      "rows_f1": {
+        "locations": 0.9615384615384616,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0070",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 921,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9259259259259259,
+      "field_recall": 0.8928571428571429,
+      "field_f1": 0.9090909090909091,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0071",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 978,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0072",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1483,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0073",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3990,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9689119170984456,
+      "field_recall": 0.9689119170984456,
+      "field_f1": 0.9689119170984456,
+      "value_f1": 0.9647058823529412,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0074",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2330,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0075",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1361,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0076",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4713,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9818181818181818,
+      "field_recall": 0.9818181818181818,
+      "field_f1": 0.9818181818181818,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0077",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1520,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8947368421052632,
+      "field_recall": 0.8947368421052632,
+      "field_f1": 0.8947368421052632,
+      "value_f1": 0.9459459459459459,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0078",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 13753,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9973753280839895,
+      "field_recall": 0.9973753280839895,
+      "field_f1": 0.9973753280839895,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 0.9523809523809523,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0079",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2517,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7222222222222222,
+      "field_recall": 0.9122807017543859,
+      "field_f1": 0.8062015503875969,
+      "value_f1": 0.7865168539325843,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0080",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 675,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0081",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1538,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0082",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2049,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.84375,
+      "field_recall": 1.0,
+      "field_f1": 0.9152542372881356,
+      "value_f1": 0.9,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0083",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2560,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.65,
+      "field_recall": 0.8666666666666667,
+      "field_f1": 0.7428571428571429,
+      "value_f1": 0.7142857142857142,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0084",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3612,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.974025974025974,
+      "field_recall": 0.974025974025974,
+      "field_f1": 0.974025974025974,
+      "value_f1": 0.9811320754716981,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0085",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9931,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9962049335863378,
+      "field_recall": 0.9962049335863378,
+      "field_f1": 0.9962049335863378,
+      "value_f1": 0.9957446808510638,
+      "rows_f1": {
+        "locations": 0.9722222222222222,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0086",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2080,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9459459459459459,
+      "field_recall": 0.9459459459459459,
+      "field_f1": 0.9459459459459459,
+      "value_f1": 0.9230769230769231,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 0.6666666666666666,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0087",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3252,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0088",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2105,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0089",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4639,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0090",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3530,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.9552238805970149,
+      "field_f1": 0.9208633093525178,
+      "value_f1": 0.9247311827956989,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8571428571428571,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0091",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 615,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0092",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6820,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0093",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1596,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9354838709677419,
+      "field_recall": 0.9354838709677419,
+      "field_f1": 0.9354838709677419,
+      "value_f1": 0.9523809523809523,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0094",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2226,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8055555555555556,
+      "field_recall": 0.9354838709677419,
+      "field_f1": 0.8656716417910448,
+      "value_f1": 0.8695652173913043,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0095",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1954,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.972972972972973,
+      "field_recall": 0.972972972972973,
+      "field_f1": 0.972972972972973,
+      "value_f1": 0.9615384615384616,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0096",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3707,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9797979797979798,
+      "field_recall": 0.9797979797979798,
+      "field_f1": 0.9797979797979798,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.5,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0097",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 996,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0098",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 596,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0099",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2776,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.851063829787234,
+      "field_recall": 0.9302325581395349,
+      "field_f1": 0.888888888888889,
+      "value_f1": 0.8656716417910447,
+      "rows_f1": {
+        "issues": 0.5,
+        "contacts": 0.8,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0100",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 696,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9545454545454546,
+      "field_recall": 0.9545454545454546,
+      "field_f1": 0.9545454545454546,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0101",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3299,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9818181818181818,
+      "field_f1": 0.9391304347826087,
+      "value_f1": 0.9318181818181818,
+      "rows_f1": {
+        "issues": 0.5714285714285715,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0102",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1639,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9076923076923077,
+      "field_recall": 0.9076923076923077,
+      "field_f1": 0.9076923076923076,
+      "value_f1": 0.9545454545454546,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0103",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1615,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8970588235294118,
+      "field_recall": 0.9682539682539683,
+      "field_f1": 0.9312977099236641,
+      "value_f1": 0.9425287356321839,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0104",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1279,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0105",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2067,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.987012987012987,
+      "field_recall": 0.987012987012987,
+      "field_f1": 0.987012987012987,
+      "value_f1": 0.9811320754716981,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8333333333333334,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0106",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 7901,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9925187032418953,
+      "field_recall": 0.9925187032418953,
+      "field_f1": 0.9925187032418953,
+      "value_f1": 0.9916201117318436,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.7777777777777778,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0107",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 558,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0108",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1886,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9594594594594594,
+      "field_recall": 0.9594594594594594,
+      "field_f1": 0.9594594594594594,
+      "value_f1": 0.9607843137254902,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8571428571428571,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0109",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6346,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.995575221238938,
+      "field_recall": 0.995575221238938,
+      "field_f1": 0.995575221238938,
+      "value_f1": 0.9948979591836735,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0110",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 660,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0111",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3584,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.875,
+      "field_recall": 0.9767441860465116,
+      "field_f1": 0.923076923076923,
+      "value_f1": 0.909090909090909,
+      "rows_f1": {
+        "issues": 0.7272727272727272,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0112",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8624,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9888888888888889,
+      "field_recall": 0.9888888888888889,
+      "field_f1": 0.9888888888888889,
+      "value_f1": 0.9873949579831933,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.9285714285714286,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0113",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2141,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9032258064516129,
+      "field_recall": 0.9032258064516129,
+      "field_f1": 0.9032258064516129,
+      "value_f1": 0.9,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0114",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2280,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8695652173913043,
+      "field_recall": 0.8,
+      "field_f1": 0.8333333333333333,
+      "value_f1": 0.845360824742268,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8,
+        "documents": 0.625,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0115",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 7085,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0116",
+      "subtask": "complaint",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1708,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0117",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1413,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9629629629629629,
+      "field_recall": 0.9629629629629629,
+      "field_f1": 0.9629629629629629,
+      "value_f1": 0.9375,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0118",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 849,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0119",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3733,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.948051948051948,
+      "field_recall": 0.948051948051948,
+      "field_f1": 0.948051948051948,
+      "value_f1": 0.9433962264150944,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.25,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0120",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 974,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0121",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 11532,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0122",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2718,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9090909090909091,
+      "field_recall": 0.9090909090909091,
+      "field_f1": 0.9090909090909091,
+      "value_f1": 0.9464285714285714,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0123",
+      "subtask": "fnol",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1245,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0124",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2394,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9247311827956989,
+      "field_recall": 0.9148936170212766,
+      "field_f1": 0.9197860962566845,
+      "value_f1": 0.9016393442622952,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 0.888888888888889,
+        "documents": 0.875,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0125",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6060,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0126",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 791,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0127",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1476,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0128",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1521,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.9722222222222222,
+      "field_f1": 0.9722222222222222,
+      "value_f1": 0.96,
+      "rows_f1": {
+        "issues": 0.5,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0129",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 998,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0130",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2185,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.975609756097561,
+      "field_recall": 0.975609756097561,
+      "field_f1": 0.975609756097561,
+      "value_f1": 0.9666666666666667,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0131",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8279,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0132",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9867,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9857482185273159,
+      "field_recall": 0.9002169197396963,
+      "field_f1": 0.9410430839002267,
+      "value_f1": 0.9340101522842641,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.8000000000000002,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0133",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9585,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9908883826879271,
+      "field_recall": 0.9908883826879271,
+      "field_f1": 0.9908883826879271,
+      "value_f1": 0.989821882951654,
+      "rows_f1": {
+        "locations": 0.9375,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0134",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6715,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0135",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 610,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9545454545454546,
+      "field_recall": 0.9545454545454546,
+      "field_f1": 0.9545454545454546,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0136",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1754,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 0.0,
+        "income": 0.0,
+        "documents": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0137",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 10080,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9969325153374233,
+      "field_recall": 0.9969325153374233,
+      "field_f1": 0.9969325153374233,
+      "value_f1": 0.9964788732394366,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.96,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0138",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1690,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7941176470588235,
+      "field_recall": 0.7941176470588235,
+      "field_f1": 0.7941176470588235,
+      "value_f1": 0.8181818181818182,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0139",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1036,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0140",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 527,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0141",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 803,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0142",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1072,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0143",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1935,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.987012987012987,
+      "field_recall": 0.987012987012987,
+      "field_f1": 0.987012987012987,
+      "value_f1": 0.9811320754716981,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0144",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2033,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9259259259259259,
+      "field_recall": 0.9259259259259259,
+      "field_f1": 0.9259259259259259,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0145",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2604,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0146",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 14226,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9937888198757764,
+      "field_recall": 0.9937888198757764,
+      "field_f1": 0.9937888198757764,
+      "value_f1": 0.9929577464788732,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0147",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 14708,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "locations": 0.0,
+        "losses": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0148",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1240,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9629629629629629,
+      "field_recall": 0.9629629629629629,
+      "field_f1": 0.9629629629629629,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 0.6666666666666666,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0149",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1190,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0150",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6604,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0151",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6398,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9957627118644068,
+      "field_recall": 0.9957627118644068,
+      "field_f1": 0.9957627118644068,
+      "value_f1": 0.9951923076923077,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0152",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2364,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.8181818181818182,
+      "field_f1": 0.8571428571428572,
+      "value_f1": 0.891566265060241,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8571428571428571,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0153",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6268,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9968454258675079,
+      "field_recall": 0.9376854599406528,
+      "field_f1": 0.9663608562691132,
+      "value_f1": 0.9623287671232877,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0154",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2789,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.84375,
+      "field_recall": 1.0,
+      "field_f1": 0.9152542372881356,
+      "value_f1": 0.9,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0155",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1704,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.90625,
+      "field_recall": 0.7837837837837838,
+      "field_f1": 0.8405797101449275,
+      "value_f1": 0.8235294117647057,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 0.6666666666666666,
+        "consistency": 0.6666666666666666
+      }
+    },
+    {
+      "id": "b-extract-r3val-0156",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 11375,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9895833333333334,
+      "field_recall": 0.9895833333333334,
+      "field_f1": 0.9895833333333334,
+      "value_f1": 0.9881889763779528,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.9333333333333333,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0157",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1648,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.8333333333333334,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 0.6666666666666666,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0158",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1697,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0159",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6419,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0160",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1607,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0161",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1014,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0162",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3750,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 0.0,
+        "income": 0.0,
+        "documents": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0163",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3505,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9919354838709677,
+      "field_recall": 0.9919354838709677,
+      "field_f1": 0.9919354838709677,
+      "value_f1": 0.9907407407407407,
+      "rows_f1": {
+        "locations": 0.8571428571428571,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0164",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 4672,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9578313253012049,
+      "field_recall": 0.9578313253012049,
+      "field_f1": 0.9578313253012049,
+      "value_f1": 0.952054794520548,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0165",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2916,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9487179487179487,
+      "field_recall": 0.9487179487179487,
+      "field_f1": 0.9487179487179487,
+      "value_f1": 0.9622641509433962,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8571428571428571,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0166",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2354,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8771929824561403,
+      "field_recall": 0.8771929824561403,
+      "field_f1": 0.8771929824561403,
+      "value_f1": 0.918918918918919,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0167",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 7624,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "locations": 0.0,
+        "losses": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0168",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8038,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.996415770609319,
+      "field_recall": 0.996415770609319,
+      "field_f1": 0.996415770609319,
+      "value_f1": 0.996,
+      "rows_f1": {
+        "locations": 0.9565217391304348,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0169",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4701,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0170",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1634,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8769230769230769,
+      "field_recall": 0.95,
+      "field_f1": 0.912,
+      "value_f1": 0.9156626506024097,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8333333333333334,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0171",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6782,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0172",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1645,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9855072463768116,
+      "field_recall": 0.9855072463768116,
+      "field_f1": 0.9855072463768116,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0173",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1590,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9076923076923077,
+      "field_recall": 0.9833333333333333,
+      "field_f1": 0.944,
+      "value_f1": 0.9397590361445783,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0174",
+      "subtask": "fnol",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1273,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0175",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6892,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9937888198757764,
+      "field_recall": 0.9937888198757764,
+      "field_f1": 0.9937888198757764,
+      "value_f1": 0.9929577464788732,
+      "rows_f1": {
+        "locations": 0.9090909090909091,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0176",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1202,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9607843137254902,
+      "field_recall": 0.9607843137254902,
+      "field_f1": 0.9607843137254902,
+      "value_f1": 0.96875,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0177",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2070,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9555555555555556,
+      "field_recall": 0.9555555555555556,
+      "field_f1": 0.9555555555555556,
+      "value_f1": 0.9375,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0178",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 14585,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7686567164179104,
+      "field_recall": 0.8982558139534884,
+      "field_f1": 0.8284182305630028,
+      "value_f1": 0.8315629742033385,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.5490196078431373,
+        "consistency": 0.6153846153846153
+      }
+    },
+    {
+      "id": "b-extract-r3val-0179",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 518,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0180",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3931,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9117647058823529,
+      "field_recall": 0.9117647058823529,
+      "field_f1": 0.9117647058823528,
+      "value_f1": 0.9117647058823528,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0181",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1722,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0182",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2754,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7297297297297297,
+      "field_recall": 0.84375,
+      "field_f1": 0.7826086956521738,
+      "value_f1": 0.7346938775510203,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0183",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2449,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8769230769230769,
+      "field_recall": 0.8769230769230769,
+      "field_f1": 0.8769230769230769,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.3333333333333333,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0184",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 10541,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0185",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1626,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8666666666666667,
+      "field_recall": 0.8666666666666667,
+      "field_f1": 0.8666666666666667,
+      "value_f1": 0.9230769230769231,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.6666666666666666,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0186",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1414,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9259259259259259,
+      "field_recall": 0.9259259259259259,
+      "field_f1": 0.9259259259259259,
+      "value_f1": 0.9375,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0187",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 496,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0188",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6567,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9940652818991098,
+      "field_recall": 0.9940652818991098,
+      "field_f1": 0.9940652818991098,
+      "value_f1": 0.9932885906040269,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0189",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 689,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0190",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 859,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0191",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2185,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 1.0,
+      "field_f1": 0.9411764705882353,
+      "value_f1": 0.9333333333333333,
+      "rows_f1": {
+        "issues": 0.8,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0192",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6667,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0193",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2340,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.8536585365853658,
+      "field_f1": 0.9090909090909091,
+      "value_f1": 0.8727272727272728,
+      "rows_f1": {
+        "issues": 0.5,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0194",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6524,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0195",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 825,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0196",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1052,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0197",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2563,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0198",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 728,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0199",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2982,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0200",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 15475,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9895287958115183,
+      "field_recall": 0.9895287958115183,
+      "field_f1": 0.9895287958115183,
+      "value_f1": 0.9878787878787879,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.875,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0201",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 871,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0202",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1190,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.84375,
+      "field_recall": 1.0,
+      "field_f1": 0.9152542372881356,
+      "value_f1": 0.8648648648648648,
+      "rows_f1": {
+        "consistency": 0.6666666666666666
+      }
+    },
+    {
+      "id": "b-extract-r3val-0203",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2938,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9056603773584906,
+      "field_recall": 0.9056603773584906,
+      "field_f1": 0.9056603773584906,
+      "value_f1": 0.9571428571428572,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8000000000000002,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0204",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1875,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.9552238805970149,
+      "field_f1": 0.9208633093525178,
+      "value_f1": 0.9462365591397849,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0205",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 949,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0206",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 12622,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9969512195121951,
+      "field_recall": 0.9969512195121951,
+      "field_f1": 0.9969512195121951,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 0.9500000000000001,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0207",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2440,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9090909090909091,
+      "field_f1": 0.9523809523809523,
+      "value_f1": 0.9487179487179488,
+      "rows_f1": {
+        "issues": 0.8571428571428571,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0208",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3608,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0209",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1138,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8125,
+      "field_recall": 0.9629629629629629,
+      "field_f1": 0.8813559322033898,
+      "value_f1": 0.85,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0210",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 844,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0211",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 8890,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0212",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1451,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9629629629629629,
+      "field_recall": 0.9629629629629629,
+      "field_f1": 0.9629629629629629,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0213",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1996,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.972972972972973,
+      "field_recall": 0.972972972972973,
+      "field_f1": 0.972972972972973,
+      "value_f1": 0.9615384615384616,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0214",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1757,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0215",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1064,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8148148148148148,
+      "field_f1": 0.8979591836734693,
+      "value_f1": 0.8148148148148148,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0216",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1721,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9726027397260274,
+      "field_recall": 0.9726027397260274,
+      "field_f1": 0.9726027397260274,
+      "value_f1": 0.9591836734693877,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.6,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0217",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2390,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8333333333333334,
+      "field_recall": 0.9016393442622951,
+      "field_f1": 0.8661417322834646,
+      "value_f1": 0.891566265060241,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0218",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2085,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9512195121951219,
+      "field_recall": 0.9512195121951219,
+      "field_f1": 0.9512195121951219,
+      "value_f1": 0.9655172413793104,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0219",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1019,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0220",
+      "subtask": "submission",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 7278,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9898477157360406,
+      "field_recall": 0.9898477157360406,
+      "field_f1": 0.9898477157360406,
+      "value_f1": 0.9886363636363636,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0221",
+      "subtask": "fnol",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1502,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0222",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5481,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0223",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4642,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9767441860465116,
+      "field_recall": 0.84,
+      "field_f1": 0.9032258064516129,
+      "value_f1": 0.9,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.8750000000000001,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0224",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2361,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 0.0,
+        "income": 0.0,
+        "documents": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0225",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2711,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9347826086956522,
+      "field_recall": 0.9885057471264368,
+      "field_f1": 0.9608938547486033,
+      "value_f1": 0.9391304347826087,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0226",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2313,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8666666666666667,
+      "field_recall": 0.975,
+      "field_f1": 0.9176470588235294,
+      "value_f1": 0.9032258064516129,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0227",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2134,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8260869565217391,
+      "field_recall": 0.926829268292683,
+      "field_f1": 0.8735632183908046,
+      "value_f1": 0.8749999999999999,
+      "rows_f1": {
+        "issues": 0.8,
+        "contacts": 0.75,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0228",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5906,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9970238095238095,
+      "field_recall": 0.9970238095238095,
+      "field_f1": 0.9970238095238095,
+      "value_f1": 0.9966666666666667,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0229",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1517,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9833333333333333,
+      "field_recall": 0.9833333333333333,
+      "field_f1": 0.9833333333333333,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0230",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5188,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0231",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4193,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.875,
+      "field_recall": 0.9402985074626866,
+      "field_f1": 0.9064748201438849,
+      "value_f1": 0.9247311827956989,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0232",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1811,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9473684210526315,
+      "field_recall": 0.9473684210526315,
+      "field_f1": 0.9473684210526315,
+      "value_f1": 0.9459459459459459,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.3333333333333333,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0233",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5690,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9787234042553191,
+      "field_recall": 0.9787234042553191,
+      "field_f1": 0.9787234042553191,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0234",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5813,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9964285714285714,
+      "field_recall": 0.9964285714285714,
+      "field_f1": 0.9964285714285714,
+      "value_f1": 0.9959677419354839,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.8888888888888888,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0235",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3212,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9375,
+      "field_recall": 0.7142857142857143,
+      "field_f1": 0.8108108108108109,
+      "value_f1": 0.7547169811320754,
+      "rows_f1": {
+        "issues": 0.4,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0236",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2788,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9238095238095239,
+      "field_recall": 0.97,
+      "field_f1": 0.9463414634146342,
+      "value_f1": 0.948905109489051,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8333333333333334,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0237",
+      "subtask": "kyc_loan",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2478,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 0.0,
+        "income": 0.0,
+        "documents": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0238",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1836,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8484848484848485,
+      "field_recall": 1.0,
+      "field_f1": 0.9180327868852458,
+      "value_f1": 0.9047619047619047,
+      "rows_f1": {
+        "issues": 0.4,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0239",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2724,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9787234042553191,
+      "field_recall": 0.9787234042553191,
+      "field_f1": 0.9787234042553191,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0240",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5691,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9946236559139785,
+      "field_recall": 0.9946236559139785,
+      "field_f1": 0.9946236559139785,
+      "value_f1": 0.9939024390243902,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0241",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 553,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0242",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4362,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9818181818181818,
+      "field_recall": 0.9818181818181818,
+      "field_f1": 0.9818181818181818,
+      "value_f1": 0.975609756097561,
+      "rows_f1": {
+        "issues": 0.75,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0243",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2015,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.84375,
+      "field_recall": 1.0,
+      "field_f1": 0.9152542372881356,
+      "value_f1": 0.9,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0244",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2604,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9191919191919192,
+      "field_recall": 0.91,
+      "field_f1": 0.9145728643216081,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "applicants": 0.5,
+        "beneficial_owners": 1.0,
+        "income": 0.9090909090909091,
+        "documents": 0.875,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0245",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 14647,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9472361809045227,
+      "field_recall": 0.9472361809045227,
+      "field_f1": 0.9472361809045227,
+      "value_f1": 0.96875,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.4444444444444444,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0246",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2403,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9494949494949495,
+      "field_recall": 0.8952380952380953,
+      "field_f1": 0.9215686274509803,
+      "value_f1": 0.9197080291970803,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.5454545454545454,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0247",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1964,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9830508474576272,
+      "field_recall": 0.9830508474576272,
+      "field_f1": 0.9830508474576272,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0248",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 584,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0249",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2267,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.875,
+      "field_recall": 0.9230769230769231,
+      "field_f1": 0.8983957219251337,
+      "value_f1": 0.9105691056910569,
+      "rows_f1": {
+        "applicants": 0.5,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0250",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4911,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7837837837837838,
+      "field_recall": 0.7837837837837838,
+      "field_f1": 0.7837837837837838,
+      "value_f1": 0.7272727272727273,
+      "rows_f1": {
+        "issues": 0.0,
+        "contacts": 0.6666666666666666,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0251",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1192,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.7872340425531915,
+      "field_f1": 0.880952380952381,
+      "value_f1": 0.8524590163934427,
+      "rows_f1": {
+        "issues": 0.8571428571428571,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0252",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9667,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9935691318327974,
+      "field_recall": 0.9935691318327974,
+      "field_f1": 0.9935691318327974,
+      "value_f1": 0.9927007299270073,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0253",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1536,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.972972972972973,
+      "field_recall": 0.972972972972973,
+      "field_f1": 0.972972972972973,
+      "value_f1": 0.9629629629629629,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0254",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1780,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9130434782608695,
+      "field_f1": 0.9545454545454545,
+      "value_f1": 0.9425287356321839,
+      "rows_f1": {
+        "applicants": 1.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8571428571428571,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0255",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1918,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9642857142857143,
+      "field_recall": 0.9642857142857143,
+      "field_f1": 0.9642857142857143,
+      "value_f1": 0.9473684210526315,
+      "rows_f1": {
+        "issues": 0.5,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0256",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3636,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9578947368421052,
+      "field_recall": 0.9578947368421052,
+      "field_f1": 0.9578947368421052,
+      "value_f1": 0.9672131147540983,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0257",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6096,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9695121951219512,
+      "field_recall": 0.7718446601941747,
+      "field_f1": 0.8594594594594593,
+      "value_f1": 0.8580246913580247,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 0.625,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0258",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2303,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9459459459459459,
+      "field_recall": 0.9459459459459459,
+      "field_f1": 0.9459459459459459,
+      "value_f1": 0.9230769230769231,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0259",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6954,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9728260869565217,
+      "field_recall": 1.0,
+      "field_f1": 0.9862258953168044,
+      "value_f1": 0.9846153846153847,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 0.8
+      }
+    },
+    {
+      "id": "b-extract-r3val-0260",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3251,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0261",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2721,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8484848484848485,
+      "field_recall": 1.0,
+      "field_f1": 0.9180327868852458,
+      "value_f1": 0.9047619047619047,
+      "rows_f1": {
+        "issues": 0.8,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0262",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1658,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0263",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1009,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9090909090909091,
+      "field_recall": 0.7407407407407407,
+      "field_f1": 0.8163265306122449,
+      "value_f1": 0.7407407407407406,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0264",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1586,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0265",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2587,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.95,
+      "field_recall": 0.95,
+      "field_f1": 0.9500000000000001,
+      "value_f1": 0.9487179487179487,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.6666666666666666,
+        "documents": 0.8333333333333334,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0266",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3276,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9923664122137404,
+      "field_recall": 0.9923664122137404,
+      "field_f1": 0.9923664122137404,
+      "value_f1": 0.9912280701754386,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0267",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1309,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.9253731343283582,
+      "value_f1": 0.8936170212765957,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0268",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1986,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8214285714285714,
+      "field_f1": 0.9019607843137255,
+      "value_f1": 0.8823529411764706,
+      "rows_f1": {
+        "issues": 0.6666666666666666,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0269",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3038,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.975609756097561,
+      "field_recall": 0.975609756097561,
+      "field_f1": 0.975609756097561,
+      "value_f1": 0.9666666666666667,
+      "rows_f1": {
+        "issues": 0.5,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0270",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 12468,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9971751412429378,
+      "field_recall": 0.9971751412429378,
+      "field_f1": 0.9971751412429379,
+      "value_f1": 0.9967948717948718,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0271",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 939,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0272",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1266,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0273",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1117,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0274",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 916,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9629629629629629,
+      "field_recall": 0.9629629629629629,
+      "field_f1": 0.9629629629629629,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0275",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 832,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0276",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 753,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0277",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2820,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8289473684210527,
+      "field_recall": 0.8873239436619719,
+      "field_f1": 0.8571428571428571,
+      "value_f1": 0.8484848484848485,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 0.2857142857142857,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0278",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4922,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7307692307692307,
+      "field_recall": 0.8085106382978723,
+      "field_f1": 0.7676767676767676,
+      "value_f1": 0.787878787878788,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.6,
+        "documents": 0.875,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0279",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1600,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0280",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1950,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8913043478260869,
+      "field_recall": 1.0,
+      "field_f1": 0.9425287356321839,
+      "value_f1": 0.9354838709677419,
+      "rows_f1": {
+        "issues": 0.8571428571428571,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0281",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4443,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8181818181818182,
+      "field_recall": 0.8181818181818182,
+      "field_f1": 0.8181818181818182,
+      "value_f1": 0.7391304347826085,
+      "rows_f1": {
+        "issues": 0.3333333333333333,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0282",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 999,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8148148148148148,
+      "field_f1": 0.8979591836734693,
+      "value_f1": 0.8148148148148148,
+      "rows_f1": {
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0283",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 7552,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0284",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3701,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8921568627450981,
+      "field_recall": 0.9381443298969072,
+      "field_f1": 0.914572864321608,
+      "value_f1": 0.9312977099236641,
+      "rows_f1": {
+        "applicants": 0.5,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0285",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1597,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8142857142857143,
+      "field_recall": 0.95,
+      "field_f1": 0.8769230769230769,
+      "value_f1": 0.8409090909090908,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.3333333333333333,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0286",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 680,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0287",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2581,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8648648648648649,
+      "field_f1": 0.927536231884058,
+      "value_f1": 0.8979591836734693,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0288",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4458,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0289",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4463,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8478260869565217,
+      "field_recall": 0.9512195121951219,
+      "field_f1": 0.8965517241379309,
+      "value_f1": 0.8709677419354839,
+      "rows_f1": {
+        "issues": 0.5714285714285715,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0290",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3172,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9615384615384616,
+      "field_recall": 0.9615384615384616,
+      "field_f1": 0.9615384615384616,
+      "value_f1": 0.9487179487179487,
+      "rows_f1": {
+        "issues": 1.0,
+        "contacts": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0291",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 7089,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9968354430379747,
+      "field_recall": 0.9968354430379747,
+      "field_f1": 0.9968354430379747,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0292",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2805,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9117647058823529,
+      "field_recall": 0.9117647058823529,
+      "field_f1": 0.9117647058823528,
+      "value_f1": 0.9565217391304348,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0293",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2684,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.97,
+      "field_recall": 0.97,
+      "field_f1": 0.97,
+      "value_f1": 0.9848484848484849,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0294",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2553,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8557692307692307,
+      "field_recall": 0.9468085106382979,
+      "field_f1": 0.898989898989899,
+      "value_f1": 0.8939393939393939,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 0.8000000000000002,
+        "documents": 0.875,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0295",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 929,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0296",
+      "subtask": "complaint",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1913,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8275862068965517,
+      "field_recall": 1.0,
+      "field_f1": 0.9056603773584906,
+      "value_f1": 0.888888888888889,
+      "rows_f1": {
+        "issues": 0.8,
+        "contacts": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0297",
+      "subtask": "fnol",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 653,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0298",
+      "subtask": "submission",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3696,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "locations": 1.0,
+        "losses": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "b-extract-r3val-0299",
+      "subtask": "kyc_loan",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3298,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9292929292929293,
+      "field_recall": 0.9787234042553191,
+      "field_f1": 0.9533678756476683,
+      "value_f1": 0.9606299212598425,
+      "rows_f1": {
+        "applicants": 0.0,
+        "beneficial_owners": 1.0,
+        "income": 1.0,
+        "documents": 1.0,
+        "consistency": 0.0
+      }
+    }
+  ],
+  "note": "Realism check only (ROUND3-SPEC acceptance check 5). Never used to tune data, prompts, epochs or learning rates."
+}

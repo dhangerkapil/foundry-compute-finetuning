@@ -1,0 +1,112 @@
+{
+  "task": "T83",
+  "decision": "Q99",
+  "kind": "cont2-read-only-preflight",
+  "observed_at": "2026-12-14T19:55:33.536222+00:00",
+  "launch_config": {
+    "path": "outputs/T83/q99-cont2-20261214.json",
+    "sha256": "f72fff5ad7d3a7bc2eef5a10fa805d60bdc47dc65020fff0c562fdcbd5698233"
+  },
+  "preparation_proof": {
+    "path": "evidence/round3/verification/Q99-cont2-preparation.json",
+    "sha256": "e677e6463ebac406e9a1a9c4bf3412f711c071442b7b5b7f6c4af7503b09fb98"
+  },
+  "second_pair_exact_absence": [
+    {
+      "operation_id": "b-code-e1-cont1",
+      "state": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont1/state.json",
+        "sha256": "1159b1333ef7d12fe8491a5923b307c7b8ff5f3b2106890fc4a5a3fab2221e5c"
+      },
+      "guard": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-cont1/guard-state.json",
+        "sha256": "6b54af67598a91af702e04326eba5d59791105ed4b51d016af6b5957351cc839"
+      },
+      "absent_at": "2026-12-14T16:58:53.055020+00:00"
+    },
+    {
+      "operation_id": "a-extract-e3-cont1",
+      "state": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont1/state.json",
+        "sha256": "f742338fcf87bb3a5ddbd984bb30c153d09b8d7a388a44552341a8a7f040d737"
+      },
+      "guard": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont1/guard-state.json",
+        "sha256": "9eaa42772e128a8ee5b991deb6550765e32f000e349e0a28d48fcf5b4a76de55"
+      },
+      "absent_at": "2026-12-14T18:16:28.355004+00:00",
+      "additive_cleanup": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-cont1/J1399-cleanup-reconciliation.json",
+        "sha256": "2371084c620c1eb1a7f2921dd33e7d91be8503af0733660b9d97e0aaf2a47217"
+      }
+    }
+  ],
+  "maximum_simultaneous_hosts": 2,
+  "accounts": [
+    {
+      "operation_id": "a-extract-e2-cont2",
+      "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+      "active_round3_hosts": [],
+      "active_round3_host_count": 0,
+      "requested_capacity": 400,
+      "supported_capacity": {
+        "maximum": 1000,
+        "default": 50
+      },
+      "catalog_rates": [
+        {
+          "key": "request",
+          "per_minute_at_requested_capacity": 400.0
+        },
+        {
+          "key": "token",
+          "per_minute_at_requested_capacity": 400000.0
+        }
+      ],
+      "quota": {
+        "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+        "current": 0,
+        "limit": 1000
+      }
+    },
+    {
+      "operation_id": "b-extract-e1-cont2",
+      "account_sha256": "4a69b13631b8f3d41960deac5fd225ba5574222e28578f75a9fb18691b966597",
+      "active_round3_hosts": [],
+      "active_round3_host_count": 0,
+      "requested_capacity": 200,
+      "supported_capacity": {
+        "maximum": 1000,
+        "default": 50
+      },
+      "catalog_rates": [
+        {
+          "key": "request",
+          "per_minute_at_requested_capacity": 200.0
+        },
+        {
+          "key": "token",
+          "per_minute_at_requested_capacity": 200000.0
+        }
+      ],
+      "quota": {
+        "name": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+        "current": 0,
+        "limit": 1000
+      }
+    }
+  ],
+  "cloud_mutations": 0,
+  "inference_requests": 0,
+  "billing_queries": 0,
+  "lead_disposition_required": true,
+  "status": "passed_read_only_preflight",
+  "active_host_count_observed": 0,
+  "shared_quota_checks": [
+    {
+      "requested": 600,
+      "available": 1000
+    }
+  ],
+  "deployment_get_rates_still_required_before_capture": true
+}

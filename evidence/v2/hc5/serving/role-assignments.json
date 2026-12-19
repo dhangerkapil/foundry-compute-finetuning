@@ -1,0 +1,46 @@
+{
+ "assignment_names": "kept out of the repository (tenant resource IDs fail the publish confidentiality scan); the owner's local copy is the git-ignored outputs/t91-role-assignments.private.json, and each name here is bound by its SHA-256",
+ "assignments": [
+  {
+   "agent": "fsi-lab03a-agent-91a",
+   "assignment_name_sha256": "d7cfa8ba5d4c6dca0decc7a1f72d30a9da2e7e87f547f9e33817df8eb39eb77b",
+   "at": "2026-12-15T20:41:22+00:00",
+   "outcome": "created"
+  },
+  {
+   "agent": "fsi-lab03d-agent-91a",
+   "assignment_name_sha256": "a3004a1a8ef5fca10c92a6dbf903a2c6038d9559a9c1a4dd5b30f39e63821e93",
+   "at": "2026-12-15T20:41:40+00:00",
+   "outcome": "created"
+  },
+  {
+   "agent": "fsi-lab03b-agent-91a",
+   "assignment_name_sha256": "59106994b431153986034e0144353b5da5ea5e39ea498c14e0b80713b00616ad",
+   "at": "2026-12-16T08:33:05+00:00",
+   "outcome": "created"
+  },
+  {
+   "agent": "fsi-lab03c-agent-91a",
+   "assignment_name_sha256": "996071e7a7b40aa80a0c799409ac1b820baffa5864ef0b1451f6d18a2c01c100",
+   "at": "2026-12-16T12:31:01+00:00",
+   "outcome": "created"
+  },
+  {
+   "agent": "fsi-lab03a-agent-91a",
+   "assignment_name_sha256": "66bdabc612b988481f15ddd216077078558578fce5e23c34124ca0563218bcd6",
+   "at": "2026-12-16T14:35:22+00:00",
+   "outcome": "created"
+  }
+ ],
+ "looked_up": {
+  "at": "2026-12-15T21:35:00+00:00",
+  "how": "agent GET for the instance identity's principal, then az role assignment list --assignee <principal> --scope <account resource id>: one Foundry User assignment per agent and no other role"
+ },
+ "owner_task": "T91",
+ "principal": "each hosted agent's instance_identity (agent GET)",
+ "registry": "evidence/RESOURCES.md rows fsi-lab03a-role-91a and fsi-lab03d-role-91a",
+ "role": "Foundry User",
+ "role_definition": "built-in Foundry User role",
+ "scope": "the workshop's Foundry account",
+ "undo": "Before or with each agent's deletion: az role assignment list --assignee <agent principal> --role \"Foundry User\" --scope <account resource id> --query [].name, check the name's SHA-256 matches assignment_name_sha256, then az role assignment delete --ids <account resource id>/providers/Microsoft.Authorization/roleAssignments/<that name>; the same list then returns none"
+}

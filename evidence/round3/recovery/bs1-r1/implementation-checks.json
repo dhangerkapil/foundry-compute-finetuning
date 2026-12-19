@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "kind": "bs1-r1-recovery-implementation-checks",
+  "at": "2026-12-13T18:17:23.438021+00:00",
+  "checks": [
+    {
+      "job_id": "J1093",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_recovery_validation.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 37,
+      "pytest_seconds": 2.61,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1093/job.json",
+        "sha256": "3c559d591b877b31ea7b9e4a4598cc447ca1cd962db14fd9276b86556c733a61"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1093/output.log",
+        "sha256": "43464909cd4a93fa6c1a1fbb03ab331989ed5d7ec8282b9fc29c5e99181ecaf9"
+      }
+    },
+    {
+      "job_id": "J1094",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_recovery_validation.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 40,
+      "pytest_seconds": 2.12,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1094/job.json",
+        "sha256": "7f2b6f91cd47e28f2f03399909b4985d357b054996a27c9986cc1aa0f19a110d"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1094/output.log",
+        "sha256": "3b8d8d4bc123c73816f3e7621428c3f5c22b588d1e08860b4b765851d66000e1"
+      }
+    },
+    {
+      "job_id": "J1095",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_recovery_guard.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 11,
+      "pytest_seconds": 11.77,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1095/job.json",
+        "sha256": "cfb8bcaccf8657f5085f181fe6bb09f71a897cabefe380c99c29f92a18dff4eb"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1095/output.log",
+        "sha256": "c3e02f63d563e52bce3cbfb8257c3b0a5531a250cb94338402156d5af60c5f81"
+      }
+    },
+    {
+      "job_id": "J1096",
+      "command": ".venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_recover_grid.py -q",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 9,
+      "pytest_seconds": 14.14,
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1096/job.json",
+        "sha256": "d9e9648484ddb89090d30a1a1e32169ca4a4624005a7a2d695c3adae979c7dc7"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1096/output.log",
+        "sha256": "2e1e851ed57a3b809ba462114626b73f2c2bd779bdc2a2a3adc86de4d982ce5d"
+      }
+    },
+    {
+      "job_id": "J1097",
+      "status": "done",
+      "exit_code": 0,
+      "passed": 11,
+      "pytest_seconds": 28.15,
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest labs/round3/tests/test_recover_grid.py -q",
+      "job_receipt": {
+        "path": ".agents/coord/jobs/J1097/job.json",
+        "sha256": "2e3cbfb02a467cd5ab43fa7af169506ee97add51c8c6ccfbc44127a13e71c8a5"
+      },
+      "output_log": {
+        "path": ".agents/coord/jobs/J1097/output.log",
+        "sha256": "525a906cca7a5899f9a64999f2ea2e656e54491af3da047319e5f2653a4e4294"
+      }
+    }
+  ],
+  "limits": [
+    "Offline fixture checks only; smaller batch success is unproven.",
+    "J1093 is superseded by J1094 after exactmodel/schema hardening.",
+    "Original training and guard sources stay unchanged.",
+    "Recovery validation module supplies lineage/pool contract, not live hosting/capture/paired selection.",
+    "Collection scheduling deadlines do not guarantee credential/SDK calls finish exactly at cutoff."
+  ],
+  "actual_metadata_contract_check": {
+    "pack": "a-extract",
+    "passed": true,
+    "contract_sha256": "fe3850707b71c957a31e964dda3393e3693be7089677ac8a4ca06d3962280d19",
+    "basis": "Actual registration, amendment and original admission schema hashes; no held-out item opened"
+  },
+  "final_suites": {
+    "validation": "J1094",
+    "guard": "J1095",
+    "admission_and_collection": "J1097"
+  },
+  "source_snapshot": [
+    {
+      "path": "labs/round3/recover_grid.py",
+      "sha256": "98c998c98d6b598e368f9203a45895ffce861b84cdcb42bee2abaf2bed3f4a3b"
+    },
+    {
+      "path": "labs/round3/recovery_guard.py",
+      "sha256": "a93526965a3494b3d6aeb6c5340671566cfdf70f2e52042a4c65104b3d45eb81"
+    },
+    {
+      "path": "labs/round3/recovery_validation.py",
+      "sha256": "4a6ddab0629f9439b1db17eab98aa0faa97a069df6e4df38f24b526894f1175b"
+    }
+  ]
+}

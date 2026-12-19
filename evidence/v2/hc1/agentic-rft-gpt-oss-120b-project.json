@@ -1,0 +1,150 @@
+{
+  "accepted_jobs": 1,
+  "cleanup": {
+    "project/train": "deleted",
+    "project/val": "deleted",
+    "unrecorded_jobs": [
+      {
+        "id": "ftjob-2a35c4b6a10c41979ba288781d08f78f",
+        "route": "project",
+        "status": "cancelled"
+      }
+    ]
+  },
+  "finished_at": "2026-12-14T06:22:53+00:00",
+  "grader_url": "https://example.com/fsi-hc1-grader",
+  "grader_validate": {
+    "project": {
+      "response": {
+        "grader": {
+          "input": null,
+          "name": "fsi_endpoint_grader",
+          "operation": null,
+          "reference": null,
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "methods": {
+    "agentic": {
+      "reinforcement": {
+        "grader": {
+          "name": "fsi_endpoint_grader",
+          "type": "endpoint",
+          "url": "https://example.com/fsi-hc1-grader"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    },
+    "tools_only": {
+      "reinforcement": {
+        "grader": {
+          "input": "{{sample.output_text}}",
+          "name": "exact",
+          "operation": "eq",
+          "reference": "{{item.reference_answer}}",
+          "type": "string_check"
+        },
+        "hyperparameters": {
+          "n_epochs": 1
+        },
+        "max_episode_steps": 3,
+        "tools": [
+          {
+            "name": "lookup_bic",
+            "server_url": "https://example.com/fsi-hc1-tool"
+          }
+        ]
+      },
+      "type": "reinforcement"
+    }
+  },
+  "rows": {
+    "train": 10,
+    "validation": 10
+  },
+  "started_at": "2026-12-14T06:16:17+00:00",
+  "still_running": [],
+  "submissions": [
+    {
+      "accepted": true,
+      "cancel_requested_at": "2026-12-14T06:22:51+00:00",
+      "events": [
+        {
+          "created_at": 1797229253,
+          "level": "info",
+          "message": "Preprocessing completed for file training file."
+        },
+        {
+          "created_at": 1797229132,
+          "level": "info",
+          "message": "Preprocessing running for file training file."
+        },
+        {
+          "created_at": 1797229115,
+          "level": "warning",
+          "message": "Training may be less effective due to low specified training epochs 1. Recommended Epochs is 2."
+        },
+        {
+          "created_at": 1797229115,
+          "level": "info",
+          "message": "Job enqueued. Waiting for jobs ahead to complete."
+        }
+      ],
+      "final_status": "cancelled",
+      "job_id": "ftjob-523c3b0871ad4632a27a7f508b57981a",
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "project",
+      "status": "pending",
+      "submitted_at": "2026-12-14T06:18:37+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "tools_only"
+    },
+    {
+      "accepted": false,
+      "error": {
+        "body": {
+          "code": "invalidPayload",
+          "message": "Grader of type endpoint is not supported. Supported grader types: text_similarity, string_check, score_model, python, multi"
+        },
+        "code": "invalidPayload",
+        "message": "Error code: 400 - {'error': {'code': 'invalidPayload', 'message': 'Grader of type endpoint is not supported. Supported grader types: text_similarity, string_check, score_model, python, multi'}}",
+        "status_code": 400,
+        "type": "BadRequestError"
+      },
+      "model": "gpt-oss-120b",
+      "model_label": "gpt-oss-120b",
+      "route": "project",
+      "submitted_at": "2026-12-14T06:18:38+00:00",
+      "trainingType": "GlobalStandard",
+      "variant": "agentic"
+    }
+  ],
+  "suffix": "hc1-agentic-87",
+  "tool_url": "https://example.com/fsi-hc1-tool",
+  "uploads": {
+    "project/train": {
+      "id": "file-4c8d86819e234e629abd26e4512ba5d6",
+      "status": "processed"
+    },
+    "project/val": {
+      "id": "file-e90731164d74474484698c8f6be3928f",
+      "status": "processed"
+    }
+  },
+  "watch_seconds": 240
+}

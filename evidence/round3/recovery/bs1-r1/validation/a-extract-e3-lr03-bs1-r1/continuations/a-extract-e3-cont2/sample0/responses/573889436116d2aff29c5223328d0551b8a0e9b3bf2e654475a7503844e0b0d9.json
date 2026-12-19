@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "98baf735dbdaa26b573a49164bbf2bd9873c0d4fcaf04ae9b7e88f872d4353b4",
+    "record_id": "a-extract-r3val-0295",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "452953a290e51ad9151a892ee4f433220eb141df851b0aaa428604c1233b6202",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date        | Description                                      | Amount \n------------+--------------------------------------------------+--------\n20 Jul 2026 | PREVIOUS BALANCE                                 | 746.53 \n6 Aug 2026  | PAYMENT - THANK YOU                              | -633.83\n9 Aug 2026  | MKTPL*TEMPLEBY CREAMERY templebycreamery.example | 3.79   \n11 Aug 2026 | INTEREST CHARGE PURCHASES                        | 24.68  "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e3-cont2",
+    "identity_sha256": "9faafc19232f14fffbe37c0ab0d51f79b40ba86c53d033f43a79426a3e7fddc0"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Templeby Creamery\", \"aggregator\": \"MKTPL\", \"city\": \"UNKNOWN\", \"state\": \"UNKNOWN\", \"country\": \"UNKNOWN\", \"phone\": \"UNKNOWN\", \"url\": \"templebycreamery.example\", \"store_number\": \"UNKNOWN\", \"channel\": \"online\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 4.3777117999852635,
+    "prompt_tokens": 746,
+    "completion_tokens": 375,
+    "total_tokens": 1121,
+    "finish_reason": "stop",
+    "request_id": "bba4018b-da3f-40ac-a4a2-0bed19e8c9d7",
+    "response_id": "chatcmpl-bba4018b-da3f-40ac-a4a2-0bed19e8c9d7",
+    "model_reported": "rp-5d584b5261f5be7ce3785582e72e44f6-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We need to parse the transaction descriptor: \"MKTPL*TEMPLEBY CREAMERY templebycreamery.example\" with amount 3.79. There's aggregator \"MKTPL\" prefix before asterisk. Merchant name is \"Templeby Creamery\" after that? Actually descriptor: \"MKTPL*TEMPLEBY CREAMERY templebycreamery.example\". According to rules: aggregator prefix is before asterisk, e.g., \"MKTPL\". So aggregator = \"MKTPL\". Merchant_name: should strip aggregator prefix, store number, location, phone, URL. So the merchant name is \"Templeby Creamery\". The descriptor maybe includes a URL: \"templebycreamery.example\". That is a URL. So channel is online if URL present. Also recurring if RECURRING etc - not present. So channel is online. descriptor_type: aggregated because there is an aggregator prefix.\n\nNow city, state, country, phone, store_number are UNKNOWN as not stated. Let's confirm: description line: \"MKTPL*TEMPLEBY CREAMERY templebycreamery.example\". So merchant name: \"Templeby Creamery\". aggregator: \"MKTPL\". URL: \"templebycreamery.example\". The rest unknown.\n\nNow produce JSON. Let's ensure merchant_name Title Case without aggregator prefix, store number, location, phone or URL. So \"Templeby Creamery\".\n\nOk.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "573889436116d2aff29c5223328d0551b8a0e9b3bf2e654475a7503844e0b0d9",
+    "sample_index": 0
+  },
+  "response_sha256": "fd087d24083e88cbe56660fb29e3ffe3c1c7478ec1eedd825da0f0ff33f6b8dd"
+}

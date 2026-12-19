@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-11T14:35:27.559218+00:00",
+  "durable_job": "J401",
+  "status": "passed",
+  "tests": 14,
+  "command": ".venv\\Scripts\\python.exe -m pytest labs/lab01/tests/test_notebook_concurrency.py -q",
+  "source_sha256": {
+    "docs/labs/lab01.md": "e221f4c817e16639239292964708e3f3e6b59e55a8102e943e716fb0facd9a1f",
+    "docs/labs/lab02.md": "9379ae2b4ccd65b35cb3e0e1734030cc79c8422e035fc4653244c4714f01e297",
+    "docs/facilitator/lab01-lab02.md": "c2a07466d14d4fe7f9aa7f5d6d60c12648eff3aa665ff02fa476bc242cc02982",
+    "labs/lab01/lab01_extraction.ipynb": "b0e606f6864b9deaac6c53428dff6b860a6fb7d36571b076973fc33a49032434",
+    "labs/lab02/lab02_coding.ipynb": "6e85063d0bc160e7b4309407ff6824229ea5c9cb3820b3be1fa8d7f34000f763",
+    "labs/lab01/tests/test_notebook_concurrency.py": "46103450a4a9264fed7dc1bde26111cecfa34954dbc94198efcf44c62eed7c51",
+    "labs/lab01/EVALUATION.md": "eb07ba630237d1e4d418fbd42bc77daf768de74d894701b4f83beeb6c2387ae4"
+  },
+  "checks": [
+    "Both notebooks default EVAL_CONCURRENCY to 1.",
+    "Setup and live dispatch reject out-of-range, Boolean and non-integer worker values before a command.",
+    "Base, tuned and optional comparator commands pass --concurrency explicitly; the supported endpoints 1 and 32 parse.",
+    "Changing workers preserves every other generated command argument, including sweep, model, lineage, data and pricing arguments.",
+    "Saved comparator reuse still makes no command call."
+  ],
+  "limitation": "Offline notebook-cell tests use a command capture stub. No network, model, training or resource operation was performed. Final four-pack clean-venv notebook execution is a separate check.",
+  "source_commit": "e3a07ad",
+  "hash_basis": "SHA-256 of file bytes after CRLF-to-LF normalization; no other normalization."
+}

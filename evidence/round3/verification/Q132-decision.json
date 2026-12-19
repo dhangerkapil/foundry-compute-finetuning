@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "question_id": "Q132",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-15T14:17:24+00:00",
+  "answer": "Approved under O13 (lead decision, narrow admission only, not final T83 approval). Checked: eefcdfde and 6c191aa3 exist in history; q127-launcher-verification.json records source_commit eefcdfde, J1719 status passed_offline (7 Python tests OK, 22 mocked wrapper cases, SYNTAX=5, EXIT=0, cloud_calls 0, host_admissions 0); launch-preflight-1c728d2b... is passed_read_only_preflight, finished 2026-12-15T14:10:08Z, 0 active round-3 hosts on both resources, proof/operational source a17b8f51, config sha256 02842fb1..., specs for a-code-e3-initial1 and b-code-e2-initial1 only. Admit exactly that first Q125 pair (A-code e3, B-code e2), under config 02842fb1 and source a17b8f51, with the existing supervisor (guard before owner), binder (4 live intents, then 2 exact 600-slot segments before capture), 18h fixed lifetime, 900s startup, Q80 20 Dec 19:30 UTC horizon, and the scoped SPEND/RESOURCES sync. Conditions: (1) Launch within 60 minutes of the 14:10:08Z receipt; if later, or if any byte of source/config/spec changes, run one fresh GET-only preflight first (no new approval needed if it passes unchanged). (2) No automatic retries, deadline extensions, scoring, epoch selection or held-out/sealed reads; any failure stops, fences and cleans up and comes back to the lead. (3) live_cleanup_proven is false: the first live run is also the cleanup proof, so record the stop/delete receipt for both hosts and log it in RESOURCES.md and SPEND.md. (4) Admission of any later pair needs its own receipt. Round cap at 16 is noted; no further review round is opened for this admission. Post the host IDs and first-capture receipt on T83 when bound.",
+  "scope": "Exact first-pair admission only. No final T83 approval.",
+  "needs_user": false
+}

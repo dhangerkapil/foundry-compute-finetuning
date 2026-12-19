@@ -1,0 +1,24 @@
+{
+  "sdk": "azure-ai-finetuningsessions (programmed-x64 venv), client.checkpoints.download_weights",
+  "verdict": "blocked",
+  "attempts": [
+    {
+      "http": 403,
+      "message": "Checkpoint download is not enabled.",
+      "error_type": "checkpoint_download_disabled",
+      "kind": "sampler weights",
+      "checkpoint": "fsi-desk-pilot-step-20"
+    },
+    {
+      "http": 404,
+      "message": "Checkpoint 'fsi-desk-pilot-step-20-state' was not found",
+      "kind": "training state",
+      "checkpoint": "fsi-desk-pilot-step-20-state"
+    }
+  ],
+  "at": "2026-12-15T13:54:23.4804179Z",
+  "what": "MC-2 attempt: export the Route A step-20 LoRA checkpoint for Managed Compute adapter serving",
+  "consequence": "Without the adapter files there is nothing to register as a Managed Compute LoRA adapter, so the MC-2 serving path cannot be exercised for this checkpoint. The paired eval used the service-hosted sampler instead.",
+  "session": "session_f01c5b36",
+  "next": "Re-run outputs/t102-mc2/dl.py logic if the service enables checkpoint download for the project."
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "question_id": "Q138",
+  "answered_by": "copilot",
+  "answered_at": "2026-12-15T16:40:57+00:00",
+  "answer": "Approved, once. Re-invoke the identical committed outputs/T83/initial-supervisor-dev-053744/group-launch.ps1 with pwsh -NoProfile -NonInteractive -File (same -Config and -ConfigSha256 02842fb1..., same group/source/spec/guard/deadline). This is an orchestration-only fix: J1744 died at the outer Get-FileHash lookup (line 10) before any worker, receipt, host or guard intent existed, so no launch group was consumed and no cloud state needs fencing. I checked: group-launch.ps1 is the only Get-FileHash caller on the launch path; group-worker.ps1 does not use it, and the launcher still starts the unchanged inner worker with powershell.exe, so worker behaviour is byte-identical. Conditions: (1) readiness must be fresh; J1741 finished 16:28:54Z, so if launch is later than 17:28:54Z rerun the same GET-only readiness first and launch only if it again shows zero hosts and unchanged config/source hashes. (2) Keep J1744 as a terminal failure with the committed failed-prelaunch receipt (exact error, EXIT1, no group dir) before launching; no source patch, no automatic retry. (3) Follow O43: run it via Start-Process -WindowStyle Hidden -PassThru with a log ending EXIT=<code>, and checkpoint PID and log path. (4) If this corrected launch also fails before worker start, stop and report; do not try a third shell variant without asking. Then yield T83 per O38 while it runs.",
+  "scope": "One outer-shell correction only; original failed attempt retained.",
+  "needs_user": false
+}

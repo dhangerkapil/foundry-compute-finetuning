@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-12T00:29:53+00:00",
+  "task": "T75",
+  "finding": "F407",
+  "action": "Restored the report-bound training-events.json byte-for-byte from the immutable cleanup archive. Preserved the later refresh separately.",
+  "restored": {
+    "file": "training-events.json",
+    "sha256": "fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6",
+    "events": 25,
+    "metric_events": 6
+  },
+  "archive_source": {
+    "file": "artifact-archive/training-events.json",
+    "sha256": "fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6"
+  },
+  "report_snapshot": {
+    "file": "summary-inputs/fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6-training-events.json",
+    "sha256": "fa43ef8a8a55361d7acb43408fc8f473af7336adce4d0f66ff38524261d315a6"
+  },
+  "preserved_later_refresh": {
+    "file": "training-events-later-refresh.json",
+    "sha256": "d6eea50c53a023864e1737aa4931eee0e64e37a5e37d2e0541e039433dfa2bd2",
+    "events": 20,
+    "metric_events": 0
+  },
+  "later_refresh_delta": {
+    "omitted_archived_metric_event_ids": [
+      "ftevent-508df57ca13f281508df57ca13f28150",
+      "ftevent-808df57cae8e2ae808df57cae8e2ae80",
+      "ftevent-808df57cb66bdeb808df57cb66bdeb80",
+      "ftevent-b08df57c77662bab08df57c77662bab0",
+      "ftevent-d08df57c89a005ad08df57c89a005ad0",
+      "ftevent-d08df57c9933c10d08df57c9933c10d0"
+    ],
+    "added_events": [
+      {
+        "id": "ftevent-c0ad3b73ef8543229efc1d96cd84813b",
+        "created_at": 1797034394,
+        "level": "warning",
+        "message": "Results file missing or failed, cannot retrieve metrics events.",
+        "object": "fine_tuning.job.event",
+        "data": null,
+        "type": "message"
+      }
+    ],
+    "common_event_payloads_unchanged": true
+  },
+  "report_bindings": "The existing report manifest, accounting summary and telemetry already bind the archived snapshot. They were not regenerated or changed for this restoration.",
+  "interpretation": "The later refresh omitted archived metric events and added a missing-results warning. It does not erase the previously archived telemetry. Service telemetry remains separate from held-out model evaluation."
+}

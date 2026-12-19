@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "pack": "a-extract",
+  "split": "val",
+  "variant": "round2",
+  "key": "r1-medium-4096",
+  "identity": {
+    "deployment": "fsi-lab01-a-extract-6a01",
+    "model": {
+      "name": "gpt-oss-20b-11.ft-4d63dc794f604600bcf5871f126ac20a-fsi-lab01-a-extract-6a01",
+      "format": "OpenAI-OSS"
+    },
+    "created_at": "2026-12-11T13:11:43.3012542Z",
+    "sku": {
+      "name": "GlobalStandard",
+      "capacity": 100
+    },
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "endpoint_sha256": "0b009ffa2b59601e845c9cb5764c891131d9ae28b8b50d3cd86e0f53a3072ff2",
+    "tenant_sha256": "09736d3d1069eb75f5e67912499d4d6ccefcf98db23a47b3f7d7057e6781c864",
+    "rate_limits": [
+      {
+        "key": "request",
+        "renewalPeriod": 60,
+        "count": 100
+      },
+      {
+        "key": "token",
+        "renewalPeriod": 60,
+        "count": 100000
+      }
+    ]
+  },
+  "options": {
+    "reasoning_effort": "medium",
+    "max_completion_tokens": 4096,
+    "temperature": 1.0
+  },
+  "samples_per_item": 1,
+  "limit": null,
+  "source_sha256": "945536ee80bfe7380b818d206fa8d25f2f0d678e8f0a6f9abc33012cd2b58d77",
+  "records_sha256": "c6522ca3be65ba71523b8b202dbbe4e5e2d5873c1dfbe9adbd6cfd0d384780f1",
+  "n": 200,
+  "price_key": "tuned",
+  "price": {
+    "input_per_million": 0.07,
+    "output_per_million": 0.3,
+    "hosting_per_hour": 0.3,
+    "training_per_million": 3.6,
+    "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "as_of": "2026-12-10",
+    "status": "retail estimate; service tier labels require billing reconciliation",
+    "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher."
+  },
+  "implementation_sha256": {
+    "infer": "e6874fe968b22ad4d42fee77f4ec78d3e0690a66d42f8e124731c36305e5cd1b",
+    "evaluate": "078aa553fc8bbb5c638553624737e94609614dc32a4a861a05561e77d9f8bf58"
+  },
+  "sample_policy": "one dispatch per independent sample; first final answer scored; no content retries",
+  "sdk_max_retries": 0
+}

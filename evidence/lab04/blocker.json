@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-11",
+  "reason": "The same untuned MAI-Code-1.1-Flash baseline cannot be deployed in the mapped environment. GlobalStandard returned SpecialFeatureOrQuotaIdRequired; DeveloperTier returned InvalidResourceProperties (SKU unsupported). Without a baseline, full RFT and a paired base-versus-tuned evaluation remain gated. Python-grader Developer RFT admission itself was verified and the probe was cancelled immediately.",
+  "evidence": [
+    "base-arm-error.json",
+    "base-developer-arm-error.json",
+    "base-catalog.json",
+    "availability-access-check.json",
+    "v3-developer-tier-wire.json",
+    "v3-developer-tier-wire-request.json",
+    "python-runtime-final-grader-check.json",
+    "feature-flags-check.json",
+    "grader-provenance.json",
+    "python-runtime-revision-1-2-0-grader-check.json"
+  ],
+  "missing": [
+    "base pass@1",
+    "full training run",
+    "tuned artifact and deployment",
+    "tuned pass@1",
+    "paired 95% confidence interval",
+    "training curves",
+    "measured inference cost and latency"
+  ],
+  "resume_when": "An authorized same-model untuned serving route is admitted. Q8 tracks the lead-owned access decision; no access request or generic feature registration has been submitted. Recheck model version, access, rates and current frozen data/grader before a paid full run.",
+  "access_request_submitted": false,
+  "independent_blocker_verification": {
+    "question": "Q5",
+    "answered_by": "copilot",
+    "answered_at": "2026-12-11T01:38:35+00:00",
+    "conclusion": "No authorized same-model baseline route found; documented access-gate blocker confirmed.",
+    "reviewer_check": "Agent-A independently confirmed catalog-listed routes and feature states in F66 verification.",
+    "scope": "Blocker verification only; not task approval or authorization to request access."
+  },
+  "access_decision": {
+    "followup_question": "Q8",
+    "owner": "copilot",
+    "status": "Lead asked to provide or post the MAI access decision card promised in Q5; no card ID returned yet."
+  },
+  "inference_route_reasoning": "Reasoning, not a separately tested route: changing an inference URL does not provide the missing admitted deployment."
+}

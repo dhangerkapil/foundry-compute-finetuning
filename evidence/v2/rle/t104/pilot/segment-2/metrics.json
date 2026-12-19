@@ -1,0 +1,126 @@
+{
+  "status": "completed",
+  "stage": "pilot",
+  "model": "Qwen/Qwen3.8-27B",
+  "renderer": "qwen3_8_disable_thinking",
+  "limits": {
+    "steps": 20,
+    "groups_per_batch": 8,
+    "group_size": 4,
+    "learning_rate": 4e-05,
+    "eval_split": "development",
+    "eval_rollouts_per_case": 3,
+    "max_turns": 10,
+    "max_tool_calls": 14,
+    "max_sample_tokens": 2048,
+    "max_trajectory_tokens": 32768,
+    "concurrency": 32,
+    "max_train_seconds": 2400,
+    "max_loop_seconds": 3360,
+    "create_timeout_seconds": 300
+  },
+  "segment_start_step": 1,
+  "resumed_from": null,
+  "steps": [
+    {
+      "step": 1,
+      "mean_reward": 0.6685,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 5,
+      "datums": 40,
+      "seconds": 285.9
+    },
+    {
+      "step": 2,
+      "mean_reward": 0.7185,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 6,
+      "datums": 34,
+      "seconds": 420.8
+    },
+    {
+      "step": 3,
+      "mean_reward": 0.5544,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 5,
+      "datums": 32,
+      "seconds": 300.9
+    },
+    {
+      "step": 4,
+      "mean_reward": 0.6637,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 5,
+      "datums": 38,
+      "seconds": 301.0
+    },
+    {
+      "step": 5,
+      "mean_reward": 0.7273,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 6,
+      "datums": 31,
+      "seconds": 210.2
+    },
+    {
+      "step": 6,
+      "mean_reward": 0.6719,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 6,
+      "datums": 24,
+      "seconds": 197.0
+    },
+    {
+      "step": 7,
+      "mean_reward": 0.7888,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 5,
+      "datums": 22,
+      "seconds": 211.7
+    },
+    {
+      "step": 8,
+      "mean_reward": 0.7681,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 7,
+      "datums": 35,
+      "seconds": 181.1
+    },
+    {
+      "step": 9,
+      "mean_reward": 0.7298,
+      "rollouts": 32,
+      "rollout_errors": 0,
+      "active_groups": 5,
+      "datums": 22,
+      "seconds": 352.1
+    }
+  ],
+  "steps_completed": 9,
+  "last_step": 9,
+  "stopped_early": "train time budget reached before step 10",
+  "trained_checkpoint": "fsi-desk-pilot-step-9",
+  "training_checkpoint": "fsi-desk-pilot-step-9-state",
+  "resume_from": {
+    "source_session_id": "session_9cc82fc5",
+    "checkpoint_id": "fsi-desk-pilot-step-9-state",
+    "next_step": 10
+  },
+  "trained_eval": null,
+  "segment": "partial segment: steps 1-9 of 20; resume from resume_from, evaluate after step 20",
+  "token_reservations": {
+    "prefill": 10180494,
+    "cached": 10180494,
+    "sampling": 2658304,
+    "training": 2665258
+  },
+  "elapsed_seconds": 2571.1
+}

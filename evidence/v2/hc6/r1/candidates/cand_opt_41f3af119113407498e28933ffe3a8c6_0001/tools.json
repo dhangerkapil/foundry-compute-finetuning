@@ -1,0 +1,50 @@
+[
+  {
+    "function": {
+      "description": "Apply your changed files to the repository and run tests you wrote from SPEC.md, in the same restricted Python interpreter that grades your answer. Returns each test's outcome and actual value, and any Python-subset error. The hidden tests are not run.",
+      "name": "run_tests",
+      "parameters": {
+        "properties": {
+          "files": {
+            "description": "Changed files: '### FILE: path' then one fenced python block each",
+            "type": "string"
+          },
+          "tests": {
+            "description": "",
+            "items": {
+              "properties": {
+                "args": {
+                  "type": "array"
+                },
+                "call": {
+                  "description": "module.function, for example payval.iban.validate_iban",
+                  "type": "string"
+                },
+                "expected": {},
+                "id": {
+                  "type": "string"
+                },
+                "kwargs": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "call",
+                "expected"
+              ],
+              "type": "object"
+            },
+            "maxItems": 60,
+            "type": "array"
+          }
+        },
+        "required": [
+          "files",
+          "tests"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+]

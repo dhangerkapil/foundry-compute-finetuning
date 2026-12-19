@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 672, in <module>
+    main()
+    ~~~~^^
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 667, in main
+    result = replay_in_worker(entry, snapshots[entry["snapshot_id"]])
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 534, in replay_in_worker
+    rebuilt, proof = single_plan_rebuild(candidate, entry, snapshot.root, evaluate, resume)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 504, in single_plan_rebuild
+    require((local / f"sample{index}/responses" / name).read_bytes() == envelope_raw,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "[HOME]\AppData\Local\Python\pythoncore-3.14-arm64\Lib\pathlib\__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[HOME]\AppData\Local\Python\pythoncore-3.14-arm64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[WORKSPACE]\outputs\T83\replay-bridge2-dev-053744\replay_bridge.py", line 131, in open
+    with self._open(path, "rb") as handle:
+         ~~~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '[WORKSPACE]\\outputs\\T83\\q94-source\\outputs\\round3\\recovery\\bs1-r1\\validation\\a-code-e2-lr03-bs1-r1\\sample0\\responses\\389f71c3d51edfcac82bc65bc67eb161c32b497912102e2fdea2e07e9216070f.json'

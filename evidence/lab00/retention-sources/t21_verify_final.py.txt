@@ -1,0 +1,63 @@
+"""Offline T21 receipt, preservation, privacy and local-link verification."""
+from pathlib import Path
+from datetime import datetime
+import hashlib,json,re,sys
+from urllib.parse import unquote,urlparse
+sys.path.insert(0,str(Path.cwd()))
+from fsi_ft.config import Settings
+from labs.lab00.run_cloud import save,stamp
+
+root=Path.cwd()
+r=json.loads((root/'evidence/lab00/retention-cleanup.json').read_text(encoding='utf-8'))
+assert r['status']=='completed' and r['evaluation_absence_confirmed'] is True
+ops=r['operations']
+confirmed={o.get('id',o.get('name')) for o in ops if o['kind'].endswith('_delete_confirmed')}
+expected={'fsi-lab00-tuned-b77a','file-a9587aedbb274e438e3f177cd95446a1','eval_e332502779364e87bcf33df744fc0721','evalrun_d0edf672fac242d398b9daac580caa98','evalrun_3eda2bde5bc74dabad6dc5b249af372e'}
+assert confirmed==expected
+changes=[]
+for name,old in r['preserved_sha256'].items():
+ actual=hashlib.sha256((root/name).read_bytes()).hexdigest()
+ if actual!=old:
+  assert name=='evidence/lab00/README.md',name
+  changes.append({'path':name,'before_sha256':old,'after_sha256':actual})
+manifest=json.loads((root/'evidence/lab00/retention-sources/manifest.json').read_text(encoding='utf-8'))
+for row in manifest['sources']:
+ assert hashlib.sha256((root/row['path']).read_bytes()).hexdigest()==row['sha256'],row['path']
+assert manifest['sources'][0]['sha256']==r['source_sha256']
+postcheck=json.loads((root/'evidence/lab00/retention-postcheck.json').read_text(encoding='utf-8'))
+assert postcheck['all_passed'] and all(x['passed'] for x in postcheck['checks'])
+assert next(x for x in manifest['sources'] if x['job']=='J849')['sha256']==postcheck['source_sha256']
+assert 'reconciliation_source_sha256' not in r
+assert next(x for x in manifest['sources'] if x['job']=='J844')['sha256']=='b3bcfc6351acc31170cf6bf3977c301cfe0fa87274e70049bf23a1df3e185f20'
+assert next(x for x in manifest['sources'] if x['path'].endswith('/t21_close_receipt.py.txt'))['sha256']==r['source_provenance']['offline_closure_source_sha256']
+assert next(x for x in manifest['sources'] if x['path'].endswith('/t21_verify_final.py.txt'))['sha256']==hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+h=r['hosting']
+hours=(datetime.fromisoformat(h['confirmed_absent_at'])-datetime.fromisoformat(h['created_at'])).total_seconds()/3600
+assert abs(hours-h['lifetime_hours'])<1e-9 and round(hours*.3,8)==h['estimate_usd']
+docs=['docs/T3_IMPLEMENTATION.md','docs/facilitator/RUNBOOK.md','docs/facilitator/lab00-notes.md','docs/images/lab00/README.md','evidence/lab00/README.md','evidence/lab00/retention-sources/README.md','evidence/RESOURCES.md','evidence/SPEND.md','evidence/CHECKS.md']
+paths=docs+['evidence/lab00/retention-cleanup.json','evidence/lab00/retention-postcheck.json','evidence/lab00/retention-sources/manifest.json']+[x['path'] for x in manifest['sources']]
+s=Settings.load()
+secrets=[s.tenant_id,s.subscription_id,s.account_name,s.project_name,s.resource_group,urlparse(s.project_endpoint).hostname,urlparse(s.openai_endpoint).hostname]
+privacy=[]
+for name in paths:
+ text=(root/name).read_text(encoding='utf-8')
+ for i,value in enumerate(secrets):
+  if value and value.casefold() in text.casefold(): privacy.append({'path':name,'config_field_index':i})
+ if re.search(r'https://ai\.azure\.com/nextgen/r/(?!\[REDACTED_PROJECT_SCOPE\])[^/\s"<>]+',text): privacy.append({'path':name,'kind':'opaque_project_scope'})
+assert not privacy,privacy
+links=0
+validation_output=root/'evidence/lab00/retention-validation.json'
+for name in docs:
+ path=root/name
+ for match in re.finditer(r'(?<!!)\[[^\]]*\]\(([^)]+)\)',path.read_text(encoding='utf-8')):
+  dest=match.group(1).strip().split(' "',1)[0].strip('<>')
+  if not dest or re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:',dest) or dest.startswith('#'):continue
+  target=unquote(dest.split('#',1)[0])
+  if target:
+   resolved=(path.parent/target).resolve()
+   assert resolved.exists() or resolved==validation_output.resolve(),(name,dest)
+   links+=1
+out={'verified_at':stamp(),'task':'T21','exact_remote_objects_confirmed_absent':sorted(confirmed),'original_files_checked':len(r['preserved_sha256']),'original_files_unchanged':len(r['preserved_sha256'])-len(changes),'intentional_documentation_changes':changes,'source_snapshots_verified':len(manifest['sources']),'runtime_hash_matches':{'J833':True,'J849':True},'J844_source_provenance':'Recorded prelaunch hash matches the archived snapshot; execution stopped before recording a runtime hash. No runtime-hash attestation is claimed.','verifier_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'hosting_arithmetic_verified':True,'privacy_checked_paths':len(paths),'privacy_findings':privacy,'local_link_targets_checked':links,'sources':'Final live state comes from the bounded cleanup receipt and separate GET-only postcheck; this verifier makes no cloud calls.'}
+save(root/'evidence/lab00/retention-validation.json',out,s)
+assert validation_output.is_file()
+print(json.dumps(out))

@@ -1,0 +1,122 @@
+{
+ "at": "2026-12-16T08:30:27+00:00",
+ "cases": [
+  {
+   "abstentions": [
+    "quantity:RECONCILIATION_FACTS_REQUIRED",
+    "settlement_amount:RECONCILIATION_FACTS_REQUIRED"
+   ],
+   "case_id": "joint3b-optimizer-0000",
+   "coding_valid": true,
+   "correct": true,
+   "eligible": false,
+   "extraction_valid": true,
+   "gold_flags": [],
+   "orchestrator_usage": [
+    {
+     "input_tokens": 2054,
+     "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "output_tokens": 33,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 2087
+    },
+    {
+     "input_tokens": 2584,
+     "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 1536
+     },
+     "output_tokens": 14,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 2598
+    },
+    {
+     "input_tokens": 2634,
+     "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2048
+     },
+     "output_tokens": 14,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 2648
+    },
+    {
+     "input_tokens": 2801,
+     "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2560
+     },
+     "output_tokens": 33,
+     "output_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "total_tokens": 2834
+    }
+   ],
+   "predicted_flags": [],
+   "seconds": 24.1,
+   "specialist_calls": [
+    {
+     "deployment": "fsi-lab03-oss120b-91a",
+     "tool": "extract_fields",
+     "usage": {
+      "audio_prompt_tokens": 0,
+      "completion_tokens": 2023,
+      "prompt_tokens": 3747,
+      "reasoning_tokens": 1401,
+      "total_tokens": 5770
+     }
+    },
+    {
+     "deployment": "fsi-lab03-oss120b-91a",
+     "tool": "assign_code",
+     "usage": {
+      "audio_prompt_tokens": 0,
+      "completion_tokens": 1041,
+      "prompt_tokens": 3866,
+      "reasoning_tokens": 1022,
+      "total_tokens": 4907
+     }
+    }
+   ],
+   "stopped": "answered",
+   "subtask": "settlement",
+   "tool_calls": [
+    "extract_fields",
+    "assign_code",
+    "apply_rules"
+   ],
+   "tool_errors": [],
+   "turns": 4
+  }
+ ],
+ "code_options": {
+  "max_completion_tokens": 8192,
+  "reasoning_effort": "high",
+  "temperature": 1
+ },
+ "deployments": {
+  "orchestrator": "fsi-lab03-orch-91a",
+  "specialist": "fsi-lab03-oss120b-91a"
+ },
+ "extract_options": {
+  "max_completion_tokens": 8192,
+  "reasoning_effort": "medium",
+  "temperature": 1
+ },
+ "families": [
+  "settlement"
+ ],
+ "lab": "3B",
+ "route": "agent code in this process (not the hosted container), Responses on the orchestrator, Chat Completions on the specialist",
+ "split": "optimizer"
+}

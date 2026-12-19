@@ -1,0 +1,100 @@
+{
+  "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+  "adapters": {
+    "fsi-mc03-rft10-93a1215": {
+      "create_accepted_at": "2026-12-15T18:19:08+00:00",
+      "create_requested_at": "2026-12-15T18:19:07+00:00",
+      "created_at": "2026-12-15T18:19:02.8686605Z",
+      "model": "model_381d4bf8-10",
+      "ready_at": "2026-12-15T18:20:40+00:00",
+      "registry_row": {
+        "created": "2026-12-15T18:19:06+00:00",
+        "delete_by": "2026-12-15T18:54:39+00:00",
+        "owner_task": "T93"
+      },
+      "source_model_id": "azureai://accounts/<redacted>/projects/<redacted>/models/model_381d4bf8-10/versions/1",
+      "state": "Succeeded",
+      "target_deployment_name": "fsi-mc03-lora-93a1215",
+      "version": "1"
+    }
+  },
+  "api_version": "2026-11-15-preview",
+  "base_model_check": {
+    "matches_plan": true,
+    "resolved": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7"
+  },
+  "create_accepted_at": "2026-12-15T17:54:51+00:00",
+  "create_requested_at": "2026-12-15T17:54:39+00:00",
+  "delete_by": "2026-12-15T18:54:39+00:00",
+  "estimate_usd": 15.82,
+  "events": [
+    {
+      "at": "2026-12-15T17:54:51+00:00",
+      "event": "target_create_sent"
+    },
+    {
+      "at": "2026-12-15T18:19:06+00:00",
+      "event": "target_ready"
+    },
+    {
+      "adapter": "fsi-mc03-rft10-93a1215",
+      "at": "2026-12-15T18:20:40+00:00",
+      "event": "adapter_ready"
+    },
+    {
+      "at": "2026-12-15T18:27:14+00:00",
+      "event": "teardown_confirmed"
+    }
+  ],
+  "lifetime_minutes": 60,
+  "max_usd": 16,
+  "owner_task": "T93",
+  "registry_row": {
+    "created": "2026-12-15T17:54:39+00:00",
+    "delete_by": "2026-12-15T18:54:39+00:00",
+    "owner_task": "T93"
+  },
+  "request": {
+    "properties": {
+      "acceleratorType": "H100_80GB",
+      "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+      "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "sku": {
+      "capacity": 1,
+      "name": "GlobalManagedCompute"
+    },
+    "tags": {
+      "owner-task": "T93",
+      "workshop": "fsi-ft"
+    }
+  },
+  "route": "sdk",
+  "status": "deleted",
+  "target": "fsi-mc03-lora-93a1215",
+  "target_created_at": "2026-12-15T17:54:35.8215925Z",
+  "target_ready_at": "2026-12-15T18:19:06+00:00",
+  "target_state": {
+    "acceleratorType": "H100_80GB",
+    "acceleratorsPerInstance": 2,
+    "deploymentTemplate": "azureml://registries/azure-huggingface/deploymenttemplates/openai--gpt-oss-120b--lora-64k-nvidia-2xh100/labels/latest",
+    "model": "azureml://registries/azure-huggingface/models/openai--gpt-oss-120b/versions/7",
+    "provisioningState": "Succeeded",
+    "versionUpgradeOption": "NoAutoUpgrade"
+  },
+  "teardown": {
+    "adapters": {
+      "fsi-mc03-rft10-93a1215": {
+        "confirmed_absent_at": "2026-12-15T18:23:24+00:00",
+        "delete_requested_at": "2026-12-15T18:22:07+00:00"
+      }
+    },
+    "finished_at": "2026-12-15T18:27:14+00:00",
+    "started_at": "2026-12-15T18:22:05+00:00",
+    "target": {
+      "confirmed_absent_at": "2026-12-15T18:27:14+00:00",
+      "delete_requested_at": "2026-12-15T18:23:25+00:00"
+    }
+  }
+}

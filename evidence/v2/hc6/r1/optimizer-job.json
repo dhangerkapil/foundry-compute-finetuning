@@ -1,0 +1,139 @@
+{
+ "job_id": "opt_41f3af119113407498e28933ffe3a8c6",
+ "status": "succeeded",
+ "activities": [
+  [
+   "create_optimization_job",
+   "completed"
+  ],
+  [
+   "prepare_for_optimization",
+   "completed"
+  ],
+  [
+   "run_optimization",
+   "completed"
+  ],
+  [
+   "complete_job",
+   "completed"
+  ]
+ ],
+ "result": {
+  "candidate_summary": {
+   "completed_candidate_count": 1,
+   "baseline_id": "cand_opt_41f3af119113407498e28933ffe3a8c6_0000",
+   "best_id": "cand_opt_41f3af119113407498e28933ffe3a8c6_0000",
+   "baseline_score": 0.45,
+   "best_score": 0.45
+  },
+  "token_usage": [
+   {
+    "stage": "agent",
+    "input_tokens": 3149653,
+    "output_tokens": 1765338,
+    "total_tokens": 4914991,
+    "cached_tokens": 0,
+    "cache_creation_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   {
+    "stage": "evaluation",
+    "model": "gpt-5.4-2026-03-05",
+    "input_tokens": 750834,
+    "output_tokens": 12635,
+    "total_tokens": 763469,
+    "cached_tokens": 0,
+    "cache_creation_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   {
+    "stage": "optimization",
+    "model": "fsi-mai03-optmodel-92a",
+    "input_tokens": 104775,
+    "output_tokens": 4013,
+    "total_tokens": 108788,
+    "cached_tokens": 0,
+    "cache_creation_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  ],
+  "latency_metrics": [
+   {
+    "stage": "agent",
+    "avg_latency_ms": 93158,
+    "call_count": 70
+   }
+  ],
+  "termination_reason": "candidate_screening_stalled"
+ },
+ "candidates": [
+  {
+   "candidate_id": "cand_opt_41f3af119113407498e28933ffe3a8c6_0002",
+   "name": "candidate_2",
+   "status": "failed",
+   "agent_version": null,
+   "mutations": [],
+   "score": null,
+   "evaluator_scores": null,
+   "avg_tokens": null,
+   "avg_latency_ms": null,
+   "estimated_cost_usd": null,
+   "model_costs": null
+  },
+  {
+   "candidate_id": "cand_opt_41f3af119113407498e28933ffe3a8c6_0001",
+   "name": "candidate_1",
+   "status": "completed",
+   "agent_version": "draft-1797397555986",
+   "mutations": [
+    "instructions"
+   ],
+   "score": 0.4,
+   "evaluator_scores": {
+    "task_completion": 0.4
+   },
+   "avg_tokens": 65326.2,
+   "avg_latency_ms": 89864,
+   "estimated_cost_usd": null,
+   "model_costs": [
+    {
+     "model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+     "token_usage": {
+      "prompt_tokens": 717307,
+      "cached_tokens": 0,
+      "completion_tokens": 425914,
+      "reasoning_tokens": 0,
+      "total_tokens": 1143221
+     }
+    }
+   ]
+  },
+  {
+   "candidate_id": "cand_opt_41f3af119113407498e28933ffe3a8c6_0000",
+   "name": "baseline",
+   "status": "completed",
+   "agent_version": "1",
+   "mutations": [],
+   "score": 0.45,
+   "evaluator_scores": {
+    "task_completion": 0.45
+   },
+   "avg_tokens": 76245.2,
+   "avg_latency_ms": 98205,
+   "estimated_cost_usd": null,
+   "model_costs": [
+    {
+     "model": "MAI-Code-1.1-Flash-2026-09-15.ft-c174e6c485c24513876ac8aa07a75220-fsi-lab04-t79-main2",
+     "token_usage": {
+      "prompt_tokens": 992611,
+      "cached_tokens": 0,
+      "completion_tokens": 532293,
+      "reasoning_tokens": 0,
+      "total_tokens": 1524904
+     }
+    }
+   ]
+  }
+ ]
+}

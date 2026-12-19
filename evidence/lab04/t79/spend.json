@@ -1,0 +1,120 @@
+{
+  "entries": [
+    {
+      "what": "preliminary difficulty probe, interim calibration split (16 tasks)",
+      "task": "T79",
+      "usd": 2.333519,
+      "gpt-6-astra": {
+        "input_tokens": 98860,
+        "output_tokens": 26166,
+        "usd": 2.2969,
+        "rate": "USD 10 input / 50 output per million"
+      },
+      "gpt-oss-120b": {
+        "input_tokens": 99884,
+        "output_tokens": 36056,
+        "usd": 0.036619,
+        "rate": "USD 0.15 input / 0.60 output per million"
+      },
+      "ledger": "evidence/SPEND.md (line appended in the working tree)"
+    },
+    {
+      "run": "probe1",
+      "what": "probe RFT, cancelled after Step 0 validation",
+      "task": "T79",
+      "usd_estimate": 24.5,
+      "usd_bound": 120,
+      "basis": "USD 40 per Developer job-hour (T75 pricing.json); billed hours to be read from the service event",
+      "measured": {
+        "billed_hours_from_service": null,
+        "note": "The cancelled job exposes no billed-hours field and emitted no billing event (collect.json billed_events is empty). Hours below come from the job's event timestamps; the billing basis is UNVERIFIED.",
+        "job_started_to_cancel_hours": 0.613,
+        "training_started_to_cancel_hours": 0.441,
+        "usd_estimate_upper": 24.5,
+        "usd_estimate_training_only": 17.66,
+        "rate": "USD 40 per Developer job-hour (T75 pricing.json)"
+      }
+    },
+    {
+      "run": "probe2",
+      "what": "probe RFT on the generator 1.1.0 calibration split (20 tasks), cancelled after Step 0 validation",
+      "task": "T79",
+      "job": "ftjob-2f47b3214d1e41bca8c442e539b08f67",
+      "usd_estimate": 25,
+      "usd_bound": 120,
+      "basis": "USD 40 per Developer job-hour (T75 pricing.json); probe 1 took 0.61 h from job start to cancel; the guard cancels at 180 minutes at the latest",
+      "measured": {
+        "billed_hours_from_service": null,
+        "note": "No billed-hours field or billing event on the cancelled job; hours come from event timestamps; billing basis UNVERIFIED.",
+        "job_started_to_cancel_hours": 0.761,
+        "training_started_to_cancel_hours": 0.593,
+        "usd_estimate_upper": 30.46,
+        "usd_estimate_training_only": 23.72,
+        "rate": "USD 40 per Developer job-hour (T75 pricing.json)"
+      }
+    },
+    {
+      "what": "difficulty signals on the generator 1.1.0 calibration split (20 tasks): gpt-oss-120b and frontier",
+      "task": "T79",
+      "usd_estimate": 3.5,
+      "basis": "probe on 1.0.0 cost USD 2.33 for 16 tasks at the rates above; tokens are recorded in the calibration receipts",
+      "usd": 3.348717,
+      "measured": {
+        "gpt-oss-120b": {
+          "input_tokens": 123592,
+          "output_tokens": 72430,
+          "usd": 0.061997
+        },
+        "gpt-6-astra": {
+          "input_tokens": 122312,
+          "output_tokens": 41272,
+          "usd": 3.28672
+        }
+      }
+    },
+    {
+      "run": "probe3",
+      "what": "probe RFT on the generator 1.2.0 calibration split (20 tasks), cancelled after Step 0 validation",
+      "task": "T79",
+      "job": "ftjob-c78e2a27dc984cc8be20a302752ae446",
+      "agentbus_job": "J857",
+      "usd_estimate": 31,
+      "usd_bound": 120,
+      "basis": "USD 40 per Developer job-hour; probe 2 took 0.761 h from job start to cancel; the guard cancels at 180 minutes at the latest"
+    },
+    {
+      "what": "difficulty signals on the generator 1.2.0 calibration split (20 tasks): gpt-oss-120b and frontier",
+      "task": "T79",
+      "agentbus_job": "J859",
+      "usd_estimate": 3.5,
+      "basis": "generator 1.1.0 calibration cost USD 3.35 at the same rates"
+    },
+    {
+      "run": "probe4",
+      "what": "probe RFT on the generator 1.3.0 calibration split (20 tasks), cancelled after Step 0 validation",
+      "task": "T79",
+      "job": "ftjob-64fcfa94040f4820a414a0506ac2a3c5",
+      "agentbus_job": "J891",
+      "usd_estimate": 50.96,
+      "usd_bound": 120,
+      "measured": {
+        "billed_hours_from_service": null,
+        "note": "No billed-hours field or billing event (collect.json billed_events is empty); hours from the job's event timestamps; billing basis UNVERIFIED.",
+        "job_started_to_cancel_hours": 1.274,
+        "training_started_to_cancel_hours": 1.075,
+        "usd_estimate_upper": 50.96,
+        "usd_estimate_training_only": 43.0,
+        "rate": "USD 40 per Developer job-hour (T75 pricing.json)"
+      }
+    },
+    {
+      "run": "main1",
+      "what": "main RFT, 1 epoch, 83 training tasks, the frozen 40-task test split as the validation file",
+      "task": "T79",
+      "job": "ftjob-1418667cd2984c53b972db75bb7d26c3",
+      "usd_estimate": 760,
+      "usd_bound": 1040,
+      "basis": "service estimated_finish 19.0 h after submission at USD 40 per Developer job-hour; the 26 job-hour cost guard (Q55, Q56) bounds it; settled when the job ends"
+    }
+  ]
+}

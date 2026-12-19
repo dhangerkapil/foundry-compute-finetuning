@@ -1,0 +1,48 @@
+{
+  "cloud_mutations": 0,
+  "decision": "O67",
+  "ended_at": "2026-12-17T00:47:30.369667+00:00",
+  "heldout_items_opened": false,
+  "host_admitted": false,
+  "measurement_host_unchanged_sha256": "fcd757fbadcd01e7f343c3b0f01fdeb1d0bd555fdf300b0f0d77d86ffe233af3",
+  "model_requests": 0,
+  "o67_grace_source": {
+    "path": "labs/round3/o67_grace.py",
+    "sha256": "19eb0d29fb18fc13c774b3d958155c662d4653a709e21763cc78d8abd29434ba"
+  },
+  "operation_id": "a-code-selected-o67r5",
+  "prepare_elapsed_seconds": 830.1247956000152,
+  "selection_reference": {
+    "path": "evidence/round3/recovery/bs1-r1/selection/a-code.json",
+    "sha256": "4e230878dcbc376083156e5c5c984627708d971f25f35fdcec2161bbd06ab79c"
+  },
+  "spec_reference": {
+    "path": "evidence/round3/measurement-hosts/a-code-selected-o67r5/spec.json",
+    "sha256": "f060694364885e6e15a54dea7844c41237a66d9bed6c2282f0642f7ab72a0881"
+  },
+  "started_at": "2026-12-17T00:33:40.225374+00:00",
+  "startup_grace_seconds": 1800,
+  "status": "prepared_offline_only",
+  "task": "T109",
+  "workload": {
+    "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee.",
+    "dispatch_spacing_seconds": 1.81818,
+    "latency_seconds": 30,
+    "message_bytes_ceiling": 21087,
+    "rate_limits": [
+      {
+        "count": 1000,
+        "key": "request",
+        "renewalPeriod": 60
+      },
+      {
+        "count": 1000000,
+        "key": "token",
+        "renewalPeriod": 60
+      }
+    ],
+    "requests": 400,
+    "required_seconds": 13927.271999999999
+  },
+  "workload_basis": "Identical to a-code-selected-o67r4 except the new operation ID. a-code-selected-o67r4 reached ready and was deleted unused at 23:48 UTC on 16 Dec: its paired base fsi-lab03-a-code-base-109a provisioned but the base owner (J1970) rejected the live labels/latest template that ARM now requires, so the pipeline (J1968) stopped both hosts before any capture. The managed transport now accepts the exact requested label (labs/round3/managed_transport.py, T109)."
+}

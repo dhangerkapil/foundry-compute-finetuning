@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "89a33de4eb576807759be2dbc9a5d29359f88bae145442b93e9bbe687b08ee80",
+    "record_id": "a-extract-r3val-0160",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "d7a5a30de74bc0d4052fe9474ebe1be07dbd3d50cbc85d508c24cf19f45773ff",
+    "sample_index": 0,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date        | Description                                           | Amount  \n------------+-------------------------------------------------------+---------\n9 Sep 2026  | PREVIOUS BALANCE                                      | 2,671.73\n26 Sep 2026 | PAYMENT - THANK YOU                                   | -330.71 \n29 Sep 2026 | SAMPLEFIELD SKILLS TRAINI STUBBSVILLE GA REF 23419408 | 140.86  \n1 Oct 2026  | INTEREST CHARGE PURCHASES                             | 11.61   "
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e1-resume2",
+    "identity_sha256": "fb83524fe158570271b47752ee9f9afe1961f3bae6a9962072690ed8f1bfc2b2"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Samplefield Skills Traini\", \"aggregator\": \"none\", \"city\": \"Subbsville\", \"state\": \"GA\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"UNKNOWN\", \"store_number\": \"UNKNOWN\", \"channel\": \"in_store\", \"descriptor_type\": \"direct\"}",
+    "error": null,
+    "latency_seconds": 2.5094296000315808,
+    "prompt_tokens": 749,
+    "completion_tokens": 302,
+    "total_tokens": 1051,
+    "finish_reason": "stop",
+    "request_id": "e8720073-043e-4046-86f6-983929456cf9",
+    "response_id": "chatcmpl-e8720073-043e-4046-86f6-983929456cf9",
+    "model_reported": "rp-80a9585b2b8713ccbc91effb40958a3d-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We have raw transaction descriptor: \"SAMPLEFIELD SKILLS TRAINI STUBBSVILLE GA REF 23419408\" amount 140.86.\n\nWe need to parse merchant name, aggregator, city, state, country, phone, url, store_number, channel, descriptor_type.\n\nRule: aggregator prefix before asterisk: doesn't exist. So aggregator: none.\n\nMerchant name: \"SAMPLEFIELD SKILLS TRAINI\" Title Case. Already Title Case. \"Samplefield Skills Traini\"\n\nCity: \"STUBBSVILLE\"\n\nState: \"GA\" -> state code is GA.\n\nCountry: If a state code provided: US. So country: US.\n\nPhone: Not present. So UNKNOWN.\n\nURL: None.\n\nStore number: None, we have REF 23419408, but that is not store number, it's an authorization/reference number, not considered store number. So store_number: UNKNOWN.\n\nChannel: no URL, nor explicit in-store with store number. It is a purchase row, with only a city and state. So in_store.\n\ndescriptor_type: direct.\n\nReturn JSON.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "ec431fa88e18b8d734cf3a6973d30054da0cb1d7a58c4efbf39280ef84a964c9",
+    "sample_index": 0
+  },
+  "response_sha256": "235e9ae8cd0db9d7bf570138f2992669fde42197cf4d6029e3f7d1825f2be6ef"
+}

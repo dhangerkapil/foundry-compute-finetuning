@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-13T04:40:29+00:00",
+  "task": "T79",
+  "run": "probe4",
+  "why": "shared cleanup deferred file deletion until every registry job is terminal; this checks the live non-terminal jobs' files instead",
+  "non_terminal_jobs": {
+    "ftjob-01027c3d0dd14a3eadbc219497c7cf3a": {
+      "status": "failed",
+      "training_file": "file-70590caf86b2422da1d93557efe6fe5e",
+      "validation_file": "file-e3b10075d145416fa52f179afda80f6d"
+    },
+    "ftjob-e2c79e98a86149efbf52a1795260b782": {
+      "status": "succeeded",
+      "training_file": "file-6ee10966e50441148b178af6f9f219e5",
+      "validation_file": "file-8e2f24db806e42f1b96f21d717983f66"
+    }
+  },
+  "conflicts": [],
+  "deleted": [
+    {
+      "file": "file-531c3bbbf12c4ffa9cfb2ea13139d992",
+      "deleted": true
+    },
+    {
+      "file": "file-c7815dc9f0094d048b4a11caf8eefe20",
+      "deleted": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-14T23:43:20+00:00",
+  "run": "main2",
+  "label": "Post-hoc parity rescoring (Q104), the one allowed after the calibration-only diagnosis: same final-step model, message role and reasoning effort taken from the pre-registered decision in parity/calibration-diagnosis.json, not chosen here. Reported beside the pre-registered deployed score and the Q103 check, never in their place; no further iteration on the test set follows. The primary result is the service's paired Step 0 against final-step comparison.",
+  "reasoning_effort": "low",
+  "message_role": "developer",
+  "source": "parity/calibration-diagnosis.json decision",
+  "deployed": {
+    "items": 40,
+    "passed": 20,
+    "pass_at_1": 0.5,
+    "wilson95": [
+      0.352,
+      0.648
+    ],
+    "mean_reward": 0.4998,
+    "by_codebase": {
+      "accrual": [
+        1,
+        8
+      ],
+      "mtmx": [
+        3,
+        8
+      ],
+      "payval": [
+        4,
+        8
+      ],
+      "recon": [
+        8,
+        8
+      ],
+      "secsettle": [
+        4,
+        8
+      ]
+    },
+    "by_n_bugs": {
+      "2": [
+        6,
+        10
+      ],
+      "3": [
+        6,
+        15
+      ],
+      "4": [
+        8,
+        15
+      ]
+    },
+    "outcomes": {
+      "incorrect": 19,
+      "passed": 20,
+      "runtime_error": 1
+    },
+    "request_errors": 0
+  },
+  "service_final_step": "Step 19",
+  "agreement": {
+    "both_pass": 15,
+    "service_only": 1,
+    "deployed_only": 5,
+    "neither": 19
+  }
+}

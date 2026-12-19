@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "accepted_delivery": false,
+  "job": "J888",
+  "tests_passed": 115,
+  "tests_skipped": 2,
+  "skip_reason": "Windows symlink creation unavailable",
+  "command": ".venv/Scripts/python.exe -B -m pytest scripts/tests/test_customer_copy.py scripts/tests/test_validate_customer_copy.py -q -p no:cacheprovider",
+  "source_sha256": {
+    "scripts/customer_copy.py": "6f03af78e8067b88f78d580e4ab70cf4887d9527280dc99407567ede77104743",
+    "scripts/validate_customer_copy.py": "13a98d8fd1dee298a4c08713ffc95d955f792a94bbfd269c11aa9da2f90839c6",
+    "scripts/tests/test_customer_copy.py": "3223047ccb7495f8618f76e678a69d6b810ba8cbfb5622adf2005a676eeaf53d",
+    "scripts/tests/test_validate_customer_copy.py": "28b1f836d4c90145a5477099ca4a6766fc4a4e15867f5980f9b676fdcd3b2d74",
+    "scripts/export-customer-copy.ps1": "1a3d65b8ed11d38e64d27215ec129c8f9783b273e707402bfabb28825d26f51f"
+  },
+  "job_log_sha256": "3a5e599d3a35e7c161d74e433ddf69d932634259697a052fa640ce24a7a38e6b",
+  "native_runtime_identification": {
+    "status": "passed",
+    "scope": "Native process runtime identification and proof-matrix parsing only; not full archive restoration",
+    "exporter_sha256": "6f03af78e8067b88f78d580e4ab70cf4887d9527280dc99407567ede77104743",
+    "matrix_sha256": "3709d310d47dc636d510ce1a6b4573d964302f52daffd01d32fa16c49ead87b6",
+    "child_source": "import importlib.util,json,hashlib,sys;from pathlib import Path;p=Path(sys.argv[1]);s=importlib.util.spec_from_file_location('probe',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);raw=Path(sys.argv[2]).read_bytes();v=m.validate_png_proof(raw,hashlib.sha256(raw).hexdigest());print(json.dumps({'runtime_id':m.png_restore_runtime_id(),'matrix_accepted':True,'declared':v['supported_runtimes']}))",
+    "results": {
+      "windows-arm64-py312": {
+        "runtime_id": "windows-arm64-py312",
+        "matrix_accepted": true,
+        "declared": [
+          "windows-arm64-py312",
+          "windows-arm64-py314",
+          "windows-x64-py312",
+          "windows-x64-py314"
+        ]
+      },
+      "windows-x64-py312": {
+        "runtime_id": "windows-x64-py312",
+        "matrix_accepted": true,
+        "declared": [
+          "windows-arm64-py312",
+          "windows-arm64-py314",
+          "windows-x64-py312",
+          "windows-x64-py314"
+        ]
+      },
+      "windows-arm64-py314": {
+        "runtime_id": "windows-arm64-py314",
+        "matrix_accepted": true,
+        "declared": [
+          "windows-arm64-py312",
+          "windows-arm64-py314",
+          "windows-x64-py312",
+          "windows-x64-py314"
+        ]
+      },
+      "windows-x64-py314": {
+        "runtime_id": "windows-x64-py314",
+        "matrix_accepted": true,
+        "declared": [
+          "windows-arm64-py312",
+          "windows-arm64-py314",
+          "windows-x64-py312",
+          "windows-x64-py314"
+        ]
+      }
+    }
+  },
+  "scope": "Final focused exporter and supplemental validator regressions plus native process architecture identification/proof parsing. No full customer-export size or clean-runtime acceptance."
+}

@@ -1,0 +1,67 @@
+"""Read-only checks of the final scoped evidence and changed guide links."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import subprocess
+import sys
+from datetime import datetime, UTC
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from labs.lab00.run_cloud import enabled
+from labs.round2 import scoped_eval, scoped_report, scoped_sensitivity
+from scripts.customer_copy import confidentiality_check, private_identifiers
+
+enabled()
+docs = ['an internal build note (not published)', 'an internal build note (not published)',
+        'docs/labs/lab01.md', 'docs/labs/lab02.md', 'labs/round2/README.md',
+        'evidence/round2/scorecard.md']
+files = docs + ['evidence/SPEND.md', 'evidence/RESOURCES.md',
+    'evidence/round2/o20-a-strict-sensitivity.json',
+    'evidence/round2/o20-report-bundle.json',
+    'evidence/round2/o20-report-bundle.manifest.json',
+    'evidence/round2/scoped-hosting/a-extract/state.json',
+    'evidence/round2/scoped/t78-o20-20261213-a/report.json']
+files += [p.relative_to(ROOT).as_posix() for p in
+          (ROOT/'evidence/round2/scoped/t78-o20-20261213-a/a-extract/round2').rglob('*.json')]
+failures=[]
+identifiers=private_identifiers(ROOT)
+for name in files:
+    try: confidentiality_check(name, (ROOT/name).read_bytes(), identifiers)
+    except ValueError as exc: failures.append({'kind':'confidentiality','error':str(exc)})
+
+spec=importlib.util.spec_from_file_location('t78_check_links', ROOT/'setup/check_links.py')
+checker=importlib.util.module_from_spec(spec);sys.modules[spec.name]=checker;spec.loader.exec_module(checker)
+links=0;cache={}
+for name in docs:
+    for link in checker.extract(ROOT/name,ROOT):
+        if link.target.startswith(('http:','https:','mailto:','data:')): continue
+        links+=1;result=checker.check_local(link,ROOT,cache)
+        if result.status!='ok':failures.append({'kind':'link','source':name,'line':link.line,'target':link.target,'detail':result.detail})
+
+reports=[]
+for suffix in ('a','b'):
+    folder=ROOT/f'evidence/round2/scoped/t78-o20-20261213-{suffix}'
+    actual=scoped_eval.report(scoped_eval.read(folder/'plan.json'))
+    assert actual==scoped_eval.read(folder/'report.json'), f'{suffix} report changed'
+    reports.append({'plan':str((folder/'plan.json').relative_to(ROOT)),'measured_cells':sum(x['status']=='measured' for x in actual['cells']),'unmeasured_cells':sum(x['status']=='unmeasured' for x in actual['cells'])})
+scoped_sensitivity.check(scoped_eval.read(ROOT/'evidence/round2/o20-a-strict-sensitivity.json'))
+score=ROOT/'evidence/round2/scorecard.md';before=score.read_bytes()
+scoped_report.write(bundle='evidence/round2/o20-report-bundle.json')
+assert score.read_bytes()==before, 'Scorecard rebuild changed bytes'
+for role in ('a-extract','b-code'):
+    state=scoped_eval.read(ROOT/f'evidence/round2/scoped-hosting/{role}/state.json')
+    assert state['status']=='deleted' and state['absent_at']
+base=scoped_eval.read(ROOT/'evidence/round2/scoped-hosting/base/managed.json')
+assert base['status']=='deleted', 'Base cleanup incomplete'
+
+receipt={'task':'T78','at':datetime.now(UTC).isoformat(), 'status':'passed' if not failures else 'failed',
+ 'model_calls':0,'dataset_items_opened':0,'reports_rebuilt_from_saved_answers':reports,
+ 'strict_sensitivity_recomputed':True,'scorecard_byte_identical':True,
+ 'confidentiality_files':len(files),'local_links_checked':links,'temporary_hosts_deleted':3,
+ 'failures':failures,'files_sha256':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in files}}
+target=ROOT/'outputs/round2/final-receipt-checks.json'
+target.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({k:v for k,v in receipt.items() if k!='files_sha256'}))
+raise SystemExit(1 if failures else 0)

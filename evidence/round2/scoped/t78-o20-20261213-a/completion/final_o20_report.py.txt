@@ -1,0 +1,40 @@
+"""Run the unchanged saved-response reporters after the final capture cell."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from labs.lab00.run_cloud import enabled
+from labs.round2 import scoped_eval, scoped_sensitivity, scoped_report
+
+enabled()
+plan_path = ROOT / "evidence/round2/scoped/t78-o20-20261213-a/plan.json"
+report_path = plan_path.with_name("report.json")
+report = scoped_eval.report(scoped_eval.read(plan_path))
+sealed = next(c for c in report["cells"] if c["split"] == "sealed-v2")
+if sealed["status"] != "measured":
+    raise ValueError("Both complete sealed A roles are required before final reporting")
+report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+sensitivity = "evidence/round2/o20-a-strict-sensitivity.json"
+scoped_sensitivity.write(plan_path, sensitivity)
+bundle = {
+    "task": "T78",
+    "selection": "evidence/round2/o20-selection.json",
+    "components": [
+        {"plan": "evidence/round2/scoped/t78-o20-20261213-b/plan.json",
+         "report": "evidence/round2/scoped/t78-o20-20261213-b/report.json"},
+        {"plan": "evidence/round2/scoped/t78-o20-20261213-a/plan.json",
+         "report": "evidence/round2/scoped/t78-o20-20261213-a/report.json"},
+    ],
+    "sensitivity_ref": {"path": sensitivity,
+        "sha256": hashlib.sha256((ROOT / sensitivity).read_bytes()).hexdigest()},
+}
+bundle_path = ROOT / "evidence/round2/o20-report-bundle.json"
+if bundle_path.exists() and json.loads(bundle_path.read_text()) != bundle:
+    raise ValueError("Existing presentation bundle differs")
+bundle_path.write_text(json.dumps(bundle, indent=2) + "\n", encoding="utf-8", newline="\n")
+destination = scoped_report.write(bundle=bundle_path)
+print(json.dumps({"scorecard": destination.relative_to(ROOT).as_posix(),
+                  "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()}), flush=True)

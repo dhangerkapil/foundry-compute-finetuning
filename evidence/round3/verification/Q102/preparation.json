@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "decision": "Q102",
+  "kind": "cont3-preparation-and-offline-proof",
+  "recorded_at": "2026-12-15T04:34:25.204288+00:00",
+  "status": "prepared_for_read_only_preflight_and_notice",
+  "decision_reference": {
+    "path": "evidence/round3/verification/Q102-decision.json",
+    "sha256": "7a612d19e3db570b855130993539788d86beb4e0d1c8756edd65fb4d7072228e"
+  },
+  "source_hashes": {
+    "labs/round3/validation_chain.py": "bac28aef92209ab35c455d1c2d17449fca59df3011ab120ccfda5ca552ecce18",
+    "labs/round3/validation_chain_capture.py": "6708d43c3f7bc28f75e049bf63391266a025c2264857494f8c85ca0fb3904d09",
+    "labs/round3/measurement_host.py": "436f2ff238ad63ab275fbc360cbf46ef572113cbd0e7b923937d81dc564ccc59"
+  },
+  "source_snapshots": {
+    "labs/round3/validation_chain.py": {
+      "path": "evidence/round3/verification/Q102/source/validation_chain.py",
+      "sha256": "bac28aef92209ab35c455d1c2d17449fca59df3011ab120ccfda5ca552ecce18"
+    },
+    "labs/round3/validation_chain_capture.py": {
+      "path": "evidence/round3/verification/Q102/source/validation_chain_capture.py",
+      "sha256": "6708d43c3f7bc28f75e049bf63391266a025c2264857494f8c85ca0fb3904d09"
+    },
+    "labs/round3/measurement_host.py": {
+      "path": "evidence/round3/verification/Q102/source/measurement_host.py",
+      "sha256": "436f2ff238ad63ab275fbc360cbf46ef572113cbd0e7b923937d81dc564ccc59"
+    }
+  },
+  "committed_launch_files": {
+    "outputs/T83/q102_cont3_config.json": "e144d045982d7a324e905a037470c7d0684d7272bb905f325226acba13ca108c",
+    "outputs/T83/q102_continue_once.py": "8e4efef263f31057736f54ece931071aa195a054b8fbfbd4c4bbf36606b84b1e",
+    "outputs/T83/q102_continue_group.py": "a067808b01305a137345411d98c0b4a233e4dcb25f5b64b731fbd741556fd25b"
+  },
+  "config_snapshot": {
+    "path": "evidence/round3/verification/Q102/launch-config.json",
+    "sha256": "e144d045982d7a324e905a037470c7d0684d7272bb905f325226acba13ca108c"
+  },
+  "proof_source_snapshot": {
+    "path": "evidence/round3/verification/Q102/source/q102_integration_proof.py",
+    "sha256": "82d89c77f7e7039620856cdc0210f485f151007286278bbf99c9e60d8d5d0281"
+  },
+  "operations": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont3",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/a-extract-e2-lr03-bs1-r1/continuations/a-extract-e2-cont3/registration.json",
+        "sha256": "fd9ccd3585bf281ddb1acba0cddf37f8862698ef597366dceb186142b302a487"
+      },
+      "registration_snapshot": {
+        "path": "evidence/round3/verification/Q102/operations/a-extract-e2-cont3/registration.json",
+        "sha256": "fd9ccd3585bf281ddb1acba0cddf37f8862698ef597366dceb186142b302a487"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e2-cont3/spec.json",
+        "sha256": "296104f128d2facd2d2c28d2232e94b8253db3ffec06f2cbbe301841820ed1a6"
+      },
+      "spec_snapshot": {
+        "path": "evidence/round3/verification/Q102/operations/a-extract-e2-cont3/spec.json",
+        "sha256": "296104f128d2facd2d2c28d2232e94b8253db3ffec06f2cbbe301841820ed1a6"
+      },
+      "remaining_requests": 523,
+      "remaining_by_sample": [
+        223,
+        300
+      ],
+      "retained_responses": 77,
+      "closed_unknowns": 0,
+      "capacity": 400,
+      "startup_grace_seconds": 900,
+      "maximum_lifetime_seconds": 64800,
+      "absolute_delete_by": "2026-12-20T19:30:00+00:00",
+      "forecast": {
+        "requests": 523,
+        "message_bytes_ceiling": 21593,
+        "latency_seconds": 103,
+        "rate_limits": [
+          {
+            "key": "request",
+            "renewalPeriod": 60,
+            "count": 400
+          },
+          {
+            "key": "token",
+            "renewalPeriod": 60,
+            "count": 400000
+          }
+        ],
+        "required_seconds": 57485.96605,
+        "dispatch_spacing_seconds": 4.62135,
+        "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee."
+      },
+      "forecast_is_not_measured_throughput": true
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont3",
+      "registration_reference": {
+        "path": "evidence/round3/recovery/bs1-r1/validation/b-extract-e1-lr03-bs1-r1/continuations/b-extract-e1-cont3/registration.json",
+        "sha256": "367dd624cca30af1140717673ee5f5c5a1f2663897b1c81ae36feba2b613c145"
+      },
+      "registration_snapshot": {
+        "path": "evidence/round3/verification/Q102/operations/b-extract-e1-cont3/registration.json",
+        "sha256": "367dd624cca30af1140717673ee5f5c5a1f2663897b1c81ae36feba2b613c145"
+      },
+      "spec_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-cont3/spec.json",
+        "sha256": "8f373112241bbc5d652a37ea77e12d6d10db364f4b3e613d9cadf1e8dfe0ebd7"
+      },
+      "spec_snapshot": {
+        "path": "evidence/round3/verification/Q102/operations/b-extract-e1-cont3/spec.json",
+        "sha256": "8f373112241bbc5d652a37ea77e12d6d10db364f4b3e613d9cadf1e8dfe0ebd7"
+      },
+      "remaining_requests": 513,
+      "remaining_by_sample": [
+        213,
+        300
+      ],
+      "retained_responses": 86,
+      "closed_unknowns": 1,
+      "capacity": 200,
+      "startup_grace_seconds": 900,
+      "maximum_lifetime_seconds": 64800,
+      "absolute_delete_by": "2026-12-20T19:30:00+00:00",
+      "forecast": {
+        "requests": 513,
+        "message_bytes_ceiling": 23569,
+        "latency_seconds": 103,
+        "rate_limits": [
+          {
+            "key": "request",
+            "renewalPeriod": 60,
+            "count": 200
+          },
+          {
+            "key": "token",
+            "renewalPeriod": 60,
+            "count": 200000
+          }
+        ],
+        "required_seconds": 59084.6115,
+        "dispatch_spacing_seconds": 9.8355,
+        "basis": "Input JSON byte ceiling + 1024 + output cap; quota spacing plus complete dispatch latency. Scenario, not a completion guarantee."
+      },
+      "forecast_is_not_measured_throughput": true
+    }
+  ],
+  "full_module_attempts": [
+    {
+      "attempt": "q102_integration_7eea5e69959e4e6697caad8997f3873a",
+      "status": "passed",
+      "artifacts": [
+        {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/driver.json",
+          "sha256": "caad466c497a95e6e8e92dbe94b8cdb9aadd8643c5bc3dec73d7300e5cf3a9aa"
+        },
+        {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/proof.json",
+          "sha256": "33ceea15fd8a0526ecc589fa671c71547cb974abdf4279b796593c81678ff8a3"
+        },
+        {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/synthetic/a-extract-e2-cont3/stub-intent.json",
+          "sha256": "46638bcefd3f74ed6e35b61d8e06803b6aca2122a0800695bbe359276131b070"
+        },
+        {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/synthetic/a-extract-e2-cont3/segment-plan.json",
+          "sha256": "08a102ab0d581e4e85187ddc3058919de4b71a73c1fd8421c1585935cce8a1d3"
+        },
+        {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/synthetic/b-extract-e1-cont3/stub-intent.json",
+          "sha256": "7c7ba9d2df557156fbbdacbe5c1980f7c5b99eae99e9dc9c8f20839e002546e4"
+        },
+        {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/synthetic/b-extract-e1-cont3/segment-plan.json",
+          "sha256": "fa5f54bc36a02d972cf1f04e69e91320bfd184ec9e88472a0f637ac9a91af0fd"
+        }
+      ],
+      "exit_code": 0,
+      "test_log": {
+        "original_sha256": "c7a104da6ec9cd4c2b54f92a52a50863137463245e70957fcf8feaaa74fc78b2",
+        "public": {
+          "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/test.log",
+          "sha256": "c7a104da6ec9cd4c2b54f92a52a50863137463245e70957fcf8feaaa74fc78b2"
+        },
+        "redactions": [],
+        "original_bytes": 707,
+        "public_bytes": 707,
+        "traceback_locals_captured": false
+      }
+    },
+    {
+      "attempt": "q102_integration_ebec344dcfc149c9a1ede2d6d8eec47c",
+      "status": "interrupted_without_driver_receipt",
+      "artifacts": [],
+      "test_log": {
+        "original_sha256": "2de9154378c8e74b5ce73df7ac2958ba5995e35e358ef59d2829f9a2eccd9844",
+        "public": {
+          "path": "evidence/round3/verification/Q102/attempts/ebec344dcfc149c9a1ede2d6d8eec47c/test.log",
+          "sha256": "2de9154378c8e74b5ce73df7ac2958ba5995e35e358ef59d2829f9a2eccd9844"
+        },
+        "redactions": [],
+        "original_bytes": 60,
+        "public_bytes": 60,
+        "traceback_locals_captured": false
+      }
+    }
+  ],
+  "matching_passed_proofs": [
+    {
+      "attempt": "q102_integration_7eea5e69959e4e6697caad8997f3873a",
+      "proof": {
+        "path": "evidence/round3/verification/Q102/attempts/7eea5e69959e4e6697caad8997f3873a/proof.json",
+        "sha256": "33ceea15fd8a0526ecc589fa671c71547cb974abdf4279b796593c81678ff8a3"
+      },
+      "source_commit": "b8a814e9ef9296aa6438f7bdbf5d874c56d10ae2",
+      "main_launch_commit": "49fa00d1fc7043307e172ebf8aa50fe5e3281569"
+    }
+  ],
+  "wrapper_tests": {
+    "job_id": "J1464",
+    "reported_passes": 16,
+    "log": {
+      "original_sha256": "70faa3317684fca19628e0a4ff2687e976480df3011e935ded88c7a9d4eb2ca4",
+      "public": {
+        "path": "evidence/round3/verification/Q102/wrapper-tests.log",
+        "sha256": "70faa3317684fca19628e0a4ff2687e976480df3011e935ded88c7a9d4eb2ca4"
+      },
+      "redactions": [],
+      "original_bytes": 2128,
+      "public_bytes": 2128,
+      "traceback_locals_captured": false
+    },
+    "test_source_sha256": "076e450c3826420cc88a7b794dae7b61687072bf34e275c856364bc699a3494a",
+    "test_source_identity_recorded_at_collection": true,
+    "scope": "AST-only wrapper routing, source pinning, deadline allowance and lifecycle preservation; separate from full-module proof"
+  },
+  "prior_attempt_logs": [
+    {
+      "original_sha256": "7a4f306be0b75ab59786bb5521822e5c32f7977d25705e4c814ee52fc02f28b1",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-1.log",
+        "sha256": "95042f2ce9be058750b5b4be4ce2f2c3d4b78310e77407b0f7301af0f8dd0b60"
+      },
+      "redactions": [
+        "workspace_path"
+      ],
+      "original_bytes": 1484,
+      "public_bytes": 1100,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "bca8889bd98f1443477f3d7c82fd2b627a7975d652cdc0178904090010540129",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-2.log",
+        "sha256": "dc5a2660542a8d985ec3040b0881b40dd92bb232a18416a4714d55eb08568a2e"
+      },
+      "redactions": [
+        "external_local_path",
+        "workspace_path"
+      ],
+      "original_bytes": 4374,
+      "public_bytes": 3253,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "2621304e1851c78b2182868faee4c3448f833338bb1e5d51f9e21f3324bcd77e",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-3.log",
+        "sha256": "2621304e1851c78b2182868faee4c3448f833338bb1e5d51f9e21f3324bcd77e"
+      },
+      "redactions": [],
+      "original_bytes": 93,
+      "public_bytes": 93,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "d15634e14ff93cbb7dfc6273bc70df32443bc05de175d7e45f8abefde6c9ce2c",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-4.log",
+        "sha256": "d15634e14ff93cbb7dfc6273bc70df32443bc05de175d7e45f8abefde6c9ce2c"
+      },
+      "redactions": [],
+      "original_bytes": 1784,
+      "public_bytes": 1784,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "5c8b9ad9d8ea7b95010408f94a2f9a1fc21120b4ff5e139534532c5df0d67f7e",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-5.log",
+        "sha256": "adcb35156ff3697d39cc9a3a464ec278e9f6db38b1c03bafe59dc75627c845e8"
+      },
+      "redactions": [
+        "workspace_path"
+      ],
+      "original_bytes": 1678,
+      "public_bytes": 1358,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "d8805e48ce7a9824a3268cce2df916d00bf0a5e2bae81873d0e0c24fe7037913",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-6.log",
+        "sha256": "d8805e48ce7a9824a3268cce2df916d00bf0a5e2bae81873d0e0c24fe7037913"
+      },
+      "redactions": [],
+      "original_bytes": 1786,
+      "public_bytes": 1786,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "bbc19e69ed4188e0ffdf5513fc1a970395367ef3db1807e1ef2215d18ecff558",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-7.log",
+        "sha256": "bbc19e69ed4188e0ffdf5513fc1a970395367ef3db1807e1ef2215d18ecff558"
+      },
+      "redactions": [],
+      "original_bytes": 3821,
+      "public_bytes": 3821,
+      "traceback_locals_captured": false
+    },
+    {
+      "original_sha256": "6ec3a53a74440aecb1d6ea7ee90da6e505d005fa7aee4a089c5c7b071a11d922",
+      "public": {
+        "path": "evidence/round3/verification/Q102/prior-attempt-8.log",
+        "sha256": "6ec3a53a74440aecb1d6ea7ee90da6e505d005fa7aee4a089c5c7b071a11d922"
+      },
+      "redactions": [],
+      "original_bytes": 5647,
+      "public_bytes": 5647,
+      "traceback_locals_captured": false
+    }
+  ],
+  "cloud_calls": 0,
+  "hosts_created": 0,
+  "model_requests": 0,
+  "source_roots_mutated": false,
+  "cont3_admitted": false,
+  "selection_allowed": false,
+  "synthetic_artifact_policy": "Every proof intent and segment is synthetic and appears only below verification/Q102; none is an operational host identity.",
+  "remaining_admission_gates": [
+    "Q102 committed full-module offline integration proof",
+    "GET-only 400/200 shared-quota and at-most-two-host preflight",
+    "Q102 source/spec/config hashes and proof bus notice with 60 minutes without objection",
+    "commit exact live intents and segments before capture"
+  ],
+  "limitations": [
+    "No live lifecycle or inference success is established by offline proof.",
+    "No source-aware selector or held-out scoring is enabled.",
+    "Q102 allows one replacement per pack. No cont4 or complete-grid waiver is authorized.",
+    "B sample-zero ordinal 85 remains permanently excluded from dispatch and scored invalid with unknown usage."
+  ]
+}

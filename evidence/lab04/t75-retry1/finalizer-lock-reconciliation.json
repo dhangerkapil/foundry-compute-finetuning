@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-12T00:03:12.9715291Z",
+  "task": "T75",
+  "run_key": "t75-retry1",
+  "job_id": "ftjob-e2c79e98a86149efbf52a1795260b782",
+  "stopped_workers": [
+    {
+      "status": "lost",
+      "process_alive": false,
+      "job": "J614"
+    },
+    {
+      "status": "failed",
+      "process_alive": false,
+      "job": "J645"
+    },
+    {
+      "status": "cancelled",
+      "process_alive": false,
+      "job": "J647"
+    }
+  ],
+  "matching_live_python_processes": 0,
+  "stale_lock": "outputs/lab04/complete-t75-retry1.lock",
+  "stale_lock_last_write_utc": "2026-12-11T20:23:38.2157888Z",
+  "archive": "outputs/lab04/t75-retry1/reconciliation/J614-complete-t75-retry1.stale-lock",
+  "completion_status": "waiting",
+  "mutation_stages_started": false,
+  "failed_attempt": "Initial UTC comparison precheck used a local DateTime parse; it exited before any move. J647 was cancelled before retry; no live process remained.",
+  "action": "Moved exact stale empty lock after confirming all registered workers and matching Python processes are absent; journal and deadlines unchanged",
+  "undo": "Restore archived lock only when no exact finalizer is active; no cloud mutation was performed by lock recovery"
+}

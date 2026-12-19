@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "task": "T78",
+  "at": "2026-12-12T00:40:42+00:00",
+  "status": "Offline forecast only; no allowance, recipe, deployment or paid operation changed",
+  "data_access": "Only validation records were used for prompt sizing. Historical bundles were read only for telemetry and request-option metadata; no rows or model outputs were inspected. No frozen test, realistic or sealed-v2 item file was opened.",
+  "scope": {
+    "models": 5,
+    "packs": 4,
+    "validation_items_per_pack": 200,
+    "heldout_items_per_pack": {
+      "test": 300,
+      "realistic": 20,
+      "sealed-v2": 100
+    },
+    "samples_per_item": 2,
+    "final_matrix_requests": 24800,
+    "requests_per_model": 4960,
+    "pilot_selection_requests": 2400,
+    "pilot_selection_formula": "6 pilot artifacts * 2 efforts * 200 validation items * 1 sample",
+    "round1_diagnostic_requests": 400,
+    "planned_total_requests_without_reuse": 27600,
+    "excluded": "Readiness calls, extra separately authorized learning-rate grid, uncertain dispatches and fallback work. Do not assume reuse of pilot first samples without exact-provenance import."
+  },
+  "prices_as_of": "2026-12-10",
+  "prices": {
+    "tuned": {
+      "input_per_million": 0.07,
+      "output_per_million": 0.3,
+      "hosting_per_hour": 0.3,
+      "training_per_million": 3.6,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "retail estimate; service tier labels require billing reconciliation",
+      "notes": "EastUS2 OSS-20b FT retail meters independently checked. Pricing page labels this row Regional; distinct regnl/DZ retail meters are higher."
+    },
+    "oss120b": {
+      "input_per_million": 0.15,
+      "output_per_million": 0.6,
+      "hosting_per_hour": 0.0,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "GlobalStandard base-model retail estimate",
+      "notes": "Token-metered base deployment; no tuned-model hosting meter. EastUS2 gpt-oss-120B Inp glbl and Outp glbl meters."
+    },
+    "frontier": {
+      "input_per_million": 10.0,
+      "cached_input_per_million": 1.0,
+      "output_per_million": 50.0,
+      "hosting_per_hour": 0.0,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "as_of": "2026-12-10",
+      "status": "GPT-6 Astra short-context GlobalStandard retail estimate",
+      "model_id": "gpt-6-astra",
+      "model_version": "2026-09-03",
+      "notes": "Live ARM deployment is GlobalStandard. Uses synchronous standard rates, not batch. Harness prices all input at uncached rate; explicit cache-write charges are outside this estimate. Recheck rates for long-context or caching options."
+    }
+  },
+  "validation_prompt_sizes": {
+    "a-extract": {
+      "n": 200,
+      "input_reservation_formula": "len(json.dumps(messages, ensure_ascii=False).encode(utf-8)) + 1024",
+      "input_reservation_sum": 978997,
+      "input_reservation_mean": 4894.985,
+      "input_reservation_min": 3749,
+      "input_reservation_max": 6776,
+      "new_to_old_validation_prompt_byte_ratio": 1.0222041775594812,
+      "old_validation_n": 100,
+      "old_validation_message_bytes_mean": 3786.9
+    },
+    "a-code": {
+      "n": 200,
+      "input_reservation_formula": "len(json.dumps(messages, ensure_ascii=False).encode(utf-8)) + 1024",
+      "input_reservation_sum": 1695963,
+      "input_reservation_mean": 8479.815,
+      "input_reservation_min": 3861,
+      "input_reservation_max": 12985,
+      "new_to_old_validation_prompt_byte_ratio": 1.0044044822123313,
+      "old_validation_n": 100,
+      "old_validation_message_bytes_mean": 7423.12
+    },
+    "b-extract": {
+      "n": 200,
+      "input_reservation_formula": "len(json.dumps(messages, ensure_ascii=False).encode(utf-8)) + 1024",
+      "input_reservation_sum": 867558,
+      "input_reservation_mean": 4337.79,
+      "input_reservation_min": 3653,
+      "input_reservation_max": 5726,
+      "new_to_old_validation_prompt_byte_ratio": 1.0060078931390406,
+      "old_validation_n": 100,
+      "old_validation_message_bytes_mean": 3294
+    },
+    "b-code": {
+      "n": 200,
+      "input_reservation_formula": "len(json.dumps(messages, ensure_ascii=False).encode(utf-8)) + 1024",
+      "input_reservation_sum": 1577148,
+      "input_reservation_mean": 7885.74,
+      "input_reservation_min": 2414,
+      "input_reservation_max": 13826,
+      "new_to_old_validation_prompt_byte_ratio": 1.003242898665996,
+      "old_validation_n": 100,
+      "old_validation_message_bytes_mean": 6839.56
+    }
+  },
+  "historical_summary_metadata": {
+    "a-extract": {
+      "base": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 98332,
+            "completion_tokens": 73577,
+            "token_observations": 100,
+            "latency_p50_seconds": 5.853310899999997,
+            "latency_p95_seconds": 10.156380554999668,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 299556,
+            "completion_tokens": 238691,
+            "token_observations": 300,
+            "latency_p50_seconds": 5.835082900000089,
+            "latency_p95_seconds": 11.635261940000328,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 19429,
+            "completion_tokens": 17543,
+            "token_observations": 20,
+            "latency_p50_seconds": 5.983322000000044,
+            "latency_p95_seconds": 11.501256124998873,
+            "latency_observations": 20
+          }
+        }
+      },
+      "tuned": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 98332,
+            "completion_tokens": 77009,
+            "token_observations": 100,
+            "latency_p50_seconds": 3.686676549999902,
+            "latency_p95_seconds": 7.748137724999651,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 296555,
+            "completion_tokens": 238099,
+            "token_observations": 297,
+            "latency_p50_seconds": 3.823704100002942,
+            "latency_p95_seconds": 7.363086219998511,
+            "latency_observations": 297
+          },
+          "realistic": {
+            "prompt_tokens": 19429,
+            "completion_tokens": 15871,
+            "token_observations": 20,
+            "latency_p50_seconds": 3.9488757500002976,
+            "latency_p95_seconds": 5.523564729998907,
+            "latency_observations": 20
+          }
+        }
+      },
+      "oss120b": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 98332,
+            "completion_tokens": 60280,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.761884600000485,
+            "latency_p95_seconds": 29.08167850999989,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 299556,
+            "completion_tokens": 176140,
+            "token_observations": 300,
+            "latency_p50_seconds": 1.6227836000002753,
+            "latency_p95_seconds": 4.585914709999772,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 19429,
+            "completion_tokens": 12088,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.683204150000165,
+            "latency_p95_seconds": 2.8477793599998678,
+            "latency_observations": 20
+          }
+        }
+      },
+      "frontier": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 91932,
+            "completion_tokens": 9643,
+            "token_observations": 100,
+            "latency_p50_seconds": 2.3479965500000617,
+            "latency_p95_seconds": 35.6778047300003,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 280356,
+            "completion_tokens": 30474,
+            "token_observations": 300,
+            "latency_p50_seconds": 2.333252650000304,
+            "latency_p95_seconds": 3.707181149999724,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 18149,
+            "completion_tokens": 2388,
+            "token_observations": 20,
+            "latency_p50_seconds": 2.317105199999787,
+            "latency_p95_seconds": 4.17789167000019,
+            "latency_observations": 20
+          }
+        }
+      }
+    },
+    "a-code": {
+      "base": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 191815,
+            "completion_tokens": 23181,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.7291657000005216,
+            "latency_p95_seconds": 4.953977165000015,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 575840,
+            "completion_tokens": 76694,
+            "token_observations": 300,
+            "latency_p50_seconds": 1.6403427499999452,
+            "latency_p95_seconds": 5.902461230000882,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 33403,
+            "completion_tokens": 3310,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.3104212500002177,
+            "latency_p95_seconds": 3.0445714849997785,
+            "latency_observations": 20
+          }
+        }
+      },
+      "tuned": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 191815,
+            "completion_tokens": 13766,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.677604649999921,
+            "latency_p95_seconds": 11.892336065001292,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 575840,
+            "completion_tokens": 41363,
+            "token_observations": 300,
+            "latency_p50_seconds": 0.9034979000007297,
+            "latency_p95_seconds": 7.594566044999388,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 33403,
+            "completion_tokens": 1973,
+            "token_observations": 20,
+            "latency_p50_seconds": 2.1090948000000935,
+            "latency_p95_seconds": 6.856005215000556,
+            "latency_observations": 20
+          }
+        }
+      },
+      "oss120b": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 191815,
+            "completion_tokens": 14061,
+            "token_observations": 100,
+            "latency_p50_seconds": 0.7468291499999395,
+            "latency_p95_seconds": 9.851592384999321,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 575840,
+            "completion_tokens": 39342,
+            "token_observations": 300,
+            "latency_p50_seconds": 0.7057669000000715,
+            "latency_p95_seconds": 1.537832130000061,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 33403,
+            "completion_tokens": 2072,
+            "token_observations": 20,
+            "latency_p50_seconds": 0.6743256999998266,
+            "latency_p95_seconds": 1.4228451900001802,
+            "latency_observations": 20
+          }
+        }
+      },
+      "frontier": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 185415,
+            "completion_tokens": 1856,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.5709713999995074,
+            "latency_p95_seconds": 11.550907890000053,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 556640,
+            "completion_tokens": 5288,
+            "token_observations": 300,
+            "latency_p50_seconds": 1.4651364999999714,
+            "latency_p95_seconds": 2.7948729350007855,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 32123,
+            "completion_tokens": 231,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.3988703499999247,
+            "latency_p95_seconds": 2.142460884999537,
+            "latency_observations": 20
+          }
+        }
+      }
+    },
+    "b-extract": {
+      "base": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 83192,
+            "completion_tokens": 62072,
+            "token_observations": 100,
+            "latency_p50_seconds": 4.820886049999899,
+            "latency_p95_seconds": 10.1849727350007,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 248418,
+            "completion_tokens": 181969,
+            "token_observations": 300,
+            "latency_p50_seconds": 4.493728200000987,
+            "latency_p95_seconds": 8.940050270001215,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 16704,
+            "completion_tokens": 13755,
+            "token_observations": 20,
+            "latency_p50_seconds": 5.2741822500001945,
+            "latency_p95_seconds": 8.50680986500056,
+            "latency_observations": 20
+          }
+        }
+      },
+      "tuned": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 83192,
+            "completion_tokens": 54773,
+            "token_observations": 100,
+            "latency_p50_seconds": 2.629248399998687,
+            "latency_p95_seconds": 4.683336224999584,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 248418,
+            "completion_tokens": 166538,
+            "token_observations": 300,
+            "latency_p50_seconds": 2.675490349998654,
+            "latency_p95_seconds": 5.094071664999322,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 16704,
+            "completion_tokens": 13400,
+            "token_observations": 20,
+            "latency_p50_seconds": 2.8188921000000846,
+            "latency_p95_seconds": 4.951229189997685,
+            "latency_observations": 20
+          }
+        }
+      },
+      "oss120b": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 83192,
+            "completion_tokens": 47153,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.188150499999665,
+            "latency_p95_seconds": 12.425927584999954,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 248418,
+            "completion_tokens": 139734,
+            "token_observations": 300,
+            "latency_p50_seconds": 1.176578249999693,
+            "latency_p95_seconds": 2.081800250000242,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 16704,
+            "completion_tokens": 10115,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.1214092000000164,
+            "latency_p95_seconds": 1.6465337900006944,
+            "latency_observations": 20
+          }
+        }
+      },
+      "frontier": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 76792,
+            "completion_tokens": 11202,
+            "token_observations": 100,
+            "latency_p50_seconds": 2.322317899999689,
+            "latency_p95_seconds": 46.009000509999716,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 229218,
+            "completion_tokens": 33449,
+            "token_observations": 300,
+            "latency_p50_seconds": 2.1583316000001105,
+            "latency_p95_seconds": 3.531978819999541,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 15424,
+            "completion_tokens": 2569,
+            "token_observations": 20,
+            "latency_p50_seconds": 2.626675200000136,
+            "latency_p95_seconds": 3.6733641250002624,
+            "latency_observations": 20
+          }
+        }
+      }
+    },
+    "b-code": {
+      "base": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 177433,
+            "completion_tokens": 30408,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.71208685000056,
+            "latency_p95_seconds": 7.791246755001338,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 532142,
+            "completion_tokens": 92823,
+            "token_observations": 300,
+            "latency_p50_seconds": 1.7917031499991936,
+            "latency_p95_seconds": 6.430469340001403,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 36021,
+            "completion_tokens": 3896,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.3860835499990571,
+            "latency_p95_seconds": 3.774759114999597,
+            "latency_observations": 20
+          }
+        }
+      },
+      "tuned": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 177433,
+            "completion_tokens": 23688,
+            "token_observations": 100,
+            "latency_p50_seconds": 2.142038150001099,
+            "latency_p95_seconds": 7.7531094750005645,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 531751,
+            "completion_tokens": 56705,
+            "token_observations": 299,
+            "latency_p50_seconds": 1.4812442000002193,
+            "latency_p95_seconds": 6.590301409998943,
+            "latency_observations": 299
+          },
+          "realistic": {
+            "prompt_tokens": 36021,
+            "completion_tokens": 4495,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.157285299999785,
+            "latency_p95_seconds": 3.162648125000305,
+            "latency_observations": 20
+          }
+        }
+      },
+      "oss120b": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 177433,
+            "completion_tokens": 15054,
+            "token_observations": 100,
+            "latency_p50_seconds": 0.6913483500002258,
+            "latency_p95_seconds": 9.315627565000568,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 532142,
+            "completion_tokens": 44193,
+            "token_observations": 300,
+            "latency_p50_seconds": 0.738601849999668,
+            "latency_p95_seconds": 1.7429418050001004,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 36021,
+            "completion_tokens": 2925,
+            "token_observations": 20,
+            "latency_p50_seconds": 0.5942906499994933,
+            "latency_p95_seconds": 1.8807634850001251,
+            "latency_observations": 20
+          }
+        }
+      },
+      "frontier": {
+        "options": {
+          "max_completion_tokens": 4096
+        },
+        "telemetry": {
+          "val": {
+            "prompt_tokens": 171033,
+            "completion_tokens": 1965,
+            "token_observations": 100,
+            "latency_p50_seconds": 1.6907680500003153,
+            "latency_p95_seconds": 13.637766969999893,
+            "latency_observations": 100
+          },
+          "test": {
+            "prompt_tokens": 512942,
+            "completion_tokens": 6434,
+            "token_observations": 300,
+            "latency_p50_seconds": 1.6053968500000337,
+            "latency_p95_seconds": 3.3629174899995635,
+            "latency_observations": 300
+          },
+          "realistic": {
+            "prompt_tokens": 34741,
+            "completion_tokens": 381,
+            "token_observations": 20,
+            "latency_p50_seconds": 1.489553999999771,
+            "latency_p95_seconds": 3.5482538050001042,
+            "latency_observations": 20
+          }
+        }
+      }
+    }
+  },
+  "forecast_formula": {
+    "input_per_pack": "400 * old_val_input_per_observed_response * current_to_old_validation_message_byte_ratio + 600 * old_test_input_per_observed_response + 240 * old_realistic_input_per_observed_response",
+    "output_per_pack": "400 * old_val_output_per_observed_response + 600 * old_test_output_per_observed_response + 240 * old_realistic_output_per_observed_response",
+    "realistic_multiplier": "240 requests = 2*20 realistic + 2*100 sealed-v2; sealed projection uses old realistic means, not sealed item access",
+    "cost": "(input_tokens * input_usd_per_million + output_tokens * output_usd_per_million) / 1e6"
+  },
+  "expected_final_matrix": {
+    "base": {
+      "input_tokens": 6798097.731313456,
+      "output_tokens": 2399354.0,
+      "token_usd": null,
+      "requests": 4960,
+      "status": "Dedicated GPU lifetime only; input/output totals describe workload, not token charges"
+    },
+    "round1_tuned": {
+      "input_tokens": 6800861.60429072,
+      "output_tokens": 2116411.3784669437,
+      "token_usd": 1.1109837258404336,
+      "requests": 4960
+    },
+    "round2_tuned": {
+      "input_tokens": 6800861.60429072,
+      "output_tokens": 2116411.3784669437,
+      "token_usd": 1.1109837258404336,
+      "requests": 4960,
+      "status": "Proxy from round-1 tuned telemetry; no round-2 evaluation result yet"
+    },
+    "oss120b": {
+      "input_tokens": 6798097.731313456,
+      "output_tokens": 1671410.0,
+      "token_usd": 2.0225606596970183,
+      "requests": 4960
+    },
+    "frontier": {
+      "input_tokens": 6479739.729353089,
+      "output_tokens": 316782.0,
+      "token_usd": 80.6364972935309,
+      "requests": 4960
+    }
+  },
+  "expected_final_matrix_token_usd": 84.88102540490878,
+  "expected_pilot_selection_token_usd": 0.5964691738784973,
+  "expected_round1_diagnostic_token_usd": 0.09941152897974956,
+  "expected_all_planned_token_usd": 85.57690610776703,
+  "frontier_output_sensitivity": [
+    {
+      "frontier_output_tokens_per_request": 256,
+      "frontier_token_usd": 128.28539729353088,
+      "all_eval_token_usd": 133.22580610776703
+    },
+    {
+      "frontier_output_tokens_per_request": 512,
+      "frontier_token_usd": 191.77339729353088,
+      "all_eval_token_usd": 196.71380610776703
+    },
+    {
+      "frontier_output_tokens_per_request": 1024,
+      "frontier_token_usd": 318.7493972935309,
+      "all_eval_token_usd": 323.689806107767
+    },
+    {
+      "frontier_output_tokens_per_request": 8192,
+      "frontier_token_usd": 2096.413397293531,
+      "all_eval_token_usd": 2101.353806107767
+    }
+  ],
+  "maximum_token_scenario": {
+    "meaning": "Exact validation input reservations plus an explicitly unverified held-out prompt-size envelope equal to each pack validation maximum. Not an unconditional held-out cap. All requests consume the full 8192 output cap.",
+    "models": {
+      "round1_tuned": {
+        "validation_exact_input_reservation": 10239332,
+        "heldout_validation_max_input_proxy": 33022920,
+        "output_token_cap_total": 40632320,
+        "input_reservation_total": 43262252,
+        "token_usd_proxy": 15.21805364
+      },
+      "round2_tuned": {
+        "validation_exact_input_reservation": 10239332,
+        "heldout_validation_max_input_proxy": 33022920,
+        "output_token_cap_total": 40632320,
+        "input_reservation_total": 43262252,
+        "token_usd_proxy": 15.21805364
+      },
+      "oss120b": {
+        "validation_exact_input_reservation": 10239332,
+        "heldout_validation_max_input_proxy": 33022920,
+        "output_token_cap_total": 40632320,
+        "input_reservation_total": 43262252,
+        "token_usd_proxy": 30.8687298
+      },
+      "frontier": {
+        "validation_exact_input_reservation": 10239332,
+        "heldout_validation_max_input_proxy": 33022920,
+        "output_token_cap_total": 40632320,
+        "input_reservation_total": 43262252,
+        "token_usd_proxy": 2464.23852
+      }
+    },
+    "final_matrix_token_usd_proxy": 2525.54335708,
+    "frontier_completion_only_usd": 2031.616,
+    "must_recompute_before_dispatch": "The evaluation runner must calculate each real request ceiling without exposing held-out text, then enforce the shared allowance. A held-out prompt above the proxy increases this scenario."
+  },
+  "throughput": {
+    "managed_compute": {
+      "requests": 4960,
+      "hourly_usd": 3.95,
+      "source": "evidence/lab01/managed-base-v3-deployment.json",
+      "two_hour_usd": 7.9,
+      "four_hour_usd": 15.8,
+      "two_hour_window_scenario": {
+        "setup_minutes": 20,
+        "cleanup_buffer_minutes": 10,
+        "active_minutes": 90,
+        "required_requests_per_second": 0.9185185185185185
+      },
+      "historical_main_requests": 1680,
+      "historical_create_to_main_complete_seconds": 1711.591224,
+      "historical_lifecycle_average_requests_per_second": 0.9815427751924486,
+      "historical_delete_confirmation_seconds": 373.50545,
+      "naive_scaled_create_to_main_complete_minutes": 84.22115546666666,
+      "latency_proxy_minutes_by_workers": [
+        {
+          "workers": 1,
+          "p50_proxy": 287.52760286667336,
+          "p95_proxy": 656.9691955600449
+        },
+        {
+          "workers": 4,
+          "p50_proxy": 71.88190071666834,
+          "p95_proxy": 164.24229889001123
+        },
+        {
+          "workers": 8,
+          "p50_proxy": 35.94095035833417,
+          "p95_proxy": 82.12114944500561
+        }
+      ],
+      "limits": "T6 used 4096 completion cap and no explicit reasoning option. The elapsed rate includes provisioning; percentile products are scenarios, not means, confidence bounds or guaranteed throughput. GPU concurrency scaling and new 8192 settings remain unverified.",
+      "hourly_rate_status": "UNVERIFIED current rate; retained historical planning assumption, not a current tariff or invoice",
+      "hourly_rate_recorded_as_of": "2026-12-10",
+      "hourly_rate_evidence": "evidence/lab00/managed-base-cost.json",
+      "billing_guidance": "https://learn.microsoft.com/azure/foundry/concepts/managed-compute-overview",
+      "billing_note": "Observed resource lifetime is a planning proxy for billed GPU-hours; current A100 rate and invoice remain unverified."
+    },
+    "serverless_pacing": {
+      "formula": "max(1 second, 60 / RPM, (UTF8 message bytes +1024 +8192)*60/TPM), summed over requests",
+      "scenarios": [
+        {
+          "token_quota_per_minute": 100000,
+          "assumed_request_quota_per_minute_at_least": 60,
+          "by_pack_minutes": {
+            "a-extract": 162.27861399999998,
+            "a-code": 206.730506,
+            "b-extract": 155.369396,
+            "b-code": 199.363976
+          },
+          "one_shared_model_all_packs_hours": 12.062374866666666
+        },
+        {
+          "token_quota_per_minute": 350000,
+          "assumed_request_quota_per_minute_at_least": 60,
+          "by_pack_minutes": {
+            "a-extract": 46.36531828571429,
+            "a-code": 59.065858857142864,
+            "b-extract": 44.391256000000006,
+            "b-code": 56.961136
+          },
+          "one_shared_model_all_packs_hours": 3.4463928190476194
+        },
+        {
+          "token_quota_per_minute": 1000000,
+          "assumed_request_quota_per_minute_at_least": 60,
+          "by_pack_minutes": {
+            "a-extract": 20.666666666666668,
+            "a-code": 23.343320333333335,
+            "b-extract": 20.666666666666668,
+            "b-code": 23.0703798
+          },
+          "one_shared_model_all_packs_hours": 1.4624505577777778
+        }
+      ],
+      "limits": "Prompt-shape projection from validation only. Actual ARM rate limits, competing tasks, service admission, latency and new settings can lengthen runs. Current validation runner supports serverless identity only; baseline needs its dedicated route."
+    }
+  },
+  "hosting_scenarios": {
+    "six_pilot_artifacts_at_two_hours_each_usd": 3.6,
+    "four_final_artifacts_at_two_hours_each_usd": 2.4,
+    "four_final_artifacts_at_four_hours_each_usd": 4.8,
+    "two_hour_mc_and_two_hour_final_windows_total_usd": 13.9,
+    "four_hour_mc_and_four_hour_final_windows_total_usd": 24.2,
+    "reserve_usd": 35,
+    "notes": "Final lifecycle is separate from the existing two-hour pilot lifecycle. Timed leases and independent cleanup remain mandatory. Existing round-1 retention stays with its current owner and is not charged twice; no extension assumed.",
+    "round1_retention_extension": {
+      "included_in_t78_hosting_reserve": false,
+      "owner": "T35",
+      "recorded_expiry_range_utc": "2026-12-12T13:11:43Z to 2026-12-12T13:25:22Z",
+      "recheck_at_utc": "2026-12-12T12:30:00Z",
+      "recheck_source": "Root owner message; pending, not a completed action or extension receipt",
+      "four_deployments_usd_per_extra_hour": 1.2,
+      "extra_four_hours_usd": 4.8,
+      "extra_24_hours_usd": 28.8,
+      "action": "T35 must separately record any incremental reserve, owner and delete-by before the existing window expires; no extension was made here."
+    }
+  },
+  "task_charge_projection": {
+    "nominal_training_min_selected_epoch1_usd": 194.144544,
+    "nominal_training_max_selected_epoch3_usd": 249.3376416,
+    "training_with_existing_50_percent_margin_usd": 374.00646240000003,
+    "nominal_min_with_expected_tokens_and_two_hour_hosting_usd": 293.62145010776703,
+    "nominal_max_with_expected_tokens_and_four_hour_hosting_usd": 359.11454770776703,
+    "training_margin_with_expected_tokens_and_four_hour_hosting_usd": 483.7833685077671
+  },
+  "recommendation": {
+    "notify_lead_now": true,
+    "reason": "Full initial-grid expected charge can exceed USD 300 before any second learning-rate grid; docs/T78-IMPLEMENTATION.md requires lead notice before expected cumulative charge crosses 300. O6 single-operation USD 300 and project USD 1500 remain distinct checks.",
+    "proposed_inference_reserve_usd": 200,
+    "existing_inference_reserve_usd": 40,
+    "proposed_total_task_reserve_usd": 635,
+    "proposal_only": true,
+    "global_envelope_reconciled_t75_usd": 1312.20669617,
+    "global_envelope_retaining_old_t75_reserve_usd": 1388.03,
+    "remaining_under_1500_reconciled_usd": 187.79330383,
+    "advance_warning_inference_forecast_usd": 150,
+    "controls": "Reserve and settle every dispatch across validation and held-out runs under one shared allowance; retain unknown-usage ceilings; disable SDK retries; reforecast from full validation telemetry before held-out unlock. Do not shrink the design or retune on held-out scores to fit the budget. A full 8192-token frontier worst case is not affordable under the current project cap.",
+    "owner_intended_admission_basis": "Conservatively retain the full old USD 126 T75 reserve; allowance update pending at forecast handoff",
+    "admission_project_envelope_usd": 1388.03,
+    "admission_remaining_under_1500_usd": 111.97,
+    "admission_envelope_if_separate_round1_24h_extension_usd": 1416.83,
+    "admission_headroom_if_separate_round1_24h_extension_usd": 83.17,
+    "retention_extension_included": false,
+    "lead_notice": "Root owner reports lead was notified before expected cumulative T78 charge exceeds USD 300; this artifact makes no AgentBus action itself."
+  },
+  "uncertainty": [
+    "Dated retail rates are not current verified rates or invoice prices; cache discounts are not assumed.",
+    "Four historical tuned responses lack usage. Per-observed-response means estimate a future workload and do not assign zero cost to old missing usage.",
+    "Round2 tuned token behavior and explicit medium/high reasoning are not established by T6. Historical frontier mean completion is about64 tokens; at 512 mean output tokens the full planned evaluation approaches USD 200.",
+    "No test item, realistic item or sealed-v2 item contents were opened or used to select settings. Held-out token lengths and future error counts are unknown.",
+    "The ledger envelope is a conservative planning snapshot; contemporaneous owner reconciliations must avoid duplicate reservations.",
+    "A100 USD 3.95/GPU-hour is retained from a dated local estimate. Its current rate is UNVERIFIED; the Azure OpenAI pricing URL previously labelled as a GPU-rate source has been removed from this forecast."
+  ],
+  "sources_sha256": {
+    "evidence/round2/recipe.json": "da91abc695b31661a47e7cef7011ccddc9ebb1ce6371f81a2788bc602192e3f1",
+    "evidence/round2/allowance.json": "7181525dbc4b7826df029648e3065a6709570df59bf0b5c1ba93bcc8e8da7b26",
+    "evidence/lab00/prices.json": "a1cd85dd1dfacf4eea8fa218632b25833b30dafed57f5188ba0fa582f7b2bdca",
+    "docs/T78-IMPLEMENTATION.md": "3e2386edfd8704b45edcb7bae5501a38d0b8446b022bc3232d39ca12949b7235",
+    "evidence/SPEND.md": "0a98432d5a0acc2bad5968269c097a0e0ce8c62668d26ce9ffa2ae5d1a53d19b",
+    "labs/round2/evaluate.py": "4e9cdf1c437347e698aa82ddd7c4143cbbb3e42c0f0997996ebbb84ad9df04ba",
+    "labs/round2/infer.py": "0465e1cc9392c0bd7c38e2327c3830e03ba827c9dcd5ebaeac94184c3dbdd212",
+    "labs/round2/select.py": "941ed6dc6aa7e2d03ae37b2edbbc15fa0c74c07143c3d553f4f143f6552aeb8e",
+    "labs/round2/serving.py": "561cb28d53d7c85d69421d029b55750471e002a05213ab6bd3790031bbf841b5",
+    "labs/lab01/evaluate.py": "53784ee65c26c5b50ece3c7e12017e88df1633acda243ab927bfee170afb4d3b",
+    "evidence/lab01/runtime-accounting-notes.md": "4b31d615369ba7ecc83b48e7e566a89470cff84ec5edbf20ec6a62ff31bcf52a",
+    "data/packs/a-extract/round2/val.jsonl": "c5ad764b88389bf045643306138d5103017c1a394dc9c333674e6767b68a5a26",
+    "data/packs/a-extract/round2/val.meta.jsonl": "8d88c3e250c79000d1b2b8e665ef585ed6c4413b9a939962860bacba8d881522",
+    "data/packs/a-extract/round2/manifest.json": "7bed06a9f50e71a6434312b0fd1b0e0ecf6becc66fb1dee6db6748311ef6024a",
+    "data/packs/a-extract/val.jsonl": "0d2b9ad03ea81540dbe62a27e14d0a5d050c30cbbc320afc1ae8f7ea41c280db",
+    "evidence/lab01/trackA/runs/base.json": "9bdc491cf18174cd51c2582f61c0b5fa22dfe20db5f5ac772ada6cfa4786e968",
+    "evidence/lab01/trackA/runs/tuned.json": "811749d3afa65e608efdc564e81d3a024b14aa1072ad59ab4088838abc02404a",
+    "evidence/lab01/trackA/runs/oss120b.json": "f938322ea17177bf5b601cfe299982e8358d676111f0a844211d52e78b3b513f",
+    "evidence/lab01/trackA/runs/frontier.json": "d40144d003e36647eb603aeca6f5cbe8413c0322195f909c51a6cec6394b5bb2",
+    "data/packs/a-code/round2/val.jsonl": "0341abb6957286200ca7a5012ba3bc847082cffd88a5987e305fd7db869b2263",
+    "data/packs/a-code/round2/val.meta.jsonl": "279867434f941e1a5ec475888ad9e441dd9c56e9303079a6b00a178010d04c25",
+    "data/packs/a-code/round2/manifest.json": "8b1c7aae5b789a306f6e9e0c483de320ac08d14d08836d70873195d4449f7e9b",
+    "data/packs/a-code/val.jsonl": "1031d3c70bfc9679ed63d1d424cb87854c6caab8768bee757c8249ed2631571c",
+    "evidence/lab02/trackA/runs/base.json": "6383319045e0da267b389629c0abbba05265a1fca0e10f69fa93bd8cf3b753e7",
+    "evidence/lab02/trackA/runs/tuned.json": "253201bae1dff433eba5ac1872d10e3f7293116c78f974d2248a930865c044d9",
+    "evidence/lab02/trackA/runs/oss120b.json": "8c970cd08113a736a439c90f98d54e231cdf88fc7e0136a56fb76d351a513d6a",
+    "evidence/lab02/trackA/runs/frontier.json": "c1b0514f4b10d163fd3db253e218e72d31f7424d12e7b03dcbafebe92ca97923",
+    "data/packs/b-extract/round2/val.jsonl": "16562d799e564a9d2c96119f39af4ab868445cbd5b62e37efe78580cce350c6d",
+    "data/packs/b-extract/round2/val.meta.jsonl": "3ebba61f92fcf93c85bb5fbb4c14700c19516adc65f5e0a506c49d1ef60720d9",
+    "data/packs/b-extract/round2/manifest.json": "4997908bcd49ebffab7b5f6f2aa0909ded97e82bf8daf6d7944cf49052a9d503",
+    "data/packs/b-extract/val.jsonl": "95acf4500678ce16ead4dd4193fc1a6cdb0f401a921245fdc6e5df1cab3369af",
+    "evidence/lab01/trackB/runs/base.json": "93be9177ca907e5f5101c4445683728b44db22b5c6f7435cb281b3220fee69fe",
+    "evidence/lab01/trackB/runs/tuned.json": "cda3e40286abbe35a015ad7c3b1bed46d11a1918cc7fd402951474a5cb3c088f",
+    "evidence/lab01/trackB/runs/oss120b.json": "b93d5d1a0ca55ad981cfe10a89b70deab10ba2e145602bfc8d9d13b6bc6a83a4",
+    "evidence/lab01/trackB/runs/frontier.json": "dca23e601cedb8a0a9de557763e5420a159c8a5655d23a7d386f992f2b04b20a",
+    "data/packs/b-code/round2/val.jsonl": "2c1410860927064e6f052207338974dae687ae05473cd23e5129f22e470514a8",
+    "data/packs/b-code/round2/val.meta.jsonl": "abd9c39e37b69bb296e423850a53b739e52abfbbf44d9e04e94f3e44432e19fe",
+    "data/packs/b-code/round2/manifest.json": "58c9b5bcd01be48573880908103bb6a5a4b862b0b2f31a4b6fee0921a8d4e7e6",
+    "data/packs/b-code/val.jsonl": "c646a1b8f2ecb379a0ed21718441a9445e09dd3a3c570e7f7fd68c879d05a165",
+    "evidence/lab02/trackB/runs/base.json": "445e0e3085f4fb5254e0d7f950162c11abe52756f91dca7bacfb77ec0dfacc65",
+    "evidence/lab02/trackB/runs/tuned.json": "d88c8457833de2bbd00427dd7d395f99413bc7e36049a2542063064ede19ba90",
+    "evidence/lab02/trackB/runs/oss120b.json": "f70349e5769dc6752f7a302281c0212252492ca1cb11df597f31aec52c8de7d2",
+    "evidence/lab02/trackB/runs/frontier.json": "2412b168a7d235749a19ceedffc728d67a5819ec1da629216420ef5157d54889",
+    "evidence/lab01/managed-base-v3-deployment.json": "3a8373612d73f4c30108b60a4968c75a22e05707ad1fc0e08d651026671babf7",
+    "evidence/lab01/main-baseline-complete-mc6c.json": "a79592c92d8d2fb5809a0f1ca8038990a1bd3b75c9d84ca696218863deb4ac11",
+    "evidence/RESOURCES.md": "636ae8414562d7cc777d85205e917e2b49c35520ef7c9726b73d48d15f32b9a6",
+    "evidence/lab00/managed-base-cost.json": "b0e1d0ee9817e76ce9aa1d01bb1adde6cff0081d9e472a348451c6f2aeaf8cbc"
+  },
+  "source_attribution_correction": {
+    "finding": "F410",
+    "arithmetic_changed": false,
+    "reason": "Removed the unsupported current GPU-price attribution and labelled the retained historical rate UNVERIFIED.",
+    "preserved_previous_files": [
+      {
+        "file": "evidence/round2/preparation/forecast-before-F410/evaluation-forecast.md",
+        "sha256": "5b730e87b396d80088dab3ab66f145766ccb21f744f09a7548bd1898747f0ca5"
+      },
+      {
+        "file": "evidence/round2/preparation/forecast-before-F410/evaluation-forecast.json",
+        "sha256": "fe5e0de0e49aff7f6163b19201b8a7dfd23883017623e4d2e1f260f91db0489e"
+      }
+    ]
+  }
+}

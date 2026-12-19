@@ -1,0 +1,188 @@
+{
+  "checked_at": "2026-12-14T06:15:14Z",
+  "task": "T87 HC-1",
+  "question": "Is Agent Optimizer available for a hosted agent in East US 2 in the build project?",
+  "docs": [
+    {
+      "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview",
+      "page_updated_at": "2026-12-12T18:07:00Z",
+      "what_it_says": [
+        "Agent optimizer supports prompt agents (portal Optimize wizard) and hosted agents (Foundry Toolkit, or azd ai agent optimize after making the agent optimizer-ready).",
+        "Hosted-agent optimization is available in all regions where hosted agents are available, except Norway East.",
+        "Hosted-agent optimization requires the Responses protocol.",
+        "Optimization model (--optimize-model, required for hosted-agent runs): gpt-5, gpt-5.1, gpt-5.2, gpt-5.4, gpt-5.5, DeepSeek-V4-Pro, DeepSeek-V3.2. Eval model (--eval-model): any chat-completion model (e.g. gpt-4.1-mini). Both must be deployed in the Foundry project.",
+        "Hosted agents need optimizer-ready code (azure-ai-agentserver-optimization load_config() plus a baseline config: instructions.md, optional skills/, tools.json)."
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent",
+      "page_updated_at": "2026-12-06T18:05:00Z",
+      "what_it_says": [
+        "Prerequisite: 'Your Azure subscription must be on the allow list for the agent optimizer. Contact your Microsoft representative to request access.'",
+        "azd route: azd >= 1.37.0 with the microsoft.foundry extension (azd ai agent optimize) and azure.ai.evaluations (azd ai eval); run: azd ai agent optimize --eval <eval> --max-candidates 2 --eval-model <eval-deployment> --optimize-model <optimization-deployment>; status/cancel/list subcommands.",
+        "Python route: azure-ai-projects>=2.5.0 AIProjectClient.agents.begin_create_optimization_job / get_optimization_job / list_optimization_candidates; .NET: AgentAdministrationClient.GetAgentOptimizationJobs().",
+        "A job with two candidates can take 15 to 20 minutes; the sample needs a deployed optimizer-ready hosted agent, a registered dataset and evaluator."
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability",
+      "page_updated_at": "2026-12-10T01:05:00Z",
+      "what_it_says": [
+        "Region availability list for hosted agents includes 'East US 2' (31 regions listed, Norway East among them).",
+        "Combined with the overview page ('all regions where hosted agents are available, except Norway East'), East US 2 is a documented hosted-agent-optimization region."
+      ]
+    }
+  ],
+  "cli": {
+    "azd_version": "1.40.1",
+    "azd_extensions_installed": {
+      "microsoft.foundry": "1.3.0",
+      "azure.ai.agents": "1.3.0",
+      "azure.ai.evaluations": "1.0.0-beta.2"
+    },
+    "azd_ai_agent_optimize_help": "exists; subcommands apply, cancel, deploy, download, list, status; flags include --max-candidates (>=1), --optimize-model (required), --eval-model, --dataset, --evaluator, --no-wait, -p/--project-endpoint",
+    "extensions_installed_by_this_check": [],
+    "azd_ai_agent_optimize_list": {
+      "command": "azd ai agent optimize list -p <project-endpoint> --no-prompt -o json",
+      "attempts": 2,
+      "exit_code": 1,
+      "error": "ERROR: failed to list optimization jobs: HTTP request failed: AzureDeveloperCLICredential: exit status 1. To troubleshoot, visit https://aka.ms/azsdk/go/identity/troubleshoot#azd",
+      "note": "azd auth is configured to use the Azure CLI (auth.useAzCliAuth=true); the az CLI token call was slow in this session (a 10 s AzureCliCredential call timed out once), which is the likely cause. The CLI route was not needed: the same service was reached over REST with one Azure CLI token."
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path_template": "<project-endpoint>/agents?api-version=v1",
+      "status": 200,
+      "request_id": "b57eae8e-594a-4782-a3be-d25251b17628",
+      "body_excerpt": "{\n  \"data\": [],\n  \"has_more\": false,\n  \"object\": \"list\"\n}"
+    },
+    {
+      "method": "GET",
+      "path_template": "<project-endpoint>/agent_optimization_jobs?api-version=v1&limit=5",
+      "status": 200,
+      "request_id": "792795f1-ef41-4348-a8b1-2bc6299c8125",
+      "body_excerpt": "{\"data\":[],\"has_more\":false}"
+    },
+    {
+      "method": "POST",
+      "path_template": "<project-endpoint>/agent_optimization_jobs:estimate?api-version=v1",
+      "status": 200,
+      "request_id": "d15d1821-ec8e-448c-b0c1-911bbaf4fb60",
+      "note": "Estimate endpoint (azure-ai-projects 2.12.0 agents.estimate_optimization_job): 'Estimates validation-set rows, per-stage model call volumes, and cost bands without submitting the job.' Not a mutation. Target agent name deliberately nonexistent; optimization model gpt-5 (not deployed in project).",
+      "request_body": {
+        "target_configuration": {
+          "type": "foundry_agent",
+          "name": "hc1-probe-nonexistent-agent"
+        },
+        "optimization_model_configuration": {
+          "model": "gpt-5"
+        },
+        "optimization_configuration": {
+          "type": "agent_optimization",
+          "evaluation_configuration": {
+            "training_set": {
+              "type": "target_completion",
+              "source": {
+                "type": "inline",
+                "test_cases": [
+                  {
+                    "query": "What is 2+2?",
+                    "ground_truth": "4"
+                  }
+                ]
+              }
+            },
+            "evaluators": [
+              {
+                "name": "builtin.task_completion"
+              }
+            ],
+            "evaluation_model": {
+              "model": "gpt-6-astra"
+            }
+          },
+          "candidate_search_configuration": {
+            "max_candidates": 1
+          },
+          "baseline_agent_configuration": {
+            "system_prompt": "You are a helpful assistant.",
+            "current_model": "gpt-6-astra"
+          },
+          "agent_optimization_space": {
+            "target_attributes": [
+              "instructions"
+            ]
+          }
+        }
+      },
+      "body_excerpt": "{\"call_counts\":{\"agent\":{\"low\":2.0,\"typical\":14.399999999999999,\"ceiling\":48.0},\"evaluation\":{\"low\":2.0,\"typical\":14.399999999999999,\"ceiling\":48.0},\"optimization\":{\"low\":0.0,\"typical\":1.5,\"ceiling\":5.0}},\"cost\":{\"currency\":\"USD\",\"total\":{\"low\":0.152,\"typical\":1.1356499999999998,\"ceiling\":3.7855},\"by_stage\":{\"agent\":{\"low\":0.08,\"typical\":0.576,\"ceiling\":1.92},\"evaluation\":{\"low\":0.072,\"typical\":0.5183999999999999,\"ceiling\":1.7279999999999998},\"optimization\":{\"low\":0.0,\"typical\":0.04125,\"ceiling\":0.1375}}},\"prices_as_of\":1795651200}"
+    },
+    {
+      "method": "POST",
+      "path_template": "<project-endpoint>/agent_optimization_jobs?api-version=v1",
+      "status": 400,
+      "sent_at": "2026-12-14T06:11:32Z",
+      "request_id": "2f381fb6-11d5-4b6a-a37f-2045c03f43c0",
+      "note": "Create-job probe with a deliberately nonexistent target agent (no hosted agent exists in the project) and max_candidates=1; one inline test case. Counted as 1 mutation attempt.",
+      "body_excerpt": "{\"error\":{\"code\":\"agent_not_found\",\"message\":\"Agent 'hc1-probe-nonexistent-agent' does not exist.\"}}"
+    }
+  ],
+  "created_resources": [],
+  "conclusion": "AVAILABLE (API access): the Agent Optimizer job API in the East US 2 build project answers GET list 200, POST :estimate 200 with a cost band, and POST create reaches business validation (400 agent_not_found) instead of a 403/feature-not-enabled or allow-list rejection. NOT YET PROVEN: an accepted hosted-agent optimization job. The project has no hosted agents (GET /agents returns an empty list) and no deployment of an optimizer-supported optimization model (gpt-5/5.1/5.2/5.4/5.5, DeepSeek-V4-Pro, DeepSeek-V3.2); the only deployments are gpt-6-astra, gpt-oss-120b and a MAI-Code fine-tune. Docs: hosted-agent optimization is available in every hosted-agent region except Norway East, and East US 2 is a hosted-agent region; the quickstart says the subscription must be on the agent-optimizer allow list.",
+  "mutations": 1,
+  "paid_operations": 0,
+  "project_region": "eastus2",
+  "deployments": {
+    "command": "az cognitiveservices account deployment list -g <redacted> -n <redacted> --subscription <redacted> -o json",
+    "exit_code": 0,
+    "count": 3,
+    "items": [
+      {
+        "name": "gpt-6-astra",
+        "model": "gpt-6-astra",
+        "version": "2026-09-03",
+        "format": "OpenAI",
+        "sku": "GlobalStandard",
+        "state": "Succeeded"
+      },
+      {
+        "name": "fsi-lab00-oss120b-b77a",
+        "model": "gpt-oss-120b",
+        "version": "1",
+        "format": "OpenAI-OSS",
+        "sku": "GlobalStandard",
+        "state": "Succeeded"
+      },
+      {
+        "name": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b",
+        "model": "MAI-Code-1.1-Flash-2026-09-15.ft-e2c79e98a86149efbf52a1795260b782-fsi-lab04-rft-t75-retry1",
+        "version": "1",
+        "format": "Microsoft",
+        "sku": "GlobalStandard",
+        "state": "Succeeded"
+      }
+    ],
+    "optimizer_supported_optimization_models_present": []
+  },
+  "sdk_reference": {
+    "package": "azure-ai-projects 2.12.0 (wheel downloaded to a temp folder and read only; not installed into .venv)",
+    "routes": [
+      "POST /agent_optimization_jobs",
+      "POST /agent_optimization_jobs:estimate",
+      "GET /agent_optimization_jobs",
+      "GET /agent_optimization_jobs/{jobId}",
+      "POST /agent_optimization_jobs/{jobId}:cancel",
+      "GET /agent_optimization_jobs/{jobId}/candidates",
+      "POST /agent_optimization_jobs/{jobId}/candidates/{candidateId}:promote"
+    ],
+    "api_version": "v1",
+    "feature_header": "none required by the SDK request builders for optimization jobs"
+  },
+  "not_checked": [
+    "An accepted (queued) optimization job on a real hosted agent: needs an optimizer-ready Responses-protocol hosted agent and a gpt-5-family or DeepSeek optimization-model deployment, neither of which exists; creating them is beyond a trivial probe.",
+    "Whether the allow-list is enforced later than input validation (the create probe failed on agent lookup first, so a later allow-list check cannot be ruled out).",
+    "Portal Optimize tab and Foundry Toolkit routes."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "chosen_at": "2026-12-11T18:29:26+00:00",
+  "reason": "F339 independent audit: make HTTP attempts explicit; requery all300 on both models, not accuracy-based selection",
+  "transport_policy": {
+    "sdk_max_retries": 0,
+    "model_output_parser_500_consumes_attempt": true,
+    "max_429_retries_per_model_attempt": 8,
+    "max_retry_after_seconds": 60,
+    "request_pacing_seconds": 0.1,
+    "concurrency": 2,
+    "uncertain_transport_outcome": "save and fail closed; no automatic replay"
+  },
+  "transport_policy_sha256": "006c9351150674457fff5340d7c9b18e0fe4884f32b30023c321a7d3d9573ca1"
+}

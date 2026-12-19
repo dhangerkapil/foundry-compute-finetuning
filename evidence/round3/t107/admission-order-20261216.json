@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "task": "T107",
+  "finding": "F999",
+  "recorded_at": "2026-12-16T05:27:54.985977+00:00",
+  "kind": "deterministic-admission-order",
+  "priority": [
+    "a-extract",
+    "a-code",
+    "b-extract",
+    "b-code"
+  ],
+  "scope_check": {
+    "same_subscription": true,
+    "same_tenant": true,
+    "same_region": true,
+    "same_account": false
+  },
+  "scope_implementation": {
+    "path": "harness/fsi_ft/readiness.py",
+    "sha256": "aef76c399db3efce0cc2fceb5ec1a0450573f543dcccc5a7fc7cda5c25512789"
+  },
+  "quota_observation_reference": {
+    "path": "evidence/round3/t107/q168-developer-usage.json",
+    "sha256": "959f5870124d8453f4c8145358dff814781fc35c93e48b56de0310632d1bf76a"
+  },
+  "quota_limit_at_observation": 1000,
+  "current_free_quota": "Unmeasured after completed B-host cleanup; fresh GET required before A-code admission.",
+  "operations": [
+    {
+      "operation": "a-extract-e3-t107",
+      "specification_reference": {
+        "path": "evidence/round3/measurement-hosts/a-extract-e3-t107/spec.json",
+        "sha256": "6c62858ef41a13bd21ec6744b1a4345c8fe54c00b1bcff949a62b982941357c9"
+      },
+      "capacity": 200,
+      "lifetime_seconds": 14400,
+      "latest_admission_utc": "2026-12-16T13:10:00+00:00",
+      "latest_delete_by_utc": "2026-12-16T17:10:00+00:00"
+    },
+    {
+      "operation": "a-code-e3-t107",
+      "specification_reference": {
+        "path": "evidence/round3/measurement-hosts/a-code-e3-t107/spec.json",
+        "sha256": "be656b67584460dc8fd75631757ee9d436a130b13eb7fa3156a59145ce3f0e26"
+      },
+      "capacity": 1000,
+      "lifetime_seconds": 15000,
+      "latest_admission_utc": "2026-12-16T13:00:00+00:00",
+      "latest_delete_by_utc": "2026-12-16T17:10:00+00:00"
+    },
+    {
+      "operation": "b-extract-e2-t107",
+      "specification_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e2-t107/spec.json",
+        "sha256": "0235c66f7fc2a7b491a9de417b51ef2ab3f9362d14947dd15f98876295980827"
+      },
+      "capacity": 200,
+      "lifetime_seconds": 21600,
+      "latest_admission_utc": "2026-12-16T11:10:00+00:00",
+      "latest_delete_by_utc": "2026-12-16T17:10:00+00:00"
+    },
+    {
+      "operation": "b-extract-e1-t107",
+      "specification_reference": {
+        "path": "evidence/round3/measurement-hosts/b-extract-e1-t107/spec.json",
+        "sha256": "7438bc78bcf848432b7bcfc564d964031da35fa03d04a79747f8ae9f98fb1030"
+      },
+      "capacity": 200,
+      "lifetime_seconds": 5400,
+      "latest_admission_utc": "2026-12-16T15:40:00+00:00",
+      "latest_delete_by_utc": "2026-12-16T17:10:00+00:00"
+    },
+    {
+      "operation": "b-code-e1-t107",
+      "specification_reference": {
+        "path": "evidence/round3/measurement-hosts/b-code-e1-t107/spec.json",
+        "sha256": "c6712f00f23dc5158a80ad38e5db0b589639c2ec7e8f72a7642642815c57a898"
+      },
+      "capacity": 200,
+      "lifetime_seconds": 18000,
+      "latest_admission_utc": "2026-12-16T12:10:00+00:00",
+      "latest_delete_by_utc": "2026-12-16T17:10:00+00:00"
+    }
+  ],
+  "order": [
+    "A-extract e3 after passed and committed Q170 verification, with three durable slots.",
+    "A-code e3 after A-extract cleanup and a fresh regional usage GET confirming1,000 free; admit by 13:00 UTC.",
+    "B-extract complete remaining grid, only if all unchanged bounds and job slots fit without delaying either A pack.",
+    "B-code complete remaining grid, only after higher-priority pack disposition and if all unchanged bounds fit."
+  ],
+  "full_bound_example": {
+    "basis": "Illustrative schedule, not observed admission or measured latency.",
+    "a_extract_admission_utc": "2026-12-16T05:40:00+00:00",
+    "a_extract_cleanup_by_utc": "2026-12-16T09:40:00+00:00",
+    "a_code_cleanup_by_utc": "2026-12-16T13:50:00+00:00",
+    "anticipated_incomplete_packs": [
+      "b-extract",
+      "b-code"
+    ],
+    "missed_cutoffs": [
+      "b-extract e2 11:10UTC",
+      "b-code e1 12:10UTC",
+      "b-code e3 full candidate 13:00UTC"
+    ]
+  },
+  "early_cleanup_rule": "Use confirmed actual cleanup to test for an earlier admissible window. Do not assume early completion, reduce a frozen bound, or admit a lower-priority operation that delays an A pack. Do not run B-extract e1 alone once e2 is inadmissible.",
+  "final_disposition_rule": "Record each missed cutoff and incomplete grid as not completed (time-boxed), with no selected model. These are anticipated dispositions until the cutoff is observed.",
+  "job_slot_limit": 6,
+  "slots_per_live_continuation": 3,
+  "cloud_calls": 0,
+  "cloud_mutations": 0,
+  "heldout_opened": false,
+  "selection_performed": false
+}

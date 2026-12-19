@@ -1,0 +1,59 @@
+{
+  "task": "T97",
+  "step": "C4 final inventory (after cleanup, post2: after file and eval deletion)",
+  "at": "2026-12-18T02:36:00Z",
+  "collected": {
+    "start": "2026-12-18T02:36:00Z",
+    "last_listing_written": "2026-12-18T02:37:07Z",
+    "source": "outputs/t97/inventory/post2/summary.json (git-ignored)"
+  },
+  "ACC-1": {
+    "deployments": [
+      "gpt-6-astra :: Succeeded",
+      "gpt-6.3-astra :: Succeeded"
+    ],
+    "managed_compute_targets": 0,
+    "adapter_deployments_account_scope": 0,
+    "projects": 1,
+    "hosted_agents": 0,
+    "registered_fine_tuned_models": {
+      "total": 18,
+      "round3": 0,
+      "kept_by_C2": 18
+    },
+    "files": 0,
+    "evaluations": 0,
+    "assistants_classic": 0,
+    "fine_tuning_jobs": {
+      "total": 59,
+      "non_terminal": 0,
+      "note": "job records are terminal history (succeeded/failed/cancelled); no delete operation is used"
+    },
+    "rle_environments": {
+      "versions": 3,
+      "names": [
+        "fsi_desk 1.0.0",
+        "fsi_desk 1.1.0",
+        "fsi_desk 1.1.1"
+      ],
+      "disposition": "retained-registered (keep list): the CLI extension used offers no delete command for environment versions (whether the service API can delete them is UNVERIFIED); both source image registries are deleted (RESOURCES.md rows 807 and 876); whether a version could still run is UNVERIFIED"
+    }
+  },
+  "ACC-2": {
+    "exists": false,
+    "soft_deleted": false
+  },
+  "tagged_workshop_fsi_ft": 0,
+  "keep_list": [
+    "gpt-6.3-astra and gpt-6-astra deployments (O72)",
+    "ACC-1 and PRJ-1",
+    "registered non-round-3 models cited by pages (C2)",
+    "RL environment registrations fsi_desk 1.0.0, 1.1.0 and 1.1.1 (no delete command in the CLI extension used; source registries deleted; future execution UNVERIFIED)"
+  ],
+  "note": "Raw listings stay in the git-ignored outputs/t97/inventory/.",
+  "deleted_in_T97_C4": {
+    "files": 56,
+    "evaluations": 88,
+    "receipts": "outputs/t97/inventory/c4/delete-receipts.json (git-ignored)"
+  }
+}

@@ -1,0 +1,5016 @@
+{
+  "task": "T82",
+  "pack": "a-extract",
+  "split": "round3 val",
+  "model": "gpt-oss-20b (untuned)",
+  "serving": "Managed Compute, bounded deployment fsi-lab01-r3base-82b",
+  "options": {
+    "max_completion_tokens": 16384
+  },
+  "started": "2026-12-13T09:18:15+00:00",
+  "finished": "2026-12-13T09:29:39+00:00",
+  "build": {
+    "generator_version": "1.7.8",
+    "val_jsonl_sha256": "19c382f13e4ddb160d975ddb1d980ff0f33b90d6b159bda9515ab4594a20cb4d",
+    "manifest_val_jsonl_sha256": "19c382f13e4ddb160d975ddb1d980ff0f33b90d6b159bda9515ab4594a20cb4d",
+    "val_commit": "3a003f0362605e9ba1c73e85aaf69ab2b1e174ba",
+    "val_uncommitted": false
+  },
+  "rescored": {
+    "at": "2026-12-13T16:03:04+00:00",
+    "by": "labs.round3.rescore_base (cached completions, no cloud calls)",
+    "scorer": "labs/round3/score.py: invalid output or a missing or non-list field scores 0 row F1, even against an empty gold list (F531)",
+    "unmatched": []
+  },
+  "items": 300,
+  "errors": 0,
+  "schema_valid_share": 0.9167,
+  "overall": {
+    "n": 300,
+    "parsed_share": 0.94,
+    "record_exact": 0.1733,
+    "field_f1": 0.8329,
+    "field_precision": 0.8426,
+    "field_recall": 0.8271,
+    "value_f1": 0.8281,
+    "rows_f1": {
+      "consistency": 0.4941,
+      "status_timeline": 0.8853,
+      "transactions": 0.0843
+    }
+  },
+  "overall_excluding_errors": {
+    "n": 300,
+    "parsed_share": 0.94,
+    "record_exact": 0.1733,
+    "field_f1": 0.8329,
+    "field_precision": 0.8426,
+    "field_recall": 0.8271,
+    "value_f1": 0.8281,
+    "rows_f1": {
+      "consistency": 0.4941,
+      "status_timeline": 0.8853,
+      "transactions": 0.0843
+    }
+  },
+  "by_subtask": {
+    "descriptor": {
+      "n": 45,
+      "parsed_share": 1.0,
+      "record_exact": 0.1778,
+      "field_f1": 0.8422,
+      "field_precision": 0.8422,
+      "field_recall": 0.8422,
+      "value_f1": 0.8422
+    },
+    "dispute": {
+      "n": 135,
+      "parsed_share": 0.8740740740740741,
+      "record_exact": 0.0148,
+      "field_f1": 0.7422,
+      "field_precision": 0.7411,
+      "field_recall": 0.7477,
+      "value_f1": 0.7475,
+      "rows_f1": {
+        "consistency": 0.4,
+        "transactions": 0.0843
+      }
+    },
+    "settlement": {
+      "n": 120,
+      "parsed_share": 0.9916666666666667,
+      "record_exact": 0.35,
+      "field_f1": 0.9315,
+      "field_precision": 0.9569,
+      "field_recall": 0.9107,
+      "value_f1": 0.9136,
+      "rows_f1": {
+        "consistency": 0.6,
+        "status_timeline": 0.8853
+      }
+    }
+  },
+  "per_item": [
+    {
+      "id": "a-extract-r3val-0000",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2390,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8148148148148148,
+      "field_recall": 0.8148148148148148,
+      "field_f1": 0.8148148148148148,
+      "value_f1": 0.8518518518518519,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0001",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2029,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7073170731707317,
+      "field_recall": 0.8055555555555556,
+      "field_f1": 0.7532467532467532,
+      "value_f1": 0.6341463414634146,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0002",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 831,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0003",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2234,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0004",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2794,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7966101694915254,
+      "field_recall": 0.7966101694915254,
+      "field_f1": 0.7966101694915254,
+      "value_f1": 0.78125,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0005",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2360,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9,
+      "field_f1": 0.9473684210526316,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0006",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1863,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8837209302325582,
+      "field_f1": 0.9382716049382717,
+      "value_f1": 0.888888888888889,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0007",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2017,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7,
+      "field_recall": 0.7,
+      "field_f1": 0.7,
+      "value_f1": 0.7
+    },
+    {
+      "id": "a-extract-r3val-0008",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2281,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9038461538461539,
+      "field_f1": 0.9494949494949495,
+      "value_f1": 0.9152542372881356,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0009",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1484,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0010",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1916,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.9166666666666666,
+      "field_f1": 0.9166666666666666,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0011",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1330,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0012",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1986,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.8518518518518519,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0013",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 730,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.5,
+      "field_recall": 0.5,
+      "field_f1": 0.5,
+      "value_f1": 0.5
+    },
+    {
+      "id": "a-extract-r3val-0014",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2234,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0015",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4223,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8181818181818182,
+      "field_recall": 0.8181818181818182,
+      "field_f1": 0.8181818181818182,
+      "value_f1": 0.8780487804878049,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0016",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2618,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8627450980392157,
+      "field_recall": 0.9565217391304348,
+      "field_f1": 0.9072164948453608,
+      "value_f1": 0.8524590163934426,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0017",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1849,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9183673469387755,
+      "field_recall": 0.9183673469387755,
+      "field_f1": 0.9183673469387755,
+      "value_f1": 0.9285714285714286,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0018",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2020,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.975609756097561,
+      "field_recall": 0.975609756097561,
+      "field_f1": 0.975609756097561,
+      "value_f1": 0.9565217391304348,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0019",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2033,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0020",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1740,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0021",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1939,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0022",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2673,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8717948717948718,
+      "field_recall": 0.8717948717948718,
+      "field_f1": 0.8717948717948718,
+      "value_f1": 0.8571428571428571,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0023",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1849,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0024",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2753,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9761904761904762,
+      "field_recall": 0.6949152542372882,
+      "field_f1": 0.8118811881188118,
+      "value_f1": 0.6984126984126985,
+      "rows_f1": {
+        "status_timeline": 0.6666666666666666,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0025",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2880,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0026",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 9807,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0027",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2444,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8936170212765957,
+      "field_f1": 0.9438202247191011,
+      "value_f1": 0.9019607843137255,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0028",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1252,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0029",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2145,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.8611111111111112,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0030",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 757,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0031",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1922,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9069767441860465,
+      "field_recall": 0.8125,
+      "field_f1": 0.8571428571428572,
+      "value_f1": 0.7924528301886793,
+      "rows_f1": {
+        "status_timeline": 0.6666666666666666,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0032",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3403,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0033",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3516,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9027777777777778,
+      "field_recall": 0.9027777777777778,
+      "field_f1": 0.9027777777777778,
+      "value_f1": 0.8611111111111112,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0034",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3257,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9782608695652174,
+      "field_recall": 0.9782608695652174,
+      "field_f1": 0.9782608695652174,
+      "value_f1": 0.9615384615384616,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0035",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2407,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.6078431372549019,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.7126436781609194,
+      "value_f1": 0.6666666666666666,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0036",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2726,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9545454545454546,
+      "field_recall": 0.6666666666666666,
+      "field_f1": 0.7850467289719627,
+      "value_f1": 0.6956521739130435,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0037",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1608,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.8048780487804879,
+      "field_f1": 0.8571428571428571,
+      "value_f1": 0.8292682926829269,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0038",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 799,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0039",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 771,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0040",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2018,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.803921568627451,
+      "field_recall": 0.7735849056603774,
+      "field_f1": 0.7884615384615384,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0041",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1517,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8536585365853658,
+      "field_recall": 0.8536585365853658,
+      "field_f1": 0.8536585365853658,
+      "value_f1": 0.8695652173913043,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0042",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3780,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.796875,
+      "field_recall": 0.85,
+      "field_f1": 0.8225806451612903,
+      "value_f1": 0.7142857142857142,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0043",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 691,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0044",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1598,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9090909090909091,
+      "field_recall": 0.7843137254901961,
+      "field_f1": 0.8421052631578948,
+      "value_f1": 0.8474576271186441,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0045",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2625,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0046",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 536,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0047",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2414,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0048",
+      "subtask": "settlement",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2825,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8478260869565217,
+      "field_recall": 0.8478260869565217,
+      "field_f1": 0.8478260869565218,
+      "value_f1": 0.8076923076923077,
+      "rows_f1": {
+        "status_timeline": 0.25,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0049",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2038,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7906976744186046,
+      "field_recall": 0.8292682926829268,
+      "field_f1": 0.8095238095238095,
+      "value_f1": 0.7916666666666667,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0050",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1813,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.9444444444444444,
+      "field_f1": 0.9444444444444444,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0051",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 4138,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0052",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1565,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.9166666666666666,
+      "field_f1": 0.9166666666666666,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0053",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2047,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0054",
+      "subtask": "settlement",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1972,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9565217391304348,
+      "field_recall": 0.8627450980392157,
+      "field_f1": 0.9072164948453608,
+      "value_f1": 0.847457627118644,
+      "rows_f1": {
+        "status_timeline": 0.3333333333333333,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0055",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4213,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7383177570093458,
+      "field_recall": 0.8777777777777778,
+      "field_f1": 0.8020304568527918,
+      "value_f1": 0.7102803738317757,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0056",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 5518,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0057",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1151,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0058",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2684,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8536585365853658,
+      "field_recall": 0.8536585365853658,
+      "field_f1": 0.8536585365853658,
+      "value_f1": 0.8695652173913043,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0059",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 428,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0060",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1769,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.8611111111111112,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0061",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1301,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0062",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1437,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0063",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1560,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8048780487804879,
+      "field_recall": 0.8048780487804879,
+      "field_f1": 0.8048780487804877,
+      "value_f1": 0.782608695652174,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0064",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3751,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9649122807017544,
+      "field_f1": 0.9821428571428572,
+      "value_f1": 0.9722222222222222,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0065",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2742,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7532467532467533,
+      "field_recall": 0.7532467532467533,
+      "field_f1": 0.7532467532467532,
+      "value_f1": 0.8048780487804877,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0066",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6333,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9629629629629629,
+      "field_recall": 0.9629629629629629,
+      "field_f1": 0.9629629629629629,
+      "value_f1": 0.9814814814814815,
+      "rows_f1": {
+        "transactions": 0.8000000000000002,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0067",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4407,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9322033898305084,
+      "field_recall": 0.9322033898305084,
+      "field_f1": 0.9322033898305084,
+      "value_f1": 0.90625,
+      "rows_f1": {
+        "transactions": 0.5,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0068",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 433,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0069",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3464,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9830508474576272,
+      "field_recall": 0.9830508474576272,
+      "field_f1": 0.9830508474576272,
+      "value_f1": 0.96875,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0070",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 558,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0071",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1031,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0072",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1341,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.8611111111111112,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0073",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 637,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0074",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2122,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8478260869565217,
+      "field_recall": 0.8478260869565217,
+      "field_f1": 0.8478260869565218,
+      "value_f1": 0.7857142857142857,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0075",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2237,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8409090909090909,
+      "field_recall": 0.9024390243902439,
+      "field_f1": 0.8705882352941177,
+      "value_f1": 0.8163265306122449,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0076",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2311,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8421052631578947,
+      "field_recall": 0.7441860465116279,
+      "field_f1": 0.7901234567901234,
+      "value_f1": 0.7111111111111111,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0077",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 627,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0078",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2378,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0079",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1843,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8043478260869565,
+      "field_recall": 0.8043478260869565,
+      "field_f1": 0.8043478260869565,
+      "value_f1": 0.8214285714285714,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0080",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2562,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9111111111111111,
+      "field_f1": 0.9534883720930233,
+      "value_f1": 0.9361702127659575,
+      "rows_f1": {
+        "status_timeline": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0081",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2189,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0082",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3189,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8703703703703703,
+      "field_recall": 0.8703703703703703,
+      "field_f1": 0.8703703703703703,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0083",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4360,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8333333333333334,
+      "field_recall": 0.8333333333333334,
+      "field_f1": 0.8333333333333334,
+      "value_f1": 0.8518518518518519,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0084",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1672,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0085",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1506,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0086",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2254,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9107142857142857,
+      "field_f1": 0.9532710280373832,
+      "value_f1": 0.923076923076923,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0087",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1860,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0088",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5847,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8777777777777778,
+      "field_recall": 0.8777777777777778,
+      "field_f1": 0.8777777777777779,
+      "value_f1": 0.9777777777777777,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0089",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2828,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8703703703703703,
+      "field_recall": 0.8703703703703703,
+      "field_f1": 0.8703703703703703,
+      "value_f1": 0.8518518518518519,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0090",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2312,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9130434782608695,
+      "field_recall": 0.9130434782608695,
+      "field_f1": 0.9130434782608695,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0091",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3454,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.96,
+      "field_recall": 0.9230769230769231,
+      "field_f1": 0.9411764705882353,
+      "value_f1": 0.9090909090909091,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0092",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 4124,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0093",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4031,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7166666666666667,
+      "field_recall": 0.7962962962962963,
+      "field_f1": 0.7543859649122806,
+      "value_f1": 0.7666666666666667,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0094",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 439,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0095",
+      "subtask": "settlement",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1696,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0096",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1480,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0097",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2187,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8333333333333334,
+      "field_recall": 0.8333333333333334,
+      "field_f1": 0.8333333333333334,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0098",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1559,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.8611111111111112,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0099",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2711,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8055555555555556,
+      "field_recall": 0.8055555555555556,
+      "field_f1": 0.8055555555555556,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0100",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1297,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7073170731707317,
+      "field_recall": 0.8055555555555556,
+      "field_f1": 0.7532467532467532,
+      "value_f1": 0.7804878048780488,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0101",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3492,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8333333333333334,
+      "field_recall": 0.8333333333333334,
+      "field_f1": 0.8333333333333334,
+      "value_f1": 0.8148148148148148,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0102",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2258,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.6829268292682927,
+      "field_recall": 0.7777777777777778,
+      "field_f1": 0.7272727272727273,
+      "value_f1": 0.7317073170731708,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0103",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3980,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8813559322033898,
+      "field_recall": 0.5777777777777777,
+      "field_f1": 0.6979865771812079,
+      "value_f1": 0.6493506493506493,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0104",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 722,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0105",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3151,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9047619047619048,
+      "field_recall": 0.8260869565217391,
+      "field_f1": 0.8636363636363636,
+      "value_f1": 0.8571428571428572,
+      "rows_f1": {
+        "status_timeline": 0.5714285714285715,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0106",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 744,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.5,
+      "field_recall": 0.5,
+      "field_f1": 0.5,
+      "value_f1": 0.5
+    },
+    {
+      "id": "a-extract-r3val-0107",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5161,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8780487804878049,
+      "field_recall": 0.935064935064935,
+      "field_f1": 0.9056603773584906,
+      "value_f1": 0.8965517241379309,
+      "rows_f1": {
+        "transactions": 0.6666666666666666,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0108",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1587,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8478260869565217,
+      "field_recall": 0.9285714285714286,
+      "field_f1": 0.8863636363636365,
+      "value_f1": 0.8461538461538461,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0109",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 4120,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0110",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2642,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0111",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1812,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8135593220338984,
+      "field_f1": 0.8495575221238938,
+      "value_f1": 0.847457627118644,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0112",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2158,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9555555555555556,
+      "field_recall": 0.9555555555555556,
+      "field_f1": 0.9555555555555556,
+      "value_f1": 0.96,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0113",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2787,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9583333333333334,
+      "field_recall": 0.8214285714285714,
+      "field_f1": 0.8846153846153847,
+      "value_f1": 0.8181818181818181,
+      "rows_f1": {
+        "status_timeline": 0.6666666666666666,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0114",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2668,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0115",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1681,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.8292682926829268,
+      "field_f1": 0.883116883116883,
+      "value_f1": 0.878048780487805,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0116",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1097,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0117",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6132,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8333333333333334,
+      "field_recall": 0.8333333333333334,
+      "field_f1": 0.8333333333333334,
+      "value_f1": 0.7777777777777778,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0118",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3113,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9130434782608695,
+      "field_recall": 0.9130434782608695,
+      "field_f1": 0.9130434782608695,
+      "value_f1": 0.9230769230769231,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0119",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1145,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7,
+      "field_recall": 0.7,
+      "field_f1": 0.7,
+      "value_f1": 0.7
+    },
+    {
+      "id": "a-extract-r3val-0120",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2442,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.9444444444444444,
+      "field_f1": 0.9444444444444444,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0121",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3263,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.5390625,
+      "field_recall": 0.6388888888888888,
+      "field_f1": 0.5847457627118644,
+      "value_f1": 0.609375,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0122",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1649,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7,
+      "field_recall": 0.7,
+      "field_f1": 0.7,
+      "value_f1": 0.7
+    },
+    {
+      "id": "a-extract-r3val-0123",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2834,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9795918367346939,
+      "field_recall": 0.7868852459016393,
+      "field_f1": 0.8727272727272727,
+      "value_f1": 0.8055555555555556,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0124",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1446,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8780487804878049,
+      "field_recall": 0.8780487804878049,
+      "field_f1": 0.8780487804878049,
+      "value_f1": 0.9130434782608695,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0125",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1733,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0126",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2884,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.7777777777777778,
+      "field_f1": 0.8750000000000001,
+      "value_f1": 0.7931034482758621,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0127",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1546,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8478260869565217,
+      "field_recall": 0.9512195121951219,
+      "field_f1": 0.8965517241379309,
+      "value_f1": 0.8235294117647057,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0128",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1742,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0129",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1796,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7962962962962963,
+      "field_recall": 0.7962962962962963,
+      "field_f1": 0.7962962962962963,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0130",
+      "subtask": "settlement",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3059,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9111111111111111,
+      "field_recall": 0.9111111111111111,
+      "field_f1": 0.9111111111111111,
+      "value_f1": 0.96,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0131",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3180,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0132",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1496,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7073170731707317,
+      "field_recall": 0.8055555555555556,
+      "field_f1": 0.7532467532467532,
+      "value_f1": 0.7317073170731708,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0133",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2342,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0134",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1344,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0135",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1739,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9230769230769231,
+      "field_recall": 0.9230769230769231,
+      "field_f1": 0.9230769230769231,
+      "value_f1": 0.9047619047619048,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0136",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2194,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9565217391304348,
+      "field_recall": 0.9565217391304348,
+      "field_f1": 0.9565217391304348,
+      "value_f1": 0.9615384615384616,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0137",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1302,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0138",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3943,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0139",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2060,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7391304347826086,
+      "field_recall": 0.8292682926829268,
+      "field_f1": 0.7816091954022988,
+      "value_f1": 0.8235294117647057,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0140",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2769,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.9259259259259259,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0141",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1948,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8472222222222222,
+      "field_recall": 0.8472222222222222,
+      "field_f1": 0.8472222222222222,
+      "value_f1": 0.8611111111111112,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0142",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 16384,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0143",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1011,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0144",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1543,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0145",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2337,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8837209302325582,
+      "field_recall": 0.7037037037037037,
+      "field_f1": 0.7835051546391752,
+      "value_f1": 0.6666666666666666,
+      "rows_f1": {
+        "status_timeline": 0.8,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0146",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2305,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.98,
+      "field_recall": 0.98,
+      "field_f1": 0.98,
+      "value_f1": 0.9666666666666667,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0147",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2443,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0148",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1832,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.9722222222222222,
+      "field_f1": 0.9722222222222222,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0149",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1526,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9130434782608695,
+      "field_recall": 0.9130434782608695,
+      "field_f1": 0.9130434782608695,
+      "value_f1": 0.9230769230769231,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0150",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2822,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.92,
+      "field_recall": 0.92,
+      "field_f1": 0.92,
+      "value_f1": 0.875,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0151",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2808,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9615384615384616,
+      "field_recall": 0.9433962264150944,
+      "field_f1": 0.9523809523809524,
+      "value_f1": 0.9253731343283583,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0152",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2664,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8863636363636364,
+      "field_f1": 0.9397590361445783,
+      "value_f1": 0.8936170212765957,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0153",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3921,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0154",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2321,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0155",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3855,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8367346938775511,
+      "field_recall": 0.9318181818181818,
+      "field_f1": 0.8817204301075268,
+      "value_f1": 0.8,
+      "rows_f1": {
+        "status_timeline": 0.3333333333333333,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0156",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2444,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7777777777777778,
+      "field_recall": 0.711864406779661,
+      "field_f1": 0.7433628318584071,
+      "value_f1": 0.7796610169491525,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0157",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2874,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9534883720930233,
+      "field_recall": 0.8913043478260869,
+      "field_f1": 0.9213483146067417,
+      "value_f1": 0.8799999999999999,
+      "rows_f1": {
+        "status_timeline": 0.5714285714285715,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0158",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1907,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.9444444444444444,
+      "field_f1": 0.9444444444444444,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0159",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1464,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.8611111111111112,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0160",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 473,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0161",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1226,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8048780487804879,
+      "field_recall": 0.9166666666666666,
+      "field_f1": 0.8571428571428571,
+      "value_f1": 0.8292682926829269,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0162",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2617,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0163",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1701,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.9019607843137255,
+      "field_f1": 0.9484536082474228,
+      "value_f1": 0.9122807017543859,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0164",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 881,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0165",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2253,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0166",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2990,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8867924528301887,
+      "field_f1": 0.9400000000000001,
+      "value_f1": 0.9180327868852458,
+      "rows_f1": {
+        "status_timeline": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0167",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3923,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.78,
+      "field_recall": 0.8666666666666667,
+      "field_f1": 0.8210526315789474,
+      "value_f1": 0.7599999999999999,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0168",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1796,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.6956521739130435,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.7804878048780488,
+      "value_f1": 0.7391304347826088,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0169",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5432,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9487179487179487,
+      "field_recall": 0.8409090909090909,
+      "field_f1": 0.891566265060241,
+      "value_f1": 0.8510638297872339,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0170",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2018,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0171",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1508,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8913043478260869,
+      "field_f1": 0.9425287356321839,
+      "value_f1": 0.8979591836734693,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0172",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1992,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.975609756097561,
+      "field_recall": 0.975609756097561,
+      "field_f1": 0.975609756097561,
+      "value_f1": 0.9545454545454546,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0173",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4433,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.864406779661017,
+      "field_recall": 0.864406779661017,
+      "field_f1": 0.864406779661017,
+      "value_f1": 0.8125,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0174",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1752,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8333333333333334,
+      "field_recall": 0.8333333333333334,
+      "field_f1": 0.8333333333333334,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0175",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1175,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0176",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5011,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.640625,
+      "field_recall": 0.7592592592592593,
+      "field_f1": 0.6949152542372882,
+      "value_f1": 0.6875,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0177",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3951,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.765625,
+      "field_recall": 0.9074074074074074,
+      "field_f1": 0.8305084745762712,
+      "value_f1": 0.8437499999999999,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0178",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3864,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.859375,
+      "field_recall": 0.9322033898305084,
+      "field_f1": 0.8943089430894309,
+      "value_f1": 0.8985507246376812,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0179",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1440,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.9722222222222222,
+      "field_f1": 0.9722222222222222,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0180",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2960,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7777777777777778,
+      "field_recall": 0.7777777777777778,
+      "field_f1": 0.7777777777777778,
+      "value_f1": 0.8148148148148148,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0181",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3826,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8846153846153846,
+      "field_recall": 0.8363636363636363,
+      "field_f1": 0.8598130841121494,
+      "value_f1": 0.8405797101449276,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0182",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2890,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9534883720930233,
+      "field_recall": 0.803921568627451,
+      "field_f1": 0.8723404255319148,
+      "value_f1": 0.793103448275862,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0183",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2032,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.975,
+      "field_recall": 0.8863636363636364,
+      "field_f1": 0.9285714285714285,
+      "value_f1": 0.9361702127659575,
+      "rows_f1": {
+        "status_timeline": 0.8,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0184",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2874,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8571428571428571,
+      "field_recall": 0.8780487804878049,
+      "field_f1": 0.8674698795180722,
+      "value_f1": 0.851063829787234,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0185",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2553,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9074074074074074,
+      "field_recall": 0.9074074074074074,
+      "field_f1": 0.9074074074074074,
+      "value_f1": 0.9629629629629629,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0186",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2935,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9259259259259259,
+      "field_recall": 0.9259259259259259,
+      "field_f1": 0.9259259259259259,
+      "value_f1": 0.9259259259259259,
+      "rows_f1": {
+        "transactions": 0.5,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0187",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5356,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0188",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2263,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8947368421052632,
+      "field_recall": 0.8947368421052632,
+      "field_f1": 0.8947368421052632,
+      "value_f1": 0.85,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0189",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2797,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0190",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1662,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9473684210526315,
+      "field_recall": 0.9473684210526315,
+      "field_f1": 0.9473684210526315,
+      "value_f1": 0.9500000000000001,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0191",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 371,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0192",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1672,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8048780487804879,
+      "field_recall": 0.8048780487804879,
+      "field_f1": 0.8048780487804877,
+      "value_f1": 0.782608695652174,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0193",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2908,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9512195121951219,
+      "field_recall": 0.9512195121951219,
+      "field_f1": 0.9512195121951219,
+      "value_f1": 0.9565217391304348,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0194",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2790,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9565217391304348,
+      "field_recall": 0.7586206896551724,
+      "field_f1": 0.8461538461538461,
+      "value_f1": 0.78125,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0195",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 988,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0196",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 355,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0197",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2943,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8780487804878049,
+      "field_recall": 0.8780487804878049,
+      "field_f1": 0.8780487804878049,
+      "value_f1": 0.8695652173913043,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0198",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4848,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8961038961038961,
+      "field_recall": 0.8961038961038961,
+      "field_f1": 0.8961038961038962,
+      "value_f1": 0.8536585365853658,
+      "rows_f1": {
+        "transactions": 0.6666666666666666,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0199",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 724,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7,
+      "field_recall": 0.7,
+      "field_f1": 0.7,
+      "value_f1": 0.7
+    },
+    {
+      "id": "a-extract-r3val-0200",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1767,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8780487804878049,
+      "field_recall": 0.8780487804878049,
+      "field_f1": 0.8780487804878049,
+      "value_f1": 0.9130434782608695,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0201",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1744,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8936170212765957,
+      "field_f1": 0.9438202247191011,
+      "value_f1": 0.9019607843137255,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0202",
+      "subtask": "settlement",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 4711,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8775510204081632,
+      "field_recall": 0.8775510204081632,
+      "field_f1": 0.8775510204081631,
+      "value_f1": 0.8275862068965517,
+      "rows_f1": {
+        "status_timeline": 0.25,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0203",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2507,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9523809523809523,
+      "field_recall": 0.851063829787234,
+      "field_f1": 0.898876404494382,
+      "value_f1": 0.8627450980392156,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0204",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3275,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0205",
+      "subtask": "settlement",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 1860,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "status_timeline": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0206",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1189,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0207",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2252,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0208",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3236,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.6206896551724138,
+      "field_recall": 0.5,
+      "field_f1": 0.5538461538461539,
+      "value_f1": 0.5523809523809524,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0209",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1775,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0210",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 844,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0211",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1962,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.9444444444444444,
+      "field_f1": 0.9444444444444444,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0212",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 622,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0213",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2065,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9743589743589743,
+      "field_recall": 0.7307692307692307,
+      "field_f1": 0.8351648351648352,
+      "value_f1": 0.7272727272727274,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0214",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 7092,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0215",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3214,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8305084745762712,
+      "field_recall": 0.8305084745762712,
+      "field_f1": 0.8305084745762712,
+      "value_f1": 0.8051948051948051,
+      "rows_f1": {
+        "status_timeline": 0.888888888888889,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0216",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1090,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0217",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2795,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9069767441860465,
+      "field_recall": 0.7647058823529411,
+      "field_f1": 0.8297872340425532,
+      "value_f1": 0.7999999999999999,
+      "rows_f1": {
+        "status_timeline": 0.8571428571428571,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0218",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 834,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7,
+      "field_recall": 0.7,
+      "field_f1": 0.7,
+      "value_f1": 0.7
+    },
+    {
+      "id": "a-extract-r3val-0219",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2473,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0220",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 6492,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0221",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3070,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7333333333333333,
+      "field_recall": 0.7333333333333333,
+      "field_f1": 0.7333333333333333,
+      "value_f1": 0.8222222222222222,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0222",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2634,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7804878048780488,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8311688311688312,
+      "value_f1": 0.8292682926829269,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0223",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1513,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7708333333333334,
+      "field_recall": 0.9024390243902439,
+      "field_f1": 0.8314606741573034,
+      "value_f1": 0.7924528301886793,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0224",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3013,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9591836734693877,
+      "field_recall": 0.9038461538461539,
+      "field_f1": 0.9306930693069307,
+      "value_f1": 0.8923076923076922,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0225",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1569,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8055555555555556,
+      "field_recall": 0.8055555555555556,
+      "field_f1": 0.8055555555555556,
+      "value_f1": 0.8333333333333334,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0226",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1467,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9591836734693877,
+      "field_recall": 0.94,
+      "field_f1": 0.9494949494949495,
+      "value_f1": 0.9206349206349206,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0227",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2432,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.868421052631579,
+      "field_recall": 0.8461538461538461,
+      "field_f1": 0.8571428571428572,
+      "value_f1": 0.8292682926829269,
+      "rows_f1": {
+        "status_timeline": 0.5,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0228",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3431,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0229",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 974,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.9722222222222222,
+      "field_f1": 0.9722222222222222,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0230",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3433,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8958333333333334,
+      "field_f1": 0.945054945054945,
+      "value_f1": 0.9056603773584906,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0231",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 879,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0232",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 830,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0233",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2438,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0234",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1900,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8611111111111112,
+      "field_recall": 0.8611111111111112,
+      "field_f1": 0.8611111111111112,
+      "value_f1": 0.7777777777777778,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0235",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2524,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9767441860465116,
+      "field_recall": 1.0,
+      "field_f1": 0.988235294117647,
+      "value_f1": 0.9787234042553191,
+      "rows_f1": {
+        "status_timeline": 0.6666666666666666,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0236",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1682,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0237",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2712,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9047619047619048,
+      "field_recall": 0.926829268292683,
+      "field_f1": 0.9156626506024096,
+      "value_f1": 0.851063829787234,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0238",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1562,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9512195121951219,
+      "field_recall": 0.9512195121951219,
+      "field_f1": 0.9512195121951219,
+      "value_f1": 0.9565217391304348,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0239",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2439,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.7666666666666667,
+      "field_f1": 0.8679245283018869,
+      "value_f1": 0.787878787878788,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0240",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1115,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8780487804878049,
+      "field_recall": 0.8780487804878049,
+      "field_f1": 0.8780487804878049,
+      "value_f1": 0.9130434782608695,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0241",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2375,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0242",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1752,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.8292682926829268,
+      "field_f1": 0.883116883116883,
+      "value_f1": 0.8292682926829269,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0243",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2405,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8472222222222222,
+      "field_recall": 0.8472222222222222,
+      "field_f1": 0.8472222222222222,
+      "value_f1": 0.8888888888888888,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0244",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1967,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.576271186440678,
+      "field_f1": 0.7157894736842105,
+      "value_f1": 0.72,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0245",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2756,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.4583333333333333,
+      "field_f1": 0.611111111111111,
+      "value_f1": 0.6296296296296297,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0246",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2719,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9222222222222223,
+      "field_recall": 0.9222222222222223,
+      "field_f1": 0.9222222222222223,
+      "value_f1": 0.9111111111111111,
+      "rows_f1": {
+        "transactions": 0.25,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0247",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1268,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.9444444444444444,
+      "field_f1": 0.9444444444444444,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0248",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 792,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0249",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2601,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9761904761904762,
+      "field_recall": 0.9761904761904762,
+      "field_f1": 0.9761904761904762,
+      "value_f1": 0.9565217391304348,
+      "rows_f1": {
+        "status_timeline": 0.3333333333333333,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0250",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2034,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0251",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1331,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.7804878048780488,
+      "field_f1": 0.8311688311688312,
+      "value_f1": 0.878048780487805,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0252",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1950,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0253",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 779,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0254",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2661,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.7804878048780488,
+      "field_f1": 0.8311688311688312,
+      "value_f1": 0.7804878048780488,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0255",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2319,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9444444444444444,
+      "field_recall": 0.9444444444444444,
+      "field_f1": 0.9444444444444444,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0256",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2319,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9565217391304348,
+      "field_recall": 0.9565217391304348,
+      "field_f1": 0.9565217391304348,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0257",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2394,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9767441860465116,
+      "field_recall": 0.8936170212765957,
+      "field_f1": 0.9333333333333332,
+      "value_f1": 0.9411764705882353,
+      "rows_f1": {
+        "status_timeline": 0.8571428571428571,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0258",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2738,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9024390243902439,
+      "field_recall": 0.9024390243902439,
+      "field_f1": 0.9024390243902439,
+      "value_f1": 0.9565217391304348,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0259",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3739,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0260",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1982,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8055555555555556,
+      "field_recall": 0.8055555555555556,
+      "field_f1": 0.8055555555555556,
+      "value_f1": 0.8333333333333334,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0261",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 456,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0262",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2731,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.875,
+      "field_recall": 0.875,
+      "field_f1": 0.875,
+      "value_f1": 0.8648648648648649,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0263",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1883,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.875,
+      "field_f1": 0.9210526315789473,
+      "value_f1": 0.9268292682926829,
+      "rows_f1": {
+        "status_timeline": 0.6666666666666666,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0264",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1918,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8913043478260869,
+      "field_f1": 0.9425287356321839,
+      "value_f1": 0.8979591836734693,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0265",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 851,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7,
+      "field_recall": 0.7,
+      "field_f1": 0.7,
+      "value_f1": 0.7
+    },
+    {
+      "id": "a-extract-r3val-0266",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3355,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9534883720930233,
+      "field_recall": 0.9534883720930233,
+      "field_f1": 0.9534883720930233,
+      "value_f1": 0.9583333333333334,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0267",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3069,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8717948717948718,
+      "field_recall": 0.8292682926829268,
+      "field_f1": 0.8500000000000001,
+      "value_f1": 0.8636363636363636,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0268",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 15914,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8053097345132744,
+      "field_recall": 0.8425925925925926,
+      "field_f1": 0.8235294117647058,
+      "value_f1": 0.8318584070796461,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0269",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1235,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0270",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1961,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0271",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2426,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9166666666666666,
+      "field_recall": 0.9166666666666666,
+      "field_f1": 0.9166666666666666,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0272",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3121,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8518518518518519,
+      "field_recall": 0.8518518518518519,
+      "field_f1": 0.8518518518518519,
+      "value_f1": 0.8518518518518519,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0273",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1819,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8,
+      "field_recall": 0.8,
+      "field_f1": 0.8000000000000002,
+      "value_f1": 0.8000000000000002
+    },
+    {
+      "id": "a-extract-r3val-0274",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 3633,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.6829268292682927,
+      "field_recall": 0.7777777777777778,
+      "field_f1": 0.7272727272727273,
+      "value_f1": 0.7317073170731708,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0275",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1452,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8780487804878049,
+      "field_recall": 0.8780487804878049,
+      "field_f1": 0.8780487804878049,
+      "value_f1": 0.8695652173913043,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0276",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1636,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9722222222222222,
+      "field_recall": 0.9722222222222222,
+      "field_f1": 0.9722222222222222,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0277",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1711,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0278",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 3453,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.5977011494252874,
+      "field_recall": 0.6753246753246753,
+      "field_f1": 0.6341463414634148,
+      "value_f1": 0.6521739130434783,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0279",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2083,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9024390243902439,
+      "field_recall": 0.9024390243902439,
+      "field_f1": 0.9024390243902439,
+      "value_f1": 0.8695652173913043,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0280",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2602,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0281",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5497,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.7924528301886793,
+      "field_f1": 0.8842105263157896,
+      "value_f1": 0.8070175438596492,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0282",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2074,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9411764705882353,
+      "field_recall": 0.8727272727272727,
+      "field_f1": 0.9056603773584905,
+      "value_f1": 0.8823529411764706,
+      "rows_f1": {
+        "status_timeline": 0.3333333333333333,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0283",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 4346,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9807692307692307,
+      "field_recall": 0.9807692307692307,
+      "field_f1": 0.9807692307692307,
+      "value_f1": 0.967741935483871,
+      "rows_f1": {
+        "status_timeline": 0.8000000000000002,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0284",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 6080,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7383177570093458,
+      "field_recall": 0.8777777777777778,
+      "field_f1": 0.8020304568527918,
+      "value_f1": 0.7289719626168225,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0285",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2680,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.7358490566037735,
+      "field_f1": 0.8478260869565216,
+      "value_f1": 0.7499999999999999,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0286",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2705,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9743589743589743,
+      "field_recall": 0.7916666666666666,
+      "field_f1": 0.8735632183908045,
+      "value_f1": 0.8400000000000001,
+      "rows_f1": {
+        "status_timeline": 0.8,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0287",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 505,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9,
+      "field_recall": 0.9,
+      "field_f1": 0.9,
+      "value_f1": 0.9
+    },
+    {
+      "id": "a-extract-r3val-0288",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5147,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7619047619047619,
+      "field_recall": 0.7619047619047619,
+      "field_f1": 0.7619047619047619,
+      "value_f1": 0.8674698795180722,
+      "rows_f1": {
+        "status_timeline": 0.3636363636363636,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0289",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1402,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.8888888888888888,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.8888888888888888,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0290",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2204,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.9555555555555556,
+      "field_recall": 0.8431372549019608,
+      "field_f1": 0.8958333333333333,
+      "value_f1": 0.8928571428571428,
+      "rows_f1": {
+        "status_timeline": 0.75,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0291",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 628,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0292",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2077,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 1.0,
+      "field_recall": 0.8888888888888888,
+      "field_f1": 0.9411764705882353,
+      "value_f1": 0.8979591836734693,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0293",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1269,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0294",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 5356,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7931034482758621,
+      "field_recall": 1.0,
+      "field_f1": 0.8846153846153846,
+      "value_f1": 0.8387096774193548,
+      "rows_f1": {
+        "status_timeline": 0.8,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0295",
+      "subtask": "descriptor",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 665,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0
+    },
+    {
+      "id": "a-extract-r3val-0296",
+      "subtask": "settlement",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 2798,
+      "parsed": true,
+      "record_exact": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "field_f1": 1.0,
+      "value_f1": 1.0,
+      "rows_f1": {
+        "status_timeline": 1.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0297",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2553,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0298",
+      "subtask": "dispute",
+      "schema_valid": true,
+      "error": null,
+      "completion_tokens": 1186,
+      "parsed": true,
+      "record_exact": 0.0,
+      "field_precision": 0.7777777777777778,
+      "field_recall": 0.7777777777777778,
+      "field_f1": 0.7777777777777778,
+      "value_f1": 0.9444444444444444,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 1.0
+      }
+    },
+    {
+      "id": "a-extract-r3val-0299",
+      "subtask": "dispute",
+      "schema_valid": false,
+      "error": null,
+      "completion_tokens": 2135,
+      "parsed": false,
+      "record_exact": 0.0,
+      "field_precision": 0.0,
+      "field_recall": 0.0,
+      "field_f1": 0.0,
+      "value_f1": 0.0,
+      "rows_f1": {
+        "transactions": 0.0,
+        "consistency": 0.0
+      }
+    }
+  ],
+  "note": "Realism check only (ROUND3-SPEC acceptance check 5). Never used to tune data, prompts, epochs or learning rates."
+}

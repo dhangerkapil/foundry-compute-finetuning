@@ -1,0 +1,881 @@
+[
+ {
+  "id": "cal-001",
+  "call": "accrual.calendars.is_business_day",
+  "args": [
+   "2025-05-01",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": false,
+  "spec": "SPEC 3.5 TARGET2 closed on 1 May"
+ },
+ {
+  "id": "cal-002",
+  "call": "accrual.calendars.is_business_day",
+  "args": [
+   "2025-05-26",
+   [
+    "TARGET2",
+    "USNY"
+   ]
+  ],
+  "kwargs": {},
+  "expected": false,
+  "spec": "SPEC 3.3 joint calendar closed when any calendar is closed"
+ },
+ {
+  "id": "cal-003",
+  "call": "accrual.calendars.is_business_day",
+  "args": [
+   "2025-11-27",
+   [
+    "USNY",
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": false,
+  "spec": "SPEC 3.3 and 3.5 Thanksgiving in a joint calendar"
+ },
+ {
+  "id": "cal-004",
+  "call": "accrual.calendars.calendars_for",
+  "args": [
+   "USD",
+   [
+    "TARGET2",
+    "USNY"
+   ]
+  ],
+  "kwargs": {},
+  "expected": [
+   "USNY",
+   "TARGET2"
+  ],
+  "spec": "SPEC 3.4 extra centres appended without duplicates"
+ },
+ {
+  "id": "cal-005",
+  "call": "accrual.calendars.calendars_for",
+  "args": [
+   "GBP"
+  ],
+  "kwargs": {},
+  "expected": [
+   "GBLO"
+  ],
+  "spec": "SPEC 3.2 GBP settles on GBLO"
+ },
+ {
+  "id": "bdc-001",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-05-31",
+   "MODIFIED_FOLLOWING",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2025-05-30",
+  "spec": "SPEC 4.3 modified following rolls back at month end"
+ },
+ {
+  "id": "bdc-002",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-05-31",
+   "FOLLOWING",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2025-06-02",
+  "spec": "SPEC 4.3 following crosses month end"
+ },
+ {
+  "id": "bdc-003",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2022-12-31",
+   "MODIFIED_FOLLOWING",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2022-12-30",
+  "spec": "SPEC 4.1 modified following at year end"
+ },
+ {
+  "id": "bdc-004",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-11-01",
+   "MODIFIED_PRECEDING",
+   [
+    "USNY"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2025-11-03",
+  "spec": "SPEC 4.1 modified preceding rolls forward at month start"
+ },
+ {
+  "id": "bdc-005",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-05-26",
+   "FOLLOWING",
+   [
+    "TARGET2",
+    "USNY"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2025-05-27",
+  "spec": "SPEC 3.3 and 4.1 joint calendar following"
+ },
+ {
+  "id": "bdc-006",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-04-19",
+   "UNADJUSTED",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2025-04-19",
+  "spec": "SPEC 4.1 unadjusted keeps a weekend date"
+ },
+ {
+  "id": "bdc-007",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-04-19",
+   "NEXT_DAY",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 4.2 unknown convention"
+ },
+ {
+  "id": "bdc-008",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2026-12-26",
+   "FOLLOWING",
+   [
+    "GBLO"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2026-12-29",
+  "spec": "SPEC 3.5 Boxing Day substitute 2026"
+ },
+ {
+  "id": "bdc-009",
+  "call": "accrual.bdc.adjust",
+  "args": [
+   "2025-04-18",
+   "MODIFIED_FOLLOWING",
+   [
+    "TARGET2"
+   ]
+  ],
+  "kwargs": {},
+  "expected": "2025-04-22",
+  "spec": "SPEC 4.1 Easter closure inside a month"
+ },
+ {
+  "id": "sch-001",
+  "call": "accrual.schedule.coupon_schedule",
+  "args": [
+   "2025-05-10",
+   "2026-09-30",
+   2,
+   "FOLLOWING",
+   [
+    "USNY"
+   ],
+   true
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accrual_start": "2025-05-10",
+    "accrual_end": "2025-09-30",
+    "payment_date": "2025-09-30",
+    "stub": true
+   },
+   {
+    "accrual_start": "2025-09-30",
+    "accrual_end": "2026-03-31",
+    "payment_date": "2026-03-31",
+    "stub": false
+   },
+   {
+    "accrual_start": "2026-03-31",
+    "accrual_end": "2026-09-30",
+    "payment_date": "2026-09-30",
+    "stub": false
+   }
+  ],
+  "spec": "SPEC 5.1 to 5.4 front stub with end-of-month roll"
+ },
+ {
+  "id": "sch-002",
+  "call": "accrual.schedule.coupon_schedule",
+  "args": [
+   "2025-02-28",
+   "2026-02-28",
+   2,
+   "MODIFIED_FOLLOWING",
+   [
+    "USNY"
+   ],
+   true
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accrual_start": "2025-02-28",
+    "accrual_end": "2025-08-31",
+    "payment_date": "2025-08-29",
+    "stub": false
+   },
+   {
+    "accrual_start": "2025-08-31",
+    "accrual_end": "2026-02-28",
+    "payment_date": "2026-02-27",
+    "stub": false
+   }
+  ],
+  "spec": "SPEC 5.2 February month end rolls to 31 August"
+ },
+ {
+  "id": "sch-003",
+  "call": "accrual.schedule.coupon_schedule",
+  "args": [
+   "2024-08-30",
+   "2026-08-30",
+   2,
+   "UNADJUSTED",
+   [
+    "TARGET2"
+   ],
+   false
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accrual_start": "2024-08-30",
+    "accrual_end": "2025-02-28",
+    "payment_date": "2025-02-28",
+    "stub": false
+   },
+   {
+    "accrual_start": "2025-02-28",
+    "accrual_end": "2025-08-30",
+    "payment_date": "2025-08-30",
+    "stub": false
+   },
+   {
+    "accrual_start": "2025-08-30",
+    "accrual_end": "2026-02-28",
+    "payment_date": "2026-02-28",
+    "stub": false
+   },
+   {
+    "accrual_start": "2026-02-28",
+    "accrual_end": "2026-08-30",
+    "payment_date": "2026-08-30",
+    "stub": false
+   }
+  ],
+  "spec": "SPEC 5.1 and 5.2 roll from maturity without drift"
+ },
+ {
+  "id": "sch-004",
+  "call": "accrual.schedule.coupon_schedule",
+  "args": [
+   "2024-09-15",
+   "2026-03-15",
+   2,
+   "FOLLOWING",
+   [
+    "TARGET2"
+   ],
+   false
+  ],
+  "kwargs": {},
+  "expected": [
+   {
+    "accrual_start": "2024-09-15",
+    "accrual_end": "2025-03-15",
+    "payment_date": "2025-03-17",
+    "stub": false
+   },
+   {
+    "accrual_start": "2025-03-15",
+    "accrual_end": "2025-09-15",
+    "payment_date": "2025-09-15",
+    "stub": false
+   },
+   {
+    "accrual_start": "2025-09-15",
+    "accrual_end": "2026-03-15",
+    "payment_date": "2026-03-16",
+    "stub": false
+   }
+  ],
+  "spec": "SPEC 5.3 and 5.5 unadjusted accrual, adjusted payment"
+ },
+ {
+  "id": "pay-001",
+  "call": "accrual.engine.payment_dates",
+  "args": [
+   "2024-12-28",
+   "2026-12-28",
+   2,
+   "FOLLOWING",
+   "GBP",
+   false
+  ],
+  "kwargs": {},
+  "expected": [
+   "2025-06-30",
+   "2025-12-29",
+   "2026-06-29",
+   "2026-12-29"
+  ],
+  "spec": "SPEC 3.2, 3.5 and 5.3 sterling payment dates"
+ },
+ {
+  "id": "pay-002",
+  "call": "accrual.engine.payment_dates",
+  "args": [
+   "2024-11-05",
+   "2025-05-05",
+   2,
+   "FOLLOWING",
+   "GBP",
+   false
+  ],
+  "kwargs": {},
+  "expected": [
+   "2025-05-06"
+  ],
+  "spec": "SPEC 3.2 early May bank holiday"
+ },
+ {
+  "id": "dc-001",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/360",
+   "2025-01-01",
+   "2025-02-01"
+  ],
+  "kwargs": {},
+  "expected": 0.08611111111111111,
+  "spec": "SPEC 6.3 actual days"
+ },
+ {
+  "id": "dc-002",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "act/365f",
+   "2024-02-28",
+   "2024-03-01"
+  ],
+  "kwargs": {},
+  "expected": 0.005479452054794521,
+  "spec": "SPEC 6.1 and 6.3 leap day counted"
+ },
+ {
+  "id": "dc-003",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   " A360 ",
+   "2025-03-10",
+   "2025-03-10"
+  ],
+  "kwargs": {},
+  "expected": 0.0,
+  "spec": "SPEC 6.3 same day is zero"
+ },
+ {
+  "id": "dc-004",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ISDA",
+   "2024-12-15",
+   "2025-01-15"
+  ],
+  "kwargs": {},
+  "expected": 0.08480425181525564,
+  "spec": "SPEC 6.4 worked example"
+ },
+ {
+  "id": "dc-005",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ISDA",
+   "2024-07-01",
+   "2025-03-01"
+  ],
+  "kwargs": {},
+  "expected": 0.6643760760535968,
+  "spec": "SPEC 6.4 leap year then common year"
+ },
+ {
+  "id": "dc-006",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ISDA",
+   "2023-06-30",
+   "2026-06-30"
+  ],
+  "kwargs": {},
+  "expected": 3.0,
+  "spec": "SPEC 6.4 whole years in between"
+ },
+ {
+  "id": "dc-007",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ISDA",
+   "2028-02-01",
+   "2028-03-01"
+  ],
+  "kwargs": {},
+  "expected": 0.07923497267759563,
+  "spec": "SPEC 6.4 leap year 2028"
+ },
+ {
+  "id": "dc-008",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30/360",
+   "2025-01-15",
+   "2025-03-31"
+  ],
+  "kwargs": {},
+  "expected": 0.2111111111111111,
+  "spec": "SPEC 6.5 D2 31 kept when D1 below 30"
+ },
+ {
+  "id": "dc-009",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30/360",
+   "2025-04-30",
+   "2025-05-31"
+  ],
+  "kwargs": {},
+  "expected": 0.08333333333333333,
+  "spec": "SPEC 6.5 D2 31 becomes 30 when D1 is 30"
+ },
+ {
+  "id": "dc-010",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30/360 US",
+   "2024-02-29",
+   "2024-08-31"
+  ],
+  "kwargs": {
+   "eom": true
+  },
+  "expected": 0.5,
+  "spec": "SPEC 6.5 February rule in a leap year"
+ },
+ {
+  "id": "dc-011",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30/360 US",
+   "2024-02-28",
+   "2024-08-31"
+  ],
+  "kwargs": {
+   "eom": true
+  },
+  "expected": 0.5083333333333333,
+  "spec": "SPEC 6.5 28 February 2024 is not month end"
+ },
+ {
+  "id": "dc-012",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30/360 US",
+   "2025-02-28",
+   "2025-08-31"
+  ],
+  "kwargs": {
+   "eom": false
+  },
+  "expected": 0.5083333333333333,
+  "spec": "SPEC 6.5 February rules only with eom"
+ },
+ {
+  "id": "dc-013",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "BOND BASIS",
+   "2025-02-28",
+   "2026-02-28"
+  ],
+  "kwargs": {
+   "eom": true
+  },
+  "expected": 1.0,
+  "spec": "SPEC 6.5 both dates last of February"
+ },
+ {
+  "id": "dc-014",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30E/360",
+   "2025-02-28",
+   "2025-08-31"
+  ],
+  "kwargs": {},
+  "expected": 0.5055555555555555,
+  "spec": "SPEC 6.6 worked example"
+ },
+ {
+  "id": "dc-015",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30E/360 ISDA",
+   "2025-08-31",
+   "2026-02-28"
+  ],
+  "kwargs": {
+   "termination": "2026-02-28"
+  },
+  "expected": 0.49444444444444446,
+  "spec": "SPEC 6.7 February termination date kept"
+ },
+ {
+  "id": "dc-016",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30E/360 ISDA",
+   "2026-02-28",
+   "2026-08-31"
+  ],
+  "kwargs": {
+   "termination": "2026-08-31"
+  },
+  "expected": 0.5,
+  "spec": "SPEC 6.7 non-February termination becomes 30"
+ },
+ {
+  "id": "dc-017",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "30E/360 ISDA",
+   "2025-08-31",
+   "2026-02-28"
+  ],
+  "kwargs": {
+   "termination": "2027-02-28"
+  },
+  "expected": 0.5,
+  "spec": "SPEC 6.7 February end that is not the termination"
+ },
+ {
+  "id": "dc-018",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ICMA",
+   "2025-03-15",
+   "2025-06-01"
+  ],
+  "kwargs": {
+   "period_start": "2025-03-15",
+   "period_end": "2025-09-15",
+   "frequency": 2
+  },
+  "expected": 0.21195652173913043,
+  "spec": "SPEC 6.8 regular period"
+ },
+ {
+  "id": "dc-019",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ICMA",
+   "2025-05-10",
+   "2025-07-01"
+  ],
+  "kwargs": {
+   "period_start": "2025-05-10",
+   "period_end": "2025-09-30",
+   "frequency": 2,
+   "eom": true
+  },
+  "expected": 0.14207650273224043,
+  "spec": "SPEC 6.8 short first coupon"
+ },
+ {
+  "id": "dc-020",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/ACT ICMA",
+   "2024-11-20",
+   "2025-06-01"
+  ],
+  "kwargs": {
+   "period_start": "2024-11-20",
+   "period_end": "2025-09-15",
+   "frequency": 2
+  },
+  "expected": 0.5296360797501801,
+  "spec": "SPEC 6.8 long first coupon over two notional periods"
+ },
+ {
+  "id": "dc-021",
+  "call": "accrual.daycount.year_fraction",
+  "args": [
+   "ACT/364",
+   "2025-01-01",
+   "2025-02-01"
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 6.2 unknown basis"
+ },
+ {
+  "id": "eng-001",
+  "call": "accrual.engine.accrued_interest",
+  "args": [
+   "1000000",
+   "4.25",
+   "30/360",
+   "2025-06-10",
+   "2025-03-15",
+   "2030-03-15",
+   2,
+   "USD",
+   "FOLLOWING",
+   false
+  ],
+  "kwargs": {},
+  "expected": {
+   "period_start": "2025-03-15",
+   "period_end": "2025-09-15",
+   "stub": false,
+   "accrued": "10034.72"
+  },
+  "spec": "SPEC 5.5 and 7.1 accrual from the unadjusted start"
+ },
+ {
+  "id": "eng-002",
+  "call": "accrual.engine.accrued_interest",
+  "args": [
+   "500000",
+   "3.5",
+   "ACT/ACT ICMA",
+   "2025-01-10",
+   "2024-11-20",
+   "2027-09-15",
+   2,
+   "EUR",
+   "MODIFIED_FOLLOWING",
+   false
+  ],
+  "kwargs": {},
+  "expected": {
+   "period_start": "2024-11-20",
+   "period_end": "2025-03-15",
+   "stub": true,
+   "accrued": "2465.47"
+  },
+  "spec": "SPEC 6.8 and 7.1 short stub accrual"
+ },
+ {
+  "id": "eng-003",
+  "call": "accrual.engine.accrued_interest",
+  "args": [
+   "1000000",
+   "5",
+   "30/360",
+   "2025-11-14",
+   "2025-02-28",
+   "2026-02-28",
+   2,
+   "USD",
+   "FOLLOWING",
+   true
+  ],
+  "kwargs": {},
+  "expected": {
+   "period_start": "2025-08-31",
+   "period_end": "2026-02-28",
+   "stub": false,
+   "accrued": "10277.78"
+  },
+  "spec": "SPEC 5.2, 6.5 and 7.1 month-end bond"
+ },
+ {
+  "id": "eng-004",
+  "call": "accrual.engine.accrued_interest",
+  "args": [
+   "1000000",
+   "4.25",
+   "30/360",
+   "2025-01-01",
+   "2025-03-15",
+   "2030-03-15",
+   2,
+   "USD",
+   "FOLLOWING",
+   false
+  ],
+  "kwargs": {},
+  "expected": null,
+  "spec": "SPEC 7.1 settlement outside every period"
+ },
+ {
+  "id": "int-001",
+  "call": "accrual.engine.simple_interest",
+  "args": [
+   "1002.00",
+   "1.00",
+   "2025-01-01",
+   "2025-04-01",
+   "ACT/360",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "2.51",
+  "spec": "SPEC 2.2 exact half rounds up"
+ },
+ {
+  "id": "int-002",
+  "call": "accrual.engine.simple_interest",
+  "args": [
+   "1002.00",
+   "-1.00",
+   "2025-01-01",
+   "2025-04-01",
+   "ACT/360",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "-2.51",
+  "spec": "SPEC 2.2 and 7.2 negative half rounds away from zero"
+ },
+ {
+  "id": "int-003",
+  "call": "accrual.engine.simple_interest",
+  "args": [
+   "1000000.00",
+   "-0.50",
+   "2025-01-01",
+   "2025-04-01",
+   "ACT/360",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "-1250.00",
+  "spec": "SPEC 7.2 negative rate, no floor"
+ },
+ {
+  "id": "int-004",
+  "call": "accrual.engine.simple_interest",
+  "args": [
+   "100000000",
+   "0.125",
+   "2025-01-01",
+   "2025-04-01",
+   "ACT/365F",
+   "JPY"
+  ],
+  "kwargs": {},
+  "expected": "30822",
+  "spec": "SPEC 2.1 zero-decimal JPY"
+ },
+ {
+  "id": "int-005",
+  "call": "accrual.engine.simple_interest",
+  "args": [
+   "250000",
+   "3.0",
+   "2028-02-01",
+   "2028-03-01",
+   "ACT/ACT ISDA",
+   "GBP"
+  ],
+  "kwargs": {},
+  "expected": "594.26",
+  "spec": "SPEC 6.4 and 7.2 partial period in a leap year"
+ },
+ {
+  "id": "cmp-001",
+  "call": "accrual.engine.compounded_in_arrears",
+  "args": [
+   "100000000",
+   {
+    "2025-04-16": "2.166",
+    "2025-04-17": "2.164",
+    "2025-04-22": "2.161"
+   },
+   "2025-04-16",
+   "2025-04-23",
+   "ESTR",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "42078.97",
+  "spec": "SPEC 7.3 fixing weight over Easter closure"
+ },
+ {
+  "id": "cmp-002",
+  "call": "accrual.engine.compounded_in_arrears",
+  "args": [
+   "250000000",
+   {
+    "2025-01-09": "-0.585",
+    "2025-01-10": "-0.587",
+    "2025-01-13": "-0.583"
+   },
+   "2025-01-09",
+   "2025-01-14",
+   "ESTR",
+   "EUR"
+  ],
+  "kwargs": {},
+  "expected": "-20339.82",
+  "spec": "SPEC 7.2 and 7.3 negative fixings over a weekend"
+ },
+ {
+  "id": "cmp-003",
+  "call": "accrual.engine.compounded_in_arrears",
+  "args": [
+   "50000000",
+   {
+    "2025-08-22": "4.204",
+    "2025-08-26": "4.203"
+   },
+   "2025-08-22",
+   "2025-08-27",
+   "SONIA",
+   "GBP"
+  ],
+  "kwargs": {},
+  "expected": "28795.80",
+  "spec": "SPEC 3.5 and 7.3 SONIA over a bank holiday weekend"
+ }
+]

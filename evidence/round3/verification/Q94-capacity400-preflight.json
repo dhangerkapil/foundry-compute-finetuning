@@ -1,0 +1,124 @@
+{
+  "task": "T83",
+  "decision": "Q94",
+  "kind": "read-only-capacity400-preflight",
+  "recorded_at": "2026-12-14T12:50:34.321463+00:00",
+  "source_job": "J1292",
+  "observation": {
+    "task": "T83",
+    "decision": "Q94",
+    "operation_id": "a-extract-e2-cont1",
+    "observed_at": "2026-12-14T12:45:40.208459+00:00",
+    "location": "eastus2",
+    "account_sha256": "65fe95569da8628e1b46904a19111879f05ea53b14cbdf4e239e0a6a71a8f70e",
+    "requested_capacity": 400,
+    "cloud_mutations": 0,
+    "inference_requests": 0,
+    "billing_queries": 0,
+    "models": [
+      {
+        "format": "OpenAI-OSS",
+        "name": "gpt-oss-20b",
+        "version": "11",
+        "capabilities": {
+          "area": "US",
+          "chatCompletion": "true",
+          "globalFineTune": "true",
+          "datazoneFineTune": "true",
+          "FineTuneTokensMaxValue": "3000000000"
+        },
+        "skus": [
+          {
+            "name": "GlobalStandard",
+            "usageName": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+            "capacity": {
+              "maximum": 1000,
+              "default": 50
+            },
+            "scope": "Finetune",
+            "rateLimits": [
+              {
+                "key": "request",
+                "renewalPeriod": 60,
+                "count": 1
+              },
+              {
+                "key": "token",
+                "renewalPeriod": 60,
+                "count": 1000
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "usages": [
+      {
+        "name": {
+          "value": "AIServices.GlobalStandard.GPT-OSS-20B-Finetune",
+          "localizedValue": "Default Quota for Model-as-a-Service Finetuned Models"
+        },
+        "currentValue": 200,
+        "limit": 1000,
+        "unit": "Count"
+      },
+      {
+        "name": {
+          "value": "AIServices.DataZoneStandard.GPT-OSS-20B-Finetune",
+          "localizedValue": "Default DataZone Quota for GPT-OSS-20B Finetuned Models"
+        },
+        "currentValue": 0,
+        "limit": 1000,
+        "unit": "Count"
+      }
+    ],
+    "status": "observed_requires_capacity_and_rate_assessment"
+  },
+  "assessment": {
+    "available_capacity_at_observation": 800,
+    "capacity_400_supported": true,
+    "catalog_request_units_per_minute": 1.0,
+    "catalog_token_units_per_minute": 1000.0,
+    "planned_capacity400_rates_per_minute": {
+      "request": 400,
+      "token": 400000
+    },
+    "basis": "Live GlobalStandard model capacity, regional usage and per-capacity-unit catalog rate limits.",
+    "before_dispatch": "The exact new host must publish at least both planned live rateLimits; measurement_host.quota fails closed otherwise.",
+    "hosting_gate": "No host before milestone review and both J1280 owners confirm exact absence."
+  },
+  "attempts": [
+    {
+      "job": "J1287",
+      "status": "read_failed",
+      "phase": "tenant-only cached credential",
+      "cause": "Child lacked mapped CLI profile; cached identity could not authenticate to the intended tenant.",
+      "error_type": "ClientAuthenticationError",
+      "paid_operation": false
+    },
+    {
+      "job": "J1289",
+      "status": "read_failed",
+      "phase": "subscription-scoped cached credential",
+      "cause": "Same child profile mismatch; mapped subscription absent from that cache.",
+      "error_type": "ClientAuthenticationError",
+      "paid_operation": false
+    },
+    {
+      "job": "J1290",
+      "status": "succeeded",
+      "phase": "mapped CLI durable runner",
+      "scope": "Model catalog and regional usage metadata; no deployment or inference."
+    },
+    {
+      "job": "J1292",
+      "status": "succeeded",
+      "phase": "explicit task-owner mapped CLI durable runner",
+      "scope": "Publish-safe model capacity/rate projection and currentValue field."
+    }
+  ],
+  "sign_in_changes": 0,
+  "cloud_mutations": 0,
+  "model_inference_requests": 0,
+  "billing_queries": 0
+}

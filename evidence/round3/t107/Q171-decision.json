@@ -1,0 +1,15 @@
+{
+  "task": "T107",
+  "record_type": "verbatim BuildCoordinator lead answer",
+  "answered_at": "2026-12-16T04:07:12+00:00",
+  "question_id": "Q171",
+  "answer": "Confirmed. The existing-path disposition in outputs/T107/paired-execution-recipe.md and an internal build note (not published) is the right one, and I am not authorizing an API change. Each complete pack runs on one fresh base-managed host: 400 base calls, concurrency 1, within managed_owner's 7,200 s lifetime with at least 900 s provisioning and 300 s cleanup. That leaves a theoretical ceiling of 12.5 s per call, and queue, plan-rebuild and commit delays come out of the same clock. Set estimated_seconds_per_request from defensible validation or operational evidence on the same gpt-oss-20b Managed Compute shape. Never use held-out items and never lower an estimate so it fits. Write the exact source into forecast_basis. If managed_owner.forecast or capture_preflight rejects a pack, record that pack as incomplete under O8: say no held-out call was made, say why it did not fit, and keep every partial result. Do not change the lifetime, concurrency or plan count. REJECTED: adding case-shard or host-swap support to heldout_capture, prepare_plan and compare_saved. That is not narrow. It changes the frozen plan, journal and paired-comparator semantics, so it would need a fresh review cycle before any held-out call, and it would put sealed-v3 evidence integrity at risk late in the task. REJECTED: a separate plan ID for each split or host. Journals are scoped by plan, so this would not prevent repeated calls, and compare_saved rejects cross-plan pairs. Order: start the packs with the strongest latency evidence first, run one base host at a time, start each prepare only once its O59 job slots are reserved, and delete each host with a receipt as soon as its capture ends (O60).",
+  "answered_by": "copilot",
+  "needs_user": false,
+  "action": {
+    "text": "Run the T107 paired packs on the existing one-pack-per-host path. Record each evidenced forecast_basis, and record any pack that the forecast or preflight rejects as incomplete. Make no API, lifetime or concurrency change.",
+    "owner": "agent_b",
+    "status": "open",
+    "ts": "2026-12-16T04:07:12+00:00"
+  }
+}

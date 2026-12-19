@@ -1,0 +1,27 @@
+{
+  "what": "Redacted fine-tuning job record for the RLE smoke run: links the job to the registered model deployed as fsi-rle-rlesmoke-c3e1a",
+  "retrieved_at": "2026-12-15T21:15:27Z",
+  "request": "GET {endpoint}/openai/v1/fine_tuning/jobs/ftjob-7459a36c96754521b9dbcdb4baf79e72 (read-only)",
+  "redacted": "identity fields only: account and project names in source_model_id replaced; created_by fields and the training method configuration omitted (kept in the internal record)",
+  "id": "ftjob-7459a36c96754521b9dbcdb4baf79e72",
+  "status": "succeeded",
+  "model": "qwen3.8-27b",
+  "fine_tuned_model": "qwen3.8-27b.ft-7459a36c96754521b9dbcdb4baf79e72-fsi-desk-smoke",
+  "created_at": "2026-12-15T11:46:12Z",
+  "finished_at": "2026-12-15T13:32:30Z",
+  "method": {
+    "type": "rl_environment"
+  },
+  "metadata": {
+    "base_model": "qwen3.8-27b",
+    "model_version": "1",
+    "deployment_options": [
+      {
+        "format": "ManagedCompute",
+        "base_model_name": "qwen--qwen3.8-27b",
+        "base_model_asset_id": "azureml://registries/azure-huggingface/models/qwen--qwen3.8-27b/versions/3",
+        "source_model_id": "azureai://accounts/<account>/projects/<project>/models/model_817539fe-final/versions/1"
+      }
+    ]
+  }
+}

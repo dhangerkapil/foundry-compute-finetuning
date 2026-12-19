@@ -1,0 +1,52 @@
+{
+ "at": "2026-12-15T20:43:39+00:00",
+ "calls": [
+  {
+   "abstentions": [],
+   "agent": "fsi-lab03a-agent-91a",
+   "case_id": "a-extract-optimizer-0015",
+   "client_seconds": 24.581,
+   "correct": true,
+   "eligible": true,
+   "specialist_usage": {
+    "fsi-lab03-oss120b-91a": {
+     "calls": 2,
+     "completion_tokens": 2398,
+     "prompt_tokens": 7924,
+     "total_tokens": 10322
+    }
+   },
+   "subtask": "dispute",
+   "tools_called": [
+    "extract_fields",
+    "assign_code",
+    "apply_rules"
+   ]
+  },
+  {
+   "abstentions": [],
+   "agent": "fsi-lab03d-agent-91a",
+   "case_id": "b-extract-optimizer-0025",
+   "client_seconds": 19.491,
+   "correct": false,
+   "eligible": true,
+   "specialist_usage": {
+    "fsi-lab03-oss120b-91a": {
+     "calls": 2,
+     "completion_tokens": 1144,
+     "prompt_tokens": 4730,
+     "total_tokens": 5874
+    }
+   },
+   "subtask": "fnol",
+   "tools_called": [
+    "extract_fields",
+    "assign_code",
+    "apply_rules"
+   ]
+  }
+ ],
+ "identity": "each agent's instance identity, Foundry User on the account (role-assignments.json)",
+ "note": "Before the role assignment the same 3A call returned HTTP 500; after it, both agents answered. Smoke only, not a measurement.",
+ "route": "azd ai agent invoke (Responses protocol) on the deployed hosted agents, new session per call"
+}

@@ -1,0 +1,51 @@
+{
+  "contract": {
+    "plan_sha256": "89a33de4eb576807759be2dbc9a5d29359f88bae145442b93e9bbe687b08ee80",
+    "record_id": "a-extract-r3val-0253",
+    "source_sha256": "77250d7825c2f66bc2bfad50dc5dfad9a888fd9063db08df937f693d48bb854d",
+    "binding_sha256": "bdb2ee0dbddefb2cadf1aef623160602f01d9d66908f849c81c9e105fcab7103",
+    "sample_index": 1,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You read one raw card transaction descriptor, either as a single line or as a short statement table. Return one JSON object with merchant_name (Title Case, without aggregator prefix, store number, location, phone or URL), aggregator (the payment facilitator prefix before the asterisk, such as SP, TST or PAYFAC, or none), city (Title Case), state (2-letter US code), country (ISO 3166 alpha-2; a US state code means US, GBR or UK means GB), phone (NNN-555-01NN), url (lower case), store_number (digits after # or STORE, leading zeros kept), channel (online if a URL, WWW or ONLINE appears; recurring if RECURRING, SUBSCR or MEMBERSHIP appears, and recurring wins over online; in_store if only a store number, a city and state, or (outside the US) a city and country code such as GBR appear) and descriptor_type (atm for ATM withdrawals, aggregated if there is an aggregator prefix, otherwise direct). Rules: in a statement table use the purchase row and ignore balance, payment, interest and fee rows; if both a transaction location and a head office address are shown, the transaction location wins; if two prefixes appear, the first one is the aggregator; AUTH, REF and TRACE numbers are neither phones nor store numbers. Any field the descriptor does not state is the string UNKNOWN.\n\nRules:\n- Return only one JSON object that matches the schema below. No other text, no markdown.\n- Use the string \"UNKNOWN\" for any field the document does not state. Never guess or infer a value that is not written.\n- Dates are YYYY-MM-DD. Amounts have two decimals and no currency symbol or thousands separator, for example 1234.50.\n- Copy names, references and quoted evidence exactly as written in the document.\n\nJSON schema:\n{\"type\":\"object\",\"properties\":{\"merchant_name\":{\"type\":\"string\"},\"aggregator\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"state\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"country\":{\"type\":\"string\",\"pattern\":\"^(?:[A-Z]{2}|UNKNOWN)$\"},\"phone\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d{3}-555-01\\\\d{2}|UNKNOWN)$\"},\"url\":{\"type\":\"string\"},\"store_number\":{\"type\":\"string\",\"pattern\":\"^(?:\\\\d+|UNKNOWN)$\"},\"channel\":{\"type\":\"string\",\"enum\":[\"online\",\"in_store\",\"recurring\",\"UNKNOWN\"]},\"descriptor_type\":{\"type\":\"string\",\"enum\":[\"direct\",\"aggregated\",\"atm\",\"UNKNOWN\"]}},\"required\":[\"merchant_name\",\"aggregator\",\"city\",\"state\",\"country\",\"phone\",\"url\",\"store_number\",\"channel\",\"descriptor_type\"],\"additionalProperties\":false}"
+      },
+      {
+        "role": "user",
+        "content": "Date       | Description                                                                         | Amount  \n-----------+-------------------------------------------------------------------------------------+---------\n05/03/2026 | PAYFAC *TEMPLEBY BUILDERS EXAMPLE.COM/TEMPLEBYBUILDERS AUTH 518509 PLACEHOLDER S CO | 3,125.88"
+      }
+    ],
+    "options": {
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 8192,
+      "temperature": 1
+    },
+    "deployment": "fsi-r3-measure-a-extract-e1-resume2",
+    "identity_sha256": "fb83524fe158570271b47752ee9f9afe1961f3bae6a9962072690ed8f1bfc2b2"
+  },
+  "response": {
+    "output": "{\"merchant_name\": \"Templeby Builders\", \"aggregator\": \"PAYFAC\", \"city\": \"PLACEHOLDER S\", \"state\": \"CO\", \"country\": \"US\", \"phone\": \"UNKNOWN\", \"url\": \"example.com/tmplebybuilders\", \"store_number\": \"UNKNOWN\", \"channel\": \"online\", \"descriptor_type\": \"aggregated\"}",
+    "error": null,
+    "latency_seconds": 1.8557371000060812,
+    "prompt_tokens": 704,
+    "completion_tokens": 404,
+    "total_tokens": 1108,
+    "finish_reason": "stop",
+    "request_id": "0799e6a9-b361-474d-9012-cad997bcf635",
+    "response_id": "chatcmpl-0799e6a9-b361-474d-9012-cad997bcf635",
+    "model_reported": "rp-80a9585b2b8713ccbc91effb40958a3d-1",
+    "response_diagnostics": {
+      "finish_reason": "stop",
+      "choice_index": 0,
+      "message": {
+        "reasoning": "We parse description: \"PAYFAC *TEMPLEBY BUILDERS EXAMPLE.COM/TEMPLEBYBUILDERS AUTH 518509 PLACEHOLDER S CO\" So aggregator is PAYFAC. Merchant name \"TEMPLEBY BUILDERS\"? Let's see: \"TEMPLEBY BUILDERS EXAMPLE.COM/TEMPLEBYBUILDERS\". It says \"TEMPLEBY BUILDERS\" with an example.com domain. The domain is example.com/TEMPLEBYBUILDERS. Should we include \"EXAMPLE.COM/\" part? The merchant name is \"Templeby Builders\". Title case: \"Templeby Builders\". The rest: \"PLACEHOLDER S CO\" indicates location: City PLACEHOLDER S, state CO. Also phone may be \"518509\": does that match pattern NNN-555-01NN? No. It is 518509 - only 6 digits, not match phone pattern. So phone unknown. URL: \"example.com/TEMPLEBYBUILDERS\" -> lower case: \"example.com/tmplebybuilders\"? Wait the actual domain: \"TEMPLEBYBUILDERS\" may be part of path. Should we lower-case it: \"example.com/tmplebybuilders\". Typically merchant_name is \"Templeby Builders\". The URL is \"example.com/tmplebybuilders\". Channel: Since URL present, it's online. There's also a store number? No. So channel online. Descriptor_type: aggregator present, so aggregated. Country: CO? That is Colorado (US). So state CO. City PLACEHOLDER S. We'll output accordingly.",
+        "refusal": null
+      }
+    },
+    "attempts": 1,
+    "sdk_max_retries": 0,
+    "sample_id": "5d7d5d93b4170f5f1bad5da672007ec4e75e84b2ff81021d1b227c9433cfd5ce",
+    "sample_index": 1
+  },
+  "response_sha256": "3064cc8ca52a46a42b3ba6fc426b4611ae2334bf36e5d7684274c3b4f2583c18"
+}

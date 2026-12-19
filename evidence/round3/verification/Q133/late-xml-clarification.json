@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "T83",
+  "job": "J1750",
+  "kind": "additive-late-XML-clarification",
+  "corrects": "The earlier statement that no XML existed was incorrect; absence had been inferred from timeout.",
+  "original_xml_sha256": "84082936cabb2476e3b08881f604b8774d2e9f7ad48b71299c6dd4cd3cc6678d",
+  "original_xml_bytes": 20374,
+  "created_at": "2026-12-15T16:59:28.800023+00:00",
+  "modified_at": "2026-12-15T16:59:29.677515+00:00",
+  "launcher_ended_at": "2026-12-15T16:59:14Z",
+  "launcher_exit_code": 1,
+  "recorded_xml_counts": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 1,
+    "skipped": 0
+  },
+  "recorded_xml_seconds": 898.819,
+  "testcase_elements": 73,
+  "collected_items_from_log": [
+    83
+  ],
+  "internal_error": {
+    "message": "internal error",
+    "terminal_exception": "OSError: [Errno 22] Invalid argument",
+    "stack_location": "pytest terminal writer flush",
+    "cause_independently_proven": false
+  },
+  "status": "partial_late_diagnostics_after_timeout",
+  "bounded_suite_completed": false,
+  "suite_pass": false,
+  "real_candidate_replays": 0,
+  "selection_performed": false,
+  "originals_unchanged": true,
+  "no_new_test_or_replay": true,
+  "diagnostic_derivatives": [
+    {
+      "original": "outputs/T83/replay-successor-dev-112501/fixtures2-worker.log",
+      "original_sha256": "e77cc616dd30a74998cf6407546cb11c0256165487576bc6e8c6a5e25c586759",
+      "derivative": "outputs/T83/replay-successor-dev-112501/preservation-safe/fixtures2-worker.log",
+      "derivative_sha256": "340f20e6f8a3c3133868ce3531d465ded5d06bb38a33d205139a6c85a0fed649",
+      "transforms": [
+        {
+          "identifier_key": "LOCAL_USER_PROFILE",
+          "form": "literal Windows form",
+          "match": "literal, case-insensitive",
+          "replacement": "[LOCAL_PROFILE]",
+          "replacements": 2
+        }
+      ],
+      "purpose": "diagnostic preservation only; not executable authority"
+    },
+    {
+      "original": "outputs/T83/replay-successor-dev-112501/fixtures2.xml",
+      "original_sha256": "84082936cabb2476e3b08881f604b8774d2e9f7ad48b71299c6dd4cd3cc6678d",
+      "derivative": "outputs/T83/replay-successor-dev-112501/preservation-safe/fixtures2.xml",
+      "derivative_sha256": "32ef287269bf6478ab9d1c24290a23e74df66f8fe0b1ec3b452d5df9efaf0b2c",
+      "transforms": [
+        {
+          "identifier_key": "LOCAL_USER_PROFILE",
+          "form": "literal Windows form",
+          "match": "literal, case-insensitive",
+          "replacement": "[LOCAL_PROFILE]",
+          "replacements": 31
+        }
+      ],
+      "purpose": "diagnostic preservation only; not executable authority"
+    }
+  ]
+}

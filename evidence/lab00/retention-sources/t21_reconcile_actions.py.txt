@@ -1,0 +1,79 @@
+"""Bounded exact-object reconciliation after J833; never rerun the original cleanup."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+import time
+sys.path.insert(0, str(Path.cwd()))
+from labs.lab00.run_cloud import enabled, save, stamp
+from fsi_ft.config import Settings
+from azure.identity import AzureCliCredential
+import httpx
+
+enabled()
+root = Path.cwd()
+s = Settings.load()
+target = root / 'evidence/lab00/retention-cleanup.json'
+r = json.loads(target.read_text(encoding='utf-8'))
+assert r['status'] == 'needs_reconciliation'
+assert not any(o['kind'] == 'reconciled_eval_retry_intent' for o in r['operations'])
+assert any(o['kind'] == 'deployment_delete_confirmed' for o in r['operations'])
+save(root / 'outputs/lab00/t21-before-reconciliation.json', r)
+r.setdefault('interrupted_attempts', []).append({'job':'J833', 'status':r['status'], 'failed_at':r.get('failed_at'), 'error_type':r.get('error_type'), 'note':'First eval DELETE response body was not retained before the immediate GET200 check stopped execution.'})
+def record(kind, **value):
+    r['operations'].append({'at':stamp(), 'kind':kind, **value})
+    save(target, r, s)
+credential = AzureCliCredential(tenant_id=s.tenant_id, process_timeout=120)
+pt = credential.get_token('https://ai.azure.com/.default').token
+dt = credential.get_token('https://cognitiveservices.azure.com/.default').token
+project = s.project_endpoint.rstrip('/') + '/openai/v1'
+data = s.openai_endpoint.rstrip('/')
+if not data.endswith('/openai/v1'):
+    data += '/openai/v1'
+eid = 'eval_e332502779364e87bcf33df744fc0721'
+rid = 'evalrun_d0edf672fac242d398b9daac580caa98'
+fid = 'file-a9587aedbb274e438e3f177cd95446a1'
+route = '/evals/' + eid + '/runs/' + rid
+with httpx.Client(timeout=90, follow_redirects=False) as http:
+    def request(method, path, is_project=True):
+        response = http.request(method, (project if is_project else data) + path, headers={'Authorization':'Bearer ' + (pt if is_project else dt)})
+        return response
+    response = request('GET', route)
+    assert response.status_code == 200
+    live = response.json()
+    saved = json.loads((root / 'evidence/lab00/foundry-evaluation.json').read_text())['runs']['base']
+    for k in ('id','eval_id','name','metadata','created_at','data_source','result_counts'):
+        assert live.get(k) == saved.get(k), k
+    enabled()
+    record('reconciled_eval_retry_intent', id=rid, reason='Read-only J834 still returns the exact original completed run and lists it; capture a single retry response, not a blind repeat.')
+    response = request('DELETE', route)
+    record('reconciled_eval_retry_response', id=rid, http_status=response.status_code,
+           response=response.json() if response.content else None,
+           headers={k:v for k,v in response.headers.items() if k.lower() in {'operation-location','azure-asyncoperation','location','retry-after','x-ms-request-id'}})
+    assert response.status_code in (200,202,204)
+    # Metrics file is independent of evaluation resources; finish its authorized cleanup.
+    file_meta = request('GET','/files/' + fid, False)
+    assert file_meta.status_code == 200
+    meta = file_meta.json()
+    original_meta = json.loads((root / 'evidence/lab00/training-result-file.json').read_text())['file']
+    for k in ('id','bytes','filename','purpose','created_at'):
+        assert meta.get(k) == original_meta.get(k), k
+    csv = request('GET','/files/' + fid + '/content',False)
+    summary = json.loads((root / 'evidence/lab00/training-summary.json').read_text())
+    assert csv.status_code == 200 and hashlib.sha256(csv.content).hexdigest() == summary['result_csv_sha256']
+    job = request('GET','/fine_tuning/jobs/' + summary['job_id'],False)
+    assert job.status_code == 200 and job.json()['status'] == 'succeeded' and fid in job.json()['result_files']
+    enabled()
+    record('result_file_delete_intent', id=fid, local_csv_sha256=summary['result_csv_sha256'])
+    response = request('DELETE','/files/' + fid,False)
+    record('result_file_delete_response',id=fid,http_status=response.status_code,response=response.json() if response.content else None)
+    assert response.status_code in (200,202,204)
+    file_after = request('GET','/files/' + fid,False)
+    assert file_after.status_code == 404
+    record('result_file_delete_confirmed',id=fid,followup_get_http_status=404)
+    run_after = request('GET',route)
+    listing = request('GET','/evals/' + eid + '/runs')
+    record('reconciled_eval_after',id=rid,http_status=run_after.status_code,
+           response=run_after.json() if run_after.content else None,
+           list_http_status=listing.status_code,listing=listing.json() if listing.content else None)
+print(json.dumps({'status':'needs_reconciliation','metrics_file':'deleted','evaluation_state':'see retained response and readback'}))

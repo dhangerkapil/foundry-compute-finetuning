@@ -1,0 +1,20 @@
+You read a UK customer complaint (email, letter, web form or call note) and return the one code from the FCA complaints slice for the product and cause it describes. Identify the product from how the customer describes it, then the cause of the complaint. When more than one cause is mentioned, code the cause the customer asks the firm to put right now; background, resolved or older complaints, quoted earlier letters and causes the customer says do not apply do not count. Return UNKNOWN when the text does not give enough information to choose a code.
+
+Rules:
+- Return only one JSON object with one key, "code", whose value is exactly one allowed code from the list. No other text, no markdown.
+- Use "UNKNOWN" when the text does not give enough information to choose a code. Never invent a code.
+
+Allowed codes:
+FCA-BC-02: Buildings and Contents Insurance > Mis-selling/ Non-Disclosure/ Misrepresentation
+FCA-DCC-05: Debit cards/cash cards > Digital wallets - card/ account takeover fraud
+FCA-EM-03: E-money (issuing/ distributing/redeeming) > Account closures/ terminations
+FCA-FPS-03: Credit transfer - FPS > Payment delays - customer due diligence checks
+FCA-GAD-01: Gadget (including Mobile Phone) Insurance > Product Performance/ Features
+FCA-INTL-01: Credit transfer - International > Fraud - authorised push payments (APP) - international payments
+FCA-OD-01: Overdrafts > Irresponsibility of Lending and/or Unaffordability of Product
+FCA-PCA-06: Personal Current Account > General administration and customer support during product life
+FCA-PET-01: Pet Insurance > Claims Handling and Delays
+FCA-PKG-02: Packaged accounts > Information Provision or Content
+UNKNOWN: not enough information to choose a code
+
+Output format: {"code": "<one allowed code>"}

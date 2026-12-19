@@ -1,0 +1,244 @@
+"""Measure one lossless boundary expansion without changing the completed export.
+
+Run through an AgentBus durable job. This creates a diagnostic archive and
+receipts only. Its projected size is not a new customer delivery or acceptance.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import UTC, datetime
+import hashlib
+import io
+import json
+import lzma
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import stat
+import subprocess
+import sys
+import tarfile
+import time
+
+
+ROOT = Path(__file__).resolve().parents[2]
+KEEP_PLAIN = {
+    "README.md", "NOTICE", "LICENSE", "LICENSE.md", "LICENSE.txt",
+    "setup/README.md", "scripts/customer_copy.py",
+    "scripts/export-customer-copy.ps1", "setup/restore-requirements.txt",
+}
+
+
+def enabled() -> None:
+    """The project's stop switch is the first operation of every invocation."""
+    cli = Path(os.environ.get("LOCALAPPDATA", "")) / "AgentBus/bin/agentbus.cmd"
+    command = str(cli) if cli.is_file() else shutil.which("agentbus")
+    if not command:
+        raise RuntimeError("AgentBus is-enabled check is unavailable")
+    result = subprocess.run([command, "is-enabled", str(ROOT)], cwd=ROOT,
+                            capture_output=True, timeout=60)
+    if result.returncode:
+        raise SystemExit("AgentBus is disabled; measurement did not start")
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def safe_path(value: str) -> str:
+    if not isinstance(value, str) or not value or "\\" in value or ":" in value:
+        raise ValueError("Expected a portable repository-relative member path")
+    path = PurePosixPath(value)
+    if path.is_absolute() or any(part in {"", ".", ".."} for part in value.split("/")):
+        raise ValueError("Unsafe member path")
+    return path.as_posix()
+
+
+def no_links(path: Path, boundary: Path) -> None:
+    current = path
+    while True:
+        if current.exists() or current.is_symlink():
+            value = current.lstat()
+            if (stat.S_ISLNK(value.st_mode) or getattr(value, "st_file_attributes", 0)
+                    & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)):
+                raise ValueError("Links and reparse points are not allowed")
+        if current == boundary:
+            return
+        if current.parent == current or not current.is_relative_to(boundary):
+            raise ValueError("Path escaped its expected boundary")
+        current = current.parent
+
+
+def write_json(path: Path, value) -> None:
+    with path.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def input_snapshot(source: Path, manifest: dict) -> dict:
+    """Bind the complete unrestored delivery, including its original archive."""
+    expected = {safe_path(name): value["sha256"] for name, value in manifest["files"].items()
+                if value["storage"] == "file"}
+    archive_name = safe_path(manifest["archive"]["path"])
+    if archive_name in expected or archive_name == "CUSTOMER-COPY.json":
+        raise ValueError("Archive path collides with a delivery file")
+    expected[archive_name] = manifest["archive"]["sha256"]
+    expected["CUSTOMER-COPY.json"] = sha((source / "CUSTOMER-COPY.json").read_bytes())
+    actual = {}
+    folded = set()
+    for path in source.rglob("*"):
+        no_links(path, source)
+        if not path.is_file():
+            continue
+        name = path.relative_to(source).as_posix()
+        if name.casefold() in folded:
+            raise ValueError("Case-colliding delivery paths")
+        folded.add(name.casefold())
+        raw = path.read_bytes()
+        actual[name] = {"bytes": len(raw), "sha256": sha(raw)}
+    if set(actual) != set(expected):
+        raise ValueError("Input is not the exact unrestored delivery")
+    if any(actual[name]["sha256"] != digest for name, digest in expected.items()):
+        raise ValueError("Input file hash differs from its delivery manifest")
+    if sum(item["bytes"] for item in actual.values()) != manifest["delivered_bytes"]:
+        raise ValueError("Input size differs from its delivery manifest")
+    return actual
+
+
+def preserve_plain(name: str) -> bool:
+    path = PurePosixPath(name)
+    return name in KEEP_PLAIN or (len(path.parts) == 1 and path.name.lower().startswith("license"))
+
+
+def main() -> int:
+    enabled()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path,
+                        default=ROOT / "outputs/t74-customer-prototype-v5")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--dictionary-mib", type=int, choices=(64, 256, 512), default=64)
+    args = parser.parse_args()
+    source = args.source.absolute()
+    no_links(source, ROOT)
+    source = source.resolve()
+    if not source.is_relative_to(ROOT / "outputs"):
+        raise ValueError("Source must be a completed export in this project's outputs")
+    token = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+    output = (args.output_dir or ROOT / "outputs/t74" / ("readable-assets-" + token)).absolute()
+    no_links(output, ROOT)
+    output = output.resolve()
+    if (not output.is_relative_to(ROOT / "outputs") or output.exists()
+            or output == source or output.is_relative_to(source) or source.is_relative_to(output)):
+        raise ValueError("Output must be a fresh ignored folder separate from the source")
+    ignored = subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", str(output)],
+                             capture_output=True, timeout=60)
+    if ignored.returncode:
+        raise ValueError("Output folder must be Git-ignored")
+    manifest_raw = (source / "CUSTOMER-COPY.json").read_bytes()
+    manifest = json.loads(manifest_raw)
+    if manifest.get("status") not in {"complete", "too_large"}:
+        raise ValueError("Source export has not completed")
+    before = input_snapshot(source, manifest)
+    candidates, plain = {}, {}
+    for name, item in sorted(manifest["files"].items()):
+        if item["storage"] != "file":
+            continue
+        name = safe_path(name)
+        if name in {"CUSTOMER-COPY.json", manifest["archive"]["path"]}:
+            raise ValueError("Special delivery file is listed as a candidate")
+        if preserve_plain(name):
+            plain[name] = before[name]
+            continue
+        raw = (source / name).read_bytes()
+        if sha(raw) != before[name]["sha256"] or len(raw) != before[name]["bytes"]:
+            raise ValueError("Candidate changed while captured")
+        candidates[name] = raw
+    required = {"README.md", "setup/README.md", "scripts/customer_copy.py",
+                "scripts/export-customer-copy.ps1", "setup/restore-requirements.txt"}
+    if not required.issubset(plain) or not candidates:
+        raise ValueError("Required bootstrap documentation is absent, or no candidates exist")
+    output.mkdir(parents=True, exist_ok=False)
+    started = datetime.now(UTC).isoformat()
+    began = time.monotonic()
+    try:
+        inventory = {name: {"bytes": len(raw), "sha256": sha(raw)}
+                     for name, raw in candidates.items()}
+        write_json(output / "source-before.json", before)
+        write_json(output / "candidate-inventory.json", inventory)
+        write_json(output / "kept-plain.json", plain)
+        enabled()
+        archive_path = output / "readable-assets.tar.xz"
+        filters = [{"id": lzma.FILTER_LZMA2, "preset": 9,
+                    "dict_size": args.dictionary_mib * 1024 * 1024}]
+        with archive_path.open("xb") as sink:
+            with lzma.LZMAFile(sink, "w", filters=filters) as compressed:
+                with tarfile.open(fileobj=compressed, mode="w|", format=tarfile.PAX_FORMAT) as archive:
+                    for name, raw in candidates.items():
+                        member = tarfile.TarInfo(name)
+                        member.size = len(raw)
+                        member.mode = 0o644
+                        member.mtime = member.uid = member.gid = 0
+                        member.uname = member.gname = ""
+                        archive.addfile(member, io.BytesIO(raw))
+        enabled()
+        verified = {}
+        with tarfile.open(archive_path, mode="r|xz") as archive:
+            for member in archive:
+                name = safe_path(member.name)
+                if (not member.isfile() or name in verified or name not in candidates
+                        or member.mode != 0o644 or member.mtime != 0 or member.uid != 0
+                        or member.gid != 0 or member.uname or member.gname):
+                    raise ValueError("Archive member or fixed metadata is invalid")
+                stream = archive.extractfile(member)
+                if stream is None:
+                    raise ValueError("Archive member has no readable bytes")
+                raw = stream.read()
+                if raw != candidates[name]:
+                    raise ValueError("Archive round trip changed candidate bytes")
+                verified[name] = {"bytes": len(raw), "sha256": sha(raw)}
+        if list(verified) != list(candidates) or verified != inventory:
+            raise ValueError("Archive inventory or ordering differs from candidate inventory")
+        after = input_snapshot(source, manifest)
+        write_json(output / "source-after.json", after)
+        if before != after or sha((source / "CUSTOMER-COPY.json").read_bytes()) != sha(manifest_raw):
+            raise ValueError("Original completed export changed during measurement")
+        write_json(output / "verified-member-inventory.json", verified)
+        raw_bytes = sum(item["bytes"] for item in inventory.values())
+        archive_bytes = archive_path.stat().st_size
+        saving = raw_bytes - archive_bytes
+        projected = manifest["delivered_bytes"] - saving
+        receipt = {
+            "status": "passed", "measurement_only": True,
+            "started_at": started, "completed_at": datetime.now(UTC).isoformat(),
+            "seconds": round(time.monotonic() - began, 2),
+            "script_sha256": sha(Path(__file__).read_bytes()),
+            "source_manifest_sha256": sha(manifest_raw),
+            "source_revision": manifest.get("source_revision"),
+            "source_status": manifest["status"], "source_delivery_bytes": manifest["delivered_bytes"],
+            "source_unchanged": True, "source_files_verified": len(before),
+            "candidate_files": len(inventory), "kept_plain_files": len(plain),
+            "candidate_original_bytes": raw_bytes, "candidate_archive_bytes": archive_bytes,
+            "subset_net_saving_bytes": saving,
+            "projected_delivery_bytes_before_manifest_and_bootstrap_changes": projected,
+            "projection_caveat": "Measured candidate saving only. A second archive needs restore/manifest changes; a complete new export and clean-venv validation are required. No delivery acceptance claimed.",
+            "archive": {"path": archive_path.name, "sha256": sha(archive_path.read_bytes()),
+                        "format": "Sorted PAX TAR with XZ/LZMA2, preset 9",
+                        "dictionary_bytes": args.dictionary_mib * 1024 * 1024,
+                        "fixed_metadata": "mtime/uid/gid=0, uname/gname empty, mode0644"},
+            "inventories": {name: sha((output / name).read_bytes()) for name in
+                            ("source-before.json", "source-after.json", "candidate-inventory.json",
+                             "kept-plain.json", "verified-member-inventory.json")},
+            "all_candidate_members_byte_identical": True,
+        }
+        write_json(output / "receipt.json", receipt)
+        print(json.dumps(receipt), flush=True)
+        return 0
+    except BaseException as exc:
+        failure = {"status": "failed", "measurement_only": True, "started_at": started,
+                   "completed_at": datetime.now(UTC).isoformat(),
+                   "error": f"{type(exc).__name__}: {exc}".replace(str(ROOT), "<repo>")}
+        write_json(output / "failure.json", failure)
+        raise
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

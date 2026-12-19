@@ -1,0 +1,105 @@
+{
+  "task": "T83",
+  "kind": "actual_validation_contract_check",
+  "preregistration_sha256": "8f2672a1e98a9aee7e98f0959a091e42bee3ea0c72541657347f9dccb2914e73",
+  "preregistration_commit": "b9a59fe0a9e77e5b35111b49c562c3185e763f85",
+  "heldout_items_opened": false,
+  "cloud_calls": 0,
+  "packs": {
+    "a-extract": {
+      "n": 300,
+      "records_sha256": "643e94483cee78a0cb0f4eaa529091e9330969ff7d044e3dcf4b79e5d16a6320",
+      "schema_bindings_match_training": true,
+      "capacity_100_forecast": {
+        "records": 300,
+        "samples": 2,
+        "requests": 600,
+        "rates_per_second": {
+          "request": 1.6666666666666667,
+          "token": 1666.6666666666667
+        },
+        "reserved_tokens_per_sample": 6907054,
+        "per_sample_pacing_seconds": 4144.2324,
+        "pacing_seconds": 8288.4648,
+        "latency_margin_seconds": 1657.69296,
+        "required_seconds": 9946.15776,
+        "available_seconds": 13200,
+        "fits_remaining_window": true,
+        "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee"
+      }
+    },
+    "a-code": {
+      "n": 300,
+      "records_sha256": "aa37303ee0ba18a969a195920909f037f8d7f89ccf62948b67de981b8acc8148",
+      "schema_bindings_match_training": true,
+      "capacity_100_forecast": {
+        "records": 300,
+        "samples": 2,
+        "requests": 600,
+        "rates_per_second": {
+          "request": 1.6666666666666667,
+          "token": 1666.6666666666667
+        },
+        "reserved_tokens_per_sample": 7067873,
+        "per_sample_pacing_seconds": 4240.7238,
+        "pacing_seconds": 8481.4476,
+        "latency_margin_seconds": 1696.28952,
+        "required_seconds": 10177.73712,
+        "available_seconds": 13200,
+        "fits_remaining_window": true,
+        "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee"
+      }
+    },
+    "b-extract": {
+      "n": 300,
+      "records_sha256": "db02a5c2becd613d34c9f32e38312972a7874d9d6432502bdbfd9e242782491d",
+      "schema_bindings_match_training": true,
+      "capacity_100_forecast": {
+        "records": 300,
+        "samples": 2,
+        "requests": 600,
+        "rates_per_second": {
+          "request": 1.6666666666666667,
+          "token": 1666.6666666666667
+        },
+        "reserved_tokens_per_sample": 7042569,
+        "per_sample_pacing_seconds": 4225.5414,
+        "pacing_seconds": 8451.0828,
+        "latency_margin_seconds": 1690.21656,
+        "required_seconds": 10141.29936,
+        "available_seconds": 13200,
+        "fits_remaining_window": true,
+        "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee"
+      }
+    },
+    "b-code": {
+      "n": 300,
+      "records_sha256": "6bada391c57fe39c02d4e803ee21ba90ffa5b92c733fdce73e3ba19bf60ea513",
+      "schema_bindings_match_training": true,
+      "capacity_100_forecast": {
+        "records": 300,
+        "samples": 2,
+        "requests": 600,
+        "rates_per_second": {
+          "request": 1.6666666666666667,
+          "token": 1666.6666666666667
+        },
+        "reserved_tokens_per_sample": 6721648,
+        "per_sample_pacing_seconds": 4032.9887999999996,
+        "pacing_seconds": 8065.977599999999,
+        "latency_margin_seconds": 1613.19552,
+        "required_seconds": 9679.17312,
+        "available_seconds": 13200,
+        "fits_remaining_window": true,
+        "basis": "QuotaPacer UTF-8 message JSON bytes + 1024 + max_completion_tokens, final reservation included; latency and check margin is max(600 seconds, 20% of pacing); estimate, not a runtime guarantee"
+      }
+    }
+  },
+  "source_hashes": {
+    "labs/round3/evaluate.py": "64e3e902ab37f01190da6e07359c7000b34f00eddcf10769e1d941277aec30f0",
+    "labs/round3/score.py": "d9b7f307b3cf9a59901a70fa23f7824232d74d2521c8443bdfd5d56f8630aaad",
+    "labs/round3/train.py": "945671651038e6d0d202516722e3fa09ec98868b658c3db2ec527315ae6a0a0b",
+    "labs/round3/host.py": "a7de5d0ec5b8eb0af43b74a0e6cc8e7103c95d16346d21bc28aba941f13edf7a"
+  },
+  "note": "Real validation input and schema preflight only; no tuned answer, live quota or gain claim."
+}

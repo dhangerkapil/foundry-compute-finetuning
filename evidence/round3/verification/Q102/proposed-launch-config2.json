@@ -1,0 +1,30 @@
+{
+  "task": "T83",
+  "decision": "Q102",
+  "root": "outputs/T83/q102-source",
+  "group_id": "q102-cont3-20261215",
+  "candidates": [
+    {
+      "candidate_id": "a-extract-e2-lr03-bs1-r1",
+      "operation_id": "a-extract-e2-cont3",
+      "env_file": ".env",
+      "registration_sha256": "fd9ccd3585bf281ddb1acba0cddf37f8862698ef597366dceb186142b302a487",
+      "spec_sha256": "296104f128d2facd2d2c28d2232e94b8253db3ffec06f2cbbe301841820ed1a6"
+    },
+    {
+      "candidate_id": "b-extract-e1-lr03-bs1-r1",
+      "operation_id": "b-extract-e1-cont3",
+      "env_file": ".env.round3-secondary",
+      "registration_sha256": "367dd624cca30af1140717673ee5f5c5a1f2663897b1c81ae36feba2b613c145",
+      "spec_sha256": "8f373112241bbc5d652a37ea77e12d6d10db364f4b3e613d9cadf1e8dfe0ebd7"
+    }
+  ],
+  "automatic_retry": false,
+  "selection_allowed": false,
+  "admission_prerequisites": [
+    "Q102 committed full-module offline integration proof",
+    "GET-only 400/200 shared-quota and at-most-two-host preflight",
+    "Q102 source/spec/config hashes and proof bus notice with 60 minutes without objection",
+    "commit exact live intents and segments before capture"
+  ]
+}
